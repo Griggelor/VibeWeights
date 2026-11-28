@@ -89,10 +89,13 @@ class SocialPopulation:
     no central ranking. Additive group execution is a restricted test ABI.
     A shot is an explicit experimental inclusion, not a forced positive reward.
     """
-    def __init__(self,cooperation,cores,*,width,credit_policy='leave-one-out-v1'):
+    def __init__(self,cooperation,cores,*,width,credit_policy='leave-one-out-v1',impulse_source_sha256=None):
         if not isinstance(cooperation,Cooperation) or type(width) is not int or not 1<=width<=64:
             raise ContractError('social store/width')
         if credit_policy not in CREDIT_POLICIES:raise ContractError('social credit policy')
+        if impulse_source_sha256 is not None and (type(impulse_source_sha256) is not str or not re.fullmatch('[0-9a-f]{64}',impulse_source_sha256)):
+            raise ContractError('social impulse source identity')
+        self.impulse_source_sha256=impulse_source_sha256
         self._cooperation=cooperation;self.db=cooperation.db;self.width=width;self.credit_policy=credit_policy
         cores=tuple(cores)
         if not 1<=len(cores)<=32:raise ContractError('social population bounds')
@@ -122,6 +125,7 @@ class SocialPopulation:
         self.spec={'contract':CONTRACT,'width':width,'output_width':self.output_width,'cores':self.identities}
         # Preserve default v1 session identity and historical receipts.
         if credit_policy!='leave-one-out-v1':self.spec['credit_policy']=credit_policy
+        if impulse_source_sha256 is not None:self.spec['impulse_source_sha256']=impulse_source_sha256
 
     def _bind(self,session):
         spec=json.dumps(self.spec,sort_keys=True,separators=(',',':'));sha=_hash(self.spec)
@@ -156,7 +160,7 @@ class SocialPopulation:
         # transaction: __init__ performs idempotent SQLite schema setup.
         # Reuse the same store wrapper, without executing any core.
         grown=SocialPopulation(self._cooperation,[*self.cores.values(),*new_cores],
-                               width=self.width,credit_policy=self.credit_policy)
+                               width=self.width,credit_policy=self.credit_policy,impulse_source_sha256=self.impulse_source_sha256)
         self.db.execute('BEGIN IMMEDIATE')
         try:
             chain=social_revisions.history(self.db,session)
