@@ -1,0 +1,69 @@
+{
+  "status": "COMPLETED",
+  "elapsed_seconds": 26.890280246000003,
+  "admissions": {
+    "sent": true,
+    "form": true
+  },
+  "training": {
+    "cases": 16,
+    "passed": 16,
+    "core_calls": 32,
+    "self_activations": 0,
+    "shots": 32,
+    "invitations": 0,
+    "recruited": 0
+  },
+  "arms": {
+    "none": {
+      "cases": 8,
+      "passed": 0,
+      "core_calls": 0,
+      "self_activations": 0,
+      "shots": 0,
+      "invitations": 0,
+      "recruited": 0
+    },
+    "legacy-one": {
+      "cases": 8,
+      "passed": 0,
+      "core_calls": 8,
+      "self_activations": 0,
+      "shots": 8,
+      "invitations": 0,
+      "recruited": 0
+    },
+    "recursive-one": {
+      "cases": 8,
+      "passed": 8,
+      "core_calls": 16,
+      "self_activations": 0,
+      "shots": 8,
+      "invitations": 8,
+      "recruited": 8
+    },
+    "recursive-no-recall": {
+      "cases": 8,
+      "passed": 0,
+      "core_calls": 8,
+      "self_activations": 0,
+      "shots": 8,
+      "invitations": 0,
+      "recruited": 0
+    },
+    "two-shots": {
+      "cases": 8,
+      "passed": 8,
+      "core_calls": 16,
+      "self_activations": 0,
+      "shots": 16,
+      "invitations": 0,
+      "recruited": 0
+    }
+  },
+  "ci": {
+    "run": 46187334041,
+    "job": 141110065744,
+    "commit": "89893104e0c37b6910712a06b01cc08003b20243"
+  }
+}

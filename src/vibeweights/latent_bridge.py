@@ -245,11 +245,17 @@ class LatentBridge:
         if any(t[k].shape!=shape or t[k].dtype!=torch.float32 or not torch.isfinite(t[k]).all() for k,shape in shapes.items()):
             raise ContractError('latent bridge tensor contract')
         if sum(v.numel() for v in t.values())!=m['parameters']:raise ContractError('latent bridge parameter count')
-        self.tensors=t;self.manifest=m
+        self.tensors=t;self.manifest=m;self.manifest_sha256=env['sha256']
         self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(t.items())})
+
+    def assert_live(self):
+        if (_hash(self.manifest)!=self.manifest_sha256 or self.manifest['binding']!=self.binding
+            or self.manifest.get('representation','raw-v1')!=self.representation):
+            raise ContractError('latent bridge manifest changed')
+        if _hash({k:v.tolist() for k,v in sorted(self.tensors.items())})!=self._tensor_sha:
+            raise ContractError('latent bridge tensors changed')
 
     @torch.inference_mode()
     def forward(self,hidden):
-        if _hash({k:v.tolist() for k,v in sorted(self.tensors.items())})!=self._tensor_sha:
-            raise ContractError('latent bridge tensors changed')
+        self.assert_live()
         return apply_bridge(hidden,self.tensors,representation=self.representation)
