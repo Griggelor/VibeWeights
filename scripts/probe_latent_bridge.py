@@ -52,11 +52,29 @@ HOLDOUT=[
 ]
 
 
+# New evaluation only; previous holdout is excluded, never trained on.
+CONDITIONED_HOLDOUT=[
+ 'The capital of Portugal is',
+ 'A hexagon has six sides.',
+ 'The clouds gathered above the valley.',
+ 'def cube(n): return n * n * n',
+ 'The next prime after thirteen is',
+ 'He hung his coat beside the entrance.',
+ 'Translate good morning into French:',
+ 'Ice melts when it gets warmer.',
+ 'Six multiplied by nine equals',
+ 'The ferry crossed the harbor.',
+ 'A piano produces sound when',
+ 'The chemical symbol for nitrogen is',
+]
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--device',default='cpu')
+    p.add_argument('--conditioned',action='store_true')
     args=p.parse_args()
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
@@ -69,14 +87,17 @@ def main():
     root=args.output.resolve();root.mkdir(parents=True,exist_ok=False)
     extract(snapshot,root/'fragments',model_id=MODEL_ID,revision=REVISION,origin='PRETRAINED',scales=[6,8,16])
     store=FragmentStore(root/'fragments',device=args.device,max_tokens=64)
-    training,held=cases(TRAIN),cases(HOLDOUT)
-    report={'source':store.manifest['source'],'training_texts':TRAIN,'holdout_texts':HOLDOUT,
+    evaluation=CONDITIONED_HOLDOUT if args.conditioned else HOLDOUT
+    training,held=cases(TRAIN),cases(evaluation)
+    if args.conditioned and set(held)&set(cases(TRAIN+HOLDOUT)):raise RuntimeError('new holdout overlap')
+    report={'source':store.manifest['source'],'training_texts':TRAIN,'holdout_texts':evaluation,
             'training_tokens':training,'holdout_tokens':held,'device':str(store.device),'bridges':{},
             'scope':'same source same width, fixed original block boundaries; not heterogeneous model assimilation'}
     # Fixed before running: one-block and two-block gaps, same rank and data.
-    for source,target in ((6,7),(6,8)):
-        key=f'{source}-to-{target}';out=root/key
-        m=fit_bridge_experiment(store,source,target,training,held,output=out,rank=32)
+    settings=[('raw-v1',32)] if not args.conditioned else [('raw-v1',32),('token-rms-v2',32),('causal-rms-v2',21)]
+    for (source,target),(representation,rank) in [(g,m) for g in ((6,7),(6,8)) for m in settings]:
+        key=f'{source}-to-{target}'+(f'-{representation}' if args.conditioned else '');out=root/key
+        m=fit_bridge_experiment(store,source,target,training,held,output=out,rank=rank,representation=representation)
         row={'manifest':m,'reload_checked':False}
         if m['report']['admitted']:
             bridge=LatentBridge(store,source,target,out)
