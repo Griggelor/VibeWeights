@@ -10,6 +10,7 @@ from vibeweights.fragment_adapters import FrozenPrefix,FragmentCompetence,fit_ex
 from vibeweights.fragment_social_ports import FragmentPortCore,OfflineMemo
 from vibeweights.social_learning import SocialPopulation,SocialFragmentCore
 from vibeweights.usage_adapters import collect_usage
+from vibeweights.local_learning import _window,_select
 from vibeweights.inner_span_task import InnerSpan,fit_inner_experiment,InnerSpanCompetence
 from probe_real_fragment_social import ARMS,Distractor,train,run,SENT_USAGE,FORM_USAGE
 from probe_social_credit import NEW_SENT,NEW_FORM
@@ -37,10 +38,32 @@ HELD=[
 ]
 
 
+# New independent evaluation inputs, never used in dev42 or in training.
+BROAD_HELD=[
+ ('The conference was exceptionally well organized.',1),
+ ('The carpenter did an excellent job.',1),
+ ('We loved the peaceful little island.',1),
+ ('The museum tour was genuinely fascinating.',1),
+ ('The new blanket feels wonderfully soft.',1),
+ ('The neighbors greeted us with warmth.',1),
+ ('The recipe turned out deliciously.',1),
+ ('The final chapter was deeply moving.',1),
+ ('The conference was a chaotic waste of time.',0),
+ ('The carpenter left a dangerous mess.',0),
+ ('We regretted visiting the overcrowded island.',0),
+ ('The museum tour was painfully tedious.',0),
+ ('The blanket was scratchy and unpleasant.',0),
+ ('The neighbors treated us with contempt.',0),
+ ('The recipe tasted absolutely awful.',0),
+ ('The final chapter was a crushing disappointment.',0),
+]
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--broader-history',action='store_true')
     args=p.parse_args()
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
@@ -54,8 +77,10 @@ def main():
     extract(snapshot,root/'fragments',model_id=MODEL_ID,revision=REVISION,origin='PRETRAINED',scales=[6,8,16])
     store=FragmentStore(root/'fragments',device='cpu',max_tokens=63)
     usage=[cases(SENT_USAGE+NEW_SENT),cases(FORM_USAGE+NEW_FORM)]
-    held=cases(HELD)
+    evaluation=BROAD_HELD if args.broader_history else HELD
+    held=cases(evaluation)
     older=cases(SENT_USAGE+NEW_SENT+USAGE_HOLDOUT+FINAL_SENT+GROWTH_SENT+COORD_SENT+DEFERENCE_SENT+SHOT_SENT)
+    if args.broader_history:older+=cases(HELD)
     cores=[];parents={};trainsets=[]
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
         t,a=cases(train_text),cases(admission_text);trainsets.append(t)
@@ -67,7 +92,7 @@ def main():
         if spec['report']['admitted']:
             cores.append(FragmentPortCore(SocialFragmentCore(f'e{i}',FragmentCompetence(enc,root/name)),
                 port=i,scale=(1.,.25)[i]))
-    report={'source':store.manifest['source'],'parents':parents,'holdout_texts':HELD,
+    report={'source':store.manifest['source'],'parents':parents,'holdout_texts':evaluation,
             'arms':{},'status':'PARENT_ADMISSION_FAILED',
             'scope':'same-source non-prefix input/output task adaptation from verified releases; host-selected task and span'}
     if len(cores)==2:
@@ -88,18 +113,32 @@ def main():
                 training,proof=collect_usage(db,'source',ids,port=0,oracle_id='two-port-utility-v1')
                 report['evidence']=proof
                 source=FrozenPrefix(store,4)
+                plans=[('',proof,3)]
+                if args.broader_history:
+                    eligible,coverage=_window(db,'source','two-port-utility-v1',1024)
+                    expanded,distinct=_select(eligible,0,64)
+                    all_train,all_proof=collect_usage(db,'source',expanded,port=0,oracle_id='two-port-utility-v1')
+                    if not set(x for x,_ in training)<=set(x for x,_ in all_train):
+                        raise RuntimeError('expanded evidence lost original inputs')
+                    if len(all_train)<=len(training):raise RuntimeError('expanded evidence not larger')
+                    report['expanded_evidence']={'proof':all_proof,'coverage':{**coverage,**distinct},
+                        'cases':len(all_train),'tokens':sum(len(x) for x,_ in all_train)}
+                    # Same optimizer epochs, initialization and holdout, varying
+                    # only actual distinct history coverage (more cases => more steps).
+                    plans=[('recent-',proof,2),('expanded-',all_proof,2)]
                 for mode in ('pretrained','random','bypass'):
                     core=InnerSpan(source,8,14,mode=mode)
-                    for adapt in ((False,True) if mode=='pretrained' else (True,)):
-                        name=mode+('-learned-input' if adapt else '-fixed-input')
-                        out=root/name
-                        spec=fit_inner_experiment(core,db,proof,held,holdout_oracle='inner-task-final-v1',
-                            output=out,rank=16,epochs=3,adapt_input=adapt)
-                        row={'manifest':spec,'reloaded_passed':None}
-                        if spec['report']['admitted']:
-                            e=InnerSpanCompetence(core,out,evidence_store=db)
-                            row['reloaded_passed']=sum(e.predict(x)==y for x,y in held);del e
-                        report['arms'][name]=row
+                    for prefix,source_proof,epochs in plans:
+                        for adapt in ((False,True) if mode=='pretrained' else (True,)):
+                            name=prefix+mode+('-learned-input' if adapt else '-fixed-input')
+                            out=root/name
+                            spec=fit_inner_experiment(core,db,source_proof,held,holdout_oracle='inner-task-broad-v1' if args.broader_history else 'inner-task-final-v1',
+                                output=out,rank=16,epochs=epochs,adapt_input=adapt)
+                            row={'manifest':spec,'reloaded_passed':None}
+                            if spec['report']['admitted']:
+                                e=InnerSpanCompetence(core,out,evidence_store=db)
+                                row['reloaded_passed']=sum(e.predict(x)==y for x,y in held);del e
+                            report['arms'][name]=row
                     del core;gc.collect()
                 report['status']='COMPLETED'
         finally:db.close()
@@ -107,6 +146,7 @@ def main():
     _write(root/'report.json',report)
     summary={'status':report['status'],'elapsed_seconds':report['elapsed_seconds'],
         'verified_usage':len(report.get('verified_usage',[])),'rejected_usage':len(report.get('rejected_usage',[])),
+        'expanded_cases':report.get('expanded_evidence',{}).get('cases'),
         'arms':{name:{'training':v['manifest']['report']['training']['passed'],
                       'holdout':v['manifest']['report']['holdout']['passed'],
                       'admitted':v['manifest']['report']['admitted'],'reloaded_passed':v['reloaded_passed'],
