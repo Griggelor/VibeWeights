@@ -325,3 +325,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 - dev43 CI46188990916 job141115239200: 31 recent/47 expanded. Recent learned real16/16 admitted/reloaded16/16; fixed16/16 control, random10/16, bypass13/16. Expanded learned14/16, fixed16/16 control, random/bypass14/16. No learnable input advantage over fixed demonstrated; more history not automatically better. [Evidence](../evidence/v08-broader-inner-span-ci.json). 101.488s CPU. dev46 preserves original dev44 expanded-only experiment; adds explicit all-admitted follow-up and separate new social holdout, no gate/fit changes. [Contract](ALL_ADMITTED_INNER_GROWTH.md). CI pending.
 
 - dev45 initial real CI46189304764 failed source preconditions (missing LICENSE in older receiver revision). Pinned corrected upstream license creation revision c1899de289a04d12100db370d81485cdf75e47ca, merged exact parent fix 2cb95d497f058e9cf92ff78dcd1427823452a0af. No gate relaxation or model result from first run.
+
+### dev47 – local inner-span experience-plan selection
+
+- 78f6a274a568edb18b1ba275b11775ad3efbacdc: receipt-only calibration for both ports, recent32/expanded64 nested plans, same 4/class calibration, actual input/output fit, local accuracy/size decision, explicit abstention, immutable request proof and strict independent final execution. Calibration artifacts never admitted. Tiny and real experiment fresh16 cases each port. [Contract](INNER_LOCAL_EXPERIENCE_SELECTION.md). CI/results pending; no universal autonomous semantic learning or hardware claim.
