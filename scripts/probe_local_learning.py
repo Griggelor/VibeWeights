@@ -83,7 +83,7 @@ DEFERENCE_SENT=[('The mechanic did a superb job.',1),('The meal was utterly ined
 DEFERENCE_FORM=[('Who borrowed the red umbrella?',1),('I borrowed the red umbrella.',0),
  ('Where did you leave the receipt?',1),('I left the receipt on the counter.',0),
  ('Is the garden gate still open?',1),('The garden gate is still open.',0),
- ('When does the library close?',1),('The library closes at six.',0)]
+ ('When will the bakery reopen?',1),('The bakery reopens at dawn.',0)]
 
 
 def growth_trial(db,cores,added,usage,held,*,proposal_policy='additive-v1'):
