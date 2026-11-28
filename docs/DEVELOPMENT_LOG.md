@@ -329,3 +329,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev47 – local inner-span experience-plan selection
 
 - 78f6a274a568edb18b1ba275b11775ad3efbacdc: receipt-only calibration for both ports, recent32/expanded64 nested plans, same 4/class calibration, actual input/output fit, local accuracy/size decision, explicit abstention, immutable request proof and strict independent final execution. Calibration artifacts never admitted. Tiny and real experiment fresh16 cases each port. [Contract](INNER_LOCAL_EXPERIENCE_SELECTION.md). CI/results pending; no universal autonomous semantic learning or hardware claim.
+
+### dev48 – globaler latenter Impuls
+
+- f3ee7ae45d4b1aaa8de6d4c275880929ea8fde74: unsupervised native instruction features, train-only PCA rank16 + fixed constant, unit17-vector, immutable source/manifest and session binding. Same local heads and history, no ideal assignments. Real comparison onehot/latent/constant, 3 seeds ×600 episodes, fresh 12 instructions and8 task pairs per goal, recall ablation. Tiny integrity/restart/growth test. [Contract](LATENT_GLOBAL_IMPULSE.md). CI/results pending; structured oracle/payload, offline encoder cost excluded, no universal or GPU claim.
