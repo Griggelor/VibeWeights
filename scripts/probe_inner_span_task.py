@@ -76,7 +76,7 @@ GROWTH_INNER_FORM=[
 
 
 RECEIVER_MODEL='Qwen/Qwen3-0.6B'
-RECEIVER_REVISION='167b8104f88905a951069f5f95f9776908da5f68'
+RECEIVER_REVISION='c1899de289a04d12100db370d81485cdf75e47ca'
 CROSS_HELD=[
  ('The orchestra delivered a splendid concert.',1),
  ('The hiking guide was knowledgeable and patient.',1),
