@@ -307,3 +307,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 
 - dev41 CI46187836360 job141111639062 all nine native packet comparisons bit-exact (error0), 5/4/2 hops,50.515s CPU, all six workflows green; merged main8586d3b9dd59092971e48004bf764e946881930b. [Evidence](../evidence/v08-latent-transport-ci.json).
 - dev42 codebf4ce549107e38f0b549eebacd605103f8d29d2e, CI46188188000 job141112732376: 31/32 verified sources, all arms31/31 train; learned real15/16, fixed14/16, random11/16, bypass13/16 held; no admission,93 steps,60.247s CPU. All three code workflows green. [Evidence](../evidence/v08-inner-span-task-ci.json). No gate relaxation. Next larger distinct source coverage and integration path for admitted inner spans; separate cross-checkpoint reference.
+
+### dev43 – broader inner-span experience
+
+- dev42 negative evidence preserved 86955c2da00be8fec97c3c3804e1bfdee2e6bee6. Compare recent verified vs bounded full distinct history, strict superset check, same core/rank/2 epochs, fresh16 independent inputs, eight arms, unchanged acceptance. More data => more optimizer steps, no equal compute claim. [Contract](BROADER_INNER_SPAN_EXPERIENCE.md). CI/results pending.
