@@ -1,6 +1,6 @@
 # dev33 candidate — additive social population growth
 
-Implementation, CI pending. dev32 real usage-based local request: 16/16 form readout accepted and reloaded; 15/16 sentiment failed. The form embedding-only control also reached 16/16. [Measured evidence](../evidence/v08-local-learning-ci.json).
+Technical CI passed; additive admission passed, post-exploration retention failed. dev32 real usage-based local request: 16/16 form readout accepted and reloaded; 15/16 sentiment failed. The form embedding-only control also reached 16/16. [Measured evidence](../evidence/v08-local-learning-ci.json).
 
 ## Append-only population
 
@@ -13,3 +13,7 @@ Historical episode replay recomputes the original spec hash from its historical 
 Two base tests: additive growth, neutral new heads, unchanged historic head rows and replay, retained learned invitation, new reference competence acquired after shots, restart, rejection of stale/replacement/unbound growth and truncated revision history. One tiny real-architecture test: usage-derived admitted readout joins same session, source proofs remain valid, mixed historical/new evidence, invalidation rejects new core execution, redundant simultaneous contribution must not be released as verified.
 
 Real `probe_local_learning.py --growth`: repeat dev32 admission without loosening gate; add all admitted pretrained usage readouts to same session, with exact existing source DB and fresh neutral heads. Measure 24 new structured tasks before growth, immediately after neutral admission, and after 64 exploratory training episodes on previously observed inputs (two goals, 32 pairs). Check historical head rows unchanged at admission, source proofs before and after. Use the same evaluation inputs across comparison checkpoints, no training on them; report actual results, failures, new calls, invitations. If no candidate admitted, explicit no growth. Repeated readout capability may interfere in additive group outputs; this trial intentionally measures that instead of hiding it. Independent strict verifier prevents an invalid release, but no guarantee of successful redundant cooperation. Next: alternative proposals/competition with local decisions, causal credit under redundancy, full semantic ABI, live admission and independent hardware tests.
+
+## Actual result
+
+[CI 46179114418](https://github.com/Griggelor/VibeWeights/actions/runs/46179114418), job 141084427102: `new-p1` admitted, old head rows unchanged, 24/24 before and immediately after admission; 0/64 exploratory episodes (26 calls to new expert), 16/24 post-training (8 calls to new expert). No incorrect releases. All eight workflows green on code head. Actual elapsed 61.981 s CPU. [Log summary](../evidence/v08-social-growth-ci.json). Growth mechanism works; learning with redundant additive outputs does not. Next: identical-proposal coordination and isolated conflicting shots, explicit abstention for unresolved conflicts. No global specialist ranking, no oracle-driven proposal selection.
