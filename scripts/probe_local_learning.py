@@ -86,7 +86,7 @@ DEFERENCE_FORM=[('Who borrowed the red umbrella?',1),('I borrowed the red umbrel
  ('When will the bakery reopen?',1),('The bakery reopens at dawn.',0)]
 
 
-def growth_trial(db,cores,added,usage,held,*,proposal_policy='additive-v1'):
+def growth_trial(db,cores,added,usage,held,*,proposal_policy='additive-v1',exploration_goals=(1,2)):
     from vibeweights.social_revisions import history
     from vibeweights.usage_adapters import validate_usage
     p=SocialPopulation(db,[*[OfflineMemo(c) for c in cores],Distractor()],width=3,
@@ -111,7 +111,8 @@ def growth_trial(db,cores,added,usage,held,*,proposal_policy='additive-v1'):
                 'rows':rows}
     before=assess(p,'growth-before',held)
     rows=db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()
-    old_proofs=[c._core._expert.m['usage_evidence'] for c in added]
+    from vibeweights.inner_span_social import InnerSpanPortCore
+    old_proofs=[(c._expert if isinstance(c,InnerSpanPortCore) else c._core._expert).m['usage_evidence'] for c in added]
     old=history(db.db,'source')[-1][1]
     grown=p.extend('source',added,expected_sha=old)
     assert rows==db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()
@@ -119,7 +120,7 @@ def growth_trial(db,cores,added,usage,held,*,proposal_policy='additive-v1'):
     after=assess(grown,'growth-neutral',held,policy=proposal_policy)
     # Explore redundant readouts on already observed data. Preserve any
     # interference as a negative result, never lower the verification gate.
-    exploration=assess(grown,'growth-shots',usage,shots=1,learn=True,goals=(1,2),policy=proposal_policy)
+    exploration=assess(grown,'growth-shots',usage,shots=1,learn=True,goals=exploration_goals,policy=proposal_policy)
     result=assess(grown,'growth-after-shots',held,policy=proposal_policy)
     assert all(validate_usage(db,proof) for proof in old_proofs)
     return {'genesis_sha':old,'revision_sha':history(db.db,'source')[-1][1],

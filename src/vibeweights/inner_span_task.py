@@ -157,7 +157,7 @@ def fit_inner_experiment(core,cooperation,proof,holdout,*,holdout_oracle,output,
 
 
 class InnerSpanCompetence:
-    """Strictly admitted usage-derived readout, not yet a social population core."""
+    """Strictly admitted usage-derived readout with live evidence guard."""
     def __init__(self,core,root,*,evidence_store):
         if not isinstance(core,InnerSpan):raise ContractError('inner adapter core')
         root=Path(root);env=json.loads((root/'manifest.json').read_text(encoding='utf-8'));m=env['manifest']
@@ -178,7 +178,9 @@ class InnerSpanCompetence:
         self.assert_live()
 
     def assert_live(self):
-        if _hash(self.m)!=self._sha or _hash({k:v.tolist() for k,v in sorted(self.t.items())})!=self._tensor_sha:
+        if (_hash(self.m)!=self._sha or self.core.ref!=self.m['core']
+            or _hash(self.core.store.manifest)!=self.core.source.ref['store_sha256']
+            or _hash({k:v.tolist() for k,v in sorted(self.t.items())})!=self._tensor_sha):
             raise ContractError('inner adapter changed')
         if _hash(validate_usage(self.store,self.m['usage_evidence']))!=self.m['report']['training_sha256']:
             raise ContractError('inner adapter evidence integrity')

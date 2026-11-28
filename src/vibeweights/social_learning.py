@@ -142,6 +142,7 @@ class SocialPopulation:
         removal or global routing, and no new expert inherits old heads.
         """
         from .fragment_social_ports import FragmentPortCore
+        from .inner_span_social import InnerSpanPortCore
         identifier(session)
         if type(allow_reference) is not bool:raise ContractError('social growth reference flag')
         if self.db.in_transaction:raise ContractError('social growth requires idle store')
@@ -170,6 +171,8 @@ class SocialPopulation:
                         or expert.m['report'].get('admitted') is not True):
                         raise ContractError('social growth requires admitted usage readout')
                     core.assert_live()
+                elif isinstance(core,InnerSpanPortCore):
+                    core.assert_admission(self._cooperation)
                 elif not (allow_reference and isinstance(core,AffineSocialCore)):
                     raise ContractError('social growth requires admitted usage readout')
                 if self.db.execute('SELECT 1 FROM social_heads_v1 WHERE session=? AND (owner=? OR peer=?) LIMIT 1',
