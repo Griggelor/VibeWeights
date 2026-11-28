@@ -231,6 +231,19 @@ class DecoderSpan:
 
     @torch.inference_mode()
     def forward(self,hidden):
+        return self._execute(hidden)
+
+    def forward_grad(self,hidden):
+        """Training-only input gradient through a frozen, evaluation-mode span."""
+        if (not isinstance(hidden,torch.Tensor) or not hidden.requires_grad
+            or not torch.is_grad_enabled() or torch.is_inference_mode_enabled()
+            or any(layer.training or any(p.requires_grad or p.is_inference() for p in layer.parameters())
+                   for layer in self.layers)
+            or self.rotary.training or any(p.requires_grad or p.is_inference() for p in self.rotary.parameters())):
+            raise ContractError('fragment frozen gradient boundary')
+        return self._execute(hidden)
+
+    def _execute(self,hidden):
         if (not isinstance(hidden,torch.Tensor) or hidden.ndim!=3 or not 1<=hidden.shape[0]<=4 or
             not 1<=hidden.shape[1]<=min(self.max_tokens,self.config.max_position_embeddings) or
             hidden.shape[2]!=self.config.hidden_size or hidden.dtype!=torch.float32 or hidden.device!=self.device or

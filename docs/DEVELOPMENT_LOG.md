@@ -284,3 +284,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev39 – Shots können eigene rekursive Koalitionen auslösen
 
 - c5a13d79e0726279e48a798bb7f9cb417b385c4e: opt-in shot_recall, gemeinsame Member/Invite-Budgets, lokale Rekrutierung durch Shot und Nachfolger, explorative Provenienz, keine erneute Einladung bereits zurückgetretener Peers außer direktem Shot. Default unverändert. Drei-Core-Kettentest, Konfliktprobe und realer Qwen3 2-Core-Versuch mit niedriger Einzelaktivierung, Vergleich 0/1/1+recall/recall off/2 shots, 8 frische Paare nach Restart. [Contract](SHOT_COALITION_RECALL.md). CI/results pending; deliberate structured reference, not universal ABI.
+
+### dev40 – Empfängerorientiertes latentes Adaptertraining
+
+- 714fb1071429c2c2e7b29978baadb4ce6769149d: eigener gradient-enabled frozen DecoderSpan-Eingang, Inferenzpfad unverändert; RMS-Ridge-Initialisierung, train-only Fehler am tatsächlichen eingefrorenen Suffix/Logit-Head plus kleiner Gap-Residualterm, fixed 72 AdamW steps, original weights frozen. dev38 RMS improvement insufficient; gap6→8 chosen from observed result, new 12 holdouts, same 24 training inputs, identity/initial/refined control same instance/parameters. Two tiny tests and real CI. [Contract](RECEIVER_AWARE_LATENT_BRIDGE.md). Gate unchanged, reference gap supervision still required, no cross-model/general latent ABI or GPU acceptance. Actual measurements pending.
