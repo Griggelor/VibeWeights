@@ -75,13 +75,37 @@ GROWTH_INNER_FORM=[
  ('Will the baker deliver the rolls?',1),('The baker delivers rolls in the morning.',0)]
 
 
+RECEIVER_MODEL='Qwen/Qwen3-0.6B'
+RECEIVER_REVISION='c1899de289a04d12100db370d81485cdf75e47ca'
+CROSS_HELD=[
+ ('The orchestra delivered a splendid concert.',1),
+ ('The hiking guide was knowledgeable and patient.',1),
+ ('We were thrilled with the finished kitchen.',1),
+ ('The bakery smelled wonderfully of fresh bread.',1),
+ ('Her thoughtful letter lifted my spirits.',1),
+ ('The swimming pool was pristine and inviting.',1),
+ ('The engineer solved the problem brilliantly.',1),
+ ('The children were delighted by the surprise.',1),
+ ('The orchestra sounded awful throughout.',0),
+ ('The hiking guide was impatient and reckless.',0),
+ ('We were disgusted with the unfinished kitchen.',0),
+ ('The bakery smelled of rotten food.',0),
+ ('Her cruel letter upset me deeply.',0),
+ ('The swimming pool was dirty and neglected.',0),
+ ('The engineer made the problem much worse.',0),
+ ('The children were miserable after the surprise.',0),
+]
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--broader-history',action='store_true')
     p.add_argument('--social-growth',action='store_true')
+    p.add_argument('--cross-checkpoint',action='store_true')
     args=p.parse_args()
+    if args.cross_checkpoint and (not args.broader_history or args.social_growth):p.error('cross-checkpoint requires broader history without growth')
     if args.social_growth and not args.broader_history:p.error('growth requires broader history comparison')
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
@@ -95,10 +119,11 @@ def main():
     extract(snapshot,root/'fragments',model_id=MODEL_ID,revision=REVISION,origin='PRETRAINED',scales=[6,8,16])
     store=FragmentStore(root/'fragments',device='cpu',max_tokens=63)
     usage=[cases(SENT_USAGE+NEW_SENT),cases(FORM_USAGE+NEW_FORM)]
-    evaluation=BROAD_HELD if args.broader_history else HELD
+    evaluation=CROSS_HELD if args.cross_checkpoint else BROAD_HELD if args.broader_history else HELD
     held=cases(evaluation)
     older=cases(SENT_USAGE+NEW_SENT+USAGE_HOLDOUT+FINAL_SENT+GROWTH_SENT+COORD_SENT+DEFERENCE_SENT+SHOT_SENT)
     if args.broader_history:older+=cases(HELD)
+    if args.cross_checkpoint:older+=cases(BROAD_HELD+GROWTH_INNER_SENT)
     growth_held=[cases(GROWTH_INNER_SENT),cases(GROWTH_INNER_FORM)]
     cores=[];parents={};trainsets=[]
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
@@ -151,13 +176,26 @@ def main():
                     # only actual distinct history coverage (more cases => more steps).
                     plans=[('recent-',proof,2),('expanded-',all_proof,2)]
                 added=[]
-                for mode in ('pretrained','random','bypass'):
-                    core=InnerSpan(source,8,14,mode=mode)
+                receivers=[('',store)]
+                if args.cross_checkpoint:
+                    target_snapshot=Path(snapshot_download(repo_id=RECEIVER_MODEL,revision=RECEIVER_REVISION,
+                        allow_patterns=['config.json','model.safetensors','LICENSE']))
+                    extract(target_snapshot,root/'receiver-fragments',model_id=RECEIVER_MODEL,revision=RECEIVER_REVISION,
+                            origin='PRETRAINED',scales=[6,8,16])
+                    receiver=FragmentStore(root/'receiver-fragments',device='cpu',max_tokens=63)
+                    if (receiver.manifest['source']['weights_sha256']==store.manifest['source']['weights_sha256']
+                        or [v['sha256'] for v in receiver.manifest['blocks'][8:14]]==[v['sha256'] for v in store.manifest['blocks'][8:14]]):
+                        raise RuntimeError('receiver checkpoint not distinct')
+                    report['receiver_source']=receiver.manifest['source']
+                    receivers=[('base-',store),('instruct-',receiver)]
+                    plans=[('expanded-',all_proof,2)]
+                for receiver_prefix,receiver_store,mode in [(n,s,m) for n,s in receivers for m in ('pretrained','random','bypass')]:
+                    core=InnerSpan(source,8,14,mode=mode,receiver_store=receiver_store)
                     for prefix,source_proof,epochs in plans:
                         for adapt in ((False,True) if mode=='pretrained' else (True,)):
-                            name=prefix+mode+('-learned-input' if adapt else '-fixed-input')
+                            name=receiver_prefix+prefix+mode+('-learned-input' if adapt else '-fixed-input')
                             out=root/name
-                            spec=fit_inner_experiment(core,db,source_proof,held,holdout_oracle='inner-task-broad-v1' if args.broader_history else 'inner-task-final-v1',
+                            spec=fit_inner_experiment(core,db,source_proof,held,holdout_oracle='inner-task-cross-v1' if args.cross_checkpoint else 'inner-task-broad-v1' if args.broader_history else 'inner-task-final-v1',
                                 output=out,rank=16,epochs=epochs,adapt_input=adapt)
                             row={'manifest':spec,'reloaded_passed':None}
                             if spec['report']['admitted']:
@@ -184,6 +222,9 @@ def main():
                       'input_update_norm':v['manifest']['report']['input_update_norm'],
                       'steps':v['manifest']['report']['steps']}
                 for name,v in report['arms'].items()}}
+    if args.cross_checkpoint:
+        summary['receiver_source']=report.get('receiver_source')
+        summary['source_weights_sha256']=report['source']['weights_sha256']
     if args.social_growth:
         summary['growth']={k:({j:v[j] for j in ('cases','passed','new_calls','new_evaluations','total_core_calls','unresolved','saved_calls')} if isinstance(v,dict) and 'rows' in v else v) for k,v in report.get('growth',{'status':'NO_GROWTH'}).items()}
     print(json.dumps(summary,indent=2));return 0

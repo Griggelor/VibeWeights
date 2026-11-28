@@ -15,7 +15,7 @@ from .environment import identifier
 from .factory import digest
 from .qwen3_fragments import FragmentStore,DecoderSpan,_hf,_hash,_write
 from .fragment_adapters import FrozenPrefix,pool_latent,_cases,_fit,_evaluate,condition_training,fold_conditioning
-from .latent_bridge import apply_bridge
+from .latent_bridge import apply_bridge,bridge_features
 from .usage_adapters import validate_usage
 
 CONTRACT='inner-span-task-v1'
@@ -23,13 +23,22 @@ REPRESENTATION='token-rms-v2'
 
 
 class InnerSpan:
-    def __init__(self,source,start,stop,*,mode='pretrained'):
-        if (not isinstance(source,FrozenPrefix) or source.mode!='pretrained'
-            or type(start) is not int or type(stop) is not int
-            or not source.stop<start<stop<=source.store.config.num_hidden_layers
+    def __init__(self,source,start,stop,*,mode='pretrained',receiver_store=None):
+        if not isinstance(source,FrozenPrefix) or source.mode!='pretrained':
+            raise ContractError('inner span source contract')
+        store=source.store if receiver_store is None else receiver_store
+        if not isinstance(store,FragmentStore) or store.device!=source.store.device:
+            raise ContractError('inner span receiver store/device')
+        cross=_hash(store.manifest)!=_hash(source.store.manifest)
+        if (type(start) is not int or type(stop) is not int
+            or not 0<=start<stop<=store.config.num_hidden_layers
+            or (not cross and not source.stop<start)
             or mode not in ('pretrained','random','bypass')):
             raise ContractError('inner span contract')
-        self.source=source;self.store=source.store;self.mode=mode;self.span=None
+        self.source=source;self.store=store;self.mode=mode;self.span=None
+        self.source_width=source.store.config.hidden_size
+        self.target_width=store.config.hidden_size
+        self.source_sha=_hash(source.store.manifest);self.receiver_sha=_hash(store.manifest)
         if mode=='pretrained':self.span=self.store.load_span(start,stop)
         elif mode=='random':
             _,_,Layer,_,_=_hf()
@@ -49,9 +58,16 @@ class InnerSpan:
                   'mode':mode,'receiver_blocks':[v['sha256'] for v in self.store.manifest['blocks'][start:stop]]
                   if mode=='pretrained' else [],'random_seed':29 if mode=='random' else None,
                   'representation':REPRESENTATION,'pooling':'token-l2-mean-v1'}
+        if cross:
+            self.ref.update(receiver_store_sha256=self.receiver_sha,source_width=self.source_width,
+                receiver_width=self.target_width,input_anchor='truncate-pad-v1' if self.source_width!=self.target_width else 'identity-v1')
         self.core_bytes=0 if self.span is None else sum(p.numel()*p.element_size() for layer in self.span.layers for p in layer.parameters())
 
-    def tokens(self,tokens):return self.source.tokens(tokens)
+    def tokens(self,tokens):
+        tokens=self.source.tokens(tokens)
+        if len(tokens)>min(self.store.max_tokens,self.store.config.max_position_embeddings):
+            raise ContractError('inner span receiver token bound')
+        return tokens
 
     def latent(self,tokens):
         tokens=self.tokens(tokens)
@@ -61,7 +77,7 @@ class InnerSpan:
         return h.clone()
 
     def features(self,h,t):
-        transformed=apply_bridge(h,{k:t[k] for k in ('left','right','bias')},representation=REPRESENTATION)
+        transformed=adapt_latent(h,{k:t[k] for k in ('left','right','bias')},target_width=self.target_width)
         if self.span is not None:
             transformed=(self.span.forward_grad(transformed) if transformed.requires_grad and torch.is_grad_enabled()
                          else self.span.forward(transformed).clone())
@@ -70,14 +86,35 @@ class InnerSpan:
     def score(self,h,t):return self.features(h,t)@t['w']+t['b']
 
 
-def _tensor_shapes(width,rank):
-    return {'left':(width,rank),'right':(rank,width),'bias':(width,),'w':(width,),'b':(1,)}
+def adapt_latent(h,t,*,target_width):
+    """Fixed dimension anchor plus learned residual, never a semantic alignment guarantee."""
+    if type(target_width) is not int or not 1<=target_width<=4096:
+        raise ContractError('inner adapter target width')
+    f=bridge_features(h,REPRESENTATION)
+    width=h.shape[-1]
+    if width==target_width:return apply_bridge(h,t,representation=REPRESENTATION)
+    if set(t)!={'left','right','bias'}:raise ContractError('inner rectangular adapter keys')
+    l,r,b=(t[k] for k in ('left','right','bias'))
+    if (l.ndim!=2 or l.shape[0]!=width or not 1<=l.shape[1]<=32
+        or r.shape!=(l.shape[1],target_width) or b.shape!=(target_width,)
+        or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in (l,r,b))):
+        raise ContractError('inner rectangular adapter shape')
+    anchor=(h[...,:target_width] if width>=target_width else
+            torch.nn.functional.pad(h,(0,target_width-width)))
+    result=anchor+(f@l.to(h.device))@r.to(h.device)+b.to(h.device)
+    if not torch.isfinite(result).all():raise ContractError('inner rectangular adapter nonfinite')
+    return result
 
 
-def _validate_tensors(t,width,rank):
-    if (type(rank) is not int or not 1<=rank<=32 or set(t)!=set(_tensor_shapes(width,rank))
+def _tensor_shapes(source_width,target_width,rank):
+    return {'left':(source_width,rank),'right':(rank,target_width),'bias':(target_width,),
+            'w':(target_width,),'b':(1,)}
+
+
+def _validate_tensors(t,source_width,target_width,rank):
+    if (type(rank) is not int or not 1<=rank<=32 or set(t)!=set(_tensor_shapes(source_width,target_width,rank))
         or any(tuple(t[k].shape)!=shape or t[k].dtype!=torch.float32 or not torch.isfinite(t[k]).all()
-               for k,shape in _tensor_shapes(width,rank).items())):
+               for k,shape in _tensor_shapes(source_width,target_width,rank).items())):
         raise ContractError('inner adapter tensor contract')
 
 
@@ -102,10 +139,10 @@ def fit_inner_experiment(core,cooperation,proof,holdout,*,holdout_oracle,output,
         raise ContractError('inner adapter training budget')
     output=Path(output).resolve()
     if output.exists():raise ContractError('inner adapter output exists')
-    width=core.store.config.hidden_size;device=core.store.device
+    sw,tw=core.source_width,core.target_width;device=core.store.device
     rng=torch.Generator().manual_seed(7)
-    t={'left':(torch.randn(width,rank,generator=rng)/width**.5).to(device),
-       'right':torch.zeros(rank,width,device=device),'bias':torch.zeros(width,device=device)}
+    t={'left':(torch.randn(sw,rank,generator=rng)/sw**.5).to(device),
+       'right':torch.zeros(rank,tw,device=device),'bias':torch.zeros(tw,device=device)}
     x=[core.latent(v) for v,_ in train];labels=[y for _,y in train]
     with torch.no_grad():
         f=torch.stack([core.features(h,t).cpu() for h in x])
@@ -126,7 +163,7 @@ def fit_inner_experiment(core,cooperation,proof,holdout,*,holdout_oracle,output,
             loss.backward();norm=torch.nn.utils.clip_grad_norm_(active,1.,error_if_nonfinite=True);opt.step()
             losses.append({'epoch':epoch,'case':i,'loss':float(loss.detach()),'grad_norm':float(norm)})
     fitted={k:v.detach().cpu().contiguous() for k,v in params.items()}
-    _validate_tensors(fitted,width,rank)
+    _validate_tensors(fitted,sw,tw,rank)
     if not adapt_input and any(not torch.equal(fitted[k],t[k].cpu()) for k in ('left','right','bias')):
         raise ContractError('inner adapter fixed input changed')
     if core.span is not None and any(p.requires_grad or p.grad is not None for layer in core.span.layers for p in layer.parameters()):
@@ -171,7 +208,7 @@ class InnerSpanCompetence:
         path=root/'adapter.safetensors'
         if path.stat().st_size!=m['artifact_bytes'] or path.stat().st_size>4*4096*66+65536 or digest(path)!=m['artifact_sha256']:
             raise ContractError('inner adapter artifact integrity')
-        t=load_file(str(path));_validate_tensors(t,core.store.config.hidden_size,m['rank'])
+        t=load_file(str(path));_validate_tensors(t,core.source_width,core.target_width,m['rank'])
         if sum(v.numel() for v in t.values())!=m['parameters']:raise ContractError('inner adapter parameter count')
         self.core=core;self.m=m;self.store=evidence_store;self.t=t
         self._sha=env['sha256'];self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(t.items())})
@@ -179,7 +216,10 @@ class InnerSpanCompetence:
 
     def assert_live(self):
         if (_hash(self.m)!=self._sha or self.core.ref!=self.m['core']
-            or _hash(self.core.store.manifest)!=self.core.source.ref['store_sha256']
+            or _hash(self.core.source.store.manifest)!=self.core.source.ref['store_sha256']
+            or _hash(self.core.store.manifest)!=self.m['core'].get('receiver_store_sha256',self.core.source.ref['store_sha256'])
+            or self.core.source_width!=self.core.source.store.config.hidden_size
+            or self.core.target_width!=self.core.store.config.hidden_size
             or _hash({k:v.tolist() for k,v in sorted(self.t.items())})!=self._tensor_sha):
             raise ContractError('inner adapter changed')
         if _hash(validate_usage(self.store,self.m['usage_evidence']))!=self.m['report']['training_sha256']:

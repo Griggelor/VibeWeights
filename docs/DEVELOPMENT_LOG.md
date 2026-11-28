@@ -315,3 +315,9 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev44 – inner-span social integration
 
 - 16dce9984b0752ce659ca3a7a81b979b1fe85934 adds InnerSpanPortCore with exact manifest/live evidence identity and explicit same-store additive growth, no metadata gate or memo bypass. Tiny actual trained admission/neutrality/redundancy/invalidation test. Real conditional expanded-candidate growth with fresh24 tasks and64 prior-usage exploratory tasks, learned deference. [Contract](INNER_SPAN_SOCIAL_ADMISSION.md). No admission if gate fails, no scaling claim. CI pending.
+
+### dev45 – cross-checkpoint and rectangular inner-span adapters
+
+- d8f5cbd172f53031b2290ba64b0edc1b26bcb04c: independent source/receiver store refs, same-width legacy identity retained, rectangular truncate/pad anchor + rank-bounded residual, both dimensions and stores bound. Real Base→Qwen3-0.6B instruct pinned checkpoint, distinct weight/block hash checks, same expanded usage, fresh16 holdouts, eight matched arms; tiny different-width real architecture gradient test plus rectangular unit. [Contract](CROSS_CHECKPOINT_INNER_SPAN.md). CI/results pending; same-family real, different-width tiny only, no generic semantic or GPU claim.
+
+- dev45 initial real CI46189304764 job141116232434 stopped at missing required source file before candidate fit (two files fetched, upstream license created in later revision). Pin receiver c1899de289a04d12100db370d81485cdf75e47ca; unchanged license and integrity gate. No model result from failed run.
