@@ -1,0 +1,50 @@
+name: Real Qwen3 experiential peer deference
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/social_deference.py'
+      - 'src/vibeweights/social_learning.py'
+      - 'scripts/probe_local_learning.py'
+      - '.github/workflows/social-deference-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: social-deference-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [exact-alternatives-v1, learned-deference-v2]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONUTF8: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]"
+          python -m pip check
+      - name: Compare verified task success and actual core calls
+        run: python scripts/probe_local_learning.py --download-pinned-qwen3 --output deference --growth --compare-coordination ${{ matrix.policy }} --efficiency-holdouts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deference-${{ matrix.policy }}
+          path: |
+            deference/report.json
+            deference/usage.sqlite
+            deference/*/manifest.json
+            deference/*/adapter.safetensors
+          if-no-files-found: warn
