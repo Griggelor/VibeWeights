@@ -320,4 +320,8 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 
 - d8f5cbd172f53031b2290ba64b0edc1b26bcb04c: independent source/receiver store refs, same-width legacy identity retained, rectangular truncate/pad anchor + rank-bounded residual, both dimensions and stores bound. Real Base→Qwen3-0.6B instruct pinned checkpoint, distinct weight/block hash checks, same expanded usage, fresh16 holdouts, eight matched arms; tiny different-width real architecture gradient test plus rectangular unit. [Contract](CROSS_CHECKPOINT_INNER_SPAN.md). CI/results pending; same-family real, different-width tiny only, no generic semantic or GPU claim.
 
-- dev45 initial real CI46189304764 job141116232434 stopped at missing required source file before candidate fit (two files fetched, upstream license created in later revision). Pin receiver c1899de289a04d12100db370d81485cdf75e47ca; unchanged license and integrity gate. No model result from failed run.
+### dev43 measured and dev46 all-admitted follow-up
+
+- dev43 CI46188990916 job141115239200: 31 recent/47 expanded. Recent learned real16/16 admitted/reloaded16/16; fixed16/16 control, random10/16, bypass13/16. Expanded learned14/16, fixed16/16 control, random/bypass14/16. No learnable input advantage over fixed demonstrated; more history not automatically better. [Evidence](../evidence/v08-broader-inner-span-ci.json). 101.488s CPU. dev46 preserves original dev44 expanded-only experiment; adds explicit all-admitted follow-up and separate new social holdout, no gate/fit changes. [Contract](ALL_ADMITTED_INNER_GROWTH.md). CI pending.
+
+- dev45 initial real CI46189304764 failed source preconditions (missing LICENSE in older receiver revision). Pinned corrected upstream license creation revision c1899de289a04d12100db370d81485cdf75e47ca, merged exact parent fix 2cb95d497f058e9cf92ff78dcd1427823452a0af. No gate relaxation or model result from first run.

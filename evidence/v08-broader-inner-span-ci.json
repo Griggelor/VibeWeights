@@ -1,0 +1,94 @@
+{
+  "status": "COMPLETED",
+  "elapsed_seconds": 101.48755266799998,
+  "verified_usage": 31,
+  "rejected_usage": 1,
+  "expanded_cases": 47,
+  "arms": {
+    "recent-pretrained-fixed-input": {
+      "training": 31,
+      "holdout": 16,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 1025,
+      "input_update_norm": 0,
+      "steps": 62
+    },
+    "recent-pretrained-learned-input": {
+      "training": 31,
+      "holdout": 16,
+      "admitted": true,
+      "reloaded_passed": 16,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.4725734557269639,
+      "steps": 62
+    },
+    "expanded-pretrained-fixed-input": {
+      "training": 47,
+      "holdout": 16,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 1025,
+      "input_update_norm": 0,
+      "steps": 94
+    },
+    "expanded-pretrained-learned-input": {
+      "training": 47,
+      "holdout": 14,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.8951851968852838,
+      "steps": 94
+    },
+    "recent-random-learned-input": {
+      "training": 29,
+      "holdout": 10,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.294607130185682,
+      "steps": 62
+    },
+    "expanded-random-learned-input": {
+      "training": 44,
+      "holdout": 14,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.6632229370470744,
+      "steps": 94
+    },
+    "recent-bypass-learned-input": {
+      "training": 31,
+      "holdout": 13,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.413322843020333,
+      "steps": 62
+    },
+    "expanded-bypass-learned-input": {
+      "training": 46,
+      "holdout": 14,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.7992862318705636,
+      "steps": 94
+    }
+  },
+  "ci": {
+    "run": 46188990916,
+    "job": 141115239200,
+    "commit": "d6324453190c1182cbf441abf571bb25e1c647fa"
+  }
+}
