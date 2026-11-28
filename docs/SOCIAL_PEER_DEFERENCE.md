@@ -1,6 +1,6 @@
 # dev35 candidate — experiential peer deference before expensive forwards
 
-Implementation, CI/results pending. dev34 restored real post-growth retention (24/24 vs 16/24 additive) but needed 48 calls, versus 32 before growth. [Measured evidence](../evidence/v08-social-coordination-ci.json).
+Matched real CPU experiment and all nine code CI workflows passed. dev34 restored real post-growth retention (24/24 vs 16/24 additive) but needed 48 calls, versus 32 before growth. [Measured evidence](../evidence/v08-social-coordination-ci.json).
 
 ## Protocol
 
@@ -11,3 +11,7 @@ Episode-local hash tickets break symmetric yielding; a peer can only yield to a 
 ## Validation
 
 Two baseline tests: repeated same input insufficient; frozen evaluation excluded; 3 distinct successful observations permit one saved forward; restart replay; re-probed disagreement invalidates deference; corrupted history aborts without receipt. Real matched CI: same dev32/33 source/admission and 64 exploration inputs as dev34, exact alternatives vs learned deference with separate fresh 24-task holdouts disjoint from all earlier inputs. Report actual core calls, yield/reprobe-adjusted saved calls, verified tasks and newly committed/evaluated expert contributions. Neither equal output evidence nor lower calls proves wall-time speedup. This experiment targets efficiency, not general semantic equivalence, arbitrary conflict negotiation, production scheduling or GPU acceptance. No threshold tuning after results.
+
+## Actual result
+
+[CI 46182269376](https://github.com/Griggelor/VibeWeights/actions/runs/46182269376), code 29a14485b91b3084a586436dc29cf6a39bd2e4c4, jobs 141094266961 exact / 141094267215 deference. Both arms admit new-p1 and pass 24/24 pre/neutral post-growth at 32 calls. Exploration exact 47/64,180 calls; deference 48/64,154 calls (26 yields,13 net avoided calls). Post-training both 24/24; exact 48 calls,16 new evaluations,10 committed; deference 32 calls,9 new evaluations/commits,16 yields and net avoided calls. 33.3% lower call count in measured post-growth evaluation, no measured loss on this small authored set. Total CPU elapsed 69.736/71.818 s, not wall-time speedup. Genesis/revision hashes differ across arms despite identical declared source/config and admission metrics; exact bitwise adapter identity across runners is not established, so causal comparison is limited to matched protocol. [Evidence](../evidence/v08-social-deference-ci.json). General latent semantics, runtime hardware and conflict negotiation remain open.
