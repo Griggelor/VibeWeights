@@ -276,3 +276,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev37 measured: latent bridge partial improvement, negative admission
 
 - Code 328d2844e8e22050992f606a42a56de345e0b3f3, CI46186707898 job141108145842, both gaps identity7/12, learned8/12, shuffled7/12. 153 train tokens,66,560 params,266,512 bytes each; learned mean logit L2 relative .3183/.3711, max .7864/.8624. Both rejected, no reload,37.010s CPU. Tiny CI green, baseline pending at recording. [Evidence](../evidence/v08-latent-bridge-ci.json). Small boundary error does not imply downstream equivalence. Next normalized and causal-context adapter features, separate fresh holdout, no weaker gate; receiver-aware learning thereafter.
+
+### dev38 – conditioned latent feature experiments
+
+- dev37 negative admission preserved 09c2b4fc3e73ab62c0c4bf49260f651f424b74f0. dev38 7e85431f42c32c5d0423bc3e7d9860b2d6b37172: token RMS and causal mean features, residual regression, no future/cross-sequence context, artifact mode binding, legacy raw default. Matched parameter counts rank32 raw/RMS vs21 causal, two gaps, fresh 12 holdouts, identity/shuffled controls. Three tiny tests, real CI. [Contract](CONDITIONED_LATENT_BRIDGE.md). Gate unchanged, no downstream feedback or heterogeneous assimilation claim. Actual results pending.
