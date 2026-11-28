@@ -319,3 +319,5 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev45 – cross-checkpoint and rectangular inner-span adapters
 
 - d8f5cbd172f53031b2290ba64b0edc1b26bcb04c: independent source/receiver store refs, same-width legacy identity retained, rectangular truncate/pad anchor + rank-bounded residual, both dimensions and stores bound. Real Base→Qwen3-0.6B instruct pinned checkpoint, distinct weight/block hash checks, same expanded usage, fresh16 holdouts, eight matched arms; tiny different-width real architecture gradient test plus rectangular unit. [Contract](CROSS_CHECKPOINT_INNER_SPAN.md). CI/results pending; same-family real, different-width tiny only, no generic semantic or GPU claim.
+
+- dev45 initial real CI46189304764 job141116232434 stopped at missing required source file before candidate fit (two files fetched, upstream license created in later revision). Pin receiver c1899de289a04d12100db370d81485cdf75e47ca; unchanged license and integrity gate. No model result from failed run.
