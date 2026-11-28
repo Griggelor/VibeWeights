@@ -40,7 +40,8 @@ def resolve(db,chain,session,impulse,committed,coordination,*,oracle_id):
         evaluated=rec.get('proposal_coordination',{}).get('evaluated',{})
         solo=rec.get('isolated_activation',{}).get('solo',{})
         for (a,b),observed in pairs.items():
-            if (a in rec['shot_ids'] or b in rec['shot_ids'] or a not in solo or b not in solo
+            if (a in rec.get('shot_recall',{}).get('exploratory_members',rec['shot_ids'])
+                or b in rec.get('shot_recall',{}).get('exploratory_members',rec['shot_ids']) or a not in solo or b not in solo
                 or old['cores'].get(a)!=current[a] or old['cores'].get(b)!=current[b]
                 or evaluated.get(a)!=committed[a] or evaluated.get(b)!=committed[b]):continue
             av,bv=solo[a]['verified'],solo[b]['verified']

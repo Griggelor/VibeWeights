@@ -209,7 +209,7 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1'):
+            proposal_policy='additive-v1',shot_recall=False):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
@@ -227,7 +227,7 @@ class SocialPopulation:
         if not 0<float(x.norm())<=1.000001:raise ContractError('social unit impulse')
         if (type(shots) is not int or not 0<=shots<=32 or type(seed) is not int or not 0<=seed<2**63 or
             type(member_budget) is not int or not 1<=member_budget<=32 or type(invite_budget) is not int or not 0<=invite_budget<=1024 or
-            any(type(v) is not bool for v in (learn,recall,all_active)) or not callable(oracle)):
+            any(type(v) is not bool for v in (learn,recall,all_active,shot_recall)) or not callable(oracle)):
             raise ContractError('social episode budget')
         if {k:c.artifact_sha256 for k,c in sorted(self.cores.items())}!=self.identities:
             raise ContractError('social core identity changed')
@@ -235,6 +235,7 @@ class SocialPopulation:
               'shots':shots,'seed':seed,'learn':learn,'recall':recall,'all_active':all_active,
               'member_budget':member_budget,'invite_budget':invite_budget}
         if proposal_policy!='additive-v1':spec['proposal_policy']=proposal_policy
+        if shot_recall:spec['shot_recall']=True
         spec_sha=_hash(spec)
         self.db.execute('BEGIN IMMEDIATE')
         try:
@@ -257,20 +258,31 @@ class SocialPopulation:
             if len(members)>member_budget:raise ContractError('social member budget')
             # Only owners already participating may invite from their own
             # learned peer heads. Recipients independently accept or abstain.
-            if recall:
+            def recruit(owners=None,blocked=()):
+                # Normal recall preserves v1 behavior. Shot recall uses only
+                # its own newly reached participants and the shared budgets.
+                exploratory=owners is not None
+                reached=set(owners or ())
                 while len(attempted)<invite_budget:
                     before=set(members)
-                    for owner in sorted(before):
+                    for owner in sorted(reached if exploratory else before):
                         candidates=self.db.execute('SELECT DISTINCT peer FROM social_heads_v1 WHERE session=? AND owner=? AND peer<>? ORDER BY peer',(session,owner,'')).fetchall()
                         for (peer,) in candidates:
-                            if peer not in self.cores or peer in members or (owner,peer) in attempted:continue
+                            if peer not in self.cores or peer in members or peer in blocked or (owner,peer) in attempted:continue
                             if float(self._head(session,owner,peer)[0]@x)<=INVITE_THRESHOLD:continue
                             if len(attempted)>=invite_budget:break
                             attempted.add((owner,peer));emit(Op.INVITE,owner,peer)
                             if scores[peer]>=ACCEPT_THRESHOLD:
-                                if len(members)>=member_budget:raise ContractError('social member budget')
+                                if len(members)>=member_budget:
+                                    if exploratory:
+                                        events.append({'kind':'SHOT_RECALL_BUDGET','owner':owner,'peer':peer})
+                                        return reached
+                                    raise ContractError('social member budget')
                                 members.add(peer);emit(Op.JOIN,peer,owner)
+                                if exploratory:reached.add(peer)
                     if before==members:break
+                return reached
+            if recall:recruit()
             deference=None
             if proposal_policy in (social_deference.POLICY,social_conflicts.POLICY):
                 members,deference=social_deference.negotiate(self.db,chain,session,episode,z,members,
@@ -282,15 +294,21 @@ class SocialPopulation:
             shot_ids=random.Random(seed).sample(available,min(shots,len(available),member_budget-len(members)))
             for peer in shot_ids:
                 emit(Op.SHOT,peer);members.add(peer)
+            exploration_members=set(shot_ids)
+            if shot_recall and recall and shot_ids:
+                # A deferred peer can re-enter as a direct random shot, not
+                # by accidentally undoing a prior local yield via invitation.
+                blocked=set(deference['yielded'])-set(shot_ids) if deference is not None else set()
+                exploration_members=recruit(shot_ids,blocked)
             contributions={}
             for owner in sorted(members):
                 v=_vector(self.cores[owner].contribute(payload),limit=64)
                 if len(v)!=self.output_width:raise ContractError('social output width')
-                contributions[owner]=list(v);emit(Op.PROBE if owner in shot_ids else Op.PROPOSE,owner)
+                contributions[owner]=list(v);emit(Op.PROBE if owner in exploration_members else Op.PROPOSE,owner)
             evaluated=contributions
             coordination=None;conflict_trace=None
             if proposal_policy in (social_proposals.POLICY,social_deference.POLICY,social_conflicts.POLICY):
-                contributions,coordination=social_proposals.coordinate(evaluated,shot_ids,
+                contributions,coordination=social_proposals.coordinate(evaluated,exploration_members,
                     seed=seed,session=session,episode=episode)
                 if proposal_policy==social_conflicts.POLICY:
                     contributions,coordination,conflict_trace=social_conflicts.resolve(self.db,chain,session,z,
@@ -343,6 +361,11 @@ class SocialPopulation:
             if coordination is not None:
                 receipt['proposal_coordination']={**coordination,'evaluated':evaluated}
                 receipt['evaluated_members']=sorted(evaluated)
+            if shot_recall:
+                receipt['shot_recall']={'enabled':True,'roots':shot_ids,
+                    'recruited':sorted(exploration_members-set(shot_ids)),
+                    'exploratory_members':sorted(exploration_members),
+                    'invitation_attempts':len(attempted)}
             if deference is not None:
                 receipt['peer_deference']=deference
                 receipt['alternative_learning']=learn
