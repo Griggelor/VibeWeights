@@ -97,6 +97,18 @@ CROSS_HELD=[
 ]
 
 
+ALL_GROWTH_SENT=[
+ ('The new restaurant served an outstanding lunch.',1),('The restaurant served cold and tasteless food.',0),
+ ('The watchmaker repaired my watch perfectly.',1),('The watchmaker damaged the delicate mechanism.',0),
+ ('The summer camp was an unforgettable delight.',1),('The summer camp was a disappointing ordeal.',0),
+ ('The delivery arrived in immaculate condition.',1),('The delivery was a soggy broken mess.',0)]
+ALL_GROWTH_FORM=[
+ ('Who left the ladder in the hallway?',1),('The ladder is in the hallway.',0),
+ ('Did the electrician replace the socket?',1),('The electrician replaced the socket.',0),
+ ('Where will the orchestra meet tonight?',1),('The orchestra meets in the rehearsal room.',0),
+ ('Can you bring the yellow folder?',1),('The yellow folder is on the shelf.',0)]
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
@@ -104,7 +116,9 @@ def main():
     p.add_argument('--broader-history',action='store_true')
     p.add_argument('--social-growth',action='store_true')
     p.add_argument('--cross-checkpoint',action='store_true')
+    p.add_argument('--admit-all',action='store_true')
     args=p.parse_args()
+    if args.admit_all and not args.social_growth:p.error('admit-all requires social growth')
     if args.cross_checkpoint and (not args.broader_history or args.social_growth):p.error('cross-checkpoint requires broader history without growth')
     if args.social_growth and not args.broader_history:p.error('growth requires broader history comparison')
     from huggingface_hub import snapshot_download
@@ -124,13 +138,14 @@ def main():
     older=cases(SENT_USAGE+NEW_SENT+USAGE_HOLDOUT+FINAL_SENT+GROWTH_SENT+COORD_SENT+DEFERENCE_SENT+SHOT_SENT)
     if args.broader_history:older+=cases(HELD)
     if args.cross_checkpoint:older+=cases(BROAD_HELD+GROWTH_INNER_SENT)
-    growth_held=[cases(GROWTH_INNER_SENT),cases(GROWTH_INNER_FORM)]
+    growth_held=[cases(ALL_GROWTH_SENT),cases(ALL_GROWTH_FORM)] if args.admit_all else [cases(GROWTH_INNER_SENT),cases(GROWTH_INNER_FORM)]
     cores=[];parents={};trainsets=[]
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
         t,a=cases(train_text),cases(admission_text);trainsets.append(t)
         if i==0 and {x for x,_ in held}&{x for x,_ in t+a+older}:raise RuntimeError('inner task holdout overlap')
         if args.social_growth:
             earlier=older+held if i==0 else cases(FORM_USAGE+NEW_FORM+FINAL_FORM+GROWTH_FORM+COORD_FORM+DEFERENCE_FORM+SHOT_FORM+CONFLICT_FORM)
+            if args.admit_all:earlier+=cases((GROWTH_INNER_SENT,GROWTH_INNER_FORM)[i])
             if {x for x,_ in growth_held[i]}&{x for x,_ in t+a+earlier}:raise RuntimeError('inner growth holdout overlap')
         enc=FrozenPrefix(store,depth,pooling=pooling)
         spec=fit_experiment(enc,t,a,topic=name,training_oracle='readout-train-v1',
@@ -201,13 +216,14 @@ def main():
                             if spec['report']['admitted']:
                                 e=InnerSpanCompetence(core,out,evidence_store=db)
                                 row['reloaded_passed']=sum(e.predict(x)==y for x,y in held)
-                                if args.social_growth and prefix=='expanded-':
-                                    added.append(InnerSpanPortCore('inner-p0',e))
+                                if args.social_growth and (args.admit_all or prefix=='expanded-'):
+                                    added.append(InnerSpanPortCore(f'inner-{prefix.rstrip(chr(45))}-p0' if args.admit_all else 'inner-p0',e))
                                 del e
                             report['arms'][name]=row
                     del core;gc.collect()
                 if args.social_growth:
-                    report['growth']=growth_trial(db,cores,added,usage,growth_held,proposal_policy='learned-deference-v2',exploration_goals=(0,2)) if added else {'status':'NO_ADMITTED_EXPANDED_CANDIDATE'}
+                    report['growth']=growth_trial(db,cores,added,usage,growth_held,proposal_policy='learned-deference-v2',exploration_goals=(0,2)) if added else {'status':'NO_ADMITTED_CANDIDATE' if args.admit_all else 'NO_ADMITTED_EXPANDED_CANDIDATE'}
+                    report['growth_selection']='all-admitted' if args.admit_all else 'expanded-only'
                 report['status']='COMPLETED'
         finally:db.close()
     report['elapsed_seconds']=perf_counter()-start
@@ -226,6 +242,7 @@ def main():
         summary['receiver_source']=report.get('receiver_source')
         summary['source_weights_sha256']=report['source']['weights_sha256']
     if args.social_growth:
+        summary['growth_selection']=report.get('growth_selection')
         summary['growth']={k:({j:v[j] for j in ('cases','passed','new_calls','new_evaluations','total_core_calls','unresolved','saved_calls')} if isinstance(v,dict) and 'rows' in v else v) for k,v in report.get('growth',{'status':'NO_GROWTH'}).items()}
     print(json.dumps(summary,indent=2));return 0
 
