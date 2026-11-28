@@ -272,3 +272,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev37 – lernbarer latenter Übergang zwischen realen Blockgrenzen
 
 - dev36 tatsächliche Konfliktabnahme16/16 vs8/16, shared core, evidence 3ffa32b30395045be4682f8b0a87e134e8d92800. dev37 68199df03d92f3dc35b5ae244ce2dd8fd1736cd4: kompakter tokenweiser residualer Low-Rank-Adapter aus gepaarten eingefrorenen latenten Zuständen, train-only SVD/ridge, unveränderter Suffix und tied head; identity/shuffled Kontrollen, strikte Endabnahme (alle final argmax, <=.10 logit L2, jeder boundary error besser als identity). Real zwei festgelegte Gaps6→7/6→8, 24 train/12 held, rank32. Zwei Tests und CI. [Contract](LEARNED_LATENT_BRIDGE.md). Keine heterogene Assimilation, keine universelle latente ABI, keine soziale Aufnahme oder GPU-Abnahme. Referenzgap liefert Supervision, nicht autonome semantische Entdeckung. Messwerte offen.
+
+### dev37 measured: latent bridge partial improvement, negative admission
+
+- Code 328d2844e8e22050992f606a42a56de345e0b3f3, CI46186707898 job141108145842, both gaps identity7/12, learned8/12, shuffled7/12. 153 train tokens,66,560 params,266,512 bytes each; learned mean logit L2 relative .3183/.3711, max .7864/.8624. Both rejected, no reload,37.010s CPU. Tiny CI green, baseline pending at recording. [Evidence](../evidence/v08-latent-bridge-ci.json). Small boundary error does not imply downstream equivalence. Next normalized and causal-context adapter features, separate fresh holdout, no weaker gate; receiver-aware learning thereafter.
