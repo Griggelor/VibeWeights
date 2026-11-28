@@ -311,3 +311,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev43 – broader inner-span experience
 
 - dev42 negative evidence preserved 86955c2da00be8fec97c3c3804e1bfdee2e6bee6. Compare recent verified vs bounded full distinct history, strict superset check, same core/rank/2 epochs, fresh16 independent inputs, eight arms, unchanged acceptance. More data => more optimizer steps, no equal compute claim. [Contract](BROADER_INNER_SPAN_EXPERIENCE.md). CI/results pending.
+
+### dev44 – inner-span social integration
+
+- 16dce9984b0752ce659ca3a7a81b979b1fe85934 adds InnerSpanPortCore with exact manifest/live evidence identity and explicit same-store additive growth, no metadata gate or memo bypass. Tiny actual trained admission/neutrality/redundancy/invalidation test. Real conditional expanded-candidate growth with fresh24 tasks and64 prior-usage exploratory tasks, learned deference. [Contract](INNER_SPAN_SOCIAL_ADMISSION.md). No admission if gate fails, no scaling claim. CI pending.

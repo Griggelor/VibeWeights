@@ -12,6 +12,10 @@ from vibeweights.social_learning import SocialPopulation,SocialFragmentCore
 from vibeweights.usage_adapters import collect_usage
 from vibeweights.local_learning import _window,_select
 from vibeweights.inner_span_task import InnerSpan,fit_inner_experiment,InnerSpanCompetence
+from vibeweights.inner_span_social import InnerSpanPortCore
+from probe_local_learning import growth_trial,FINAL_FORM,GROWTH_FORM,COORD_FORM,DEFERENCE_FORM
+from probe_shot_coalition import HELD_FORM as SHOT_FORM
+from probe_social_conflicts import HELD as CONFLICT_FORM
 from probe_real_fragment_social import ARMS,Distractor,train,run,SENT_USAGE,FORM_USAGE
 from probe_social_credit import NEW_SENT,NEW_FORM
 from probe_usage_adapter import HOLDOUT as USAGE_HOLDOUT
@@ -59,12 +63,26 @@ BROAD_HELD=[
 ]
 
 
+GROWTH_INNER_SENT=[
+ ('The choir sang magnificently.',1),('The microphone produced an unbearable noise.',0),
+ ('The campsite was clean and beautiful.',1),('The spoiled food ruined our picnic.',0),
+ ('The new doctor was wonderfully reassuring.',1),('The appointment was frustrating and useless.',0),
+ ('The exhibition exceeded every expectation.',1),('The furniture was flimsy and broken.',0)]
+GROWTH_INNER_FORM=[
+ ('Who opened the greenhouse door?',1),('The greenhouse door is open.',0),
+ ('Where did you put the blue notebook?',1),('The blue notebook is on my desk.',0),
+ ('Did the gardener water the seedlings?',1),('The gardener watered the seedlings.',0),
+ ('Will the baker deliver the rolls?',1),('The baker delivers rolls in the morning.',0)]
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--broader-history',action='store_true')
+    p.add_argument('--social-growth',action='store_true')
     args=p.parse_args()
+    if args.social_growth and not args.broader_history:p.error('growth requires broader history comparison')
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter()
@@ -81,10 +99,14 @@ def main():
     held=cases(evaluation)
     older=cases(SENT_USAGE+NEW_SENT+USAGE_HOLDOUT+FINAL_SENT+GROWTH_SENT+COORD_SENT+DEFERENCE_SENT+SHOT_SENT)
     if args.broader_history:older+=cases(HELD)
+    growth_held=[cases(GROWTH_INNER_SENT),cases(GROWTH_INNER_FORM)]
     cores=[];parents={};trainsets=[]
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
         t,a=cases(train_text),cases(admission_text);trainsets.append(t)
         if i==0 and {x for x,_ in held}&{x for x,_ in t+a+older}:raise RuntimeError('inner task holdout overlap')
+        if args.social_growth:
+            earlier=older+held if i==0 else cases(FORM_USAGE+NEW_FORM+FINAL_FORM+GROWTH_FORM+COORD_FORM+DEFERENCE_FORM+SHOT_FORM+CONFLICT_FORM)
+            if {x for x,_ in growth_held[i]}&{x for x,_ in t+a+earlier}:raise RuntimeError('inner growth holdout overlap')
         enc=FrozenPrefix(store,depth,pooling=pooling)
         spec=fit_experiment(enc,t,a,topic=name,training_oracle='readout-train-v1',
             holdout_oracle='readout-admission-v1',output=root/name,conditioning='train-centered-radius-v1')
@@ -105,7 +127,9 @@ def main():
                 (ids if receipt['verified'] else rejected).append(ep)
             report['verified_usage']=ids;report['rejected_usage']=rejected
         finally:db.close()
-        del pop,cores,enc;gc.collect()
+        del pop,enc
+        if not args.social_growth:del cores
+        gc.collect()
         db=Cooperation(path)
         try:
             if len(ids)<16:report['status']='INSUFFICIENT_USAGE_EVIDENCE'
@@ -126,6 +150,7 @@ def main():
                     # Same optimizer epochs, initialization and holdout, varying
                     # only actual distinct history coverage (more cases => more steps).
                     plans=[('recent-',proof,2),('expanded-',all_proof,2)]
+                added=[]
                 for mode in ('pretrained','random','bypass'):
                     core=InnerSpan(source,8,14,mode=mode)
                     for prefix,source_proof,epochs in plans:
@@ -137,9 +162,14 @@ def main():
                             row={'manifest':spec,'reloaded_passed':None}
                             if spec['report']['admitted']:
                                 e=InnerSpanCompetence(core,out,evidence_store=db)
-                                row['reloaded_passed']=sum(e.predict(x)==y for x,y in held);del e
+                                row['reloaded_passed']=sum(e.predict(x)==y for x,y in held)
+                                if args.social_growth and prefix=='expanded-':
+                                    added.append(InnerSpanPortCore('inner-p0',e))
+                                del e
                             report['arms'][name]=row
                     del core;gc.collect()
+                if args.social_growth:
+                    report['growth']=growth_trial(db,cores,added,usage,growth_held,proposal_policy='learned-deference-v2',exploration_goals=(0,2)) if added else {'status':'NO_ADMITTED_EXPANDED_CANDIDATE'}
                 report['status']='COMPLETED'
         finally:db.close()
     report['elapsed_seconds']=perf_counter()-start
@@ -154,6 +184,8 @@ def main():
                       'input_update_norm':v['manifest']['report']['input_update_norm'],
                       'steps':v['manifest']['report']['steps']}
                 for name,v in report['arms'].items()}}
+    if args.social_growth:
+        summary['growth']={k:({j:v[j] for j in ('cases','passed','new_calls','new_evaluations','total_core_calls','unresolved','saved_calls')} if isinstance(v,dict) and 'rows' in v else v) for k,v in report.get('growth',{'status':'NO_GROWTH'}).items()}
     print(json.dumps(summary,indent=2));return 0
 
 
