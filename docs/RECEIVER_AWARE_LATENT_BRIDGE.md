@@ -1,0 +1,13 @@
+# dev40 candidate — receiver-aware latent bridge training
+
+Implementation and CI/results pending. dev37/dev38 same-source latent reconstruction remains below the unchanged downstream acceptance gate. dev38 RMS normalization lowered mean downstream logit error but no representation admitted. This experiment targets the receiving fragment's actual behavior rather than raw latent similarity alone.
+
+## Contract
+
+DecoderSpan.forward remains inference-only and calls the same execution code. Separate explicit forward_grad accepts a gradient-bearing input in normal grad mode, verifies frozen eval-mode original layers and rejects inference-mode parameters. Gradients propagate only into adapter parameters, not original frozen weights. No change to source/gap/suffix/norm/tied embedding weights. Tests compare inference/gradient forward output and original parameter equality.
+
+Initialize token-rms-v2 bridge from paired training activations by the same rank32 ridge fit. Refine both low-rank factors and bias through actual frozen suffix + original final norm/tied head using training reference final-token logits. AdamW lr1e-4, zero decay, fixed 3 epochs, 72 steps for the real 24-prompt set, gradient clip1, objective normalized logit squared error plus .05 normalized gap-residual squared error. Explicit bounded training <=128 steps, <=4 epochs, <=512 tokens. No validation checkpoint search, no final holdout activations or logits computed before training ends. The reference gap still supplies privileged training targets; this is receiver-aware distillation, not autonomous task learning. The initial paired bridge and refined bridge use same parameter budget and exact frozen objects. Manifest adds training policy and frozen-receiver report, still requires identical strict downstream gate from dev37. No threshold relaxation, no reload of failed artifact.
+
+## Real experiment
+
+Prespecified gap6→8 (two blocks), chosen after dev38 showed strongest RMS improvement there, same 24 training prompts, 12 fresh evaluation prompts explicitly disjoint from all earlier evaluation and training. Three arms identity, matched initial RMS bridge, receiver-refined bridge. Report final-token argmax, mean/max downstream relative logit error and boundary error, training epoch loss and actual steps. Tiny Qwen3 tests for input gradient and parity, original weights frozen, bounded fit and strict gate. CPU real workflow, optional explicit GPU device but no target-hardware acceptance. No heterogeneous alignment, universal latent communication, autonomous assimilation or production speed claim. Later steps depend on measured outcome.

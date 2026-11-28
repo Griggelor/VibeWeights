@@ -228,6 +228,10 @@ class LatentBridge:
         r=m['report']
         if self.representation!='raw-v1' and r['fit'].get('representation')!=self.representation:
             raise ContractError('latent bridge representation binding')
+        if 'training_policy' in m and (m['training_policy']!='receiver-loss-v1'
+            or self.representation!='token-rms-v2' or r.get('receiver_fit',{}).get('contract')!=m['training_policy']
+            or r.get('original_receiver_parameters_frozen') is not True):
+            raise ContractError('latent bridge receiver policy binding')
         if r['admitted'] is not True or r['passed'] is not True or not _gate(r['arms']['learned'],r['arms']['identity']):
             raise ContractError('latent bridge not admitted')
         path=root/'bridge.safetensors'
