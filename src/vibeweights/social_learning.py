@@ -14,6 +14,7 @@ from .coalition import Cooperation, Op
 from .environment import identifier
 from .qwen3_fragments import _hash
 from . import social_revisions
+from . import social_proposals
 
 CONTRACT='social-episodes-v1'
 SELF_THRESHOLD=.35
@@ -205,13 +206,18 @@ class SocialPopulation:
         return {'owner':owner,'peer':peer,'revision':rev+1,'sha256':sha,'reward':reward,'before':score,'after':float(w@x)}
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
-            learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128):
+            learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
+            proposal_policy='additive-v1'):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
         It receives only the additive group value. No oracle calls before
         participation is fixed. It cannot provide an ideal member assignment.
         """
+        if proposal_policy not in ('additive-v1',social_proposals.POLICY):
+            raise ContractError('social proposal policy')
+        if proposal_policy!= 'additive-v1' and self.credit_policy!='isolated-activation-v2':
+            raise ContractError('proposal coordination requires isolated activation credit')
         for v in (session,episode,oracle_id):identifier(v)
         z=_vector(impulse,limit=64);payload=_vector(payload)
         if len(z)!=self.width:raise ContractError('social impulse width')
@@ -226,6 +232,7 @@ class SocialPopulation:
         spec={'population':self.spec,'impulse':list(z),'payload':list(payload),'oracle':oracle_id,
               'shots':shots,'seed':seed,'learn':learn,'recall':recall,'all_active':all_active,
               'member_budget':member_budget,'invite_budget':invite_budget}
+        if proposal_policy!='additive-v1':spec['proposal_policy']=proposal_policy
         spec_sha=_hash(spec)
         self.db.execute('BEGIN IMMEDIATE')
         try:
@@ -273,6 +280,13 @@ class SocialPopulation:
                 v=_vector(self.cores[owner].contribute(payload),limit=64)
                 if len(v)!=self.output_width:raise ContractError('social output width')
                 contributions[owner]=list(v);emit(Op.PROBE if owner in shot_ids else Op.PROPOSE,owner)
+            evaluated=contributions
+            coordination=None
+            if proposal_policy==social_proposals.POLICY:
+                contributions,coordination=social_proposals.coordinate(evaluated,shot_ids,
+                    seed=seed,session=session,episode=episode)
+                events.extend(coordination['events'])
+                members=set(contributions)
             def value(exclude=None):
                 return [math.fsum(v[i] for k,v in contributions.items() if k!=exclude) for i in range(self.output_width)]
             def assess(v):
@@ -281,6 +295,9 @@ class SocialPopulation:
                     raise ContractError('social oracle contract')
                 return {'verified':ok,'utility':float(u)}
             total=value();full=assess(total)
+            if coordination is not None and coordination['conflicts']:
+                # An exact numerical match cannot resolve a communication conflict.
+                full={**full,'verified':False}
             without={k:assess(value(k)) for k in contributions}
             marginal={k:max(-1.,min(1.,full['utility']-v['utility'])) for k,v in without.items()}
             isolated=None;self_credit=marginal
@@ -289,7 +306,7 @@ class SocialPopulation:
                 # empty workspace?' from 'did this partner help this group?'.
                 # Reuse actual contributions; no additional core forwards.
                 empty=assess([0.]*self.output_width)
-                solo={k:assess(v) for k,v in contributions.items()}
+                solo={k:assess(v) for k,v in evaluated.items()}
                 self_credit={k:max(-1.,min(1.,v['utility']-empty['utility'])) for k,v in solo.items()}
                 isolated={'empty':empty,'solo':solo,'credit':self_credit}
             changes=[]
@@ -312,11 +329,14 @@ class SocialPopulation:
                      'contributions':contributions,'candidate':total,'verified':full['verified'],
                      'released':total if full['verified'] else None,'utility':full['utility'],
                      'without':without,'marginal':marginal,'updates':changes,
-                     'core_calls':len(contributions),'oracle_calls':1+len(without)}
+                     'core_calls':len(evaluated),'oracle_calls':1+len(without)}
+            if coordination is not None:
+                receipt['proposal_coordination']={**coordination,'evaluated':evaluated}
+                receipt['evaluated_members']=sorted(evaluated)
             if len(chain)>1:receipt['population_sha256']=chain[-1][1]
             if isolated is not None:
                 receipt['isolated_activation']=isolated
-                receipt['oracle_calls']+=1+len(contributions)
+                receipt['oracle_calls']+=1+len(evaluated)
             self.db.execute('INSERT INTO social_episodes_v1 VALUES(?,?,?,?,?)',
                 (session,episode,spec_sha,json.dumps(receipt,sort_keys=True,separators=(',',':')),_hash(receipt)))
             self.db.commit()

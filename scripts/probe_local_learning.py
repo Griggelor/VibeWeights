@@ -64,21 +64,38 @@ GROWTH_FORM=[('Who found the missing ring?',1),('The ring lay beneath the sofa.'
  ('Can you see the lighthouse?',1),('We saw the lighthouse.',0)]
 
 
-def growth_trial(db,cores,added,usage,held):
+# Fresh comparison holdouts for dev34; dev33 growth holdouts are not reused.
+COORD_SENT=[('The new mattress is amazingly comfortable.',1),('The trip was a bitter disappointment.',0),
+ ('The orchestra played beautifully.',1),('The software crashed repeatedly and lost my work.',0),
+ ('The hosts were genuinely welcoming.',1),('The room smelled disgusting.',0),
+ ('The festival was a wonderful experience.',1),('The customer service was atrocious.',0)]
+COORD_FORM=[('Which train goes to the harbor?',1),('The train goes to the harbor.',0),
+ ('Did you lock the garage?',1),('I locked the garage.',0),
+ ('Where are the spare batteries?',1),('The spare batteries are in the cupboard.',0),
+ ('Will the museum be open tomorrow?',1),('The museum opens tomorrow.',0)]
+
+
+def growth_trial(db,cores,added,usage,held,*,proposal_policy='additive-v1'):
     from vibeweights.social_revisions import history
     from vibeweights.usage_adapters import validate_usage
     p=SocialPopulation(db,[*[OfflineMemo(c) for c in cores],Distractor()],width=3,
                        credit_policy='isolated-activation-v2')
-    def assess(pop,prefix,data,*,shots=0,learn=False,goals=(0,1,2)):
+    def assess(pop,prefix,data,*,shots=0,learn=False,goals=(0,1,2),policy='additive-v1'):
         rows=[]
         for goal in goals:
             for i,(a,b) in enumerate(zip(*data)):
-                r,_=run(pop,'source',f'{prefix}-{goal}-{i}',goal,a,b,learn=learn,shots=shots,seed=i)
+                r,_=run(pop,'source',f'{prefix}-{goal}-{i}',goal,a,b,learn=learn,shots=shots,seed=i,proposal_policy=policy)
                 rows.append({'goal':goal,'case':i,'verified':r['verified'],'members':r['members'],
                              'scores':r['scores'],'shot_ids':r['shot_ids'],'events':r['events'],
-                             'core_calls':r['core_calls'],'candidate':r['candidate'],'released':r['released']})
+                             'core_calls':r['core_calls'],'candidate':r['candidate'],'released':r['released'],
+                             'evaluated_members':r.get('evaluated_members',r['members']),
+                             'coordination':r.get('proposal_coordination')})
         return {'cases':len(rows),'passed':sum(v['verified'] for v in rows),
-                'new_calls':sum(c.id in v['members'] for v in rows for c in added),'rows':rows}
+                'new_calls':sum(c.id in v['members'] for v in rows for c in added),
+                'new_evaluations':sum(c.id in v['evaluated_members'] for v in rows for c in added),
+                'total_core_calls':sum(v['core_calls'] for v in rows),
+                'unresolved':sum(bool(v['coordination'] and v['coordination']['conflicts']) for v in rows),
+                'rows':rows}
     before=assess(p,'growth-before',held)
     rows=db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()
     old_proofs=[c._core._expert.m['usage_evidence'] for c in added]
@@ -86,11 +103,11 @@ def growth_trial(db,cores,added,usage,held):
     grown=p.extend('source',added,expected_sha=old)
     assert rows==db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()
     assert all(validate_usage(db,proof) for proof in old_proofs)
-    after=assess(grown,'growth-neutral',held)
+    after=assess(grown,'growth-neutral',held,policy=proposal_policy)
     # Explore redundant readouts on already observed data. Preserve any
     # interference as a negative result, never lower the verification gate.
-    exploration=assess(grown,'growth-shots',usage,shots=1,learn=True,goals=(1,2))
-    result=assess(grown,'growth-after-shots',held)
+    exploration=assess(grown,'growth-shots',usage,shots=1,learn=True,goals=(1,2),policy=proposal_policy)
+    result=assess(grown,'growth-after-shots',held,policy=proposal_policy)
     assert all(validate_usage(db,proof) for proof in old_proofs)
     return {'genesis_sha':old,'revision_sha':history(db.db,'source')[-1][1],
             'added':[c.id for c in added],'old_head_rows_unchanged_at_admission':True,
@@ -102,7 +119,9 @@ def main():
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--growth',action='store_true')
+    p.add_argument('--compare-coordination',choices=('additive-v1','exact-alternatives-v1'))
     args=p.parse_args()
+    if args.compare_coordination and not args.growth:p.error('comparison requires --growth')
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter()
@@ -117,11 +136,12 @@ def main():
     cores=[];trainsets=[];parents={};final=[cases(FINAL_SENT),cases(FINAL_FORM)]
     usage=[cases(SENT_USAGE+NEW_SENT),cases(FORM_USAGE+NEW_FORM)]
     held_growth=[cases(GROWTH_SENT),cases(GROWTH_FORM)]
+    if args.compare_coordination:held_growth=[cases(COORD_SENT),cases(COORD_FORM)]
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
         t,a=cases(train_text),cases(admission_text);trainsets.append(t)
         prior=t+a+usage[i]+(cases(PREVIOUS_HOLDOUT) if i==0 else [])
         if {x for x,_ in final[i]}&{x for x,_ in prior}:raise RuntimeError('final overlap')
-        if {x for x,_ in held_growth[i]}&{x for x,_ in prior+final[i]}:raise RuntimeError('growth holdout overlap')
+        if {x for x,_ in held_growth[i]}&{x for x,_ in prior+final[i]+(cases((GROWTH_SENT,GROWTH_FORM)[i]) if args.compare_coordination else [])}:raise RuntimeError('growth holdout overlap')
         enc=FrozenPrefix(store,depth,pooling=pooling)
         spec=fit_experiment(enc,t,a,topic=name,training_oracle='readout-train-v1',
             holdout_oracle='readout-admission-v1',output=root/name,conditioning='train-centered-radius-v1')
@@ -174,7 +194,7 @@ def main():
                 report['arms'][mode]=arms
                 del enc;gc.collect()
             if args.growth:
-                report['growth']=growth_trial(db,cores,added,usage,held_growth) if added else {'status':'NO_ADMITTED_CANDIDATE'}
+                report['growth']=growth_trial(db,cores,added,usage,held_growth,proposal_policy=args.compare_coordination or 'additive-v1') if added else {'status':'NO_ADMITTED_CANDIDATE'}
             report['status']='COMPLETED'
         finally:db.close()
     report['elapsed_seconds']=perf_counter()-start
@@ -190,8 +210,9 @@ def main():
             'reloaded_passed':None if v['candidate'] is None else v['candidate'].get('reloaded_passed')}
             for v in rows] for mode,rows in report['arms'].items()}}
     if args.growth:
+        summary['proposal_policy']=args.compare_coordination or 'additive-v1'
         g=report.get('growth',{'status':'NO_GROWTH'})
-        summary['growth']={k:({j:v[j] for j in ('cases','passed','new_calls')} if isinstance(v,dict) and 'rows' in v else v) for k,v in g.items()}
+        summary['growth']={k:({j:v[j] for j in ('cases','passed','new_calls','new_evaluations','total_core_calls','unresolved')} if isinstance(v,dict) and 'rows' in v else v) for k,v in g.items()}
     print(json.dumps(summary,indent=2))
     return 0
 

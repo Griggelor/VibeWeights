@@ -244,3 +244,11 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev33 measured: growth succeeds, redundancy fails
 
 - Code 2d9ad99e7ddcde09b9d77d4726b267b37fd00a50, CI 46179114418 job 141084427102, admitted new-p1, historical head rows unchanged, 24/24 pre and immediate post, 0/64 exploration (26 new calls), 16/24 post-training (8 new calls). 61.981 s CPU. All eight technical workflows green. [Evidence](../evidence/v08-social-growth-ci.json). dev32 merged main 0c233bd09dd57c1b0a1a9a184321a3e52ab5b4f2. Preserve failure, no relaxation of verification. Next local exact proposal coalescence and conflicting shot isolation, explicit unresolved conflict. Fixed numeric ABI, not general latent equivalence.
+
+### dev34 – exact alternative proposals instead of blind redundant summation
+
+- dev33 actual 24/24 pre/immediate growth, 0/64 exploration, 16/24 after; evidence d3fcadb52b8018a92447211fbd573890163cc136. dev34 opt-in cfba5013786458407a7a812038c4d71e5e1050cd: exact equal nonzero vectors elect episode-local ticket representative, conflicting shot-only proposals yield to regular classes, unresolved unequal overlaps cannot release; all evaluations counted and isolated self-feedback retained, peer credit only committed. No oracle-based selection/global competency ranking; default unchanged. Three tests, two matched real growth arms with fresh 24-task holdouts, same 64 exploration tasks. [Contract](SOCIAL_PROPOSAL_COORDINATION.md). Actual CI pending. Numeric overlap limitation, no semantic equivalence/general networking/GPU claim.
+
+### dev34 measured: redundancy retention restored, extra computation remains
+
+- Code 9bc40bcb4d915ecc77e45540f88a9b7c15a848bf, CI 46181213815 jobs 141090952518 exact/141090952946 additive. Both 24/24 pre/immediate post-growth, 32 calls. Exploration exact47/64, 180 calls, new38 evaluated/17 committed; additive0/64,159 calls, new26/26. Post exact24/24,48 calls,new16/10 vs additive16/24,40 calls,new8/8. No unresolved overlap exact, but 17 exploration failures. All eight technical workflows green. [Evidence](../evidence/v08-social-coordination-ci.json). Next local experiential alternative memory and pre-forward deference; no general semantic or target GPU claim.
