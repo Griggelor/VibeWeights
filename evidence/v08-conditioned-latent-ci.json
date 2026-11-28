@@ -1,0 +1,192 @@
+{
+  "status": "COMPLETED",
+  "elapsed_seconds": 92.045208391,
+  "device": "cpu",
+  "bridges": {
+    "6-to-7-raw-v1": {
+      "admitted": false,
+      "reload_checked": false,
+      "parameters": 66560,
+      "artifact_bytes": 266512,
+      "training_tokens": 153,
+      "arms": {
+        "identity": {
+          "cases": 12,
+          "last_argmax_equal": 6,
+          "mean_boundary_relative_error": 0.003969788537933544,
+          "mean_logit_relative_error": 0.25225567927008546,
+          "max_logit_relative_error": 0.5362003090757085
+        },
+        "learned": {
+          "cases": 12,
+          "last_argmax_equal": 6,
+          "mean_boundary_relative_error": 0.003792512508281226,
+          "mean_logit_relative_error": 0.26634218320135755,
+          "max_logit_relative_error": 0.6451768647081261
+        },
+        "shuffled": {
+          "cases": 12,
+          "last_argmax_equal": 6,
+          "mean_boundary_relative_error": 0.0038592066503136406,
+          "mean_logit_relative_error": 0.269701516750857,
+          "max_logit_relative_error": 0.664853006757747
+        }
+      }
+    },
+    "6-to-7-token-rms-v2": {
+      "admitted": false,
+      "reload_checked": false,
+      "parameters": 66560,
+      "artifact_bytes": 266512,
+      "training_tokens": 153,
+      "arms": {
+        "identity": {
+          "cases": 12,
+          "last_argmax_equal": 6,
+          "mean_boundary_relative_error": 0.003969788537933544,
+          "mean_logit_relative_error": 0.25225567927008546,
+          "max_logit_relative_error": 0.5362003090757085
+        },
+        "learned": {
+          "cases": 12,
+          "last_argmax_equal": 6,
+          "mean_boundary_relative_error": 0.003408852047013205,
+          "mean_logit_relative_error": 0.2129315410655314,
+          "max_logit_relative_error": 0.5962718496217975
+        },
+        "shuffled": {
+          "cases": 12,
+          "last_argmax_equal": 7,
+          "mean_boundary_relative_error": 0.004135098694238904,
+          "mean_logit_relative_error": 0.3080469254815255,
+          "max_logit_relative_error": 0.7119013505982902
+        }
+      }
+    },
+    "6-to-7-causal-rms-v2": {
+      "admitted": false,
+      "reload_checked": false,
+      "parameters": 65536,
+      "artifact_bytes": 262416,
+      "training_tokens": 153,
+      "arms": {
+        "identity": {
+          "cases": 12,
+          "last_argmax_equal": 6,
+          "mean_boundary_relative_error": 0.003969788537933544,
+          "mean_logit_relative_error": 0.25225567927008546,
+          "max_logit_relative_error": 0.5362003090757085
+        },
+        "learned": {
+          "cases": 12,
+          "last_argmax_equal": 6,
+          "mean_boundary_relative_error": 0.003467346110154984,
+          "mean_logit_relative_error": 0.22273251500028826,
+          "max_logit_relative_error": 0.5882318580947383
+        },
+        "shuffled": {
+          "cases": 12,
+          "last_argmax_equal": 7,
+          "mean_boundary_relative_error": 0.004054821691265509,
+          "mean_logit_relative_error": 0.306270078694487,
+          "max_logit_relative_error": 0.7060968422215312
+        }
+      }
+    },
+    "6-to-8-raw-v1": {
+      "admitted": false,
+      "reload_checked": false,
+      "parameters": 66560,
+      "artifact_bytes": 266512,
+      "training_tokens": 153,
+      "arms": {
+        "identity": {
+          "cases": 12,
+          "last_argmax_equal": 3,
+          "mean_boundary_relative_error": 0.005364862612056275,
+          "mean_logit_relative_error": 0.41468292032644555,
+          "max_logit_relative_error": 0.8536542195301858
+        },
+        "learned": {
+          "cases": 12,
+          "last_argmax_equal": 6,
+          "mean_boundary_relative_error": 0.00506161484944413,
+          "mean_logit_relative_error": 0.3536562136997776,
+          "max_logit_relative_error": 0.7638055516749565
+        },
+        "shuffled": {
+          "cases": 12,
+          "last_argmax_equal": 6,
+          "mean_boundary_relative_error": 0.005227069779102239,
+          "mean_logit_relative_error": 0.3581426340400798,
+          "max_logit_relative_error": 0.780296227960766
+        }
+      }
+    },
+    "6-to-8-token-rms-v2": {
+      "admitted": false,
+      "reload_checked": false,
+      "parameters": 66560,
+      "artifact_bytes": 266512,
+      "training_tokens": 153,
+      "arms": {
+        "identity": {
+          "cases": 12,
+          "last_argmax_equal": 3,
+          "mean_boundary_relative_error": 0.005364862612056275,
+          "mean_logit_relative_error": 0.41468292032644555,
+          "max_logit_relative_error": 0.8536542195301858
+        },
+        "learned": {
+          "cases": 12,
+          "last_argmax_equal": 7,
+          "mean_boundary_relative_error": 0.004544233657627175,
+          "mean_logit_relative_error": 0.27325196296542875,
+          "max_logit_relative_error": 0.8758708829859543
+        },
+        "shuffled": {
+          "cases": 12,
+          "last_argmax_equal": 4,
+          "mean_boundary_relative_error": 0.005718685765291055,
+          "mean_logit_relative_error": 0.4411975827917313,
+          "max_logit_relative_error": 0.9809023591291808
+        }
+      }
+    },
+    "6-to-8-causal-rms-v2": {
+      "admitted": false,
+      "reload_checked": false,
+      "parameters": 65536,
+      "artifact_bytes": 262416,
+      "training_tokens": 153,
+      "arms": {
+        "identity": {
+          "cases": 12,
+          "last_argmax_equal": 3,
+          "mean_boundary_relative_error": 0.005364862612056275,
+          "mean_logit_relative_error": 0.41468292032644555,
+          "max_logit_relative_error": 0.8536542195301858
+        },
+        "learned": {
+          "cases": 12,
+          "last_argmax_equal": 6,
+          "mean_boundary_relative_error": 0.004595662012050051,
+          "mean_logit_relative_error": 0.2766449136563526,
+          "max_logit_relative_error": 0.8316411272463472
+        },
+        "shuffled": {
+          "cases": 12,
+          "last_argmax_equal": 4,
+          "mean_boundary_relative_error": 0.0056163687470827854,
+          "mean_logit_relative_error": 0.46010857086586415,
+          "max_logit_relative_error": 0.948903957587962
+        }
+      }
+    }
+  },
+  "ci": {
+    "run": 46187148033,
+    "job": 141109489271,
+    "commit": "54a06cf03817b623f74c29864534e7a6fba53087"
+  }
+}

@@ -288,3 +288,12 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev40 – Empfängerorientiertes latentes Adaptertraining
 
 - 714fb1071429c2c2e7b29978baadb4ce6769149d: eigener gradient-enabled frozen DecoderSpan-Eingang, Inferenzpfad unverändert; RMS-Ridge-Initialisierung, train-only Fehler am tatsächlichen eingefrorenen Suffix/Logit-Head plus kleiner Gap-Residualterm, fixed 72 AdamW steps, original weights frozen. dev38 RMS improvement insufficient; gap6→8 chosen from observed result, new 12 holdouts, same 24 training inputs, identity/initial/refined control same instance/parameters. Two tiny tests and real CI. [Contract](RECEIVER_AWARE_LATENT_BRIDGE.md). Gate unchanged, reference gap supervision still required, no cross-model/general latent ABI or GPU acceptance. Actual measurements pending.
+
+### dev38/dev39 measured evidence (recorded on next integration branch)
+
+- dev38 code54a06cf03817b623f74c29864534e7a6fba53087, CI46187148033 job141109489271. Both gaps no admission. 6→7 raw/RMS/causal6/12, identity6/12; mean logit .2663/.2129/.2227 vs .2523. 6→8 raw6/12,RMS7/12,causal6/12,identity3/12; mean .3537/.2733/.2766 vs .4147. 92.045s CPU. [Evidence](../evidence/v08-conditioned-latent-ci.json). Gate unchanged, dev40 receiver loss refinement.
+- dev39 code89893104e0c37b6910712a06b01cc08003b20243, CI46187334041 job141110065744. Both readouts admitted, training16/16. One recursive shot8/8,8 invites/8 recruits,16 actual calls; legacy one, none and no-recall0/8; two shots8/8,16 calls. Zero self activations across arms,26.890s CPU. [Evidence](../evidence/v08-shot-coalition-ci.json). Reference use only. dev36 merged main cc9d485958eee6d3ec3004988de11b1facff23f5. Final branch checks pending at recording. Next typed activation packets for actual independent fragment exchange.
+
+### dev41 – versionierte latente Aktivierungsnachrichten
+
+- f302cc42393c4271ec02da799741346d8dc1e637 stores dev38 and dev39 measured evidence and live bridge manifest checks. a93e48464e575ec9d8351ce44537bd2151a45212: bounded safetensors byte packets, session/episode/store/boundary/route and block provenance, independent recipient span load, explicit admitted bridge allowlist only, final logits terminal boundary. Two tiny tests and real 3×3 native partition transport parity experiment. [Contract](LATENT_PACKET_TRANSPORT.md). CI/results pending; same-source fixed native route, no universal latent language, no distributed networking or GPU acceptance. No failed bridge bypass.
