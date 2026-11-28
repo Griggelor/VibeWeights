@@ -16,6 +16,7 @@ from .qwen3_fragments import _hash
 from . import social_revisions
 from . import social_proposals
 from . import social_deference
+from . import social_conflicts
 
 CONTRACT='social-episodes-v1'
 SELF_THRESHOLD=.35
@@ -215,7 +216,7 @@ class SocialPopulation:
         It receives only the additive group value. No oracle calls before
         participation is fixed. It cannot provide an ideal member assignment.
         """
-        if proposal_policy not in ('additive-v1',social_proposals.POLICY,social_deference.POLICY):
+        if proposal_policy not in ('additive-v1',social_proposals.POLICY,social_deference.POLICY,social_conflicts.POLICY):
             raise ContractError('social proposal policy')
         if proposal_policy!= 'additive-v1' and self.credit_policy!='isolated-activation-v2':
             raise ContractError('proposal coordination requires isolated activation credit')
@@ -271,7 +272,7 @@ class SocialPopulation:
                                 members.add(peer);emit(Op.JOIN,peer,owner)
                     if before==members:break
             deference=None
-            if proposal_policy==social_deference.POLICY:
+            if proposal_policy in (social_deference.POLICY,social_conflicts.POLICY):
                 members,deference=social_deference.negotiate(self.db,chain,session,episode,z,members,
                     seed=seed,oracle_id=oracle_id,all_active=all_active)
                 events.extend(deference['events'])
@@ -287,10 +288,13 @@ class SocialPopulation:
                 if len(v)!=self.output_width:raise ContractError('social output width')
                 contributions[owner]=list(v);emit(Op.PROBE if owner in shot_ids else Op.PROPOSE,owner)
             evaluated=contributions
-            coordination=None
-            if proposal_policy in (social_proposals.POLICY,social_deference.POLICY):
+            coordination=None;conflict_trace=None
+            if proposal_policy in (social_proposals.POLICY,social_deference.POLICY,social_conflicts.POLICY):
                 contributions,coordination=social_proposals.coordinate(evaluated,shot_ids,
                     seed=seed,session=session,episode=episode)
+                if proposal_policy==social_conflicts.POLICY:
+                    contributions,coordination,conflict_trace=social_conflicts.resolve(self.db,chain,session,z,
+                        contributions,coordination,oracle_id=oracle_id)
                 events.extend(coordination['events'])
                 members=set(contributions)
             def value(exclude=None):
@@ -342,6 +346,9 @@ class SocialPopulation:
             if deference is not None:
                 receipt['peer_deference']=deference
                 receipt['alternative_learning']=learn
+            if conflict_trace is not None:
+                receipt['conflict_negotiation']=conflict_trace
+                receipt['conflict_learning']=learn
             if len(chain)>1:receipt['population_sha256']=chain[-1][1]
             if isolated is not None:
                 receipt['isolated_activation']=isolated

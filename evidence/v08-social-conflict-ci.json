@@ -1,0 +1,65 @@
+{
+  "status": "COMPLETED",
+  "elapsed_seconds": 18.042661567000096,
+  "admitted": true,
+  "arms": {
+    "exact": {
+      "core_sha256": "b5ffc0f846c111c36b800fbdec7a245837a7ab0b2c513ac55ad993fb7abfd09d",
+      "training": {
+        "cases": 16,
+        "passed": 8,
+        "core_calls": 32,
+        "unresolved": 8,
+        "yielded": 0
+      },
+      "holdout": {
+        "cases": 16,
+        "passed": 8,
+        "core_calls": 32,
+        "unresolved": 8,
+        "yielded": 0
+      }
+    },
+    "historical": {
+      "core_sha256": "b5ffc0f846c111c36b800fbdec7a245837a7ab0b2c513ac55ad993fb7abfd09d",
+      "training": {
+        "cases": 16,
+        "passed": 13,
+        "core_calls": 32,
+        "unresolved": 3,
+        "yielded": 5
+      },
+      "holdout": {
+        "cases": 16,
+        "passed": 16,
+        "core_calls": 32,
+        "unresolved": 0,
+        "yielded": 8
+      }
+    },
+    "frozen": {
+      "core_sha256": "b5ffc0f846c111c36b800fbdec7a245837a7ab0b2c513ac55ad993fb7abfd09d",
+      "training": {
+        "cases": 16,
+        "passed": 8,
+        "core_calls": 32,
+        "unresolved": 8,
+        "yielded": 0
+      },
+      "holdout": {
+        "cases": 16,
+        "passed": 8,
+        "core_calls": 32,
+        "unresolved": 8,
+        "yielded": 0
+      }
+    }
+  },
+  "ci": {
+    "run": 46183256841,
+    "job": 141097380434,
+    "commit": "0c98f9cc43b5a21aedf03c2a1c03204766cad651",
+    "baseline": 46183256727,
+    "tiny": 46183256742
+  }
+}
