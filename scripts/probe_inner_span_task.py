@@ -1,0 +1,120 @@
+"""Usage-derived task training for a real non-prefix Qwen3 block group."""
+import argparse
+import gc
+import json
+from pathlib import Path
+from time import perf_counter
+from vibeweights.coalition import Cooperation
+from vibeweights.qwen3_fragments import MODEL_ID,REVISION,extract,FragmentStore,_write
+from vibeweights.fragment_adapters import FrozenPrefix,FragmentCompetence,fit_experiment
+from vibeweights.fragment_social_ports import FragmentPortCore,OfflineMemo
+from vibeweights.social_learning import SocialPopulation,SocialFragmentCore
+from vibeweights.usage_adapters import collect_usage
+from vibeweights.inner_span_task import InnerSpan,fit_inner_experiment,InnerSpanCompetence
+from probe_real_fragment_social import ARMS,Distractor,train,run,SENT_USAGE,FORM_USAGE
+from probe_social_credit import NEW_SENT,NEW_FORM
+from probe_usage_adapter import HOLDOUT as USAGE_HOLDOUT
+from probe_local_learning import FINAL_SENT,GROWTH_SENT,COORD_SENT,DEFERENCE_SENT
+from probe_shot_coalition import HELD_SENT as SHOT_SENT
+
+HELD=[
+ ('The new chef prepared a fantastic dinner.',1),
+ ('The quiet cottage was a welcome retreat.',1),
+ ('The support team was remarkably attentive.',1),
+ ('The concert hall had superb acoustics.',1),
+ ('The painting filled me with delight.',1),
+ ('The taxi driver was friendly and punctual.',1),
+ ('The renovation transformed the house beautifully.',1),
+ ('The students thoroughly enjoyed the excursion.',1),
+ ('The new chef served a revolting dinner.',0),
+ ('The cottage was damp and uncomfortable.',0),
+ ('The support team ignored every request.',0),
+ ('The concert hall sounded terrible.',0),
+ ('The painting made me feel uneasy and miserable.',0),
+ ('The taxi driver was hostile and late.',0),
+ ('The renovation was an expensive disaster.',0),
+ ('The students hated every minute of the excursion.',0),
+]
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
+    p.add_argument('--output',type=Path,required=True)
+    args=p.parse_args()
+    from huggingface_hub import snapshot_download
+    from transformers import AutoTokenizer
+    start=perf_counter()
+    snapshot=Path(snapshot_download(repo_id=MODEL_ID,revision=REVISION,
+        allow_patterns=['config.json','model.safetensors','LICENSE','tokenizer.json',
+                        'tokenizer_config.json','vocab.json','merges.txt','special_tokens_map.json']))
+    tokenizer=AutoTokenizer.from_pretrained(str(snapshot),local_files_only=True,trust_remote_code=False)
+    def cases(rows):return [(tuple(tokenizer.encode(t,add_special_tokens=False)),y) for t,y in rows]
+    root=args.output.resolve();root.mkdir(parents=True,exist_ok=False)
+    extract(snapshot,root/'fragments',model_id=MODEL_ID,revision=REVISION,origin='PRETRAINED',scales=[6,8,16])
+    store=FragmentStore(root/'fragments',device='cpu',max_tokens=63)
+    usage=[cases(SENT_USAGE+NEW_SENT),cases(FORM_USAGE+NEW_FORM)]
+    held=cases(HELD)
+    older=cases(SENT_USAGE+NEW_SENT+USAGE_HOLDOUT+FINAL_SENT+GROWTH_SENT+COORD_SENT+DEFERENCE_SENT+SHOT_SENT)
+    cores=[];parents={};trainsets=[]
+    for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
+        t,a=cases(train_text),cases(admission_text);trainsets.append(t)
+        if i==0 and {x for x,_ in held}&{x for x,_ in t+a+older}:raise RuntimeError('inner task holdout overlap')
+        enc=FrozenPrefix(store,depth,pooling=pooling)
+        spec=fit_experiment(enc,t,a,topic=name,training_oracle='readout-train-v1',
+            holdout_oracle='readout-admission-v1',output=root/name,conditioning='train-centered-radius-v1')
+        parents[name]=spec
+        if spec['report']['admitted']:
+            cores.append(FragmentPortCore(SocialFragmentCore(f'e{i}',FragmentCompetence(enc,root/name)),
+                port=i,scale=(1.,.25)[i]))
+    report={'source':store.manifest['source'],'parents':parents,'holdout_texts':HELD,
+            'arms':{},'status':'PARENT_ADMISSION_FAILED',
+            'scope':'same-source non-prefix input/output task adaptation from verified releases; host-selected task and span'}
+    if len(cores)==2:
+        path=root/'usage.sqlite';db=Cooperation(path);ids=[];rejected=[]
+        try:
+            pop=SocialPopulation(db,[*[OfflineMemo(c) for c in cores],Distractor()],width=3,credit_policy='isolated-activation-v2')
+            report['social_training']=train(pop,'source',7,trainsets)
+            for i,(a,b) in enumerate(zip(*usage)):
+                ep=f'usage-{i}';receipt,_=run(pop,'source',ep,2,a,b,learn=False,seed=i)
+                (ids if receipt['verified'] else rejected).append(ep)
+            report['verified_usage']=ids;report['rejected_usage']=rejected
+        finally:db.close()
+        del pop,cores,enc;gc.collect()
+        db=Cooperation(path)
+        try:
+            if len(ids)<16:report['status']='INSUFFICIENT_USAGE_EVIDENCE'
+            else:
+                training,proof=collect_usage(db,'source',ids,port=0,oracle_id='two-port-utility-v1')
+                report['evidence']=proof
+                source=FrozenPrefix(store,4)
+                for mode in ('pretrained','random','bypass'):
+                    core=InnerSpan(source,8,14,mode=mode)
+                    for adapt in ((False,True) if mode=='pretrained' else (True,)):
+                        name=mode+('-learned-input' if adapt else '-fixed-input')
+                        out=root/name
+                        spec=fit_inner_experiment(core,db,proof,held,holdout_oracle='inner-task-final-v1',
+                            output=out,rank=16,epochs=3,adapt_input=adapt)
+                        row={'manifest':spec,'reloaded_passed':None}
+                        if spec['report']['admitted']:
+                            e=InnerSpanCompetence(core,out,evidence_store=db)
+                            row['reloaded_passed']=sum(e.predict(x)==y for x,y in held);del e
+                        report['arms'][name]=row
+                    del core;gc.collect()
+                report['status']='COMPLETED'
+        finally:db.close()
+    report['elapsed_seconds']=perf_counter()-start
+    _write(root/'report.json',report)
+    summary={'status':report['status'],'elapsed_seconds':report['elapsed_seconds'],
+        'verified_usage':len(report.get('verified_usage',[])),'rejected_usage':len(report.get('rejected_usage',[])),
+        'arms':{name:{'training':v['manifest']['report']['training']['passed'],
+                      'holdout':v['manifest']['report']['holdout']['passed'],
+                      'admitted':v['manifest']['report']['admitted'],'reloaded_passed':v['reloaded_passed'],
+                      'parameters':v['manifest']['parameters'],'trainable_parameters':v['manifest']['trainable_parameters'],
+                      'input_update_norm':v['manifest']['report']['input_update_norm'],
+                      'steps':v['manifest']['report']['steps']}
+                for name,v in report['arms'].items()}}
+    print(json.dumps(summary,indent=2));return 0
+
+
+if __name__=='__main__':raise SystemExit(main())
