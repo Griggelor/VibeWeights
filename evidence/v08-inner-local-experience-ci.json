@@ -1,0 +1,64 @@
+{
+  "status": "COMPLETED",
+  "elapsed_seconds": 85.42839318399999,
+  "usage_verified": 31,
+  "requests": [
+    {
+      "port": 0,
+      "status": "REQUESTED",
+      "selected": "recent",
+      "plans": [
+        {
+          "name": "recent",
+          "cases": 32,
+          "status": "ELIGIBLE",
+          "calibration": 8
+        },
+        {
+          "name": "expanded",
+          "cases": 47,
+          "status": "ELIGIBLE",
+          "calibration": 7
+        }
+      ]
+    },
+    {
+      "port": 1,
+      "status": "REQUESTED",
+      "selected": "recent",
+      "plans": [
+        {
+          "name": "recent",
+          "cases": 32,
+          "status": "ELIGIBLE",
+          "calibration": 8
+        },
+        {
+          "name": "expanded",
+          "cases": 47,
+          "status": "ELIGIBLE",
+          "calibration": 8
+        }
+      ]
+    }
+  ],
+  "candidates": {
+    "0": {
+      "training": 32,
+      "holdout": 15,
+      "admitted": false,
+      "reloaded_passed": null
+    },
+    "1": {
+      "training": 32,
+      "holdout": 16,
+      "admitted": true,
+      "reloaded_passed": 16
+    }
+  },
+  "ci": {
+    "run": 46189862818,
+    "job": 141117964204,
+    "commit": "0183717d0535e94f13a73147d1321cc6d91f14bd"
+  }
+}

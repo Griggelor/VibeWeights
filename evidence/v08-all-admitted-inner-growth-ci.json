@@ -1,0 +1,139 @@
+{
+  "status": "COMPLETED",
+  "elapsed_seconds": 143.44591133300003,
+  "verified_usage": 31,
+  "rejected_usage": 1,
+  "expanded_cases": 47,
+  "arms": {
+    "recent-pretrained-fixed-input": {
+      "training": 31,
+      "holdout": 16,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 1025,
+      "input_update_norm": 0,
+      "steps": 62
+    },
+    "recent-pretrained-learned-input": {
+      "training": 31,
+      "holdout": 16,
+      "admitted": true,
+      "reloaded_passed": 16,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.4725735153130868,
+      "steps": 62
+    },
+    "expanded-pretrained-fixed-input": {
+      "training": 47,
+      "holdout": 16,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 1025,
+      "input_update_norm": 0,
+      "steps": 94
+    },
+    "expanded-pretrained-learned-input": {
+      "training": 47,
+      "holdout": 14,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.895187489840769,
+      "steps": 94
+    },
+    "recent-random-learned-input": {
+      "training": 29,
+      "holdout": 10,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.294607135372947,
+      "steps": 62
+    },
+    "expanded-random-learned-input": {
+      "training": 44,
+      "holdout": 14,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.6632230449733392,
+      "steps": 94
+    },
+    "recent-bypass-learned-input": {
+      "training": 31,
+      "holdout": 13,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.413322929950374,
+      "steps": 62
+    },
+    "expanded-bypass-learned-input": {
+      "training": 46,
+      "holdout": 14,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.7992862576068105,
+      "steps": 94
+    }
+  },
+  "growth_selection": "all-admitted",
+  "growth": {
+    "genesis_sha": "475b03317f320520ccb8fee16fa5c510ce4fba8d4c79f6ef5daae5080db35bd7",
+    "revision_sha": "9418aae0f30fc524255ebacb662b54305ed0353e1f65d4427c890b19dc4b4ea5",
+    "added": [
+      "inner-recent-p0"
+    ],
+    "old_head_rows_unchanged_at_admission": true,
+    "before": {
+      "cases": 24,
+      "passed": 24,
+      "new_calls": 0,
+      "new_evaluations": 0,
+      "total_core_calls": 32,
+      "unresolved": 0,
+      "saved_calls": 0
+    },
+    "neutral_after": {
+      "cases": 24,
+      "passed": 24,
+      "new_calls": 0,
+      "new_evaluations": 0,
+      "total_core_calls": 32,
+      "unresolved": 0,
+      "saved_calls": 0
+    },
+    "exploration": {
+      "cases": 64,
+      "passed": 43,
+      "new_calls": 23,
+      "new_evaluations": 33,
+      "total_core_calls": 158,
+      "unresolved": 0,
+      "saved_calls": 22
+    },
+    "after_training": {
+      "cases": 24,
+      "passed": 24,
+      "new_calls": 8,
+      "new_evaluations": 8,
+      "total_core_calls": 32,
+      "unresolved": 0,
+      "saved_calls": 16
+    }
+  },
+  "ci": {
+    "run": 46189591706,
+    "job": 141117194025,
+    "commit": "70520a8e75b2cc50ab34cb6c1bd8c7117702aafe"
+  }
+}

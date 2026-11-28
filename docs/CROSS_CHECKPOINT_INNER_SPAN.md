@@ -7,3 +7,7 @@ Actual real reference chooses Qwen/Qwen3-0.6B-Base pinned existing revision da87
 ## Source recovery
 
 Initial run [46189304764](https://github.com/Griggelor/VibeWeights/actions/runs/46189304764), job141116232434, stopped before fitting: the original config commit 167b8104f88905a951069f5f95f9776908da5f68 downloaded only two of three required files; extraction refused missing config/weights/license. The upstream file tree at https://huggingface.co/Qwen/Qwen3-0.6B/tree/main lists LICENSE creation at c1899de, now pinned in full. No change to extraction gate. Rerun pending; this is a source-precondition failure, not a measured model result.
+
+## Actual result
+
+[CI 46189564108](https://github.com/Griggelor/VibeWeights/actions/runs/46189564108), job141117024427, code2cb95d497f058e9cf92ff78dcd1427823452a0af. Corrected receiver revision c1899de289a04d12100db370d81485cdf75e47ca. Actual source and receiver weights SHA differ, selected block hashes verified distinct. 47 training examples. Base learned16/16 admitted/reloaded16/16, fixed15/16; instruct learned15/16 and fixed15/16, no cross-checkpoint admission. Both random13/16, bypass14/16. All trainable real arms47/47, 94 steps, 144.836s CPU. Different-width tiny tests passed; no real heterogeneous-width admission. [Evidence](../evidence/v08-cross-checkpoint-inner-ci.json).
