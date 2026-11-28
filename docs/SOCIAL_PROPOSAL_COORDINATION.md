@@ -1,6 +1,6 @@
 # dev34 candidate — local proposal alternatives
 
-Implementation, actual CI pending. dev33 admitted a new real usage-derived expert without modifying prior heads, 24/24 before and immediately after growth, but 0/64 exploratory episodes and 16/24 post-exploration. [Measured evidence](../evidence/v08-social-growth-ci.json).
+Matched real CPU experiment and code CI passed. dev33 admitted a new real usage-derived expert without modifying prior heads, 24/24 before and immediately after growth, but 0/64 exploratory episodes and 16/24 post-exploration. [Measured evidence](../evidence/v08-social-growth-ci.json).
 
 ## Protocol
 
@@ -11,3 +11,7 @@ Every evaluated proposal remains in a separate receipt field; committed contribu
 ## Matched evaluation
 
 Repeat dev33 with identical source population, admitted readout, training/shot seeds, 64 previously observed exploratory episodes, and a fresh 8-pair structured evaluation set (24 tasks) disjoint from all prior growth/usage/admission inputs. Two separate CI arms, additive-v1 vs exact-alternatives-v1, same pre-growth baseline. Evaluate immediately after growth and after exploration; report all actual calls, new evaluated and committed contributors, unresolved conflicts and strict verification. No admission changes or tuning on the new holdouts. Three unit/integration regressions cover deterministic alternatives, shot withdrawal, unresolved conflict despite accepting oracle, isolated learning, cost accounting and historical replay. Actual results pending; no claim that real retention is solved.
+
+## Actual result
+
+[CI 46181213815](https://github.com/Griggelor/VibeWeights/actions/runs/46181213815), code 9bc40bcb4d915ecc77e45540f88a9b7c15a848bf, jobs 141090952518 (exact) and 141090952946 (additive). Both arms admit the same new-p1, preserve all prior head rows, pass 24/24 pre-growth and neutral post-growth (32 calls each). Exploration exact 47/64, 180 calls, 38 new evaluations, 17 committed new contributions; additive 0/64, 159 calls, 26 new evaluations/commits. Fresh post-training exact 24/24 with 48 calls, 16 new evaluations and 10 committed new contributions; additive 16/24 with 40 calls, 8 new evaluations/commits. No unresolved overlap reported in exact arm; 17 failed exploration episodes remain. Remote CPU 56.851/57.558 s, not latency benchmarks. All eight technical workflows green. [Log summary](../evidence/v08-social-coordination-ci.json). Exact duplicate coordination restores measured retention, not general semantic equivalence. Extra calls remain; next independent learned peer deference before expensive forwards, with ongoing randomized re-probes and no rank by expertise.
