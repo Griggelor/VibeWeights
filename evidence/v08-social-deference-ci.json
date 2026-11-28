@@ -1,0 +1,282 @@
+{
+  "ci": {
+    "run": 46182269376,
+    "commit": "29a14485b91b3084a586436dc29cf6a39bd2e4c4",
+    "baseline": 46182269313,
+    "tiny": 46182269301
+  },
+  "arms": {
+    "exact-alternatives-v1": {
+      "job": 141094266961,
+      "status": "COMPLETED",
+      "elapsed_seconds": 69.73599683499998,
+      "usage_verified": 31,
+      "usage_cases": 32,
+      "arms": {
+        "pretrained": [
+          {
+            "port": 0,
+            "status": "REQUESTED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 8,
+            "holdout": 15,
+            "admitted": false,
+            "reloaded_passed": null
+          },
+          {
+            "port": 1,
+            "status": "REQUESTED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 8,
+            "holdout": 16,
+            "admitted": true,
+            "reloaded_passed": 16
+          }
+        ],
+        "random": [
+          {
+            "port": 0,
+            "status": "ABSTAINED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 4,
+            "holdout": null,
+            "admitted": false,
+            "reloaded_passed": null
+          },
+          {
+            "port": 1,
+            "status": "REQUESTED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 7,
+            "holdout": 15,
+            "admitted": false,
+            "reloaded_passed": null
+          }
+        ],
+        "embedding-only": [
+          {
+            "port": 0,
+            "status": "REQUESTED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 7,
+            "holdout": 14,
+            "admitted": false,
+            "reloaded_passed": null
+          },
+          {
+            "port": 1,
+            "status": "REQUESTED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 8,
+            "holdout": 16,
+            "admitted": false,
+            "reloaded_passed": null
+          }
+        ]
+      },
+      "proposal_policy": "exact-alternatives-v1",
+      "growth": {
+        "genesis_sha": "475b03317f320520ccb8fee16fa5c510ce4fba8d4c79f6ef5daae5080db35bd7",
+        "revision_sha": "7bffb247670cba617b983ae48e73e8dfd53e0275b08d10ec60e71506a58e2123",
+        "added": [
+          "new-p1"
+        ],
+        "old_head_rows_unchanged_at_admission": true,
+        "before": {
+          "cases": 24,
+          "passed": 24,
+          "new_calls": 0,
+          "new_evaluations": 0,
+          "total_core_calls": 32,
+          "unresolved": 0,
+          "yielded": 0,
+          "saved_calls": 0
+        },
+        "neutral_after": {
+          "cases": 24,
+          "passed": 24,
+          "new_calls": 0,
+          "new_evaluations": 0,
+          "total_core_calls": 32,
+          "unresolved": 0,
+          "yielded": 0,
+          "saved_calls": 0
+        },
+        "exploration": {
+          "cases": 64,
+          "passed": 47,
+          "new_calls": 17,
+          "new_evaluations": 38,
+          "total_core_calls": 180,
+          "unresolved": 0,
+          "yielded": 0,
+          "saved_calls": 0
+        },
+        "after_training": {
+          "cases": 24,
+          "passed": 24,
+          "new_calls": 10,
+          "new_evaluations": 16,
+          "total_core_calls": 48,
+          "unresolved": 0,
+          "yielded": 0,
+          "saved_calls": 0
+        }
+      }
+    },
+    "learned-deference-v2": {
+      "job": 141094267215,
+      "status": "COMPLETED",
+      "elapsed_seconds": 71.81788575,
+      "usage_verified": 31,
+      "usage_cases": 32,
+      "arms": {
+        "pretrained": [
+          {
+            "port": 0,
+            "status": "REQUESTED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 8,
+            "holdout": 15,
+            "admitted": false,
+            "reloaded_passed": null
+          },
+          {
+            "port": 1,
+            "status": "REQUESTED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 8,
+            "holdout": 16,
+            "admitted": true,
+            "reloaded_passed": 16
+          }
+        ],
+        "random": [
+          {
+            "port": 0,
+            "status": "ABSTAINED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 4,
+            "holdout": null,
+            "admitted": false,
+            "reloaded_passed": null
+          },
+          {
+            "port": 1,
+            "status": "REQUESTED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 7,
+            "holdout": 15,
+            "admitted": false,
+            "reloaded_passed": null
+          }
+        ],
+        "embedding-only": [
+          {
+            "port": 0,
+            "status": "REQUESTED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 7,
+            "holdout": 14,
+            "admitted": false,
+            "reloaded_passed": null
+          },
+          {
+            "port": 1,
+            "status": "REQUESTED",
+            "evidence_classes": [
+              23,
+              24
+            ],
+            "calibration": 8,
+            "holdout": 16,
+            "admitted": false,
+            "reloaded_passed": null
+          }
+        ]
+      },
+      "proposal_policy": "learned-deference-v2",
+      "growth": {
+        "genesis_sha": "3349836444cebef37825b805bf9e63d581648714b63f5977ff12dd025d48c475",
+        "revision_sha": "c7d3b73ad135214d1627a7458547fa205df039741db987a244c60e0285e64f71",
+        "added": [
+          "new-p1"
+        ],
+        "old_head_rows_unchanged_at_admission": true,
+        "before": {
+          "cases": 24,
+          "passed": 24,
+          "new_calls": 0,
+          "new_evaluations": 0,
+          "total_core_calls": 32,
+          "unresolved": 0,
+          "yielded": 0,
+          "saved_calls": 0
+        },
+        "neutral_after": {
+          "cases": 24,
+          "passed": 24,
+          "new_calls": 0,
+          "new_evaluations": 0,
+          "total_core_calls": 32,
+          "unresolved": 0,
+          "yielded": 0,
+          "saved_calls": 0
+        },
+        "exploration": {
+          "cases": 64,
+          "passed": 48,
+          "new_calls": 16,
+          "new_evaluations": 32,
+          "total_core_calls": 154,
+          "unresolved": 0,
+          "yielded": 26,
+          "saved_calls": 13
+        },
+        "after_training": {
+          "cases": 24,
+          "passed": 24,
+          "new_calls": 9,
+          "new_evaluations": 9,
+          "total_core_calls": 32,
+          "unresolved": 0,
+          "yielded": 16,
+          "saved_calls": 16
+        }
+      }
+    }
+  }
+}

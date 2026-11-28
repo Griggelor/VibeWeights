@@ -15,6 +15,7 @@ from .environment import identifier
 from .qwen3_fragments import _hash
 from . import social_revisions
 from . import social_proposals
+from . import social_deference
 
 CONTRACT='social-episodes-v1'
 SELF_THRESHOLD=.35
@@ -214,7 +215,7 @@ class SocialPopulation:
         It receives only the additive group value. No oracle calls before
         participation is fixed. It cannot provide an ideal member assignment.
         """
-        if proposal_policy not in ('additive-v1',social_proposals.POLICY):
+        if proposal_policy not in ('additive-v1',social_proposals.POLICY,social_deference.POLICY):
             raise ContractError('social proposal policy')
         if proposal_policy!= 'additive-v1' and self.credit_policy!='isolated-activation-v2':
             raise ContractError('proposal coordination requires isolated activation credit')
@@ -269,6 +270,11 @@ class SocialPopulation:
                                 if len(members)>=member_budget:raise ContractError('social member budget')
                                 members.add(peer);emit(Op.JOIN,peer,owner)
                     if before==members:break
+            deference=None
+            if proposal_policy==social_deference.POLICY:
+                members,deference=social_deference.negotiate(self.db,chain,session,episode,z,members,
+                    seed=seed,oracle_id=oracle_id,all_active=all_active)
+                events.extend(deference['events'])
             # Random exploration, independent of competence scores; only
             # inactive candidates, no repeat, and bounded by remaining budget.
             available=sorted(set(self.cores)-members)
@@ -282,7 +288,7 @@ class SocialPopulation:
                 contributions[owner]=list(v);emit(Op.PROBE if owner in shot_ids else Op.PROPOSE,owner)
             evaluated=contributions
             coordination=None
-            if proposal_policy==social_proposals.POLICY:
+            if proposal_policy in (social_proposals.POLICY,social_deference.POLICY):
                 contributions,coordination=social_proposals.coordinate(evaluated,shot_ids,
                     seed=seed,session=session,episode=episode)
                 events.extend(coordination['events'])
@@ -333,6 +339,9 @@ class SocialPopulation:
             if coordination is not None:
                 receipt['proposal_coordination']={**coordination,'evaluated':evaluated}
                 receipt['evaluated_members']=sorted(evaluated)
+            if deference is not None:
+                receipt['peer_deference']=deference
+                receipt['alternative_learning']=learn
             if len(chain)>1:receipt['population_sha256']=chain[-1][1]
             if isolated is not None:
                 receipt['isolated_activation']=isolated

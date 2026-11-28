@@ -252,3 +252,11 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev34 measured: redundancy retention restored, extra computation remains
 
 - Code 9bc40bcb4d915ecc77e45540f88a9b7c15a848bf, CI 46181213815 jobs 141090952518 exact/141090952946 additive. Both 24/24 pre/immediate post-growth, 32 calls. Exploration exact47/64, 180 calls, new38 evaluated/17 committed; additive0/64,159 calls, new26/26. Post exact24/24,48 calls,new16/10 vs additive16/24,40 calls,new8/8. No unresolved overlap exact, but 17 exploration failures. All eight technical workflows green. [Evidence](../evidence/v08-social-coordination-ci.json). Next local experiential alternative memory and pre-forward deference; no general semantic or target GPU claim.
+
+### dev35 – experiential peer deference before expensive computation
+
+- dev34 actual 24/24 post-growth retention,48 calls vs pre32, preserved 0cca72682f58f965664d28c1a784a03288dce86c. dev35 opt-in 149231a505bb3414496982519613bfdf53b8c2fa: bounded local pair history, 3 distinct verified equal nonzero proposals, no mismatch, same context/oracle/artifacts; episode ticket, direct retained peer only; deferred peers remain shot candidates, eval-only excluded. Exact final coordination and verification retained, no extra competence mapping, no permanent exclusion. Two regressions and matched real CI fresh holdout, compare actual calls/savings and success. [Contract](SOCIAL_PEER_DEFERENCE.md). Evidence/results pending; no speedup or general semantics claim. dev33 merged main f037092656d3d78ac1ba8fe6ee1ccd4dee8689ea.
+
+### dev35 measured: retained competence, fewer core calls
+
+- Code 29a14485b91b3084a586436dc29cf6a39bd2e4c4, CI 46182269376 jobs 141094266961 exact/141094267215 deference. Both 24/24 pre/immediate/post-growth; post calls48 vs32 (-33.3%), new committed10 vs9; exploration47/64 and180 calls vs48/64 and154 calls. All nine technical workflows green. Total CPU69.736/71.818s, no runtime speedup. Genesis/revision digests differ between independently run arms (bitwise identity not established); same protocol/admission outcomes. [Evidence](../evidence/v08-social-deference-ci.json). Next local history-bound conflict yielding with no current oracle access, strict abstention on ambiguity. No GPU/general semantic ABI claim.

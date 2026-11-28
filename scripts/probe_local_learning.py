@@ -75,6 +75,17 @@ COORD_FORM=[('Which train goes to the harbor?',1),('The train goes to the harbor
  ('Will the museum be open tomorrow?',1),('The museum opens tomorrow.',0)]
 
 
+# Fresh comparison holdouts for dev35; neither dev33 nor dev34 sets reused.
+DEFERENCE_SENT=[('The mechanic did a superb job.',1),('The meal was utterly inedible.',0),
+ ('The apartment was bright and immaculate.',1),('The rude reception spoiled our visit.',0),
+ ('The new headphones sound fantastic.',1),('The package was damaged beyond repair.',0),
+ ('The play was thoroughly entertaining.',1),('The performance was painfully dull.',0)]
+DEFERENCE_FORM=[('Who borrowed the red umbrella?',1),('I borrowed the red umbrella.',0),
+ ('Where did you leave the receipt?',1),('I left the receipt on the counter.',0),
+ ('Is the garden gate still open?',1),('The garden gate is still open.',0),
+ ('When will the bakery reopen?',1),('The bakery reopens at dawn.',0)]
+
+
 def growth_trial(db,cores,added,usage,held,*,proposal_policy='additive-v1'):
     from vibeweights.social_revisions import history
     from vibeweights.usage_adapters import validate_usage
@@ -89,12 +100,14 @@ def growth_trial(db,cores,added,usage,held,*,proposal_policy='additive-v1'):
                              'scores':r['scores'],'shot_ids':r['shot_ids'],'events':r['events'],
                              'core_calls':r['core_calls'],'candidate':r['candidate'],'released':r['released'],
                              'evaluated_members':r.get('evaluated_members',r['members']),
-                             'coordination':r.get('proposal_coordination')})
+                             'coordination':r.get('proposal_coordination'),'deference':r.get('peer_deference')})
         return {'cases':len(rows),'passed':sum(v['verified'] for v in rows),
                 'new_calls':sum(c.id in v['members'] for v in rows for c in added),
                 'new_evaluations':sum(c.id in v['evaluated_members'] for v in rows for c in added),
                 'total_core_calls':sum(v['core_calls'] for v in rows),
                 'unresolved':sum(bool(v['coordination'] and v['coordination']['conflicts']) for v in rows),
+                'yielded':sum(len(v['deference']['yielded']) if v['deference'] else 0 for v in rows),
+                'saved_calls':sum(len(set(v['deference']['yielded'])-set(v['evaluated_members'])) if v['deference'] else 0 for v in rows),
                 'rows':rows}
     before=assess(p,'growth-before',held)
     rows=db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()
@@ -119,9 +132,11 @@ def main():
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--growth',action='store_true')
-    p.add_argument('--compare-coordination',choices=('additive-v1','exact-alternatives-v1'))
+    p.add_argument('--compare-coordination',choices=('additive-v1','exact-alternatives-v1','learned-deference-v2'))
+    p.add_argument('--efficiency-holdouts',action='store_true')
     args=p.parse_args()
     if args.compare_coordination and not args.growth:p.error('comparison requires --growth')
+    if args.efficiency_holdouts and not args.compare_coordination:p.error('efficiency comparison requires a policy')
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter()
@@ -137,11 +152,14 @@ def main():
     usage=[cases(SENT_USAGE+NEW_SENT),cases(FORM_USAGE+NEW_FORM)]
     held_growth=[cases(GROWTH_SENT),cases(GROWTH_FORM)]
     if args.compare_coordination:held_growth=[cases(COORD_SENT),cases(COORD_FORM)]
+    if args.efficiency_holdouts:held_growth=[cases(DEFERENCE_SENT),cases(DEFERENCE_FORM)]
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
         t,a=cases(train_text),cases(admission_text);trainsets.append(t)
         prior=t+a+usage[i]+(cases(PREVIOUS_HOLDOUT) if i==0 else [])
         if {x for x,_ in final[i]}&{x for x,_ in prior}:raise RuntimeError('final overlap')
-        if {x for x,_ in held_growth[i]}&{x for x,_ in prior+final[i]+(cases((GROWTH_SENT,GROWTH_FORM)[i]) if args.compare_coordination else [])}:raise RuntimeError('growth holdout overlap')
+        older=(cases((GROWTH_SENT,GROWTH_FORM)[i]) if args.compare_coordination else [])
+        if args.efficiency_holdouts:older+=cases((COORD_SENT,COORD_FORM)[i])
+        if {x for x,_ in held_growth[i]}&{x for x,_ in prior+final[i]+older}:raise RuntimeError('growth holdout overlap')
         enc=FrozenPrefix(store,depth,pooling=pooling)
         spec=fit_experiment(enc,t,a,topic=name,training_oracle='readout-train-v1',
             holdout_oracle='readout-admission-v1',output=root/name,conditioning='train-centered-radius-v1')
@@ -212,7 +230,7 @@ def main():
     if args.growth:
         summary['proposal_policy']=args.compare_coordination or 'additive-v1'
         g=report.get('growth',{'status':'NO_GROWTH'})
-        summary['growth']={k:({j:v[j] for j in ('cases','passed','new_calls','new_evaluations','total_core_calls','unresolved')} if isinstance(v,dict) and 'rows' in v else v) for k,v in g.items()}
+        summary['growth']={k:({j:v[j] for j in ('cases','passed','new_calls','new_evaluations','total_core_calls','unresolved','yielded','saved_calls')} if isinstance(v,dict) and 'rows' in v else v) for k,v in g.items()}
     print(json.dumps(summary,indent=2))
     return 0
 
