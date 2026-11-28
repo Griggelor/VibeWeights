@@ -108,7 +108,8 @@ class LatentTransport:
             if step.get('kind')=='span':
                 if step!=self._span(start,stop):raise ContractError('latent packet block provenance')
             elif step.get('kind')=='bridge':
-                bridge=self.bridges.get(step.get('manifest_sha256'))
+                if type(step.get('manifest_sha256')) is not str:raise ContractError('latent packet bridge identity')
+                bridge=self.bridges.get(step['manifest_sha256'])
                 if bridge is None or step!=self._bridge_step(bridge):
                     raise ContractError('latent packet bridge not approved')
             else:raise ContractError('latent packet route kind')
@@ -140,6 +141,7 @@ class LatentTransport:
     @torch.inference_mode()
     def translate(self,packet,bridge_sha,*,session,episode):
         m,h=self._read(packet,session,episode)
+        if type(bridge_sha) is not str:raise ContractError('latent packet bridge identity')
         bridge=self.bridges.get(bridge_sha)
         if bridge is None:raise ContractError('latent packet bridge not approved')
         step=self._bridge_step(bridge)
