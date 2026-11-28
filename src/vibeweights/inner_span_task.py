@@ -126,12 +126,19 @@ def _eval(core,latents,labels,t):
             'predictions':pred.tolist(),'scores':scores.tolist()}
 
 
-def fit_inner_experiment(core,cooperation,proof,holdout,*,holdout_oracle,output,rank=16,epochs=3,adapt_input=True):
+def fit_inner_experiment(core,cooperation,proof,holdout,*,holdout_oracle,output,rank=16,epochs=3,adapt_input=True,calibration_proof=None):
     if not isinstance(core,InnerSpan) or type(adapt_input) is not bool:
         raise ContractError('inner adapter fit contract')
     identifier(holdout_oracle)
-    train=_cases(core,validate_usage(cooperation,proof));held=_cases(core,holdout)
-    if holdout_oracle==proof['oracle_id'] or set(x for x,_ in train)&set(x for x,_ in held):
+    train=_cases(core,validate_usage(cooperation,proof))
+    calibration=calibration_proof is not None
+    if calibration:
+        if (holdout is not None or holdout_oracle!=proof['oracle_id']
+            or any(calibration_proof.get(k)!=proof[k] for k in ('session','oracle_id','port'))):
+            raise ContractError('inner adapter calibration source')
+        held=_cases(core,validate_usage(cooperation,calibration_proof))
+    else:held=_cases(core,holdout)
+    if (not calibration and holdout_oracle==proof['oracle_id']) or set(x for x,_ in train)&set(x for x,_ in held):
         raise ContractError('inner adapter independent holdout')
     if (type(rank) is not int or not 1<=rank<=32 or type(epochs) is not int or not 1<=epochs<=4
         or len(train)*epochs>128 or sum(len(x) for x,_ in train)>512 or sum(len(x) for x,_ in held)>512
@@ -174,20 +181,24 @@ def fit_inner_experiment(core,cooperation,proof,holdout,*,holdout_oracle,output,
     hx=[core.latent(v) for v,_ in held];test=_eval(core,hx,[y for _,y in held],live)
     passed=observed['passed']==observed['cases'] and test['passed']==test['cases']
     report={'training':observed,'holdout':test,'initial_training':initial,'passed':passed,
-        'admitted':bool(passed and core.mode=='pretrained' and adapt_input),
+        'admitted':bool(passed and core.mode=='pretrained' and adapt_input and not calibration),
         'training_sha256':_hash(train),'holdout_sha256':_hash(held),'holdout_oracle':holdout_oracle,
         'initial_fit':initial_fit,'conditioning':conditioning,'epochs':epochs,'steps':len(losses),
         'losses':losses,'input_adapted':adapt_input,'original_receiver_frozen':True,
         'input_update_norm':float(sum((fitted[k]-t[k].cpu()).double().square().sum() for k in ('left','right','bias')).sqrt())}
+    if calibration:report['calibration_only']=True
     output.parent.mkdir(parents=True,exist_ok=True)
     stage=Path(tempfile.mkdtemp(prefix='.inner-adapter-',dir=output.parent))
     try:
         path=stage/'adapter.safetensors';save_file(fitted,str(path),metadata={'contract':CONTRACT})
         if validate_usage(cooperation,proof)!=train:raise ContractError('inner adapter source changed')
+        if calibration and validate_usage(cooperation,calibration_proof)!=held:
+            raise ContractError('inner adapter calibration source changed')
         m={'contract':CONTRACT,'core':core.ref,'usage_evidence':proof,'rank':rank,
            'parameters':sum(v.numel() for v in fitted.values()),'trainable_parameters':sum(v.numel() for v in active),
            'receiver_fp32_bytes':core.core_bytes,'artifact_sha256':digest(path),'artifact_bytes':path.stat().st_size,
            'report':report,'torch':str(torch.__version__)}
+        if calibration:m['calibration_evidence']=calibration_proof
         _write(stage/'manifest.json',{'manifest':m,'sha256':_hash(m)});stage.rename(output);return m
     finally:
         if stage.exists():shutil.rmtree(stage)
@@ -201,7 +212,8 @@ class InnerSpanCompetence:
         if _hash(m)!=env['sha256'] or m['contract']!=CONTRACT or m['core']!=core.ref:
             raise ContractError('inner adapter manifest integrity')
         r=m['report']
-        if (core.mode!='pretrained' or r['input_adapted'] is not True or r['admitted'] is not True
+        if (core.mode!='pretrained' or r.get('calibration_only',False) or 'calibration_evidence' in m
+            or r['input_adapted'] is not True or r['admitted'] is not True
             or r['passed'] is not True or r['original_receiver_frozen'] is not True
             or any(not r[k]['cases'] or r[k]['passed']!=r[k]['cases'] for k in ('training','holdout'))):
             raise ContractError('inner adapter not admitted')
