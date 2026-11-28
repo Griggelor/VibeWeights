@@ -27,11 +27,11 @@ def coordinate(proposals,shots,*,seed,session,episode):
         # Zero is not a resource claim; preserve each original zero contribution.
         if not any(vector):
             for owner in owners:
-                classes.append({'vector':vector,'owners':[owner],'representative':owner,'normal':owner not in shots})
+                classes.append({'vector':list(vector),'owners':[owner],'representative':owner,'normal':owner not in shots})
             continue
         def ticket(owner):return (_hash([POLICY,seed,session,episode,list(vector),owner]),owner)
         winner=min(owners,key=ticket)
-        classes.append({'vector':vector,'owners':owners,'representative':winner,
+        classes.append({'vector':list(vector),'owners':owners,'representative':winner,
                         'normal':any(k not in shots for k in owners)})
         for owner in owners:
             if owner!=winner:events.append({'kind':'ALTERNATIVE_YIELD','owner':owner,'peer':winner})
