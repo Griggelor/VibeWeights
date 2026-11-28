@@ -1,6 +1,6 @@
 # dev42 candidate — task-driven input/output adapters for a non-prefix span
 
-Implementation, CI/results pending. dev37/dev38/dev40 gap-reconstruction candidates all failed strict downstream parity. dev40 improved mean logit error but matched initial RMS argmax10/12. [Evidence](../evidence/v08-receiver-bridge-ci.json). Native byte transport dev41 is separate. Rather than assuming an expert must reproduce the original model chain, test whether an arbitrary frozen inner span can learn a useful task directly from verified usage.
+Real experiment completed; all technical checks passed, no candidate admitted. dev37/dev38/dev40 gap-reconstruction candidates all failed strict downstream parity. dev40 improved mean logit error but matched initial RMS argmax10/12. [Evidence](../evidence/v08-receiver-bridge-ci.json). Native byte transport dev41 is separate. Rather than assuming an expert must reproduce the original model chain, test whether an arbitrary frozen inner span can learn a useful task directly from verified usage.
 
 ## Contract
 
@@ -9,3 +9,7 @@ A source frozen native prefix produces token latents. A trainable rank16 RMS-fea
 ## Real experiment
 
 Reproduce existing two admitted parents and social seed7, collect every verified joint result among 32 previously used pairs (report failures, no success-subset beyond required verification). Reopen source DB; derive training labels only through collect_usage. Fixed source prefix0..4 and inner span8..14, real fixed/learned input share same frozen core instance; random/bypass matched adapter shape. Same 16 new disjoint sentiment holdouts for all. Report training/holdout, input update norm, trainable/total parameters and exact reload only if admitted. Host still selects source session/port/span and independent holdout; not autonomous competence discovery, not heterogeneous model/tokenizer alignment, not an actual general latent language. Task labels in source oracle, not ideal expert routing targets. Tiny test actual verified source receipts, fixed input, update, frozen original weights, disjoint split and strict reload/source guard. CPU CI.
+
+## Actual result
+
+[CI 46188188000](https://github.com/Griggelor/VibeWeights/actions/runs/46188188000), job141112732376. 31/32 verified usage episodes, all four arms31/31 training. Fresh holdout: pretrained learned-input15/16, fixed14/16, random11/16, bypass13/16. None admitted. 34,817 stored parameters, learned arms all trainable vs 1,025 fixed; 93 steps. Input update norms real1.66071, random1.71522, bypass1.86111, fixed0. 60.247s CPU. All three code workflows green. [Evidence](../evidence/v08-inner-span-task-ci.json). Suggestive benefit, not conclusive pretrained-specific competence. Next increase distinct verified usage coverage, compare matched training schedule with fresh holdout. No relaxation of gate.
