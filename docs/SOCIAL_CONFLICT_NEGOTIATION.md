@@ -1,6 +1,6 @@
 # dev36 candidate — historical bilateral conflict negotiation
 
-Implementation, CI/results pending. dev35 retained 24/24 at 32 vs 48 core calls. [Evidence](../evidence/v08-social-deference-ci.json). Its two independent runner arms had different artifact identities; this new trial uses one shared admitted core instance.
+Real matched reference passed; all nine code CI workflows green. dev35 retained 24/24 at 32 vs 48 core calls. [Evidence](../evidence/v08-social-deference-ci.json). Its two independent runner arms had different artifact identities; this new trial uses one shared admitted core instance.
 
 ## Contract
 
@@ -9,3 +9,7 @@ Opt-in historical-conflicts-v3 retains existing isolated activation, partner rec
 ## Validation
 
 Three base tests: repeated same input insufficient, frozen evaluation not evidence, three distinct observations permit yield, restart replay, distribution reversal wrong choice blocked and subsequently revoked, integrity corruption rollback, unequal supports remain unresolved. Real experiment with one admitted 6-block Qwen3 form readout and one intentionally fallible constant positive analytic peer. All-active forces both forwards to isolate post-forward coordination; no claim of fully autonomous participant selection. Same core instance and identity, same usage and 16 new disjoint balanced holdouts, separate sessions/DB restart. Exact-alternatives, historical learned, historical frozen controls. Count all core calls, unresolved overlaps and yields. No current oracle-driven choice, no tuning, strict admission unchanged. Form readout has no established pretrained-specific advantage. No heterogeneous latent alignment, general conflict reasoning, runtime speed or GPU claim. Next: richer latent interfaces, local learned conflict heads and partial/joint verification, shot-triggered communication and real target device.
+
+## Actual result
+
+[CI 46183256841](https://github.com/Griggelor/VibeWeights/actions/runs/46183256841), job 141097380434, code 0c98f9cc43b5a21aedf03c2a1c03204766cad651. All three arms used identical real-core hash b5ffc0f846c111c36b800fbdec7a245837a7ab0b2c513ac55ad993fb7abfd09d. Exact and frozen each 8/16 training and fresh holdout, eight unresolved conflicts each. Historical learning 13/16 training, five yields, three unresolved; 16/16 fresh holdout, eight yields, zero unresolved. Every arm 32 calls per phase; no computational saving claimed. Total CPU elapsed 18.043 s. [Evidence](../evidence/v08-social-conflict-ci.json). Controlled forced all-active real form readout vs constant analytic peer, not general neural negotiation or pretrained-specific form advantage. Next trainable latent bridge between actual structural fragment boundaries.
