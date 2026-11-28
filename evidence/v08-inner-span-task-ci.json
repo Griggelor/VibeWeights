@@ -1,0 +1,53 @@
+{
+  "status": "COMPLETED",
+  "elapsed_seconds": 60.24721869599999,
+  "verified_usage": 31,
+  "rejected_usage": 1,
+  "arms": {
+    "pretrained-fixed-input": {
+      "training": 31,
+      "holdout": 14,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 1025,
+      "input_update_norm": 0,
+      "steps": 93
+    },
+    "pretrained-learned-input": {
+      "training": 31,
+      "holdout": 15,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.660710034174949,
+      "steps": 93
+    },
+    "random-learned-input": {
+      "training": 31,
+      "holdout": 11,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.7152226167230016,
+      "steps": 93
+    },
+    "bypass-learned-input": {
+      "training": 31,
+      "holdout": 13,
+      "admitted": false,
+      "reloaded_passed": null,
+      "parameters": 34817,
+      "trainable_parameters": 34817,
+      "input_update_norm": 1.861107694201807,
+      "steps": 93
+    }
+  },
+  "ci": {
+    "run": 46188188000,
+    "job": 141112732376,
+    "commit": "bf4ce549107e38f0b549eebacd605103f8d29d2e"
+  }
+}

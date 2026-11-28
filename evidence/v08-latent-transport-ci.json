@@ -1,0 +1,179 @@
+{
+  "status": "PASS",
+  "source": {
+    "config_sha256": "504a6b58c4271583724e66584b6b7698aea18450209df6b2f7582df0e89cee59",
+    "license_sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+    "model_id": "Qwen/Qwen3-0.6B-Base",
+    "origin": "PRETRAINED",
+    "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "weights_bytes": 1192135096,
+    "weights_sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+  },
+  "device": "cpu",
+  "prompts": [
+    "The stars appeared above the mountains.",
+    "def product(a, b): return a * b",
+    "What is the capital of Greece?"
+  ],
+  "token_cases": [
+    [
+      785,
+      9759,
+      9723,
+      3403,
+      279,
+      23501,
+      13
+    ],
+    [
+      750,
+      1985,
+      2877,
+      11,
+      293,
+      1648,
+      470,
+      264,
+      353,
+      293
+    ],
+    [
+      3838,
+      374,
+      279,
+      6722,
+      315,
+      24427,
+      30
+    ]
+  ],
+  "partitions": {
+    "6": [
+      {
+        "tokens": 7,
+        "hops": 5,
+        "packet_bytes": [
+          29589,
+          30039,
+          30489,
+          30939,
+          31255
+        ],
+        "max_abs_error": 0,
+        "all_logits_equal": true,
+        "all_argmax_equal": true
+      },
+      {
+        "tokens": 10,
+        "hops": 5,
+        "packet_bytes": [
+          41878,
+          42328,
+          42778,
+          43228,
+          43544
+        ],
+        "max_abs_error": 0,
+        "all_logits_equal": true,
+        "all_argmax_equal": true
+      },
+      {
+        "tokens": 7,
+        "hops": 5,
+        "packet_bytes": [
+          29589,
+          30039,
+          30489,
+          30939,
+          31255
+        ],
+        "max_abs_error": 0,
+        "all_logits_equal": true,
+        "all_argmax_equal": true
+      }
+    ],
+    "8": [
+      {
+        "tokens": 7,
+        "hops": 4,
+        "packet_bytes": [
+          29723,
+          30307,
+          30891,
+          31207
+        ],
+        "max_abs_error": 0,
+        "all_logits_equal": true,
+        "all_argmax_equal": true
+      },
+      {
+        "tokens": 10,
+        "hops": 4,
+        "packet_bytes": [
+          42012,
+          42596,
+          43180,
+          43496
+        ],
+        "max_abs_error": 0,
+        "all_logits_equal": true,
+        "all_argmax_equal": true
+      },
+      {
+        "tokens": 7,
+        "hops": 4,
+        "packet_bytes": [
+          29723,
+          30307,
+          30891,
+          31207
+        ],
+        "max_abs_error": 0,
+        "all_logits_equal": true,
+        "all_argmax_equal": true
+      }
+    ],
+    "16": [
+      {
+        "tokens": 7,
+        "hops": 2,
+        "packet_bytes": [
+          30262,
+          31114
+        ],
+        "max_abs_error": 0,
+        "all_logits_equal": true,
+        "all_argmax_equal": true
+      },
+      {
+        "tokens": 10,
+        "hops": 2,
+        "packet_bytes": [
+          42551,
+          43403
+        ],
+        "max_abs_error": 0,
+        "all_logits_equal": true,
+        "all_argmax_equal": true
+      },
+      {
+        "tokens": 7,
+        "hops": 2,
+        "packet_bytes": [
+          30262,
+          31114
+        ],
+        "max_abs_error": 0,
+        "all_logits_equal": true,
+        "all_argmax_equal": true
+      }
+    ]
+  },
+  "elapsed_seconds": 50.514558924999996,
+  "scope": "same-source native packet transport, no learned bridge admitted",
+  "ci": {
+    "run": 46187836360,
+    "job": 141111639062,
+    "commit": "4a866925ef68eaaabdcd2fff91148bf00932146e"
+  }
+}

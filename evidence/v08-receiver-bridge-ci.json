@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETED",
+  "elapsed_seconds": 45.657216965,
+  "device": "cpu",
+  "admitted": false,
+  "reload_checked": false,
+  "parameters": 66560,
+  "training_steps": 72,
+  "mean_training_loss_by_epoch": [
+    0.08580772206187248,
+    0.06201738631352782,
+    0.04860031961773833
+  ],
+  "arms": {
+    "identity": {
+      "cases": 12,
+      "last_argmax_equal": 8,
+      "mean_boundary_relative_error": 0.005466583723865297,
+      "mean_logit_relative_error": 0.3939377608148575,
+      "max_logit_relative_error": 1.1427131897703147
+    },
+    "initial": {
+      "cases": 12,
+      "last_argmax_equal": 10,
+      "mean_boundary_relative_error": 0.0046233498922608396,
+      "mean_logit_relative_error": 0.25775550635899963,
+      "max_logit_relative_error": 0.6466902550340597
+    },
+    "learned": {
+      "cases": 12,
+      "last_argmax_equal": 10,
+      "mean_boundary_relative_error": 0.004638321750620826,
+      "mean_logit_relative_error": 0.2368097197606144,
+      "max_logit_relative_error": 0.602526697897672
+    }
+  },
+  "ci": {
+    "run": 46187568908,
+    "job": 141110813182,
+    "commit": "138d86ac6abc6eb927c507ddbe1b63aaf0ac6b55"
+  }
+}

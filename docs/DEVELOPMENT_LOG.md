@@ -297,3 +297,13 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev41 – versionierte latente Aktivierungsnachrichten
 
 - f302cc42393c4271ec02da799741346d8dc1e637 stores dev38 and dev39 measured evidence and live bridge manifest checks. a93e48464e575ec9d8351ce44537bd2151a45212: bounded safetensors byte packets, session/episode/store/boundary/route and block provenance, independent recipient span load, explicit admitted bridge allowlist only, final logits terminal boundary. Two tiny tests and real 3×3 native partition transport parity experiment. [Contract](LATENT_PACKET_TRANSPORT.md). CI/results pending; same-source fixed native route, no universal latent language, no distributed networking or GPU acceptance. No failed bridge bypass.
+
+### dev40 measured and dev42 direct inner-span task adaptation
+
+- dev40 actual CI46187568908 job141110813182, identity8/12, initial10/12, refined10/12; mean logit .3939/.2578/.2368, max .6025 refined. 72 steps loss .08581→.04860, 45.657s CPU, no admission. [Evidence](../evidence/v08-receiver-bridge-ci.json). Do not require original gap reconstruction for new task competence. dev38 merged main 2bd9af73a1a29044bc15c4e2dcfd9c12f13d4e5a.
+- dev42 7fab323628771095913904bfa60cbbff56ec6400: verified usage-only binary labels train input and output adapters for nonadjacent frozen inner span, no skipped block/teacher target. Source0..4, receiver8..14, fixed/learned input real same core, random/bypass same trainable shape, rank16, fixed3epochs, independent fresh16 holdouts, strict artifact gate and live proof. [Contract](USAGE_TRAINED_INNER_SPAN.md). One tiny test, real CI. Same source, host task/port/span selection, no social admission/general language/GPU claim. Results pending.
+
+### dev41/dev42 actual results
+
+- dev41 CI46187836360 job141111639062 all nine native packet comparisons bit-exact (error0), 5/4/2 hops,50.515s CPU, all six workflows green; merged main8586d3b9dd59092971e48004bf764e946881930b. [Evidence](../evidence/v08-latent-transport-ci.json).
+- dev42 codebf4ce549107e38f0b549eebacd605103f8d29d2e, CI46188188000 job141112732376: 31/32 verified sources, all arms31/31 train; learned real15/16, fixed14/16, random11/16, bypass13/16 held; no admission,93 steps,60.247s CPU. All three code workflows green. [Evidence](../evidence/v08-inner-span-task-ci.json). No gate relaxation. Next larger distinct source coverage and integration path for admitted inner spans; separate cross-checkpoint reference.
