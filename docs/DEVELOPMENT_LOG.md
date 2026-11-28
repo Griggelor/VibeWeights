@@ -280,3 +280,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev38 – conditioned latent feature experiments
 
 - dev37 negative admission preserved 09c2b4fc3e73ab62c0c4bf49260f651f424b74f0. dev38 7e85431f42c32c5d0423bc3e7d9860b2d6b37172: token RMS and causal mean features, residual regression, no future/cross-sequence context, artifact mode binding, legacy raw default. Matched parameter counts rank32 raw/RMS vs21 causal, two gaps, fresh 12 holdouts, identity/shuffled controls. Three tiny tests, real CI. [Contract](CONDITIONED_LATENT_BRIDGE.md). Gate unchanged, no downstream feedback or heterogeneous assimilation claim. Actual results pending.
+
+### dev39 – Shots können eigene rekursive Koalitionen auslösen
+
+- c5a13d79e0726279e48a798bb7f9cb417b385c4e: opt-in shot_recall, gemeinsame Member/Invite-Budgets, lokale Rekrutierung durch Shot und Nachfolger, explorative Provenienz, keine erneute Einladung bereits zurückgetretener Peers außer direktem Shot. Default unverändert. Drei-Core-Kettentest, Konfliktprobe und realer Qwen3 2-Core-Versuch mit niedriger Einzelaktivierung, Vergleich 0/1/1+recall/recall off/2 shots, 8 frische Paare nach Restart. [Contract](SHOT_COALITION_RECALL.md). CI/results pending; deliberate structured reference, not universal ABI.
