@@ -1,0 +1,74 @@
+{
+  "status": "COMPLETED",
+  "elapsed_seconds": 37.00998404799998,
+  "device": "cpu",
+  "bridges": {
+    "6-to-7": {
+      "admitted": false,
+      "reload_checked": false,
+      "parameters": 66560,
+      "artifact_bytes": 266512,
+      "training_tokens": 153,
+      "arms": {
+        "identity": {
+          "cases": 12,
+          "last_argmax_equal": 7,
+          "mean_boundary_relative_error": 0.003980106332665746,
+          "mean_logit_relative_error": 0.3890254257668711,
+          "max_logit_relative_error": 1.5269404832195568
+        },
+        "learned": {
+          "cases": 12,
+          "last_argmax_equal": 8,
+          "mean_boundary_relative_error": 0.0037958202371547825,
+          "mean_logit_relative_error": 0.3182902861718239,
+          "max_logit_relative_error": 0.7863913218710727
+        },
+        "shuffled": {
+          "cases": 12,
+          "last_argmax_equal": 7,
+          "mean_boundary_relative_error": 0.0038622301726607042,
+          "mean_logit_relative_error": 0.3477843855396822,
+          "max_logit_relative_error": 0.7899688667922664
+        }
+      }
+    },
+    "6-to-8": {
+      "admitted": false,
+      "reload_checked": false,
+      "parameters": 66560,
+      "artifact_bytes": 266512,
+      "training_tokens": 153,
+      "arms": {
+        "identity": {
+          "cases": 12,
+          "last_argmax_equal": 7,
+          "mean_boundary_relative_error": 0.005281936349360612,
+          "mean_logit_relative_error": 0.4110748099329926,
+          "max_logit_relative_error": 1.0664934597054112
+        },
+        "learned": {
+          "cases": 12,
+          "last_argmax_equal": 8,
+          "mean_boundary_relative_error": 0.004984601688846179,
+          "mean_logit_relative_error": 0.3710511585051252,
+          "max_logit_relative_error": 0.8624311200099182
+        },
+        "shuffled": {
+          "cases": 12,
+          "last_argmax_equal": 7,
+          "mean_boundary_relative_error": 0.005146692242159327,
+          "mean_logit_relative_error": 0.38185966505092445,
+          "max_logit_relative_error": 0.874322471255008
+        }
+      }
+    }
+  },
+  "ci": {
+    "run": 46186707898,
+    "job": 141108145842,
+    "commit": "328d2844e8e22050992f606a42a56de345e0b3f3",
+    "baseline": 46186707846,
+    "tiny": 46186707786
+  }
+}
