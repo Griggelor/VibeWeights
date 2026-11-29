@@ -399,3 +399,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev58 final verification and next plan
 
 - dev58 real experiment as recorded in [evidence](../evidence/v08-empty-workspace-ci.json); all13 workflows green, Windows and Linux each289/289 across four jobs. Merged PR41, main 599c0b359ca10053485abcdd4be3e3966e7621a8. Keep opt-in. Next dev59 verified local learning after empty-workspace exploration; dev60 broader competence controls; dev61 combined growth/causal/empty exploration; dev62 multigenerational usage-derived competencies. No Environment or release acceptance.
+
+### dev59 candidate — retain local learning from empty workspace exploration
+
+- Base 67f08db4454fb50dcba2fab113772249f6336923: four matched arms per 3 independent histories, 96 prior-use adaptation episodes, fresh disjoint holdouts after restart with and without rescue; existing verified causal partner credit and local utility, no runtime changes. [Contract](EMPTY_EXPERIENCE_LEARNING.md). CI pending.
