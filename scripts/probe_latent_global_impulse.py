@@ -53,6 +53,31 @@ HELD_FORM=[
  ('Can you reach the top cupboard?',1),('The cupboard is above the sink.',0)]
 
 
+DEPTH_HELD_INSTRUCTIONS=[
+ ['Decide if the opening passage conveys approval or displeasure.',
+  'Rate the attitude of the author of the first passage.',
+  'Tell whether the first writer is expressing a positive or negative experience.',
+  'Interpret the emotional valence of the initial message.'],
+ ['Does the latter message seek an answer or make a claim?',
+  'Distinguish the second passage as an assertion or an interrogation.',
+  'Identify if the last sentence requests information.',
+  'Determine the question status of the latter text.'],
+ ['Interpret the first author’s attitude and identify whether the latter text asks a question.',
+  'Decide approval versus displeasure in the first passage and inquiry versus assertion in the second.',
+  'Assess emotional valence and classify the other passage as a statement or question.',
+  'Determine the first message’s opinion together with the second message’s sentence form.']]
+DEPTH_HELD_SENT=[
+ ('The new oven baked the bread perfectly.',1),('The oven ruined our entire meal.',0),
+ ('The afternoon concert was a genuine pleasure.',1),('The endless delays were incredibly frustrating.',0),
+ ('The hotel staff treated us with exceptional kindness.',1),('The hotel room was filthy and miserable.',0),
+ ('The repair exceeded my expectations.',1),('The shoddy repair made everything worse.',0)]
+DEPTH_HELD_FORM=[
+ ('Who painted the fence green?',1),('The fence is painted green.',0),
+ ('Can you locate the missing parcel?',1),('The parcel arrived this morning.',0),
+ ('Where did the geese fly?',1),('The geese flew south.',0),
+ ('Will the curtains fit the window?',1),('The curtains fit the window.',0)]
+
+
 def stats(rows):
     return {'cases':len(rows),'passed':sum(v['verified'] for v in rows),
             'core_calls':sum(v['core_calls'] for v in rows),
@@ -63,6 +88,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--compare-depth',action='store_true')
     args=p.parse_args()
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
@@ -76,10 +102,13 @@ def main():
     root=args.output.resolve();root.mkdir(parents=True,exist_ok=False)
     extract(snapshot,root/'fragments',model_id=MODEL_ID,revision=REVISION,origin='PRETRAINED',scales=[6,8,16])
     store=FragmentStore(root/'fragments',device='cpu',max_tokens=63)
-    cores=[];parents={};trainsets=[];held=[cases(HELD_SENT),cases(HELD_FORM)]
+    held_text=[DEPTH_HELD_SENT,DEPTH_HELD_FORM] if args.compare_depth else [HELD_SENT,HELD_FORM]
+    held_instructions=DEPTH_HELD_INSTRUCTIONS if args.compare_depth else HELD_INSTRUCTIONS
+    cores=[];parents={};trainsets=[];held=[cases(rows) for rows in held_text]
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
         t,a=cases(train_text),cases(admission_text);trainsets.append(t)
-        if {x for x,_ in held[i]}&{x for x,_ in t+a}:raise RuntimeError('social holdout overlap')
+        earlier=cases([HELD_SENT,HELD_FORM][i]) if args.compare_depth else []
+        if {x for x,_ in held[i]}&{x for x,_ in t+a+earlier}:raise RuntimeError('social holdout overlap')
         enc=FrozenPrefix(store,depth,pooling=pooling)
         spec=fit_experiment(enc,t,a,topic=name,training_oracle='readout-train-v1',
             holdout_oracle='readout-admission-v1',output=root/name,conditioning='train-centered-radius-v1')
@@ -88,26 +117,38 @@ def main():
             cores.append(FragmentPortCore(SocialFragmentCore(f'e{i}',FragmentCompetence(enc,root/name)),
                 port=i,scale=(1.,.25)[i]))
     report={'source':store.manifest['source'],'parents':parents,'training_instructions':INSTRUCTIONS,
-        'held_instructions':HELD_INSTRUCTIONS,'held_tasks':[HELD_SENT,HELD_FORM],
+        'held_instructions':held_instructions,'held_tasks':held_text,
         'arms':{},'status':'PARENT_ADMISSION_FAILED',
         'scope':'shared label-free native instruction representation; structured host oracle and payload remain'}
     if len(cores)==2:
         it=[[tokens(t) for t in group] for group in INSTRUCTIONS]
-        ih=[[tokens(t) for t in group] for group in HELD_INSTRUCTIONS]
+        ih=[[tokens(t) for t in group] for group in held_instructions]
         flat=[x for group in it for x in group]
         if set(flat)&{x for group in ih for x in group}:raise RuntimeError('instruction holdout overlap')
-        source=FrozenPrefix(store,4,pooling='token-l2-mean-v1')
-        report['impulse']=fit_impulse(source,flat,output=root/'impulse',rank=16)
-        impulse=LatentImpulse(source,root/'impulse')
-        ztrain=[[impulse.encode(x) for x in group] for group in it]
-        modes=('one-hot','latent','constant')
+        if args.compare_depth and {x for g in ih for x in g}&{tokens(t) for g in HELD_INSTRUCTIONS for t in g}:
+            raise RuntimeError('previous instruction holdout overlap')
+        settings={'latent':(4,'token-l2-mean-v1')}
+        if args.compare_depth:settings.update({'deep-mean':(16,'token-l2-mean-v1'),'deep-last':(16,'last-l2-v1')})
+        manifests={};ztrain={};zheld={};impulse_ids={}
+        for name,(depth,pooling) in settings.items():
+            source=FrozenPrefix(store,depth,pooling=pooling)
+            out=root/('impulse' if name=='latent' else name)
+            manifests[name]=fit_impulse(source,flat,output=out,rank=16)
+            impulse=LatentImpulse(source,out)
+            ztrain[name]=[[impulse.encode(x) for x in group] for group in it]
+            impulse_ids[name]=impulse.sha256
+            del source,impulse;gc.collect()
+        report['impulse']=manifests['latent']
+        report['perception_manifests']=manifests
+        width=manifests['latent']['width']
+        modes=('one-hot',*settings,'constant')
         def pop(db,mode):
             return SocialPopulation(db,[*[OfflineMemo(c) for c in cores],Distractor()],
-                width=3 if mode=='one-hot' else impulse.width,credit_policy='isolated-activation-v2',
-                impulse_source_sha256=impulse.sha256 if mode=='latent' else None)
+                width=3 if mode=='one-hot' else width,credit_policy='isolated-activation-v2',
+                impulse_source_sha256=impulse_ids.get(mode))
         def z(mode,goal,vector):
             if mode=='one-hot':return tuple(float(i==goal) for i in range(3))
-            if mode=='constant':return (1.,)+(0.,)*(impulse.width-1)
+            if mode=='constant':return (1.,)+(0.,)*(width-1)
             return vector
         # Identical task draws and shot seeds in all arms; labels only reach
         # the trusted task oracle, not encoder, projection or head features.
@@ -120,15 +161,18 @@ def main():
                     for i in range(600):
                         goal=rng.randrange(3);a,b=[rng.choice(s) for s in trainsets]
                         _,payload,oracle,_=task(goal,a,b)
-                        v=z(mode,goal,ztrain[goal][i%len(ztrain[goal])])
+                        vectors=ztrain.get(mode,ztrain['latent'])[goal]
+                        v=z(mode,goal,vectors[i%len(vectors)])
                         rows.append(p.run('s',f'train-{i}',v,payload,oracle,
                             oracle_id='instruction-utility-v1',shots=i%3,seed=rng.randrange(2**63)))
                     report['arms'][mode][str(seed)]={'training':stats(rows)}
                 finally:db.close()
         # Freeze learning, reopen both adapter and social histories. Only now
         # encode new instructions; they were not used to fit PCA or heads.
-        impulse=LatentImpulse(FrozenPrefix(store,4,pooling='token-l2-mean-v1'),root/'impulse')
-        zheld=[[impulse.encode(x) for x in group] for group in ih]
+        for name,(depth,pooling) in settings.items():
+            impulse=LatentImpulse(FrozenPrefix(store,depth,pooling=pooling),root/('impulse' if name=='latent' else name))
+            zheld[name]=[[impulse.encode(x) for x in group] for group in ih]
+            del impulse;gc.collect()
         report['instruction_vectors']={'train':ztrain,'held':zheld}
         for mode in modes:
             for seed in (7,19,41):
@@ -140,7 +184,8 @@ def main():
                         for goal in range(3):
                             for i,(a,b) in enumerate(zip(held[0],held[1][2:]+held[1][:2])):
                                 _,payload,oracle,_=task(goal,a,b)
-                                v=z(mode,goal,zheld[goal][i%len(zheld[goal])])
+                                vectors=zheld.get(mode,zheld['latent'])[goal]
+                                v=z(mode,goal,vectors[i%len(vectors)])
                                 rows.append(p.run('s',f'eval-{recall}-{goal}-{i}',v,payload,oracle,
                                     oracle_id='instruction-utility-v1',learn=False,recall=recall,seed=i))
                         report['arms'][mode][str(seed)]['learned' if recall else 'no_recall']={
@@ -152,6 +197,7 @@ def main():
         'admissions':{k:v['report']['admitted'] for k,v in parents.items()},
         'impulse_width':report.get('impulse',{}).get('width'),
         'retained_variance':report.get('impulse',{}).get('retained_variance'),
+        'perception_variance':{k:v['retained_variance'] for k,v in report.get('perception_manifests',{}).items()},
         'arms':report['arms']}
     print(json.dumps(summary,indent=2));return 0
 
