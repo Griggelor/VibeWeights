@@ -1950,7 +1950,25 @@
   "elapsed_seconds": 142.87600422,
   "cpu_matrix": {
     "run_id": 46271965837,
-    "status_at_recording": "Linux both success, Windows pending"
+    "status": "all four jobs successful",
+    "jobs": [
+      {
+        "job": 141374663662,
+        "result": "2026-11-29T14:19:14.2429791Z 307 passed in 97.05s (0:01:37)"
+      },
+      {
+        "job": 141374663935,
+        "result": "2026-11-29T14:23:56.9053111Z 307 passed in 345.28s (0:05:45)\r"
+      },
+      {
+        "job": 141374664009,
+        "result": "2026-11-29T14:22:57.8267413Z 307 passed in 283.51s (0:04:43)\r"
+      },
+      {
+        "job": 141374664125,
+        "result": "2026-11-29T14:19:00.7235616Z 307 passed in 76.05s (0:01:16)"
+      }
+    ]
   },
   "aggregate": {
     "onehot": {
@@ -2031,5 +2049,9 @@
         "no_initial": 168
       }
     }
+  },
+  "final_ci": {
+    "all_workflows_success": 2,
+    "merged_commit": "44c42cd41f5569b712348e215ec7e789a14f0993"
   }
 }
