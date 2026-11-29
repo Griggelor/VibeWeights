@@ -368,3 +368,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 
 - dev51 code 1ef3418b60f0f1192eac06fd17d8ad58242a6f5e, CI46248272649 job141300307376: 25 verified usage episodes (23 natural, 2 exploration), port0 expanded41 / port1 recent32 selected from receipt-only calibration; both 16/16 final and reload. 114.278s CPU. All five workflows green. [Evidence](../evidence/v08-latent-usage-ci.json). dev50 CPU matrix also all green (46247672140). No general semantics or growth claim.
 - dev52 base 1ef3418b60f0f1192eac06fd17d8ad58242a6f5e: add every strictly admitted real latent-history inner candidate, preserve source proof and old head rows; compare against an SQLite backup of identical genesis, same learned-deference policy and fresh evaluation inputs. 96 exploratory episodes on prior usage, no final-data learning, restart before final assessment. Tiny architecture test now covers both legacy and source-bound latent growth. Results pending. [Contract](LATENT_SOCIAL_GROWTH.md).
+
+### dev53 candidate — latent perception coverage/rank diagnosis
+
+- Base b33c31aecbee9154ee38e3434e68280f65691cf4: independent follow-up to dev49/50, frozen deep mean perception, 24/48 unlabeled PCA coverage and rank16/32; matched 48-instruction local head training, fixed SGD, 600 episodes x3 seeds, one-hot and width-matched constant controls. Fresh 12 instructions /24 tasks, offline missing/recovered/extra membership diagnostics, encoder cost recorded separately. No global labels or routing, no tuning. [Contract](LATENT_PERCEPTION_RANK.md). Results pending.
