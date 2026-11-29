@@ -58,7 +58,7 @@ LATENT_FINAL_FORM=[
  ('Can you switch on the reading lamp?',1),('The reading lamp is switched on.',0),
  ('Which bag contains the apples?',1),('The apples are in the green bag.',0),
  ('Has the ferry departed?',1),('The ferry departed an hour ago.',0),
- ('Why did the alarm ring?',1),('The alarm rang unexpectedly.',0),
+ ('Who disconnected the garden hose?',1),('The garden hose is disconnected.',0),
  ('Will the package arrive before lunch?',1),('The package will arrive before lunch.',0)]
 LATENT_USAGE_INSTRUCTIONS=[
  'Determine the emotional stance of the opening passage as well as whether the second text asks something.',

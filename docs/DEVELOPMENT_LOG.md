@@ -361,3 +361,5 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev50 measured local replay
 
 - CI46247672129 job141298413300: Matched fresh 24 tasks per seed: one-hot72/72, latent SGD44/72 (14,16,14), latent replay42/72 (12,14,16), both constant controls0/72. Joint SGD10/24 vs replay12/24; without recall joint0/24 vs2/24. Overall no recall34/72 in both latent arms. SGD54 core calls/44 invitations; replay62 calls/24 invitations. 152.729s combined CPU, no isolated latency measure. No overall quality or compute advantage, preserve SGD default. Technical baseline pending at recording. [Evidence](../evidence/v08-local-head-replay-ci.json).
+
+- dev51 initial CI46248019899 job141299511485 failed before social training on overlapping holdout question from probe_social_credit.py. Replaced that question/statement pair, unchanged disjointness gate; no model result from failed run.
