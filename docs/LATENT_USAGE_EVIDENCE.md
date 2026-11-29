@@ -7,3 +7,7 @@ Real test: actual frozen Qwen3 16-block token-mean perception (chosen from dev49
 ## Test input correction
 
 Initial CI46248019899 job141299511485 rejected the holdout before social training because `Why did the alarm ring?` already occurred in probe_social_credit.py. Replace the paired question/statement with an unused garden-hose example; no model fit, score or holdout feedback was available. Existing disjointness gate retained. Rerun pending.
+
+## Actual result
+
+[CI 46248272649](https://github.com/Griggelor/VibeWeights/actions/runs/46248272649), job 141300307376, code 1ef3418b60f0f1192eac06fd17d8ad58242a6f5e: 23/32 natural and 2/32 exploratory episodes verified; 25 total verified receipts (not necessarily distinct inputs). Port 0 selected expanded 41 cases (calibration 8/8 vs recent 7/8); port 1 selected recent 32 (both 8/8). Both candidates trained on all cases, passed 16/16 fresh task holdouts and reloaded 16/16. 114.278 s CPU. All five technical workflows completed successfully including four baseline CPU jobs. [Evidence summary](../evidence/v08-latent-usage-ci.json). No real social growth yet; dev52 tests additive admission and subsequent cooperation on latent impulses with a matched non-growth control.

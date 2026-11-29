@@ -14,7 +14,8 @@ from vibeweights.inner_span_task import InnerSpan,InnerSpanCompetence
 from vibeweights.inner_learning import propose_inner_learning,fit_inner_request
 from probe_real_fragment_social import ARMS,Distractor,train,run,task,SENT_USAGE,FORM_USAGE
 from vibeweights.latent_impulse import LatentImpulse,fit_impulse
-from probe_latent_global_impulse import INSTRUCTIONS,HELD_INSTRUCTIONS,DEPTH_HELD_INSTRUCTIONS,REPLAY_HELD_INSTRUCTIONS
+from latent_growth_trial import growth_trial, GROWTH_INSTRUCTIONS, GROWTH_TEXTS
+from probe_latent_global_impulse import INSTRUCTIONS,HELD_INSTRUCTIONS,DEPTH_HELD_INSTRUCTIONS,REPLAY_HELD_INSTRUCTIONS,HELD_SENT as LATENT_OLD_SENT,HELD_FORM as LATENT_OLD_FORM,DEPTH_HELD_SENT,DEPTH_HELD_FORM,REPLAY_HELD_SENT,REPLAY_HELD_FORM
 from probe_social_credit import NEW_SENT,NEW_FORM
 from probe_usage_adapter import HOLDOUT as USAGE_HOLDOUT
 from probe_local_learning import FINAL_SENT,FINAL_FORM,GROWTH_SENT,GROWTH_FORM,COORD_SENT,COORD_FORM,DEFERENCE_SENT,DEFERENCE_FORM
@@ -72,7 +73,9 @@ def main():
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--latent-history',action='store_true')
+    p.add_argument('--latent-growth',action='store_true')
     args=p.parse_args()
+    if args.latent_growth and not args.latent_history:p.error('latent growth requires latent history')
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter()
@@ -91,10 +94,18 @@ def main():
            FORM_USAGE+NEW_FORM+FINAL_FORM+GROWTH_FORM+COORD_FORM+DEFERENCE_FORM+SHOT_FORM+CONFLICT_FORM+GROWTH_INNER_FORM+ALL_GROWTH_FORM]
     if args.latent_history:
         older[0]+=FINAL_TASK_SENT;older[1]+=FINAL_TASK_FORM
+    growth_held=[cases(v) for v in GROWTH_TEXTS] if args.latent_growth else None
+    if args.latent_growth:
+        previous=[[LATENT_OLD_SENT,DEPTH_HELD_SENT,REPLAY_HELD_SENT],
+                  [LATENT_OLD_FORM,DEPTH_HELD_FORM,REPLAY_HELD_FORM]]
+        for i in range(2):
+            prior=older[i]+final_texts[i]+[row for group in previous[i] for row in group]
+            if {x for x,_ in growth_held[i]}&{x for x,_ in cases(prior)}:raise RuntimeError('latent growth holdout overlap')
     cores=[];parents={};trainsets=[]
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
         t,a=cases(train_text),cases(admission_text);trainsets.append(t)
         if {x for x,_ in final[i]}&{x for x,_ in t+a+cases(older[i])}:raise RuntimeError('inner request holdout overlap')
+        if args.latent_growth and {x for x,_ in growth_held[i]}&{x for x,_ in t+a}:raise RuntimeError('growth overlaps parent data')
         enc=FrozenPrefix(store,depth,pooling=pooling)
         spec=fit_experiment(enc,t,a,topic=name,training_oracle='readout-train-v1',
             holdout_oracle='readout-admission-v1',output=root/name,conditioning='train-centered-radius-v1')
@@ -152,7 +163,9 @@ def main():
                     rows.append({'episode':receipt['episode'],'verified':receipt['verified']})
                 report['usage']=rows
         finally:db.close()
-        del pop,cores,enc;gc.collect()
+        del pop,enc
+        if not args.latent_growth:del cores
+        gc.collect()
         db=Cooperation(path)
         try:
             core=InnerSpan(FrozenPrefix(store,4),8,14)
@@ -169,6 +182,23 @@ def main():
                     e=InnerSpanCompetence(core,out,evidence_store=db)
                     row['reloaded_passed']=sum(e.predict(x)==y for x,y in final[port]);del e
                 report['candidates'][str(port)]=row
+            if args.latent_growth:
+                admitted=[(int(port),root/f'candidate-p{port}') for port,row in report['candidates'].items()
+                          if row['manifest']['report']['admitted'] and row['reloaded_passed']==len(final[int(port)])]
+                if admitted:
+                    source=FrozenPrefix(store,16,pooling='token-l2-mean-v1')
+                    impulse=LatentImpulse(source,root/'impulse')
+                    tokens=lambda text:tuple(tokenizer.encode(text,add_special_tokens=False))
+                    old={tokens(t) for g in INSTRUCTIONS+HELD_INSTRUCTIONS+DEPTH_HELD_INSTRUCTIONS+REPLAY_HELD_INSTRUCTIONS for t in g}
+                    old.update(tokens(t) for t in LATENT_USAGE_INSTRUCTIONS)
+                    held_tokens=[[tokens(t) for t in group] for group in GROWTH_INSTRUCTIONS]
+                    flat=[v for group in held_tokens for v in group]
+                    if len(set(flat))!=len(flat) or old&set(flat):raise RuntimeError('growth instruction overlap')
+                    held_vectors=[[impulse.encode(v) for v in g] for g in held_tokens]
+                    explore_vectors=[[impulse.encode(tokens(t)) for t in g] for g in INSTRUCTIONS]
+                    report['growth']=growth_trial(db,root,cores,core,admitted,impulse.sha256,
+                        held_vectors,explore_vectors,growth_held,usage,oracle_id=oracle_id)
+                else:report['growth']={'status':'NO_ADMITTED_CANDIDATE'}
             report['status']='COMPLETED'
         finally:db.close()
     report['elapsed_seconds']=perf_counter()-start;_write(root/'report.json',report)
@@ -182,6 +212,9 @@ def main():
         'candidates':{k:{'training':v['manifest']['report']['training']['passed'],
             'holdout':v['manifest']['report']['holdout']['passed'],'admitted':v['manifest']['report']['admitted'],
             'reloaded_passed':v['reloaded_passed']} for k,v in report['candidates'].items()}}
+    if args.latent_growth:
+        growth=report.get('growth',{'status':'NOT_RUN'})
+        summary['growth']={k:({n:{x:y for x,y in v.items() if x!='rows'} for n,v in arm.items()} if k in ('control','grown') else arm) for k,arm in growth.items()}
     print(json.dumps(summary,indent=2));return 0
 
 

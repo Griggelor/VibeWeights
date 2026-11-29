@@ -1,0 +1,86 @@
+{
+  "code_commit": "1ef3418b60f0f1192eac06fd17d8ad58242a6f5e",
+  "run_id": 46248272649,
+  "job_id": 141300307376,
+  "artifact_id": 15304038961,
+  "source": "GitHub Actions stdout summary, independently retrieved; full report in Actions artifact",
+  "status": "COMPLETED",
+  "elapsed_seconds": 114.27813007,
+  "usage_verified": 25,
+  "usage_by_phase": {
+    "natural": 23,
+    "exploration": 2
+  },
+  "requests": [
+    {
+      "port": 0,
+      "status": "REQUESTED",
+      "selected": "expanded",
+      "plans": [
+        {
+          "name": "recent",
+          "cases": 32,
+          "calibration": 7
+        },
+        {
+          "name": "expanded",
+          "cases": 41,
+          "calibration": 8
+        }
+      ]
+    },
+    {
+      "port": 1,
+      "status": "REQUESTED",
+      "selected": "recent",
+      "plans": [
+        {
+          "name": "recent",
+          "cases": 32,
+          "calibration": 8
+        },
+        {
+          "name": "expanded",
+          "cases": 40,
+          "calibration": 8
+        }
+      ]
+    }
+  ],
+  "candidates": {
+    "0": {
+      "training": 41,
+      "holdout": 16,
+      "admitted": true,
+      "reloaded_passed": 16
+    },
+    "1": {
+      "training": 32,
+      "holdout": 16,
+      "admitted": true,
+      "reloaded_passed": 16
+    }
+  },
+  "technical_workflows": [
+    {
+      "id": 46248272654,
+      "conclusion": "success"
+    },
+    {
+      "id": 46248272671,
+      "conclusion": "success"
+    },
+    {
+      "id": 46248272679,
+      "conclusion": "success"
+    },
+    {
+      "id": 46248272640,
+      "conclusion": "success"
+    },
+    {
+      "id": 46248272649,
+      "conclusion": "success"
+    }
+  ]
+}
