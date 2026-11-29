@@ -128,8 +128,9 @@ def fit_readout(x,y,cal_x,cal_y):
     return w,b,{'training_cases':len(x),'training_passed':exact(x,y),
         'calibration_cases':len(cal_x),'calibration_passed':exact(cal_x,cal_y)}
 
-def stage_consolidation(cooperation,pool,proof,output,*,id,plan,seed,feature_mode='concat-mean-v1'):
+def stage_consolidation(cooperation,pool,proof,output,*,id,plan,seed,feature_mode='concat-mean-v1',diagnostic_only=False):
     from .blind_fragment import _stage,_plan
+    if type(diagnostic_only) is not bool:raise ContractError('consolidation diagnostic mode')
     validate_group(cooperation,proof);plan=_plan(pool.store,plan);n=proof['output_width']
     def data(rows):
         return torch.stack([pool.features(plan,r['payload'],n,feature_mode) for r in rows]),torch.tensor([r['target'] for r in rows])
@@ -139,6 +140,7 @@ def stage_consolidation(cooperation,pool,proof,output,*,id,plan,seed,feature_mod
     if feature_mode!='concat-mean-v1':report['feature_mode']=feature_mode
     if report['training_passed']!=report['training_cases'] or report['calibration_passed']!=report['calibration_cases']:
         return {'status':'ABSTAINED_CALIBRATION','report':report,'manifest':None}
+    if diagnostic_only:return {'status':'CALIBRATED_DIAGNOSTIC','report':report,'manifest':None}
     m=_stage(pool,output,id=id,count=n,plan=plan,seed=seed,w=w,b=b,parents=proof['parents'],
              creation='EXPERIENTIAL_CONSOLIDATION',scale=None,group_evidence=proof,feature_mode=feature_mode)
     return {'status':'STAGED_EXPERIMENTAL','report':report,'manifest':m}
