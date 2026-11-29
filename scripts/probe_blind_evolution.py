@@ -38,7 +38,9 @@ def main():
     parser.add_argument('--cold-exposure',action='store_true')
     parser.add_argument('--consolidation',action='store_true')
     parser.add_argument('--consolidation-control',action='store_true')
-    parser.add_argument('--segment-consolidation',action='store_true');args=parser.parse_args()
+    parser.add_argument('--segment-consolidation',action='store_true')
+    parser.add_argument('--paired-calibration',action='store_true');args=parser.parse_args()
+    if args.paired_calibration and not args.segment_consolidation:parser.error('paired calibration requires nominated segment candidate')
     if args.segment_consolidation and not args.consolidation:parser.error('segment consolidation requires consolidation')
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
@@ -138,9 +140,20 @@ def main():
                 report['consolidation']={'status':'NO_ELIGIBLE_REQUEST','eligible_requests':len(requests)}
                 if requests:
                     proof=random.Random(seed+903).choice(requests)
+                    diagnostic=None
+                    if args.paired_calibration:
+                        diagnostic=stage_consolidation(db,pool,proof,root/'diagnostic-concat',id='diagnostic-concat',
+                            plan=[[0,8],[8,16]],seed=seed,feature_mode='concat-mean-v1',diagnostic_only=True)
+                        if diagnostic['manifest'] is not None or (root/'diagnostic-concat').exists():
+                            raise RuntimeError('diagnostic staged an artifact')
                     result=stage_consolidation(db,pool,proof,root/'u3',id='u3',plan=[[0,8],[8,16]],seed=seed,
                         feature_mode='segment-mean-last-v1' if args.segment_consolidation else 'concat-mean-v1')
                     report['consolidation']={'status':result['status'],'eligible_requests':len(requests),'fit':result['report']}
+                    if diagnostic is not None:
+                        if diagnostic['report']['proof_sha256']!=result['report']['proof_sha256']:
+                            raise RuntimeError('paired fit proof mismatch')
+                        report['consolidation']['paired_fit']={'nominated':'segment-mean-last-v1',
+                            'same_proof':True,'concat_status':diagnostic['status'],'concat_fit':diagnostic['report']}
                     if result['manifest'] is not None:
                         report['candidates']['u3']=result['manifest']
                         child=BlindFragmentCore(pool,root/'u3',evidence_store=db)

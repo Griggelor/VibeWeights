@@ -23,6 +23,15 @@ def test_local_group_proof_and_frozen_exclusion(tmp_path):
         assert proof is not None and [q['owner'] for q in proof['parents']]==['a','b']
         assert len(proof['training'])==28 and len(proof['calibration'])==4
         assert validate_group(db,proof)==proof['training']+proof['calibration']
+        from types import SimpleNamespace
+        from vibeweights.coalition_consolidation import stage_consolidation
+        # Diagnostic-only fit uses real receipt proof but analytic fixture
+        # features, not a native competence claim.
+        pool=SimpleNamespace(store=SimpleNamespace(config=SimpleNamespace(num_hidden_layers=2)),
+            features=lambda plan,payload,n,mode:torch.tensor([float(payload[1]),float(payload[3])]))
+        d=stage_consolidation(db,pool,proof,tmp_path/'diagnostic',id='diagnostic',plan=[[0,1]],seed=7,diagnostic_only=True)
+        assert d['status']=='CALIBRATED_DIAGNOSTIC' and d['manifest'] is None
+        assert not (tmp_path/'diagnostic').exists()
         assert request_group(db,'s','a',oracle_id='different',seed=7) is None
         bad={**proof,'calibration':proof['training'][:4]}
         with pytest.raises(ContractError):validate_group(db,bad)
