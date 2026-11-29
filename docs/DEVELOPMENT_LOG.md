@@ -383,3 +383,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 
 - dev54 code 06bbc74cbae38f83ae2e7f4ff7eb1f12e6db8042: all14 workflows green, CPU286/286 each Linux and Windows (46253588044). Real factorial mixed outcome as recorded in [evidence](../evidence/v08-causal-peer-credit-ci.json). Merged in main 09275d33e34588e9563924e594fa7310af36578f. Legacy defaults unchanged.
 - dev55: bounded degree-two local head features with unit norm, existing local SGD and thresholds, immutable population policy and neutral new experts. Matched real 5 arms, fresh holdouts and three seeds. No hidden-layer training claim; opt-in experiment. [Contract](LOCAL_NONLINEAR_HEADS.md). CI pending.
+
+### dev56 candidate — causal credit replication with no-growth controls
+
+- Base 151001675dac59d53dd16a1f5a84065e002267ee: independent histories seed7/19/41, strict independent inner admission, 4 matched control/growth x legacy/causal blockwise arms per eligible history, fresh 18 instructions/36 tasks, same 96 prior-usage exploration cases. No forced admission, no change to default policy. [Contract](CAUSAL_CREDIT_REPLICATION.md). CI pending.
