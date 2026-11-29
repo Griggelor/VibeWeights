@@ -67,7 +67,8 @@ def summaries(rows):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
-    p.add_argument('--output',type=Path,required=True);args=p.parse_args()
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--usage-acquisition',action='store_true');args=p.parse_args()
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter()
@@ -122,10 +123,22 @@ def main():
         for i in range(8):
             final.append([per_label[j][(i>>j)&1][sum(((k>>j)&1)==((i>>j)&1) for k in range(i))] for j in range(3)])
         if len({tuple(v[1] for v in row) for row in final})!=8:raise RuntimeError('held pairing')
+        if args.usage_acquisition:
+            from multiport_acquisition_fixtures import ADMISSION
+            from probe_real_fragment_social import SENT_USAGE,FORM_USAGE
+            from probe_social_credit import NEW_SENT,NEW_FORM
+            from multiport_acquisition_trial import trial
+            experience=[cases(SENT_USAGE+NEW_SENT),cases(FORM_USAGE+NEW_FORM),cases(old[2]+clean['relation']+shift['relation'])]
+            admission=[cases(g) for g in ADMISSION]
+            for i in range(3):
+                seen={x for x,_ in train[i]+held[i]+experience[i]+cases(specs[i][4])}
+                if len({x for x,_ in admission[i]})!=16 or seen&{x for x,_ in admission[i]} or {x for x,_ in experience[i]}&{x for x,_ in held[i]}:
+                    raise RuntimeError('acquisition fixture overlap')
+            report['acquisition']={}
         for seed in (7,19,41):
             rng=random.Random(seed)
             schedule=[(rng.randrange(7),[rng.choice(v) for v in train],rng.randrange(2**63)) for _ in range(900)]
-            for mode in ('onehot','latent','constant'):
+            for mode in (('latent',) if args.usage_acquisition else ('onehot','latent','constant')):
                 width=7 if mode=='onehot' else 17
                 def vector(g,i,final=False):
                     if mode=='onehot':return tuple(float(j==g) for j in range(7))
@@ -151,6 +164,8 @@ def main():
                 db=Cooperation(path);memos=[MultiPortMemo(c) for c in cores]
                 try:
                     pop=population(db,memos);results={}
+                    if args.usage_acquisition:
+                        report['acquisition'][str(seed)]=trial(root,db,store,cores,source_sha,seed,experience,admission,final,tv,hv,task,summaries,Distractor)
                     frozen=db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()
                     for name,recall,empty in [('natural',True,0),('no-recall',False,0),('empty-rescue',True,1)]:
                         rows=[]
@@ -173,5 +188,12 @@ def main():
         'admission':r['manifest']['report']['holdout']['passed'],
         **{v:r[v]['passed'] for v in ('clean','shift') if v in r}} for k,r in report['parents'].items()}}
     for k in ('source','train_instructions','held_instructions','held_tasks','projection'):summary.pop(k,None)
+    if args.usage_acquisition:
+        summary['acquisition']={seed:{**{k:v for k,v in row.items() if k not in ('requests','candidates')},
+            'requests':{k:[{'port':q['port'],'status':q['status'],'coverage':q['coverage'],
+                'calibration':q.get('probe',{}).get('calibration',{}).get('passed')} for q in v] for k,v in row['requests'].items()},
+            'candidates':{k:{'training':v['manifest']['report']['training']['passed'],'admission':v['manifest']['report']['holdout']['passed'],
+                'admitted':v['manifest']['report']['admitted'],'reloaded_passed':v['reloaded_passed']} for k,v in row['candidates'].items()}}
+            for seed,row in report.get('acquisition',{}).items()}
     print(json.dumps(summary,indent=2));return 0
 if __name__=='__main__':raise SystemExit(main())

@@ -1,0 +1,27 @@
+"""Independent admission for acquired three-domain readouts."""
+ADMISSION=[
+ [('The harp recital was extraordinarily beautiful.',1),('The harp recital was thoroughly unpleasant.',0),
+  ('The innkeeper gave us an exceptionally cordial welcome.',1),('The innkeeper greeted us with contempt.',0),
+  ('The stained glass renovation was impressively meticulous.',1),('The stained glass renovation was a careless disaster.',0),
+  ('The excursion to the wetlands was a wonderful experience.',1),('The excursion to the wetlands was a miserable experience.',0),
+  ('The cabinetmaker produced an exquisite wardrobe.',1),('The cabinetmaker produced a flimsy wardrobe.',0),
+  ('The choir’s rehearsal was deeply inspiring.',1),('The choir’s rehearsal was painfully tedious.',0),
+  ('The new sleeping bag is wonderfully comfortable.',1),('The new sleeping bag is terribly uncomfortable.',0),
+  ('The photographic exhibition was exceptionally engaging.',1),('The photographic exhibition was dull and disappointing.',0)],
+ [('When does the falconry demonstration begin?',1),('The falconry demonstration begins at noon.',0),
+  ('Who collected the fallen branches?',1),('The caretaker collected the fallen branches.',0),
+  ('Can we borrow the smaller wheelbarrow?',1),('We borrowed the smaller wheelbarrow.',0),
+  ('Which shelf holds the wooden bowls?',1),('The middle shelf holds the wooden bowls.',0),
+  ('Has the jeweler repaired the silver brooch?',1),('The jeweler repaired the silver brooch.',0),
+  ('Where is the folded canvas cover?',1),('The folded canvas cover is in the shed.',0),
+  ('Will the librarian unlock the archive?',1),('The librarian will unlock the archive.',0),
+  ('Did the potter glaze the ceramic plate?',1),('The potter glazed the ceramic plate.',0)],
+ [(f'{premise} {claim}',y) for premise,yes,no in [
+  ('The yellow curtain is above the cedar bench.','The cedar bench is below the yellow curtain.','The cedar bench is above the yellow curtain.'),
+  ('The copper kettle is left of the marble bust.','The marble bust is right of the copper kettle.','The marble bust is left of the copper kettle.'),
+  ('The silver bowl is below the iron bracket.','The iron bracket is above the silver bowl.','The iron bracket is below the silver bowl.'),
+  ('The green tray is right of the white jug.','The white jug is left of the green tray.','The white jug is right of the green tray.'),
+  ('The leather pouch is above the brass compass.','The brass compass is below the leather pouch.','The brass compass is above the leather pouch.'),
+  ('The ceramic tile is left of the glass bottle.','The glass bottle is right of the ceramic tile.','The glass bottle is left of the ceramic tile.'),
+  ('The blue bucket is below the wooden shelf.','The wooden shelf is above the blue bucket.','The wooden shelf is below the blue bucket.'),
+  ('The red folder is right of the black umbrella.','The black umbrella is left of the red folder.','The black umbrella is right of the red folder.')] for claim,y in ((yes,1),(no,0))]]
