@@ -443,3 +443,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev69 candidate — real multiport local acquisition
 
 - Three histories, verified ordinary cooperative usage, two candidate fragment architectures each probe all ports, strict independent admission, matched additive control if admitted. [Contract](REAL_MULTIPORT_ACQUISITION.md). CI pending.
+
+### dev70 candidate — three-domain native perception comparison
+
+- Four matched shared native projections with depth/pooling varied; fresh instruction/task holdouts, fixed social learning, diagnostic onehot/constant controls. [Contract](THREE_DOMAIN_PERCEPTION.md). CI pending.
