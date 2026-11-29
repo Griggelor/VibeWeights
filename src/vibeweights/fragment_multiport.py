@@ -44,6 +44,15 @@ class MultiPortFragmentCore:
     def assert_live(self):
         if self._identity()!=self.artifact_sha256:raise ContractError('multi-port identity changed')
         self._core.assert_live()
+    def assert_admission(self,cooperation,session,genesis_sha):
+        from .multiport_usage import CONTRACT
+        expert=self._core._expert;proof=expert.m.get('usage_evidence')
+        if (not proof or proof.get('contract')!=CONTRACT or proof.get('session')!=session
+            or proof.get('population_sha256')!=genesis_sha or proof.get('port')!=self.port
+            or proof.get('output_width')!=self.output_width or expert._evidence_store is not cooperation
+            or expert.m['report'].get('admitted') is not True):
+            raise ContractError('social growth requires admitted multiport usage')
+        self.assert_live()
     def contribute(self,payload):
         self.assert_live()
         bit,=self._core.contribute(unpack_ports(payload,self.output_width)[self.port])

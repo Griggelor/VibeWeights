@@ -171,6 +171,12 @@ def fit_requested_adapter(cooperation,encoder,request_id,holdout,*,holdout_oracl
     if receipt['status']!='REQUESTED' or receipt['requested'] is not True:
         raise ContractError('learning request not authorized by local probe')
     if receipt['core']!=encoder.ref:raise ContractError('learning request core mismatch')
-    proof=receipt['evidence'];validate_usage(cooperation,proof)
+    proof=receipt['evidence'];training=validate_usage(cooperation,proof)
+    from .multiport_usage import CONTRACT as MULTIPORT_CONTRACT
+    if proof.get('contract')==MULTIPORT_CONTRACT:
+        from .fragment_adapters import fit_experiment
+        return fit_experiment(encoder,training,holdout,topic='usage-candidate',training_oracle=proof['oracle_id'],
+            holdout_oracle=holdout_oracle,output=output,conditioning='train-centered-radius-v1',
+            usage_evidence=proof,evidence_store=cooperation)
     return fit_usage_adapter(cooperation,encoder,proof['session'],[v['episode'] for v in proof['sources']],
         holdout,port=proof['port'],oracle_id=proof['oracle_id'],holdout_oracle=holdout_oracle,output=output)

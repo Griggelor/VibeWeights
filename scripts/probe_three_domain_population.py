@@ -134,7 +134,8 @@ def main():
                     return vectors[g][i%len(vectors[g])]
                 def population(db,memos):
                     return SocialPopulation(db,[*memos,Distractor()],width=width,
-                        credit_policy='isolated-activation-v2',impulse_source_sha256=source_sha if mode=='latent' else None)
+                        credit_policy='isolated-activation-v2',impulse_source_sha256=source_sha if mode=='latent' else None,
+                        reference_abi='signed-binary-multiport-v1' if mode=='latent' else None)
                 path=root/f'{seed}-{mode}.sqlite';db=Cooperation(path)
                 memos=[MultiPortMemo(c) for c in cores]
                 try:

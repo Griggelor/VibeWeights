@@ -92,7 +92,7 @@ class SocialPopulation:
     no central ranking. Additive group execution is a restricted test ABI.
     A shot is an explicit experimental inclusion, not a forced positive reward.
     """
-    def __init__(self,cooperation,cores,*,width,credit_policy='leave-one-out-v1',impulse_source_sha256=None,head_policy='online-sgd-v1'):
+    def __init__(self,cooperation,cores,*,width,credit_policy='leave-one-out-v1',impulse_source_sha256=None,head_policy='online-sgd-v1',reference_abi=None):
         if not isinstance(cooperation,Cooperation) or type(width) is not int or not 1<=width<=64:
             raise ContractError('social store/width')
         if credit_policy not in CREDIT_POLICIES:raise ContractError('social credit policy')
@@ -115,6 +115,9 @@ class SocialPopulation:
         widths={c.output_width for c in cores}
         if len(widths)!=1:raise ContractError('social common output width')
         self.output_width=widths.pop()
+        if reference_abi is not None and (reference_abi!='signed-binary-multiport-v1' or not 3<=self.output_width<=8 or impulse_source_sha256 is None or credit_policy!='isolated-activation-v2'):
+            raise ContractError('social reference ABI')
+        self.reference_abi=reference_abi
         self.identities={k:c.artifact_sha256 for k,c in sorted(self.cores.items())}
         self.db.executescript('''
         CREATE TABLE IF NOT EXISTS social_episodes_v1(
@@ -133,6 +136,7 @@ class SocialPopulation:
         if credit_policy!='leave-one-out-v1':self.spec['credit_policy']=credit_policy
         if impulse_source_sha256 is not None:self.spec['impulse_source_sha256']=impulse_source_sha256
         if head_policy!='online-sgd-v1':self.spec['head_policy']=head_policy
+        if reference_abi is not None:self.spec['reference_abi']=reference_abi
 
     def _bind(self,session):
         spec=json.dumps(self.spec,sort_keys=True,separators=(',',':'));sha=_hash(self.spec)
@@ -154,6 +158,7 @@ class SocialPopulation:
         """
         from .fragment_social_ports import FragmentPortCore
         from .inner_span_social import InnerSpanPortCore
+        from .fragment_multiport import MultiPortFragmentCore
         identifier(session)
         if type(allow_reference) is not bool:raise ContractError('social growth reference flag')
         if self.db.in_transaction:raise ContractError('social growth requires idle store')
@@ -167,7 +172,7 @@ class SocialPopulation:
         # transaction: __init__ performs idempotent SQLite schema setup.
         # Reuse the same store wrapper, without executing any core.
         grown=SocialPopulation(self._cooperation,[*self.cores.values(),*new_cores],
-                               width=self.width,credit_policy=self.credit_policy,impulse_source_sha256=self.impulse_source_sha256,head_policy=self.head_policy)
+                               width=self.width,credit_policy=self.credit_policy,impulse_source_sha256=self.impulse_source_sha256,head_policy=self.head_policy,reference_abi=self.reference_abi)
         self.db.execute('BEGIN IMMEDIATE')
         try:
             chain=social_revisions.history(self.db,session)
@@ -182,6 +187,9 @@ class SocialPopulation:
                         or expert.m['report'].get('admitted') is not True):
                         raise ContractError('social growth requires admitted usage readout')
                     core.assert_live()
+                elif isinstance(core,MultiPortFragmentCore):
+                    if self.reference_abi!='signed-binary-multiport-v1':raise ContractError('social growth multiport ABI')
+                    core.assert_admission(self._cooperation,session,chain[0][1])
                 elif isinstance(core,InnerSpanPortCore):
                     core.assert_admission(self._cooperation)
                 elif not (allow_reference and isinstance(core,AffineSocialCore)):
@@ -251,6 +259,9 @@ class SocialPopulation:
             raise ContractError('proposal coordination requires isolated activation credit')
         for v in (session,episode,oracle_id):identifier(v)
         z=_vector(impulse,limit=64);payload=_vector(payload)
+        if self.reference_abi is not None:
+            from .fragment_multiport import unpack_ports
+            unpack_ports(payload,self.output_width)
         if len(z)!=self.width:raise ContractError('social impulse width')
         x=torch.tensor(z,dtype=torch.float32)
         if not 0<float(x.norm())<=1.000001:raise ContractError('social unit impulse')

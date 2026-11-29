@@ -435,3 +435,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev67 candidate — three-domain reference population
 
 - Generalized bounded native-token port transport, explicit ABI not social labels. Revalidate relation dev65 gates plus existing two parents. Three real competencies, seven mixtures, shared unlabeled PCA vs onehot/constant controls, 900 episodes per seed and frozen fresh assessment. [Contract](THREE_DOMAIN_POPULATION.md). CI pending.
+
+### dev68 candidate — multiport usage proof and local learning
+
+- Explicit versioned reference ABI, strict real released cooperative per-port evidence, local per-port calibration and existing independent admission, append-only same-source growth. Legacy two-port unchanged; no shadow evidence. [Contract](MULTIPORT_USAGE.md). CI pending.
