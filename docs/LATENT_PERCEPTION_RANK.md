@@ -7,3 +7,7 @@ Fresh 12 instruction phrasings and eight paired text inputs per goal, checked ag
 No production scaling, universal semantic ABI, general natural-language reasoning, autonomous discovery or physical GPU measurement. Same two-port real fragment reference, small authored task family. No change of defaults or prior gates. A negative result is informative. CI pending.
 
 Run `python scripts/probe_latent_rank.py --download-pinned-qwen3 --output latent-rank`. If rank/coverage does not improve independent results, next isolate local head capacity and semantic-distance generalization using new holdouts rather than modifying thresholds against current results.
+
+## Actual result
+
+[CI 46252628393](https://github.com/Griggelor/VibeWeights/actions/runs/46252628393), job141314111108, code 2590379d27d06fac23c9e9045506d6d92c310cd3. One-hot66/72, old24-r16 44/72, wide48-r16 48/72, wide48-r32 48/72, both constants0/72. No recall45/35/31/31 respectively. Joint old11/24, wide19/24 (both ranks), wide without recall2/24. Wide missing-final by goal 8/8/2 out of24; exact membership but wrong output3/0/3. One-hot correct membership72/72, 6 wrong outputs; readout errors are distinct from participation. Training PCA variance .9249/.7590/.9366; rank32 added no measured behavioral gain despite higher variance. 134.509s CPU. [Evidence](../evidence/v08-latent-perception-rank-ci.json). CPU baseline 284/284 per four jobs. Small repeated fixture; no default rank change or generalized efficiency claim.

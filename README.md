@@ -16,6 +16,10 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 [Architecture](#architecture) · [Memory](#memory-and-context) · [Expert Factory](#expert-factory-and-vibeweighting) · [Bootstrap and assimilation](#bootstrap-and-assimilation) · [Evolution](#continual-learning-and-evolution) · [Research](#research-foundations) · [Status](#current-implementation-v070) · [Quick start](#quick-start) · [Roadmap](#roadmap)
 
+## Current research continuation (dev54 candidate)
+
+The latest measured experiment on this stacked branch is dev53 (284/284 base CPU tests per Windows/Linux matrix job). dev51 demonstrated two real inner-span task admissions learned from latent social history; dev52 integrated both additively, but held-out social performance fell below a matched non-growth control. dev53 found broader unlabeled perception coverage beneficial in this fixture, but doubling PCA rank gave no additional success. dev54 tests a bounded causal negative peer-credit rule and interleaved experience; results pending. The dev28 package badge is historical metadata, not a current release or Environment acceptance. See [current status](docs/status.md), [development log](docs/DEVELOPMENT_LOG.md) and [dev54 contract](docs/CAUSAL_PEER_CREDIT.md).
+
 ## Why VibeWeights?
 
 Conventional language models usually combine knowledge, skills, reasoning and language generation in one trained architecture. Even a sparse MoE normally has a fixed model topology and learned internal routing. VibeWeights investigates a different separation of concerns: competencies are independently addressable, the population can change, memory is external to any one expert's context window, and the amount of computation can depend on the problem instead of the number of generated tokens.

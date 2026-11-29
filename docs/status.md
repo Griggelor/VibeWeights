@@ -1,3 +1,20 @@
+# Current research continuation — dev54 candidate / dev53 measured (29.11.2026)
+
+This stacked development branch contains dev49–53 verified experiment code and evidence plus the dev54 candidate. Package version metadata is still dev28 and is not a release claim. Objective 1 remains **not accepted**; regular chat/API and physical Windows/Strix Halo GPU runtime remain separate open work.
+
+| Round | Actual outcome | Evidence |
+|---|---|---|
+| dev49 | Deep mean 40/72, shallow30/72, deep last32/72, one-hot72/72; joint18/24 vs0 without recall | [CI](https://github.com/Griggelor/VibeWeights/actions/runs/46247445997) |
+| dev50 | SGD44/72, replay42/72; no overall advantage, SGD default retained; CPU283/283 x4 | [Contract](LOCAL_HEAD_REPLAY.md) |
+| dev51 | Two real inner spans trained from source-bound latent social receipts; both 16/16 admission/reload; CPU284/284 x4 | [Evidence](../evidence/v08-latent-usage-ci.json) |
+| dev52 | Both grow additively, old heads unchanged, 53/96 exploration vs44 control; after restart8/24 vs12 control (negative generalization); CPU284/284 x4, tiny35/35 x2 | [Evidence](../evidence/v08-latent-social-growth-ci.json) |
+| dev53 | Wider projection experience48/72 vs44/72; rank32 equals rank16; joint19/24 vs2 without recall; CPU284/284 x4 | [Evidence](../evidence/v08-latent-perception-rank-ci.json) |
+| dev54 | Candidate: causal negative peer credit and interleaved experience; pending CI | [Contract](CAUSAL_PEER_CREDIT.md) |
+
+Next: evaluate dev54 without changing admission gates; diagnose local activation vs peer recall vs readout quality; complete the closed learning/growth cycle on unseen task families. No fixed competence taxonomy or central cognitive router. All legacy/negative results retained.
+
+---
+
 # Status v0.8.0.dev28
 
 **Ziel 1 (Environment) in Arbeit; keine Environment-Abnahme.** 266/266 CPU-Tests auf Windows und Linux (Python 3.12/3.13) inklusive Geräteprobe, Artefaktreproduktion und Smoke-Tests bestanden. Siehe [Memory Architecture v0.7](MEMORY_ARCHITECTURE_v07.md), [Implementierung v0.6](platform_v06.md), [Zielarchitektur](ARCHITEKTUR_v06.md) und [Review v0.5](review/v0.5.0/REVIEW_UND_ROADMAP_v06.md). Der reguläre Chat/API-Pfad ist weiterhin die korrigierte arithmetische Referenz; der neue Environment-Pfad ist opt-in.

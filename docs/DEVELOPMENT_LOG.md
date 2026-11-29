@@ -372,3 +372,9 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev53 candidate — latent perception coverage/rank diagnosis
 
 - Base b33c31aecbee9154ee38e3434e68280f65691cf4: independent follow-up to dev49/50, frozen deep mean perception, 24/48 unlabeled PCA coverage and rank16/32; matched 48-instruction local head training, fixed SGD, 600 episodes x3 seeds, one-hot and width-matched constant controls. Fresh 12 instructions /24 tasks, offline missing/recovered/extra membership diagnostics, encoder cost recorded separately. No global labels or routing, no tuning. [Contract](LATENT_PERCEPTION_RANK.md). Results pending.
+
+### dev52/dev53 measured; dev54 causal credit candidate
+
+- dev52 CI46252271215 job141312959402: 2 new admitted spans, baseline/neutral10/24 both, exploration53/96 grown vs44/96 control; final8/24 vs12/24 after restart (36 vs16 calls). Downloaded actual artifact 15306965694; six form-only failures had unwanted sentiment invitations, two no activation. 96 shot episodes, 58 positive /0 negative peer updates, 33 negative marginal with verified removal. Negative retention preserved. CPU284/284 x4, tiny35/35 x2, five workflows green. [Evidence](../evidence/v08-latent-social-growth-ci.json).
+- dev53 CI46252628393 job141314111108: onehot66/72, old24-r16 44/72, wide48-r16 and r32 both48/72, constant0/72. Joint wide19/24 vs2/24 without recall. More coverage modest gain; more rank no gain; six one-hot errors from readouts. CPU284/284 x4. [Evidence](../evidence/v08-latent-perception-rank-ci.json).
+- dev54 base 2590379d27d06fac23c9e9045506d6d92c310cd3: opt-in strict verified removal counterfactual for negative peer evidence under shots, no extra oracle/core, legacy hashes/default unchanged. Compare block/interleaved experience order factorial on copied actual grown population and fresh holdout. Two focused tests. [Contract](CAUSAL_PEER_CREDIT.md). CI pending.
