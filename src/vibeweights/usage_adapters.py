@@ -17,6 +17,24 @@ from . import social_revisions
 CONTRACT='usage-readout-evidence-v1'
 
 
+def joint_impulse(spec,receipt):
+    """Legacy one-hot semantics or source-bound latent joint release.
+
+    No semantic goal coordinate is interpreted in the latent case. The
+    verified two nonzero output ports are the compatibility evidence.
+    Full contribution provenance is checked separately by collect_usage.
+    """
+    z=receipt.get('impulse')
+    if 'impulse_source_sha256' not in spec:return z==[0.,0.,1.]
+    if (type(z) is not list or len(z)!=spec['width'] or any(type(v) not in (int,float) or not math.isfinite(v) for v in z)
+        or not 0<math.sqrt(math.fsum(v*v for v in z))<=1.000001):
+        raise ContractError('usage latent impulse integrity')
+    release=receipt.get('released')
+    if type(release) is not list or len(release)!=2:
+        raise ContractError('usage latent release integrity')
+    return all(release[i] in (-s,s) for i,s in enumerate((1.,.25)))
+
+
 def collect_usage(cooperation,session,episode_ids,*,port,oracle_id):
     """Return distinct binary training cases and an immutable evidence descriptor."""
     if (not isinstance(cooperation,Cooperation) or type(port) is not int or port not in (0,1)
@@ -29,7 +47,7 @@ def collect_usage(cooperation,session,episode_ids,*,port,oracle_id):
     if not chain:raise ContractError('usage source population missing')
     spec,population_sha=chain[0]
     if (_hash(spec)!=population_sha or spec.get('contract')!='social-episodes-v1'
-        or spec.get('width')!=3 or spec.get('output_width')!=2
+        or (spec.get('width')!=3 and 'impulse_source_sha256' not in spec) or spec.get('output_width')!=2
         or not isinstance(spec.get('cores'),dict)):
         raise ContractError('usage source population integrity')
     cases=[];refs=[];seen=set()
@@ -42,7 +60,7 @@ def collect_usage(cooperation,session,episode_ids,*,port,oracle_id):
             or receipt.get('session')!=session or receipt.get('episode')!=episode
             or receipt.get('oracle_id')!=oracle_id):
             raise ContractError('usage receipt integrity')
-        if (receipt.get('verified') is not True or receipt.get('impulse')!=[0.,0.,1.]
+        if (receipt.get('verified') is not True or not joint_impulse(spec,receipt)
             or receipt.get('released')!=receipt.get('candidate')
             or type(receipt.get('released')) is not list or len(receipt['released'])!=2):
             raise ContractError('usage requires verified joint output')
@@ -67,6 +85,7 @@ def collect_usage(cooperation,session,episode_ids,*,port,oracle_id):
     if {y for _,y in cases}!={0,1}:raise ContractError('usage both classes required')
     proof={'contract':CONTRACT,'session':session,'oracle_id':oracle_id,'port':port,
            'population_sha256':population_sha,'sources':refs,'training_sha256':_hash(cases)}
+    if 'impulse_source_sha256' in spec:proof['impulse_source_sha256']=spec['impulse_source_sha256']
     return cases,proof
 
 

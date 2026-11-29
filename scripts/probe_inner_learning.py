@@ -2,6 +2,7 @@
 import argparse
 import gc
 import json
+import random
 from pathlib import Path
 from time import perf_counter
 from vibeweights.coalition import Cooperation
@@ -11,7 +12,9 @@ from vibeweights.fragment_social_ports import FragmentPortCore,OfflineMemo
 from vibeweights.social_learning import SocialPopulation,SocialFragmentCore
 from vibeweights.inner_span_task import InnerSpan,InnerSpanCompetence
 from vibeweights.inner_learning import propose_inner_learning,fit_inner_request
-from probe_real_fragment_social import ARMS,Distractor,train,run,SENT_USAGE,FORM_USAGE
+from probe_real_fragment_social import ARMS,Distractor,train,run,task,SENT_USAGE,FORM_USAGE
+from vibeweights.latent_impulse import LatentImpulse,fit_impulse
+from probe_latent_global_impulse import INSTRUCTIONS,HELD_INSTRUCTIONS,DEPTH_HELD_INSTRUCTIONS,REPLAY_HELD_INSTRUCTIONS
 from probe_social_credit import NEW_SENT,NEW_FORM
 from probe_usage_adapter import HOLDOUT as USAGE_HOLDOUT
 from probe_local_learning import FINAL_SENT,FINAL_FORM,GROWTH_SENT,GROWTH_FORM,COORD_SENT,COORD_FORM,DEFERENCE_SENT,DEFERENCE_FORM
@@ -39,10 +42,36 @@ FINAL_TASK_FORM=[
  ('Did the bus leave the depot?',1),('The bus left the depot.',0)]
 
 
+LATENT_FINAL_SENT=[
+ ('The tailor produced an impeccable suit.',1),('The tailor ruined the expensive fabric.',0),
+ ('The mountain cabin was wonderfully cozy.',1),('The mountain cabin was damp and freezing.',0),
+ ('The surprise celebration was delightful.',1),('The celebration was awkward and upsetting.',0),
+ ('The new keyboard feels fantastic.',1),('The keyboard constantly malfunctions.',0),
+ ('The coach encouraged us with great patience.',1),('The coach insulted us relentlessly.',0),
+ ('The trip through the forest was exhilarating.',1),('The trip through the forest was exhausting and miserable.',0),
+ ('The nurse cared for us with exceptional compassion.',1),('The nurse dismissed our concerns rudely.',0),
+ ('The soup was exceptionally flavorful.',1),('The soup was unbearably salty.',0)]
+LATENT_FINAL_FORM=[
+ ('Who placed the vase on the piano?',1),('The vase is on the piano.',0),
+ ('Did the storm damage the roof?',1),('The storm damaged the roof.',0),
+ ('Where will the musicians perform?',1),('The musicians will perform outdoors.',0),
+ ('Can you switch on the reading lamp?',1),('The reading lamp is switched on.',0),
+ ('Which bag contains the apples?',1),('The apples are in the green bag.',0),
+ ('Has the ferry departed?',1),('The ferry departed an hour ago.',0),
+ ('Who disconnected the garden hose?',1),('The garden hose is disconnected.',0),
+ ('Will the package arrive before lunch?',1),('The package will arrive before lunch.',0)]
+LATENT_USAGE_INSTRUCTIONS=[
+ 'Determine the emotional stance of the opening passage as well as whether the second text asks something.',
+ 'Assess the opinion conveyed first and distinguish inquiry from assertion in the latter passage.',
+ 'Identify the first writer’s approval or disapproval alongside the second writer’s sentence category.',
+ 'Judge the first message’s emotional polarity and the question status of the closing sentence.']
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--latent-history',action='store_true')
     args=p.parse_args()
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
@@ -56,9 +85,12 @@ def main():
     extract(snapshot,root/'fragments',model_id=MODEL_ID,revision=REVISION,origin='PRETRAINED',scales=[6,8,16])
     store=FragmentStore(root/'fragments',device='cpu',max_tokens=63)
     usage=[cases(SENT_USAGE+NEW_SENT),cases(FORM_USAGE+NEW_FORM)]
-    final=[cases(FINAL_TASK_SENT),cases(FINAL_TASK_FORM)]
+    final_texts=[LATENT_FINAL_SENT,LATENT_FINAL_FORM] if args.latent_history else [FINAL_TASK_SENT,FINAL_TASK_FORM]
+    final=[cases(v) for v in final_texts]
     older=[SENT_USAGE+NEW_SENT+USAGE_HOLDOUT+FINAL_SENT+GROWTH_SENT+COORD_SENT+DEFERENCE_SENT+SHOT_SENT+HELD+BROAD_HELD+CROSS_HELD+GROWTH_INNER_SENT+ALL_GROWTH_SENT,
            FORM_USAGE+NEW_FORM+FINAL_FORM+GROWTH_FORM+COORD_FORM+DEFERENCE_FORM+SHOT_FORM+CONFLICT_FORM+GROWTH_INNER_FORM+ALL_GROWTH_FORM]
+    if args.latent_history:
+        older[0]+=FINAL_TASK_SENT;older[1]+=FINAL_TASK_FORM
     cores=[];parents={};trainsets=[]
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
         t,a=cases(train_text),cases(admission_text);trainsets.append(t)
@@ -70,32 +102,68 @@ def main():
         if spec['report']['admitted']:
             cores.append(FragmentPortCore(SocialFragmentCore(f'e{i}',FragmentCompetence(enc,root/name)),
                 port=i,scale=(1.,.25)[i]))
-    report={'source':store.manifest['source'],'parents':parents,'final_texts':[FINAL_TASK_SENT,FINAL_TASK_FORM],
+    report={'source':store.manifest['source'],'parents':parents,'final_texts':final_texts,
             'requests':[],'candidates':{},'status':'PARENT_ADMISSION_FAILED',
             'scope':'local two-port experience-plan selection using receipt-only calibration; host-authorized core'}
+    oracle_id='instruction-utility-v1' if args.latent_history else 'two-port-utility-v1'
     if len(cores)==2:
         path=root/'usage.sqlite';db=Cooperation(path)
         try:
-            pop=SocialPopulation(db,[*[OfflineMemo(c) for c in cores],Distractor()],width=3,credit_policy='isolated-activation-v2')
-            report['social_training']=train(pop,'source',7,trainsets)
-            rows=[]
-            for i,(a,b) in enumerate(zip(*usage)):
-                receipt,_=run(pop,'source',f'usage-{i}',2,a,b,learn=False,seed=i)
-                rows.append({'episode':receipt['episode'],'verified':receipt['verified']})
-            report['usage']=rows
+            if args.latent_history:
+                def tokens(t):return tuple(tokenizer.encode(t,add_special_tokens=False))
+                it=[[tokens(t) for t in group] for group in INSTRUCTIONS]
+                new=[tokens(t) for t in LATENT_USAGE_INSTRUCTIONS]
+                old={tokens(t) for g in INSTRUCTIONS+HELD_INSTRUCTIONS+DEPTH_HELD_INSTRUCTIONS+REPLAY_HELD_INSTRUCTIONS for t in g}
+                if old&set(new):raise RuntimeError('latent usage instruction overlap')
+                source=FrozenPrefix(store,16,pooling='token-l2-mean-v1')
+                report['impulse']=fit_impulse(source,[x for g in it for x in g],output=root/'impulse',rank=16)
+                impulse=LatentImpulse(source,root/'impulse')
+                vectors=[[impulse.encode(x) for x in g] for g in it]
+                pop=SocialPopulation(db,[*[OfflineMemo(c) for c in cores],Distractor()],width=impulse.width,
+                    credit_policy='isolated-activation-v2',impulse_source_sha256=impulse.sha256)
+                rng=random.Random(7);training=[]
+                for i in range(600):
+                    goal=rng.randrange(3);a,b=[rng.choice(v) for v in trainsets]
+                    _,payload,oracle,_=task(goal,a,b)
+                    receipt=pop.run('source',f'train-{i}',vectors[goal][i%8],payload,oracle,oracle_id=oracle_id,
+                        shots=i%3,seed=rng.randrange(2**63))
+                    training.append(receipt['verified'])
+                report['social_training']={'cases':len(training),'verified':sum(training)}
+                new_vectors=[impulse.encode(x) for x in new]
+                rows=[]
+                # Frozen social assessment first, then bounded exploratory
+                # shots on the same usage examples. Both remain genuine
+                # verified releases or rejected evidence, never assigned labels.
+                for phase in ('natural','exploration'):
+                    for i,(a,b) in enumerate(zip(*usage)):
+                        _,payload,oracle,_=task(2,a,b)
+                        receipt=pop.run('source',f'{phase}-{i}',new_vectors[i%4],payload,oracle,oracle_id=oracle_id,
+                            learn=phase=='exploration',shots=1 if phase=='exploration' else 0,
+                            shot_recall=phase=='exploration',seed=i)
+                        rows.append({'episode':receipt['episode'],'verified':receipt['verified'],'phase':phase})
+                report['usage']=rows
+                del source,impulse;gc.collect()
+            else:
+                pop=SocialPopulation(db,[*[OfflineMemo(c) for c in cores],Distractor()],width=3,credit_policy='isolated-activation-v2')
+                report['social_training']=train(pop,'source',7,trainsets)
+                rows=[]
+                for i,(a,b) in enumerate(zip(*usage)):
+                    receipt,_=run(pop,'source',f'usage-{i}',2,a,b,learn=False,seed=i)
+                    rows.append({'episode':receipt['episode'],'verified':receipt['verified']})
+                report['usage']=rows
         finally:db.close()
         del pop,cores,enc;gc.collect()
         db=Cooperation(path)
         try:
             core=InnerSpan(FrozenPrefix(store,4),8,14)
             # No access to final evaluation data in local plan selection.
-            requests=propose_inner_learning(db,core,'source',oracle_id='two-port-utility-v1')
+            requests=propose_inner_learning(db,core,'source',oracle_id=oracle_id)
             report['requests']=requests
             for req in requests:
                 if req['status']!='REQUESTED':continue
                 port=req['port'];out=root/f'candidate-p{port}'
                 spec=fit_inner_request(db,core,req['id'],final[port],
-                    holdout_oracle='inner-request-final-v1',output=out)
+                    holdout_oracle='inner-latent-final-v1' if args.latent_history else 'inner-request-final-v1',output=out)
                 row={'manifest':spec,'request_id':req['id'],'reloaded_passed':None}
                 if spec['report']['admitted']:
                     e=InnerSpanCompetence(core,out,evidence_store=db)
@@ -106,6 +174,7 @@ def main():
     report['elapsed_seconds']=perf_counter()-start;_write(root/'report.json',report)
     summary={'status':report['status'],'elapsed_seconds':report['elapsed_seconds'],
         'usage_verified':sum(v['verified'] for v in report.get('usage',[])),
+        'usage_by_phase':{phase:sum(v['verified'] for v in report.get('usage',[]) if v.get('phase')==phase) for phase in ('natural','exploration')} if args.latent_history else None,
         'requests':[{'port':q['port'],'status':q['status'],'selected':q['selected'],
             'plans':[{'name':v['name'],'cases':v['full_cases'],'status':v['status'],
                       'calibration':v.get('calibration',{}).get('passed')} for v in q['plans']]}

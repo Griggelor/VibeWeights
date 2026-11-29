@@ -1,0 +1,930 @@
+{
+  "status": "COMPLETED",
+  "elapsed_seconds": 152.729328251,
+  "admissions": {
+    "sent": true,
+    "form": true
+  },
+  "impulse_width": 17,
+  "retained_variance": 0.9222665191448254,
+  "perception_variance": {
+    "latent": 0.9222665191448254
+  },
+  "arms": {
+    "one-hot": {
+      "7": {
+        "training": {
+          "cases": 600,
+          "passed": 179,
+          "core_calls": 1239,
+          "invitations": 182
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 24,
+          "core_calls": 32,
+          "invitations": 8,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 16,
+              "invitations": 8
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 16,
+          "core_calls": 24,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 8,
+              "invitations": 0
+            }
+          }
+        }
+      },
+      "19": {
+        "training": {
+          "cases": 600,
+          "passed": 188,
+          "core_calls": 1233,
+          "invitations": 160
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 24,
+          "core_calls": 32,
+          "invitations": 8,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 16,
+              "invitations": 8
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 16,
+          "core_calls": 24,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 8,
+              "invitations": 0
+            }
+          }
+        }
+      },
+      "41": {
+        "training": {
+          "cases": 600,
+          "passed": 173,
+          "core_calls": 1248,
+          "invitations": 193
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 24,
+          "core_calls": 32,
+          "invitations": 8,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 16,
+              "invitations": 8
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 16,
+          "core_calls": 24,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 8,
+              "core_calls": 8,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 8,
+              "invitations": 0
+            }
+          }
+        }
+      }
+    },
+    "latent": {
+      "7": {
+        "training": {
+          "cases": 600,
+          "passed": 114,
+          "core_calls": 852,
+          "invitations": 199
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 14,
+          "core_calls": 16,
+          "invitations": 14,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 6
+            },
+            "1": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 6
+            },
+            "2": {
+              "cases": 8,
+              "passed": 2,
+              "core_calls": 4,
+              "invitations": 2
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 12,
+          "core_calls": 14,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 2,
+              "invitations": 0
+            }
+          }
+        }
+      },
+      "19": {
+        "training": {
+          "cases": 600,
+          "passed": 126,
+          "core_calls": 887,
+          "invitations": 229
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 16,
+          "core_calls": 20,
+          "invitations": 16,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 6
+            },
+            "1": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 6
+            },
+            "2": {
+              "cases": 8,
+              "passed": 4,
+              "core_calls": 8,
+              "invitations": 4
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 12,
+          "core_calls": 16,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 4,
+              "invitations": 0
+            }
+          }
+        }
+      },
+      "41": {
+        "training": {
+          "cases": 600,
+          "passed": 103,
+          "core_calls": 874,
+          "invitations": 198
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 14,
+          "core_calls": 18,
+          "invitations": 14,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 6
+            },
+            "1": {
+              "cases": 8,
+              "passed": 4,
+              "core_calls": 4,
+              "invitations": 4
+            },
+            "2": {
+              "cases": 8,
+              "passed": 4,
+              "core_calls": 8,
+              "invitations": 4
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 10,
+          "core_calls": 14,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 4,
+              "core_calls": 4,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 4,
+              "invitations": 0
+            }
+          }
+        }
+      }
+    },
+    "latent-replay": {
+      "7": {
+        "training": {
+          "cases": 600,
+          "passed": 171,
+          "core_calls": 1195,
+          "invitations": 328
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 12,
+          "core_calls": 16,
+          "invitations": 6,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 4,
+              "core_calls": 4,
+              "invitations": 2
+            },
+            "1": {
+              "cases": 8,
+              "passed": 4,
+              "core_calls": 4,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 4,
+              "core_calls": 8,
+              "invitations": 4
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 8,
+          "core_calls": 12,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 4,
+              "core_calls": 4,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 4,
+              "core_calls": 4,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 4,
+              "invitations": 0
+            }
+          }
+        }
+      },
+      "19": {
+        "training": {
+          "cases": 600,
+          "passed": 181,
+          "core_calls": 1163,
+          "invitations": 298
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 14,
+          "core_calls": 18,
+          "invitations": 4,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 2
+            },
+            "1": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 2,
+              "core_calls": 6,
+              "invitations": 2
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 14,
+          "core_calls": 18,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 2,
+              "core_calls": 6,
+              "invitations": 0
+            }
+          }
+        }
+      },
+      "41": {
+        "training": {
+          "cases": 600,
+          "passed": 161,
+          "core_calls": 1178,
+          "invitations": 339
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 16,
+          "core_calls": 28,
+          "invitations": 14,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 4,
+              "core_calls": 8,
+              "invitations": 6
+            },
+            "1": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 14,
+              "invitations": 8
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 12,
+          "core_calls": 20,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 6,
+              "core_calls": 6,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 8,
+              "invitations": 0
+            }
+          }
+        }
+      }
+    },
+    "constant": {
+      "7": {
+        "training": {
+          "cases": 600,
+          "passed": 59,
+          "core_calls": 616,
+          "invitations": 11
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        }
+      },
+      "19": {
+        "training": {
+          "cases": 600,
+          "passed": 82,
+          "core_calls": 606,
+          "invitations": 4
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        }
+      },
+      "41": {
+        "training": {
+          "cases": 600,
+          "passed": 52,
+          "core_calls": 625,
+          "invitations": 19
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        }
+      }
+    },
+    "constant-replay": {
+      "7": {
+        "training": {
+          "cases": 600,
+          "passed": 58,
+          "core_calls": 601,
+          "invitations": 1
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        }
+      },
+      "19": {
+        "training": {
+          "cases": 600,
+          "passed": 82,
+          "core_calls": 600,
+          "invitations": 0
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        }
+      },
+      "41": {
+        "training": {
+          "cases": 600,
+          "passed": 50,
+          "core_calls": 604,
+          "invitations": 0
+        },
+        "learned": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        },
+        "no_recall": {
+          "cases": 24,
+          "passed": 0,
+          "core_calls": 0,
+          "invitations": 0,
+          "by_goal": {
+            "0": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "1": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            },
+            "2": {
+              "cases": 8,
+              "passed": 0,
+              "core_calls": 0,
+              "invitations": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "ci": {
+    "run": 46247672129,
+    "job": 141298413300,
+    "commit": "c8848421f3f41a95d38c26e7ffa5686fa465ab03"
+  }
+}
