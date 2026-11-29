@@ -1,4 +1,4 @@
-# Current research continuation — dev75 main / dev76 coalition consolidation candidate
+# Current research continuation — dev75 main / dev76–77 consolidation candidates
 
 29.11.2026. Main includes dev75; historical evidence retained. Do not equate experiment acceptance with objective 1 acceptance. Package version metadata remains dev28 pending a consolidated release; no hardware acceptance or production chat migration.
 
@@ -43,14 +43,16 @@
 
 | dev76 | Local experiential consolidation request from actual repeated verified cooperative releases, exact contributors and counterfactual provenance; generic all-output native readout trained via bounded ridge and strict calibration, neutral experimental additive admission. Three seeds x matched consolidation/control with same additional practice. [PR59](https://github.com/Griggelor/VibeWeights/pull/59), d7db1d0a91a021150b044dd4e500ac034c48430b. CI pending. |
 
-**Current code:** dev75 merged at 24177e70ac7796163565901630526a81acd502a8. PR47–58 merged; PR59 candidate. No production hardware/Environment acceptance.
+| dev77 | Separate frozen group replacement audit, paired original-parent-only vs consolidated-child-only eligibility, actual causal replacement counts, rare family retention, logical core-call cost; no selection authority. [PR60](https://github.com/Griggelor/VibeWeights/pull/60), 1b26a5af66f231133ea06ebd6f6ac0aebb26706f. CI pending. |
+
+**Current code:** dev75 merged at 24177e70ac7796163565901630526a81acd502a8. PR47–58 merged; PR59–60 candidates. No production hardware/Environment acceptance.
 
 Evidence: [dev51](../evidence/v08-latent-usage-ci.json), [dev52](../evidence/v08-latent-social-growth-ci.json), [dev53](../evidence/v08-latent-perception-rank-ci.json), [dev54](../evidence/v08-causal-peer-credit-ci.json). dev54 is an isolated one-seed structured two-port experiment. Do not compare its fresh holdout scores directly to dev52; the causal-block comparison is matched within dev54 only. All candidates retained strict task admission. No forced participation, global ranking or ideal expert labels.
 
 ## Next steps — user clarified evolutionary population growth (29.11.2026)
 
 1. Follow [binding evolutionary population contract](EVOLUTIONARY_POPULATION_CONTRACT.md): unknown competencies, additive blind compositions and local experience, separate independent selection and reversible archive; no predefined competency mapping and no evolutionary deletion.
-2. dev72–75 verified and merged. dev75 increased exposure and learning-stage positive contributions but not retention; all 18 candidate selections abstained due to insufficient coverage/exposure/dependency evidence. Do not relax gates. dev76 local consolidation uses repeated verified outputs as training targets; verify calibration, independent final comparison, retain abstentions. Dependency clearance remains trusted host attestation; physical hardware and production budgets remain open.
+2. dev72–75 verified and merged. dev75 increased exposure and learning-stage positive contributions but not retention; all 18 candidate selections abstained due to insufficient coverage/exposure/dependency evidence. Do not relax gates. dev76 local consolidation uses repeated verified outputs as training targets; verify calibration, independent final comparison, retain abstentions. dev77 adds independent substitution proof before any separate selection decision. Seed7 initial dev76 fit trained28/28, calibrated1/4 and correctly abstained; seed41 result in CI, seed19 pending at recording. Dependency clearance remains trusted host attestation; physical hardware and production budgets remain open.
 3. Consolidate demonstrably useful variants and recurring groups into immutable new candidates; originals and provenance remain. Improve local partner learning (dev71 directional own credit good, recall interference) only in support of genuine evolutionary lifecycle and matched retention.
 4. Extend beyond narrow structured binary tasks and evaluate generic latent interfaces, teacher bootstrap, Environment and target GPU/UMA acceptance. No central cognitive router, destructive learning, or fixed competency labels.
 
