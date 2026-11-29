@@ -262,13 +262,20 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None,cold_shots=False):
+            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None,cold_shots=False,selection_exclusions=None):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
         It receives only the additive group value. No oracle calls before
         participation is fixed. It cannot provide an ideal member assignment.
         """
+        if selection_exclusions is not None:
+            if (type(selection_exclusions) not in (tuple,list) or not 1<=len(selection_exclusions)<=8
+                or any(type(k) is not str or k not in self.cores for k in selection_exclusions)
+                or list(selection_exclusions)!=sorted(set(selection_exclusions))
+                or selection_intervention is not None or learn is not False or shots or empty_shots
+                or all_active or local_probe or local_probe_pair or cold_shots):
+                raise ContractError('social frozen selection exclusions')
         if type(cold_shots) is not bool or (cold_shots and (learn is not True or all_active or selection_intervention is not None or self.experimental_policy!='blind-fragment-v1')):
             raise ContractError('social cold shot policy')
         if selection_intervention is not None:
@@ -316,6 +323,7 @@ class SocialPopulation:
         if local_probe_pair:spec['local_probe_pair']='verified-shadow-pair-v1'
         if selection_intervention is not None:spec['selection_intervention']=list(selection_intervention)
         if cold_shots:spec['cold_shots']='distinct-exposure-v1'
+        if selection_exclusions is not None:spec['selection_exclusions']=list(selection_exclusions)
         self.db.execute('BEGIN IMMEDIATE')
         try:
             chain=self._bind(session)
@@ -338,6 +346,7 @@ class SocialPopulation:
                 owner,mode=selection_intervention
                 if mode=='exclude':eligible.discard(owner)
                 else:eligible.add(owner)
+            if selection_exclusions is not None:eligible.difference_update(selection_exclusions)
             local_heads={k:self._head(session,k,'') for k in sorted(eligible)}
             scores={k:float(v[0]@x) for k,v in local_heads.items()}
             members=set(k for k,v in scores.items() if all_active or v>SELF_THRESHOLD)
@@ -518,6 +527,7 @@ class SocialPopulation:
                      'released':total if full['verified'] else None,'utility':full['utility'],
                      'without':without,'marginal':marginal,'updates':changes,
                      'core_calls':len(evaluated),'oracle_calls':1+len(without)}
+            if selection_exclusions is not None:receipt['selection_exclusions']=list(selection_exclusions)
             if cold_shots:receipt['cold_shots']=cold_record
             if residency is not None:receipt['residency']=residency
             if selection_intervention is not None:receipt['selection_intervention']=list(selection_intervention)
