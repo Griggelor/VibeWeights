@@ -82,8 +82,10 @@ def main():
     p.add_argument('--replicate-peer-credit',action='store_true')
     p.add_argument('--combined-growth',action='store_true')
     p.add_argument('--multigeneration',action='store_true')
+    p.add_argument('--crossed-generations',action='store_true')
     p.add_argument('--history-seed',type=int,choices=(7,19,41),default=7)
     args=p.parse_args()
+    if args.crossed_generations and not args.multigeneration:p.error('crossed generations requires multigeneration')
     if sum((args.peer_credit_growth,args.latent_growth,args.replicate_peer_credit,args.combined_growth,args.multigeneration))>1:p.error('separate growth experiments')
     if args.history_seed!=7 and not (args.replicate_peer_credit or args.combined_growth or args.multigeneration):p.error('history seed requires replication')
     growth_enabled=args.latent_growth or args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth or args.multigeneration
@@ -255,7 +257,7 @@ def main():
                     if args.multigeneration:
                         from multigeneration_trial import multigeneration_trial
                         trial=multigeneration_trial
-                        options={'experience':experience,'second_admission':second_admission,'history_seed':args.history_seed}
+                        options={'experience':experience,'second_admission':second_admission,'history_seed':args.history_seed,'crossed':args.crossed_generations}
                     report['growth']=trial(db,root,cores,core,admitted,impulse.sha256,
                         held_vectors,explore_vectors,growth_held,usage,oracle_id=oracle_id,**options)
                 else:report['growth']={'status':'NO_ADMITTED_CANDIDATE'}
