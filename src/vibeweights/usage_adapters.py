@@ -90,6 +90,9 @@ def collect_usage(cooperation,session,episode_ids,*,port,oracle_id):
 
 
 def validate_usage(cooperation,proof):
+    from .multiport_usage import CONTRACT as MULTIPORT_CONTRACT, validate_multiport
+    if isinstance(proof,dict) and proof.get('contract')==MULTIPORT_CONTRACT:
+        return validate_multiport(cooperation,proof)
     if not isinstance(proof,dict) or proof.get('contract')!=CONTRACT or not isinstance(proof.get('sources'),list):
         raise ContractError('usage proof contract')
     cases,current=collect_usage(cooperation,proof['session'],[v['episode'] for v in proof['sources']],
