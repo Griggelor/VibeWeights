@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/probe_blind_evolution.py'
       - 'src/vibeweights/coalition_consolidation.py'
+      - 'src/vibeweights/consolidation_replacement.py'
+      - 'tests/test_consolidation_replacement_v08.py'
       - 'tests/test_coalition_consolidation_v08.py'
       - 'src/vibeweights/social_learning.py'
       - 'scripts/blind_evolution_fixtures.py'

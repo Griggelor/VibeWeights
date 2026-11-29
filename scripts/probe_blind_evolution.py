@@ -174,6 +174,10 @@ def main():
                     return metric(rows,[v.id for v in extra])
                 finally:d.close()
             report['preselection']=eval_copy(db,blind);report['control_final']=eval_copy(control,())
+            if args.consolidation and 'u3' in ids:
+                from vibeweights.consolidation_replacement import audit_replacement
+                audit=audit_replacement(p,'s','u3',[q['owner'] for q in report['candidates']['u3']['parents']],held)
+                report['replacement_audit']=audit
             report['selection']={};revision=0
             for candidate in blind:
                 res=evaluate_selection(p,'s',candidate.id,held,dependencies_clear=True)
@@ -198,7 +202,7 @@ def main():
             report['restart_verified']=True;report['status']='COMPLETED'
         finally:db.close();control.close()
     report['elapsed_seconds']=perf_counter()-start;_write(root/'report.json',report)
-    summary={k:v for k,v in report.items() if k not in ('projection','parents','candidates','parent_observations','selection')}
+    summary={k:v for k,v in report.items() if k not in ('projection','parents','candidates','parent_observations','selection','replacement_audit')}
     summary['parents']={k:{'admitted':v['manifest']['report']['admitted'],'admission':v['manifest']['report']['holdout']['passed'],
         **{a:v[a]['passed'] for a in ('clean','shift') if a in v}} for k,v in report['parents'].items()}
     summary['candidates']={k:{'creation':v['creation'],'plan':v['plan'],'parents':[q['owner'] for q in v['parents']],
@@ -208,5 +212,7 @@ def main():
     summary['selection']={k:{'proposed':v['report']['proposed'],'reason':v['report']['reason'],
         'metrics':v['report']['metrics'],'families':v['report']['families'],'state':v['state'],
         'retention_policy':v['report']['retention_policy'],'physical':v['physical']} for k,v in report.get('selection',{}).items()}
+    if 'replacement_audit' in report:
+        a=report['replacement_audit'];summary['replacement_audit']={k:a[k] for k in ('id','reason','gates','families','selection_authority')}
     print(json.dumps(summary,indent=2));return 0
 if __name__=='__main__':raise SystemExit(main())
