@@ -13,7 +13,8 @@ from .environment import identifier
 from .qwen3_fragments import _hash
 from .fragment_social_ports import unpack_tokens
 from .fragment_adapters import FrozenPrefix,_fit,_evaluate,condition_training,fold_conditioning
-from .usage_adapters import collect_usage,validate_usage,fit_usage_adapter
+from .usage_adapters import collect_usage,validate_usage,fit_usage_adapter,joint_impulse
+from . import social_revisions
 
 CONTRACT='local-usage-request-v1'
 MIN_PER_CLASS=8
@@ -25,6 +26,8 @@ def _window(cooperation,session,oracle_id,scan_limit):
     if not isinstance(cooperation,Cooperation) or type(scan_limit) is not int or not 1<=scan_limit<=4096:
         raise ContractError('learning request scan budget')
     identifier(session);identifier(oracle_id)
+    chain=social_revisions.history(cooperation.db,session)
+    spec=chain[0][0] if chain else {}
     rows=cooperation.db.execute(
         'SELECT rowid,episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 '
         'WHERE session=? ORDER BY rowid DESC LIMIT ?', (session,scan_limit+1)).fetchall()
@@ -38,7 +41,7 @@ def _window(cooperation,session,oracle_id,scan_limit):
             raise ContractError('learning request source integrity')
         if v['oracle_id']!=oracle_id:counts['other_oracle']+=1;continue
         if v['verified'] is not True:counts['unverified']+=1;continue
-        if v['impulse']!=[0.,0.,1.]:counts['other_impulse']+=1;continue
+        if not joint_impulse(spec,v):counts['other_impulse']+=1;continue
         if sum(x>0 for x in v['marginal'].values())<2:counts['not_cooperative']+=1;continue
         if (v['released']!=v['candidate'] or len(v['released'])!=2
             or any(v['released'][i] not in (-s,s) for i,s in enumerate((1.,.25)))):
