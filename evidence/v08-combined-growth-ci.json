@@ -2529,7 +2529,19 @@
   ],
   "cpu_matrix": {
     "run_id": 46266127792,
-    "status_at_recording": "three jobs successful, one Windows job pending"
+    "passed_per_job": 289,
+    "jobs": [
+      141356384511,
+      141356384697,
+      141356384770,
+      141356384773
+    ],
+    "seconds": [
+      48.29,
+      83.22,
+      379.44,
+      340.82
+    ]
   },
   "aggregate": {
     "control-unconditional": {
@@ -2706,5 +2718,6 @@
         "negative_peer_updates": 0
       }
     }
-  }
+  },
+  "all_workflows_success": 7
 }
