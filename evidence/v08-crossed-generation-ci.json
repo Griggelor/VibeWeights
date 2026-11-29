@@ -939,7 +939,29 @@
   "admitted_second_generation_candidates": 1,
   "cpu_matrix": {
     "run_id": 46267148480,
-    "status": "three jobs successful, one Windows pending at recording"
+    "status": "all four jobs successful",
+    "jobs": [
+      {
+        "job": 141359537912,
+        "result": "2026-11-29T13:24:11.3754990Z 290 passed in 51.73s"
+      },
+      {
+        "job": 141359538062,
+        "result": "2026-11-29T13:31:16.4493361Z 290 passed in 294.51s (0:04:54)\r"
+      },
+      {
+        "job": 141359538192,
+        "result": "2026-11-29T13:24:55.6501268Z 290 passed in 84.76s (0:01:24)"
+      },
+      {
+        "job": 141359538236,
+        "result": "2026-11-29T13:32:49.5233007Z 290 passed in 375.07s (0:06:15)\r"
+      }
+    ]
   },
-  "limitation": "Paired correction with same fixtures, not independent generalization. Initial manifest digests differ in two seeds; seed41 first-learning contributions differ by one. Do not claim exact matched initial weights."
+  "limitation": "Paired correction with same fixtures, not independent generalization. Initial manifest digests differ in two seeds; seed41 first-learning contributions differ by one. Do not claim exact matched initial weights.",
+  "final_ci": {
+    "all_nine_workflows": "success",
+    "merged_commit": "fcaf381e07ed45cf1cc191dae4ac2510628aeae0"
+  }
 }

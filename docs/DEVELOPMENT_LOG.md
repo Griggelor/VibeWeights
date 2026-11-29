@@ -419,3 +419,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev63 candidate — correct label coupling in generation experience fixture
 
 - Base d51ea9ec58561e912e4906bd34bb8da4543caf62: dev62 odd offset between alternating labels couples outputs. Retain original result, add crossed permutation control (all four combinations, same inputs/seeds/count), record actual eligible pair counts, all request/admission gates unchanged. [Contract](CROSSED_GENERATION_EXPERIENCE.md). CI pending.
+
+### dev63 final verification
+
+- All nine workflows green, merged PR46 at fcaf381e07ed45cf1cc191dae4ac2510628aeae0. 47 qualifying receipts, one second-generation admission as dev62; preserve confound limitation and no generalized gain. Next candidates dev64 shadow practice and dev65 native readout comparison, both opt-in experiments.
