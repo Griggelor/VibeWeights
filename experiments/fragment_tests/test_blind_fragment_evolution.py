@@ -41,3 +41,42 @@ def test_blind_unknown_candidates_and_experiential_recombination(snapshot,tmp_pa
         with db.db:db.db.execute("UPDATE social_episodes_v1 SET receipt_sha='bad' WHERE episode='experience-0'")
         with pytest.raises(ContractError,match='experience integrity'):c.assert_live()
     finally:db.close()
+
+
+def test_archive_releases_owned_native_tensors_and_preserves_artifacts(snapshot,tmp_path):
+    from vibeweights.social_selection import evaluate_selection,ARCHIVED
+    from vibeweights.blind_residency import apply_and_trim,trim_blind_residency
+    root=tmp_path/'fragments';build(snapshot,root)
+    pool=BlindNativePool(FragmentStore(root,max_tokens=128),separator=1)
+    stage_blind(pool,tmp_path/'a',id='a',count=3,plan=[[0,1],[2,3]],seed=7)
+    stage_blind(pool,tmp_path/'b',id='b',count=3,plan=[[0,1],[3,4]],seed=19)
+    a=BlindFragmentCore(pool,tmp_path/'a');b=BlindFragmentCore(pool,tmp_path/'b')
+    assert a.adapter_bytes()==b.adapter_bytes()==0 and pool.weight_bytes()==0
+    db=Cooperation(tmp_path/'residency.sqlite')
+    try:
+        p=SocialPopulation(db,[a,b],width=1,credit_policy='isolated-activation-v2',
+            impulse_source_sha256='1'*64,reference_abi='signed-binary-multiport-v1',
+            experimental_policy='blind-fragment-v1')
+        # Lifecycle-only oracle fixture, deliberately NOT a semantic competence test.
+        oracle=lambda v:(True,1.)
+        for i in range(8):
+            p.run('s',f'train-{i}',[1.],pack_ports([[10+i],[2],[3]]),oracle,oracle_id='learn',all_active=True)
+        assert set(pool.spans)=={(0,1),(2,3),(3,4)} and a.adapter_bytes()>0
+        cases=[{'family':f'f{i//4}','impulse':[1.],'payload':pack_ports([[50+i],[2],[3]]),
+                'oracle':oracle,'oracle_id':'held','seed':i} for i in range(8)]
+        before=a.contribute(pack_ports([[100],[2],[3]]))
+        r=evaluate_selection(p,'s','a',cases,dependencies_clear=True,proposal_policy='additive-v1')
+        assert r['proposed']==ARCHIVED
+        res=apply_and_trim(p,'s',r['id'],expected_revision=0)
+        assert res['state']['archived']==['a']
+        assert res['residency']['before_bytes']>res['residency']['after_bytes']
+        assert a.adapter_bytes()==0 and set(pool.spans)=={(0,1),(3,4)}
+        assert (tmp_path/'a'/'adapter.safetensors').is_file()
+        # Explicit diagnostic artifact rehydration, not regular participation.
+        assert a.contribute(pack_ports([[100],[2],[3]]))==before
+        assert (2,3) in pool.spans
+        trim_blind_residency(p,'s')
+        assert a.adapter_bytes()==0 and (2,3) not in pool.spans
+        assert 'a' not in p.run('s','live',[1.],pack_ports([[90],[2],[3]]),oracle,
+            oracle_id='held',all_active=True,learn=False)['members']
+    finally:db.close()

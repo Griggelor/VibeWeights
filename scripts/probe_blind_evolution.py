@@ -12,7 +12,8 @@ from vibeweights.fragment_multiport import pack_ports,MultiPortFragmentCore,Mult
 from vibeweights.social_learning import SocialFragmentCore,SocialPopulation
 from vibeweights.latent_impulse import LatentImpulse,fit_impulse
 from vibeweights.blind_fragment import BlindNativePool,BlindFragmentCore,stage_blind,spawn_variant,observe
-from vibeweights.social_selection import evaluate_selection,apply_selection
+from vibeweights.social_selection import evaluate_selection
+from vibeweights.blind_residency import apply_and_trim,trim_blind_residency
 from probe_real_fragment_social import ARMS,SENT_USAGE,FORM_USAGE
 from probe_social_credit import NEW_SENT,NEW_FORM
 from probe_broader_competence import datasets
@@ -154,10 +155,13 @@ def main():
                 # Full receipts retained in SQLite and report; no blanket
                 # removal by performance or age, no automatic deletion.
                 if res['proposed']!=res['old']:
-                    state=apply_selection(p,'s',res['id'],expected_revision=revision);revision=state['revision']
-                else:state=res['source']['residency']
-                report['selection'][candidate.id]={'report':res,'state':state}
+                    decision=apply_and_trim(p,'s',res['id'],expected_revision=revision)
+                    state=decision['state'];revision=state['revision'];physical=decision['residency']
+                else:
+                    state=res['source']['residency'];physical=trim_blind_residency(p,'s')
+                report['selection'][candidate.id]={'report':res,'state':state,'physical':physical}
             report['postselection']=eval_copy(db,blind)
+            report['resident_after_selection']=trim_blind_residency(p,'s')
             report['population_sha256']=_hash(p.spec)
             # Reopen actual immutable candidates and same database; compare
             # held result with previous independent frozen copy.
@@ -165,6 +169,7 @@ def main():
             blind=[BlindFragmentCore(pool,root/name,evidence_store=db if name=='u2' else None) for name in ids]
             p=pop(db,blind)
             if eval_copy(db,blind)!=report['postselection']:raise RuntimeError('blind evolution restart parity')
+            report['resident_after_restart']=trim_blind_residency(p,'s')
             report['restart_verified']=True;report['status']='COMPLETED'
         finally:db.close();control.close()
     report['elapsed_seconds']=perf_counter()-start;_write(root/'report.json',report)
@@ -176,6 +181,7 @@ def main():
     summary['parent_observations']={k:None if v is None else {a:v[a] for a in ('mean_solo_delta','positive_solo','released_positive')} | {'distinct':len(v['sources'])}
         for k,v in report.get('parent_observations',{}).items()}
     summary['selection']={k:{'proposed':v['report']['proposed'],'reason':v['report']['reason'],
-        'metrics':v['report']['metrics'],'families':v['report']['families'],'state':v['state']} for k,v in report.get('selection',{}).items()}
+        'metrics':v['report']['metrics'],'families':v['report']['families'],'state':v['state'],
+        'retention_policy':v['report']['retention_policy'],'physical':v['physical']} for k,v in report.get('selection',{}).items()}
     print(json.dumps(summary,indent=2));return 0
 if __name__=='__main__':raise SystemExit(main())
