@@ -146,7 +146,7 @@ def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_ve
             extra={}
             if combined:
                 rescued=assess(grown,'credit-rescue',held,held_vectors,oracle_id=oracle_id,new_ids=new_ids,
-                    balanced=True,eval_empty=1,shot_seed=shot_seed)
+                    balanced=True,eval_empty=1)
                 if heads(store)!=frozen:raise RuntimeError('evaluation changed heads')
                 extra={'after_rescue':rescued,'shot_mode':shot_mode}
             check_proofs(store,added)
