@@ -33,7 +33,7 @@ def _eligible(chain,session,oracle_id,episode,raw):
         if (_hash(r)!=receipt_sha or r.get('spec_sha256')!=spec_sha or r.get('contract')!='social-episodes-v1'
             or r.get('session')!=session or r.get('episode')!=episode):
             raise ContractError('multiport usage receipt integrity')
-        if r['oracle_id']!=oracle_id or r['verified'] is not True:return None
+        if 'selection_intervention' in r or r['oracle_id']!=oracle_id or r['verified'] is not True:return None
         z=r['impulse']
         if (type(z) is not list or len(z)!=spec['width'] or not all(_finite(v) for v in z)
             or not 0<math.sqrt(math.fsum(v*v for v in z))<=1.000001):

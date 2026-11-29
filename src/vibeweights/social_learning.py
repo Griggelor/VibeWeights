@@ -247,13 +247,18 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False):
+            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
         It receives only the additive group value. No oracle calls before
         participation is fixed. It cannot provide an ideal member assignment.
         """
+        if selection_intervention is not None:
+            if (type(selection_intervention) not in (tuple,list) or len(selection_intervention)!=2
+                or selection_intervention[0] not in self.cores or selection_intervention[1] not in ('exclude','include')
+                or learn is not False or shots or empty_shots or all_active or local_probe or local_probe_pair):
+                raise ContractError('social frozen selection intervention')
         if type(local_probe_pair) is not bool or (local_probe_pair and local_probe is not True):
             raise ContractError('social local pair probe policy')
         if type(local_probe) is not bool or (local_probe and (learn is not True or self.credit_policy!='isolated-activation-v2')):
@@ -292,20 +297,30 @@ class SocialPopulation:
         if empty_shots:spec['empty_shots']=empty_shots
         if local_probe:spec['local_probe']='local-shadow-v1'
         if local_probe_pair:spec['local_probe_pair']='verified-shadow-pair-v1'
-        spec_sha=_hash(spec)
+        if selection_intervention is not None:spec['selection_intervention']=list(selection_intervention)
         self.db.execute('BEGIN IMMEDIATE')
         try:
             chain=self._bind(session)
+            from .social_selection import residency_snapshot
+            residency=residency_snapshot(self.db,session,chain)
             prior=self.db.execute('SELECT spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?',(session,episode)).fetchone()
             if prior:
                 receipt=json.loads(prior[1])
                 if _hash(receipt)!=prior[2]:raise ContractError('social episode identity/integrity')
                 old,_=social_revisions.historical(chain,receipt)
+                if 'residency' in receipt:spec['residency']=receipt['residency']
                 if (prior[0]!=_hash({**spec,'population':old}) or receipt.get('spec_sha256')!=prior[0]):
                     raise ContractError('social episode identity/integrity')
                 self.db.commit()
                 return {**receipt,'historical':True}
-            local_heads={k:self._head(session,k,'') for k in self.identities}
+            if residency is not None:spec['residency']=residency
+            spec_sha=_hash(spec)
+            eligible=set(self.cores)-set((residency or {}).get('archived',[]))
+            if selection_intervention is not None:
+                owner,mode=selection_intervention
+                if mode=='exclude':eligible.discard(owner)
+                else:eligible.add(owner)
+            local_heads={k:self._head(session,k,'') for k in sorted(eligible)}
             scores={k:float(v[0]@x) for k,v in local_heads.items()}
             members=set(k for k,v in scores.items() if all_active or v>SELF_THRESHOLD)
             initial=sorted(members);events=[];attempted=set()
@@ -325,7 +340,7 @@ class SocialPopulation:
                     for owner in sorted(reached if exploratory else before):
                         candidates=self.db.execute('SELECT DISTINCT peer FROM social_heads_v1 WHERE session=? AND owner=? AND peer<>? ORDER BY peer',(session,owner,'')).fetchall()
                         for (peer,) in candidates:
-                            if peer not in self.cores or peer in members or peer in blocked or (owner,peer) in attempted:continue
+                            if peer not in eligible or peer in members or peer in blocked or (owner,peer) in attempted:continue
                             if float(self._head(session,owner,peer)[0]@x)<=INVITE_THRESHOLD:continue
                             if len(attempted)>=invite_budget:break
                             attempted.add((owner,peer));emit(Op.INVITE,owner,peer)
@@ -349,7 +364,7 @@ class SocialPopulation:
             # inactive candidates, no repeat, and bounded by remaining budget.
             empty_trigger=bool(empty_shots and not members)
             shot_count=empty_shots if empty_trigger else shots
-            available=sorted(set(self.cores)-members)
+            available=sorted(eligible-members)
             shot_ids=random.Random(seed).sample(available,min(shot_count,len(available),member_budget-len(members)))
             for peer in shot_ids:
                 emit(Op.SHOT,peer);members.add(peer)
@@ -365,7 +380,7 @@ class SocialPopulation:
             probe_requests=[];probe_owner=None;probe_value=None
             if local_probe:
                 probe_requests=[{'owner':k,'self_revision':local_heads[k][1]}
-                    for k in sorted(set(self.cores)-members) if local_heads[k][1]<LOCAL_PROBE_REVISION_LIMIT]
+                    for k in sorted(eligible-members) if local_heads[k][1]<LOCAL_PROBE_REVISION_LIMIT]
                 if probe_requests and len(members)<member_budget:
                     probe_owner=random.Random(_hash(['local-shadow-v1',seed,session,episode])).choice(probe_requests)['owner']
             contributions={}
@@ -477,6 +492,8 @@ class SocialPopulation:
                      'released':total if full['verified'] else None,'utility':full['utility'],
                      'without':without,'marginal':marginal,'updates':changes,
                      'core_calls':len(evaluated),'oracle_calls':1+len(without)}
+            if residency is not None:receipt['residency']=residency
+            if selection_intervention is not None:receipt['selection_intervention']=list(selection_intervention)
             if coordination is not None:
                 receipt['proposal_coordination']={**coordination,'evaluated':evaluated}
                 receipt['evaluated_members']=sorted(evaluated)
