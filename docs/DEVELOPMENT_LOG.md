@@ -455,3 +455,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev71 candidate — directional activation feedback
 
 - Opt-in source population policy transforms measured isolated utility deltas to signed local activation targets, keeps raw delta and all verification/group/peer evidence unchanged. Matched real 2x2 experiment. [Contract](DIRECTIONAL_SELF_CREDIT.md). CI pending.
+
+### dev72 candidate — independent evolutionary selection
+
+- Connect fragment social runtime to separate verified paired interventions, exposure and coverage metrics, persisted independent selection journal; logical archive and reactivation, no deletion or mutation of historic cores/heads. [Contract](SOCIAL_EVOLUTIONARY_SELECTION.md). CI pending.

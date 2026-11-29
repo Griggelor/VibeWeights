@@ -60,7 +60,7 @@ def _window(cooperation,session,oracle_id,scan_limit,*,generation_parent_sha=Non
         if (_hash(v)!=digest or v.get('spec_sha256')!=sha or v.get('session')!=session
             or v.get('episode')!=episode or v.get('contract')!='social-episodes-v1'):
             raise ContractError('learning request source integrity')
-        if v['oracle_id']!=oracle_id:counts['other_oracle']+=1;continue
+        if v['oracle_id']!=oracle_id or 'selection_intervention' in v:counts['other_oracle']+=1;continue
         if v['verified'] is not True:counts['unverified']+=1;continue
         if not joint_impulse(spec,v):counts['other_impulse']+=1;continue
         if sum(x>0 for x in v['marginal'].values())<2:counts['not_cooperative']+=1;continue

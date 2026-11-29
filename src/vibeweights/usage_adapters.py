@@ -60,7 +60,7 @@ def collect_usage(cooperation,session,episode_ids,*,port,oracle_id):
             or receipt.get('session')!=session or receipt.get('episode')!=episode
             or receipt.get('oracle_id')!=oracle_id):
             raise ContractError('usage receipt integrity')
-        if (receipt.get('verified') is not True or not joint_impulse(spec,receipt)
+        if ('selection_intervention' in receipt or receipt.get('verified') is not True or not joint_impulse(spec,receipt)
             or receipt.get('released')!=receipt.get('candidate')
             or type(receipt.get('released')) is not list or len(receipt['released'])!=2):
             raise ContractError('usage requires verified joint output')
