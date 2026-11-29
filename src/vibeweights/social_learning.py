@@ -28,6 +28,13 @@ LOCAL_PROBE_REVISION_LIMIT=32
 CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2')
 
 
+def _activation_target(delta,policy):
+    if policy=='directional-v1':
+        # Preserve neutral evidence and the sign of measured solo utility.
+        return float(delta>1e-12)-float(delta< -1e-12)
+    return max(-1.,min(1.,delta))
+
+
 def _vector(x,*,limit=128):
     if type(x) not in (tuple,list) or not 1<=len(x)<=limit or any(
         type(v) not in (int,float) or not math.isfinite(v) or abs(v)>1e6 for v in x):
@@ -92,12 +99,15 @@ class SocialPopulation:
     no central ranking. Additive group execution is a restricted test ABI.
     A shot is an explicit experimental inclusion, not a forced positive reward.
     """
-    def __init__(self,cooperation,cores,*,width,credit_policy='leave-one-out-v1',impulse_source_sha256=None,head_policy='online-sgd-v1',reference_abi=None):
+    def __init__(self,cooperation,cores,*,width,credit_policy='leave-one-out-v1',impulse_source_sha256=None,head_policy='online-sgd-v1',reference_abi=None,self_credit_policy='magnitude-v1'):
         if not isinstance(cooperation,Cooperation) or type(width) is not int or not 1<=width<=64:
             raise ContractError('social store/width')
         if credit_policy not in CREDIT_POLICIES:raise ContractError('social credit policy')
         if impulse_source_sha256 is not None and (type(impulse_source_sha256) is not str or not re.fullmatch('[0-9a-f]{64}',impulse_source_sha256)):
             raise ContractError('social impulse source identity')
+        if self_credit_policy not in ('magnitude-v1','directional-v1') or (self_credit_policy!='magnitude-v1' and credit_policy!='isolated-activation-v2'):
+            raise ContractError('social self credit policy')
+        self.self_credit_policy=self_credit_policy
         self.impulse_source_sha256=impulse_source_sha256
         if head_policy not in ('online-sgd-v1',social_head_replay.POLICY,social_quadratic.POLICY):raise ContractError('social head policy')
         self.head_policy=head_policy
@@ -137,6 +147,7 @@ class SocialPopulation:
         if impulse_source_sha256 is not None:self.spec['impulse_source_sha256']=impulse_source_sha256
         if head_policy!='online-sgd-v1':self.spec['head_policy']=head_policy
         if reference_abi is not None:self.spec['reference_abi']=reference_abi
+        if self_credit_policy!='magnitude-v1':self.spec['self_credit_policy']=self_credit_policy
 
     def _bind(self,session):
         spec=json.dumps(self.spec,sort_keys=True,separators=(',',':'));sha=_hash(self.spec)
@@ -172,7 +183,7 @@ class SocialPopulation:
         # transaction: __init__ performs idempotent SQLite schema setup.
         # Reuse the same store wrapper, without executing any core.
         grown=SocialPopulation(self._cooperation,[*self.cores.values(),*new_cores],
-                               width=self.width,credit_policy=self.credit_policy,impulse_source_sha256=self.impulse_source_sha256,head_policy=self.head_policy,reference_abi=self.reference_abi)
+                               width=self.width,credit_policy=self.credit_policy,impulse_source_sha256=self.impulse_source_sha256,head_policy=self.head_policy,reference_abi=self.reference_abi,self_credit_policy=self.self_credit_policy)
         self.db.execute('BEGIN IMMEDIATE')
         try:
             chain=social_revisions.history(self.db,session)
@@ -392,8 +403,11 @@ class SocialPopulation:
                 # Reuse actual contributions; no additional core forwards.
                 empty=assess([0.]*self.output_width)
                 solo={k:assess(v) for k,v in evaluated.items()}
-                self_credit={k:max(-1.,min(1.,v['utility']-empty['utility'])) for k,v in solo.items()}
+                deltas={k:v['utility']-empty['utility'] for k,v in solo.items()}
+                self_credit={k:_activation_target(v,self.self_credit_policy) for k,v in deltas.items()}
                 isolated={'empty':empty,'solo':solo,'credit':self_credit}
+                if self.self_credit_policy!='magnitude-v1':
+                    isolated.update(policy=self.self_credit_policy,utility_delta=deltas)
             probe_record=None;pair_record=None
             if local_probe:
                 probe_record={'policy':'local-shadow-v1','revision_limit':LOCAL_PROBE_REVISION_LIMIT,
@@ -402,8 +416,10 @@ class SocialPopulation:
                     probe_value=_vector(self.cores[probe_owner].contribute(payload),limit=64)
                     if len(probe_value)!=self.output_width:raise ContractError('social local probe output width')
                     solo_probe=assess(probe_value)
-                    reward=max(-1.,min(1.,solo_probe['utility']-isolated['empty']['utility']))
+                    delta=solo_probe['utility']-isolated['empty']['utility']
+                    reward=_activation_target(delta,self.self_credit_policy)
                     probe_record['observation']={'value':list(probe_value),'solo':solo_probe,'credit':reward}
+                    if self.self_credit_policy!='magnitude-v1':probe_record['observation']['utility_delta']=delta
             if local_probe_pair:
                 pair_record={'policy':'verified-shadow-pair-v1','peer':None,'compatible':False,
                     'candidate':None,'assessment':None,'marginal':None,'credited':False}

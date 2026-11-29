@@ -447,3 +447,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev70 candidate — three-domain native perception comparison
 
 - Four matched shared native projections with depth/pooling varied; fresh instruction/task holdouts, fixed social learning, diagnostic onehot/constant controls. [Contract](THREE_DOMAIN_PERCEPTION.md). CI pending.
+
+### dev71 candidate — directional activation feedback
+
+- Opt-in source population policy transforms measured isolated utility deltas to signed local activation targets, keeps raw delta and all verification/group/peer evidence unchanged. Matched real 2x2 experiment. [Contract](DIRECTIONAL_SELF_CREDIT.md). CI pending.
