@@ -71,6 +71,8 @@ def _eligible(chain,session,oracle_id,episode,raw):
              'contributors':{k:revision['cores'][k] for k in sorted(c)},
              'port_owners':{str(i):k for i,k in sorted(owners.items())}}
         return tokens,release,ref
+    except ContractError:
+        raise
     except (ValueError,TypeError,KeyError,OverflowError) as exc:
         raise ContractError('multiport usage receipt integrity') from exc
 
