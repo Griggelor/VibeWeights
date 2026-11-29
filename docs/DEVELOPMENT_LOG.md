@@ -443,3 +443,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev69 candidate — real multiport local acquisition
 
 - Three histories, verified ordinary cooperative usage, two candidate fragment architectures each probe all ports, strict independent admission, matched additive control if admitted. [Contract](REAL_MULTIPORT_ACQUISITION.md). CI pending.
+
+### dev68–69 final verification
+
+- dev68 diagnostic fix verified; 21 workflows green, merged PR51. dev69 414 verified use receipts, 12 admitted adapters, 86/168 vs90/168 natural after growth, 98/168 both rescue; all3 workflows green, merged PR52. No generalized growth gain. Next dev70 shared native perception and dev71 isolated directional activation feedback.
