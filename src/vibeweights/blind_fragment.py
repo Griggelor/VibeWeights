@@ -155,7 +155,7 @@ def validate_experience(cooperation,proof):
     except ContractError:raise
     except (ValueError,TypeError,KeyError) as e:raise ContractError('blind fragment experience integrity') from e
 
-def _stage(pool,output,*,id,count,plan,seed,w,b,parents,creation,scale):
+def _stage(pool,output,*,id,count,plan,seed,w,b,parents,creation,scale,group_evidence=None):
     identifier(id)
     if not isinstance(pool,BlindNativePool) or type(count) is not int or not 3<=count<=8 or type(seed) is not int or not 0<=seed<2**63:
         raise ContractError('blind fragment candidate contract')
@@ -172,6 +172,7 @@ def _stage(pool,output,*,id,count,plan,seed,w,b,parents,creation,scale):
             'seed':seed,'creation':creation,'parents':parents,'mutation_scale':scale,
             'threshold':THRESHOLD,'adapter_sha256':digest(stage/'adapter.safetensors'),
             'status':'EXPERIMENTAL_UNKNOWN_COMPETENCE'}
+        if group_evidence is not None:m['group_evidence']=group_evidence
         _write(stage/'manifest.json',{'manifest':m,'sha256':_hash(m)});stage.rename(output)
         return m
     finally:
@@ -195,8 +196,9 @@ class BlindFragmentCore:
         if (_hash(m)!=env['sha256'] or m['contract']!=CONTRACT or m['source']!=_source(pool,plan)
             or m['threshold']!=THRESHOLD or m['status']!='EXPERIMENTAL_UNKNOWN_COMPETENCE'
             or type(count) is not int or not 3<=count<=8 or type(m['seed']) is not int or not 0<=m['seed']<2**63
-            or m['creation'] not in ('BLIND_COMPOSITION','EXPERIENTIAL_MUTATION','EXPERIENTIAL_RECOMBINATION')
-            or type(m['parents']) is not list or len(m['parents'])!=({'BLIND_COMPOSITION':0,'EXPERIENTIAL_MUTATION':1,'EXPERIENTIAL_RECOMBINATION':2}[m['creation']])):
+            or m['creation'] not in ('BLIND_COMPOSITION','EXPERIENTIAL_MUTATION','EXPERIENTIAL_RECOMBINATION','EXPERIENTIAL_CONSOLIDATION')
+            or type(m['parents']) is not list or (m['creation']!='EXPERIENTIAL_CONSOLIDATION' and len(m['parents'])!=({'BLIND_COMPOSITION':0,'EXPERIENTIAL_MUTATION':1,'EXPERIENTIAL_RECOMBINATION':2}.get(m['creation'])))
+            or ('group_evidence' in m)!=(m['creation']=='EXPERIENTIAL_CONSOLIDATION')):
             raise ContractError('blind fragment manifest integrity')
         self.id=identifier(m['id']);self.output_width=count;self.artifact_sha256=env['sha256'];self.m=m;self.pool=pool
         self.evidence_store=evidence_store
@@ -232,7 +234,13 @@ class BlindFragmentCore:
             or self.id!=self.m['id'] or self.output_width!=self.m['output_width']
             or _hash({k:v.tolist() for k,v in sorted(self.t.items())})!=self._tensor_sha):
             raise ContractError('blind fragment changed')
-        for proof in self.m['parents']:validate_experience(self.evidence_store,proof)
+        if self.m['creation']=='EXPERIENTIAL_CONSOLIDATION':
+            from .coalition_consolidation import validate_group
+            proof=self.m['group_evidence'];validate_group(self.evidence_store,proof)
+            if self.m['parents']!=proof['parents'] or proof['output_width']!=self.output_width:
+                raise ContractError('consolidation parent identity')
+        else:
+            for proof in self.m['parents']:validate_experience(self.evidence_store,proof)
     def assert_admission(self,cooperation,session,count):
         self.assert_live()
         if self.output_width!=count or (self.m['parents'] and (self.evidence_store is not cooperation or

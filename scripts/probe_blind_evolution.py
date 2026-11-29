@@ -35,7 +35,9 @@ def main():
     parser.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--seed',type=int,choices=(7,19,41),default=7)
-    parser.add_argument('--cold-exposure',action='store_true');args=parser.parse_args()
+    parser.add_argument('--cold-exposure',action='store_true')
+    parser.add_argument('--consolidation',action='store_true')
+    parser.add_argument('--consolidation-control',action='store_true');args=parser.parse_args()
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter();seed=args.seed
@@ -125,6 +127,27 @@ def main():
                     raise RuntimeError('blind variant mutated old heads')
             items=schedule(usage,96)
             report['adaptation']={'grown':train_run(p,items,'adapt',2,ids),'control':train_run(q,items,'adapt',2,())}
+            if args.consolidation:
+                from vibeweights.coalition_consolidation import request_group,stage_consolidation
+                requests=[]
+                for owner in sorted(p.cores):
+                    proof=request_group(db,'s',owner,oracle_id='blind-use-v1',seed=seed)
+                    if proof is not None:requests.append(proof)
+                report['consolidation']={'status':'NO_ELIGIBLE_REQUEST','eligible_requests':len(requests)}
+                if requests:
+                    proof=random.Random(seed+903).choice(requests)
+                    result=stage_consolidation(db,pool,proof,root/'u3',id='u3',plan=[[0,8],[8,16]],seed=seed)
+                    report['consolidation']={'status':result['status'],'eligible_requests':len(requests),'fit':result['report']}
+                    if result['manifest'] is not None:
+                        report['candidates']['u3']=result['manifest']
+                        child=BlindFragmentCore(pool,root/'u3',evidence_store=db)
+                        old_heads=db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()
+                        p=p.extend('s',[child],expected_sha=_hash(p.spec));blind.append(child);ids.append(child.id)
+                        if old_heads!=db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall():
+                            raise RuntimeError('consolidation changed old heads')
+            if args.consolidation or args.consolidation_control:
+                items=schedule(usage,96)
+                report['consolidation_practice']={'grown':train_run(p,items,'consolidation',2,ids),'control':train_run(q,items,'consolidation',2,())}
             # Seven mixture families, four cases each, unique full payloads.
             held=[]
             for g in range(7):
@@ -168,7 +191,7 @@ def main():
             # Reopen actual immutable candidates and same database; compare
             # held result with previous independent frozen copy.
             db.close();db=Cooperation(root/'evolution.sqlite')
-            blind=[BlindFragmentCore(pool,root/name,evidence_store=db if name=='u2' else None) for name in ids]
+            blind=[BlindFragmentCore(pool,root/name,evidence_store=db if name in ('u2','u3') else None) for name in ids]
             p=pop(db,blind)
             if eval_copy(db,blind)!=report['postselection']:raise RuntimeError('blind evolution restart parity')
             report['resident_after_restart']=trim_blind_residency(p,'s')
