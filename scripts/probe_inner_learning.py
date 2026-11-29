@@ -19,6 +19,7 @@ from latent_peer_credit_trial import credit_trial, CREDIT_INSTRUCTIONS, CREDIT_T
 from peer_credit_replication_fixtures import REPLICATION_INSTRUCTIONS, REPLICATION_TEXTS
 from combined_growth_fixtures import COMBINED_INSTRUCTIONS, COMBINED_TEXTS
 from generation_usage_fixtures import GEN2_ADMISSION, GEN2_INSTRUCTIONS, GEN2_FINAL
+from shadow_growth_fixtures import SHADOW_INSTRUCTIONS, SHADOW_TEXTS
 from probe_latent_global_impulse import INSTRUCTIONS,HELD_INSTRUCTIONS,DEPTH_HELD_INSTRUCTIONS,REPLAY_HELD_INSTRUCTIONS,HELD_SENT as LATENT_OLD_SENT,HELD_FORM as LATENT_OLD_FORM,DEPTH_HELD_SENT,DEPTH_HELD_FORM,REPLAY_HELD_SENT,REPLAY_HELD_FORM
 from probe_social_credit import NEW_SENT,NEW_FORM
 from probe_usage_adapter import HOLDOUT as USAGE_HOLDOUT
@@ -83,15 +84,16 @@ def main():
     p.add_argument('--combined-growth',action='store_true')
     p.add_argument('--multigeneration',action='store_true')
     p.add_argument('--crossed-generations',action='store_true')
+    p.add_argument('--shadow-growth',action='store_true')
     p.add_argument('--history-seed',type=int,choices=(7,19,41),default=7)
     args=p.parse_args()
     if args.crossed_generations and not args.multigeneration:p.error('crossed generations requires multigeneration')
-    if sum((args.peer_credit_growth,args.latent_growth,args.replicate_peer_credit,args.combined_growth,args.multigeneration))>1:p.error('separate growth experiments')
-    if args.history_seed!=7 and not (args.replicate_peer_credit or args.combined_growth or args.multigeneration):p.error('history seed requires replication')
-    growth_enabled=args.latent_growth or args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth or args.multigeneration
+    if sum((args.peer_credit_growth,args.latent_growth,args.replicate_peer_credit,args.combined_growth,args.multigeneration,args.shadow_growth))>1:p.error('separate growth experiments')
+    if args.history_seed!=7 and not (args.replicate_peer_credit or args.combined_growth or args.multigeneration or args.shadow_growth):p.error('history seed requires replication')
+    growth_enabled=args.latent_growth or args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth or args.multigeneration or args.shadow_growth
     if growth_enabled and not args.latent_history:p.error('latent growth requires latent history')
-    growth_texts=GEN2_FINAL if args.multigeneration else COMBINED_TEXTS if args.combined_growth else REPLICATION_TEXTS if args.replicate_peer_credit else CREDIT_TEXTS if args.peer_credit_growth else GROWTH_TEXTS
-    growth_instructions=GEN2_INSTRUCTIONS if args.multigeneration else COMBINED_INSTRUCTIONS if args.combined_growth else REPLICATION_INSTRUCTIONS if args.replicate_peer_credit else CREDIT_INSTRUCTIONS if args.peer_credit_growth else GROWTH_INSTRUCTIONS
+    growth_texts=SHADOW_TEXTS if args.shadow_growth else GEN2_FINAL if args.multigeneration else COMBINED_TEXTS if args.combined_growth else REPLICATION_TEXTS if args.replicate_peer_credit else CREDIT_TEXTS if args.peer_credit_growth else GROWTH_TEXTS
+    growth_instructions=SHADOW_INSTRUCTIONS if args.shadow_growth else GEN2_INSTRUCTIONS if args.multigeneration else COMBINED_INSTRUCTIONS if args.combined_growth else REPLICATION_INSTRUCTIONS if args.replicate_peer_credit else CREDIT_INSTRUCTIONS if args.peer_credit_growth else GROWTH_INSTRUCTIONS
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter()
@@ -114,20 +116,22 @@ def main():
     if growth_enabled:
         previous=[[LATENT_OLD_SENT,DEPTH_HELD_SENT,REPLAY_HELD_SENT],
                   [LATENT_OLD_FORM,DEPTH_HELD_FORM,REPLAY_HELD_FORM]]
-        if args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth or args.multigeneration:
+        if args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth or args.multigeneration or args.shadow_growth:
             from probe_latent_rank import FINAL_TEXTS as RANK_TEXTS
             previous[0]+=[GROWTH_TEXTS[0],RANK_TEXTS[0]]
             previous[1]+=[GROWTH_TEXTS[1],RANK_TEXTS[1]]
-        if args.replicate_peer_credit or args.combined_growth or args.multigeneration:
+        if args.replicate_peer_credit or args.combined_growth or args.multigeneration or args.shadow_growth:
             from probe_nonlinear_heads import FINAL_TEXTS as NONLINEAR_TEXTS
             for i in range(2):previous[i]+=[CREDIT_TEXTS[i],NONLINEAR_TEXTS[i]]
-        if args.combined_growth or args.multigeneration:
+        if args.combined_growth or args.multigeneration or args.shadow_growth:
             from probe_empty_workspace import FINAL_TEXTS as EMPTY_TEXTS
             from probe_empty_learning import FINAL_TEXTS as LEARN_TEXTS
             from probe_readout_robustness import ORDINARY,DIVERSE,CLEAN,CHALLENGE
             for i in range(2):previous[i]+=[REPLICATION_TEXTS[i],EMPTY_TEXTS[i],LEARN_TEXTS[i],ORDINARY[i],DIVERSE[i],CLEAN[i],CHALLENGE[i]]
         if args.multigeneration:
             for i in range(2):previous[i]+=[COMBINED_TEXTS[i],GEN2_ADMISSION[i]]
+        if args.shadow_growth:
+            for i in range(2):previous[i]+=[COMBINED_TEXTS[i],GEN2_ADMISSION[i],GEN2_FINAL[i]]
         for i in range(2):
             prior=older[i]+final_texts[i]+[row for group in previous[i] for row in group]
             if {x for x,_ in growth_held[i]}&{x for x,_ in cases(prior)}:raise RuntimeError('latent growth holdout overlap')
@@ -235,18 +239,20 @@ def main():
                     tokens=lambda text:tuple(tokenizer.encode(text,add_special_tokens=False))
                     old={tokens(t) for g in INSTRUCTIONS+HELD_INSTRUCTIONS+DEPTH_HELD_INSTRUCTIONS+REPLAY_HELD_INSTRUCTIONS for t in g}
                     old.update(tokens(t) for t in LATENT_USAGE_INSTRUCTIONS)
-                    if args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth or args.multigeneration:
+                    if args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth or args.multigeneration or args.shadow_growth:
                         from probe_latent_rank import FINAL_INSTRUCTIONS as RANK_INSTRUCTIONS, EXTRA_TRAIN
                         old.update(tokens(t) for g in GROWTH_INSTRUCTIONS+RANK_INSTRUCTIONS+EXTRA_TRAIN for t in g)
-                    if args.replicate_peer_credit or args.combined_growth or args.multigeneration:
+                    if args.replicate_peer_credit or args.combined_growth or args.multigeneration or args.shadow_growth:
                         from probe_nonlinear_heads import FINAL_INSTRUCTIONS as NONLINEAR_INSTRUCTIONS
                         old.update(tokens(t) for g in CREDIT_INSTRUCTIONS+NONLINEAR_INSTRUCTIONS for t in g)
-                    if args.combined_growth or args.multigeneration:
+                    if args.combined_growth or args.multigeneration or args.shadow_growth:
                         from probe_empty_workspace import FINAL_INSTRUCTIONS as EMPTY_INSTRUCTIONS
                         from probe_empty_learning import FINAL_INSTRUCTIONS as LEARN_INSTRUCTIONS
                         old.update(tokens(t) for g in REPLICATION_INSTRUCTIONS+EMPTY_INSTRUCTIONS+LEARN_INSTRUCTIONS for t in g)
                     if args.multigeneration:
                         old.update(tokens(t) for g in COMBINED_INSTRUCTIONS for t in g)
+                    if args.shadow_growth:
+                        old.update(tokens(t) for g in COMBINED_INSTRUCTIONS+GEN2_INSTRUCTIONS for t in g)
                     held_tokens=[[tokens(t) for t in group] for group in growth_instructions]
                     flat=[v for group in held_tokens for v in group]
                     if len(set(flat))!=len(flat) or old&set(flat):raise RuntimeError('growth instruction overlap')
@@ -254,6 +260,9 @@ def main():
                     explore_vectors=[[impulse.encode(tokens(t)) for t in g] for g in INSTRUCTIONS]
                     trial=credit_trial if args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth else growth_trial
                     options={'replication_seed':args.history_seed,'combined':True} if args.combined_growth else {'replication_seed':args.history_seed} if args.replicate_peer_credit else {}
+                    if args.shadow_growth:
+                        trial=credit_trial
+                        options={'replication_seed':args.history_seed,'combined':True,'shadow':True}
                     if args.multigeneration:
                         from multigeneration_trial import multigeneration_trial
                         trial=multigeneration_trial
