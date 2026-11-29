@@ -1,0 +1,159 @@
+{
+  "code_commit": "33580ec0b6481646d04f11a809b8ec6402b5a361",
+  "run_id": 46257522718,
+  "job_id": 141329470035,
+  "artifact_id": 15308870812,
+  "source": "GitHub Actions stdout; full report and tensors in linked artifact",
+  "status": "COMPLETED",
+  "elapsed_seconds": 85.60734223,
+  "arms": {
+    "sent": {
+      "original": {
+        "training": 16,
+        "training_cases": 16,
+        "admission": 16,
+        "admission_cases": 16,
+        "admitted": true,
+        "clean": 11,
+        "challenge": 10,
+        "clean_cases": 12,
+        "challenge_cases": 12,
+        "challenge_min_margin": -1.5819141864776611,
+        "challenge_mean_margin": 0.5267846900969744,
+        "reload_verified": true
+      },
+      "ordinary-expanded": {
+        "training": 32,
+        "training_cases": 32,
+        "admission": 16,
+        "admission_cases": 16,
+        "admitted": true,
+        "clean": 12,
+        "challenge": 9,
+        "clean_cases": 12,
+        "challenge_cases": 12,
+        "challenge_min_margin": -1.524641513824463,
+        "challenge_mean_margin": 0.5870513121287028,
+        "reload_verified": true
+      },
+      "diverse-expanded": {
+        "training": 32,
+        "training_cases": 32,
+        "admission": 16,
+        "admission_cases": 16,
+        "admitted": true,
+        "clean": 11,
+        "challenge": 9,
+        "clean_cases": 12,
+        "challenge_cases": 12,
+        "challenge_min_margin": -1.307793140411377,
+        "challenge_mean_margin": 0.6707973877588908,
+        "reload_verified": true
+      },
+      "diverse-random": {
+        "training": 32,
+        "training_cases": 32,
+        "admission": 9,
+        "admission_cases": 16,
+        "admitted": false,
+        "clean": 6,
+        "challenge": 6,
+        "clean_cases": 12,
+        "challenge_cases": 12,
+        "challenge_min_margin": -0.6206917762756348,
+        "challenge_mean_margin": 0.0024573703606923423,
+        "reload_verified": false
+      },
+      "diverse-embedding": {
+        "training": 32,
+        "training_cases": 32,
+        "admission": 13,
+        "admission_cases": 16,
+        "admitted": false,
+        "clean": 11,
+        "challenge": 8,
+        "clean_cases": 12,
+        "challenge_cases": 12,
+        "challenge_min_margin": -1.2196992635726929,
+        "challenge_mean_margin": 0.245366670191288,
+        "reload_verified": false
+      }
+    },
+    "form": {
+      "original": {
+        "training": 16,
+        "training_cases": 16,
+        "admission": 16,
+        "admission_cases": 16,
+        "admitted": true,
+        "clean": 12,
+        "challenge": 6,
+        "clean_cases": 12,
+        "challenge_cases": 12,
+        "challenge_min_margin": -1.8796930313110352,
+        "challenge_mean_margin": 0.7013238221406937,
+        "reload_verified": true
+      },
+      "ordinary-expanded": {
+        "training": 32,
+        "training_cases": 32,
+        "admission": 16,
+        "admission_cases": 16,
+        "admitted": true,
+        "clean": 12,
+        "challenge": 6,
+        "clean_cases": 12,
+        "challenge_cases": 12,
+        "challenge_min_margin": -1.8426837921142578,
+        "challenge_mean_margin": 0.6896064952015877,
+        "reload_verified": true
+      },
+      "diverse-expanded": {
+        "training": 32,
+        "training_cases": 32,
+        "admission": 16,
+        "admission_cases": 16,
+        "admitted": true,
+        "clean": 12,
+        "challenge": 10,
+        "clean_cases": 12,
+        "challenge_cases": 12,
+        "challenge_min_margin": -1.1675668954849243,
+        "challenge_mean_margin": 0.9270006418228149,
+        "reload_verified": true
+      },
+      "diverse-random": {
+        "training": 32,
+        "training_cases": 32,
+        "admission": 16,
+        "admission_cases": 16,
+        "admitted": false,
+        "clean": 12,
+        "challenge": 12,
+        "clean_cases": 12,
+        "challenge_cases": 12,
+        "challenge_min_margin": 0.82215416431427,
+        "challenge_mean_margin": 1.8481903870900471,
+        "reload_verified": false
+      },
+      "diverse-embedding": {
+        "training": 29,
+        "training_cases": 32,
+        "admission": 16,
+        "admission_cases": 16,
+        "admitted": false,
+        "clean": 12,
+        "challenge": 9,
+        "clean_cases": 12,
+        "challenge_cases": 12,
+        "challenge_min_margin": -0.5826679468154907,
+        "challenge_mean_margin": 0.9834804187218348,
+        "reload_verified": false
+      }
+    }
+  },
+  "cpu_matrix": {
+    "run_id": 46257522541,
+    "status_at_recording": "Linux successful, Windows pending"
+  }
+}
