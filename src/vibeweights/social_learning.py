@@ -53,6 +53,10 @@ class AffineSocialCore:
         self.output_width=w.shape[0]
         self.artifact_sha256=_hash({'op':'affine','w':w.tolist(),'b':b.tolist()})
 
+    def logical_workload(self,payload):
+        if len(payload)!=self._w.shape[1]:raise ContractError('social affine input width')
+        return {'source':None,'segments':[],'blocks':0,'readout_macs':self._w.numel()}
+
     @torch.inference_mode()
     def contribute(self,payload):
         if _hash({'op':'affine','w':self._w.tolist(),'b':self._b.tolist()})!=self.artifact_sha256:

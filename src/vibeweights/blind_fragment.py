@@ -276,6 +276,14 @@ class BlindFragmentCore:
         out=self.contribute(pack_ports([[0] for _ in range(count)]))
         if len(out)!=count or any(v not in (-1.,0.,1.) for v in out):
             raise ContractError('blind fragment technical admission')
+    def logical_workload(self,payload):
+        groups=unpack_ports(payload,self.output_width)
+        lengths=[len(g) for g in groups]
+        if self.feature_mode==FEATURE_DEFAULT:lengths=[sum(lengths)+len(lengths)-1]
+        return {'source':self.pool.source_sha,'segments':lengths,
+                'blocks':sum(end-start for start,end in self.m['plan']),
+                'readout_macs':self.feature_width*self.output_width}
+
     @torch.inference_mode()
     def contribute(self,payload):
         self.assert_live()

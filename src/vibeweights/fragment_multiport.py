@@ -53,6 +53,12 @@ class MultiPortFragmentCore:
             or expert.m['report'].get('admitted') is not True):
             raise ContractError('social growth requires admitted multiport usage')
         self.assert_live()
+    def logical_workload(self,payload):
+        tokens=unpack_ports(payload,self.output_width)[self.port]
+        encoder=self._core._expert.encoder
+        return {'source':encoder.ref['store_sha256'],'segments':[len(tokens)],
+                'blocks':0 if encoder.mode=='embedding-only' else encoder.stop,
+                'readout_macs':encoder.store.config.hidden_size}
     def contribute(self,payload):
         self.assert_live()
         bit,=self._core.contribute(unpack_ports(payload,self.output_width)[self.port])
@@ -66,6 +72,9 @@ class MultiPortMemo:
         if not isinstance(core,MultiPortFragmentCore):raise ContractError('multi-port memo core')
         self._core=core;self.id=core.id;self.output_width=core.output_width
         self.artifact_sha256=core.artifact_sha256;self.cache={};self.calls=0;self.forwards=0
+    def logical_workload(self,payload):
+        # Uncached equivalent, independent of incidental offline memo hits.
+        return self._core.logical_workload(payload)
     def contribute(self,payload):
         self._core.assert_live()
         if self.artifact_sha256!=self._core.artifact_sha256:raise ContractError('multi-port memo identity')

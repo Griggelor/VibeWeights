@@ -49,6 +49,7 @@ HELD_TEXTS=[
  ('The green toolbox is right of the white bucket.','The white bucket is left of the green toolbox.','The white bucket is right of the green toolbox.')])]
 class Distractor:
     id='e3';output_width=3;artifact_sha256=_hash({'contract':'constant-reference-v1','value':[0.,0.,3.]})
+    def logical_workload(self,payload):return {'source':None,'segments':[],'blocks':0,'readout_macs':0}
     def contribute(self,payload):return (0.,0.,3.)
 
 def task(goal,examples):

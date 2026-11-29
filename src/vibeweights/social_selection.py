@@ -212,6 +212,11 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
     coverage=all(x['included_verified']>0 and x['excluded_verified']>0 for x in stats.values())
     missing_protected=sorted(set(protected)-set(stats))
     cost_ok=all(x['excluded_core_calls']<=x['included_core_calls'] for x in stats.values())
+    workload=None
+    if pop.experimental_policy is not None:
+        from .logical_workload import compare
+        workload=compare(pop,pairs,'included','excluded')
+    work_ok=workload is None or workload['no_increase']
     enough=metrics['distinct_evaluated_inputs']>=MIN_EXPOSURE
     rare=4*metrics['evaluations']<=max(1,metrics['opportunities'])
     proposed=old;reason='RETAIN'
@@ -221,10 +226,11 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
     elif loss:
         if rare:proposed=IMPORTANT;reason='PROTECT_RARE_CONTRIBUTION'
         else:proposed=ACTIVE;reason='PROTECT_CONTRIBUTION'
-    elif enough and coverage and dependencies_clear and cost_ok and not missing_protected:
+    elif enough and coverage and dependencies_clear and cost_ok and work_ok and not missing_protected:
         proposed=ARCHIVED;reason='ARCHIVE_NO_MEASURED_LOSS'
     elif missing_protected:reason='MISSING_PREVIOUSLY_PROTECTED_FAMILIES'
     elif not cost_ok:reason='EXCLUSION_INCREASES_CORE_CALLS'
+    elif not work_ok:reason='EXCLUSION_WORKLOAD_UNVERIFIED_OR_INCREASED'
     else:reason='INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES'
     report={'contract':CONTRACT,'session':session,'owner':owner,'artifact_sha256':pop.identities[owner],
         'source':source,'old':old,'proposed':proposed,'reason':reason,'policy':{'min_exposure':MIN_EXPOSURE,
@@ -232,6 +238,7 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
         'dependencies_clear_host_attested':dependencies_clear,'metrics':metrics,'families':stats,'pairs':pairs,
         'retention_policy':{'protected_families':protected,'missing_protected_families':missing_protected,
                             'no_core_call_increase':cost_ok}}
+    if workload is not None:report['logical_workload']=workload
     key=_hash(report);db=pop.db;db.execute('BEGIN IMMEDIATE')
     try:
         if _source(pop,session)!=source:raise ContractError('selection source changed')
@@ -267,6 +274,8 @@ def apply_selection(pop,session,report_id,*,expected_revision):
                 raise ContractError('selection stale protected family coverage')
             if not r.get('retention_policy',{}).get('no_core_call_increase'):
                 raise ContractError('selection archive requires new retention report')
+            if pop.experimental_policy is not None and not r.get('logical_workload',{}).get('no_increase'):
+                raise ContractError('selection archive requires complete workload evidence')
         prior=(source['residency'] or {}).get('sha256','');rev=expected_revision+1
         e={'contract':CONTRACT,'session':session,'revision':rev,'prior':prior,'owner':r['owner'],
            'artifact_sha256':r['artifact_sha256'],'population_sha256':source['population_sha256'],
