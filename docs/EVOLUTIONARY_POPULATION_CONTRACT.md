@@ -26,3 +26,7 @@ Nutzerfrage: Das Prinzip bleibt eine Population unbekannt kompetenter importiert
 
 - dev73 und dev74 technisch erfolgreich integriert. Realer Ein-Seed-Lauf: zwei unbekannte Kompositionen, ein rekombinierter Nachkomme, zwei verifizierte positive Beiträge während Lernphasen, keine positive Beteiligung im Finaltest. Final31/56 gegenüber36/56 Kontrolle. Keine Archivierungsentscheidung, da Exposition/Abdeckung/Abhängigkeitsevidenz nicht ausreicht. Tiny-Tests für Archivierung und Wiederladen erfolgreich; kein Nachweis physischer GPU-Freigabe.
 - dev75 führt optional faire Cold Shots für noch wenig erprobte Blindfragmente ein. Keine fachliche Rangfolge, kein zusätzliches Shot-Budget, keine Lockerung der Selektionskriterien. [Vertrag](COLD_EXPOSURE.md) nach Integration. Vergleichs-CI ausstehend.
+
+## Verifizierte Fortsetzung dev75–76
+
+- dev75: sechs reale Vergleichsläufe, baseline/cold217/376 tatsächliche Erprobungen,11/22 verifizierte positive Beiträge;616/667 von864 Lernaufgaben,98/91 von168 final (Kontrolle111). Keine Archivierungsentscheidung; kein Retentionsgewinn. Opt-in bleibt. dev76 ergänzt den getrennten lokalen Konsolidierungsweg aus wiederkehrenden verifizierten Ergebnisvektoren, unabhängiger Kalibrierung und additiver Erprobung. Keine Produktionsfreigabe. [PR59](https://github.com/Griggelor/VibeWeights/pull/59).

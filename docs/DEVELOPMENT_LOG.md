@@ -473,3 +473,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev73–74 final verification and dev75 continuation
 
 - dev73 and dev74 merged. Actual seed7 blind evolution: 2 initial unknowns + recombinant, two verified positive unknown contributions during learning, final31/56 vs36 control. No archive decision, no real payload release. Tiny archive/reload tests green. Next dev75 bounded distinct-exposure cold shot lottery (PR58), six real matched jobs pending.
+
+### dev75 final verification and dev76 continuation
+
+- dev75 merged: all18 workflows green, six real jobs, cold exposure217→376 evaluations,11→22 verified positives,616→667 learning successes of864; final98→91 of168, control111. No archive transitions; keep opt-in. dev76 local verified group consolidation candidate PR59, CI pending.

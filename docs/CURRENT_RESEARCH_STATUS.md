@@ -1,6 +1,6 @@
-# Current research continuation — dev74 main / dev75 cold exposure candidate
+# Current research continuation — dev75 main / dev76 coalition consolidation candidate
 
-29.11.2026. Main includes dev74; historical evidence retained. Do not equate experiment acceptance with objective 1 acceptance. Package version metadata remains dev28 pending a consolidated release; no hardware acceptance or production chat migration.
+29.11.2026. Main includes dev75; historical evidence retained. Do not equate experiment acceptance with objective 1 acceptance. Package version metadata remains dev28 pending a consolidated release; no hardware acceptance or production chat migration.
 
 | Round | Measured result |
 |---|---|
@@ -39,16 +39,18 @@
 
 | dev74 | Protect prior measured task-family removal losses, prevent archive if exclusion increases logical core calls, release actual owned blind adapter/native tensor references and lazy rehydrate from immutable artifacts. [PR57](https://github.com/Griggelor/VibeWeights/pull/57), cd4219df90fc02132a961cd98b954f81c919daf6. Actual real experiment reproduces dev73 outcome; no archive decision and no real tensor release. Tiny archive/reload tests successful; all3 workflows green, merged. [Evidence](../evidence/v08-blind-residency-ci.json). No allocator VRAM claim. |
 
-| dev75 | Opt-in cold shot allocation for underexposed blind candidates on distinct actual inputs; replaces one existing shot slot without added shot budget or semantic selection. Three seeds x matched baseline/cold real experiments. [PR58](https://github.com/Griggelor/VibeWeights/pull/58), 8dd4847f55455e7f7c2cb294ac50332a912f257f. CI pending. |
+| dev75 | Opt-in cold shot allocation for underexposed blind candidates on distinct actual inputs; replaces one existing shot slot without added shot budget or semantic selection. Three seeds x matched baseline/cold real experiments. [PR58](https://github.com/Griggelor/VibeWeights/pull/58), 8dd4847f55455e7f7c2cb294ac50332a912f257f. All18 workflows green, six real jobs. Baseline/cold unknown evaluations217/376, verified positive11/22, learning616/667 of864, final98/91 of168 (control111). No archive transitions; no retention gain. Merged; keep opt-in. [Evidence](../evidence/v08-cold-exposure-ci.json). |
 
-**Current code:** dev74 merged at 3c611c032bc5c69805fb00013a1980c4dab5ff77. PR47–57 merged; PR58 candidate. No production hardware/Environment acceptance.
+| dev76 | Local experiential consolidation request from actual repeated verified cooperative releases, exact contributors and counterfactual provenance; generic all-output native readout trained via bounded ridge and strict calibration, neutral experimental additive admission. Three seeds x matched consolidation/control with same additional practice. [PR59](https://github.com/Griggelor/VibeWeights/pull/59), d7db1d0a91a021150b044dd4e500ac034c48430b. CI pending. |
+
+**Current code:** dev75 merged at 24177e70ac7796163565901630526a81acd502a8. PR47–58 merged; PR59 candidate. No production hardware/Environment acceptance.
 
 Evidence: [dev51](../evidence/v08-latent-usage-ci.json), [dev52](../evidence/v08-latent-social-growth-ci.json), [dev53](../evidence/v08-latent-perception-rank-ci.json), [dev54](../evidence/v08-causal-peer-credit-ci.json). dev54 is an isolated one-seed structured two-port experiment. Do not compare its fresh holdout scores directly to dev52; the causal-block comparison is matched within dev54 only. All candidates retained strict task admission. No forced participation, global ranking or ideal expert labels.
 
 ## Next steps — user clarified evolutionary population growth (29.11.2026)
 
 1. Follow [binding evolutionary population contract](EVOLUTIONARY_POPULATION_CONTRACT.md): unknown competencies, additive blind compositions and local experience, separate independent selection and reversible archive; no predefined competency mapping and no evolutionary deletion.
-2. dev72–74 verified and merged. Real blind evolution seed7 proves experimental participation and additive recombination, not net gain or measured archive transition. dev75 addresses inadequate exposure with an opt-in bounded cold lottery. Verify six actual jobs and legacy regression; compare same-seed outcomes and retain failures. Selection gate unchanged; dependency clearance remains trusted host attestation. Physical hardware and production budgets remain open.
+2. dev72–75 verified and merged. dev75 increased exposure and learning-stage positive contributions but not retention; all 18 candidate selections abstained due to insufficient coverage/exposure/dependency evidence. Do not relax gates. dev76 local consolidation uses repeated verified outputs as training targets; verify calibration, independent final comparison, retain abstentions. Dependency clearance remains trusted host attestation; physical hardware and production budgets remain open.
 3. Consolidate demonstrably useful variants and recurring groups into immutable new candidates; originals and provenance remain. Improve local partner learning (dev71 directional own credit good, recall interference) only in support of genuine evolutionary lifecycle and matched retention.
 4. Extend beyond narrow structured binary tasks and evaluate generic latent interfaces, teacher bootstrap, Environment and target GPU/UMA acceptance. No central cognitive router, destructive learning, or fixed competency labels.
 
