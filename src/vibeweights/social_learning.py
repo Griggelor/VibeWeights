@@ -160,6 +160,10 @@ class SocialPopulation:
         spec=json.dumps(self.spec,sort_keys=True,separators=(',',':'));sha=_hash(self.spec)
         chain=social_revisions.history(self.db,session)
         if not chain:
+            if self.experimental_policy is not None:
+                from .blind_fragment import BlindFragmentCore
+                for core in self.cores.values():
+                    if isinstance(core,BlindFragmentCore):core.assert_admission(self._cooperation,session,self.output_width)
             self.db.execute('INSERT INTO social_population_v1 VALUES(?,?,?)',(session,spec,sha))
             return [(self.spec,sha)]
         if chain[-1]!=(self.spec,sha):raise ContractError('social session population changed')

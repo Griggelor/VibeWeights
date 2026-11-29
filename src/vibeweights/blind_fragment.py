@@ -219,8 +219,8 @@ def spawn_variant(cooperation,session,parents,output,*,id,seed):
     best expert score, or holdout enters the construction.
     """
     if (not isinstance(cooperation,Cooperation) or type(parents) not in (tuple,list)
-        or not 1<=len(parents)<=2 or len({p.id for p in parents})!=len(parents)
-        or any(not isinstance(p,BlindFragmentCore) for p in parents)
+        or not 1<=len(parents)<=2 or any(not isinstance(p,BlindFragmentCore) for p in parents)
+        or len({p.id for p in parents})!=len(parents)
         or type(seed) is not int or not 0<=seed<2**63):
         raise ContractError('blind fragment variant contract')
     pool=parents[0].pool;count=parents[0].output_width
