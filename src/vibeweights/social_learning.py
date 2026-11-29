@@ -24,6 +24,7 @@ CONTRACT='social-episodes-v1'
 SELF_THRESHOLD=.35
 INVITE_THRESHOLD=.2
 ACCEPT_THRESHOLD=-.1
+LOCAL_PROBE_REVISION_LIMIT=32
 CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2')
 
 
@@ -227,13 +228,15 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0):
+            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
         It receives only the additive group value. No oracle calls before
         participation is fixed. It cannot provide an ideal member assignment.
         """
+        if type(local_probe) is not bool or (local_probe and (learn is not True or self.credit_policy!='isolated-activation-v2')):
+            raise ContractError('social local probe policy')
         if type(empty_shots) is not int or not 0<=empty_shots<=32 or (empty_shots and shots):
             raise ContractError('social empty workspace shot budget')
         if peer_credit_policy not in ('legacy-v1','counterfactual-shot-v1'):
@@ -263,6 +266,7 @@ class SocialPopulation:
         if shot_recall:spec['shot_recall']=True
         if peer_credit_policy!='legacy-v1':spec['peer_credit_policy']=peer_credit_policy
         if empty_shots:spec['empty_shots']=empty_shots
+        if local_probe:spec['local_probe']='local-shadow-v1'
         spec_sha=_hash(spec)
         self.db.execute('BEGIN IMMEDIATE')
         try:
@@ -276,7 +280,8 @@ class SocialPopulation:
                     raise ContractError('social episode identity/integrity')
                 self.db.commit()
                 return {**receipt,'historical':True}
-            scores={k:float(self._head(session,k,'')[0]@x) for k in self.identities}
+            local_heads={k:self._head(session,k,'') for k in self.identities}
+            scores={k:float(v[0]@x) for k,v in local_heads.items()}
             members=set(k for k,v in scores.items() if all_active or v>SELF_THRESHOLD)
             initial=sorted(members);events=[];attempted=set()
             def emit(op,owner=None,peer=None):
@@ -329,6 +334,15 @@ class SocialPopulation:
                 # by accidentally undoing a prior local yield via invitation.
                 blocked=set(deference['yielded'])-set(shot_ids) if deference is not None else set()
                 exploration_members=recruit(shot_ids,blocked)
+            # Independently requested practice for underexposed local heads.
+            # Uniform technical arbitration; no ranking by competence or task.
+            # A probe never enters the current group, invitation chain or release.
+            probe_requests=[];probe_owner=None;probe_value=None
+            if local_probe:
+                probe_requests=[{'owner':k,'self_revision':local_heads[k][1]}
+                    for k in sorted(set(self.cores)-members) if local_heads[k][1]<LOCAL_PROBE_REVISION_LIMIT]
+                if probe_requests and len(members)<member_budget:
+                    probe_owner=random.Random(_hash(['local-shadow-v1',seed,session,episode])).choice(probe_requests)['owner']
             contributions={}
             for owner in sorted(members):
                 v=_vector(self.cores[owner].contribute(payload),limit=64)
@@ -366,10 +380,22 @@ class SocialPopulation:
                 solo={k:assess(v) for k,v in evaluated.items()}
                 self_credit={k:max(-1.,min(1.,v['utility']-empty['utility'])) for k,v in solo.items()}
                 isolated={'empty':empty,'solo':solo,'credit':self_credit}
+            probe_record=None
+            if local_probe:
+                probe_record={'policy':'local-shadow-v1','revision_limit':LOCAL_PROBE_REVISION_LIMIT,
+                    'requests':probe_requests,'owner':probe_owner,'observation':None}
+                if probe_owner is not None:
+                    probe_value=_vector(self.cores[probe_owner].contribute(payload),limit=64)
+                    if len(probe_value)!=self.output_width:raise ContractError('social local probe output width')
+                    solo_probe=assess(probe_value)
+                    reward=max(-1.,min(1.,solo_probe['utility']-isolated['empty']['utility']))
+                    probe_record['observation']={'value':list(probe_value),'solo':solo_probe,'credit':reward}
             changes=[]
             if learn:
                 for k,r in self_credit.items():
                     changes.append(self._update(session,episode,k,'',x,r,.15))
+                if probe_owner is not None:
+                    changes.append(self._update(session,episode,probe_owner,'',x,probe_record['observation']['credit'],.15))
                 for owner in sorted(members):
                     for peer in sorted(members-{owner}):
                         # Positive edge needs verified coalition and both
@@ -398,6 +424,10 @@ class SocialPopulation:
             if coordination is not None:
                 receipt['proposal_coordination']={**coordination,'evaluated':evaluated}
                 receipt['evaluated_members']=sorted(evaluated)
+            if local_probe:
+                receipt['local_probe']=probe_record
+                if probe_owner is not None:
+                    receipt['core_calls']+=1;receipt['oracle_calls']+=1
             if empty_shots:receipt['empty_shots']={'budget':empty_shots,'triggered':empty_trigger,'used':len(shot_ids)}
             if peer_credit_policy!='legacy-v1':receipt['peer_credit_policy']=peer_credit_policy
             if shot_recall:
