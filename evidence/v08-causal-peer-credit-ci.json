@@ -463,7 +463,12 @@
       141317100285,
       141317100306
     ],
-    "windows_status_at_recording": "in_progress"
+    "windows_status_at_recording": "completed_success",
+    "windows_passed_per_job": 286,
+    "windows_seconds": [
+      328.39,
+      361.96
+    ]
   },
-  "other_workflows": "13 of 14 workflows completed successfully; CPU matrix pending at recording"
+  "other_workflows": "All 14 code workflows completed successfully"
 }
