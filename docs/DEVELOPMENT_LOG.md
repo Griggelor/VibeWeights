@@ -344,3 +344,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev48 measured global latent impulse
 
 - CI46190316510 job141119444173 code2dd6321e3df8d7985d0a4899533906d9d2f7aca0: Three seeds 7/19/41, same 24 tasks per seed (not 72 independent inputs): one-hot 66/72, no recall45/72, latent45/72 (16,15,14), no recall33/72, constant0/72. Latent joint14/24 vs0/24 without recall; one-hot joint21/24. Latent76 core calls,58 invitations vs one-hot96 calls,24 invitations; fewer calls coincide with failures, not efficiency proof. Both readouts admitted; 17-dimensional impulse retains .9222665 train variance. 60.563s combined CPU. All eleven technical workflows green. No general natural-language reasoning claim. Next matched perception depth/pooling comparison on fresh instructions and tasks. [Evidence](../evidence/v08-latent-global-impulse-ci.json).
+
+### dev49 – latent instruction perception depth and pooling
+
+- Prespecified comparison prefix4 mean / prefix16 mean / prefix16 last, same rank16 PCA/constant, no task-label training, same local heads and matched 600 episodes×3 seeds, one-hot/constant controls, fresh12 instructions and8 task pairs per goal. No change to prior acceptance or oracle. Different encoder costs not equal. [Contract](LATENT_PERCEPTION_DEPTH.md). CI pending.
