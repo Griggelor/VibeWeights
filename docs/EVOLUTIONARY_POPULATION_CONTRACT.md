@@ -15,8 +15,9 @@ Nutzerfrage: Das Prinzip bleibt eine Population unbekannt kompetenter importiert
 
 - dev69: tatsächliche Erwerbsnachweise (12 Adapterinstanzen aus 414 verifizierten Kooperationen), aber keine Populationsleistungssteigerung. Feste Ausgabeports sind Referenzvertrag, nicht endgültige Kompetenzzuordnung.
 - dev71: verbesserte eigene Aktivierung im Referenzaufbau; Partner-Recall kann noch stören.
-- dev72: Kandidat für getrennte, tatsächlich ausgeführte paarweise Selektionsbewertung und logischen Archivzustand des sozialen Fragmentpfads. Physische Residency der neueren Fragmentobjekte noch offen.
-- dev73: Kandidat für echte fachlich unbekannte native Fragmente mit generischem Output, technische experimentelle Aufnahme und erfahrungsgebundene additive Mutation/Rekombination; integrierter Realversuch noch offen.
+- dev72: technisch verifizierte und integrierte paarweise Selektionsbewertung und logischen Archivzustand des sozialen Fragmentpfads. Physische Residency der neueren Fragmentobjekte noch offen.
+- dev73: Kandidat für echte fachlich unbekannte native Fragmente mit generischem Output, technische experimentelle Aufnahme und erfahrungsgebundene additive Mutation/Rekombination; integrierter Realversuch noch offen. Erster Workflow scheiterte vor den Tests an fehlendem pytest; korrigiert, erneuter Lauf ausstehend.
+- dev74: Kandidat für Schutz früher nachgewiesener seltener Kompetenzfamilien, Kostenprüfung sowie Freigabe eigener Blindfragment-Tensorreferenzen bei Archivierung; keine nachgewiesene GPU-Allocator-Freigabe.
 - Keine automatische Produktionsfreigabe aus Experimenten, keine Ziel-1-Abnahme, kein universelles semantisches ABI und keine nachgewiesene GPU-Residency/Strix-Halo-Abnahme.
 
 **Priorität:** Den vollständigen evolutionären Zyklus mit belastbaren unabhängigen Ergebnissen schließen, statt ausschließlich die Leistung vorab definierter Aufgabenports zu optimieren. Die bestehenden fünf übergeordneten Entwicklungsziele und strengen unabhängigen Abnahmen bleiben erhalten.

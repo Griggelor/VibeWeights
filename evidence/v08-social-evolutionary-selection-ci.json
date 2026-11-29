@@ -1,0 +1,32 @@
+{
+  "code_commit": "7d446034e5a2e06d4f9e563cc68e6cbb7d985633",
+  "merged_commit": "f59d9312d349652880225bf86431460a5cba5195",
+  "source": "GitHub Actions workflow and job logs",
+  "all_workflows_success": 22,
+  "cpu": {
+    "run_id": 46299256588,
+    "jobs": [
+      {
+        "job_id": 141460158720,
+        "passed": 317,
+        "seconds": 52.27
+      },
+      {
+        "job_id": 141460159065,
+        "passed": 317,
+        "seconds": 68.46
+      },
+      {
+        "job_id": 141460159097,
+        "passed": 317,
+        "seconds": 323.79
+      },
+      {
+        "job_id": 141460159136,
+        "passed": 317,
+        "seconds": 401.75
+      }
+    ]
+  },
+  "scope": "Verified technical selection path and regressions; no real blind evolution, GPU residency or general competency coverage claim."
+}
