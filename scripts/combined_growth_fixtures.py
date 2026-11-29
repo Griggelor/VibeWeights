@@ -1,0 +1,33 @@
+"""dev61 fresh balanced holdouts for combined growth/causal/exploration."""
+COMBINED_INSTRUCTIONS=[
+ ['Inspect the emotional evaluation conveyed in the initial excerpt only.',
+  'Assess how favorably the first account describes its subject.',
+  'Determine whether the opening report expresses approval.',
+  'Classify the appraisal in the passage that appears first.',
+  'Analyze the initial writer’s evaluative attitude.',
+  'For message A alone, return its affective polarity.'],
+ ['Inspect the grammatical function conveyed in the final utterance only.',
+  'Assess whether the second account requests an answer.',
+  'Determine whether the closing report is phrased as a question.',
+  'Classify the utterance that appears last as inquiry or declaration.',
+  'Analyze the second writer’s interrogative structure.',
+  'For message B alone, return its question status.'],
+ ['Inspect emotional evaluation in the initial excerpt and grammatical function in the final utterance.',
+  'Assess how favorably the first account describes its subject and whether the second requests an answer.',
+  'Determine opening approval and whether the closing report is phrased as a question.',
+  'Classify appraisal in the passage that appears first and inquiry status in the passage that appears last.',
+  'Analyze the initial evaluative attitude and the second writer’s interrogative structure.',
+  'For message A return affective polarity; for message B return question status.']]
+COMBINED_TEXTS=[
+ [('The stained glass restoration was exquisite.',1),('The stained glass restoration was a disaster.',0),
+  ('The horsemanship lesson was immensely rewarding.',1),('The horsemanship lesson was thoroughly miserable.',0),
+  ('The violinist played with breathtaking skill.',1),('The violinist played with appalling incompetence.',0),
+  ('The new backpack was an excellent purchase.',1),('The new backpack was a terrible purchase.',0),
+  ('The guided tour was captivating and informative.',1),('The guided tour was tedious and frustrating.',0),
+  ('The campfire gathering was a wonderful experience.',1),('The campfire gathering was a dreadful experience.',0)],
+ [('When will the florist deliver the bouquet?',1),('The florist will deliver the bouquet tomorrow.',0),
+  ('Who collected the empty crates?',1),('The porter collected the empty crates.',0),
+  ('Can we hang the lantern outside?',1),('We hung the lantern outside.',0),
+  ('Which toolbox contains the pliers?',1),('The blue toolbox contains the pliers.',0),
+  ('Has the clockmaker repaired the watch?',1),('The clockmaker repaired the watch.',0),
+  ('Where is the spare tent pole?',1),('The spare tent pole is in the garage.',0)]]
