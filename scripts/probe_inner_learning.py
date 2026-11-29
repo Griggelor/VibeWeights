@@ -15,6 +15,7 @@ from vibeweights.inner_learning import propose_inner_learning,fit_inner_request
 from probe_real_fragment_social import ARMS,Distractor,train,run,task,SENT_USAGE,FORM_USAGE
 from vibeweights.latent_impulse import LatentImpulse,fit_impulse
 from latent_growth_trial import growth_trial, GROWTH_INSTRUCTIONS, GROWTH_TEXTS
+from latent_peer_credit_trial import credit_trial, CREDIT_INSTRUCTIONS, CREDIT_TEXTS
 from probe_latent_global_impulse import INSTRUCTIONS,HELD_INSTRUCTIONS,DEPTH_HELD_INSTRUCTIONS,REPLAY_HELD_INSTRUCTIONS,HELD_SENT as LATENT_OLD_SENT,HELD_FORM as LATENT_OLD_FORM,DEPTH_HELD_SENT,DEPTH_HELD_FORM,REPLAY_HELD_SENT,REPLAY_HELD_FORM
 from probe_social_credit import NEW_SENT,NEW_FORM
 from probe_usage_adapter import HOLDOUT as USAGE_HOLDOUT
@@ -74,8 +75,13 @@ def main():
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--latent-history',action='store_true')
     p.add_argument('--latent-growth',action='store_true')
+    p.add_argument('--peer-credit-growth',action='store_true')
     args=p.parse_args()
-    if args.latent_growth and not args.latent_history:p.error('latent growth requires latent history')
+    if args.peer_credit_growth and args.latent_growth:p.error('separate growth experiments')
+    growth_enabled=args.latent_growth or args.peer_credit_growth
+    if growth_enabled and not args.latent_history:p.error('latent growth requires latent history')
+    growth_texts=CREDIT_TEXTS if args.peer_credit_growth else GROWTH_TEXTS
+    growth_instructions=CREDIT_INSTRUCTIONS if args.peer_credit_growth else GROWTH_INSTRUCTIONS
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter()
@@ -94,10 +100,14 @@ def main():
            FORM_USAGE+NEW_FORM+FINAL_FORM+GROWTH_FORM+COORD_FORM+DEFERENCE_FORM+SHOT_FORM+CONFLICT_FORM+GROWTH_INNER_FORM+ALL_GROWTH_FORM]
     if args.latent_history:
         older[0]+=FINAL_TASK_SENT;older[1]+=FINAL_TASK_FORM
-    growth_held=[cases(v) for v in GROWTH_TEXTS] if args.latent_growth else None
-    if args.latent_growth:
+    growth_held=[cases(v) for v in growth_texts] if growth_enabled else None
+    if growth_enabled:
         previous=[[LATENT_OLD_SENT,DEPTH_HELD_SENT,REPLAY_HELD_SENT],
                   [LATENT_OLD_FORM,DEPTH_HELD_FORM,REPLAY_HELD_FORM]]
+        if args.peer_credit_growth:
+            from probe_latent_rank import FINAL_TEXTS as RANK_TEXTS
+            previous[0]+=[GROWTH_TEXTS[0],RANK_TEXTS[0]]
+            previous[1]+=[GROWTH_TEXTS[1],RANK_TEXTS[1]]
         for i in range(2):
             prior=older[i]+final_texts[i]+[row for group in previous[i] for row in group]
             if {x for x,_ in growth_held[i]}&{x for x,_ in cases(prior)}:raise RuntimeError('latent growth holdout overlap')
@@ -105,7 +115,7 @@ def main():
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
         t,a=cases(train_text),cases(admission_text);trainsets.append(t)
         if {x for x,_ in final[i]}&{x for x,_ in t+a+cases(older[i])}:raise RuntimeError('inner request holdout overlap')
-        if args.latent_growth and {x for x,_ in growth_held[i]}&{x for x,_ in t+a}:raise RuntimeError('growth overlaps parent data')
+        if growth_enabled and {x for x,_ in growth_held[i]}&{x for x,_ in t+a}:raise RuntimeError('growth overlaps parent data')
         enc=FrozenPrefix(store,depth,pooling=pooling)
         spec=fit_experiment(enc,t,a,topic=name,training_oracle='readout-train-v1',
             holdout_oracle='readout-admission-v1',output=root/name,conditioning='train-centered-radius-v1')
@@ -164,7 +174,7 @@ def main():
                 report['usage']=rows
         finally:db.close()
         del pop,enc
-        if not args.latent_growth:del cores
+        if not growth_enabled:del cores
         gc.collect()
         db=Cooperation(path)
         try:
@@ -182,7 +192,7 @@ def main():
                     e=InnerSpanCompetence(core,out,evidence_store=db)
                     row['reloaded_passed']=sum(e.predict(x)==y for x,y in final[port]);del e
                 report['candidates'][str(port)]=row
-            if args.latent_growth:
+            if growth_enabled:
                 admitted=[(int(port),root/f'candidate-p{port}') for port,row in report['candidates'].items()
                           if row['manifest']['report']['admitted'] and row['reloaded_passed']==len(final[int(port)])]
                 if admitted:
@@ -191,12 +201,16 @@ def main():
                     tokens=lambda text:tuple(tokenizer.encode(text,add_special_tokens=False))
                     old={tokens(t) for g in INSTRUCTIONS+HELD_INSTRUCTIONS+DEPTH_HELD_INSTRUCTIONS+REPLAY_HELD_INSTRUCTIONS for t in g}
                     old.update(tokens(t) for t in LATENT_USAGE_INSTRUCTIONS)
-                    held_tokens=[[tokens(t) for t in group] for group in GROWTH_INSTRUCTIONS]
+                    if args.peer_credit_growth:
+                        from probe_latent_rank import FINAL_INSTRUCTIONS as RANK_INSTRUCTIONS, EXTRA_TRAIN
+                        old.update(tokens(t) for g in GROWTH_INSTRUCTIONS+RANK_INSTRUCTIONS+EXTRA_TRAIN for t in g)
+                    held_tokens=[[tokens(t) for t in group] for group in growth_instructions]
                     flat=[v for group in held_tokens for v in group]
                     if len(set(flat))!=len(flat) or old&set(flat):raise RuntimeError('growth instruction overlap')
                     held_vectors=[[impulse.encode(v) for v in g] for g in held_tokens]
                     explore_vectors=[[impulse.encode(tokens(t)) for t in g] for g in INSTRUCTIONS]
-                    report['growth']=growth_trial(db,root,cores,core,admitted,impulse.sha256,
+                    trial=credit_trial if args.peer_credit_growth else growth_trial
+                    report['growth']=trial(db,root,cores,core,admitted,impulse.sha256,
                         held_vectors,explore_vectors,growth_held,usage,oracle_id=oracle_id)
                 else:report['growth']={'status':'NO_ADMITTED_CANDIDATE'}
             report['status']='COMPLETED'
@@ -212,9 +226,11 @@ def main():
         'candidates':{k:{'training':v['manifest']['report']['training']['passed'],
             'holdout':v['manifest']['report']['holdout']['passed'],'admitted':v['manifest']['report']['admitted'],
             'reloaded_passed':v['reloaded_passed']} for k,v in report['candidates'].items()}}
-    if args.latent_growth:
+    if growth_enabled:
         growth=report.get('growth',{'status':'NOT_RUN'})
-        summary['growth']={k:({n:{x:y for x,y in v.items() if x!='rows'} for n,v in arm.items()} if k in ('control','grown') else arm) for k,arm in growth.items()}
+        def compact(value):
+            return {k:compact(v) for k,v in value.items() if k!='rows'} if isinstance(value,dict) else value
+        summary['growth']=compact(growth)
     print(json.dumps(summary,indent=2));return 0
 
 
