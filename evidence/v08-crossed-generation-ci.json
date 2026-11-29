@@ -1,0 +1,945 @@
+{
+  "code_commit": "5967e7c9473d694a94d829cf8fd8d22b6da2ce95",
+  "run_id": 46267148459,
+  "source": "GitHub Actions stdout",
+  "replicates": [
+    {
+      "job_id": 141359537494,
+      "artifact_id": 15311744165,
+      "status": "COMPLETED",
+      "history_seed": 7,
+      "elapsed_seconds": 115.88239612699999,
+      "usage_verified": 25,
+      "usage_by_phase": {
+        "natural": 23,
+        "exploration": 2
+      },
+      "requests": [
+        {
+          "port": 0,
+          "status": "REQUESTED",
+          "selected": "expanded",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 7
+            },
+            {
+              "name": "expanded",
+              "cases": 41,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            }
+          ]
+        },
+        {
+          "port": 1,
+          "status": "REQUESTED",
+          "selected": "recent",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            },
+            {
+              "name": "expanded",
+              "cases": 40,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "0": {
+          "training": 41,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        },
+        "1": {
+          "training": 32,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        }
+      },
+      "growth": {
+        "status": "NO_SECOND_GENERATION_ADMISSION",
+        "parent_sha": "553748b6274fb4c78d1d827caa12380e1ac63a72bde6cc8e2cfb5bd8cbef4ee6",
+        "first_revision_sha": "10752913cb15b86e88cbffd71e890712aea3ef9ca160aa4833dda2e2f2130fc5",
+        "first_experts": [
+          "latent-inner-p0",
+          "latent-inner-p1"
+        ],
+        "first_learning": {
+          "cases": 96,
+          "passed": 72,
+          "by_goal": {
+            "0": 19,
+            "1": 25,
+            "2": 28
+          },
+          "core_calls": 147,
+          "oracle_calls": 475,
+          "new_contributions": 14,
+          "new_evaluations": 17,
+          "new_by_id": {
+            "latent-inner-p0": 7,
+            "latent-inner-p1": 7
+          },
+          "conflicts": 0,
+          "no_activation": 21,
+          "extra_single_port": 18,
+          "positive_peer_updates": 56,
+          "negative_peer_updates": 12,
+          "saved_calls": 0,
+          "shots_used": 37,
+          "empty_triggered": 13,
+          "verified_empty": 5
+        },
+        "eligible_generation_receipts": 9,
+        "coverage": {
+          "scanned": 888,
+          "outside_window": false,
+          "other_oracle": 760,
+          "unverified": 69,
+          "other_impulse": 0,
+          "not_cooperative": 0,
+          "outside_generation": 50,
+          "eligible": 9
+        },
+        "second_admitted": [],
+        "experience_pairing": {
+          "policy": "crossed-v1",
+          "counts": {
+            "natural": {
+              "10": 16,
+              "11": 16,
+              "00": 16,
+              "01": 16
+            },
+            "hybrid": {
+              "10": 16,
+              "11": 16,
+              "00": 16,
+              "01": 16
+            }
+          },
+          "eligible_by_pair": {
+            "10": 7,
+            "11": 2,
+            "00": 0,
+            "01": 0
+          }
+        },
+        "experience_summary": {
+          "natural": {
+            "cases": 64,
+            "verified": 37,
+            "verified_first_generation": 4
+          },
+          "hybrid": {
+            "cases": 64,
+            "verified": 22,
+            "verified_first_generation": 5
+          }
+        },
+        "second_requests": [
+          {
+            "port": 0,
+            "status": "INSUFFICIENT_EVIDENCE",
+            "selected": null,
+            "coverage": {
+              "scanned": 888,
+              "outside_window": false,
+              "other_oracle": 760,
+              "unverified": 69,
+              "other_impulse": 0,
+              "not_cooperative": 0,
+              "outside_generation": 50,
+              "eligible": 9,
+              "recent": {
+                "unique": 9,
+                "duplicates": 0,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  0,
+                  9
+                ]
+              },
+              "expanded": {
+                "unique": 9,
+                "duplicates": 0,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  0,
+                  9
+                ]
+              }
+            },
+            "plans": []
+          },
+          {
+            "port": 1,
+            "status": "INSUFFICIENT_EVIDENCE",
+            "selected": null,
+            "coverage": {
+              "scanned": 888,
+              "outside_window": false,
+              "other_oracle": 760,
+              "unverified": 69,
+              "other_impulse": 0,
+              "not_cooperative": 0,
+              "outside_generation": 50,
+              "eligible": 9,
+              "recent": {
+                "unique": 9,
+                "duplicates": 0,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  7,
+                  2
+                ]
+              },
+              "expanded": {
+                "unique": 9,
+                "duplicates": 0,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  7,
+                  2
+                ]
+              }
+            },
+            "plans": []
+          }
+        ],
+        "second_candidates": {}
+      }
+    },
+    {
+      "job_id": 141359537802,
+      "artifact_id": 15311694556,
+      "status": "COMPLETED",
+      "history_seed": 19,
+      "elapsed_seconds": 180.43295578600004,
+      "usage_verified": 24,
+      "usage_by_phase": {
+        "natural": 23,
+        "exploration": 1
+      },
+      "requests": [
+        {
+          "port": 0,
+          "status": "REQUESTED",
+          "selected": "expanded",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 6
+            },
+            {
+              "name": "expanded",
+              "cases": 39,
+              "status": "ELIGIBLE",
+              "calibration": 7
+            }
+          ]
+        },
+        {
+          "port": 1,
+          "status": "REQUESTED",
+          "selected": "recent",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            },
+            {
+              "name": "expanded",
+              "cases": 39,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "0": {
+          "training": 39,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        },
+        "1": {
+          "training": 32,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        }
+      },
+      "growth": {
+        "status": "COMPLETED",
+        "parent_sha": "ca314b8f45e8591815f5596d472c3421ec5b671eea26f0876b432ac470fabe17",
+        "first_revision_sha": "c5aa67820b619899bdf642925f4f41451ab6da49d28184686c9e75a54033f8c2",
+        "first_experts": [
+          "latent-inner-p0",
+          "latent-inner-p1"
+        ],
+        "first_learning": {
+          "cases": 96,
+          "passed": 73,
+          "by_goal": {
+            "0": 22,
+            "1": 24,
+            "2": 27
+          },
+          "core_calls": 147,
+          "oracle_calls": 472,
+          "new_contributions": 19,
+          "new_evaluations": 23,
+          "new_by_id": {
+            "latent-inner-p0": 9,
+            "latent-inner-p1": 10
+          },
+          "conflicts": 0,
+          "no_activation": 23,
+          "extra_single_port": 14,
+          "positive_peer_updates": 54,
+          "negative_peer_updates": 10,
+          "saved_calls": 0,
+          "shots_used": 43,
+          "empty_triggered": 19,
+          "verified_empty": 7
+        },
+        "eligible_generation_receipts": 32,
+        "coverage": {
+          "scanned": 888,
+          "outside_window": false,
+          "other_oracle": 760,
+          "unverified": 41,
+          "other_impulse": 0,
+          "not_cooperative": 0,
+          "outside_generation": 55,
+          "eligible": 32
+        },
+        "second_admitted": [
+          "generation2-p1"
+        ],
+        "experience_pairing": {
+          "policy": "crossed-v1",
+          "counts": {
+            "natural": {
+              "10": 16,
+              "11": 16,
+              "00": 16,
+              "01": 16
+            },
+            "hybrid": {
+              "10": 16,
+              "11": 16,
+              "00": 16,
+              "01": 16
+            }
+          },
+          "eligible_by_pair": {
+            "10": 10,
+            "11": 12,
+            "00": 3,
+            "01": 7
+          }
+        },
+        "second_revision_sha": "ec3311333ed26ed83de13676080c7b324192ec1d0aff143af0e15f864f07023d",
+        "restart_verified": true,
+        "old_heads_unchanged_at_admission": true,
+        "grown": {
+          "before": {
+            "cases": 24,
+            "passed": 6,
+            "by_goal": {
+              "0": 0,
+              "1": 2,
+              "2": 4
+            },
+            "core_calls": 36,
+            "oracle_calls": 110,
+            "new_contributions": 0,
+            "new_evaluations": 0,
+            "new_by_id": {},
+            "conflicts": 0,
+            "no_activation": 10,
+            "extra_single_port": 6,
+            "positive_peer_updates": 0,
+            "negative_peer_updates": 0,
+            "saved_calls": 0,
+            "shots_used": 0,
+            "empty_triggered": 0,
+            "verified_empty": 0
+          },
+          "neutral": {
+            "cases": 24,
+            "passed": 6,
+            "by_goal": {
+              "0": 0,
+              "1": 2,
+              "2": 4
+            },
+            "core_calls": 36,
+            "oracle_calls": 110,
+            "new_contributions": 0,
+            "new_evaluations": 0,
+            "new_by_id": {
+              "generation2-p1": 0
+            },
+            "conflicts": 0,
+            "no_activation": 10,
+            "extra_single_port": 6,
+            "positive_peer_updates": 0,
+            "negative_peer_updates": 0,
+            "saved_calls": 0,
+            "shots_used": 0,
+            "empty_triggered": 0,
+            "verified_empty": 0
+          },
+          "exploration": {
+            "cases": 96,
+            "passed": 67,
+            "by_goal": {
+              "0": 16,
+              "1": 25,
+              "2": 26
+            },
+            "core_calls": 180,
+            "oracle_calls": 509,
+            "new_contributions": 8,
+            "new_evaluations": 10,
+            "new_by_id": {
+              "generation2-p1": 8
+            },
+            "conflicts": 0,
+            "no_activation": 23,
+            "extra_single_port": 19,
+            "positive_peer_updates": 52,
+            "negative_peer_updates": 15,
+            "saved_calls": 5,
+            "shots_used": 45,
+            "empty_triggered": 21,
+            "verified_empty": 8
+          },
+          "after": {
+            "cases": 24,
+            "passed": 9,
+            "by_goal": {
+              "0": 2,
+              "1": 2,
+              "2": 5
+            },
+            "core_calls": 48,
+            "oracle_calls": 127,
+            "new_contributions": 0,
+            "new_evaluations": 0,
+            "new_by_id": {
+              "generation2-p1": 0
+            },
+            "conflicts": 3,
+            "no_activation": 8,
+            "extra_single_port": 4,
+            "positive_peer_updates": 0,
+            "negative_peer_updates": 0,
+            "saved_calls": 0,
+            "shots_used": 0,
+            "empty_triggered": 0,
+            "verified_empty": 0
+          },
+          "after_rescue": {
+            "cases": 24,
+            "passed": 11,
+            "by_goal": {
+              "0": 2,
+              "1": 4,
+              "2": 5
+            },
+            "core_calls": 68,
+            "oracle_calls": 161,
+            "new_contributions": 1,
+            "new_evaluations": 1,
+            "new_by_id": {
+              "generation2-p1": 1
+            },
+            "conflicts": 5,
+            "no_activation": 8,
+            "extra_single_port": 8,
+            "positive_peer_updates": 0,
+            "negative_peer_updates": 0,
+            "saved_calls": 0,
+            "shots_used": 8,
+            "empty_triggered": 8,
+            "verified_empty": 2
+          }
+        },
+        "control": {
+          "before": {
+            "cases": 24,
+            "passed": 6,
+            "by_goal": {
+              "0": 0,
+              "1": 2,
+              "2": 4
+            },
+            "core_calls": 36,
+            "oracle_calls": 110,
+            "new_contributions": 0,
+            "new_evaluations": 0,
+            "new_by_id": {},
+            "conflicts": 0,
+            "no_activation": 10,
+            "extra_single_port": 6,
+            "positive_peer_updates": 0,
+            "negative_peer_updates": 0,
+            "saved_calls": 0,
+            "shots_used": 0,
+            "empty_triggered": 0,
+            "verified_empty": 0
+          },
+          "neutral": {
+            "cases": 24,
+            "passed": 6,
+            "by_goal": {
+              "0": 0,
+              "1": 2,
+              "2": 4
+            },
+            "core_calls": 36,
+            "oracle_calls": 110,
+            "new_contributions": 0,
+            "new_evaluations": 0,
+            "new_by_id": {},
+            "conflicts": 0,
+            "no_activation": 10,
+            "extra_single_port": 6,
+            "positive_peer_updates": 0,
+            "negative_peer_updates": 0,
+            "saved_calls": 0,
+            "shots_used": 0,
+            "empty_triggered": 0,
+            "verified_empty": 0
+          },
+          "exploration": {
+            "cases": 96,
+            "passed": 66,
+            "by_goal": {
+              "0": 18,
+              "1": 24,
+              "2": 24
+            },
+            "core_calls": 174,
+            "oracle_calls": 502,
+            "new_contributions": 0,
+            "new_evaluations": 0,
+            "new_by_id": {},
+            "conflicts": 0,
+            "no_activation": 19,
+            "extra_single_port": 18,
+            "positive_peer_updates": 48,
+            "negative_peer_updates": 16,
+            "saved_calls": 3,
+            "shots_used": 41,
+            "empty_triggered": 17,
+            "verified_empty": 8
+          },
+          "after": {
+            "cases": 24,
+            "passed": 10,
+            "by_goal": {
+              "0": 3,
+              "1": 2,
+              "2": 5
+            },
+            "core_calls": 58,
+            "oracle_calls": 144,
+            "new_contributions": 0,
+            "new_evaluations": 0,
+            "new_by_id": {},
+            "conflicts": 4,
+            "no_activation": 2,
+            "extra_single_port": 8,
+            "positive_peer_updates": 0,
+            "negative_peer_updates": 0,
+            "saved_calls": 0,
+            "shots_used": 0,
+            "empty_triggered": 0,
+            "verified_empty": 0
+          },
+          "after_rescue": {
+            "cases": 24,
+            "passed": 10,
+            "by_goal": {
+              "0": 3,
+              "1": 2,
+              "2": 5
+            },
+            "core_calls": 66,
+            "oracle_calls": 157,
+            "new_contributions": 0,
+            "new_evaluations": 0,
+            "new_by_id": {},
+            "conflicts": 5,
+            "no_activation": 2,
+            "extra_single_port": 9,
+            "positive_peer_updates": 0,
+            "negative_peer_updates": 0,
+            "saved_calls": 0,
+            "shots_used": 2,
+            "empty_triggered": 2,
+            "verified_empty": 0
+          }
+        },
+        "experience_summary": {
+          "natural": {
+            "cases": 64,
+            "verified": 45,
+            "verified_first_generation": 8
+          },
+          "hybrid": {
+            "cases": 64,
+            "verified": 42,
+            "verified_first_generation": 24
+          }
+        },
+        "second_requests": [
+          {
+            "port": 0,
+            "status": "REQUESTED",
+            "selected": "recent",
+            "coverage": {
+              "scanned": 888,
+              "outside_window": false,
+              "other_oracle": 760,
+              "unverified": 41,
+              "other_impulse": 0,
+              "not_cooperative": 0,
+              "outside_generation": 55,
+              "eligible": 32,
+              "recent": {
+                "unique": 26,
+                "duplicates": 6,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  10,
+                  16
+                ]
+              },
+              "expanded": {
+                "unique": 26,
+                "duplicates": 6,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  10,
+                  16
+                ]
+              }
+            },
+            "plans": [
+              {
+                "name": "recent",
+                "cases": 26,
+                "status": "ELIGIBLE",
+                "calibration": 6
+              }
+            ]
+          },
+          {
+            "port": 1,
+            "status": "REQUESTED",
+            "selected": "recent",
+            "coverage": {
+              "scanned": 888,
+              "outside_window": false,
+              "other_oracle": 760,
+              "unverified": 41,
+              "other_impulse": 0,
+              "not_cooperative": 0,
+              "outside_generation": 55,
+              "eligible": 32,
+              "recent": {
+                "unique": 26,
+                "duplicates": 6,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  13,
+                  13
+                ]
+              },
+              "expanded": {
+                "unique": 26,
+                "duplicates": 6,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  13,
+                  13
+                ]
+              }
+            },
+            "plans": [
+              {
+                "name": "recent",
+                "cases": 26,
+                "status": "ELIGIBLE",
+                "calibration": 7
+              }
+            ]
+          }
+        ],
+        "second_candidates": {
+          "0": {
+            "training": 26,
+            "holdout": 12,
+            "admitted": false,
+            "reloaded_passed": null
+          },
+          "1": {
+            "training": 26,
+            "holdout": 16,
+            "admitted": true,
+            "reloaded_passed": 16
+          }
+        }
+      }
+    },
+    {
+      "job_id": 141359537775,
+      "artifact_id": 15312900279,
+      "status": "COMPLETED",
+      "history_seed": 41,
+      "elapsed_seconds": 143.689466138,
+      "usage_verified": 18,
+      "usage_by_phase": {
+        "natural": 15,
+        "exploration": 3
+      },
+      "requests": [
+        {
+          "port": 0,
+          "status": "REQUESTED",
+          "selected": "recent",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 7
+            },
+            {
+              "name": "expanded",
+              "cases": 34,
+              "status": "ELIGIBLE",
+              "calibration": 7
+            }
+          ]
+        },
+        {
+          "port": 1,
+          "status": "REQUESTED",
+          "selected": "recent",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            },
+            {
+              "name": "expanded",
+              "cases": 33,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "0": {
+          "training": 32,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        },
+        "1": {
+          "training": 32,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        }
+      },
+      "growth": {
+        "status": "NO_SECOND_GENERATION_ADMISSION",
+        "parent_sha": "f1432fdba6ee103fe9b6bbc5946e53631d53fa2a2a0e760312d6e4dce7034c80",
+        "first_revision_sha": "db2b3a3d557861d076dbf0ca76dcec55eb5a139d4f5fdf77ff714111895a56bf",
+        "first_experts": [
+          "latent-inner-p0",
+          "latent-inner-p1"
+        ],
+        "first_learning": {
+          "cases": 96,
+          "passed": 67,
+          "by_goal": {
+            "0": 18,
+            "1": 22,
+            "2": 27
+          },
+          "core_calls": 142,
+          "oracle_calls": 468,
+          "new_contributions": 13,
+          "new_evaluations": 16,
+          "new_by_id": {
+            "latent-inner-p0": 9,
+            "latent-inner-p1": 4
+          },
+          "conflicts": 0,
+          "no_activation": 26,
+          "extra_single_port": 22,
+          "positive_peer_updates": 54,
+          "negative_peer_updates": 11,
+          "saved_calls": 0,
+          "shots_used": 41,
+          "empty_triggered": 17,
+          "verified_empty": 6
+        },
+        "eligible_generation_receipts": 6,
+        "coverage": {
+          "scanned": 888,
+          "outside_window": false,
+          "other_oracle": 760,
+          "unverified": 71,
+          "other_impulse": 0,
+          "not_cooperative": 0,
+          "outside_generation": 51,
+          "eligible": 6
+        },
+        "second_admitted": [],
+        "experience_pairing": {
+          "policy": "crossed-v1",
+          "counts": {
+            "natural": {
+              "10": 16,
+              "11": 16,
+              "00": 16,
+              "01": 16
+            },
+            "hybrid": {
+              "10": 16,
+              "11": 16,
+              "00": 16,
+              "01": 16
+            }
+          },
+          "eligible_by_pair": {
+            "10": 5,
+            "11": 0,
+            "00": 1,
+            "01": 0
+          }
+        },
+        "experience_summary": {
+          "natural": {
+            "cases": 64,
+            "verified": 36,
+            "verified_first_generation": 0
+          },
+          "hybrid": {
+            "cases": 64,
+            "verified": 21,
+            "verified_first_generation": 6
+          }
+        },
+        "second_requests": [
+          {
+            "port": 0,
+            "status": "INSUFFICIENT_EVIDENCE",
+            "selected": null,
+            "coverage": {
+              "scanned": 888,
+              "outside_window": false,
+              "other_oracle": 760,
+              "unverified": 71,
+              "other_impulse": 0,
+              "not_cooperative": 0,
+              "outside_generation": 51,
+              "eligible": 6,
+              "recent": {
+                "unique": 6,
+                "duplicates": 0,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  1,
+                  5
+                ]
+              },
+              "expanded": {
+                "unique": 6,
+                "duplicates": 0,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  1,
+                  5
+                ]
+              }
+            },
+            "plans": []
+          },
+          {
+            "port": 1,
+            "status": "INSUFFICIENT_EVIDENCE",
+            "selected": null,
+            "coverage": {
+              "scanned": 888,
+              "outside_window": false,
+              "other_oracle": 760,
+              "unverified": 71,
+              "other_impulse": 0,
+              "not_cooperative": 0,
+              "outside_generation": 51,
+              "eligible": 6,
+              "recent": {
+                "unique": 6,
+                "duplicates": 0,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  6,
+                  0
+                ]
+              },
+              "expanded": {
+                "unique": 6,
+                "duplicates": 0,
+                "excluded_by_case_budget": 0,
+                "class_counts": [
+                  6,
+                  0
+                ]
+              }
+            },
+            "plans": []
+          }
+        ],
+        "second_candidates": {}
+      }
+    }
+  ],
+  "eligible_receipts": 47,
+  "admitted_second_generation_candidates": 1,
+  "cpu_matrix": {
+    "run_id": 46267148480,
+    "status": "three jobs successful, one Windows pending at recording"
+  },
+  "limitation": "Paired correction with same fixtures, not independent generalization. Initial manifest digests differ in two seeds; seed41 first-learning contributions differ by one. Do not claim exact matched initial weights."
+}

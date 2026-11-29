@@ -907,5 +907,11 @@
       141357984574
     ],
     "windows_status_at_recording": "in_progress"
+  },
+  "final_ci": {
+    "run_id": 46266642970,
+    "all_four_jobs": "success",
+    "all_nine_workflows": "success",
+    "merged_commit": "8771690fd137f645167356a1f5d60e1c871651e7"
   }
 }
