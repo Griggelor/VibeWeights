@@ -112,3 +112,30 @@ def test_cold_exposure_uses_existing_slot_and_distinct_inputs(snapshot,tmp_path)
             p.run('s','first',[1.],payload,oracle,oracle_id='test',shots=1,member_budget=1)
         assert p.run('s','first',[1.],payload,oracle,oracle_id='test',shots=1,cold_shots=True,member_budget=1)['historical']
     finally:db.close()
+
+def test_segment_feature_isolation_and_immutable_reload(snapshot,tmp_path):
+    import torch
+    from vibeweights.blind_fragment import FEATURE_SEGMENTS,feature_width
+    root=tmp_path/'fragments';build(snapshot,root)
+    pool=BlindNativePool(FragmentStore(root,max_tokens=128),separator=1)
+    plan=[[0,2]]
+    a=pack_ports([[1,2],[3,4],[5,6]])
+    b=pack_ports([[1,2],[7,8],[5,6]])
+    h=pool.store.config.hidden_size
+    x=pool.features(plan,a,3,FEATURE_SEGMENTS)
+    y=pool.features(plan,b,3,FEATURE_SEGMENTS)
+    assert x.shape==y.shape==(6*h,) and feature_width(pool,3,FEATURE_SEGMENTS)==6*h
+    assert torch.equal(x[:2*h],y[:2*h]) and torch.equal(x[4*h:],y[4*h:])
+    assert not torch.equal(x[2*h:4*h],y[2*h:4*h])
+    assert pool.features(plan,a,3).shape==(h,)
+    m=stage_blind(pool,tmp_path/'s',id='s',count=3,plan=plan,seed=19,feature_mode=FEATURE_SEGMENTS)
+    assert m['source']['feature_mode']==FEATURE_SEGMENTS
+    core=BlindFragmentCore(pool,tmp_path/'s')
+    before=core.contribute(a)
+    assert core.t['w'].shape==(3,6*h)
+    core.release_adapter()
+    assert core.adapter_bytes()==0 and core.contribute(a)==before
+    core2=BlindFragmentCore(pool,tmp_path/'s')
+    assert core2.artifact_sha256==core.artifact_sha256 and core2.contribute(a)==before
+    with pytest.raises(ContractError,match='feature mode'):
+        pool.features(plan,a,3,'invalid')
