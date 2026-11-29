@@ -1,0 +1,185 @@
+{
+  "code_commit": "4743131c816a6511aac6a6324ac3ea4c4c2fd16c",
+  "run_id": 46265919084,
+  "job_id": 141355739131,
+  "artifact_id": 15312456653,
+  "source": "GitHub Actions stdout; full report and adapters in linked artifact",
+  "status": "COMPLETED",
+  "elapsed_seconds": 77.850037947,
+  "strict_pretrained_signals": [],
+  "arms": {
+    "relation": {
+      "p6": {
+        "training": 16,
+        "admission": 14,
+        "admitted": false,
+        "final": 13,
+        "final_cases": 16,
+        "min_margin": -0.24258947372436523,
+        "mean_margin": 0.4846044331789017,
+        "reload_verified": false
+      },
+      "r6": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "final": 8,
+        "final_cases": 16,
+        "min_margin": -0.33864936232566833,
+        "mean_margin": 0.0019258437678217888,
+        "reload_verified": false
+      },
+      "p16": {
+        "training": 16,
+        "admission": 16,
+        "admitted": true,
+        "final": 15,
+        "final_cases": 16,
+        "min_margin": -0.5487425327301025,
+        "mean_margin": 1.0254285298287868,
+        "reload_verified": true
+      },
+      "r16": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "final": 8,
+        "final_cases": 16,
+        "min_margin": -0.20481759309768677,
+        "mean_margin": 0.0008299746550619602,
+        "reload_verified": false
+      },
+      "embedding": {
+        "training": 11,
+        "admission": 8,
+        "admitted": false,
+        "final": 8,
+        "final_cases": 16,
+        "min_margin": -0.32203209400177,
+        "mean_margin": 0.00824931263923645,
+        "reload_verified": false
+      }
+    },
+    "geography": {
+      "p6": {
+        "training": 15,
+        "admission": 9,
+        "admitted": false,
+        "final": 11,
+        "final_cases": 16,
+        "min_margin": -0.8624238967895508,
+        "mean_margin": 0.1591079831123352,
+        "reload_verified": false
+      },
+      "r6": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "final": 8,
+        "final_cases": 16,
+        "min_margin": -0.2524449825286865,
+        "mean_margin": -0.005449862685054541,
+        "reload_verified": false
+      },
+      "p16": {
+        "training": 16,
+        "admission": 15,
+        "admitted": false,
+        "final": 15,
+        "final_cases": 16,
+        "min_margin": -0.17411887645721436,
+        "mean_margin": 1.8189542889595032,
+        "reload_verified": false
+      },
+      "r16": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "final": 7,
+        "final_cases": 16,
+        "min_margin": -0.18281804025173187,
+        "mean_margin": -0.002881031308788806,
+        "reload_verified": false
+      },
+      "embedding": {
+        "training": 12,
+        "admission": 8,
+        "admitted": false,
+        "final": 8,
+        "final_cases": 16,
+        "min_margin": -0.9027166366577148,
+        "mean_margin": 0.032936930656433105,
+        "reload_verified": false
+      }
+    },
+    "arithmetic": {
+      "p6": {
+        "training": 14,
+        "admission": 8,
+        "admitted": false,
+        "final": 9,
+        "final_cases": 16,
+        "min_margin": -0.42533111572265625,
+        "mean_margin": 0.004328399896621704,
+        "reload_verified": false
+      },
+      "r6": {
+        "training": 15,
+        "admission": 8,
+        "admitted": false,
+        "final": 8,
+        "final_cases": 16,
+        "min_margin": -0.09281646460294724,
+        "mean_margin": -0.00035148696042597294,
+        "reload_verified": false
+      },
+      "p16": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "final": 7,
+        "final_cases": 16,
+        "min_margin": -1.7339575290679932,
+        "mean_margin": 0.1067260354757309,
+        "reload_verified": false
+      },
+      "r16": {
+        "training": 15,
+        "admission": 8,
+        "admitted": false,
+        "final": 8,
+        "final_cases": 16,
+        "min_margin": -0.05232803151011467,
+        "mean_margin": -0.00022410741075873375,
+        "reload_verified": false
+      },
+      "embedding": {
+        "training": 9,
+        "admission": 8,
+        "admitted": false,
+        "final": 9,
+        "final_cases": 16,
+        "min_margin": -0.48311614990234375,
+        "mean_margin": 0.02367180585861206,
+        "reload_verified": false
+      }
+    }
+  },
+  "cpu_matrix": {
+    "run_id": 46265919041,
+    "passed_per_job": 289,
+    "jobs": [
+      141355738823,
+      141355739054,
+      141355739113,
+      141355739139
+    ],
+    "seconds": [
+      369.8,
+      84.62,
+      267.04,
+      60.66
+    ]
+  },
+  "all_workflows_success": 2
+}

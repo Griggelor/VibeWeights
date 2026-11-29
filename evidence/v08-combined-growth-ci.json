@@ -1,0 +1,2710 @@
+{
+  "code_commit": "e2cce14b392e9d562d76a8b2e21ebb1d942c840b",
+  "run_id": 46266127852,
+  "source": "GitHub Actions stdout; full reports/SQLite/artifacts in linked run",
+  "replicates": [
+    {
+      "job_id": 141356384598,
+      "artifact_id": 15311967256,
+      "status": "COMPLETED",
+      "history_seed": 7,
+      "elapsed_seconds": 150.280476528,
+      "usage_verified": 25,
+      "usage_by_phase": {
+        "natural": 23,
+        "exploration": 2
+      },
+      "requests": [
+        {
+          "port": 0,
+          "status": "REQUESTED",
+          "selected": "expanded",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 7
+            },
+            {
+              "name": "expanded",
+              "cases": 41,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            }
+          ]
+        },
+        {
+          "port": 1,
+          "status": "REQUESTED",
+          "selected": "recent",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            },
+            {
+              "name": "expanded",
+              "cases": 40,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "0": {
+          "training": 41,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        },
+        "1": {
+          "training": 32,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        }
+      },
+      "growth": {
+        "status": "COMPLETED",
+        "genesis_sha": "553748b6274fb4c78d1d827caa12380e1ac63a72bde6cc8e2cfb5bd8cbef4ee6",
+        "added": [
+          "latent-inner-p0",
+          "latent-inner-p1"
+        ],
+        "old_head_rows_unchanged_at_admission": true,
+        "replication_seed": 7,
+        "arms": {
+          "control-unconditional": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 52,
+              "by_goal": {
+                "0": 3,
+                "1": 18,
+                "2": 31
+              },
+              "core_calls": 207,
+              "oracle_calls": 564,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 22,
+              "extra_single_port": 43,
+              "positive_peer_updates": 62,
+              "negative_peer_updates": 36,
+              "saved_calls": 0,
+              "shots_used": 96,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "after": {
+              "cases": 36,
+              "passed": 18,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 34,
+              "oracle_calls": 140,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "553748b6274fb4c78d1d827caa12380e1ac63a72bde6cc8e2cfb5bd8cbef4ee6",
+            "restart_verified": true,
+            "grew": false,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 21,
+              "by_goal": {
+                "0": 6,
+                "1": 5,
+                "2": 10
+              },
+              "core_calls": 55,
+              "oracle_calls": 182,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 10,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 3
+            },
+            "shot_mode": "unconditional"
+          },
+          "control-empty": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 81,
+              "by_goal": {
+                "0": 23,
+                "1": 27,
+                "2": 31
+              },
+              "core_calls": 135,
+              "oracle_calls": 462,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 20,
+              "extra_single_port": 13,
+              "positive_peer_updates": 62,
+              "negative_peer_updates": 8,
+              "saved_calls": 0,
+              "shots_used": 20,
+              "empty_triggered": 20,
+              "verified_empty": 7
+            },
+            "after": {
+              "cases": 36,
+              "passed": 18,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 34,
+              "oracle_calls": 140,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "553748b6274fb4c78d1d827caa12380e1ac63a72bde6cc8e2cfb5bd8cbef4ee6",
+            "restart_verified": true,
+            "grew": false,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 21,
+              "by_goal": {
+                "0": 6,
+                "1": 5,
+                "2": 10
+              },
+              "core_calls": 55,
+              "oracle_calls": 182,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 10,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 3
+            },
+            "shot_mode": "empty"
+          },
+          "control-hybrid": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 74,
+              "by_goal": {
+                "0": 19,
+                "1": 24,
+                "2": 31
+              },
+              "core_calls": 151,
+              "oracle_calls": 485,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 21,
+              "extra_single_port": 20,
+              "positive_peer_updates": 62,
+              "negative_peer_updates": 15,
+              "saved_calls": 0,
+              "shots_used": 37,
+              "empty_triggered": 13,
+              "verified_empty": 3
+            },
+            "after": {
+              "cases": 36,
+              "passed": 18,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 34,
+              "oracle_calls": 140,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "553748b6274fb4c78d1d827caa12380e1ac63a72bde6cc8e2cfb5bd8cbef4ee6",
+            "restart_verified": true,
+            "grew": false,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 21,
+              "by_goal": {
+                "0": 6,
+                "1": 5,
+                "2": 10
+              },
+              "core_calls": 55,
+              "oracle_calls": 182,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 10,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 3
+            },
+            "shot_mode": "hybrid"
+          },
+          "grown-unconditional": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 47,
+              "by_goal": {
+                "0": 8,
+                "1": 11,
+                "2": 28
+              },
+              "core_calls": 201,
+              "oracle_calls": 552,
+              "new_contributions": 32,
+              "new_evaluations": 50,
+              "new_by_id": {
+                "latent-inner-p0": 20,
+                "latent-inner-p1": 12
+              },
+              "conflicts": 0,
+              "no_activation": 22,
+              "extra_single_port": 43,
+              "positive_peer_updates": 56,
+              "negative_peer_updates": 34,
+              "saved_calls": 0,
+              "shots_used": 96,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "after": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 36,
+              "oracle_calls": 139,
+              "new_contributions": 4,
+              "new_evaluations": 6,
+              "new_by_id": {
+                "latent-inner-p0": 3,
+                "latent-inner-p1": 1
+              },
+              "conflicts": 1,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "10752913cb15b86e88cbffd71e890712aea3ef9ca160aa4833dda2e2f2130fc5",
+            "restart_verified": true,
+            "grew": true,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 20,
+              "by_goal": {
+                "0": 5,
+                "1": 7,
+                "2": 8
+              },
+              "core_calls": 59,
+              "oracle_calls": 184,
+              "new_contributions": 12,
+              "new_evaluations": 14,
+              "new_by_id": {
+                "latent-inner-p0": 5,
+                "latent-inner-p1": 7
+              },
+              "conflicts": 2,
+              "no_activation": 16,
+              "extra_single_port": 10,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 16,
+              "empty_triggered": 16,
+              "verified_empty": 4
+            },
+            "shot_mode": "unconditional"
+          },
+          "grown-empty": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 80,
+              "by_goal": {
+                "0": 23,
+                "1": 29,
+                "2": 28
+              },
+              "core_calls": 128,
+              "oracle_calls": 448,
+              "new_contributions": 5,
+              "new_evaluations": 5,
+              "new_by_id": {
+                "latent-inner-p0": 2,
+                "latent-inner-p1": 3
+              },
+              "conflicts": 0,
+              "no_activation": 21,
+              "extra_single_port": 10,
+              "positive_peer_updates": 56,
+              "negative_peer_updates": 4,
+              "saved_calls": 0,
+              "shots_used": 21,
+              "empty_triggered": 21,
+              "verified_empty": 7
+            },
+            "after": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "10752913cb15b86e88cbffd71e890712aea3ef9ca160aa4833dda2e2f2130fc5",
+            "restart_verified": true,
+            "grew": true,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 19,
+              "by_goal": {
+                "0": 5,
+                "1": 6,
+                "2": 8
+              },
+              "core_calls": 50,
+              "oracle_calls": 172,
+              "new_contributions": 8,
+              "new_evaluations": 8,
+              "new_by_id": {
+                "latent-inner-p0": 3,
+                "latent-inner-p1": 5
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 11,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 16,
+              "empty_triggered": 16,
+              "verified_empty": 3
+            },
+            "shot_mode": "empty"
+          },
+          "grown-hybrid": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 72,
+              "by_goal": {
+                "0": 19,
+                "1": 25,
+                "2": 28
+              },
+              "core_calls": 144,
+              "oracle_calls": 472,
+              "new_contributions": 10,
+              "new_evaluations": 14,
+              "new_by_id": {
+                "latent-inner-p0": 4,
+                "latent-inner-p1": 6
+              },
+              "conflicts": 0,
+              "no_activation": 21,
+              "extra_single_port": 18,
+              "positive_peer_updates": 56,
+              "negative_peer_updates": 12,
+              "saved_calls": 0,
+              "shots_used": 37,
+              "empty_triggered": 13,
+              "verified_empty": 5
+            },
+            "after": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "10752913cb15b86e88cbffd71e890712aea3ef9ca160aa4833dda2e2f2130fc5",
+            "restart_verified": true,
+            "grew": true,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 19,
+              "by_goal": {
+                "0": 5,
+                "1": 6,
+                "2": 8
+              },
+              "core_calls": 50,
+              "oracle_calls": 172,
+              "new_contributions": 8,
+              "new_evaluations": 8,
+              "new_by_id": {
+                "latent-inner-p0": 3,
+                "latent-inner-p1": 5
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 11,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 16,
+              "empty_triggered": 16,
+              "verified_empty": 3
+            },
+            "shot_mode": "hybrid"
+          }
+        },
+        "combined": true
+      }
+    },
+    {
+      "job_id": 141356384507,
+      "artifact_id": 15312132106,
+      "status": "COMPLETED",
+      "history_seed": 19,
+      "elapsed_seconds": 221.34758745400003,
+      "usage_verified": 24,
+      "usage_by_phase": {
+        "natural": 23,
+        "exploration": 1
+      },
+      "requests": [
+        {
+          "port": 0,
+          "status": "REQUESTED",
+          "selected": "expanded",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 6
+            },
+            {
+              "name": "expanded",
+              "cases": 39,
+              "status": "ELIGIBLE",
+              "calibration": 7
+            }
+          ]
+        },
+        {
+          "port": 1,
+          "status": "REQUESTED",
+          "selected": "recent",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            },
+            {
+              "name": "expanded",
+              "cases": 39,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "0": {
+          "training": 39,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        },
+        "1": {
+          "training": 32,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        }
+      },
+      "growth": {
+        "status": "COMPLETED",
+        "genesis_sha": "f1432fdba6ee103fe9b6bbc5946e53631d53fa2a2a0e760312d6e4dce7034c80",
+        "added": [
+          "latent-inner-p0",
+          "latent-inner-p1"
+        ],
+        "old_head_rows_unchanged_at_admission": true,
+        "replication_seed": 19,
+        "arms": {
+          "control-unconditional": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 46,
+              "by_goal": {
+                "0": 2,
+                "1": 14,
+                "2": 30
+              },
+              "core_calls": 201,
+              "oracle_calls": 558,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 25,
+              "extra_single_port": 45,
+              "positive_peer_updates": 60,
+              "negative_peer_updates": 37,
+              "saved_calls": 0,
+              "shots_used": 96,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "after": {
+              "cases": 36,
+              "passed": 18,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 34,
+              "oracle_calls": 140,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "f1432fdba6ee103fe9b6bbc5946e53631d53fa2a2a0e760312d6e4dce7034c80",
+            "restart_verified": true,
+            "grew": false,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 21,
+              "by_goal": {
+                "0": 6,
+                "1": 5,
+                "2": 10
+              },
+              "core_calls": 54,
+              "oracle_calls": 180,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 10,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 3
+            },
+            "shot_mode": "unconditional"
+          },
+          "control-empty": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 82,
+              "by_goal": {
+                "0": 24,
+                "1": 28,
+                "2": 30
+              },
+              "core_calls": 132,
+              "oracle_calls": 456,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 19,
+              "extra_single_port": 10,
+              "positive_peer_updates": 60,
+              "negative_peer_updates": 6,
+              "saved_calls": 0,
+              "shots_used": 19,
+              "empty_triggered": 19,
+              "verified_empty": 7
+            },
+            "after": {
+              "cases": 36,
+              "passed": 18,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 34,
+              "oracle_calls": 140,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "f1432fdba6ee103fe9b6bbc5946e53631d53fa2a2a0e760312d6e4dce7034c80",
+            "restart_verified": true,
+            "grew": false,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 21,
+              "by_goal": {
+                "0": 6,
+                "1": 5,
+                "2": 10
+              },
+              "core_calls": 55,
+              "oracle_calls": 182,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 10,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 3
+            },
+            "shot_mode": "empty"
+          },
+          "control-hybrid": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 75,
+              "by_goal": {
+                "0": 20,
+                "1": 25,
+                "2": 30
+              },
+              "core_calls": 151,
+              "oracle_calls": 482,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 19,
+              "extra_single_port": 17,
+              "positive_peer_updates": 60,
+              "negative_peer_updates": 13,
+              "saved_calls": 0,
+              "shots_used": 39,
+              "empty_triggered": 15,
+              "verified_empty": 7
+            },
+            "after": {
+              "cases": 36,
+              "passed": 18,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 34,
+              "oracle_calls": 140,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "f1432fdba6ee103fe9b6bbc5946e53631d53fa2a2a0e760312d6e4dce7034c80",
+            "restart_verified": true,
+            "grew": false,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 21,
+              "by_goal": {
+                "0": 6,
+                "1": 5,
+                "2": 10
+              },
+              "core_calls": 55,
+              "oracle_calls": 182,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 10,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 3
+            },
+            "shot_mode": "hybrid"
+          },
+          "grown-unconditional": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 53,
+              "by_goal": {
+                "0": 9,
+                "1": 17,
+                "2": 27
+              },
+              "core_calls": 202,
+              "oracle_calls": 548,
+              "new_contributions": 36,
+              "new_evaluations": 51,
+              "new_by_id": {
+                "latent-inner-p0": 17,
+                "latent-inner-p1": 19
+              },
+              "conflicts": 0,
+              "no_activation": 24,
+              "extra_single_port": 35,
+              "positive_peer_updates": 54,
+              "negative_peer_updates": 29,
+              "saved_calls": 0,
+              "shots_used": 96,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "after": {
+              "cases": 36,
+              "passed": 13,
+              "by_goal": {
+                "0": 0,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 52,
+              "oracle_calls": 164,
+              "new_contributions": 14,
+              "new_evaluations": 18,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 14
+              },
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 8,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "e9023beed543e250b8bb1572a2cd72878970d0dd43279405676b258612fc820f",
+            "restart_verified": true,
+            "grew": true,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 15,
+              "by_goal": {
+                "0": 0,
+                "1": 5,
+                "2": 10
+              },
+              "core_calls": 81,
+              "oracle_calls": 215,
+              "new_contributions": 20,
+              "new_evaluations": 28,
+              "new_by_id": {
+                "latent-inner-p0": 1,
+                "latent-inner-p1": 19
+              },
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 18,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 2
+            },
+            "shot_mode": "unconditional"
+          },
+          "grown-empty": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 81,
+              "by_goal": {
+                "0": 25,
+                "1": 28,
+                "2": 28
+              },
+              "core_calls": 127,
+              "oracle_calls": 446,
+              "new_contributions": 12,
+              "new_evaluations": 12,
+              "new_by_id": {
+                "latent-inner-p0": 6,
+                "latent-inner-p1": 6
+              },
+              "conflicts": 0,
+              "no_activation": 22,
+              "extra_single_port": 7,
+              "positive_peer_updates": 56,
+              "negative_peer_updates": 3,
+              "saved_calls": 0,
+              "shots_used": 22,
+              "empty_triggered": 22,
+              "verified_empty": 9
+            },
+            "after": {
+              "cases": 36,
+              "passed": 18,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 34,
+              "oracle_calls": 140,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "e9023beed543e250b8bb1572a2cd72878970d0dd43279405676b258612fc820f",
+            "restart_verified": true,
+            "grew": true,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 20,
+              "by_goal": {
+                "0": 5,
+                "1": 6,
+                "2": 9
+              },
+              "core_calls": 52,
+              "oracle_calls": 176,
+              "new_contributions": 7,
+              "new_evaluations": 7,
+              "new_by_id": {
+                "latent-inner-p0": 2,
+                "latent-inner-p1": 5
+              },
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 11,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 2
+            },
+            "shot_mode": "empty"
+          },
+          "grown-hybrid": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 73,
+              "by_goal": {
+                "0": 22,
+                "1": 24,
+                "2": 27
+              },
+              "core_calls": 149,
+              "oracle_calls": 474,
+              "new_contributions": 22,
+              "new_evaluations": 25,
+              "new_by_id": {
+                "latent-inner-p0": 10,
+                "latent-inner-p1": 12
+              },
+              "conflicts": 0,
+              "no_activation": 23,
+              "extra_single_port": 14,
+              "positive_peer_updates": 54,
+              "negative_peer_updates": 10,
+              "saved_calls": 0,
+              "shots_used": 43,
+              "empty_triggered": 19,
+              "verified_empty": 7
+            },
+            "after": {
+              "cases": 36,
+              "passed": 13,
+              "by_goal": {
+                "0": 0,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 52,
+              "oracle_calls": 164,
+              "new_contributions": 14,
+              "new_evaluations": 18,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 14
+              },
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 8,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "e9023beed543e250b8bb1572a2cd72878970d0dd43279405676b258612fc820f",
+            "restart_verified": true,
+            "grew": true,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 15,
+              "by_goal": {
+                "0": 0,
+                "1": 5,
+                "2": 10
+              },
+              "core_calls": 78,
+              "oracle_calls": 211,
+              "new_contributions": 21,
+              "new_evaluations": 28,
+              "new_by_id": {
+                "latent-inner-p0": 2,
+                "latent-inner-p1": 19
+              },
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 18,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 2
+            },
+            "shot_mode": "hybrid"
+          }
+        },
+        "combined": true
+      }
+    },
+    {
+      "job_id": 141356384309,
+      "artifact_id": 15312262787,
+      "status": "COMPLETED",
+      "history_seed": 41,
+      "elapsed_seconds": 165.33971958,
+      "usage_verified": 18,
+      "usage_by_phase": {
+        "natural": 15,
+        "exploration": 3
+      },
+      "requests": [
+        {
+          "port": 0,
+          "status": "REQUESTED",
+          "selected": "recent",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 7
+            },
+            {
+              "name": "expanded",
+              "cases": 34,
+              "status": "ELIGIBLE",
+              "calibration": 7
+            }
+          ]
+        },
+        {
+          "port": 1,
+          "status": "REQUESTED",
+          "selected": "recent",
+          "plans": [
+            {
+              "name": "recent",
+              "cases": 32,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            },
+            {
+              "name": "expanded",
+              "cases": 33,
+              "status": "ELIGIBLE",
+              "calibration": 8
+            }
+          ]
+        }
+      ],
+      "candidates": {
+        "0": {
+          "training": 32,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        },
+        "1": {
+          "training": 32,
+          "holdout": 16,
+          "admitted": true,
+          "reloaded_passed": 16
+        }
+      },
+      "growth": {
+        "status": "COMPLETED",
+        "genesis_sha": "553748b6274fb4c78d1d827caa12380e1ac63a72bde6cc8e2cfb5bd8cbef4ee6",
+        "added": [
+          "latent-inner-p0",
+          "latent-inner-p1"
+        ],
+        "old_head_rows_unchanged_at_admission": true,
+        "replication_seed": 41,
+        "arms": {
+          "control-unconditional": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 49,
+              "by_goal": {
+                "0": 3,
+                "1": 17,
+                "2": 29
+              },
+              "core_calls": 196,
+              "oracle_calls": 547,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 31,
+              "extra_single_port": 41,
+              "positive_peer_updates": 58,
+              "negative_peer_updates": 31,
+              "saved_calls": 0,
+              "shots_used": 96,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "after": {
+              "cases": 36,
+              "passed": 18,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 34,
+              "oracle_calls": 140,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "553748b6274fb4c78d1d827caa12380e1ac63a72bde6cc8e2cfb5bd8cbef4ee6",
+            "restart_verified": true,
+            "grew": false,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 21,
+              "by_goal": {
+                "0": 6,
+                "1": 5,
+                "2": 10
+              },
+              "core_calls": 54,
+              "oracle_calls": 180,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 10,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 3
+            },
+            "shot_mode": "unconditional"
+          },
+          "control-empty": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 76,
+              "by_goal": {
+                "0": 22,
+                "1": 23,
+                "2": 31
+              },
+              "core_calls": 134,
+              "oracle_calls": 460,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 26,
+              "extra_single_port": 15,
+              "positive_peer_updates": 62,
+              "negative_peer_updates": 7,
+              "saved_calls": 0,
+              "shots_used": 26,
+              "empty_triggered": 26,
+              "verified_empty": 9
+            },
+            "after": {
+              "cases": 36,
+              "passed": 18,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 34,
+              "oracle_calls": 140,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "553748b6274fb4c78d1d827caa12380e1ac63a72bde6cc8e2cfb5bd8cbef4ee6",
+            "restart_verified": true,
+            "grew": false,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 21,
+              "by_goal": {
+                "0": 6,
+                "1": 5,
+                "2": 10
+              },
+              "core_calls": 55,
+              "oracle_calls": 182,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 10,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 3
+            },
+            "shot_mode": "empty"
+          },
+          "control-hybrid": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 70,
+              "by_goal": {
+                "0": 18,
+                "1": 21,
+                "2": 31
+              },
+              "core_calls": 150,
+              "oracle_calls": 482,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 26,
+              "extra_single_port": 21,
+              "positive_peer_updates": 62,
+              "negative_peer_updates": 13,
+              "saved_calls": 0,
+              "shots_used": 42,
+              "empty_triggered": 18,
+              "verified_empty": 5
+            },
+            "after": {
+              "cases": 36,
+              "passed": 18,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 9
+              },
+              "core_calls": 34,
+              "oracle_calls": 140,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "553748b6274fb4c78d1d827caa12380e1ac63a72bde6cc8e2cfb5bd8cbef4ee6",
+            "restart_verified": true,
+            "grew": false,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 21,
+              "by_goal": {
+                "0": 6,
+                "1": 5,
+                "2": 10
+              },
+              "core_calls": 55,
+              "oracle_calls": 182,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 14,
+              "extra_single_port": 10,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 14,
+              "empty_triggered": 14,
+              "verified_empty": 3
+            },
+            "shot_mode": "hybrid"
+          },
+          "grown-unconditional": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 49,
+              "by_goal": {
+                "0": 8,
+                "1": 14,
+                "2": 27
+              },
+              "core_calls": 199,
+              "oracle_calls": 542,
+              "new_contributions": 37,
+              "new_evaluations": 55,
+              "new_by_id": {
+                "latent-inner-p0": 19,
+                "latent-inner-p1": 18
+              },
+              "conflicts": 0,
+              "no_activation": 27,
+              "extra_single_port": 39,
+              "positive_peer_updates": 54,
+              "negative_peer_updates": 27,
+              "saved_calls": 0,
+              "shots_used": 96,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "after": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 42,
+              "oracle_calls": 144,
+              "new_contributions": 8,
+              "new_evaluations": 12,
+              "new_by_id": {
+                "latent-inner-p0": 2,
+                "latent-inner-p1": 6
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "9eb685846e7727a81cb36fd04a4976479090459902b2914d803fdb8e27e2e4b8",
+            "restart_verified": true,
+            "grew": true,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 19,
+              "by_goal": {
+                "0": 5,
+                "1": 5,
+                "2": 9
+              },
+              "core_calls": 78,
+              "oracle_calls": 207,
+              "new_contributions": 16,
+              "new_evaluations": 25,
+              "new_by_id": {
+                "latent-inner-p0": 3,
+                "latent-inner-p1": 13
+              },
+              "conflicts": 1,
+              "no_activation": 16,
+              "extra_single_port": 12,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 16,
+              "empty_triggered": 16,
+              "verified_empty": 3
+            },
+            "shot_mode": "unconditional"
+          },
+          "grown-empty": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 74,
+              "by_goal": {
+                "0": 20,
+                "1": 27,
+                "2": 27
+              },
+              "core_calls": 127,
+              "oracle_calls": 446,
+              "new_contributions": 6,
+              "new_evaluations": 6,
+              "new_by_id": {
+                "latent-inner-p0": 3,
+                "latent-inner-p1": 3
+              },
+              "conflicts": 0,
+              "no_activation": 26,
+              "extra_single_port": 15,
+              "positive_peer_updates": 54,
+              "negative_peer_updates": 4,
+              "saved_calls": 0,
+              "shots_used": 26,
+              "empty_triggered": 26,
+              "verified_empty": 6
+            },
+            "after": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "9eb685846e7727a81cb36fd04a4976479090459902b2914d803fdb8e27e2e4b8",
+            "restart_verified": true,
+            "grew": true,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 19,
+              "by_goal": {
+                "0": 5,
+                "1": 6,
+                "2": 8
+              },
+              "core_calls": 51,
+              "oracle_calls": 174,
+              "new_contributions": 8,
+              "new_evaluations": 8,
+              "new_by_id": {
+                "latent-inner-p0": 3,
+                "latent-inner-p1": 5
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 11,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 16,
+              "empty_triggered": 16,
+              "verified_empty": 3
+            },
+            "shot_mode": "empty"
+          },
+          "grown-hybrid": {
+            "before": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {},
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "neutral": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "exploration": {
+              "cases": 96,
+              "passed": 67,
+              "by_goal": {
+                "0": 18,
+                "1": 22,
+                "2": 27
+              },
+              "core_calls": 142,
+              "oracle_calls": 468,
+              "new_contributions": 13,
+              "new_evaluations": 16,
+              "new_by_id": {
+                "latent-inner-p0": 10,
+                "latent-inner-p1": 3
+              },
+              "conflicts": 0,
+              "no_activation": 26,
+              "extra_single_port": 22,
+              "positive_peer_updates": 54,
+              "negative_peer_updates": 11,
+              "saved_calls": 0,
+              "shots_used": 41,
+              "empty_triggered": 17,
+              "verified_empty": 6
+            },
+            "after": {
+              "cases": 36,
+              "passed": 16,
+              "by_goal": {
+                "0": 5,
+                "1": 4,
+                "2": 7
+              },
+              "core_calls": 30,
+              "oracle_calls": 132,
+              "new_contributions": 0,
+              "new_evaluations": 0,
+              "new_by_id": {
+                "latent-inner-p0": 0,
+                "latent-inner-p1": 0
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 2,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 0,
+              "empty_triggered": 0,
+              "verified_empty": 0
+            },
+            "revision_sha": "9eb685846e7727a81cb36fd04a4976479090459902b2914d803fdb8e27e2e4b8",
+            "restart_verified": true,
+            "grew": true,
+            "after_rescue": {
+              "cases": 36,
+              "passed": 19,
+              "by_goal": {
+                "0": 5,
+                "1": 6,
+                "2": 8
+              },
+              "core_calls": 51,
+              "oracle_calls": 174,
+              "new_contributions": 8,
+              "new_evaluations": 8,
+              "new_by_id": {
+                "latent-inner-p0": 3,
+                "latent-inner-p1": 5
+              },
+              "conflicts": 0,
+              "no_activation": 16,
+              "extra_single_port": 11,
+              "positive_peer_updates": 0,
+              "negative_peer_updates": 0,
+              "saved_calls": 0,
+              "shots_used": 16,
+              "empty_triggered": 16,
+              "verified_empty": 3
+            },
+            "shot_mode": "hybrid"
+          }
+        },
+        "combined": true
+      }
+    }
+  ],
+  "cpu_matrix": {
+    "run_id": 46266127792,
+    "status_at_recording": "three jobs successful, one Windows job pending"
+  },
+  "aggregate": {
+    "control-unconditional": {
+      "exploration": {
+        "cases": 288,
+        "passed": 147,
+        "core_calls": 604,
+        "shots_used": 288,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "negative_peer_updates": 104
+      },
+      "after": {
+        "cases": 108,
+        "passed": 54,
+        "core_calls": 102,
+        "shots_used": 0,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "negative_peer_updates": 0
+      },
+      "after_rescue": {
+        "cases": 108,
+        "passed": 63,
+        "core_calls": 163,
+        "shots_used": 42,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "negative_peer_updates": 0
+      }
+    },
+    "control-empty": {
+      "exploration": {
+        "cases": 288,
+        "passed": 239,
+        "core_calls": 401,
+        "shots_used": 65,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "negative_peer_updates": 21
+      },
+      "after": {
+        "cases": 108,
+        "passed": 54,
+        "core_calls": 102,
+        "shots_used": 0,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "negative_peer_updates": 0
+      },
+      "after_rescue": {
+        "cases": 108,
+        "passed": 63,
+        "core_calls": 165,
+        "shots_used": 42,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "negative_peer_updates": 0
+      }
+    },
+    "control-hybrid": {
+      "exploration": {
+        "cases": 288,
+        "passed": 219,
+        "core_calls": 452,
+        "shots_used": 118,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "negative_peer_updates": 41
+      },
+      "after": {
+        "cases": 108,
+        "passed": 54,
+        "core_calls": 102,
+        "shots_used": 0,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "negative_peer_updates": 0
+      },
+      "after_rescue": {
+        "cases": 108,
+        "passed": 63,
+        "core_calls": 165,
+        "shots_used": 42,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "negative_peer_updates": 0
+      }
+    },
+    "grown-unconditional": {
+      "exploration": {
+        "cases": 288,
+        "passed": 149,
+        "core_calls": 602,
+        "shots_used": 288,
+        "new_contributions": 105,
+        "new_evaluations": 156,
+        "negative_peer_updates": 90
+      },
+      "after": {
+        "cases": 108,
+        "passed": 45,
+        "core_calls": 130,
+        "shots_used": 0,
+        "new_contributions": 26,
+        "new_evaluations": 36,
+        "negative_peer_updates": 0
+      },
+      "after_rescue": {
+        "cases": 108,
+        "passed": 54,
+        "core_calls": 218,
+        "shots_used": 46,
+        "new_contributions": 48,
+        "new_evaluations": 67,
+        "negative_peer_updates": 0
+      }
+    },
+    "grown-empty": {
+      "exploration": {
+        "cases": 288,
+        "passed": 235,
+        "core_calls": 382,
+        "shots_used": 69,
+        "new_contributions": 23,
+        "new_evaluations": 23,
+        "negative_peer_updates": 11
+      },
+      "after": {
+        "cases": 108,
+        "passed": 50,
+        "core_calls": 94,
+        "shots_used": 0,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "negative_peer_updates": 0
+      },
+      "after_rescue": {
+        "cases": 108,
+        "passed": 58,
+        "core_calls": 153,
+        "shots_used": 46,
+        "new_contributions": 23,
+        "new_evaluations": 23,
+        "negative_peer_updates": 0
+      }
+    },
+    "grown-hybrid": {
+      "exploration": {
+        "cases": 288,
+        "passed": 212,
+        "core_calls": 435,
+        "shots_used": 121,
+        "new_contributions": 45,
+        "new_evaluations": 55,
+        "negative_peer_updates": 33
+      },
+      "after": {
+        "cases": 108,
+        "passed": 45,
+        "core_calls": 112,
+        "shots_used": 0,
+        "new_contributions": 14,
+        "new_evaluations": 18,
+        "negative_peer_updates": 0
+      },
+      "after_rescue": {
+        "cases": 108,
+        "passed": 53,
+        "core_calls": 179,
+        "shots_used": 46,
+        "new_contributions": 37,
+        "new_evaluations": 44,
+        "negative_peer_updates": 0
+      }
+    }
+  }
+}
