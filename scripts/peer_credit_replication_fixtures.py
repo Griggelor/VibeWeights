@@ -1,0 +1,33 @@
+"""Prespecified dev56 holdouts: diverse instruction forms, still two-port reference."""
+REPLICATION_INSTRUCTIONS=[
+ ['Output a polarity judgment for the opening excerpt, ignoring the closing excerpt.',
+  'How does the writer of text A appraise the experience?',
+  'Your task concerns sentiment in message number one.',
+  'For the initial passage, choose between approval and disapproval.',
+  'Read A: is its attitude favorable? Do not classify B.',
+  'Identify only the affective valence of the first supplied passage.'],
+ ['Output the utterance category of the closing excerpt, ignoring the opening excerpt.',
+  'Does text B request information or report something?',
+  'Your task concerns interrogative structure in message number two.',
+  'For the latter passage, choose between assertion and inquiry.',
+  'Read B: does it ask a question? Do not assess A.',
+  'Identify only whether the second supplied passage is interrogative.'],
+ ['Output both a polarity judgment for A and an utterance category for B.',
+  'How does the first writer appraise the experience, and does the second writer ask for information?',
+  'Your tasks are sentiment in message one and interrogative structure in message two.',
+  'Choose approval versus disapproval for the initial passage and assertion versus inquiry for the latter.',
+  'Read A for favorable attitude and B for question status.',
+  'Identify both the affective valence of the first passage and whether the second is interrogative.']]
+REPLICATION_TEXTS=[
+ [('The harbor cruise surpassed every expectation.',1),('The harbor cruise was a depressing experience.',0),
+  ('The glassblower made a remarkably beautiful ornament.',1),('The glassblower delivered a hideous ornament.',0),
+  ('The physiotherapist was exceptionally considerate.',1),('The physiotherapist was dismissive and unpleasant.',0),
+  ('The homemade jam tasted wonderful.',1),('The homemade jam tasted revolting.',0),
+  ('Our railway holiday was a tremendous pleasure.',1),('Our railway holiday was a succession of disappointments.',0),
+  ('The new desk lamp is a brilliant addition.',1),('The new desk lamp was a regrettable purchase.',0)],
+ [('When does the library exhibition close?',1),('The library exhibition closes at six.',0),
+  ('Did anyone check the attic window?',1),('Someone checked the attic window.',0),
+  ('Who borrowed the green wheelbarrow?',1),('The green wheelbarrow was borrowed.',0),
+  ('Would you like to visit the botanical garden?',1),('We visited the botanical garden.',0),
+  ('Is the laundry basket empty?',1),('The laundry basket is empty.',0),
+  ('Which shelf holds the folded blankets?',1),('The highest shelf holds the folded blankets.',0)]]
