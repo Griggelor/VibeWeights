@@ -419,3 +419,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev63 candidate — correct label coupling in generation experience fixture
 
 - Base d51ea9ec58561e912e4906bd34bb8da4543caf62: dev62 odd offset between alternating labels couples outputs. Retain original result, add crossed permutation control (all four combinations, same inputs/seeds/count), record actual eligible pair counts, all request/admission gates unchanged. [Contract](CROSSED_GENERATION_EXPERIENCE.md). CI pending.
+
+### dev64 candidate — separate local shadow practice
+
+- Base 86f2245328f16653b218d459fac963efde3f727e: opt-in one underexposed owner's probe within member budget, independent solo utility and self-head learning only, protected current coalition/release and no fictitious peer/generation credit. Six matched growth/control x empty/hybrid/shadow arms, fresh holdouts, actual costs. [Contract](LOCAL_SHADOW_PRACTICE.md). CI pending.

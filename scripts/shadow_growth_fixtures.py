@@ -1,0 +1,33 @@
+"""dev64 fresh holdouts for local shadow practice."""
+SHADOW_INSTRUCTIONS=[
+ ['Evaluate the sentiment of the account presented at the beginning.',
+  'Return a judgment of the first author’s appreciation or dissatisfaction.',
+  'Read the opening narrative and classify its emotional assessment.',
+  'Does the first description express a positive or negative experience?',
+  'Distinguish a favorable from an unfavorable report in the initial excerpt.',
+  'Identify the polarity of the opinion stated in the first message.'],
+ ['Evaluate whether the account presented at the end asks a question.',
+  'Return a judgment of the second author’s inquiry or assertion.',
+  'Read the closing narrative and classify its communicative form.',
+  'Does the second description request an answer or state something?',
+  'Distinguish an interrogative from a declarative utterance in the final excerpt.',
+  'Identify whether the second message seeks information.'],
+ ['Evaluate opening sentiment and whether the closing account asks a question.',
+  'Return appreciation or dissatisfaction for the first author and inquiry or assertion for the second.',
+  'Read the opening narrative for emotional assessment and closing narrative for communicative form.',
+  'Identify a positive or negative experience in the first description and a question or statement in the second.',
+  'Distinguish favorable from unfavorable report initially and interrogative from declarative utterance finally.',
+  'Identify opinion polarity in the first message and whether the second seeks information.']]
+SHADOW_TEXTS=[
+ [('The museum conservator did outstanding work.',1),('The museum conservator did appalling work.',0),
+  ('Our afternoon at the observatory was enchanting.',1),('Our afternoon at the observatory was tiresome.',0),
+  ('The leather satchel was an exceptionally fine purchase.',1),('The leather satchel was a regrettable purchase.',0),
+  ('The chamber orchestra gave a magnificent concert.',1),('The chamber orchestra gave a dreadful concert.',0),
+  ('The gardener arranged a beautiful display of tulips.',1),('The gardener left the tulips damaged and neglected.',0),
+  ('The mountain refuge was wonderfully comfortable.',1),('The mountain refuge was horribly uncomfortable.',0)],
+ [('When will the carpenter collect the timber?',1),('The carpenter will collect the timber on Friday.',0),
+  ('Who washed the brass candlesticks?',1),('The housekeeper washed the brass candlesticks.',0),
+  ('Can we move the oak bookcase?',1),('We moved the oak bookcase.',0),
+  ('Which basket contains the red apples?',1),('The round basket contains the red apples.',0),
+  ('Has the jeweler repaired the clasp?',1),('The jeweler repaired the clasp.',0),
+  ('Where is the blue porcelain plate?',1),('The blue porcelain plate is on the shelf.',0)]]

@@ -46,7 +46,7 @@ def assess(pop,prefix,data,vectors,*,oracle_id,new_ids=(),learn=False,policy='le
     else:pairs=list(zip(*data))
     order=[(g,i) for i in range(len(pairs)) for g in range(3)] if interleave else [(g,i) for g in range(3) for i in range(len(pairs))]
     rows=[]
-    if shot_mode not in ('unconditional','empty','hybrid'):raise RuntimeError('unknown shot mode')
+    if shot_mode not in ('unconditional','empty','hybrid','shadow'):raise RuntimeError('unknown shot mode')
     for n,(goal,i) in enumerate(order):
         _,payload,oracle,_=task(goal,*pairs[i])
         shots=int(learn and (shot_mode=='unconditional' or (shot_mode=='hybrid' and n%4==0)))
@@ -55,7 +55,7 @@ def assess(pop,prefix,data,vectors,*,oracle_id,new_ids=(),learn=False,policy='le
         r=pop.run('source',f'{prefix}-{goal}-{i}',vectors[goal][index%len(vectors[goal])],
             payload,oracle,oracle_id=oracle_id,learn=learn,shots=shots,empty_shots=empty_shots,
             shot_recall=bool(shots or empty_shots),seed=shot_seed*1000+i,proposal_policy='learned-deference-v2',
-            peer_credit_policy=policy if learn else 'legacy-v1')
+            peer_credit_policy=policy if learn else 'legacy-v1',local_probe=learn and shot_mode=='shadow')
         rows.append({'goal':goal,'case':i,'verified':r['verified'],
             'members':r['members'],'evaluated':r['evaluated_members'],'self_activated':r['self_activated'],
             'core_calls':r['core_calls'],'oracle_calls':r['oracle_calls'],
@@ -63,7 +63,8 @@ def assess(pop,prefix,data,vectors,*,oracle_id,new_ids=(),learn=False,policy='le
             'conflict':bool(r['proposal_coordination']['conflicts']),
             'yielded':r['peer_deference']['yielded'],'shot_ids':r['shot_ids'],
             'updates':r['updates'],'marginal':r['marginal'],'without':r['without'],
-            **({'empty_triggered':bool(r.get('empty_shots',{}).get('triggered'))} if balanced else {})})
+            **({'empty_triggered':bool(r.get('empty_shots',{}).get('triggered')),
+                'local_probe':r.get('local_probe')} if balanced else {})})
     def count_new(key):return sum(c in row[key] for row in rows for c in new_ids)
     def extra_single(row):
         return (row['goal']==0 and row['candidate'][1]!=0) or (row['goal']==1 and row['candidate'][0]!=0)
@@ -79,10 +80,13 @@ def assess(pop,prefix,data,vectors,*,oracle_id,new_ids=(),learn=False,policy='le
         'saved_calls':sum(len(set(r['yielded'])-set(r['evaluated'])) for r in rows),
         **({'shots_used':sum(len(r['shot_ids']) for r in rows),
             'empty_triggered':sum(r['empty_triggered'] for r in rows),
-            'verified_empty':sum(r['verified'] and r['empty_triggered'] for r in rows)} if balanced else {}),'rows':rows}
+            'verified_empty':sum(r['verified'] and r['empty_triggered'] for r in rows),
+            'shadow_probes':sum(bool((r['local_probe'] or {}).get('owner')) for r in rows),
+            'new_shadow_probes':sum((r['local_probe'] or {}).get('owner') in new_ids for r in rows),
+            'positive_shadow_probes':sum(((r['local_probe'] or {}).get('observation') or {}).get('credit',0)>0 for r in rows)} if balanced else {}),'rows':rows}
 
 
-def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_vectors,held,usage,*,oracle_id,replication_seed=None,combined=False):
+def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_vectors,held,usage,*,oracle_id,replication_seed=None,combined=False,shadow=False):
     width=len(held_vectors[0][0])
     def population(store,added=()):
         return SocialPopulation(store,[*[OfflineMemo(c) for c in cores],Distractor(),*added],
@@ -103,6 +107,10 @@ def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_ve
         if replication_seed is None:raise RuntimeError('combined trial seed required')
         settings={f'{population}-{mode}':('counterfactual-shot-v1',False)
             for population in ('control','grown') for mode in ('unconditional','empty','hybrid')}
+    if shadow:
+        if not combined:raise RuntimeError('shadow trial requires combined settings')
+        settings={f'{population}-{mode}':('counterfactual-shot-v1',False)
+            for population in ('control','grown') for mode in ('empty','hybrid','shadow')}
     shot_seed=0 if replication_seed is None else replication_seed
     for name,(policy,interleave) in settings.items():
         grow=not name.startswith('control-')
@@ -157,4 +165,4 @@ def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_ve
     if history(db.db,'source')[-1][1]!=genesis or heads(db)!=original_heads:
         raise RuntimeError('source population mutated')
     return {'status':'COMPLETED','genesis_sha':genesis,'added':[f'latent-inner-p{port}' for port,_ in admitted],
-        'old_head_rows_unchanged_at_admission':True,'replication_seed':replication_seed,'arms':arms,**({'combined':True} if combined else {})}
+        'old_head_rows_unchanged_at_admission':True,'replication_seed':replication_seed,'arms':arms,**({'combined':True} if combined else {}),**({'shadow':True} if shadow else {})}
