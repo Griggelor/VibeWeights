@@ -225,13 +225,17 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1',shot_recall=False):
+            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1'):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
         It receives only the additive group value. No oracle calls before
         participation is fixed. It cannot provide an ideal member assignment.
         """
+        if peer_credit_policy not in ('legacy-v1','counterfactual-shot-v1'):
+            raise ContractError('social peer credit policy')
+        if peer_credit_policy!='legacy-v1' and self.credit_policy!='isolated-activation-v2':
+            raise ContractError('counterfactual peer credit requires isolated activation credit')
         if proposal_policy not in ('additive-v1',social_proposals.POLICY,social_deference.POLICY,social_conflicts.POLICY):
             raise ContractError('social proposal policy')
         if proposal_policy!= 'additive-v1' and self.credit_policy!='isolated-activation-v2':
@@ -252,6 +256,7 @@ class SocialPopulation:
               'member_budget':member_budget,'invite_budget':invite_budget}
         if proposal_policy!='additive-v1':spec['proposal_policy']=proposal_policy
         if shot_recall:spec['shot_recall']=True
+        if peer_credit_policy!='legacy-v1':spec['peer_credit_policy']=peer_credit_policy
         spec_sha=_hash(spec)
         self.db.execute('BEGIN IMMEDIATE')
         try:
@@ -365,6 +370,14 @@ class SocialPopulation:
                         # Negative edge only for a harmful peer in a normal
                         # coalition, never mere unsuccessful shot co-occurrence.
                         negative=not shot_ids and marginal[peer]<0
+                        # An exploratory co-occurrence is not negative evidence
+                        # by itself. A strictly verified removal counterfactual
+                        # can establish harm even when a shot triggered it.
+                        if (peer_credit_policy=='counterfactual-shot-v1' and shot_ids
+                            and not full['verified'] and without[peer]['verified']
+                            and marginal[peer]<0 and marginal[owner]>0
+                            and not (coordination is not None and coordination['conflicts'])):
+                            negative=True
                         if positive or negative:
                             changes.append(self._update(session,episode,owner,peer,x,1. if positive else -1.,.2))
             receipt={'contract':CONTRACT,'session':session,'episode':episode,'spec_sha256':spec_sha,
@@ -377,6 +390,7 @@ class SocialPopulation:
             if coordination is not None:
                 receipt['proposal_coordination']={**coordination,'evaluated':evaluated}
                 receipt['evaluated_members']=sorted(evaluated)
+            if peer_credit_policy!='legacy-v1':receipt['peer_credit_policy']=peer_credit_policy
             if shot_recall:
                 receipt['shot_recall']={'enabled':True,'roots':shot_ids,
                     'recruited':sorted(exploration_members-set(shot_ids)),
