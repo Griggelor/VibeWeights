@@ -37,7 +37,9 @@ def main():
     parser.add_argument('--seed',type=int,choices=(7,19,41),default=7)
     parser.add_argument('--cold-exposure',action='store_true')
     parser.add_argument('--consolidation',action='store_true')
-    parser.add_argument('--consolidation-control',action='store_true');args=parser.parse_args()
+    parser.add_argument('--consolidation-control',action='store_true')
+    parser.add_argument('--segment-consolidation',action='store_true');args=parser.parse_args()
+    if args.segment_consolidation and not args.consolidation:parser.error('segment consolidation requires consolidation')
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter();seed=args.seed
@@ -136,7 +138,8 @@ def main():
                 report['consolidation']={'status':'NO_ELIGIBLE_REQUEST','eligible_requests':len(requests)}
                 if requests:
                     proof=random.Random(seed+903).choice(requests)
-                    result=stage_consolidation(db,pool,proof,root/'u3',id='u3',plan=[[0,8],[8,16]],seed=seed)
+                    result=stage_consolidation(db,pool,proof,root/'u3',id='u3',plan=[[0,8],[8,16]],seed=seed,
+                        feature_mode='segment-mean-last-v1' if args.segment_consolidation else 'concat-mean-v1')
                     report['consolidation']={'status':result['status'],'eligible_requests':len(requests),'fit':result['report']}
                     if result['manifest'] is not None:
                         report['candidates']['u3']=result['manifest']

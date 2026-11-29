@@ -25,6 +25,15 @@ CONTRACT='blind-fragment-composition-v1'
 MIN_EXPERIENCE=8
 EXPERIENCE_WINDOW=4096
 THRESHOLD=.8
+FEATURE_DEFAULT='concat-mean-v1'
+FEATURE_SEGMENTS='segment-mean-last-v1'
+MAX_FEATURE_WIDTH=65536
+
+def feature_width(pool,count,mode):
+    if mode not in (FEATURE_DEFAULT,FEATURE_SEGMENTS):raise ContractError('blind feature mode')
+    h=pool.store.config.hidden_size*(1 if mode==FEATURE_DEFAULT else 2*count)
+    if not 1<=h<=MAX_FEATURE_WIDTH:raise ContractError('blind feature width')
+    return h
 
 def _plan(store,plan):
     if type(plan) not in (tuple,list) or not 1<=len(plan)<=4:
@@ -41,12 +50,15 @@ def _plan(store,plan):
     if len(used)>16:raise ContractError('blind fragment block budget')
     return result
 
-def _source(pool,plan):
+def _source(pool,plan,mode=FEATURE_DEFAULT):
     store=pool.store
-    return {'store_sha256':_hash(store.manifest),'embedding_sha256':store.manifest['embedding']['sha256'],
+    if mode not in (FEATURE_DEFAULT,FEATURE_SEGMENTS):raise ContractError('blind feature mode')
+    result={'store_sha256':_hash(store.manifest),'embedding_sha256':store.manifest['embedding']['sha256'],
             'blocks':[[v['sha256'] for v in store.manifest['blocks'][a:b]] for a,b in plan],
             'max_tokens':store.max_tokens,'separator':pool.separator,
             'pooling':'token-l2-mean-v1'}
+    if mode!=FEATURE_DEFAULT:result['feature_mode']=mode
+    return result
 
 class BlindNativePool:
     """Shared frozen tensors for same-source reference candidates.
@@ -80,13 +92,24 @@ class BlindNativePool:
                 'cached_spans':[list(k) for k in sorted(self.spans)],'embedding_resident':self.embedding is not None}
 
     @torch.inference_mode()
-    def features(self,plan,payload,count):
+    def features(self,plan,payload,count,mode=FEATURE_DEFAULT):
         if _hash(self.store.manifest)!=self.source_sha:raise ContractError('blind fragment source changed')
         groups=unpack_ports(payload,count)
+        feature_width(self,count,mode)
+        if mode==FEATURE_SEGMENTS:
+            # All segments, same native weights; no input/output assignment.
+            views=[]
+            for g in groups:
+                h=self._encode(plan,list(g))
+                views.extend((pool_latent(h,'token-l2-mean-v1').cpu(),pool_latent(h,'last-l2-v1').cpu()))
+            return torch.cat(views)/math.sqrt(len(views))
         tokens=[]
         for i,g in enumerate(groups):
             if i:tokens.append(self.separator)
             tokens.extend(g)
+        return pool_latent(self._encode(plan,tokens),'token-l2-mean-v1').cpu()
+
+    def _encode(self,plan,tokens):
         if not 1<=len(tokens)<=self.store.max_tokens or any(t>=self.store.config.vocab_size for t in tokens):
             raise ContractError('blind fragment native input')
         if self.embedding is None:
@@ -96,7 +119,7 @@ class BlindNativePool:
             key=(a,b)
             if key not in self.spans:self.spans[key]=self.store.load_span(a,b)
             h=self.spans[key].forward(h)
-        return pool_latent(h,'token-l2-mean-v1').cpu()
+        return h
 
 def _observed(cooperation,session,owner,artifact,episode,raw):
     spec_sha,receipt_raw,sha=raw
@@ -155,11 +178,11 @@ def validate_experience(cooperation,proof):
     except ContractError:raise
     except (ValueError,TypeError,KeyError) as e:raise ContractError('blind fragment experience integrity') from e
 
-def _stage(pool,output,*,id,count,plan,seed,w,b,parents,creation,scale,group_evidence=None):
+def _stage(pool,output,*,id,count,plan,seed,w,b,parents,creation,scale,group_evidence=None,feature_mode=FEATURE_DEFAULT):
     identifier(id)
     if not isinstance(pool,BlindNativePool) or type(count) is not int or not 3<=count<=8 or type(seed) is not int or not 0<=seed<2**63:
         raise ContractError('blind fragment candidate contract')
-    plan=_plan(pool.store,plan);h=pool.store.config.hidden_size
+    plan=_plan(pool.store,plan);h=feature_width(pool,count,feature_mode)
     if (w.shape!=(count,h) or b.shape!=(count,) or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in (w,b))):
         raise ContractError('blind fragment adapter shape')
     output=Path(output).resolve()
@@ -168,7 +191,7 @@ def _stage(pool,output,*,id,count,plan,seed,w,b,parents,creation,scale,group_evi
     stage=Path(tempfile.mkdtemp(prefix='.blind-',dir=output.parent))
     try:
         save_file({'w':w.contiguous(),'b':b.contiguous()},str(stage/'adapter.safetensors'),metadata={'contract':CONTRACT})
-        m={'contract':CONTRACT,'id':id,'source':_source(pool,plan),'plan':plan,'output_width':count,
+        m={'contract':CONTRACT,'id':id,'source':_source(pool,plan,feature_mode),'plan':plan,'output_width':count,
             'seed':seed,'creation':creation,'parents':parents,'mutation_scale':scale,
             'threshold':THRESHOLD,'adapter_sha256':digest(stage/'adapter.safetensors'),
             'status':'EXPERIMENTAL_UNKNOWN_COMPETENCE'}
@@ -178,22 +201,23 @@ def _stage(pool,output,*,id,count,plan,seed,w,b,parents,creation,scale,group_evi
     finally:
         if stage.exists():shutil.rmtree(stage)
 
-def stage_blind(pool,output,*,id,count,plan,seed):
+def stage_blind(pool,output,*,id,count,plan,seed,feature_mode=FEATURE_DEFAULT):
     """Deterministic blind composition with generic seeded readout, no task label."""
     if not isinstance(pool,BlindNativePool) or type(count) is not int or not 3<=count<=8 or type(seed) is not int or not 0<=seed<2**63:
         raise ContractError('blind fragment candidate contract')
     g=torch.Generator().manual_seed(seed)
-    w=torch.randn(count,pool.store.config.hidden_size,generator=g)
+    w=torch.randn(count,feature_width(pool,count,feature_mode),generator=g)
     b=torch.zeros(count)
     return _stage(pool,output,id=id,count=count,plan=plan,seed=seed,w=w,b=b,
-                  parents=[],creation='BLIND_COMPOSITION',scale=None)
+                  parents=[],creation='BLIND_COMPOSITION',scale=None,feature_mode=feature_mode)
 
 class BlindFragmentCore:
     def __init__(self,pool,root,*,evidence_store=None):
         if not isinstance(pool,BlindNativePool):raise ContractError('blind fragment pool')
         root=Path(root);env=json.loads((root/'manifest.json').read_text(encoding='utf-8'));m=env['manifest']
         plan=_plan(pool.store,m['plan']);count=m['output_width']
-        if (_hash(m)!=env['sha256'] or m['contract']!=CONTRACT or m['source']!=_source(pool,plan)
+        mode=m['source'].get('feature_mode',FEATURE_DEFAULT)
+        if (_hash(m)!=env['sha256'] or m['contract']!=CONTRACT or m['source']!=_source(pool,plan,mode)
             or m['threshold']!=THRESHOLD or m['status']!='EXPERIMENTAL_UNKNOWN_COMPETENCE'
             or type(count) is not int or not 3<=count<=8 or type(m['seed']) is not int or not 0<=m['seed']<2**63
             or m['creation'] not in ('BLIND_COMPOSITION','EXPERIENTIAL_MUTATION','EXPERIENTIAL_RECOMBINATION','EXPERIENTIAL_CONSOLIDATION')
@@ -202,11 +226,12 @@ class BlindFragmentCore:
             raise ContractError('blind fragment manifest integrity')
         self.id=identifier(m['id']);self.output_width=count;self.artifact_sha256=env['sha256'];self.m=m;self.pool=pool
         self.evidence_store=evidence_store
+        self.feature_mode=mode;self.feature_width=feature_width(pool,count,mode)
         self.root=root.resolve()
         path=self.root/'adapter.safetensors'
-        if path.stat().st_size>4*8*4096+65536 or digest(path)!=m['adapter_sha256']:
+        if path.stat().st_size>4*count*(self.feature_width+1)+65536 or digest(path)!=m['adapter_sha256']:
             raise ContractError('blind fragment adapter integrity')
-        t=load_file(str(path));h=pool.store.config.hidden_size
+        t=load_file(str(path));h=self.feature_width
         if (set(t)!={'w','b'} or t['w'].shape!=(count,h) or t['b'].shape!=(count,)
             or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in t.values())):
             raise ContractError('blind fragment adapter tensor')
@@ -216,9 +241,9 @@ class BlindFragmentCore:
     def t(self):
         if self._t is None:
             path=self.root/'adapter.safetensors'
-            if not path.is_file() or path.stat().st_size>4*8*4096+65536 or digest(path)!=self.m['adapter_sha256']:
+            if not path.is_file() or path.stat().st_size>4*self.output_width*(self.feature_width+1)+65536 or digest(path)!=self.m['adapter_sha256']:
                 raise ContractError('blind fragment adapter integrity')
-            t=load_file(str(path));h=self.pool.store.config.hidden_size
+            t=load_file(str(path));h=self.feature_width
             if (set(t)!={'w','b'} or t['w'].shape!=(self.output_width,h) or t['b'].shape!=(self.output_width,)
                 or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in t.values())
                 or _hash({k:v.tolist() for k,v in sorted(t.items())})!=self._tensor_sha):
@@ -230,7 +255,8 @@ class BlindFragmentCore:
     def release_adapter(self):
         self._t=None
     def assert_live(self):
-        if (_hash(self.m)!=self.artifact_sha256 or self.m['source']!=_source(self.pool,self.m['plan'])
+        if (_hash(self.m)!=self.artifact_sha256 or self.m['source']!=_source(self.pool,self.m['plan'],self.feature_mode)
+            or self.feature_width!=feature_width(self.pool,self.output_width,self.feature_mode)
             or self.id!=self.m['id'] or self.output_width!=self.m['output_width']
             or _hash({k:v.tolist() for k,v in sorted(self.t.items())})!=self._tensor_sha):
             raise ContractError('blind fragment changed')
@@ -253,7 +279,7 @@ class BlindFragmentCore:
     @torch.inference_mode()
     def contribute(self,payload):
         self.assert_live()
-        h=self.pool.features(self.m['plan'],payload,self.output_width)
+        h=self.pool.features(self.m['plan'],payload,self.output_width,self.feature_mode)
         z=self.t['w']@h+self.t['b']
         if not torch.isfinite(z).all():raise ContractError('blind fragment nonfinite')
         return tuple(float(x>THRESHOLD)-float(x< -THRESHOLD) for x in z.tolist())
@@ -270,7 +296,8 @@ def spawn_variant(cooperation,session,parents,output,*,id,seed):
         or type(seed) is not int or not 0<=seed<2**63):
         raise ContractError('blind fragment variant contract')
     pool=parents[0].pool;count=parents[0].output_width
-    if any(p.pool is not pool or p.output_width!=count for p in parents):
+    mode=parents[0].feature_mode
+    if any(p.pool is not pool or p.output_width!=count or p.feature_mode!=mode for p in parents):
         raise ContractError('blind fragment variant compatibility')
     proofs=[]
     for parent in parents:
@@ -297,4 +324,4 @@ def spawn_variant(cooperation,session,parents,output,*,id,seed):
     w=torch.stack([p.t['w'] for p in parents]).mean(0)+scale*torch.randn(parents[0].t['w'].shape,generator=g)
     b=torch.stack([p.t['b'] for p in parents]).mean(0)+scale*.2*torch.randn(count,generator=g)
     return _stage(pool,output,id=id,count=count,plan=plan,seed=seed,w=w,b=b,parents=proofs,
-        creation='EXPERIENTIAL_MUTATION' if len(parents)==1 else 'EXPERIENTIAL_RECOMBINATION',scale=scale)
+        creation='EXPERIENTIAL_MUTATION' if len(parents)==1 else 'EXPERIENTIAL_RECOMBINATION',scale=scale,feature_mode=mode)

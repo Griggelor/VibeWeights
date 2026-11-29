@@ -114,7 +114,7 @@ def fit_readout(x,y,cal_x,cal_y):
     x=x.to(torch.float64);y=y.to(torch.float64);cal_x=cal_x.to(torch.float64);cal_y=cal_y.to(torch.float64)
     if (x.ndim!=2 or y.ndim!=2 or x.shape[0]!=y.shape[0] or cal_x.ndim!=2 or cal_y.ndim!=2
         or cal_x.shape[1]!=x.shape[1] or cal_y.shape!=(cal_x.shape[0],y.shape[1])
-        or not 12<=len(x)<=28 or len(cal_x)!=CAL_CASES or not 1<=x.shape[1]<=4096 or not 3<=y.shape[1]<=8
+        or not 12<=len(x)<=28 or len(cal_x)!=CAL_CASES or not 1<=x.shape[1]<=65536 or not 3<=y.shape[1]<=8
         or any(not v.isfinite().all() for v in (x,y,cal_x,cal_y))
         or any(not ((v==-1)|(v==0)|(v==1)).all() for v in (y,cal_y))):
         raise ContractError('consolidation fit shape')
@@ -128,16 +128,17 @@ def fit_readout(x,y,cal_x,cal_y):
     return w,b,{'training_cases':len(x),'training_passed':exact(x,y),
         'calibration_cases':len(cal_x),'calibration_passed':exact(cal_x,cal_y)}
 
-def stage_consolidation(cooperation,pool,proof,output,*,id,plan,seed):
+def stage_consolidation(cooperation,pool,proof,output,*,id,plan,seed,feature_mode='concat-mean-v1'):
     from .blind_fragment import _stage,_plan
     validate_group(cooperation,proof);plan=_plan(pool.store,plan);n=proof['output_width']
     def data(rows):
-        return torch.stack([pool.features(plan,r['payload'],n) for r in rows]),torch.tensor([r['target'] for r in rows])
+        return torch.stack([pool.features(plan,r['payload'],n,feature_mode) for r in rows]),torch.tensor([r['target'] for r in rows])
     x,y=data(proof['training']);cx,cy=data(proof['calibration'])
     w,b,report=fit_readout(x,y,cx,cy)
     report.update(requester=proof['requester'],parents=[p['owner'] for p in proof['parents']],proof_sha256=_hash(proof),plan=plan)
+    if feature_mode!='concat-mean-v1':report['feature_mode']=feature_mode
     if report['training_passed']!=report['training_cases'] or report['calibration_passed']!=report['calibration_cases']:
         return {'status':'ABSTAINED_CALIBRATION','report':report,'manifest':None}
     m=_stage(pool,output,id=id,count=n,plan=plan,seed=seed,w=w,b=b,parents=proof['parents'],
-             creation='EXPERIENTIAL_CONSOLIDATION',scale=None,group_evidence=proof)
+             creation='EXPERIENTIAL_CONSOLIDATION',scale=None,group_evidence=proof,feature_mode=feature_mode)
     return {'status':'STAGED_EXPERIMENTAL','report':report,'manifest':m}
