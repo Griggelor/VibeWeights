@@ -228,13 +228,15 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False):
+            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
         It receives only the additive group value. No oracle calls before
         participation is fixed. It cannot provide an ideal member assignment.
         """
+        if type(local_probe_pair) is not bool or (local_probe_pair and local_probe is not True):
+            raise ContractError('social local pair probe policy')
         if type(local_probe) is not bool or (local_probe and (learn is not True or self.credit_policy!='isolated-activation-v2')):
             raise ContractError('social local probe policy')
         if type(empty_shots) is not int or not 0<=empty_shots<=32 or (empty_shots and shots):
@@ -267,6 +269,7 @@ class SocialPopulation:
         if peer_credit_policy!='legacy-v1':spec['peer_credit_policy']=peer_credit_policy
         if empty_shots:spec['empty_shots']=empty_shots
         if local_probe:spec['local_probe']='local-shadow-v1'
+        if local_probe_pair:spec['local_probe_pair']='verified-shadow-pair-v1'
         spec_sha=_hash(spec)
         self.db.execute('BEGIN IMMEDIATE')
         try:
@@ -380,7 +383,7 @@ class SocialPopulation:
                 solo={k:assess(v) for k,v in evaluated.items()}
                 self_credit={k:max(-1.,min(1.,v['utility']-empty['utility'])) for k,v in solo.items()}
                 isolated={'empty':empty,'solo':solo,'credit':self_credit}
-            probe_record=None
+            probe_record=None;pair_record=None
             if local_probe:
                 probe_record={'policy':'local-shadow-v1','revision_limit':LOCAL_PROBE_REVISION_LIMIT,
                     'requests':probe_requests,'owner':probe_owner,'observation':None}
@@ -390,6 +393,26 @@ class SocialPopulation:
                     solo_probe=assess(probe_value)
                     reward=max(-1.,min(1.,solo_probe['utility']-isolated['empty']['utility']))
                     probe_record['observation']={'value':list(probe_value),'solo':solo_probe,'credit':reward}
+            if local_probe_pair:
+                pair_record={'policy':'verified-shadow-pair-v1','peer':None,'compatible':False,
+                    'candidate':None,'assessment':None,'marginal':None,'credited':False}
+                if probe_owner is not None and members:
+                    # A single blind peer choice, never selected by a verifier
+                    # result, competence label, proposal quality or score.
+                    peer=random.Random(_hash(['verified-shadow-pair-v1',seed,session,episode,probe_owner])).choice(sorted(members))
+                    pair_record['peer']=peer
+                    # Conservative disjoint nonzero claims on the numeric ABI;
+                    # do not sum overlapping/duplicate claims as a new group.
+                    compatible=not any(a!=0 and b!=0 for a,b in zip(probe_value,contributions[peer]))
+                    pair_record['compatible']=compatible
+                    if compatible:
+                        candidate=[math.fsum((a,b)) for a,b in zip(probe_value,contributions[peer])]
+                        assessed=assess(candidate)
+                        marginal_pair={probe_owner:assessed['utility']-solo[peer]['utility'],
+                            peer:assessed['utility']-solo_probe['utility']}
+                        pair_record.update(candidate=candidate,assessment=assessed,marginal=marginal_pair,
+                            credited=bool(assessed['verified'] and all(v>0 for v in marginal_pair.values())))
+                probe_record['pair']=pair_record
             changes=[]
             if learn:
                 for k,r in self_credit.items():
@@ -414,6 +437,12 @@ class SocialPopulation:
                             negative=True
                         if positive or negative:
                             changes.append(self._update(session,episode,owner,peer,x,1. if positive else -1.,.2))
+                if pair_record is not None and pair_record['credited']:
+                    peer=pair_record['peer']
+                    # Independently verified alternative from two actual
+                    # contributions; neither becomes a released member here.
+                    changes.append(self._update(session,episode,probe_owner,peer,x,1.,.2))
+                    changes.append(self._update(session,episode,peer,probe_owner,x,1.,.2))
             receipt={'contract':CONTRACT,'session':session,'episode':episode,'spec_sha256':spec_sha,
                      'oracle_id':oracle_id,'impulse':list(z),'payload':list(payload),'scores':scores,
                      'self_activated':initial,'shot_ids':shot_ids,'members':sorted(members),'events':events,
@@ -428,6 +457,8 @@ class SocialPopulation:
                 receipt['local_probe']=probe_record
                 if probe_owner is not None:
                     receipt['core_calls']+=1;receipt['oracle_calls']+=1
+                if pair_record is not None and pair_record['assessment'] is not None:
+                    receipt['oracle_calls']+=1
             if empty_shots:receipt['empty_shots']={'budget':empty_shots,'triggered':empty_trigger,'used':len(shot_ids)}
             if peer_credit_policy!='legacy-v1':receipt['peer_credit_policy']=peer_credit_policy
             if shot_recall:

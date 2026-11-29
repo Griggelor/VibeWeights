@@ -427,3 +427,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev65 candidate — native depth/pooling and shifted readout test
 
 - Base 49a5c6f4c563b95020b673249622fdb1a52c10ae: 16/24-block mean vs last pooling, matched random/embedding controls, original train/admission with fresh clean + format-shifted paired holdouts across relation/geography/arithmetic; unchanged strict gates. [Contract](NATIVE_READOUT_DEPTH.md). CI pending.
+
+### dev66 candidate — independently verified alternative cooperation
+
+- Base af814f0f2b84b474a3248d92584be3b57fd610d1: dev64 isolated shadow practice did not improve later participation; add one independently assessed complementary shadow+actual-peer alternative, positive marginal utility of both and verification required for two invitation updates. No change of actual release, no usage provenance from alternative. Six matched arms across three histories, fresh holdouts. [Contract](VERIFIED_SHADOW_COOPERATION.md). CI pending.
