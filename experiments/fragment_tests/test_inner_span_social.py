@@ -13,16 +13,18 @@ from test_inner_span_task import TokenCore
 from test_qwen3_a0 import snapshot,build
 
 
-def test_inner_span_actual_admission_growth_and_live_guard(snapshot,tmp_path):
+@pytest.mark.parametrize('latent',[False,True])
+def test_inner_span_actual_admission_growth_and_live_guard(snapshot,tmp_path,latent):
     root=tmp_path/'fragments';build(snapshot,root)
     core=InnerSpan(FrozenPrefix(FragmentStore(root),1),2,4)
     db=Cooperation(tmp_path/'usage.sqlite')
     try:
-        p=SocialPopulation(db,[TokenCore(0),TokenCore(1)],width=3,credit_policy='isolated-activation-v2')
+        p=SocialPopulation(db,[TokenCore(0),TokenCore(1)],width=4 if latent else 3,
+            credit_policy='isolated-activation-v2',impulse_source_sha256='1'*64 if latent else None)
         def run(pop,ep,x,label,**kw):
             sign=2*label-1;target=(float(sign),.25*sign)
             def oracle(v):return v==target,max(-1.,1.-sum(abs(a-b) for a,b in zip(v,target))/2)
-            return pop.run('s',ep,[0.,0.,1.],pack_tokens(x,x),oracle,oracle_id='source',**kw)
+            return pop.run('s',ep,[.5,.5,.5,.5] if latent else [0.,0.,1.],pack_tokens(x,x),oracle,oracle_id='source',**kw)
         train=[([7],0),([7,7],0),([9],1),([9,9],1)]
         ids=[]
         for i in range(24):
@@ -41,6 +43,7 @@ def test_inner_span_actual_admission_growth_and_live_guard(snapshot,tmp_path):
         grown=p.extend('s',[c],expected_sha=_hash(p.spec))
         assert before==db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()
         assert validate_usage(db,proof)
+        assert grown.spec.get('impulse_source_sha256')==('1'*64 if latent else None)
         r=run(grown,'neutral',*held[0],learn=False,proposal_policy='exact-alternatives-v1')
         assert r['scores']['inner']==0 and 'inner' not in r['evaluated_members']
         r=run(grown,'all',*held[1],learn=False,all_active=True,proposal_policy='exact-alternatives-v1')
