@@ -459,3 +459,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev72 candidate — independent evolutionary selection
 
 - Connect fragment social runtime to separate verified paired interventions, exposure and coverage metrics, persisted independent selection journal; logical archive and reactivation, no deletion or mutation of historic cores/heads. [Contract](SOCIAL_EVOLUTIONARY_SELECTION.md). CI pending.
+
+### dev73 candidate — unknown-competence fragments and additive experiential recombination
+
+- Explicit experimental population policy, immutable blind span compositions with common all-input/all-output readout, no predefined competence mapping; own actual experience required for additive mutation/recombination. [Contract](BLIND_FRAGMENT_EVOLUTION.md). CI pending.

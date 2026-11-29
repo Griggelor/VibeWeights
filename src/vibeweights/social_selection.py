@@ -129,7 +129,7 @@ def _clone(pop,session,case,episode,intervention,proposal_policy,recall):
         pop.db.backup(copy.db)
         q=SocialPopulation(copy,pop.cores.values(),width=pop.width,credit_policy=pop.credit_policy,
             impulse_source_sha256=pop.impulse_source_sha256,head_policy=pop.head_policy,
-            reference_abi=pop.reference_abi,self_credit_policy=pop.self_credit_policy)
+            reference_abi=pop.reference_abi,self_credit_policy=pop.self_credit_policy,experimental_policy=pop.experimental_policy)
         before=_source(q,session)
         r=q.run(session,episode,case['impulse'],case['payload'],case['oracle'],
             oracle_id=case['oracle_id'],seed=case['seed'],learn=False,recall=recall,
