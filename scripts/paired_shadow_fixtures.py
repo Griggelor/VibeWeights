@@ -1,0 +1,33 @@
+"""dev66: fresh frozen evaluation of verified alternative cooperation."""
+PAIR_INSTRUCTIONS=[
+ ['Classify the appraisal contained in the introductory account.',
+  'Assess whether the first excerpt describes something approvingly.',
+  'Judge the positive or negative attitude expressed in the opening message.',
+  'Read the first writer’s evaluation and return its polarity.',
+  'Determine the emotional assessment of the earlier of the two passages.',
+  'For the initial text, distinguish satisfaction from displeasure.'],
+ ['Classify the utterance function contained in the concluding account.',
+  'Assess whether the second excerpt solicits information.',
+  'Judge whether the closing message is an inquiry rather than an assertion.',
+  'Read the second writer’s utterance and return its question status.',
+  'Determine the interrogative form of the later of the two passages.',
+  'For the final text, distinguish asking from stating.'],
+ ['Classify introductory appraisal and concluding utterance function.',
+  'Assess approval in the first excerpt and whether the second solicits information.',
+  'Judge opening attitude and whether the closing message is an inquiry.',
+  'Return polarity for the first writer’s evaluation and question status for the second writer’s utterance.',
+  'Determine the earlier emotional assessment and later interrogative form.',
+  'Distinguish satisfaction from displeasure initially and asking from stating finally.']]
+PAIR_TEXTS=[
+ [('The basket maker crafted a remarkably elegant hamper.',1),('The basket maker crafted a remarkably ugly hamper.',0),
+  ('Our afternoon at the sculpture garden was a genuine pleasure.',1),('Our afternoon at the sculpture garden was a complete disappointment.',0),
+  ('The piano tuner did superbly careful work.',1),('The piano tuner did appallingly careless work.',0),
+  ('The tour through the salt mine was fascinating.',1),('The tour through the salt mine was unbearably boring.',0),
+  ('The ceramic tea set was exquisitely made.',1),('The ceramic tea set was poorly made and fragile.',0),
+  ('The cabin by the fjord was wonderfully inviting.',1),('The cabin by the fjord was damp and miserable.',0)],
+ [('When will the beekeeper collect the honey?',1),('The beekeeper will collect the honey in autumn.',0),
+  ('Who polished the silver candlestick?',1),('The housekeeper polished the silver candlestick.',0),
+  ('Can we bring the folding table indoors?',1),('We brought the folding table indoors.',0),
+  ('Which bag contains the colored pencils?',1),('The striped bag contains the colored pencils.',0),
+  ('Has the shoemaker repaired the sandals?',1),('The shoemaker repaired the sandals.',0),
+  ('Where is the spare wooden oar?',1),('The spare wooden oar is in the boathouse.',0)]]
