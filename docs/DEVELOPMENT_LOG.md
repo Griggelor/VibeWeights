@@ -403,3 +403,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev59 candidate — retain local learning from empty workspace exploration
 
 - Base 67f08db4454fb50dcba2fab113772249f6336923: four matched arms per 3 independent histories, 96 prior-use adaptation episodes, fresh disjoint holdouts after restart with and without rescue; existing verified causal partner credit and local utility, no runtime changes. [Contract](EMPTY_EXPERIENCE_LEARNING.md). CI pending.
+
+### dev60 candidate — broader controlled competence
+
+- Base 4519ec3c285192e7420aeee82ee96c4d35b22b4e: relational entailment, city-country facts, arithmetic equality; 16/16/16 disjoint cases per domain, paired contrasts, 5 frozen prefix/control arms, strict admission and independent final signal vs random/embedding. No social role assignment. [Contract](BROADER_COMPETENCE.md). CI pending.
