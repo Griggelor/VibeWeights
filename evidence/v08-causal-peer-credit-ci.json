@@ -1,0 +1,469 @@
+{
+  "code_commit": "06bbc74cbae38f83ae2e7f4ff7eb1f12e6db8042",
+  "run_id": 46253588127,
+  "job_id": 141317100271,
+  "artifact_id": 15306444421,
+  "source": "GitHub Actions stdout; full report and SQLite in Actions artifact",
+  "status": "COMPLETED",
+  "elapsed_seconds": 175.818188016,
+  "usage_verified": 25,
+  "usage_by_phase": {
+    "natural": 23,
+    "exploration": 2
+  },
+  "requests": [
+    {
+      "port": 0,
+      "status": "REQUESTED",
+      "selected": "expanded",
+      "plans": [
+        {
+          "name": "recent",
+          "cases": 32,
+          "status": "ELIGIBLE",
+          "calibration": 7
+        },
+        {
+          "name": "expanded",
+          "cases": 41,
+          "status": "ELIGIBLE",
+          "calibration": 8
+        }
+      ]
+    },
+    {
+      "port": 1,
+      "status": "REQUESTED",
+      "selected": "recent",
+      "plans": [
+        {
+          "name": "recent",
+          "cases": 32,
+          "status": "ELIGIBLE",
+          "calibration": 8
+        },
+        {
+          "name": "expanded",
+          "cases": 40,
+          "status": "ELIGIBLE",
+          "calibration": 8
+        }
+      ]
+    }
+  ],
+  "candidates": {
+    "0": {
+      "training": 41,
+      "holdout": 16,
+      "admitted": true,
+      "reloaded_passed": 16
+    },
+    "1": {
+      "training": 32,
+      "holdout": 16,
+      "admitted": true,
+      "reloaded_passed": 16
+    }
+  },
+  "growth": {
+    "status": "COMPLETED",
+    "genesis_sha": "553748b6274fb4c78d1d827caa12380e1ac63a72bde6cc8e2cfb5bd8cbef4ee6",
+    "added": [
+      "latent-inner-p0",
+      "latent-inner-p1"
+    ],
+    "old_head_rows_unchanged_at_admission": true,
+    "arms": {
+      "legacy-block": {
+        "before": {
+          "cases": 24,
+          "passed": 18,
+          "by_goal": {
+            "0": 4,
+            "1": 8,
+            "2": 6
+          },
+          "core_calls": 24,
+          "oracle_calls": 96,
+          "new_contributions": 0,
+          "new_evaluations": 0,
+          "new_by_id": {},
+          "conflicts": 0,
+          "no_activation": 6,
+          "extra_single_port": 0,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "neutral": {
+          "cases": 24,
+          "passed": 18,
+          "by_goal": {
+            "0": 4,
+            "1": 8,
+            "2": 6
+          },
+          "core_calls": 24,
+          "oracle_calls": 96,
+          "new_contributions": 0,
+          "new_evaluations": 0,
+          "new_by_id": {
+            "latent-inner-p0": 0,
+            "latent-inner-p1": 0
+          },
+          "conflicts": 0,
+          "no_activation": 6,
+          "extra_single_port": 0,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "exploration": {
+          "cases": 96,
+          "passed": 52,
+          "by_goal": {
+            "0": 4,
+            "1": 20,
+            "2": 28
+          },
+          "core_calls": 217,
+          "oracle_calls": 568,
+          "new_contributions": 35,
+          "new_evaluations": 54,
+          "new_by_id": {
+            "latent-inner-p0": 15,
+            "latent-inner-p1": 20
+          },
+          "conflicts": 0,
+          "no_activation": 21,
+          "extra_single_port": 40,
+          "positive_peer_updates": 56,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "after": {
+          "cases": 24,
+          "passed": 16,
+          "by_goal": {
+            "0": 2,
+            "1": 6,
+            "2": 8
+          },
+          "core_calls": 46,
+          "oracle_calls": 126,
+          "new_contributions": 10,
+          "new_evaluations": 18,
+          "new_by_id": {
+            "latent-inner-p0": 5,
+            "latent-inner-p1": 5
+          },
+          "conflicts": 0,
+          "no_activation": 4,
+          "extra_single_port": 4,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "revision_sha": "10752913cb15b86e88cbffd71e890712aea3ef9ca160aa4833dda2e2f2130fc5",
+        "restart_verified": true
+      },
+      "causal-block": {
+        "before": {
+          "cases": 24,
+          "passed": 18,
+          "by_goal": {
+            "0": 4,
+            "1": 8,
+            "2": 6
+          },
+          "core_calls": 24,
+          "oracle_calls": 96,
+          "new_contributions": 0,
+          "new_evaluations": 0,
+          "new_by_id": {},
+          "conflicts": 0,
+          "no_activation": 6,
+          "extra_single_port": 0,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "neutral": {
+          "cases": 24,
+          "passed": 18,
+          "by_goal": {
+            "0": 4,
+            "1": 8,
+            "2": 6
+          },
+          "core_calls": 24,
+          "oracle_calls": 96,
+          "new_contributions": 0,
+          "new_evaluations": 0,
+          "new_by_id": {
+            "latent-inner-p0": 0,
+            "latent-inner-p1": 0
+          },
+          "conflicts": 0,
+          "no_activation": 6,
+          "extra_single_port": 0,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "exploration": {
+          "cases": 96,
+          "passed": 52,
+          "by_goal": {
+            "0": 4,
+            "1": 20,
+            "2": 28
+          },
+          "core_calls": 208,
+          "oracle_calls": 558,
+          "new_contributions": 33,
+          "new_evaluations": 48,
+          "new_by_id": {
+            "latent-inner-p0": 14,
+            "latent-inner-p1": 19
+          },
+          "conflicts": 0,
+          "no_activation": 21,
+          "extra_single_port": 40,
+          "positive_peer_updates": 56,
+          "negative_peer_updates": 32,
+          "saved_calls": 0
+        },
+        "after": {
+          "cases": 24,
+          "passed": 18,
+          "by_goal": {
+            "0": 2,
+            "1": 8,
+            "2": 8
+          },
+          "core_calls": 40,
+          "oracle_calls": 118,
+          "new_contributions": 8,
+          "new_evaluations": 12,
+          "new_by_id": {
+            "latent-inner-p0": 3,
+            "latent-inner-p1": 5
+          },
+          "conflicts": 0,
+          "no_activation": 4,
+          "extra_single_port": 2,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "revision_sha": "10752913cb15b86e88cbffd71e890712aea3ef9ca160aa4833dda2e2f2130fc5",
+        "restart_verified": true
+      },
+      "legacy-interleaved": {
+        "before": {
+          "cases": 24,
+          "passed": 18,
+          "by_goal": {
+            "0": 4,
+            "1": 8,
+            "2": 6
+          },
+          "core_calls": 24,
+          "oracle_calls": 96,
+          "new_contributions": 0,
+          "new_evaluations": 0,
+          "new_by_id": {},
+          "conflicts": 0,
+          "no_activation": 6,
+          "extra_single_port": 0,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "neutral": {
+          "cases": 24,
+          "passed": 18,
+          "by_goal": {
+            "0": 4,
+            "1": 8,
+            "2": 6
+          },
+          "core_calls": 24,
+          "oracle_calls": 96,
+          "new_contributions": 0,
+          "new_evaluations": 0,
+          "new_by_id": {
+            "latent-inner-p0": 0,
+            "latent-inner-p1": 0
+          },
+          "conflicts": 0,
+          "no_activation": 6,
+          "extra_single_port": 0,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "exploration": {
+          "cases": 96,
+          "passed": 52,
+          "by_goal": {
+            "0": 4,
+            "1": 20,
+            "2": 28
+          },
+          "core_calls": 217,
+          "oracle_calls": 567,
+          "new_contributions": 35,
+          "new_evaluations": 55,
+          "new_by_id": {
+            "latent-inner-p0": 15,
+            "latent-inner-p1": 20
+          },
+          "conflicts": 0,
+          "no_activation": 22,
+          "extra_single_port": 40,
+          "positive_peer_updates": 56,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "after": {
+          "cases": 24,
+          "passed": 14,
+          "by_goal": {
+            "0": 2,
+            "1": 6,
+            "2": 6
+          },
+          "core_calls": 36,
+          "oracle_calls": 112,
+          "new_contributions": 9,
+          "new_evaluations": 12,
+          "new_by_id": {
+            "latent-inner-p0": 4,
+            "latent-inner-p1": 5
+          },
+          "conflicts": 0,
+          "no_activation": 6,
+          "extra_single_port": 4,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "revision_sha": "10752913cb15b86e88cbffd71e890712aea3ef9ca160aa4833dda2e2f2130fc5",
+        "restart_verified": true
+      },
+      "causal-interleaved": {
+        "before": {
+          "cases": 24,
+          "passed": 18,
+          "by_goal": {
+            "0": 4,
+            "1": 8,
+            "2": 6
+          },
+          "core_calls": 24,
+          "oracle_calls": 96,
+          "new_contributions": 0,
+          "new_evaluations": 0,
+          "new_by_id": {},
+          "conflicts": 0,
+          "no_activation": 6,
+          "extra_single_port": 0,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "neutral": {
+          "cases": 24,
+          "passed": 18,
+          "by_goal": {
+            "0": 4,
+            "1": 8,
+            "2": 6
+          },
+          "core_calls": 24,
+          "oracle_calls": 96,
+          "new_contributions": 0,
+          "new_evaluations": 0,
+          "new_by_id": {
+            "latent-inner-p0": 0,
+            "latent-inner-p1": 0
+          },
+          "conflicts": 0,
+          "no_activation": 6,
+          "extra_single_port": 0,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "exploration": {
+          "cases": 96,
+          "passed": 53,
+          "by_goal": {
+            "0": 5,
+            "1": 20,
+            "2": 28
+          },
+          "core_calls": 207,
+          "oracle_calls": 554,
+          "new_contributions": 33,
+          "new_evaluations": 50,
+          "new_by_id": {
+            "latent-inner-p0": 15,
+            "latent-inner-p1": 18
+          },
+          "conflicts": 0,
+          "no_activation": 23,
+          "extra_single_port": 39,
+          "positive_peer_updates": 56,
+          "negative_peer_updates": 29,
+          "saved_calls": 0
+        },
+        "after": {
+          "cases": 24,
+          "passed": 12,
+          "by_goal": {
+            "0": 0,
+            "1": 8,
+            "2": 4
+          },
+          "core_calls": 26,
+          "oracle_calls": 94,
+          "new_contributions": 7,
+          "new_evaluations": 8,
+          "new_by_id": {
+            "latent-inner-p0": 2,
+            "latent-inner-p1": 5
+          },
+          "conflicts": 0,
+          "no_activation": 10,
+          "extra_single_port": 2,
+          "positive_peer_updates": 0,
+          "negative_peer_updates": 0,
+          "saved_calls": 0
+        },
+        "revision_sha": "10752913cb15b86e88cbffd71e890712aea3ef9ca160aa4833dda2e2f2130fc5",
+        "restart_verified": true
+      }
+    }
+  },
+  "cpu_matrix": {
+    "run_id": 46253588044,
+    "linux_passed_per_job": 286,
+    "linux_seconds": [
+      93.56,
+      51.3
+    ],
+    "linux_jobs": [
+      141317099939,
+      141317100273
+    ],
+    "windows_jobs": [
+      141317100285,
+      141317100306
+    ],
+    "windows_status_at_recording": "in_progress"
+  },
+  "other_workflows": "13 of 14 workflows completed successfully; CPU matrix pending at recording"
+}

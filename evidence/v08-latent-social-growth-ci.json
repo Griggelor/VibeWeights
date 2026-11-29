@@ -1,0 +1,257 @@
+{
+  "code_commit": "b33c31aecbee9154ee38e3434e68280f65691cf4",
+  "run_id": 46252271215,
+  "job_id": 141312959402,
+  "artifact_id": 15306965694,
+  "downloaded_artifact_sha256": "462b3ca6d8dd1b9c27b61d85376629a9ee250192184ec0b384d950e40dbcc1bb",
+  "source": "GitHub Actions stdout plus downloaded artifact report.json and SQLite receipts",
+  "status": "COMPLETED",
+  "elapsed_seconds": 149.978293278,
+  "usage_verified": 25,
+  "usage_by_phase": {
+    "natural": 23,
+    "exploration": 2
+  },
+  "requests": [
+    {
+      "port": 0,
+      "status": "REQUESTED",
+      "selected": "expanded",
+      "plans": [
+        {
+          "name": "recent",
+          "cases": 32,
+          "status": "ELIGIBLE",
+          "calibration": 7
+        },
+        {
+          "name": "expanded",
+          "cases": 41,
+          "status": "ELIGIBLE",
+          "calibration": 8
+        }
+      ]
+    },
+    {
+      "port": 1,
+      "status": "REQUESTED",
+      "selected": "recent",
+      "plans": [
+        {
+          "name": "recent",
+          "cases": 32,
+          "status": "ELIGIBLE",
+          "calibration": 8
+        },
+        {
+          "name": "expanded",
+          "cases": 40,
+          "status": "ELIGIBLE",
+          "calibration": 8
+        }
+      ]
+    }
+  ],
+  "candidates": {
+    "0": {
+      "training": 41,
+      "holdout": 16,
+      "admitted": true,
+      "reloaded_passed": 16
+    },
+    "1": {
+      "training": 32,
+      "holdout": 16,
+      "admitted": true,
+      "reloaded_passed": 16
+    }
+  },
+  "growth": {
+    "status": "COMPLETED",
+    "genesis_sha": "f1432fdba6ee103fe9b6bbc5946e53631d53fa2a2a0e760312d6e4dce7034c80",
+    "revision_sha": "466947b637c364c1b58d91424d1ec64846728b610328a1ad0989910f88018270",
+    "added": [
+      "latent-inner-p0",
+      "latent-inner-p1"
+    ],
+    "old_head_rows_unchanged_at_admission": true,
+    "restart_verified": true,
+    "control": {
+      "before": {
+        "cases": 24,
+        "passed": 10,
+        "by_goal": {
+          "0": 2,
+          "1": 4,
+          "2": 4
+        },
+        "core_calls": 18,
+        "oracle_calls": 84,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "new_by_id": {},
+        "conflicts": 0,
+        "saved_calls": 0
+      },
+      "neutral": {
+        "cases": 24,
+        "passed": 10,
+        "by_goal": {
+          "0": 2,
+          "1": 4,
+          "2": 4
+        },
+        "core_calls": 18,
+        "oracle_calls": 84,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "new_by_id": {},
+        "conflicts": 0,
+        "saved_calls": 0
+      },
+      "exploration": {
+        "cases": 96,
+        "passed": 44,
+        "by_goal": {
+          "0": 3,
+          "1": 13,
+          "2": 28
+        },
+        "core_calls": 204,
+        "oracle_calls": 564,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "new_by_id": {},
+        "conflicts": 0,
+        "saved_calls": 0
+      },
+      "after": {
+        "cases": 24,
+        "passed": 12,
+        "by_goal": {
+          "0": 2,
+          "1": 6,
+          "2": 4
+        },
+        "core_calls": 16,
+        "oracle_calls": 80,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "new_by_id": {},
+        "conflicts": 0,
+        "saved_calls": 0
+      }
+    },
+    "grown": {
+      "before": {
+        "cases": 24,
+        "passed": 10,
+        "by_goal": {
+          "0": 2,
+          "1": 4,
+          "2": 4
+        },
+        "core_calls": 18,
+        "oracle_calls": 84,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "new_by_id": {},
+        "conflicts": 0,
+        "saved_calls": 0
+      },
+      "neutral": {
+        "cases": 24,
+        "passed": 10,
+        "by_goal": {
+          "0": 2,
+          "1": 4,
+          "2": 4
+        },
+        "core_calls": 18,
+        "oracle_calls": 84,
+        "new_contributions": 0,
+        "new_evaluations": 0,
+        "new_by_id": {
+          "latent-inner-p0": 0,
+          "latent-inner-p1": 0
+        },
+        "conflicts": 0,
+        "saved_calls": 0
+      },
+      "exploration": {
+        "cases": 96,
+        "passed": 53,
+        "by_goal": {
+          "0": 4,
+          "1": 20,
+          "2": 29
+        },
+        "core_calls": 218,
+        "oracle_calls": 570,
+        "new_contributions": 34,
+        "new_evaluations": 53,
+        "new_by_id": {
+          "latent-inner-p0": 17,
+          "latent-inner-p1": 17
+        },
+        "conflicts": 0,
+        "saved_calls": 0
+      },
+      "after": {
+        "cases": 24,
+        "passed": 8,
+        "by_goal": {
+          "0": 2,
+          "1": 0,
+          "2": 6
+        },
+        "core_calls": 36,
+        "oracle_calls": 110,
+        "new_contributions": 7,
+        "new_evaluations": 14,
+        "new_by_id": {
+          "latent-inner-p0": 7,
+          "latent-inner-p1": 0
+        },
+        "conflicts": 0,
+        "saved_calls": 0
+      }
+    }
+  },
+  "diagnosis": {
+    "final_form_cases": 8,
+    "extra_sentiment_contribution": 6,
+    "no_activation": 2,
+    "control_form_passed": 6,
+    "exploration_episodes_with_shots": 96,
+    "positive_peer_updates": 58,
+    "negative_peer_updates": 0,
+    "negative_marginal_with_verified_removal": 33,
+    "form_negative_marginal_with_verified_removal": 12,
+    "joint_positive_peer_updates": 58
+  },
+  "cpu_matrix": {
+    "run_id": 46252271101,
+    "passed_per_job": 284,
+    "seconds": [
+      395.2,
+      47.28,
+      53.51,
+      205.95
+    ],
+    "jobs": [
+      141312959139,
+      141312959436,
+      141312959445,
+      141312959451
+    ]
+  },
+  "tiny": {
+    "run_id": 46252271041,
+    "passed_per_job": 35,
+    "job_ids": [
+      141312958939,
+      141312959208
+    ]
+  }
+}

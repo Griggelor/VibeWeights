@@ -127,3 +127,6 @@ Verbindliche Ergänzung: [Knowledge-first Learning und Validierungsvertrag](KNOW
 
 
 Keine allgemeine Sprachintelligenz, keine autonome Expertensynthese, keine Qwen-Inferenz, kein GPU-/Windows-/Remote-CI-Nachweis aus diesem Lauf. Echte SGD-Optimierung in der künstlichen Wissensdomäne. Historische Nachweise unverändert archiviert; `evidence/summary.json` bleibt v0.7-Baseline.
+
+
+**Current research continuation:** see [CURRENT_RESEARCH_STATUS.md](CURRENT_RESEARCH_STATUS.md) for the latest measured results and actual branch/CI state. Historical status above remains preserved.
