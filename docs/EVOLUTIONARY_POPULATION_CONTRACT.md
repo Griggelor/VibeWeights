@@ -1,0 +1,22 @@
+# Evolutionäres Populationswachstum — verbindliche Präzisierung 29.11.2026
+
+Nutzerfrage: Das Prinzip bleibt eine Population unbekannt kompetenter importierter sowie neu komponierter Fragmente, die sich durch Beteiligung, Feedback und Evolution entwickeln und bei fehlendem zusätzlichen Nutzen durch einen **getrennten kennwertbasierten Selektionsalgorithmus** archiviert werden. Ja: dies präzisiert die bestehende Vision v0.5 §8–11, Architektur v0.6 und EMERGENT_SOCIAL_HEADS. Es ist keine neue Zielarchitektur und keine Behauptung, alle Teile seien bereits abgenommen.
+
+## Kreislauf
+
+1. **Variation:** autorisierte vortrainierte Fragmente, zufällige/strukturorientierte Schnitte, neue Kombinationen, Konstruktionen oder trainierte Varianten. Vor Teilnahme keine verbindliche fachliche Zuordnung. Gemeinsame kompatible numerische/latente Schnittstelle und unveränderliche Herkunft; strukturelle Ausführbarkeit bedeutet nicht semantische Eignung. Technische Aufnahme in ausdrücklich experimentelle Umgebung ist von fachlicher Produktivfreigabe getrennt.
+2. **Bewährung:** globale Wahrnehmung, lokale neutrale lernfähige Köpfe, freiwillige Teilnahme, Einladung, Enthaltung, begrenzte Cold-/Diversity-/Random-Shots. Keine zentrale Auswahl nach Kompetenznamen oder Idealgruppe. Neue Kandidaten brauchen faire reale Erprobung. Unabhängige Prüfung entscheidet über die konkrete Ergebnisfreigabe; ungeprüfte Beiträge und Experimente sind keine produktiven Antworten.
+3. **Entwicklung:** aus eigenem nachweisbarem marginalem Nutzen, isoliertem Effekt, Kooperationshistorie, unabhängigem sachlichem Feedback und getrennt erfasster Nutzerzufriedenheit lernen. Feedback ist nicht pauschale Gruppenbelohnung oder Wahrheit. Neue Köpfe und neue Gewichtsversionen additiv, kein Überschreiben des Elternexperten. Neu zusammengesetzte Fragmente können unbekannte oder mehrfache Kompetenzen erwerben. Negative Ergebnisse, Stagnation und Enthaltung sind echte Evidenz.
+4. **Konsolidierung:** gute wiederkehrende Kooperationen, Verfahren und Gewichtskombinationen können neue Summenexperten ergeben. Alle Eltern erhalten; neue Variante muss sich unabhängig und im realen Populationseinsatz gegen bisherige Kompetenz/Kosten bewähren. Keine automatische Ablösung durch Konsolidierung.
+5. **Selektion:** langfristig separat messen: tatsächliche Gelegenheiten, Erprobung, Nutzung, verifizierter kausaler Grenznutzen, Fehler, Vielfalt, seltene/einzigartige Kompetenz, Kosten und Abhängigkeiten. Geringe Nutzung allein genügt nicht. Vergleich mit/ohne Variante bei identischer Ausgangslage und unabhängiger Abdeckung; ausreichende Exposition, keine nachgewiesenen Kompetenzverluste, Abhängigkeiten geklärt. Schwellen experimentell und revisionsgebunden, kein globaler Kompetenzrouter.
+6. **Residency:** ACTIVE und LOW_ACTIVE_IMPORTANT bleiben im VRAM, ARCHIVED auf SSD. Archivierung ist reversibel und erhält Gewichte, Eltern, Köpfe, Tests und Provenienz; keine evolutionäre Löschung. Reaktivierung durch neue unabhängige Nutzenevidenz und Ressourcenprüfung. QUARANTINED bleibt getrennte Integritäts-/Sicherheitsmaßnahme. Keine zusätzliche RAM-Residency-Stufe.
+
+## Ist-Stand und Prüfpunkte
+
+- dev69: tatsächliche Erwerbsnachweise (12 Adapterinstanzen aus 414 verifizierten Kooperationen), aber keine Populationsleistungssteigerung. Feste Ausgabeports sind Referenzvertrag, nicht endgültige Kompetenzzuordnung.
+- dev71: verbesserte eigene Aktivierung im Referenzaufbau; Partner-Recall kann noch stören.
+- dev72: Kandidat für getrennte, tatsächlich ausgeführte paarweise Selektionsbewertung und logischen Archivzustand des sozialen Fragmentpfads. Physische Residency der neueren Fragmentobjekte noch offen.
+- dev73: Kandidat für echte fachlich unbekannte native Fragmente mit generischem Output, technische experimentelle Aufnahme und erfahrungsgebundene additive Mutation/Rekombination; integrierter Realversuch noch offen.
+- Keine automatische Produktionsfreigabe aus Experimenten, keine Ziel-1-Abnahme, kein universelles semantisches ABI und keine nachgewiesene GPU-Residency/Strix-Halo-Abnahme.
+
+**Priorität:** Den vollständigen evolutionären Zyklus mit belastbaren unabhängigen Ergebnissen schließen, statt ausschließlich die Leistung vorab definierter Aufgabenports zu optimieren. Die bestehenden fünf übergeordneten Entwicklungsziele und strengen unabhängigen Abnahmen bleiben erhalten.

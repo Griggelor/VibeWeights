@@ -1,0 +1,5402 @@
+{
+  "code_commit": "2642ef8456bd60c777e6ddb985d3e1f31384f54d",
+  "reconciled_commit": "3bc1186c69e021468e5667dc0d6065e4037d0e3f",
+  "source": "GitHub Actions stdout",
+  "original": {
+    "run_id": 46277950685,
+    "job_id": 141393378387,
+    "artifact_id": 15316749748,
+    "status": "COMPLETED",
+    "parents": {
+      "sent": {
+        "admitted": true,
+        "admission": 16
+      },
+      "form": {
+        "admitted": true,
+        "admission": 16
+      },
+      "relation": {
+        "admitted": true,
+        "admission": 16,
+        "clean": 16,
+        "shift": 16
+      }
+    },
+    "arms": {
+      "mean16": {
+        "7": {
+          "training": {
+            "cases": 900,
+            "passed": 429,
+            "core_calls": 1449,
+            "oracle_calls": 4650,
+            "relation_positive_contributions": 252,
+            "no_initial": 356,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 27,
+              "core_calls": 94,
+              "oracle_calls": 300,
+              "relation_positive_contributions": 23,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 22,
+              "core_calls": 60,
+              "oracle_calls": 232,
+              "relation_positive_contributions": 18,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 6,
+                  "oracle_calls": 28,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 29,
+              "core_calls": 113,
+              "oracle_calls": 338,
+              "relation_positive_contributions": 23,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 9,
+                  "oracle_calls": 34,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "19": {
+          "training": {
+            "cases": 900,
+            "passed": 383,
+            "core_calls": 1408,
+            "oracle_calls": 4565,
+            "relation_positive_contributions": 240,
+            "no_initial": 355,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 27,
+              "core_calls": 100,
+              "oracle_calls": 312,
+              "relation_positive_contributions": 23,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 23,
+              "core_calls": 64,
+              "oracle_calls": 240,
+              "relation_positive_contributions": 16,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 3,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 14,
+                  "oracle_calls": 44,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 31,
+              "core_calls": 115,
+              "oracle_calls": 342,
+              "relation_positive_contributions": 23,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 9,
+                  "oracle_calls": 34,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "41": {
+          "training": {
+            "cases": 900,
+            "passed": 421,
+            "core_calls": 1460,
+            "oracle_calls": 4671,
+            "relation_positive_contributions": 247,
+            "no_initial": 314,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 30,
+              "core_calls": 96,
+              "oracle_calls": 304,
+              "relation_positive_contributions": 23,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 3,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 23,
+              "core_calls": 64,
+              "oracle_calls": 240,
+              "relation_positive_contributions": 18,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 32,
+              "core_calls": 111,
+              "oracle_calls": 334,
+              "relation_positive_contributions": 23,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 9,
+                  "oracle_calls": 34,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 3,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        }
+      },
+      "last16": {
+        "7": {
+          "training": {
+            "cases": 900,
+            "passed": 326,
+            "core_calls": 1439,
+            "oracle_calls": 4631,
+            "relation_positive_contributions": 192,
+            "no_initial": 494,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 27,
+              "core_calls": 94,
+              "oracle_calls": 300,
+              "relation_positive_contributions": 21,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 14,
+              "core_calls": 52,
+              "oracle_calls": 216,
+              "relation_positive_contributions": 8,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 29,
+              "core_calls": 110,
+              "oracle_calls": 332,
+              "relation_positive_contributions": 21,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "19": {
+          "training": {
+            "cases": 900,
+            "passed": 267,
+            "core_calls": 1371,
+            "oracle_calls": 4500,
+            "relation_positive_contributions": 157,
+            "no_initial": 513,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 21,
+              "core_calls": 102,
+              "oracle_calls": 316,
+              "relation_positive_contributions": 15,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 17,
+              "core_calls": 60,
+              "oracle_calls": 232,
+              "relation_positive_contributions": 10,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 14,
+                  "oracle_calls": 44,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 26,
+              "core_calls": 118,
+              "oracle_calls": 348,
+              "relation_positive_contributions": 15,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "41": {
+          "training": {
+            "cases": 900,
+            "passed": 307,
+            "core_calls": 1384,
+            "oracle_calls": 4533,
+            "relation_positive_contributions": 165,
+            "no_initial": 481,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 19,
+              "core_calls": 108,
+              "oracle_calls": 328,
+              "relation_positive_contributions": 11,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 4,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 20,
+              "core_calls": 56,
+              "oracle_calls": 224,
+              "relation_positive_contributions": 10,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 14,
+                  "oracle_calls": 44,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 21,
+              "core_calls": 123,
+              "oracle_calls": 358,
+              "relation_positive_contributions": 11,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 3,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 3,
+                  "core_calls": 9,
+                  "oracle_calls": 34,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 4,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        }
+      },
+      "mean16-directional": {
+        "7": {
+          "training": {
+            "cases": 900,
+            "passed": 554,
+            "core_calls": 1627,
+            "oracle_calls": 4988,
+            "relation_positive_contributions": 313,
+            "no_initial": 133,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 38,
+              "core_calls": 110,
+              "oracle_calls": 332,
+              "relation_positive_contributions": 23,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 44,
+              "core_calls": 98,
+              "oracle_calls": 308,
+              "relation_positive_contributions": 22,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 1,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 5,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 38,
+              "core_calls": 110,
+              "oracle_calls": 332,
+              "relation_positive_contributions": 23,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "19": {
+          "training": {
+            "cases": 900,
+            "passed": 515,
+            "core_calls": 1615,
+            "oracle_calls": 4964,
+            "relation_positive_contributions": 302,
+            "no_initial": 141,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 36,
+              "core_calls": 110,
+              "oracle_calls": 332,
+              "relation_positive_contributions": 23,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 6,
+                  "oracle_calls": 28,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 42,
+              "core_calls": 92,
+              "oracle_calls": 296,
+              "relation_positive_contributions": 22,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 6,
+                  "oracle_calls": 28,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 1,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 5,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 38,
+              "core_calls": 112,
+              "oracle_calls": 336,
+              "relation_positive_contributions": 23,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "41": {
+          "training": {
+            "cases": 900,
+            "passed": 556,
+            "core_calls": 1655,
+            "oracle_calls": 5046,
+            "relation_positive_contributions": 326,
+            "no_initial": 114,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 38,
+              "core_calls": 112,
+              "oracle_calls": 336,
+              "relation_positive_contributions": 23,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 48,
+              "core_calls": 100,
+              "oracle_calls": 312,
+              "relation_positive_contributions": 26,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 3,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 3,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 38,
+              "core_calls": 112,
+              "oracle_calls": 336,
+              "relation_positive_contributions": 23,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        }
+      },
+      "last16-directional": {
+        "7": {
+          "training": {
+            "cases": 900,
+            "passed": 451,
+            "core_calls": 1559,
+            "oracle_calls": 4858,
+            "relation_positive_contributions": 245,
+            "no_initial": 219,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 32,
+              "core_calls": 106,
+              "oracle_calls": 324,
+              "relation_positive_contributions": 19,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 5,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 33,
+              "core_calls": 92,
+              "oracle_calls": 296,
+              "relation_positive_contributions": 17,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 1,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 14,
+                  "oracle_calls": 44,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 32,
+              "core_calls": 106,
+              "oracle_calls": 324,
+              "relation_positive_contributions": 19,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 5,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "19": {
+          "training": {
+            "cases": 900,
+            "passed": 420,
+            "core_calls": 1593,
+            "oracle_calls": 4920,
+            "relation_positive_contributions": 244,
+            "no_initial": 242,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 33,
+              "core_calls": 110,
+              "oracle_calls": 332,
+              "relation_positive_contributions": 21,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 32,
+              "core_calls": 98,
+              "oracle_calls": 308,
+              "relation_positive_contributions": 17,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 1,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 14,
+                  "oracle_calls": 44,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 34,
+              "core_calls": 112,
+              "oracle_calls": 336,
+              "relation_positive_contributions": 21,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "41": {
+          "training": {
+            "cases": 900,
+            "passed": 470,
+            "core_calls": 1637,
+            "oracle_calls": 5021,
+            "relation_positive_contributions": 258,
+            "no_initial": 190,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 31,
+              "core_calls": 118,
+              "oracle_calls": 348,
+              "relation_positive_contributions": 15,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 37,
+              "core_calls": 94,
+              "oracle_calls": 300,
+              "relation_positive_contributions": 18,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 4,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 31,
+              "core_calls": 118,
+              "oracle_calls": 348,
+              "relation_positive_contributions": 15,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        }
+      }
+    },
+    "scope": "host-defined three-port numeric reference, no autonomous competence mapping",
+    "elapsed_seconds": 351.23826859400003,
+    "aggregate": {
+      "mean16": {
+        "natural": {
+          "passed": 84,
+          "cases": 168,
+          "core_calls": 290,
+          "oracle_calls": 916,
+          "relation_positive_contributions": 69,
+          "no_initial": 38
+        },
+        "no-recall": {
+          "passed": 68,
+          "cases": 168,
+          "core_calls": 188,
+          "oracle_calls": 712,
+          "relation_positive_contributions": 52,
+          "no_initial": 38
+        },
+        "empty-rescue": {
+          "passed": 92,
+          "cases": 168,
+          "core_calls": 339,
+          "oracle_calls": 1014,
+          "relation_positive_contributions": 69,
+          "no_initial": 38
+        }
+      },
+      "last16": {
+        "natural": {
+          "passed": 67,
+          "cases": 168,
+          "core_calls": 304,
+          "oracle_calls": 944,
+          "relation_positive_contributions": 47,
+          "no_initial": 40
+        },
+        "no-recall": {
+          "passed": 51,
+          "cases": 168,
+          "core_calls": 168,
+          "oracle_calls": 672,
+          "relation_positive_contributions": 28,
+          "no_initial": 40
+        },
+        "empty-rescue": {
+          "passed": 76,
+          "cases": 168,
+          "core_calls": 351,
+          "oracle_calls": 1038,
+          "relation_positive_contributions": 47,
+          "no_initial": 40
+        }
+      },
+      "mean16-directional": {
+        "natural": {
+          "passed": 112,
+          "cases": 168,
+          "core_calls": 332,
+          "oracle_calls": 1000,
+          "relation_positive_contributions": 69,
+          "no_initial": 2
+        },
+        "no-recall": {
+          "passed": 134,
+          "cases": 168,
+          "core_calls": 290,
+          "oracle_calls": 916,
+          "relation_positive_contributions": 70,
+          "no_initial": 2
+        },
+        "empty-rescue": {
+          "passed": 114,
+          "cases": 168,
+          "core_calls": 334,
+          "oracle_calls": 1004,
+          "relation_positive_contributions": 69,
+          "no_initial": 2
+        }
+      },
+      "last16-directional": {
+        "natural": {
+          "passed": 96,
+          "cases": 168,
+          "core_calls": 334,
+          "oracle_calls": 1004,
+          "relation_positive_contributions": 55,
+          "no_initial": 2
+        },
+        "no-recall": {
+          "passed": 102,
+          "cases": 168,
+          "core_calls": 284,
+          "oracle_calls": 904,
+          "relation_positive_contributions": 52,
+          "no_initial": 2
+        },
+        "empty-rescue": {
+          "passed": 97,
+          "cases": 168,
+          "core_calls": 336,
+          "oracle_calls": 1008,
+          "relation_positive_contributions": 55,
+          "no_initial": 2
+        }
+      }
+    }
+  },
+  "rerun": {
+    "run_id": 46298880991,
+    "job_id": 141458981667,
+    "artifact_id": 15325018051,
+    "status": "COMPLETED",
+    "parents": {
+      "sent": {
+        "admitted": true,
+        "admission": 16
+      },
+      "form": {
+        "admitted": true,
+        "admission": 16
+      },
+      "relation": {
+        "admitted": true,
+        "admission": 16,
+        "clean": 16,
+        "shift": 16
+      }
+    },
+    "arms": {
+      "mean16": {
+        "7": {
+          "training": {
+            "cases": 900,
+            "passed": 429,
+            "core_calls": 1449,
+            "oracle_calls": 4650,
+            "relation_positive_contributions": 252,
+            "no_initial": 356,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 27,
+              "core_calls": 94,
+              "oracle_calls": 300,
+              "relation_positive_contributions": 23,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 22,
+              "core_calls": 60,
+              "oracle_calls": 232,
+              "relation_positive_contributions": 18,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 6,
+                  "oracle_calls": 28,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 29,
+              "core_calls": 113,
+              "oracle_calls": 338,
+              "relation_positive_contributions": 23,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 9,
+                  "oracle_calls": 34,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "19": {
+          "training": {
+            "cases": 900,
+            "passed": 383,
+            "core_calls": 1423,
+            "oracle_calls": 4594,
+            "relation_positive_contributions": 246,
+            "no_initial": 360,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 27,
+              "core_calls": 94,
+              "oracle_calls": 300,
+              "relation_positive_contributions": 23,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 21,
+              "core_calls": 60,
+              "oracle_calls": 232,
+              "relation_positive_contributions": 16,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 6,
+                  "oracle_calls": 28,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 14,
+                  "oracle_calls": 44,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 31,
+              "core_calls": 113,
+              "oracle_calls": 338,
+              "relation_positive_contributions": 23,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 9,
+                  "oracle_calls": 34,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "41": {
+          "training": {
+            "cases": 900,
+            "passed": 421,
+            "core_calls": 1459,
+            "oracle_calls": 4670,
+            "relation_positive_contributions": 247,
+            "no_initial": 314,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 30,
+              "core_calls": 96,
+              "oracle_calls": 304,
+              "relation_positive_contributions": 23,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 3,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 23,
+              "core_calls": 64,
+              "oracle_calls": 240,
+              "relation_positive_contributions": 18,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 4,
+                  "oracle_calls": 24,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 32,
+              "core_calls": 111,
+              "oracle_calls": 334,
+              "relation_positive_contributions": 23,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 9,
+                  "oracle_calls": 34,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 4
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 3,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        }
+      },
+      "last16": {
+        "7": {
+          "training": {
+            "cases": 900,
+            "passed": 326,
+            "core_calls": 1439,
+            "oracle_calls": 4631,
+            "relation_positive_contributions": 192,
+            "no_initial": 494,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 27,
+              "core_calls": 94,
+              "oracle_calls": 300,
+              "relation_positive_contributions": 21,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 14,
+              "core_calls": 52,
+              "oracle_calls": 216,
+              "relation_positive_contributions": 8,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 29,
+              "core_calls": 110,
+              "oracle_calls": 332,
+              "relation_positive_contributions": 21,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "19": {
+          "training": {
+            "cases": 900,
+            "passed": 256,
+            "core_calls": 1352,
+            "oracle_calls": 4463,
+            "relation_positive_contributions": 154,
+            "no_initial": 511,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 22,
+              "core_calls": 98,
+              "oracle_calls": 308,
+              "relation_positive_contributions": 16,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 1,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 17,
+              "core_calls": 54,
+              "oracle_calls": 220,
+              "relation_positive_contributions": 10,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 0,
+                  "oracle_calls": 16,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 14,
+                  "oracle_calls": 44,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 27,
+              "core_calls": 114,
+              "oracle_calls": 340,
+              "relation_positive_contributions": 16,
+              "no_initial": 14,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 8
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 1,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "41": {
+          "training": {
+            "cases": 900,
+            "passed": 307,
+            "core_calls": 1383,
+            "oracle_calls": 4532,
+            "relation_positive_contributions": 165,
+            "no_initial": 481,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 19,
+              "core_calls": 108,
+              "oracle_calls": 328,
+              "relation_positive_contributions": 11,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 4,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 20,
+              "core_calls": 56,
+              "oracle_calls": 224,
+              "relation_positive_contributions": 10,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 2,
+                  "oracle_calls": 20,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 14,
+                  "oracle_calls": 44,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 21,
+              "core_calls": 123,
+              "oracle_calls": 358,
+              "relation_positive_contributions": 11,
+              "no_initial": 12,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 3,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 3,
+                  "core_calls": 9,
+                  "oracle_calls": 34,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 6
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 4,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        }
+      },
+      "mean16-directional": {
+        "7": {
+          "training": {
+            "cases": 900,
+            "passed": 554,
+            "core_calls": 1627,
+            "oracle_calls": 4988,
+            "relation_positive_contributions": 313,
+            "no_initial": 133,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 38,
+              "core_calls": 110,
+              "oracle_calls": 332,
+              "relation_positive_contributions": 23,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 44,
+              "core_calls": 98,
+              "oracle_calls": 308,
+              "relation_positive_contributions": 22,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 1,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 5,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 38,
+              "core_calls": 110,
+              "oracle_calls": 332,
+              "relation_positive_contributions": 23,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "19": {
+          "training": {
+            "cases": 900,
+            "passed": 515,
+            "core_calls": 1615,
+            "oracle_calls": 4964,
+            "relation_positive_contributions": 302,
+            "no_initial": 141,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 36,
+              "core_calls": 110,
+              "oracle_calls": 332,
+              "relation_positive_contributions": 23,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 6,
+                  "oracle_calls": 28,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 42,
+              "core_calls": 92,
+              "oracle_calls": 296,
+              "relation_positive_contributions": 22,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 6,
+                  "oracle_calls": 28,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 1,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 5,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 38,
+              "core_calls": 112,
+              "oracle_calls": 336,
+              "relation_positive_contributions": 23,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "41": {
+          "training": {
+            "cases": 900,
+            "passed": 556,
+            "core_calls": 1655,
+            "oracle_calls": 5046,
+            "relation_positive_contributions": 326,
+            "no_initial": 114,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 38,
+              "core_calls": 112,
+              "oracle_calls": 336,
+              "relation_positive_contributions": 23,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 48,
+              "core_calls": 100,
+              "oracle_calls": 312,
+              "relation_positive_contributions": 26,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 3,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 3,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 38,
+              "core_calls": 112,
+              "oracle_calls": 336,
+              "relation_positive_contributions": 23,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        }
+      },
+      "last16-directional": {
+        "7": {
+          "training": {
+            "cases": 900,
+            "passed": 451,
+            "core_calls": 1559,
+            "oracle_calls": 4858,
+            "relation_positive_contributions": 245,
+            "no_initial": 219,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 32,
+              "core_calls": 106,
+              "oracle_calls": 324,
+              "relation_positive_contributions": 19,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 5,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 33,
+              "core_calls": 92,
+              "oracle_calls": 296,
+              "relation_positive_contributions": 17,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 1,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 14,
+                  "oracle_calls": 44,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 32,
+              "core_calls": 106,
+              "oracle_calls": 324,
+              "relation_positive_contributions": 19,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 5,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "19": {
+          "training": {
+            "cases": 900,
+            "passed": 420,
+            "core_calls": 1593,
+            "oracle_calls": 4920,
+            "relation_positive_contributions": 244,
+            "no_initial": 242,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 33,
+              "core_calls": 110,
+              "oracle_calls": 332,
+              "relation_positive_contributions": 21,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 32,
+              "core_calls": 98,
+              "oracle_calls": 308,
+              "relation_positive_contributions": 17,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 1,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 1,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 2,
+                  "core_calls": 14,
+                  "oracle_calls": 44,
+                  "relation_positive_contributions": 2,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 34,
+              "core_calls": 112,
+              "oracle_calls": 336,
+              "relation_positive_contributions": 21,
+              "no_initial": 2,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 5,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 2
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        },
+        "41": {
+          "training": {
+            "cases": 900,
+            "passed": 470,
+            "core_calls": 1637,
+            "oracle_calls": 5021,
+            "relation_positive_contributions": 258,
+            "no_initial": 190,
+            "actual_forwards": 48
+          },
+          "held": {
+            "natural": {
+              "cases": 56,
+              "passed": 31,
+              "core_calls": 118,
+              "oracle_calls": 348,
+              "relation_positive_contributions": 15,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            },
+            "no-recall": {
+              "cases": 56,
+              "passed": 37,
+              "core_calls": 94,
+              "oracle_calls": 300,
+              "relation_positive_contributions": 18,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 16,
+                  "oracle_calls": 48,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 18,
+                  "oracle_calls": 52,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 12,
+                  "oracle_calls": 40,
+                  "relation_positive_contributions": 4,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 6,
+                  "core_calls": 22,
+                  "oracle_calls": 60,
+                  "relation_positive_contributions": 6,
+                  "no_initial": 0
+                }
+              }
+            },
+            "empty-rescue": {
+              "cases": 56,
+              "passed": 31,
+              "core_calls": 118,
+              "oracle_calls": 348,
+              "relation_positive_contributions": 15,
+              "no_initial": 0,
+              "by_goal": {
+                "0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 10,
+                  "oracle_calls": 36,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "2": {
+                  "cases": 8,
+                  "passed": 8,
+                  "core_calls": 8,
+                  "oracle_calls": 32,
+                  "relation_positive_contributions": 8,
+                  "no_initial": 0
+                },
+                "3": {
+                  "cases": 8,
+                  "passed": 4,
+                  "core_calls": 20,
+                  "oracle_calls": 56,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 0,
+                  "no_initial": 0
+                },
+                "6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "core_calls": 24,
+                  "oracle_calls": 64,
+                  "relation_positive_contributions": 7,
+                  "no_initial": 0
+                }
+              }
+            }
+          },
+          "restart_verified": true,
+          "evaluation_actual_forwards": 24
+        }
+      }
+    },
+    "scope": "host-defined three-port numeric reference, no autonomous competence mapping",
+    "elapsed_seconds": 216.75645051400002,
+    "aggregate": {
+      "mean16": {
+        "natural": {
+          "passed": 84,
+          "cases": 168,
+          "core_calls": 284,
+          "oracle_calls": 904,
+          "relation_positive_contributions": 69,
+          "no_initial": 40
+        },
+        "no-recall": {
+          "passed": 66,
+          "cases": 168,
+          "core_calls": 184,
+          "oracle_calls": 704,
+          "relation_positive_contributions": 52,
+          "no_initial": 40
+        },
+        "empty-rescue": {
+          "passed": 92,
+          "cases": 168,
+          "core_calls": 337,
+          "oracle_calls": 1010,
+          "relation_positive_contributions": 69,
+          "no_initial": 40
+        }
+      },
+      "last16": {
+        "natural": {
+          "passed": 68,
+          "cases": 168,
+          "core_calls": 300,
+          "oracle_calls": 936,
+          "relation_positive_contributions": 48,
+          "no_initial": 40
+        },
+        "no-recall": {
+          "passed": 51,
+          "cases": 168,
+          "core_calls": 162,
+          "oracle_calls": 660,
+          "relation_positive_contributions": 28,
+          "no_initial": 40
+        },
+        "empty-rescue": {
+          "passed": 77,
+          "cases": 168,
+          "core_calls": 347,
+          "oracle_calls": 1030,
+          "relation_positive_contributions": 48,
+          "no_initial": 40
+        }
+      },
+      "mean16-directional": {
+        "natural": {
+          "passed": 112,
+          "cases": 168,
+          "core_calls": 332,
+          "oracle_calls": 1000,
+          "relation_positive_contributions": 69,
+          "no_initial": 2
+        },
+        "no-recall": {
+          "passed": 134,
+          "cases": 168,
+          "core_calls": 290,
+          "oracle_calls": 916,
+          "relation_positive_contributions": 70,
+          "no_initial": 2
+        },
+        "empty-rescue": {
+          "passed": 114,
+          "cases": 168,
+          "core_calls": 334,
+          "oracle_calls": 1004,
+          "relation_positive_contributions": 69,
+          "no_initial": 2
+        }
+      },
+      "last16-directional": {
+        "natural": {
+          "passed": 96,
+          "cases": 168,
+          "core_calls": 334,
+          "oracle_calls": 1004,
+          "relation_positive_contributions": 55,
+          "no_initial": 2
+        },
+        "no-recall": {
+          "passed": 102,
+          "cases": 168,
+          "core_calls": 284,
+          "oracle_calls": 904,
+          "relation_positive_contributions": 52,
+          "no_initial": 2
+        },
+        "empty-rescue": {
+          "passed": 97,
+          "cases": 168,
+          "core_calls": 336,
+          "oracle_calls": 1008,
+          "relation_positive_contributions": 55,
+          "no_initial": 2
+        }
+      }
+    }
+  },
+  "final_ci": {
+    "all_workflows_success": 17,
+    "merged_commit": "daf9580fd0b2f4d7a3d5fffcdaf42a9b537c8de4"
+  },
+  "limitation": "Matched within each run. Minor magnitude-baseline variation across runs; directional result reproduced exactly. Same held tasks repeated across three histories, not independent samples. No automatic policy promotion."
+}

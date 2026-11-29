@@ -50,3 +50,7 @@ Vergleich: Bootstrap allein; Bootstrap + Environment; Environment ohne Bootstrap
 ## Ergänzung vom 28.11.2026 — strukturelle Assimilation
 
 Ziel 3 umfasst neben Behavioral und Weight-Space Assimilation nun ausdrücklich [Multi-Scale Fragment Assimilation](FRAGMENT_ASSIMILATION.md) als Forschungsweg. Unterschiedlich große vortrainierte Fragmente, lokale Wahrnehmungsköpfe, latente Adapter, freie Gruppen, additive Konsolidierung und unabhängige Selektion. Der neue Vertrag präzisiert die Abnahmekriterien, keine bereits implementierte Fragmentarchitektur.
+
+## Ergänzung 29.11.2026 — evolutionäres Populationswachstum
+
+Nutzerpräzisierung: unbekannt kompetente importierte und neu komponierte Fragmente entwickeln sich durch Beteiligung, individuelle Rückmeldung, neue Varianten und Konsolidierung. Selektion ist ein eigenständiger kennwertbasierter Prozess, keine fachliche Laufzeitsteuerung. Archive auf SSD bleiben reaktivierbar, keine evolutionäre Löschung. Der [verbindliche Umsetzungsvertrag](EVOLUTIONARY_POPULATION_CONTRACT.md) konkretisiert den Lebenszyklus und die getrennten technischen, experimentellen und produktiven Freigaben; aktuelle Implementierungsstände siehe CURRENT_RESEARCH_STATUS.md.
