@@ -477,3 +477,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev75 final verification and dev76 continuation
 
 - dev75 merged: all18 workflows green, six real jobs, cold exposure217→376 evaluations,11→22 verified positives,616→667 learning successes of864; final98→91 of168, control111. No archive transitions; keep opt-in. dev76 local verified group consolidation candidate PR59, CI pending.
+
+### dev76–77 final verification; dev78–79 continuation
+
+- dev76/77 merged: all4+19 workflows green,320/321 CPU tests x4 respectively. Actual three fits28/28 training, calibration1/4,1/4,2/4, all abstain; final94/168 both arms vs115 control. No real substitution. dev78 generic segment-preserving feature representation PR61; dev79 independent native workload evidence PR62, CI pending.

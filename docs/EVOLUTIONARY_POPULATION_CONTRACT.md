@@ -30,3 +30,7 @@ Nutzerfrage: Das Prinzip bleibt eine Population unbekannt kompetenter importiert
 ## Verifizierte Fortsetzung dev75–76
 
 - dev75: sechs reale Vergleichsläufe, baseline/cold217/376 tatsächliche Erprobungen,11/22 verifizierte positive Beiträge;616/667 von864 Lernaufgaben,98/91 von168 final (Kontrolle111). Keine Archivierungsentscheidung; kein Retentionsgewinn. Opt-in bleibt. dev76 ergänzt den getrennten lokalen Konsolidierungsweg aus wiederkehrenden verifizierten Ergebnisvektoren, unabhängiger Kalibrierung und additiver Erprobung. Keine Produktionsfreigabe. [PR59](https://github.com/Griggelor/VibeWeights/pull/59).
+
+## Verifizierte Fortsetzung dev76–79
+
+- dev76/77: alle 23 Workflows erfolgreich, 321 Regressionstests je Plattformkonfiguration im dev77-Stand. Reale Konsolidierung dreier Gruppen aus verifizierten Ergebnissen: Training28/28 je Kandidat, Kalibrierung1/4,1/4,2/4. Alle abgelehnt; kein neuer Experte, kein realer Ersetzungsnachweis. Technische Substitutions- und Verlustschutztests erfolgreich. dev78 erprobt optional getrennte native Eingabesegmentmerkmale ohne fachliche Zuordnung. dev79 ergänzt vergleichbare logische Rechenarbeitskennwerte, nicht bloß Aufrufzahlen. Beide Kandidaten, CI ausstehend; keine Produktions- oder Hardwareabnahme.
