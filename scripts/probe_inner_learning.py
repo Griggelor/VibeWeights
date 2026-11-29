@@ -18,6 +18,7 @@ from latent_growth_trial import growth_trial, GROWTH_INSTRUCTIONS, GROWTH_TEXTS
 from latent_peer_credit_trial import credit_trial, CREDIT_INSTRUCTIONS, CREDIT_TEXTS
 from peer_credit_replication_fixtures import REPLICATION_INSTRUCTIONS, REPLICATION_TEXTS
 from combined_growth_fixtures import COMBINED_INSTRUCTIONS, COMBINED_TEXTS
+from generation_usage_fixtures import GEN2_ADMISSION, GEN2_INSTRUCTIONS, GEN2_FINAL
 from probe_latent_global_impulse import INSTRUCTIONS,HELD_INSTRUCTIONS,DEPTH_HELD_INSTRUCTIONS,REPLAY_HELD_INSTRUCTIONS,HELD_SENT as LATENT_OLD_SENT,HELD_FORM as LATENT_OLD_FORM,DEPTH_HELD_SENT,DEPTH_HELD_FORM,REPLAY_HELD_SENT,REPLAY_HELD_FORM
 from probe_social_credit import NEW_SENT,NEW_FORM
 from probe_usage_adapter import HOLDOUT as USAGE_HOLDOUT
@@ -80,14 +81,15 @@ def main():
     p.add_argument('--peer-credit-growth',action='store_true')
     p.add_argument('--replicate-peer-credit',action='store_true')
     p.add_argument('--combined-growth',action='store_true')
+    p.add_argument('--multigeneration',action='store_true')
     p.add_argument('--history-seed',type=int,choices=(7,19,41),default=7)
     args=p.parse_args()
-    if sum((args.peer_credit_growth,args.latent_growth,args.replicate_peer_credit,args.combined_growth))>1:p.error('separate growth experiments')
-    if args.history_seed!=7 and not (args.replicate_peer_credit or args.combined_growth):p.error('history seed requires replication')
-    growth_enabled=args.latent_growth or args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth
+    if sum((args.peer_credit_growth,args.latent_growth,args.replicate_peer_credit,args.combined_growth,args.multigeneration))>1:p.error('separate growth experiments')
+    if args.history_seed!=7 and not (args.replicate_peer_credit or args.combined_growth or args.multigeneration):p.error('history seed requires replication')
+    growth_enabled=args.latent_growth or args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth or args.multigeneration
     if growth_enabled and not args.latent_history:p.error('latent growth requires latent history')
-    growth_texts=COMBINED_TEXTS if args.combined_growth else REPLICATION_TEXTS if args.replicate_peer_credit else CREDIT_TEXTS if args.peer_credit_growth else GROWTH_TEXTS
-    growth_instructions=COMBINED_INSTRUCTIONS if args.combined_growth else REPLICATION_INSTRUCTIONS if args.replicate_peer_credit else CREDIT_INSTRUCTIONS if args.peer_credit_growth else GROWTH_INSTRUCTIONS
+    growth_texts=GEN2_FINAL if args.multigeneration else COMBINED_TEXTS if args.combined_growth else REPLICATION_TEXTS if args.replicate_peer_credit else CREDIT_TEXTS if args.peer_credit_growth else GROWTH_TEXTS
+    growth_instructions=GEN2_INSTRUCTIONS if args.multigeneration else COMBINED_INSTRUCTIONS if args.combined_growth else REPLICATION_INSTRUCTIONS if args.replicate_peer_credit else CREDIT_INSTRUCTIONS if args.peer_credit_growth else GROWTH_INSTRUCTIONS
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter()
@@ -110,21 +112,37 @@ def main():
     if growth_enabled:
         previous=[[LATENT_OLD_SENT,DEPTH_HELD_SENT,REPLAY_HELD_SENT],
                   [LATENT_OLD_FORM,DEPTH_HELD_FORM,REPLAY_HELD_FORM]]
-        if args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth:
+        if args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth or args.multigeneration:
             from probe_latent_rank import FINAL_TEXTS as RANK_TEXTS
             previous[0]+=[GROWTH_TEXTS[0],RANK_TEXTS[0]]
             previous[1]+=[GROWTH_TEXTS[1],RANK_TEXTS[1]]
-        if args.replicate_peer_credit or args.combined_growth:
+        if args.replicate_peer_credit or args.combined_growth or args.multigeneration:
             from probe_nonlinear_heads import FINAL_TEXTS as NONLINEAR_TEXTS
             for i in range(2):previous[i]+=[CREDIT_TEXTS[i],NONLINEAR_TEXTS[i]]
-        if args.combined_growth:
+        if args.combined_growth or args.multigeneration:
             from probe_empty_workspace import FINAL_TEXTS as EMPTY_TEXTS
             from probe_empty_learning import FINAL_TEXTS as LEARN_TEXTS
             from probe_readout_robustness import ORDINARY,DIVERSE,CLEAN,CHALLENGE
             for i in range(2):previous[i]+=[REPLICATION_TEXTS[i],EMPTY_TEXTS[i],LEARN_TEXTS[i],ORDINARY[i],DIVERSE[i],CLEAN[i],CHALLENGE[i]]
+        if args.multigeneration:
+            for i in range(2):previous[i]+=[COMBINED_TEXTS[i],GEN2_ADMISSION[i]]
         for i in range(2):
             prior=older[i]+final_texts[i]+[row for group in previous[i] for row in group]
             if {x for x,_ in growth_held[i]}&{x for x,_ in cases(prior)}:raise RuntimeError('latent growth holdout overlap')
+    if args.multigeneration:
+        from probe_readout_robustness import ORDINARY,DIVERSE,CLEAN,CHALLENGE
+        from probe_empty_learning import FINAL_TEXTS as LEARN_TEXTS
+        experience=[cases(ORDINARY[i]+DIVERSE[i]+CLEAN[i]+CHALLENGE[i]+LEARN_TEXTS[i]) for i in range(2)]
+        second_admission=[cases(v) for v in GEN2_ADMISSION]
+        for i in range(2):
+            t,a=cases(ARMS[i][3]),cases(ARMS[i][4])
+            seen={x for x,_ in t+a+final[i]+cases(older[i])}
+            for group in (experience[i],second_admission[i],growth_held[i]):
+                tokens={x for x,_ in group}
+                if len(tokens)!=len(group) or tokens&seen:raise RuntimeError('generation fixture overlap')
+                seen.update(tokens)
+            if {x for x,_ in second_admission[i]}&{x for x,_ in cases([row for group in previous[i][:-1] for row in group])}:
+                raise RuntimeError('generation second admission overlaps previous fixture')
     cores=[];parents={};trainsets=[]
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
         t,a=cases(train_text),cases(admission_text);trainsets.append(t)
@@ -215,16 +233,18 @@ def main():
                     tokens=lambda text:tuple(tokenizer.encode(text,add_special_tokens=False))
                     old={tokens(t) for g in INSTRUCTIONS+HELD_INSTRUCTIONS+DEPTH_HELD_INSTRUCTIONS+REPLAY_HELD_INSTRUCTIONS for t in g}
                     old.update(tokens(t) for t in LATENT_USAGE_INSTRUCTIONS)
-                    if args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth:
+                    if args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth or args.multigeneration:
                         from probe_latent_rank import FINAL_INSTRUCTIONS as RANK_INSTRUCTIONS, EXTRA_TRAIN
                         old.update(tokens(t) for g in GROWTH_INSTRUCTIONS+RANK_INSTRUCTIONS+EXTRA_TRAIN for t in g)
-                    if args.replicate_peer_credit or args.combined_growth:
+                    if args.replicate_peer_credit or args.combined_growth or args.multigeneration:
                         from probe_nonlinear_heads import FINAL_INSTRUCTIONS as NONLINEAR_INSTRUCTIONS
                         old.update(tokens(t) for g in CREDIT_INSTRUCTIONS+NONLINEAR_INSTRUCTIONS for t in g)
-                    if args.combined_growth:
+                    if args.combined_growth or args.multigeneration:
                         from probe_empty_workspace import FINAL_INSTRUCTIONS as EMPTY_INSTRUCTIONS
                         from probe_empty_learning import FINAL_INSTRUCTIONS as LEARN_INSTRUCTIONS
                         old.update(tokens(t) for g in REPLICATION_INSTRUCTIONS+EMPTY_INSTRUCTIONS+LEARN_INSTRUCTIONS for t in g)
+                    if args.multigeneration:
+                        old.update(tokens(t) for g in COMBINED_INSTRUCTIONS for t in g)
                     held_tokens=[[tokens(t) for t in group] for group in growth_instructions]
                     flat=[v for group in held_tokens for v in group]
                     if len(set(flat))!=len(flat) or old&set(flat):raise RuntimeError('growth instruction overlap')
@@ -232,6 +252,10 @@ def main():
                     explore_vectors=[[impulse.encode(tokens(t)) for t in g] for g in INSTRUCTIONS]
                     trial=credit_trial if args.peer_credit_growth or args.replicate_peer_credit or args.combined_growth else growth_trial
                     options={'replication_seed':args.history_seed,'combined':True} if args.combined_growth else {'replication_seed':args.history_seed} if args.replicate_peer_credit else {}
+                    if args.multigeneration:
+                        from multigeneration_trial import multigeneration_trial
+                        trial=multigeneration_trial
+                        options={'experience':experience,'second_admission':second_admission,'history_seed':args.history_seed}
                     report['growth']=trial(db,root,cores,core,admitted,impulse.sha256,
                         held_vectors,explore_vectors,growth_held,usage,oracle_id=oracle_id,**options)
                 else:report['growth']={'status':'NO_ADMITTED_CANDIDATE'}
@@ -253,7 +277,18 @@ def main():
         growth=report.get('growth',{'status':'NOT_RUN'})
         def compact(value):
             return {k:compact(v) for k,v in value.items() if k!='rows'} if isinstance(value,dict) else value
-        summary['growth']=compact(growth)
+        if args.multigeneration:
+            summary['growth']={k:compact(v) for k,v in growth.items() if k not in ('experience','second_requests','second_candidates')}
+            summary['growth']['experience_summary']={phase:{'cases':sum(r['phase']==phase for r in growth.get('experience',[])),
+                'verified':sum(r['phase']==phase and r['verified'] for r in growth.get('experience',[])),
+                'verified_first_generation':sum(r['phase']==phase and r['verified'] and bool(r['helpful_first_generation']) for r in growth.get('experience',[]))} for phase in ('natural','hybrid')}
+            summary['growth']['second_requests']=[{'port':q['port'],'status':q['status'],'selected':q['selected'],
+                'coverage':q['coverage'],'plans':[{'name':v['name'],'cases':v['full_cases'],'status':v['status'],
+                    'calibration':v.get('calibration',{}).get('passed')} for v in q['plans']]} for q in growth.get('second_requests',[])]
+            summary['growth']['second_candidates']={k:{'training':v['manifest']['report']['training']['passed'],
+                'holdout':v['manifest']['report']['holdout']['passed'],'admitted':v['manifest']['report']['admitted'],
+                'reloaded_passed':v['reloaded_passed']} for k,v in growth.get('second_candidates',{}).items()}
+        else:summary['growth']=compact(growth)
     print(json.dumps(summary,indent=2));return 0
 
 

@@ -411,3 +411,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev61 candidate — combined causal credit, growth and bounded exploration
 
 - Base 4743131c816a6511aac6a6324ac3ea4c4c2fd16c: 3 independent receipt-derived histories, 6 matched unchanged/grown x unconditional/empty/hybrid exploration arms, all causal credit; fresh balanced 36 cases and18 instruction forms, post-restart no-shots/rescue; strict admission and provenance preserved. [Contract](COMBINED_GROWTH_EXPLORATION.md). CI pending.
+
+### dev62 candidate — actual generation-derived evidence
+
+- Base 1cd72f91cc93997e2227399574a538ade3058e01: generation-bound local requests require verified positive contribution by a new identity, exact proof rechecked, old defaults unchanged. Three real histories, first-generation growth then isolated additional verified usage, strict second-generation admission and matched control only if admitted. [Contract](GENERATION_DERIVED_LEARNING.md). CI pending.

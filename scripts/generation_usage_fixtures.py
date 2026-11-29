@@ -1,0 +1,40 @@
+"""dev62 independent second-generation admission and social holdout fixtures."""
+GEN2_ADMISSION=[
+ [('The brass quartet performed superbly.',1),('The brass quartet performed dreadfully.',0),
+  ('The upholstery fabric was wonderfully durable.',1),('The upholstery fabric tore after a day.',0),
+  ('The riverside inn was exceptionally inviting.',1),('The riverside inn was utterly repellent.',0),
+  ('The volunteer arranged everything with admirable care.',1),('The volunteer arranged everything with shocking negligence.',0),
+  ('The chair maker produced a masterpiece.',1),('The chair maker produced a flimsy eyesore.',0),
+  ('The sculpture exhibition filled me with joy.',1),('The sculpture exhibition left me profoundly disappointed.',0),
+  ('The instrument repair exceeded all expectations.',1),('The instrument repair made the problem worse.',0),
+  ('Our afternoon at the orchard was lovely.',1),('Our afternoon at the orchard was miserable.',0)],
+ [('When does the stained glass workshop open?',1),('The stained glass workshop opens on Monday.',0),
+  ('Did the grocer deliver the pears?',1),('The grocer delivered the pears.',0),
+  ('Who refilled the garden fountain?',1),('The groundskeeper refilled the garden fountain.',0),
+  ('Can we take the smaller canoe?',1),('We took the smaller canoe.',0),
+  ('Which closet contains the raincoats?',1),('The hall closet contains the raincoats.',0),
+  ('Has the engraver finished the inscription?',1),('The engraver finished the inscription.',0),
+  ('Where is the folded picnic blanket?',1),('The folded picnic blanket is in the cupboard.',0),
+  ('Will the orchestra rehearse this evening?',1),('The orchestra will rehearse this evening.',0)]]
+GEN2_INSTRUCTIONS=[
+ ['Judge the favorable or unfavorable outlook expressed in the introductory account.',
+  'Classify the appraisal in the passage supplied first, without examining its grammatical form.',
+  'Determine the evaluative stance of the author of the opening narrative.',
+  'Report whether the initial message conveys satisfaction with the experience.'],
+ ['Judge whether the concluding speaker is asking for information.',
+  'Classify the grammatical form of the passage supplied last, without examining its emotional tone.',
+  'Determine the inquiry status of the closing narrative.',
+  'Report whether the final message is a request for an answer.'],
+ ['Judge the outlook of the introductory account and whether the concluding speaker asks for information.',
+  'Classify appraisal in the first passage and grammatical form in the last.',
+  'Determine the evaluative stance of the opening author and the inquiry status of the closing narrative.',
+  'Report whether the initial message conveys satisfaction and the final one requests an answer.']]
+GEN2_FINAL=[
+ [('The stonemason crafted a remarkably beautiful fireplace.',1),('The stonemason constructed a crooked and ugly fireplace.',0),
+  ('The evening cello concert was wonderfully moving.',1),('The evening cello concert was tediously awful.',0),
+  ('The family excursion to the moor was delightful.',1),('The family excursion to the moor was deeply unpleasant.',0),
+  ('The receptionist greeted us with genuine warmth.',1),('The receptionist greeted us with open hostility.',0)],
+ [('When does the community choir meet?',1),('The community choir meets on Thursdays.',0),
+  ('Who put the linen napkins on the table?',1),('The assistant put the linen napkins on the table.',0),
+  ('Can we use the green garden cart?',1),('We used the green garden cart.',0),
+  ('Which container holds the blue ribbons?',1),('The narrow container holds the blue ribbons.',0)]]
