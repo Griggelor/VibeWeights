@@ -18,6 +18,7 @@ from . import social_proposals
 from . import social_deference
 from . import social_conflicts
 from . import social_head_replay
+from . import social_quadratic
 
 CONTRACT='social-episodes-v1'
 SELF_THRESHOLD=.35
@@ -84,7 +85,7 @@ class SocialFragmentCore:
 
 
 class SocialPopulation:
-    """Local linear utility heads + learned per-peer invitation heads.
+    """Local utility heads + learned per-peer invitation heads.
 
     All see the same unit-bounded numeric impulse. Selection by local scores,
     no central ranking. Additive group execution is a restricted test ABI.
@@ -97,8 +98,9 @@ class SocialPopulation:
         if impulse_source_sha256 is not None and (type(impulse_source_sha256) is not str or not re.fullmatch('[0-9a-f]{64}',impulse_source_sha256)):
             raise ContractError('social impulse source identity')
         self.impulse_source_sha256=impulse_source_sha256
-        if head_policy not in ('online-sgd-v1',social_head_replay.POLICY):raise ContractError('social head policy')
+        if head_policy not in ('online-sgd-v1',social_head_replay.POLICY,social_quadratic.POLICY):raise ContractError('social head policy')
         self.head_policy=head_policy
+        self.head_width=social_quadratic.feature_width(width) if head_policy==social_quadratic.POLICY else width
         self._cooperation=cooperation;self.db=cooperation.db;self.width=width;self.credit_policy=credit_policy
         cores=tuple(cores)
         if not 1<=len(cores)<=32:raise ContractError('social population bounds')
@@ -194,10 +196,10 @@ class SocialPopulation:
 
     def _head(self,session,owner,peer):
         row=self.db.execute('SELECT revision,episode,previous,weights,sha FROM social_heads_v1 WHERE session=? AND owner=? AND peer=? ORDER BY revision DESC LIMIT 1',(session,owner,peer)).fetchone()
-        if row is None:return torch.zeros(self.width,dtype=torch.float32),0,''
+        if row is None:return torch.zeros(self.head_width,dtype=torch.float32),0,''
         rev,episode,previous,raw,sha=row
         v=json.loads(raw)
-        if _hash([session,owner,peer,rev,episode,previous,v])!=sha or len(v)!=self.width:
+        if _hash([session,owner,peer,rev,episode,previous,v])!=sha or len(v)!=self.head_width:
             raise ContractError('social head integrity')
         if rev>1:
             prior=self.db.execute('SELECT sha FROM social_heads_v1 WHERE session=? AND owner=? AND peer=? AND revision=?',(session,owner,peer,rev-1)).fetchone()
@@ -245,6 +247,7 @@ class SocialPopulation:
         if len(z)!=self.width:raise ContractError('social impulse width')
         x=torch.tensor(z,dtype=torch.float32)
         if not 0<float(x.norm())<=1.000001:raise ContractError('social unit impulse')
+        if self.head_policy==social_quadratic.POLICY:x=social_quadratic.features(x)
         if (type(shots) is not int or not 0<=shots<=32 or type(seed) is not int or not 0<=seed<2**63 or
             type(member_budget) is not int or not 1<=member_budget<=32 or type(invite_budget) is not int or not 0<=invite_budget<=1024 or
             any(type(v) is not bool for v in (learn,recall,all_active,shot_recall)) or not callable(oracle)):
