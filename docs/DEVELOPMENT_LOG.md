@@ -431,3 +431,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev66 candidate — independently verified alternative cooperation
 
 - Base af814f0f2b84b474a3248d92584be3b57fd610d1: dev64 isolated shadow practice did not improve later participation; add one independently assessed complementary shadow+actual-peer alternative, positive marginal utility of both and verification required for two invitation updates. No change of actual release, no usage provenance from alternative. Six matched arms across three histories, fresh holdouts. [Contract](VERIFIED_SHADOW_COOPERATION.md). CI pending.
+
+### dev67 candidate — three-domain reference population
+
+- Generalized bounded native-token port transport, explicit ABI not social labels. Revalidate relation dev65 gates plus existing two parents. Three real competencies, seven mixtures, shared unlabeled PCA vs onehot/constant controls, 900 episodes per seed and frozen fresh assessment. [Contract](THREE_DOMAIN_POPULATION.md). CI pending.
