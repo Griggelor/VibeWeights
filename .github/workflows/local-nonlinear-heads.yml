@@ -1,0 +1,47 @@
+name: Real Qwen3 local nonlinear social heads
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_nonlinear_heads.py'
+      - 'src/vibeweights/social_quadratic.py'
+      - 'src/vibeweights/social_learning.py'
+      - 'src/vibeweights/social_revisions.py'
+      - 'tests/test_social_quadratic_v08.py'
+      - '.github/workflows/local-nonlinear-heads.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONUTF8: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]"
+          python -m pip check
+      - name: Matched linear and quadratic head experiment
+        run: python scripts/probe_nonlinear_heads.py --download-pinned-qwen3 --output nonlinear-heads
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-nonlinear-heads-evidence
+          path: |
+            nonlinear-heads/report.json
+            nonlinear-heads/*.sqlite
+            nonlinear-heads/*/manifest.json
+            nonlinear-heads/impulse/*.safetensors
+            nonlinear-heads/sent/*.safetensors
+            nonlinear-heads/form/*.safetensors
+          if-no-files-found: warn

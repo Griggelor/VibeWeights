@@ -21,7 +21,7 @@ def _decode(raw,sha):
         if (_hash(s)!=sha or s['contract']!='social-episodes-v1'
             or set(s)-{'contract','width','output_width','cores','credit_policy','impulse_source_sha256','head_policy'}
             or ('impulse_source_sha256' in s and (type(s['impulse_source_sha256']) is not str or not re.fullmatch('[0-9a-f]{64}',s['impulse_source_sha256'])))
-            or s.get('head_policy','online-sgd-v1') not in ('online-sgd-v1','local-ridge-replay-v2')
+            or s.get('head_policy','online-sgd-v1') not in ('online-sgd-v1','local-ridge-replay-v2','quadratic-online-sgd-v1')
             or s.get('credit_policy','leave-one-out-v1') not in ('leave-one-out-v1','isolated-activation-v2')
             or any(type(s[k]) is not int or not 1<=s[k]<=64 for k in ('width','output_width'))
             or type(s['cores']) is not dict or not 1<=len(s['cores'])<=32
