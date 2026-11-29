@@ -1,3 +1,7 @@
 # dev49 candidate — native perception depth and token pooling
 
 After dev48 latent45/72 vs one-hot66/72, compare three frozen native perception configurations: original four-block prefix token-L2 mean, sixteen-block prefix token-L2 mean, sixteen-block prefix last-token L2. Same 24 unlabeled training instructions and same rank16 PCA + fixed constant, width17, separate source-bound manifests. No labels or routing targets in PCA. Local self/peer heads and oracle unchanged, same task draws and shots, 600 episodes × three seeds per arm. One-hot and constant controls. New 12 instruction phrasings and eight paired task inputs per goal, disjoint from dev48 inputs and initial readout training/admission. All arms on same evaluation data, recall ablation. No tuning on new data. Perception costs differ (not included in core-call count); no efficiency or general reasoning claim. Real same-source structured output reference. Results pending.
+
+## Actual result
+
+CI46247445997 job141297677894, code1d0109c767a3d38332df6b2d0fee86e1c1b4b640. Fresh shared 24 cases per seed ×3: one-hot72/72, shallow30/72, deep mean40/72, deep last32/72, constant0/72. Joint shallow6/24, deep mean18/24, deep last10/24; all zero without recall. Deep mean no recall22/72, shallow28/72, deep last22/72. CPU94.269s combined. No efficiency claim. [Evidence](../evidence/v08-latent-perception-depth-ci.json). dev51 selects deep mean for joint usage history after observing this result, with fresh task admission data.

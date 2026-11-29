@@ -352,3 +352,8 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev50 – bounded local head experience replay
 
 - be7e2aeb290647ffff5b2424c430bcb94624e384: optional local ridge replay on last32 own reward/impulse observations, exact prior head revision and episode receipt checks, no extra oracle or core calls, unchanged online SGD default. Matched real 5 arms (one-hot, latent SGD/ridge, constant SGD/ridge), same shallow perception and new 12 instructions/24 tasks per seed. Two tests, CI pending. [Contract](LOCAL_HEAD_REPLAY.md).
+
+### dev49 measured and dev51 latent usage evidence
+
+- dev49 real CI46247445997 job141297677894: onehot72/72, shallow30/72, deep mean40/72, deep last32/72, constant0/72; joint6/18/10 out of24 for latent variants, zero without recall. 94.269s CPU. [Evidence](../evidence/v08-latent-perception-depth-ci.json).
+- dev51 940c43a46f7011ad9285d2fcce319cbab9bd8632: source-bound latent joint release proof, no hardcoded goal coordinate, legacy unchanged; local scanner and inner learner integrated. Real deep mean seed7, 600 social episodes, 32 natural and32 exploratory usage attempts, two fresh16 final sets, strict gate; tiny evidence test. [Contract](LATENT_USAGE_EVIDENCE.md). Results pending.
