@@ -447,3 +447,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev68–69 final verification
 
 - dev68 diagnostic fix verified; 21 workflows green, merged PR51. dev69 414 verified use receipts, 12 admitted adapters, 86/168 vs90/168 natural after growth, 98/168 both rescue; all3 workflows green, merged PR52. No generalized growth gain. Next dev70 shared native perception and dev71 isolated directional activation feedback.
+
+### dev70 candidate — three-domain native perception comparison
+
+- Four matched shared native projections with depth/pooling varied; fresh instruction/task holdouts, fixed social learning, diagnostic onehot/constant controls. [Contract](THREE_DOMAIN_PERCEPTION.md). CI pending.
