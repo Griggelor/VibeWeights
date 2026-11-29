@@ -1,0 +1,328 @@
+{
+  "code_commit": "2c23766f47259467aa0a22e5630e5155755e1482",
+  "run_id": 46268584498,
+  "job_id": 141364096842,
+  "artifact_id": 15313990347,
+  "source": "GitHub Actions stdout",
+  "status": "COMPLETED",
+  "elapsed_seconds": 329.415276414,
+  "strict_pretrained_signals": [
+    {
+      "domain": "relation",
+      "arm": "pretrained-16-last"
+    }
+  ],
+  "arms": {
+    "relation": {
+      "pretrained-16-mean": {
+        "training": 16,
+        "admission": 16,
+        "admitted": true,
+        "clean": 16,
+        "shift": 8,
+        "reload_verified": true,
+        "clean_min_margin": 0.015791893005371094,
+        "shift_min_margin": -1.702111840248108
+      },
+      "pretrained-16-last": {
+        "training": 16,
+        "admission": 16,
+        "admitted": true,
+        "clean": 16,
+        "shift": 16,
+        "reload_verified": true,
+        "clean_min_margin": 0.8009945750236511,
+        "shift_min_margin": 0.006163783371448517
+      },
+      "random-16-mean": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.08804717659950256,
+        "shift_min_margin": -0.18443423509597778
+      },
+      "random-16-last": {
+        "training": 16,
+        "admission": 9,
+        "admitted": false,
+        "clean": 7,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.32375243306159973,
+        "shift_min_margin": -0.5847055912017822
+      },
+      "pretrained-24-mean": {
+        "training": 16,
+        "admission": 11,
+        "admitted": false,
+        "clean": 10,
+        "shift": 9,
+        "reload_verified": false,
+        "clean_min_margin": -0.4596538543701172,
+        "shift_min_margin": -0.5698390007019043
+      },
+      "pretrained-24-last": {
+        "training": 16,
+        "admission": 12,
+        "admitted": false,
+        "clean": 14,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -1.6869964599609375,
+        "shift_min_margin": -5.3328633308410645
+      },
+      "random-24-mean": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.07893610000610352,
+        "shift_min_margin": -0.20631279051303864
+      },
+      "random-24-last": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.3494603931903839,
+        "shift_min_margin": -0.7279564142227173
+      },
+      "embedding-mean": {
+        "training": 11,
+        "admission": 8,
+        "admitted": false,
+        "clean": 9,
+        "shift": 9,
+        "reload_verified": false,
+        "clean_min_margin": -0.2032400369644165,
+        "shift_min_margin": -0.21872127056121826
+      },
+      "embedding-last": {
+        "training": 8,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": 0,
+        "shift_min_margin": 0
+      }
+    },
+    "geography": {
+      "pretrained-16-mean": {
+        "training": 16,
+        "admission": 15,
+        "admitted": false,
+        "clean": 12,
+        "shift": 12,
+        "reload_verified": false,
+        "clean_min_margin": -0.5479282140731812,
+        "shift_min_margin": -1.609044075012207
+      },
+      "pretrained-16-last": {
+        "training": 16,
+        "admission": 16,
+        "admitted": true,
+        "clean": 14,
+        "shift": 14,
+        "reload_verified": true,
+        "clean_min_margin": -2.7288625240325928,
+        "shift_min_margin": -1.1805195808410645
+      },
+      "random-16-mean": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.2388707399368286,
+        "shift_min_margin": -0.14809906482696533
+      },
+      "random-16-last": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 7,
+        "reload_verified": false,
+        "clean_min_margin": -0.8944939374923706,
+        "shift_min_margin": -0.23689375817775726
+      },
+      "pretrained-24-mean": {
+        "training": 16,
+        "admission": 12,
+        "admitted": false,
+        "clean": 9,
+        "shift": 10,
+        "reload_verified": false,
+        "clean_min_margin": -2.356074810028076,
+        "shift_min_margin": -2.7662227153778076
+      },
+      "pretrained-24-last": {
+        "training": 16,
+        "admission": 15,
+        "admitted": false,
+        "clean": 12,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -4.251262187957764,
+        "shift_min_margin": -6.5167155265808105
+      },
+      "random-24-mean": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.18280601501464844,
+        "shift_min_margin": -0.17286239564418793
+      },
+      "random-24-last": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "clean": 9,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.5857624411582947,
+        "shift_min_margin": -0.46905165910720825
+      },
+      "embedding-mean": {
+        "training": 12,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.8778705596923828,
+        "shift_min_margin": -3.2003979682922363
+      },
+      "embedding-last": {
+        "training": 8,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": 0,
+        "shift_min_margin": 0
+      }
+    },
+    "arithmetic": {
+      "pretrained-16-mean": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -1.632493019104004,
+        "shift_min_margin": -1.8140239715576172
+      },
+      "pretrained-16-last": {
+        "training": 16,
+        "admission": 9,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -3.5970377922058105,
+        "shift_min_margin": -6.299158573150635
+      },
+      "random-16-mean": {
+        "training": 15,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.0522041879594326,
+        "shift_min_margin": -0.06887668371200562
+      },
+      "random-16-last": {
+        "training": 16,
+        "admission": 7,
+        "admitted": false,
+        "clean": 7,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.16769671440124512,
+        "shift_min_margin": -0.47618091106414795
+      },
+      "pretrained-24-mean": {
+        "training": 16,
+        "admission": 12,
+        "admitted": false,
+        "clean": 13,
+        "shift": 13,
+        "reload_verified": false,
+        "clean_min_margin": -0.6852941513061523,
+        "shift_min_margin": -0.9615113735198975
+      },
+      "pretrained-24-last": {
+        "training": 15,
+        "admission": 9,
+        "admitted": false,
+        "clean": 7,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -2.889650583267212,
+        "shift_min_margin": -5.684626579284668
+      },
+      "random-24-mean": {
+        "training": 15,
+        "admission": 9,
+        "admitted": false,
+        "clean": 7,
+        "shift": 7,
+        "reload_verified": false,
+        "clean_min_margin": -0.05340251326560974,
+        "shift_min_margin": -0.013078268617391586
+      },
+      "random-24-last": {
+        "training": 16,
+        "admission": 8,
+        "admitted": false,
+        "clean": 7,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.12302015721797943,
+        "shift_min_margin": -0.5180698037147522
+      },
+      "embedding-mean": {
+        "training": 9,
+        "admission": 8,
+        "admitted": false,
+        "clean": 7,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": -0.2579994201660156,
+        "shift_min_margin": -0.6149015426635742
+      },
+      "embedding-last": {
+        "training": 8,
+        "admission": 8,
+        "admitted": false,
+        "clean": 8,
+        "shift": 8,
+        "reload_verified": false,
+        "clean_min_margin": 0,
+        "shift_min_margin": 0
+      }
+    }
+  },
+  "final_ci": {
+    "all_workflows_success": 2,
+    "cpu_matrix": "all four successful",
+    "merged_commit": "a0b753055199f0674441b7f3020ee11575d540dd"
+  }
+}

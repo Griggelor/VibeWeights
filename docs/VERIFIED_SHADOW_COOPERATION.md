@@ -7,3 +7,7 @@ Opt-in verified-shadow-pair-v1: one shadow owner (same local revision threshold 
 Real matched six arms control/grown x empty/solo-shadow/paired-shadow, three independently generated source histories with strict receipt-based first-generation admission. Same 96 prior-use episodes per arm, fixed causal credit/deference, fresh18 instructions/36 balanced holdouts after restart, natural and one empty rescue. Measure actual new contributions vs protected probe/pair credit separately, compute and quality. Training cost not equal; paired alternative only evidence for invitation, never sufficient for new generation admission. No universal ABI, general competence, or GPU claim. Current structured two-port fixture and local novelty proxy are limitations. CI pending.
 
 Run `python scripts/probe_inner_learning.py --download-pinned-qwen3 --output paired-shadow --latent-history --shadow-growth --paired-shadow --history-seed 7` (also19,41).
+
+## Actual result
+
+All22 workflows green. 89 compatible shadow pair assessments, zero credited. Grown empty57/108 natural, shadow/paired56/108, rescue66/108 all. No added retention benefit. Keep opt-in. [Evidence](../evidence/v08-paired-shadow-ci.json).

@@ -3197,5 +3197,10 @@
         "negative_peer_updates": 0
       }
     }
+  },
+  "final_ci": {
+    "all_workflows_success": 21,
+    "cpu_matrix": "all four successful",
+    "merged_commit": "45f7ebc50c5408b2752773c45975b32dab7464a2"
   }
 }

@@ -5,3 +5,7 @@ Base 86f2245328f16653b218d459fac963efde3f727e. dev61–63 reveal competing needs
 Real three histories 7/19/41, strict first-generation receipt-based admission, six matched arms control/grown x empty/hybrid/empty+shadow learning, causal partner credit and deference fixed. Same96 prior-use adaptation tasks; fresh18 instructions/36 balanced holdouts, natural and empty rescue after restart. Measure actual new contributions vs shadow probes separately, total logical calls and coverage. Extra realized compute explicitly counted; not equal cost. New expert must later contribute to independently verified release to qualify for subsequent generation. No artificial admission or altered gates. Same narrow two-port reference; no universal Environment/GPU acceptance. CI pending.
 
 Run `python scripts/probe_inner_learning.py --download-pinned-qwen3 --output shadow --latent-history --shadow-growth --history-seed 7` (also19,41).
+
+## Actual result
+
+All21 workflows green. Three histories: grown empty/hybrid/shadow natural43/42/43 of108, rescue51/50/51; 171 shadow probes, 90 positive isolated rewards, no later new contributions. Adaptation554 vs382 calls empty. No retention gain; opt-in retained. [Evidence](../evidence/v08-local-shadow-growth-ci.json).
