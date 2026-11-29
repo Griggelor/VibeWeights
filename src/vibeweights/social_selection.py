@@ -122,6 +122,25 @@ def _metrics(pop,session,owner,case_hashes):
             'retained_contributions':contributions,'verified_positive_contributions':benefits,
             'distinct_positive_inputs':len(positive)}
 
+def _protected_families(pop,session,owner):
+    """Retain prior independently measured removal losses, even without a transition.
+
+    Family identity is trusted evaluator metadata, not a routing label. Old
+    reports are not discarded simply because the population changed.
+    """
+    if not _exists(pop.db,'social_selection_reports_v1'):return []
+    protected=set()
+    for key,raw in pop.db.execute('SELECT id,report FROM social_selection_reports_v1 WHERE session=? ORDER BY id',(session,)):
+        r=json.loads(raw)
+        if _hash(r)!=key or r['contract']!=CONTRACT or r['session']!=session:
+            raise ContractError('selection historical report integrity')
+        if r['owner']!=owner:continue
+        if r['artifact_sha256']!=pop.identities[owner]:
+            raise ContractError('selection historical owner identity')
+        protected.update(k for k,v in r['families'].items() if v['regressions'] or v['utility_losses'])
+    return sorted(protected)
+
+
 def _clone(pop,session,case,episode,intervention,proposal_policy,recall):
     from .social_learning import SocialPopulation
     copy=Cooperation()
@@ -168,6 +187,7 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
     if len(families)<MIN_FAMILIES or min(families.values())<MIN_FAMILY_CASES:
         raise ContractError('selection insufficient family coverage')
     metrics=_metrics(pop,session,owner,seen)
+    protected=_protected_families(pop,session,owner)
     pairs=[]
     for i,c in enumerate(cases):
         ep='select-'+_hash([source,owner,i,c['family'],list(c['payload'])])[:40]
@@ -190,6 +210,8 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
     loss=any(x['regressions'] or x['utility_losses'] for x in stats.values())
     gain=any(x['improvements'] or x['utility_gains'] for x in stats.values())
     coverage=all(x['included_verified']>0 and x['excluded_verified']>0 for x in stats.values())
+    missing_protected=sorted(set(protected)-set(stats))
+    cost_ok=all(x['excluded_core_calls']<=x['included_core_calls'] for x in stats.values())
     enough=metrics['distinct_evaluated_inputs']>=MIN_EXPOSURE
     rare=4*metrics['evaluations']<=max(1,metrics['opportunities'])
     proposed=old;reason='RETAIN'
@@ -199,13 +221,17 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
     elif loss:
         if rare:proposed=IMPORTANT;reason='PROTECT_RARE_CONTRIBUTION'
         else:proposed=ACTIVE;reason='PROTECT_CONTRIBUTION'
-    elif enough and coverage and dependencies_clear:
+    elif enough and coverage and dependencies_clear and cost_ok and not missing_protected:
         proposed=ARCHIVED;reason='ARCHIVE_NO_MEASURED_LOSS'
+    elif missing_protected:reason='MISSING_PREVIOUSLY_PROTECTED_FAMILIES'
+    elif not cost_ok:reason='EXCLUSION_INCREASES_CORE_CALLS'
     else:reason='INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES'
     report={'contract':CONTRACT,'session':session,'owner':owner,'artifact_sha256':pop.identities[owner],
         'source':source,'old':old,'proposed':proposed,'reason':reason,'policy':{'min_exposure':MIN_EXPOSURE,
         'min_families':MIN_FAMILIES,'min_family_cases':MIN_FAMILY_CASES,'scan':SCAN},
-        'dependencies_clear_host_attested':dependencies_clear,'metrics':metrics,'families':stats,'pairs':pairs}
+        'dependencies_clear_host_attested':dependencies_clear,'metrics':metrics,'families':stats,'pairs':pairs,
+        'retention_policy':{'protected_families':protected,'missing_protected_families':missing_protected,
+                            'no_core_call_increase':cost_ok}}
     key=_hash(report);db=pop.db;db.execute('BEGIN IMMEDIATE')
     try:
         if _source(pop,session)!=source:raise ContractError('selection source changed')
@@ -233,6 +259,14 @@ def apply_selection(pop,session,report_id,*,expected_revision):
             or (source['residency'] or {}).get('revision',0)!=expected_revision):
             raise ContractError('selection stale evidence')
         if r['old']==r['proposed'] or r['proposed'] not in STATES:raise ContractError('selection no transition')
+        if r['proposed']==ARCHIVED:
+            # Recheck reports added after evaluation, even when no episode
+            # or population revision changed. A stale coverage set cannot
+            # override newly documented required competence.
+            if set(_protected_families(pop,session,r['owner']))-set(r['families']):
+                raise ContractError('selection stale protected family coverage')
+            if not r.get('retention_policy',{}).get('no_core_call_increase'):
+                raise ContractError('selection archive requires new retention report')
         prior=(source['residency'] or {}).get('sha256','');rev=expected_revision+1
         e={'contract':CONTRACT,'session':session,'revision':rev,'prior':prior,'owner':r['owner'],
            'artifact_sha256':r['artifact_sha256'],'population_sha256':source['population_sha256'],

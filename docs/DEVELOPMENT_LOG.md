@@ -465,3 +465,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 - Explicit experimental population policy, immutable blind span compositions with common all-input/all-output readout, no predefined competence mapping; own actual experience required for additive mutation/recombination. [Contract](BLIND_FRAGMENT_EVOLUTION.md). CI pending.
 
 - dev73 real integrated trial: initial blind compositions, experience-gated additive offspring, matched control and independent selection across all seven mixture families; separate fresh final tasks and restart. No production claim.
+
+### dev74 candidate — protected retention and native cache release
+
+- Retain prior measured rare-family need; require no omission or cost increase before archive. Actual owned tensor-reference release for blind compositions after independent selection, shared blocks retained; integrity-bound lazy rehydration and no deletion. [Contract](BLIND_ARCHIVE_RESIDENCY.md). CI pending.

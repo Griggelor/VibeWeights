@@ -60,6 +60,25 @@ class BlindNativePool:
             raise ContractError('blind fragment source transport')
         self.store=store;self.separator=separator;self.embedding=None;self.spans={}
         self.source_sha=_hash(store.manifest)
+    def weight_bytes(self):
+        return ((0 if self.embedding is None else self.embedding.numel()*self.embedding.element_size())
+            +sum(p.numel()*p.element_size() for span in self.spans.values() for layer in span.layers for p in layer.parameters()))
+
+    def trim(self,active_plans):
+        """Drop only owned references no active candidate needs.
+
+        Single trusted residency owner at episode boundaries. Shared ranges
+        and embedding are preserved while an active candidate needs them.
+        Tensor payload bytes, not allocator or process-wide memory.
+        """
+        active={tuple(pair) for plan in active_plans for pair in _plan(self.store,plan)}
+        before=self.weight_bytes();removed=[]
+        for key in sorted(set(self.spans)-active):
+            del self.spans[key];removed.append(list(key))
+        if not active:self.embedding=None
+        return {'before_bytes':before,'after_bytes':self.weight_bytes(),'released_spans':removed,
+                'cached_spans':[list(k) for k in sorted(self.spans)],'embedding_resident':self.embedding is not None}
+
     @torch.inference_mode()
     def features(self,plan,payload,count):
         if _hash(self.store.manifest)!=self.source_sha:raise ContractError('blind fragment source changed')
@@ -181,14 +200,33 @@ class BlindFragmentCore:
             raise ContractError('blind fragment manifest integrity')
         self.id=identifier(m['id']);self.output_width=count;self.artifact_sha256=env['sha256'];self.m=m;self.pool=pool
         self.evidence_store=evidence_store
-        path=root/'adapter.safetensors'
+        self.root=root.resolve()
+        path=self.root/'adapter.safetensors'
         if path.stat().st_size>4*8*4096+65536 or digest(path)!=m['adapter_sha256']:
             raise ContractError('blind fragment adapter integrity')
         t=load_file(str(path));h=pool.store.config.hidden_size
         if (set(t)!={'w','b'} or t['w'].shape!=(count,h) or t['b'].shape!=(count,)
             or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in t.values())):
             raise ContractError('blind fragment adapter tensor')
-        self.t=t;self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(t.items())});self.assert_live()
+        self._t=t;self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(t.items())});self.assert_live()
+        self._t=None  # Reconstruction does not keep an archived adapter resident.
+    @property
+    def t(self):
+        if self._t is None:
+            path=self.root/'adapter.safetensors'
+            if not path.is_file() or path.stat().st_size>4*8*4096+65536 or digest(path)!=self.m['adapter_sha256']:
+                raise ContractError('blind fragment adapter integrity')
+            t=load_file(str(path));h=self.pool.store.config.hidden_size
+            if (set(t)!={'w','b'} or t['w'].shape!=(self.output_width,h) or t['b'].shape!=(self.output_width,)
+                or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in t.values())
+                or _hash({k:v.tolist() for k,v in sorted(t.items())})!=self._tensor_sha):
+                raise ContractError('blind fragment adapter tensor')
+            self._t=t
+        return self._t
+    def adapter_bytes(self):
+        return 0 if self._t is None else sum(v.numel()*v.element_size() for v in self._t.values())
+    def release_adapter(self):
+        self._t=None
     def assert_live(self):
         if (_hash(self.m)!=self.artifact_sha256 or self.m['source']!=_source(self.pool,self.m['plan'])
             or self.id!=self.m['id'] or self.output_width!=self.m['output_width']
