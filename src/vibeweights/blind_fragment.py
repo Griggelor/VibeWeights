@@ -1,0 +1,254 @@
+"""Unknown-competence experimental fragment compositions.
+
+No topic, assigned input/output port, competency mapping or pre-admission
+semantic gate. Structural technical gate only; independent task verifier
+still decides every experimental group release. Never production admission.
+"""
+import json
+import math
+import random
+import shutil
+import tempfile
+from pathlib import Path
+import torch
+from safetensors.torch import save_file,load_file
+from .abi import ContractError
+from .environment import identifier
+from .coalition import Cooperation
+from .qwen3_fragments import FragmentStore,_hash,_write
+from .fragment_adapters import pool_latent
+from .fragment_multiport import unpack_ports,pack_ports
+from .factory import digest
+from . import social_revisions
+
+CONTRACT='blind-fragment-composition-v1'
+MIN_EXPERIENCE=8
+EXPERIENCE_WINDOW=4096
+THRESHOLD=.8
+
+def _plan(store,plan):
+    if type(plan) not in (tuple,list) or not 1<=len(plan)<=4:
+        raise ContractError('blind fragment plan')
+    result=[];used=set()
+    for part in plan:
+        if (type(part) not in (tuple,list) or len(part)!=2
+            or any(type(v) is not int for v in part)):
+            raise ContractError('blind fragment span')
+        a,b=part
+        if not 0<=a<b<=store.config.num_hidden_layers or b-a>8 or set(range(a,b))&used:
+            raise ContractError('blind fragment span overlap/bounds')
+        used.update(range(a,b));result.append([a,b])
+    if len(used)>16:raise ContractError('blind fragment block budget')
+    return result
+
+def _source(pool,plan):
+    store=pool.store
+    return {'store_sha256':_hash(store.manifest),'embedding_sha256':store.manifest['embedding']['sha256'],
+            'blocks':[[v['sha256'] for v in store.manifest['blocks'][a:b]] for a,b in plan],
+            'max_tokens':store.max_tokens,'separator':pool.separator,
+            'pooling':'token-l2-mean-v1'}
+
+class BlindNativePool:
+    """Shared frozen tensors for same-source reference candidates.
+
+    Logical archive is separate; this small CPU experiment does not claim
+    physical eviction of shared tensors. No full teacher model is loaded.
+    """
+    def __init__(self,store,*,separator):
+        if (not isinstance(store,FragmentStore) or type(separator) is not int
+            or not 0<=separator<store.config.vocab_size or store.max_tokens<128):
+            raise ContractError('blind fragment source transport')
+        self.store=store;self.separator=separator;self.embedding=None;self.spans={}
+        self.source_sha=_hash(store.manifest)
+    @torch.inference_mode()
+    def features(self,plan,payload,count):
+        if _hash(self.store.manifest)!=self.source_sha:raise ContractError('blind fragment source changed')
+        groups=unpack_ports(payload,count)
+        tokens=[]
+        for i,g in enumerate(groups):
+            if i:tokens.append(self.separator)
+            tokens.extend(g)
+        if not 1<=len(tokens)<=self.store.max_tokens or any(t>=self.store.config.vocab_size for t in tokens):
+            raise ContractError('blind fragment native input')
+        if self.embedding is None:
+            self.embedding=self.store._load(self.store.manifest['embedding'])['weight'].to(self.store.device,dtype=torch.float32)
+        h=torch.nn.functional.embedding(torch.tensor([tokens],device=self.store.device),self.embedding)
+        for a,b in plan:
+            key=(a,b)
+            if key not in self.spans:self.spans[key]=self.store.load_span(a,b)
+            h=self.spans[key].forward(h)
+        return pool_latent(h,'token-l2-mean-v1').cpu()
+
+def _observed(cooperation,session,owner,artifact,episode,raw):
+    spec_sha,receipt_raw,sha=raw
+    r=json.loads(receipt_raw)
+    if (_hash(r)!=sha or r['spec_sha256']!=spec_sha or r['session']!=session or r['episode']!=episode
+        or r['contract']!='social-episodes-v1'):
+        raise ContractError('blind fragment experience integrity')
+    if 'selection_intervention' in r:return None
+    if not any(u['owner']==owner and not u['peer'] for u in r['updates']):return None
+    if owner not in r.get('evaluated_members',r['members']):return None
+    chain=social_revisions.history(cooperation.db,session);old,revision=social_revisions.historical(chain,r)
+    if old['cores'].get(owner)!=artifact:raise ContractError('blind fragment experience identity')
+    iso=r.get('isolated_activation',{});solo=iso.get('solo',{}).get(owner)
+    if solo is None:raise ContractError('blind fragment experience solo')
+    delta=solo['utility']-iso['empty']['utility']
+    if not math.isfinite(delta) or not -2<=delta<=2:raise ContractError('blind fragment experience utility')
+    return {'episode':episode,'receipt_sha256':sha,'population_sha256':revision,
+            'input_sha256':_hash(r['payload']),'solo_delta':delta,
+            'released_positive':bool(r['verified'] and owner in r['members'] and r['marginal'].get(owner,0)>0)}
+
+def _proof(cooperation,session,owner,artifact,rows):
+    if not isinstance(cooperation,Cooperation):raise ContractError('blind fragment experience store')
+    if len(rows)<MIN_EXPERIENCE or len(rows)>64 or len({r['input_sha256'] for r in rows})!=len(rows):
+        raise ContractError('blind fragment distinct experience')
+    return {'session':session,'owner':owner,'artifact_sha256':artifact,'sources':rows,
+            'mean_solo_delta':math.fsum(r['solo_delta'] for r in rows)/len(rows),
+            'positive_solo':sum(r['solo_delta']>0 for r in rows),
+            'released_positive':sum(r['released_positive'] for r in rows)}
+
+def observe(cooperation,session,owner,artifact):
+    """Return bounded own real observations; no final holdout labels accepted."""
+    if not isinstance(cooperation,Cooperation):raise ContractError('blind fragment experience store')
+    identifier(session);identifier(owner)
+    rows=cooperation.db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? ORDER BY rowid DESC LIMIT ?',(session,EXPERIENCE_WINDOW)).fetchall()
+    seen=set();eligible=[]
+    for ep,*raw in rows:
+        rec=_observed(cooperation,session,owner,artifact,ep,raw)
+        if rec is not None and rec['input_sha256'] not in seen:
+            seen.add(rec['input_sha256']);eligible.append(rec)
+        if len(eligible)==64:break
+    if len(eligible)<MIN_EXPERIENCE:return None
+    return _proof(cooperation,session,owner,artifact,eligible)
+
+def validate_experience(cooperation,proof):
+    if not isinstance(cooperation,Cooperation) or not isinstance(proof,dict):
+        raise ContractError('blind fragment experience store')
+    try:
+        session=proof['session'];owner=proof['owner'];artifact=proof['artifact_sha256'];rows=[]
+        for ref in proof['sources']:
+            raw=cooperation.db.execute('SELECT spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?',(session,ref['episode'])).fetchone()
+            if raw is None:raise ContractError('blind fragment experience missing')
+            rec=_observed(cooperation,session,owner,artifact,ref['episode'],raw)
+            if rec is None or rec!=ref:raise ContractError('blind fragment experience changed')
+            rows.append(rec)
+        if _proof(cooperation,session,owner,artifact,rows)!=proof:raise ContractError('blind fragment experience changed')
+    except ContractError:raise
+    except (ValueError,TypeError,KeyError) as e:raise ContractError('blind fragment experience integrity') from e
+
+def _stage(pool,output,*,id,count,plan,seed,w,b,parents,creation,scale):
+    identifier(id)
+    if not isinstance(pool,BlindNativePool) or type(count) is not int or not 3<=count<=8 or type(seed) is not int or not 0<=seed<2**63:
+        raise ContractError('blind fragment candidate contract')
+    plan=_plan(pool.store,plan);h=pool.store.config.hidden_size
+    if (w.shape!=(count,h) or b.shape!=(count,) or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in (w,b))):
+        raise ContractError('blind fragment adapter shape')
+    output=Path(output).resolve()
+    if output.exists():raise ContractError('blind fragment candidate already exists')
+    output.parent.mkdir(parents=True,exist_ok=True)
+    stage=Path(tempfile.mkdtemp(prefix='.blind-',dir=output.parent))
+    try:
+        save_file({'w':w.contiguous(),'b':b.contiguous()},str(stage/'adapter.safetensors'),metadata={'contract':CONTRACT})
+        m={'contract':CONTRACT,'id':id,'source':_source(pool,plan),'plan':plan,'output_width':count,
+            'seed':seed,'creation':creation,'parents':parents,'mutation_scale':scale,
+            'threshold':THRESHOLD,'adapter_sha256':digest(stage/'adapter.safetensors'),
+            'status':'EXPERIMENTAL_UNKNOWN_COMPETENCE'}
+        _write(stage/'manifest.json',{'manifest':m,'sha256':_hash(m)});stage.rename(output)
+        return m
+    finally:
+        if stage.exists():shutil.rmtree(stage)
+
+def stage_blind(pool,output,*,id,count,plan,seed):
+    """Deterministic blind composition with generic seeded readout, no task label."""
+    if not isinstance(pool,BlindNativePool) or type(count) is not int or not 3<=count<=8 or type(seed) is not int or not 0<=seed<2**63:
+        raise ContractError('blind fragment candidate contract')
+    g=torch.Generator().manual_seed(seed)
+    w=torch.randn(count,pool.store.config.hidden_size,generator=g)
+    b=torch.zeros(count)
+    return _stage(pool,output,id=id,count=count,plan=plan,seed=seed,w=w,b=b,
+                  parents=[],creation='BLIND_COMPOSITION',scale=None)
+
+class BlindFragmentCore:
+    def __init__(self,pool,root,*,evidence_store=None):
+        if not isinstance(pool,BlindNativePool):raise ContractError('blind fragment pool')
+        root=Path(root);env=json.loads((root/'manifest.json').read_text(encoding='utf-8'));m=env['manifest']
+        plan=_plan(pool.store,m['plan']);count=m['output_width']
+        if (_hash(m)!=env['sha256'] or m['contract']!=CONTRACT or m['source']!=_source(pool,plan)
+            or m['threshold']!=THRESHOLD or m['status']!='EXPERIMENTAL_UNKNOWN_COMPETENCE'
+            or type(count) is not int or not 3<=count<=8 or type(m['seed']) is not int or not 0<=m['seed']<2**63
+            or m['creation'] not in ('BLIND_COMPOSITION','EXPERIENTIAL_MUTATION','EXPERIENTIAL_RECOMBINATION')
+            or type(m['parents']) is not list or len(m['parents'])!=({'BLIND_COMPOSITION':0,'EXPERIENTIAL_MUTATION':1,'EXPERIENTIAL_RECOMBINATION':2}[m['creation']])):
+            raise ContractError('blind fragment manifest integrity')
+        self.id=identifier(m['id']);self.output_width=count;self.artifact_sha256=env['sha256'];self.m=m;self.pool=pool
+        self.evidence_store=evidence_store
+        path=root/'adapter.safetensors'
+        if path.stat().st_size>4*8*4096+65536 or digest(path)!=m['adapter_sha256']:
+            raise ContractError('blind fragment adapter integrity')
+        t=load_file(str(path));h=pool.store.config.hidden_size
+        if (set(t)!={'w','b'} or t['w'].shape!=(count,h) or t['b'].shape!=(count,)
+            or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in t.values())):
+            raise ContractError('blind fragment adapter tensor')
+        self.t=t;self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(t.items())});self.assert_live()
+    def assert_live(self):
+        if (_hash(self.m)!=self.artifact_sha256 or self.m['source']!=_source(self.pool,self.m['plan'])
+            or self.id!=self.m['id'] or self.output_width!=self.m['output_width']
+            or _hash({k:v.tolist() for k,v in sorted(self.t.items())})!=self._tensor_sha):
+            raise ContractError('blind fragment changed')
+        for proof in self.m['parents']:validate_experience(self.evidence_store,proof)
+    def assert_admission(self,cooperation,session,count):
+        self.assert_live()
+        if self.output_width!=count or (self.m['parents'] and (self.evidence_store is not cooperation or
+            any(p['session']!=session for p in self.m['parents']))):
+            raise ContractError('blind fragment experimental provenance')
+        # Shape/finite execution test only, never a competence assignment.
+        out=self.contribute(pack_ports([[0] for _ in range(count)]))
+        if len(out)!=count or any(v not in (-1.,0.,1.) for v in out):
+            raise ContractError('blind fragment technical admission')
+    @torch.inference_mode()
+    def contribute(self,payload):
+        self.assert_live()
+        h=self.pool.features(self.m['plan'],payload,self.output_width)
+        z=self.t['w']@h+self.t['b']
+        if not torch.isfinite(z).all():raise ContractError('blind fragment nonfinite')
+        return tuple(float(x>THRESHOLD)-float(x< -THRESHOLD) for x in z.tolist())
+
+def spawn_variant(cooperation,session,parents,output,*,id,seed):
+    """Additive mutation/recombination after each parent has own experience.
+
+    Feedback changes bounded exploration radius only. No target class/port,
+    best expert score, or holdout enters the construction.
+    """
+    if (not isinstance(cooperation,Cooperation) or type(parents) not in (tuple,list)
+        or not 1<=len(parents)<=2 or any(not isinstance(p,BlindFragmentCore) for p in parents)
+        or len({p.id for p in parents})!=len(parents)
+        or type(seed) is not int or not 0<=seed<2**63):
+        raise ContractError('blind fragment variant contract')
+    pool=parents[0].pool;count=parents[0].output_width
+    if any(p.pool is not pool or p.output_width!=count for p in parents):
+        raise ContractError('blind fragment variant compatibility')
+    proofs=[]
+    for parent in parents:
+        parent.assert_live()
+        proof=observe(cooperation,session,parent.id,parent.artifact_sha256)
+        if proof is None:return None
+        proofs.append(proof)
+    rng=random.Random(seed)
+    if len(parents)==2:
+        choices=[(a,b) for a in parents[0].m['plan'] for b in parents[1].m['plan']
+                 if not set(range(*a))&set(range(*b))]
+        if not choices:raise ContractError('blind fragment no disjoint recombination')
+        a,b=rng.choice(choices);plan=[a,b];rng.shuffle(plan)
+    else:
+        a=rng.choice(parents[0].m['plan'])
+        choices=[[i,i+min(3,pool.store.config.num_hidden_layers-i)] for i in range(pool.store.config.num_hidden_layers)
+                 if not set(range(i,i+min(3,pool.store.config.num_hidden_layers-i)))&set(range(*a))]
+        if not choices:raise ContractError('blind fragment no disjoint mutation')
+        plan=[a,rng.choice(choices)];rng.shuffle(plan)
+    # Favor smaller perturbations only for parents with positive observed
+    # local utility; no competence label or prospective oracle search.
+    mean=math.fsum(p['mean_solo_delta'] for p in proofs)/len(proofs)
+    scale=.15 if mean>0 else .45;g=torch.Generator().manual_seed(seed)
+    w=torch.stack([p.t['w'] for p in parents]).mean(0)+scale*torch.randn(parents[0].t['w'].shape,generator=g)
+    b=torch.stack([p.t['b'] for p in parents]).mean(0)+scale*.2*torch.randn(count,generator=g)
+    return _stage(pool,output,id=id,count=count,plan=plan,seed=seed,w=w,b=b,parents=proofs,
+        creation='EXPERIENTIAL_MUTATION' if len(parents)==1 else 'EXPERIENTIAL_RECOMBINATION',scale=scale)

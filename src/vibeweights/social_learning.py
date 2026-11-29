@@ -99,7 +99,7 @@ class SocialPopulation:
     no central ranking. Additive group execution is a restricted test ABI.
     A shot is an explicit experimental inclusion, not a forced positive reward.
     """
-    def __init__(self,cooperation,cores,*,width,credit_policy='leave-one-out-v1',impulse_source_sha256=None,head_policy='online-sgd-v1',reference_abi=None,self_credit_policy='magnitude-v1'):
+    def __init__(self,cooperation,cores,*,width,credit_policy='leave-one-out-v1',impulse_source_sha256=None,head_policy='online-sgd-v1',reference_abi=None,self_credit_policy='magnitude-v1',experimental_policy=None):
         if not isinstance(cooperation,Cooperation) or type(width) is not int or not 1<=width<=64:
             raise ContractError('social store/width')
         if credit_policy not in CREDIT_POLICIES:raise ContractError('social credit policy')
@@ -128,6 +128,12 @@ class SocialPopulation:
         if reference_abi is not None and (reference_abi!='signed-binary-multiport-v1' or not 3<=self.output_width<=8 or impulse_source_sha256 is None or credit_policy!='isolated-activation-v2'):
             raise ContractError('social reference ABI')
         self.reference_abi=reference_abi
+        if experimental_policy is not None and (experimental_policy!='blind-fragment-v1' or reference_abi!='signed-binary-multiport-v1'):
+            raise ContractError('social experimental population policy')
+        from .blind_fragment import BlindFragmentCore
+        if any(isinstance(c,BlindFragmentCore) for c in cores) and experimental_policy!='blind-fragment-v1':
+            raise ContractError('blind fragment requires experimental population')
+        self.experimental_policy=experimental_policy
         self.identities={k:c.artifact_sha256 for k,c in sorted(self.cores.items())}
         self.db.executescript('''
         CREATE TABLE IF NOT EXISTS social_episodes_v1(
@@ -148,11 +154,16 @@ class SocialPopulation:
         if head_policy!='online-sgd-v1':self.spec['head_policy']=head_policy
         if reference_abi is not None:self.spec['reference_abi']=reference_abi
         if self_credit_policy!='magnitude-v1':self.spec['self_credit_policy']=self_credit_policy
+        if experimental_policy is not None:self.spec['experimental_policy']=experimental_policy
 
     def _bind(self,session):
         spec=json.dumps(self.spec,sort_keys=True,separators=(',',':'));sha=_hash(self.spec)
         chain=social_revisions.history(self.db,session)
         if not chain:
+            if self.experimental_policy is not None:
+                from .blind_fragment import BlindFragmentCore
+                for core in self.cores.values():
+                    if isinstance(core,BlindFragmentCore):core.assert_admission(self._cooperation,session,self.output_width)
             self.db.execute('INSERT INTO social_population_v1 VALUES(?,?,?)',(session,spec,sha))
             return [(self.spec,sha)]
         if chain[-1]!=(self.spec,sha):raise ContractError('social session population changed')
@@ -170,6 +181,7 @@ class SocialPopulation:
         from .fragment_social_ports import FragmentPortCore
         from .inner_span_social import InnerSpanPortCore
         from .fragment_multiport import MultiPortFragmentCore
+        from .blind_fragment import BlindFragmentCore
         identifier(session)
         if type(allow_reference) is not bool:raise ContractError('social growth reference flag')
         if self.db.in_transaction:raise ContractError('social growth requires idle store')
@@ -183,7 +195,7 @@ class SocialPopulation:
         # transaction: __init__ performs idempotent SQLite schema setup.
         # Reuse the same store wrapper, without executing any core.
         grown=SocialPopulation(self._cooperation,[*self.cores.values(),*new_cores],
-                               width=self.width,credit_policy=self.credit_policy,impulse_source_sha256=self.impulse_source_sha256,head_policy=self.head_policy,reference_abi=self.reference_abi,self_credit_policy=self.self_credit_policy)
+                               width=self.width,credit_policy=self.credit_policy,impulse_source_sha256=self.impulse_source_sha256,head_policy=self.head_policy,reference_abi=self.reference_abi,self_credit_policy=self.self_credit_policy,experimental_policy=self.experimental_policy)
         self.db.execute('BEGIN IMMEDIATE')
         try:
             chain=social_revisions.history(self.db,session)
@@ -201,6 +213,9 @@ class SocialPopulation:
                 elif isinstance(core,MultiPortFragmentCore):
                     if self.reference_abi!='signed-binary-multiport-v1':raise ContractError('social growth multiport ABI')
                     core.assert_admission(self._cooperation,session,chain[0][1])
+                elif isinstance(core,BlindFragmentCore):
+                    if self.experimental_policy!='blind-fragment-v1':raise ContractError('blind fragment requires experimental population')
+                    core.assert_admission(self._cooperation,session,self.output_width)
                 elif isinstance(core,InnerSpanPortCore):
                     core.assert_admission(self._cooperation)
                 elif not (allow_reference and isinstance(core,AffineSocialCore)):
