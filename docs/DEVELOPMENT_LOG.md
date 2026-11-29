@@ -439,3 +439,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev68 candidate — multiport usage proof and local learning
 
 - Explicit versioned reference ABI, strict real released cooperative per-port evidence, local per-port calibration and existing independent admission, append-only same-source growth. Legacy two-port unchanged; no shadow evidence. [Contract](MULTIPORT_USAGE.md). CI pending.
+
+### dev69 candidate — real multiport local acquisition
+
+- Three histories, verified ordinary cooperative usage, two candidate fragment architectures each probe all ports, strict independent admission, matched additive control if admitted. [Contract](REAL_MULTIPORT_ACQUISITION.md). CI pending.
