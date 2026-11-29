@@ -154,6 +154,19 @@
   },
   "cpu_matrix": {
     "run_id": 46257522541,
-    "status_at_recording": "Linux successful, Windows pending"
-  }
+    "passed_per_job": 288,
+    "jobs": [
+      141329469864,
+      141329469994,
+      141329470040,
+      141329470058
+    ],
+    "seconds": [
+      48.07,
+      395.69,
+      44.38,
+      396.1
+    ]
+  },
+  "all_workflows_success": 2
 }
