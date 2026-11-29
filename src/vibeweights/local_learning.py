@@ -22,18 +22,39 @@ CAL_PER_CLASS=4
 MIN_CAL_PASSED=6
 
 
-def _window(cooperation,session,oracle_id,scan_limit):
+def generation_parent(chain,parent_sha):
+    """Bind the requested evidence boundary to a real earlier revision."""
+    if type(parent_sha) is not str:
+        raise ContractError('learning generation parent')
+    matches=[(i,s) for i,(s,d) in enumerate(chain) if d==parent_sha]
+    if len(matches)!=1 or matches[0][0]>=len(chain)-1:
+        raise ContractError('learning generation parent')
+    return matches[0]
+
+def generation_contribution(chain,parent_sha,receipt):
+    """A later revision alone is insufficient: a newly added expert must help."""
+    i,parent=generation_parent(chain,parent_sha)
+    revision,digest=social_revisions.historical(chain,receipt)
+    j=next(k for k,(_,sha) in enumerate(chain) if sha==digest)
+    if j<=i:return False
+    new=set(revision['cores'])-set(parent['cores'])
+    return any(k in receipt['members'] and k in receipt['contributions']
+               and receipt['marginal'].get(k,0)>0 for k in new)
+
+def _window(cooperation,session,oracle_id,scan_limit,*,generation_parent_sha=None):
     if not isinstance(cooperation,Cooperation) or type(scan_limit) is not int or not 1<=scan_limit<=4096:
         raise ContractError('learning request scan budget')
     identifier(session);identifier(oracle_id)
     chain=social_revisions.history(cooperation.db,session)
     spec=chain[0][0] if chain else {}
+    if generation_parent_sha is not None:generation_parent(chain,generation_parent_sha)
     rows=cooperation.db.execute(
         'SELECT rowid,episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 '
         'WHERE session=? ORDER BY rowid DESC LIMIT ?', (session,scan_limit+1)).fetchall()
     truncated=len(rows)>scan_limit
     eligible=[];counts={'scanned':min(len(rows),scan_limit),'outside_window':truncated,
                        'other_oracle':0,'unverified':0,'other_impulse':0,'not_cooperative':0}
+    if generation_parent_sha is not None:counts['outside_generation']=0
     for _,episode,sha,raw,digest in reversed(rows[:scan_limit]):
         v=json.loads(raw)
         if (_hash(v)!=digest or v.get('spec_sha256')!=sha or v.get('session')!=session
@@ -46,6 +67,8 @@ def _window(cooperation,session,oracle_id,scan_limit):
         if (v['released']!=v['candidate'] or len(v['released'])!=2
             or any(v['released'][i] not in (-s,s) for i,s in enumerate((1.,.25)))):
             raise ContractError('learning request source output')
+        if generation_parent_sha is not None and not generation_contribution(chain,generation_parent_sha,v):
+            counts['outside_generation']+=1;continue
         eligible.append((episode,unpack_tokens(v['payload']),v['released']))
     counts['eligible']=len(eligible)
     return eligible,counts

@@ -11,7 +11,8 @@ from .abi import ContractError
 from .coalition import Cooperation
 from .environment import identifier
 from .qwen3_fragments import _hash
-from .local_learning import _window,_select
+from .local_learning import _window,_select,generation_parent,generation_contribution
+from . import social_revisions
 from .usage_adapters import collect_usage,validate_usage
 from .inner_span_task import InnerSpan,fit_inner_experiment
 
@@ -34,15 +35,26 @@ def _proofs(receipt):
 
 
 def _validate(cooperation,receipt):
-    for proof in _proofs(receipt):validate_usage(cooperation,proof)
+    boundary=receipt.get('generation_parent_sha256')
+    chain=social_revisions.history(cooperation.db,receipt['session']) if boundary is not None else None
+    if chain is not None:generation_parent(chain,boundary)
+    for proof in _proofs(receipt):
+        validate_usage(cooperation,proof)
+        if boundary is not None:
+            if proof['session']!=receipt['session']:raise ContractError('learning generation session')
+            for source in proof['sources']:
+                row=cooperation.db.execute('SELECT receipt FROM social_episodes_v1 WHERE session=? AND episode=?',
+                    (proof['session'],source['episode'])).fetchone()
+                if row is None or not generation_contribution(chain,boundary,json.loads(row[0])):
+                    raise ContractError('learning generation contribution missing')
 
 
-def propose_inner_learning(cooperation,core,session,*,oracle_id):
+def propose_inner_learning(cooperation,core,session,*,oracle_id,generation_parent_sha=None):
     """Two independent port decisions; does not accept a final holdout."""
     if not isinstance(cooperation,Cooperation) or not isinstance(core,InnerSpan):
         raise ContractError('inner learning candidate')
     if cooperation.db.in_transaction:raise ContractError('inner learning requires idle store')
-    policy=dict(POLICY);eligible,counts=_window(cooperation,session,oracle_id,policy['scan_limit'])
+    policy=dict(POLICY);eligible,counts=_window(cooperation,session,oracle_id,policy['scan_limit'],generation_parent_sha=generation_parent_sha)
     receipts=[]
     with tempfile.TemporaryDirectory(prefix='vibe-inner-calibration-') as tmp:
         for port in (0,1):
@@ -51,6 +63,7 @@ def propose_inner_learning(cooperation,core,session,*,oracle_id):
             receipt={'contract':CONTRACT,'core':core.ref,'session':session,'oracle_id':oracle_id,
                 'port':port,'policy':policy,'coverage':{**counts,'recent':cov,'expanded':full_cov},
                 'plans':[],'status':'INSUFFICIENT_EVIDENCE','selected':None}
+            if generation_parent_sha is not None:receipt['generation_parent_sha256']=generation_parent_sha
             if min(cov['class_counts'])<2*policy['cal_per_class']:
                 receipts.append(receipt);continue
             recent,recent_proof=collect_usage(cooperation,session,ids,port=port,oracle_id=oracle_id)
