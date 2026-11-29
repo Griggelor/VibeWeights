@@ -78,6 +78,31 @@ DEPTH_HELD_FORM=[
  ('Will the curtains fit the window?',1),('The curtains fit the window.',0)]
 
 
+REPLAY_HELD_INSTRUCTIONS=[
+ ['Work out if the opening message expresses delight or disappointment.',
+  'Assess the emotional stance of the first writer.',
+  'Classify the initial passage according to its favorable or unfavorable outlook.',
+  'Read the opening text and judge the author’s opinion.'],
+ ['Classify the latter sentence as a query or a declaration.',
+  'Tell me whether the second text asks for information.',
+  'Recognize a question versus an assertion in the closing passage.',
+  'Decide the grammatical sentence category of the second text.'],
+ ['Evaluate the opinion in the opening text and whether the closing text asks a question.',
+  'Identify emotional stance and distinguish a query from a declaration.',
+  'Classify the first passage’s outlook alongside the second passage’s sentence category.',
+  'Judge the author’s approval or disapproval and the other sentence’s question status.']]
+REPLAY_HELD_SENT=[
+ ('The new coat kept me wonderfully warm.',1),('The coat tore apart on the first day.',0),
+ ('The guide made the excursion unforgettable.',1),('The excursion was a tedious ordeal.',0),
+ ('The fresh coffee tasted exceptionally good.',1),('The coffee was stale and bitter.',0),
+ ('The staff handled the problem brilliantly.',1),('The staff made the situation intolerable.',0)]
+REPLAY_HELD_FORM=[
+ ('Who washed the red dishes?',1),('The red dishes are clean.',0),
+ ('When will the bus return?',1),('The bus returns at noon.',0),
+ ('Could you move the little table?',1),('The little table is by the window.',0),
+ ('Where are the new magazines?',1),('The magazines are in the basket.',0)]
+
+
 def stats(rows):
     return {'cases':len(rows),'passed':sum(v['verified'] for v in rows),
             'core_calls':sum(v['core_calls'] for v in rows),
@@ -89,7 +114,9 @@ def main():
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--compare-depth',action='store_true')
+    p.add_argument('--compare-heads',action='store_true')
     args=p.parse_args()
+    if args.compare_heads and args.compare_depth:p.error('separate experiments')
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter()
@@ -102,12 +129,13 @@ def main():
     root=args.output.resolve();root.mkdir(parents=True,exist_ok=False)
     extract(snapshot,root/'fragments',model_id=MODEL_ID,revision=REVISION,origin='PRETRAINED',scales=[6,8,16])
     store=FragmentStore(root/'fragments',device='cpu',max_tokens=63)
-    held_text=[DEPTH_HELD_SENT,DEPTH_HELD_FORM] if args.compare_depth else [HELD_SENT,HELD_FORM]
-    held_instructions=DEPTH_HELD_INSTRUCTIONS if args.compare_depth else HELD_INSTRUCTIONS
+    held_text=[REPLAY_HELD_SENT,REPLAY_HELD_FORM] if args.compare_heads else [DEPTH_HELD_SENT,DEPTH_HELD_FORM] if args.compare_depth else [HELD_SENT,HELD_FORM]
+    held_instructions=REPLAY_HELD_INSTRUCTIONS if args.compare_heads else DEPTH_HELD_INSTRUCTIONS if args.compare_depth else HELD_INSTRUCTIONS
     cores=[];parents={};trainsets=[];held=[cases(rows) for rows in held_text]
     for i,(name,depth,pooling,train_text,admission_text) in enumerate(ARMS):
         t,a=cases(train_text),cases(admission_text);trainsets.append(t)
-        earlier=cases([HELD_SENT,HELD_FORM][i]) if args.compare_depth else []
+        earlier=cases([HELD_SENT,HELD_FORM][i]) if args.compare_depth or args.compare_heads else []
+        if args.compare_heads:earlier+=cases([DEPTH_HELD_SENT,DEPTH_HELD_FORM][i])
         if {x for x,_ in held[i]}&{x for x,_ in t+a+earlier}:raise RuntimeError('social holdout overlap')
         enc=FrozenPrefix(store,depth,pooling=pooling)
         spec=fit_experiment(enc,t,a,topic=name,training_oracle='readout-train-v1',
@@ -127,6 +155,8 @@ def main():
         if set(flat)&{x for group in ih for x in group}:raise RuntimeError('instruction holdout overlap')
         if args.compare_depth and {x for g in ih for x in g}&{tokens(t) for g in HELD_INSTRUCTIONS for t in g}:
             raise RuntimeError('previous instruction holdout overlap')
+        if args.compare_heads and {x for g in ih for x in g}&{tokens(t) for g in HELD_INSTRUCTIONS+DEPTH_HELD_INSTRUCTIONS for t in g}:
+            raise RuntimeError('previous instruction holdout overlap')
         settings={'latent':(4,'token-l2-mean-v1')}
         if args.compare_depth:settings.update({'deep-mean':(16,'token-l2-mean-v1'),'deep-last':(16,'last-l2-v1')})
         manifests={};ztrain={};zheld={};impulse_ids={}
@@ -142,13 +172,17 @@ def main():
         report['perception_manifests']=manifests
         width=manifests['latent']['width']
         modes=('one-hot',*settings,'constant')
+        if args.compare_heads:
+            modes=('one-hot','latent','latent-replay','constant','constant-replay')
+            impulse_ids['latent-replay']=impulse_ids['latent']
         def pop(db,mode):
             return SocialPopulation(db,[*[OfflineMemo(c) for c in cores],Distractor()],
                 width=3 if mode=='one-hot' else width,credit_policy='isolated-activation-v2',
-                impulse_source_sha256=impulse_ids.get(mode))
+                impulse_source_sha256=impulse_ids.get(mode),
+                head_policy='local-ridge-replay-v2' if mode.endswith('-replay') else 'online-sgd-v1')
         def z(mode,goal,vector):
             if mode=='one-hot':return tuple(float(i==goal) for i in range(3))
-            if mode=='constant':return (1.,)+(0.,)*(width-1)
+            if mode.startswith('constant'):return (1.,)+(0.,)*(width-1)
             return vector
         # Identical task draws and shot seeds in all arms; labels only reach
         # the trusted task oracle, not encoder, projection or head features.

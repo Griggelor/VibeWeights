@@ -348,3 +348,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev49 – latent instruction perception depth and pooling
 
 - Prespecified comparison prefix4 mean / prefix16 mean / prefix16 last, same rank16 PCA/constant, no task-label training, same local heads and matched 600 episodes×3 seeds, one-hot/constant controls, fresh12 instructions and8 task pairs per goal. No change to prior acceptance or oracle. Different encoder costs not equal. [Contract](LATENT_PERCEPTION_DEPTH.md). CI pending.
+
+### dev50 – bounded local head experience replay
+
+- be7e2aeb290647ffff5b2424c430bcb94624e384: optional local ridge replay on last32 own reward/impulse observations, exact prior head revision and episode receipt checks, no extra oracle or core calls, unchanged online SGD default. Matched real 5 arms (one-hot, latent SGD/ridge, constant SGD/ridge), same shallow perception and new 12 instructions/24 tasks per seed. Two tests, CI pending. [Contract](LOCAL_HEAD_REPLAY.md).
