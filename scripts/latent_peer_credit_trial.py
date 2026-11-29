@@ -38,15 +38,23 @@ SETTINGS={
 }
 
 
-def assess(pop,prefix,data,vectors,*,oracle_id,new_ids=(),learn=False,policy='legacy-v1',interleave=False,shot_seed=0):
-    pairs=list(zip(*data))
+def assess(pop,prefix,data,vectors,*,oracle_id,new_ids=(),learn=False,policy='legacy-v1',interleave=False,shot_seed=0,shot_mode='unconditional',eval_empty=0,balanced=False):
+    if balanced and not learn:
+        permutation=[k+j for k in range(0,len(data[1]),4) for j in (0,2,3,1)]
+        if len(permutation)!=len(data[1]) or len(data[0])!=len(data[1]):raise RuntimeError('balanced pair bounds')
+        pairs=list(zip(data[0],[data[1][i] for i in permutation]))
+    else:pairs=list(zip(*data))
     order=[(g,i) for i in range(len(pairs)) for g in range(3)] if interleave else [(g,i) for g in range(3) for i in range(len(pairs))]
     rows=[]
-    for goal,i in order:
+    if shot_mode not in ('unconditional','empty','hybrid'):raise RuntimeError('unknown shot mode')
+    for n,(goal,i) in enumerate(order):
         _,payload,oracle,_=task(goal,*pairs[i])
-        r=pop.run('source',f'{prefix}-{goal}-{i}',vectors[goal][i%len(vectors[goal])],
-            payload,oracle,oracle_id=oracle_id,learn=learn,shots=int(learn),
-            shot_recall=learn,seed=shot_seed*1000+i,proposal_policy='learned-deference-v2',
+        shots=int(learn and (shot_mode=='unconditional' or (shot_mode=='hybrid' and n%4==0)))
+        empty_shots=int(learn and not shots) if learn else eval_empty
+        index=i//2 if balanced and not learn else i
+        r=pop.run('source',f'{prefix}-{goal}-{i}',vectors[goal][index%len(vectors[goal])],
+            payload,oracle,oracle_id=oracle_id,learn=learn,shots=shots,empty_shots=empty_shots,
+            shot_recall=bool(shots or empty_shots),seed=shot_seed*1000+i,proposal_policy='learned-deference-v2',
             peer_credit_policy=policy if learn else 'legacy-v1')
         rows.append({'goal':goal,'case':i,'verified':r['verified'],
             'members':r['members'],'evaluated':r['evaluated_members'],'self_activated':r['self_activated'],
@@ -54,7 +62,8 @@ def assess(pop,prefix,data,vectors,*,oracle_id,new_ids=(),learn=False,policy='le
             'events':r['events'],'candidate':r['candidate'],'released':r['released'],
             'conflict':bool(r['proposal_coordination']['conflicts']),
             'yielded':r['peer_deference']['yielded'],'shot_ids':r['shot_ids'],
-            'updates':r['updates'],'marginal':r['marginal'],'without':r['without']})
+            'updates':r['updates'],'marginal':r['marginal'],'without':r['without'],
+            **({'empty_triggered':bool(r.get('empty_shots',{}).get('triggered'))} if balanced else {})})
     def count_new(key):return sum(c in row[key] for row in rows for c in new_ids)
     def extra_single(row):
         return (row['goal']==0 and row['candidate'][1]!=0) or (row['goal']==1 and row['candidate'][0]!=0)
@@ -67,10 +76,13 @@ def assess(pop,prefix,data,vectors,*,oracle_id,new_ids=(),learn=False,policy='le
         'extra_single_port':sum(extra_single(r) for r in rows),
         'positive_peer_updates':sum(bool(v['peer']) and v['reward']>0 for r in rows for v in r['updates']),
         'negative_peer_updates':sum(bool(v['peer']) and v['reward']<0 for r in rows for v in r['updates']),
-        'saved_calls':sum(len(set(r['yielded'])-set(r['evaluated'])) for r in rows),'rows':rows}
+        'saved_calls':sum(len(set(r['yielded'])-set(r['evaluated'])) for r in rows),
+        **({'shots_used':sum(len(r['shot_ids']) for r in rows),
+            'empty_triggered':sum(r['empty_triggered'] for r in rows),
+            'verified_empty':sum(r['verified'] and r['empty_triggered'] for r in rows)} if balanced else {}),'rows':rows}
 
 
-def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_vectors,held,usage,*,oracle_id,replication_seed=None):
+def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_vectors,held,usage,*,oracle_id,replication_seed=None,combined=False):
     width=len(held_vectors[0][0])
     def population(store,added=()):
         return SocialPopulation(store,[*[OfflineMemo(c) for c in cores],Distractor(),*added],
@@ -87,9 +99,14 @@ def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_ve
     settings=SETTINGS if replication_seed is None else {
         'control-legacy':('legacy-v1',False),'control-causal':('counterfactual-shot-v1',False),
         'grown-legacy':('legacy-v1',False),'grown-causal':('counterfactual-shot-v1',False)}
+    if combined:
+        if replication_seed is None:raise RuntimeError('combined trial seed required')
+        settings={f'{population}-{mode}':('counterfactual-shot-v1',False)
+            for population in ('control','grown') for mode in ('unconditional','empty','hybrid')}
     shot_seed=0 if replication_seed is None else replication_seed
     for name,(policy,interleave) in settings.items():
         grow=not name.startswith('control-')
+        shot_mode=name.split('-',1)[1] if combined else 'unconditional'
         path=root/f'credit-{name}.sqlite'
         if path.exists():raise RuntimeError('credit arm already exists')
         store=Cooperation(path)
@@ -98,7 +115,7 @@ def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_ve
             if history(store.db,'source')[-1][1]!=genesis or heads(store)!=original_heads:
                 raise RuntimeError('credit arm genesis mismatch')
             p=population(store)
-            before=assess(p,'credit-before',held,held_vectors,oracle_id=oracle_id)
+            before=assess(p,'credit-before',held,held_vectors,oracle_id=oracle_id,balanced=combined)
             if baseline is None:baseline=before
             elif before!=baseline:raise RuntimeError('credit matched baseline mismatch')
             added=candidates(store) if grow else [];new_ids=tuple(c.id for c in added)
@@ -106,7 +123,7 @@ def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_ve
             grown=p.extend('source',added,expected_sha=genesis) if grow else p
             if heads(store)!=old_heads:raise RuntimeError('credit admission changed old heads')
             check_proofs(store,added)
-            neutral=assess(grown,'credit-neutral',held,held_vectors,oracle_id=oracle_id,new_ids=new_ids)
+            neutral=assess(grown,'credit-neutral',held,held_vectors,oracle_id=oracle_id,new_ids=new_ids,balanced=combined)
             if neutral['new_evaluations']:raise RuntimeError('nonneutral new experts')
             if any(neutral[k]!=before[k] for k in ('passed','by_goal','core_calls')):
                 raise RuntimeError('credit neutral admission changed baseline')
@@ -114,7 +131,7 @@ def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_ve
             if neutral_baseline is None:neutral_baseline=comparable
             elif comparable!=neutral_baseline:raise RuntimeError('credit neutral arms mismatch')
             exploration=assess(grown,'credit-explore',usage,explore_vectors,oracle_id=oracle_id,
-                new_ids=new_ids,learn=True,policy=policy,interleave=interleave,shot_seed=shot_seed)
+                new_ids=new_ids,learn=True,policy=policy,interleave=interleave,shot_seed=shot_seed,shot_mode=shot_mode,balanced=combined)
             check_proofs(store,added)
             revision=history(store.db,'source')[-1][1]
             del grown,p,added
@@ -124,13 +141,20 @@ def credit_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_ve
             added=candidates(store) if grow else [];check_proofs(store,added)
             grown=population(store,added)
             if history(store.db,'source')[-1][1]!=revision:raise RuntimeError('credit revision lost')
-            after=assess(grown,'credit-after',held,held_vectors,oracle_id=oracle_id,new_ids=new_ids)
+            frozen=heads(store)
+            after=assess(grown,'credit-after',held,held_vectors,oracle_id=oracle_id,new_ids=new_ids,balanced=combined)
+            extra={}
+            if combined:
+                rescued=assess(grown,'credit-rescue',held,held_vectors,oracle_id=oracle_id,new_ids=new_ids,
+                    balanced=True,eval_empty=1,shot_seed=shot_seed)
+                if heads(store)!=frozen:raise RuntimeError('evaluation changed heads')
+                extra={'after_rescue':rescued,'shot_mode':shot_mode}
             check_proofs(store,added)
             arms[name]={'before':before,'neutral':neutral,'exploration':exploration,'after':after,
-                'revision_sha':revision,'restart_verified':True,'grew':grow}
+                'revision_sha':revision,'restart_verified':True,'grew':grow,**extra}
             del grown,added
         finally:store.close()
     if history(db.db,'source')[-1][1]!=genesis or heads(db)!=original_heads:
         raise RuntimeError('source population mutated')
     return {'status':'COMPLETED','genesis_sha':genesis,'added':[f'latent-inner-p{port}' for port,_ in admitted],
-        'old_head_rows_unchanged_at_admission':True,'replication_seed':replication_seed,'arms':arms}
+        'old_head_rows_unchanged_at_admission':True,'replication_seed':replication_seed,'arms':arms,**({'combined':True} if combined else {})}

@@ -407,3 +407,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev60 candidate — broader controlled competence
 
 - Base 4519ec3c285192e7420aeee82ee96c4d35b22b4e: relational entailment, city-country facts, arithmetic equality; 16/16/16 disjoint cases per domain, paired contrasts, 5 frozen prefix/control arms, strict admission and independent final signal vs random/embedding. No social role assignment. [Contract](BROADER_COMPETENCE.md). CI pending.
+
+### dev61 candidate — combined causal credit, growth and bounded exploration
+
+- Base 4743131c816a6511aac6a6324ac3ea4c4c2fd16c: 3 independent receipt-derived histories, 6 matched unchanged/grown x unconditional/empty/hybrid exploration arms, all causal credit; fresh balanced 36 cases and18 instruction forms, post-restart no-shots/rescue; strict admission and provenance preserved. [Contract](COMBINED_GROWTH_EXPLORATION.md). CI pending.
