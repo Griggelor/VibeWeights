@@ -21,3 +21,8 @@ Nutzerfrage: Das Prinzip bleibt eine Population unbekannt kompetenter importiert
 - Keine automatische Produktionsfreigabe aus Experimenten, keine Ziel-1-Abnahme, kein universelles semantisches ABI und keine nachgewiesene GPU-Residency/Strix-Halo-Abnahme.
 
 **Priorität:** Den vollständigen evolutionären Zyklus mit belastbaren unabhängigen Ergebnissen schließen, statt ausschließlich die Leistung vorab definierter Aufgabenports zu optimieren. Die bestehenden fünf übergeordneten Entwicklungsziele und strengen unabhängigen Abnahmen bleiben erhalten.
+
+## Verifizierte Fortsetzung dev73–75
+
+- dev73 und dev74 technisch erfolgreich integriert. Realer Ein-Seed-Lauf: zwei unbekannte Kompositionen, ein rekombinierter Nachkomme, zwei verifizierte positive Beiträge während Lernphasen, keine positive Beteiligung im Finaltest. Final31/56 gegenüber36/56 Kontrolle. Keine Archivierungsentscheidung, da Exposition/Abdeckung/Abhängigkeitsevidenz nicht ausreicht. Tiny-Tests für Archivierung und Wiederladen erfolgreich; kein Nachweis physischer GPU-Freigabe.
+- dev75 führt optional faire Cold Shots für noch wenig erprobte Blindfragmente ein. Keine fachliche Rangfolge, kein zusätzliches Shot-Budget, keine Lockerung der Selektionskriterien. [Vertrag](COLD_EXPOSURE.md) nach Integration. Vergleichs-CI ausstehend.

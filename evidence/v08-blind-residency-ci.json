@@ -1,0 +1,774 @@
+{
+  "code_commit": "cd4219df90fc02132a961cd98b954f81c919daf6",
+  "run_id": 46300665843,
+  "job_id": 141464565377,
+  "artifact_id": 15326425050,
+  "source": "GitHub Actions stdout",
+  "status": "COMPLETED",
+  "seed": 7,
+  "genesis_training": {
+    "cases": 900,
+    "passed": 554,
+    "core_calls": 1627,
+    "oracle_calls": 4988,
+    "relation_positive_contributions": 313,
+    "no_initial": 133,
+    "unknown_evaluations": 0,
+    "unknown_retained": 0,
+    "unknown_verified_positive": 0,
+    "unknown_positive_solo": 0
+  },
+  "practice": {
+    "grown": {
+      "cases": 192,
+      "passed": 133,
+      "core_calls": 407,
+      "oracle_calls": 1164,
+      "relation_positive_contributions": 85,
+      "no_initial": 1,
+      "unknown_evaluations": 42,
+      "unknown_retained": 25,
+      "unknown_verified_positive": 1,
+      "unknown_positive_solo": 4
+    },
+    "control": {
+      "cases": 192,
+      "passed": 117,
+      "core_calls": 407,
+      "oracle_calls": 1169,
+      "relation_positive_contributions": 79,
+      "no_initial": 1,
+      "unknown_evaluations": 0,
+      "unknown_retained": 0,
+      "unknown_verified_positive": 0,
+      "unknown_positive_solo": 0
+    }
+  },
+  "adaptation": {
+    "grown": {
+      "cases": 96,
+      "passed": 67,
+      "core_calls": 209,
+      "oracle_calls": 593,
+      "relation_positive_contributions": 46,
+      "no_initial": 0,
+      "unknown_evaluations": 18,
+      "unknown_retained": 14,
+      "unknown_verified_positive": 1,
+      "unknown_positive_solo": 3
+    },
+    "control": {
+      "cases": 96,
+      "passed": 64,
+      "core_calls": 207,
+      "oracle_calls": 590,
+      "relation_positive_contributions": 44,
+      "no_initial": 0,
+      "unknown_evaluations": 0,
+      "unknown_retained": 0,
+      "unknown_verified_positive": 0,
+      "unknown_positive_solo": 0
+    }
+  },
+  "preselection": {
+    "cases": 56,
+    "passed": 31,
+    "core_calls": 112,
+    "oracle_calls": 336,
+    "relation_positive_contributions": 17,
+    "no_initial": 2,
+    "unknown_evaluations": 0,
+    "unknown_retained": 0,
+    "unknown_verified_positive": 0,
+    "unknown_positive_solo": 0
+  },
+  "control_final": {
+    "cases": 56,
+    "passed": 36,
+    "core_calls": 106,
+    "oracle_calls": 324,
+    "relation_positive_contributions": 20,
+    "no_initial": 2,
+    "unknown_evaluations": 0,
+    "unknown_retained": 0,
+    "unknown_verified_positive": 0,
+    "unknown_positive_solo": 0
+  },
+  "postselection": {
+    "cases": 56,
+    "passed": 31,
+    "core_calls": 112,
+    "oracle_calls": 336,
+    "relation_positive_contributions": 17,
+    "no_initial": 2,
+    "unknown_evaluations": 0,
+    "unknown_retained": 0,
+    "unknown_verified_positive": 0,
+    "unknown_positive_solo": 0
+  },
+  "resident_after_selection": {
+    "state": null,
+    "pools": [
+      {
+        "owners": [
+          "u0",
+          "u1",
+          "u2"
+        ],
+        "archived": [],
+        "active": [
+          "u0",
+          "u1",
+          "u2"
+        ],
+        "native": {
+          "before_bytes": 1377415168,
+          "after_bytes": 1377415168,
+          "released_spans": [],
+          "cached_spans": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              12,
+              15
+            ]
+          ],
+          "embedding_resident": true
+        },
+        "released_adapters": [],
+        "adapter_before_bytes": 36900,
+        "adapter_after_bytes": 36900
+      }
+    ],
+    "before_bytes": 1377452068,
+    "after_bytes": 1377452068,
+    "scope": "owned tensor payload only; not allocator VRAM or process memory"
+  },
+  "population_sha256": "522b9de219e9773dc33e45cb28422e46efb2dc5ee5c07375233cf44a9965a587",
+  "resident_after_restart": {
+    "state": null,
+    "pools": [
+      {
+        "owners": [
+          "u0",
+          "u1",
+          "u2"
+        ],
+        "archived": [],
+        "active": [
+          "u0",
+          "u1",
+          "u2"
+        ],
+        "native": {
+          "before_bytes": 1377415168,
+          "after_bytes": 1377415168,
+          "released_spans": [],
+          "cached_spans": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              12,
+              15
+            ]
+          ],
+          "embedding_resident": true
+        },
+        "released_adapters": [],
+        "adapter_before_bytes": 0,
+        "adapter_after_bytes": 0
+      }
+    ],
+    "before_bytes": 1377415168,
+    "after_bytes": 1377415168,
+    "scope": "owned tensor payload only; not allocator VRAM or process memory"
+  },
+  "restart_verified": true,
+  "elapsed_seconds": 141.70800063599998,
+  "parents": {
+    "sent": {
+      "admitted": true,
+      "admission": 16
+    },
+    "form": {
+      "admitted": true,
+      "admission": 16
+    },
+    "relation": {
+      "admitted": true,
+      "admission": 16,
+      "clean": 16,
+      "shift": 16
+    }
+  },
+  "candidates": {
+    "u0": {
+      "creation": "BLIND_COMPOSITION",
+      "plan": [
+        [
+          0,
+          3
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "parents": [],
+      "mutation_scale": null
+    },
+    "u1": {
+      "creation": "BLIND_COMPOSITION",
+      "plan": [
+        [
+          4,
+          7
+        ],
+        [
+          12,
+          15
+        ]
+      ],
+      "parents": [],
+      "mutation_scale": null
+    },
+    "u2": {
+      "creation": "EXPERIENTIAL_RECOMBINATION",
+      "plan": [
+        [
+          12,
+          15
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "parents": [
+        "u0",
+        "u1"
+      ],
+      "mutation_scale": 0.45
+    }
+  },
+  "parent_observations": {
+    "u0": {
+      "mean_solo_delta": -0.18421052631578946,
+      "positive_solo": 3,
+      "released_positive": 1,
+      "distinct": 19
+    },
+    "u1": {
+      "mean_solo_delta": -0.30434782608695654,
+      "positive_solo": 1,
+      "released_positive": 0,
+      "distinct": 23
+    }
+  },
+  "selection": {
+    "u0": {
+      "proposed": "ACTIVE",
+      "reason": "INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES",
+      "metrics": {
+        "window": 4096,
+        "truncated": false,
+        "opportunities": 288,
+        "evaluations": 24,
+        "distinct_evaluated_inputs": 24,
+        "retained_contributions": 17,
+        "verified_positive_contributions": 2,
+        "distinct_positive_inputs": 2
+      },
+      "families": {
+        "g0": {
+          "cases": 4,
+          "included_verified": 1,
+          "excluded_verified": 1,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g1": {
+          "cases": 4,
+          "included_verified": 3,
+          "excluded_verified": 3,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 3,
+          "excluded_core_calls": 3,
+          "included_owner_evaluations": 0
+        },
+        "g2": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g3": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g4": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g5": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 8,
+          "excluded_core_calls": 8,
+          "included_owner_evaluations": 0
+        },
+        "g6": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        }
+      },
+      "state": null,
+      "retention_policy": {
+        "protected_families": [],
+        "missing_protected_families": [],
+        "no_core_call_increase": true
+      },
+      "physical": {
+        "state": null,
+        "pools": [
+          {
+            "owners": [
+              "u0",
+              "u1",
+              "u2"
+            ],
+            "archived": [],
+            "active": [
+              "u0",
+              "u1",
+              "u2"
+            ],
+            "native": {
+              "before_bytes": 1377415168,
+              "after_bytes": 1377415168,
+              "released_spans": [],
+              "cached_spans": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  8,
+                  11
+                ],
+                [
+                  12,
+                  15
+                ]
+              ],
+              "embedding_resident": true
+            },
+            "released_adapters": [],
+            "adapter_before_bytes": 36900,
+            "adapter_after_bytes": 36900
+          }
+        ],
+        "before_bytes": 1377452068,
+        "after_bytes": 1377452068,
+        "scope": "owned tensor payload only; not allocator VRAM or process memory"
+      }
+    },
+    "u1": {
+      "proposed": "ACTIVE",
+      "reason": "INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES",
+      "metrics": {
+        "window": 4096,
+        "truncated": false,
+        "opportunities": 288,
+        "evaluations": 29,
+        "distinct_evaluated_inputs": 29,
+        "retained_contributions": 16,
+        "verified_positive_contributions": 0,
+        "distinct_positive_inputs": 0
+      },
+      "families": {
+        "g0": {
+          "cases": 4,
+          "included_verified": 1,
+          "excluded_verified": 1,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g1": {
+          "cases": 4,
+          "included_verified": 3,
+          "excluded_verified": 3,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 3,
+          "excluded_core_calls": 3,
+          "included_owner_evaluations": 0
+        },
+        "g2": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g3": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g4": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g5": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 8,
+          "excluded_core_calls": 8,
+          "included_owner_evaluations": 0
+        },
+        "g6": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        }
+      },
+      "state": null,
+      "retention_policy": {
+        "protected_families": [],
+        "missing_protected_families": [],
+        "no_core_call_increase": true
+      },
+      "physical": {
+        "state": null,
+        "pools": [
+          {
+            "owners": [
+              "u0",
+              "u1",
+              "u2"
+            ],
+            "archived": [],
+            "active": [
+              "u0",
+              "u1",
+              "u2"
+            ],
+            "native": {
+              "before_bytes": 1377415168,
+              "after_bytes": 1377415168,
+              "released_spans": [],
+              "cached_spans": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  8,
+                  11
+                ],
+                [
+                  12,
+                  15
+                ]
+              ],
+              "embedding_resident": true
+            },
+            "released_adapters": [],
+            "adapter_before_bytes": 36900,
+            "adapter_after_bytes": 36900
+          }
+        ],
+        "before_bytes": 1377452068,
+        "after_bytes": 1377452068,
+        "scope": "owned tensor payload only; not allocator VRAM or process memory"
+      }
+    },
+    "u2": {
+      "proposed": "ACTIVE",
+      "reason": "INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES",
+      "metrics": {
+        "window": 4096,
+        "truncated": false,
+        "opportunities": 96,
+        "evaluations": 7,
+        "distinct_evaluated_inputs": 7,
+        "retained_contributions": 6,
+        "verified_positive_contributions": 0,
+        "distinct_positive_inputs": 0
+      },
+      "families": {
+        "g0": {
+          "cases": 4,
+          "included_verified": 1,
+          "excluded_verified": 1,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g1": {
+          "cases": 4,
+          "included_verified": 3,
+          "excluded_verified": 3,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 3,
+          "excluded_core_calls": 3,
+          "included_owner_evaluations": 0
+        },
+        "g2": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g3": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g4": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g5": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 8,
+          "excluded_core_calls": 8,
+          "included_owner_evaluations": 0
+        },
+        "g6": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        }
+      },
+      "state": null,
+      "retention_policy": {
+        "protected_families": [],
+        "missing_protected_families": [],
+        "no_core_call_increase": true
+      },
+      "physical": {
+        "state": null,
+        "pools": [
+          {
+            "owners": [
+              "u0",
+              "u1",
+              "u2"
+            ],
+            "archived": [],
+            "active": [
+              "u0",
+              "u1",
+              "u2"
+            ],
+            "native": {
+              "before_bytes": 1377415168,
+              "after_bytes": 1377415168,
+              "released_spans": [],
+              "cached_spans": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  8,
+                  11
+                ],
+                [
+                  12,
+                  15
+                ]
+              ],
+              "embedding_resident": true
+            },
+            "released_adapters": [],
+            "adapter_before_bytes": 36900,
+            "adapter_after_bytes": 36900
+          }
+        ],
+        "before_bytes": 1377452068,
+        "after_bytes": 1377452068,
+        "scope": "owned tensor payload only; not allocator VRAM or process memory"
+      }
+    }
+  },
+  "final_ci": {
+    "all_workflows_success": 3,
+    "merged_commit": "3c611c032bc5c69805fb00013a1980c4dab5ff77",
+    "cpu_tests": [
+      {
+        "job": 141464642949,
+        "result": "2026-11-29T19:26:29.1817195Z 318 passed in 59.89s"
+      },
+      {
+        "job": 141464643170,
+        "result": "2026-11-29T19:32:12.2100527Z 318 passed in 257.36s (0:04:17)\r"
+      },
+      {
+        "job": 141464643211,
+        "result": "2026-11-29T19:33:35.2902275Z 318 passed in 331.07s (0:05:31)\r"
+      },
+      {
+        "job": 141464643226,
+        "result": "2026-11-29T19:28:26.4542378Z 318 passed in 70.37s (0:01:10)"
+      }
+    ]
+  }
+}

@@ -469,3 +469,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev74 candidate — protected retention and native cache release
 
 - Retain prior measured rare-family need; require no omission or cost increase before archive. Actual owned tensor-reference release for blind compositions after independent selection, shared blocks retained; integrity-bound lazy rehydration and no deletion. [Contract](BLIND_ARCHIVE_RESIDENCY.md). CI pending.
+
+### dev73–74 final verification and dev75 continuation
+
+- dev73 and dev74 merged. Actual seed7 blind evolution: 2 initial unknowns + recombinant, two verified positive unknown contributions during learning, final31/56 vs36 control. No archive decision, no real payload release. Tiny archive/reload tests green. Next dev75 bounded distinct-exposure cold shot lottery (PR58), six real matched jobs pending.

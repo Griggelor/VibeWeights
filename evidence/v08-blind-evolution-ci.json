@@ -1,0 +1,501 @@
+{
+  "code_commit": "d03886b2c0abfe06890213ed2ded7bd63d773b88",
+  "run_id": 46300656175,
+  "job_id": 141464533997,
+  "artifact_id": 15325852221,
+  "source": "GitHub Actions stdout",
+  "status": "COMPLETED",
+  "seed": 7,
+  "genesis_training": {
+    "cases": 900,
+    "passed": 554,
+    "core_calls": 1627,
+    "oracle_calls": 4988,
+    "relation_positive_contributions": 313,
+    "no_initial": 133,
+    "unknown_evaluations": 0,
+    "unknown_retained": 0,
+    "unknown_verified_positive": 0,
+    "unknown_positive_solo": 0
+  },
+  "practice": {
+    "grown": {
+      "cases": 192,
+      "passed": 133,
+      "core_calls": 407,
+      "oracle_calls": 1164,
+      "relation_positive_contributions": 85,
+      "no_initial": 1,
+      "unknown_evaluations": 42,
+      "unknown_retained": 25,
+      "unknown_verified_positive": 1,
+      "unknown_positive_solo": 4
+    },
+    "control": {
+      "cases": 192,
+      "passed": 117,
+      "core_calls": 407,
+      "oracle_calls": 1169,
+      "relation_positive_contributions": 79,
+      "no_initial": 1,
+      "unknown_evaluations": 0,
+      "unknown_retained": 0,
+      "unknown_verified_positive": 0,
+      "unknown_positive_solo": 0
+    }
+  },
+  "adaptation": {
+    "grown": {
+      "cases": 96,
+      "passed": 67,
+      "core_calls": 209,
+      "oracle_calls": 593,
+      "relation_positive_contributions": 46,
+      "no_initial": 0,
+      "unknown_evaluations": 18,
+      "unknown_retained": 14,
+      "unknown_verified_positive": 1,
+      "unknown_positive_solo": 3
+    },
+    "control": {
+      "cases": 96,
+      "passed": 64,
+      "core_calls": 207,
+      "oracle_calls": 590,
+      "relation_positive_contributions": 44,
+      "no_initial": 0,
+      "unknown_evaluations": 0,
+      "unknown_retained": 0,
+      "unknown_verified_positive": 0,
+      "unknown_positive_solo": 0
+    }
+  },
+  "preselection": {
+    "cases": 56,
+    "passed": 31,
+    "core_calls": 112,
+    "oracle_calls": 336,
+    "relation_positive_contributions": 17,
+    "no_initial": 2,
+    "unknown_evaluations": 0,
+    "unknown_retained": 0,
+    "unknown_verified_positive": 0,
+    "unknown_positive_solo": 0
+  },
+  "control_final": {
+    "cases": 56,
+    "passed": 36,
+    "core_calls": 106,
+    "oracle_calls": 324,
+    "relation_positive_contributions": 20,
+    "no_initial": 2,
+    "unknown_evaluations": 0,
+    "unknown_retained": 0,
+    "unknown_verified_positive": 0,
+    "unknown_positive_solo": 0
+  },
+  "postselection": {
+    "cases": 56,
+    "passed": 31,
+    "core_calls": 112,
+    "oracle_calls": 336,
+    "relation_positive_contributions": 17,
+    "no_initial": 2,
+    "unknown_evaluations": 0,
+    "unknown_retained": 0,
+    "unknown_verified_positive": 0,
+    "unknown_positive_solo": 0
+  },
+  "population_sha256": "522b9de219e9773dc33e45cb28422e46efb2dc5ee5c07375233cf44a9965a587",
+  "restart_verified": true,
+  "elapsed_seconds": 111.18783980399999,
+  "parents": {
+    "sent": {
+      "admitted": true,
+      "admission": 16
+    },
+    "form": {
+      "admitted": true,
+      "admission": 16
+    },
+    "relation": {
+      "admitted": true,
+      "admission": 16,
+      "clean": 16,
+      "shift": 16
+    }
+  },
+  "candidates": {
+    "u0": {
+      "creation": "BLIND_COMPOSITION",
+      "plan": [
+        [
+          0,
+          3
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "parents": [],
+      "mutation_scale": null
+    },
+    "u1": {
+      "creation": "BLIND_COMPOSITION",
+      "plan": [
+        [
+          4,
+          7
+        ],
+        [
+          12,
+          15
+        ]
+      ],
+      "parents": [],
+      "mutation_scale": null
+    },
+    "u2": {
+      "creation": "EXPERIENTIAL_RECOMBINATION",
+      "plan": [
+        [
+          12,
+          15
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "parents": [
+        "u0",
+        "u1"
+      ],
+      "mutation_scale": 0.45
+    }
+  },
+  "parent_observations": {
+    "u0": {
+      "mean_solo_delta": -0.18421052631578946,
+      "positive_solo": 3,
+      "released_positive": 1,
+      "distinct": 19
+    },
+    "u1": {
+      "mean_solo_delta": -0.30434782608695654,
+      "positive_solo": 1,
+      "released_positive": 0,
+      "distinct": 23
+    }
+  },
+  "selection": {
+    "u0": {
+      "proposed": "ACTIVE",
+      "reason": "INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES",
+      "metrics": {
+        "window": 4096,
+        "truncated": false,
+        "opportunities": 288,
+        "evaluations": 24,
+        "distinct_evaluated_inputs": 24,
+        "retained_contributions": 17,
+        "verified_positive_contributions": 2,
+        "distinct_positive_inputs": 2
+      },
+      "families": {
+        "g0": {
+          "cases": 4,
+          "included_verified": 1,
+          "excluded_verified": 1,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g1": {
+          "cases": 4,
+          "included_verified": 3,
+          "excluded_verified": 3,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 3,
+          "excluded_core_calls": 3,
+          "included_owner_evaluations": 0
+        },
+        "g2": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g3": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g4": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g5": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 8,
+          "excluded_core_calls": 8,
+          "included_owner_evaluations": 0
+        },
+        "g6": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        }
+      },
+      "state": null
+    },
+    "u1": {
+      "proposed": "ACTIVE",
+      "reason": "INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES",
+      "metrics": {
+        "window": 4096,
+        "truncated": false,
+        "opportunities": 288,
+        "evaluations": 29,
+        "distinct_evaluated_inputs": 29,
+        "retained_contributions": 16,
+        "verified_positive_contributions": 0,
+        "distinct_positive_inputs": 0
+      },
+      "families": {
+        "g0": {
+          "cases": 4,
+          "included_verified": 1,
+          "excluded_verified": 1,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g1": {
+          "cases": 4,
+          "included_verified": 3,
+          "excluded_verified": 3,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 3,
+          "excluded_core_calls": 3,
+          "included_owner_evaluations": 0
+        },
+        "g2": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g3": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g4": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g5": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 8,
+          "excluded_core_calls": 8,
+          "included_owner_evaluations": 0
+        },
+        "g6": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        }
+      },
+      "state": null
+    },
+    "u2": {
+      "proposed": "ACTIVE",
+      "reason": "INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES",
+      "metrics": {
+        "window": 4096,
+        "truncated": false,
+        "opportunities": 96,
+        "evaluations": 7,
+        "distinct_evaluated_inputs": 7,
+        "retained_contributions": 6,
+        "verified_positive_contributions": 0,
+        "distinct_positive_inputs": 0
+      },
+      "families": {
+        "g0": {
+          "cases": 4,
+          "included_verified": 1,
+          "excluded_verified": 1,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g1": {
+          "cases": 4,
+          "included_verified": 3,
+          "excluded_verified": 3,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 3,
+          "excluded_core_calls": 3,
+          "included_owner_evaluations": 0
+        },
+        "g2": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 4,
+          "excluded_core_calls": 4,
+          "included_owner_evaluations": 0
+        },
+        "g3": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g4": {
+          "cases": 4,
+          "included_verified": 0,
+          "excluded_verified": 0,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        },
+        "g5": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 8,
+          "excluded_core_calls": 8,
+          "included_owner_evaluations": 0
+        },
+        "g6": {
+          "cases": 4,
+          "included_verified": 4,
+          "excluded_verified": 4,
+          "regressions": 0,
+          "improvements": 0,
+          "utility_losses": 0,
+          "utility_gains": 0,
+          "included_core_calls": 12,
+          "excluded_core_calls": 12,
+          "included_owner_evaluations": 0
+        }
+      },
+      "state": null
+    }
+  },
+  "final_ci": {
+    "all_workflows_success": 17,
+    "merged_commit": "30be1c7777940f441c8b947934dc8706c073915f"
+  }
+}
