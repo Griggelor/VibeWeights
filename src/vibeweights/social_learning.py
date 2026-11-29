@@ -17,6 +17,7 @@ from . import social_revisions
 from . import social_proposals
 from . import social_deference
 from . import social_conflicts
+from . import social_head_replay
 
 CONTRACT='social-episodes-v1'
 SELF_THRESHOLD=.35
@@ -89,13 +90,15 @@ class SocialPopulation:
     no central ranking. Additive group execution is a restricted test ABI.
     A shot is an explicit experimental inclusion, not a forced positive reward.
     """
-    def __init__(self,cooperation,cores,*,width,credit_policy='leave-one-out-v1',impulse_source_sha256=None):
+    def __init__(self,cooperation,cores,*,width,credit_policy='leave-one-out-v1',impulse_source_sha256=None,head_policy='online-sgd-v1'):
         if not isinstance(cooperation,Cooperation) or type(width) is not int or not 1<=width<=64:
             raise ContractError('social store/width')
         if credit_policy not in CREDIT_POLICIES:raise ContractError('social credit policy')
         if impulse_source_sha256 is not None and (type(impulse_source_sha256) is not str or not re.fullmatch('[0-9a-f]{64}',impulse_source_sha256)):
             raise ContractError('social impulse source identity')
         self.impulse_source_sha256=impulse_source_sha256
+        if head_policy not in ('online-sgd-v1',social_head_replay.POLICY):raise ContractError('social head policy')
+        self.head_policy=head_policy
         self._cooperation=cooperation;self.db=cooperation.db;self.width=width;self.credit_policy=credit_policy
         cores=tuple(cores)
         if not 1<=len(cores)<=32:raise ContractError('social population bounds')
@@ -126,6 +129,7 @@ class SocialPopulation:
         # Preserve default v1 session identity and historical receipts.
         if credit_policy!='leave-one-out-v1':self.spec['credit_policy']=credit_policy
         if impulse_source_sha256 is not None:self.spec['impulse_source_sha256']=impulse_source_sha256
+        if head_policy!='online-sgd-v1':self.spec['head_policy']=head_policy
 
     def _bind(self,session):
         spec=json.dumps(self.spec,sort_keys=True,separators=(',',':'));sha=_hash(self.spec)
@@ -160,7 +164,7 @@ class SocialPopulation:
         # transaction: __init__ performs idempotent SQLite schema setup.
         # Reuse the same store wrapper, without executing any core.
         grown=SocialPopulation(self._cooperation,[*self.cores.values(),*new_cores],
-                               width=self.width,credit_policy=self.credit_policy,impulse_source_sha256=self.impulse_source_sha256)
+                               width=self.width,credit_policy=self.credit_policy,impulse_source_sha256=self.impulse_source_sha256,head_policy=self.head_policy)
         self.db.execute('BEGIN IMMEDIATE')
         try:
             chain=social_revisions.history(self.db,session)
@@ -207,12 +211,17 @@ class SocialPopulation:
         w,rev,prior=self._head(session,owner,peer)
         # One local squared-error SGD step on observed marginal utility.
         score=float(w@x)
-        w=w+lr*(reward-score)*x
+        observations=None
+        if self.head_policy==social_head_replay.POLICY:
+            w,observations=social_head_replay.fit(self.db,session,owner,peer,rev,x,reward)
+        else:w=w+lr*(reward-score)*x
         if not torch.isfinite(w).all():raise ContractError('social nonfinite update')
         v=w.tolist();sha=_hash([session,owner,peer,rev+1,episode,prior,v])
         self.db.execute('INSERT INTO social_heads_v1 VALUES(?,?,?,?,?,?,?,?)',
             (session,owner,peer,rev+1,episode,prior,json.dumps(v,separators=(',',':')),sha))
-        return {'owner':owner,'peer':peer,'revision':rev+1,'sha256':sha,'reward':reward,'before':score,'after':float(w@x)}
+        result={'owner':owner,'peer':peer,'revision':rev+1,'sha256':sha,'reward':reward,'before':score,'after':float(w@x)}
+        if observations is not None:result['local_replay']=observations
+        return result
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,

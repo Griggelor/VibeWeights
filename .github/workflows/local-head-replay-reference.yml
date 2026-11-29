@@ -1,0 +1,43 @@
+name: Real Qwen3 local head experience replay
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/social_head_replay.py'
+      - 'scripts/probe_latent_global_impulse.py'
+      - 'tests/test_social_head_replay_v08.py'
+      - '.github/workflows/local-head-replay-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONUTF8: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]"
+          python -m pip check
+      - name: Compare local online and replay heads on fresh instructions
+        run: python scripts/probe_latent_global_impulse.py --download-pinned-qwen3 --output replay --compare-heads
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-head-replay-evidence
+          path: |
+            replay/report.json
+            replay/*.sqlite
+            replay/*/manifest.json
+            replay/*/*.safetensors
+          if-no-files-found: warn
