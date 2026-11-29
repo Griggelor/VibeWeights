@@ -423,3 +423,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev64 candidate — separate local shadow practice
 
 - Base 86f2245328f16653b218d459fac963efde3f727e: opt-in one underexposed owner's probe within member budget, independent solo utility and self-head learning only, protected current coalition/release and no fictitious peer/generation credit. Six matched growth/control x empty/hybrid/shadow arms, fresh holdouts, actual costs. [Contract](LOCAL_SHADOW_PRACTICE.md). CI pending.
+
+### dev65 candidate — native depth/pooling and shifted readout test
+
+- Base 49a5c6f4c563b95020b673249622fdb1a52c10ae: 16/24-block mean vs last pooling, matched random/embedding controls, original train/admission with fresh clean + format-shifted paired holdouts across relation/geography/arithmetic; unchanged strict gates. [Contract](NATIVE_READOUT_DEPTH.md). CI pending.
