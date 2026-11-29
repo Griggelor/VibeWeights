@@ -1,3 +1,7 @@
 # dev79 candidate — workload-aware independent selection and substitution
 
 Base dadc2b65bfcf48e21b2696f00ff50cf48d431f97. A single consolidated fragment may run more native blocks/tokens than several original experts. Count actual evaluated members of frozen pairs, including discarded proposals. Trusted explicit cost providers for affine, multiport (including uncached-equivalent memo), blind concat/segment and constant diagnostic. Deterministic per-source native forwards, embedding tokens, token-block visits, causal token-pair/block visits and readout multiply-accumulates. No extra execution; not timing, FLOPs, allocator or energy measurement. Compare each family and each source separately, unknown provider or new source prevents cost claim; conservative componentwise no-increase gate. Separate selection requires this additional proof for explicitly experimental populations, not legacy default. Recheck on applying archive; old journal transitions retained, no automatic archive or routing. Replacement audit requires same workload gate and still has no selection authority. No hardware efficiency claim. Tests and CI pending.
+
+## Actual result
+
+All23 workflows green,323 tests per CPU configuration. Six real segment comparison reruns all abstained (concat1/4,1/4,2/4; segments3/4,1/4,3/4 for seeds7,19,41). Seed7 and41 same proofs, seed19 different. No archive or replacement; cost tests pass. Merged PR62. [Evidence](../evidence/v08-logical-workload-ci.json).

@@ -1,3 +1,7 @@
 # dev80 candidate — paired consolidation calibration on the same proof
 
 Base fc491bda2738471b1b2586fabcacccdd1f56906a. dev78 real jobs found one segment candidate calibrated4/4 and added experimentally, but its parent group differs from concat comparison; seed7 proof hashes differ, seed41 exact same proof yields0/4 both. A cross-run seed match is not exact evidence match. New optional diagnostic-only fit returns metrics without writing a candidate or promoting it. Both prespecified representations fit the identical immutable training/calibration proof from one actual learning history in one process, fixed plan and solver. Segment candidate nominated before fitting; concat diagnostic can never be staged or admitted in this trial. Assert proof hash equality and absence of diagnostic artifact. Both calibration gates remain strict. Real three seed workflow, matched same-proof calibration; later population adaptation still independent, no automatic comparative selection from diagnostic results. CI pending.
+
+## Actual result
+
+All6 workflows green,323 tests per CPU configuration. Three exact within-history proof comparisons: concat1/4,1/4,2/4 vs segment3/4,4/4,3/4. One staged experimental child (seed19),33 actual evaluations and3 verified positive contributions in96 practice cases; final30/56 vs original control39; replacement audit zero causal replacements and no_loss=false, retain parents, no archive. Merged PR63. [Evidence](../evidence/v08-same-proof-consolidation-ci.json).

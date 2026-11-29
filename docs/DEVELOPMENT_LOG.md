@@ -481,3 +481,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev76–77 final verification; dev78–79 continuation
 
 - dev76/77 merged: all4+19 workflows green,320/321 CPU tests x4 respectively. Actual three fits28/28 training, calibration1/4,1/4,2/4, all abstain; final94/168 both arms vs115 control. No real substitution. dev78 generic segment-preserving feature representation PR61; dev79 independent native workload evidence PR62, CI pending.
+
+### dev78–80 final verification; dev81–82 continuation
+
+- dev78–80 merged: all6+23+6 workflows green,321/323/323 CPU tests x4. dev80 exact same proof concat4/12 vs segment10/12 calibration, one admitted experimental child,33 evaluations,3 verified positive learning contributions, zero causal replacement; final30/56 vs39 original control. No archive. dev81 exact composite alternatives PR64, matched post-admission study; dev82 block-granular sharing PR65, real structural parity probe. CI pending.

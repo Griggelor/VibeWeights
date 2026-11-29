@@ -34,3 +34,7 @@ Nutzerfrage: Das Prinzip bleibt eine Population unbekannt kompetenter importiert
 ## Verifizierte Fortsetzung dev76–79
 
 - dev76/77: alle 23 Workflows erfolgreich, 321 Regressionstests je Plattformkonfiguration im dev77-Stand. Reale Konsolidierung dreier Gruppen aus verifizierten Ergebnissen: Training28/28 je Kandidat, Kalibrierung1/4,1/4,2/4. Alle abgelehnt; kein neuer Experte, kein realer Ersetzungsnachweis. Technische Substitutions- und Verlustschutztests erfolgreich. dev78 erprobt optional getrennte native Eingabesegmentmerkmale ohne fachliche Zuordnung. dev79 ergänzt vergleichbare logische Rechenarbeitskennwerte, nicht bloß Aufrufzahlen. Beide Kandidaten, CI ausstehend; keine Produktions- oder Hardwareabnahme.
+
+## Verifizierte Fortsetzung dev78–82
+
+- dev78–80: alle 35 Workflows erfolgreich, 323 Regressionstests je Plattformkonfiguration im dev80-Stand. Exakt gleiche Kooperationsnachweise: bisherige/neue Repräsentation4/12→10/12 Kalibrierung, ein experimentell aufgenommener konsolidierter Experte,33 tatsächliche Erprobungen und3 verifizierte positive Beiträge während der Lernphase; final30/56 gegenüber39/56 Ursprungskontrolle, keine kausale Ersetzung, keine Archivierung. Logische Kostenprüfung integriert, keine GPU-Messung. dev81 erprobt echte gleichwertige kollektive Vorschläge, dev82 gemeinsame unveränderliche Decoderblöcke bei überlappenden Fragmenten. Beide CI ausstehend; keine Produktions- oder Hardwareabnahme.
