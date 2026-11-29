@@ -92,12 +92,15 @@ def audit_replacement(pop,session,child,parents,cases,*,proposal_policy='learned
     coverage=all(x['parents_verified']>0 and x['candidate_verified']>0 for x in stats.values())
     cost_ok=all(x['candidate_core_calls']<=x['parents_core_calls'] for x in stats.values())
     saved=sum(x['parents_core_calls']-x['candidate_core_calls'] for x in stats.values())
-    reason=('SUBSTITUTION_EVIDENCE' if no_loss and coverage and cost_ok and saved>0 and causal>=MIN_CAUSAL else
+    from .logical_workload import compare
+    workload=compare(pop,pairs,'parents','candidate')
+    reason=('SUBSTITUTION_EVIDENCE' if no_loss and coverage and cost_ok and workload['no_increase'] and saved>0 and causal>=MIN_CAUSAL else
             'RETAIN_PARENTS')
     report={'contract':CONTRACT,'session':session,'source':source,'child':child,'child_artifact':pop.identities[child],
             'parents':{k:pop.identities[k] for k in parents},'reference_only':allow_reference,
-            'metrics':metrics,'families':stats,'pairs':pairs,'reason':reason,'gates':{
+            'metrics':metrics,'families':stats,'pairs':pairs,'logical_workload':workload,'reason':reason,'gates':{
                 'no_loss':no_loss,'coverage':coverage,'cost_ok':cost_ok,'saved_core_calls':saved,
+                'logical_workload_ok':workload['no_increase'],
                 'causal_replacements':causal,'min_causal_replacements':MIN_CAUSAL},
             'selection_authority':False}
     key=_hash(report);db=pop.db;db.execute('BEGIN IMMEDIATE')
