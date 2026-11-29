@@ -80,3 +80,35 @@ def test_archive_releases_owned_native_tensors_and_preserves_artifacts(snapshot,
         assert 'a' not in p.run('s','live',[1.],pack_ports([[90],[2],[3]]),oracle,
             oracle_id='held',all_active=True,learn=False)['members']
     finally:db.close()
+
+def test_cold_exposure_uses_existing_slot_and_distinct_inputs(snapshot,tmp_path):
+    root=tmp_path/'fragments';build(snapshot,root)
+    pool=BlindNativePool(FragmentStore(root,max_tokens=128),separator=1)
+    stage_blind(pool,tmp_path/'a',id='a',count=3,plan=[[0,1]],seed=7)
+    a=BlindFragmentCore(pool,tmp_path/'a')
+    anchor=AffineSocialCore('anchor',[[0.]*6]*3,[1.,0.,0.])
+    db=Cooperation(tmp_path/'cold.sqlite')
+    try:
+        p=SocialPopulation(db,[anchor,a],width=1,credit_policy='isolated-activation-v2',
+            impulse_source_sha256='1'*64,reference_abi='signed-binary-multiport-v1',
+            experimental_policy='blind-fragment-v1')
+        oracle=lambda v:(False,0.)
+        payload=pack_ports([[1],[2],[3]])
+        r=p.run('s','none',[1.],payload,oracle,oracle_id='test',cold_shots=True)
+        assert not r['shot_ids'] and r['cold_shots']['slots']==0
+        r=p.run('s','first',[1.],payload,oracle,oracle_id='test',shots=1,cold_shots=True,member_budget=1)
+        assert r['shot_ids']==['a'] and r['cold_shots']['selected']=='a'
+        assert r['core_calls']==1 and not r['verified']
+        r=p.run('s','duplicate',[1.],payload,oracle,oracle_id='test',shots=1,cold_shots=True)
+        assert r['cold_shots']['selected'] is None and not r['cold_shots']['requests']
+        for i in range(2,33):
+            r=p.run('s',f'new-{i}',[1.],pack_ports([[i],[2],[3]]),oracle,oracle_id='test',shots=1,cold_shots=True)
+            assert r['cold_shots']['selected']=='a' and r['core_calls']==1
+        r=p.run('s','mature',[1.],pack_ports([[33],[2],[3]]),oracle,oracle_id='test',shots=1,cold_shots=True)
+        assert r['cold_shots']['selected'] is None
+        with pytest.raises(ContractError,match='cold shot policy'):
+            p.run('s','frozen',[1.],payload,oracle,oracle_id='test',shots=1,cold_shots=True,learn=False)
+        with pytest.raises(ContractError,match='identity'):
+            p.run('s','first',[1.],payload,oracle,oracle_id='test',shots=1,member_budget=1)
+        assert p.run('s','first',[1.],payload,oracle,oracle_id='test',shots=1,cold_shots=True,member_budget=1)['historical']
+    finally:db.close()

@@ -262,13 +262,15 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None):
+            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None,cold_shots=False):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
         It receives only the additive group value. No oracle calls before
         participation is fixed. It cannot provide an ideal member assignment.
         """
+        if type(cold_shots) is not bool or (cold_shots and (learn is not True or all_active or selection_intervention is not None or self.experimental_policy!='blind-fragment-v1')):
+            raise ContractError('social cold shot policy')
         if selection_intervention is not None:
             if (type(selection_intervention) not in (tuple,list) or len(selection_intervention)!=2
                 or selection_intervention[0] not in self.cores or selection_intervention[1] not in ('exclude','include')
@@ -313,6 +315,7 @@ class SocialPopulation:
         if local_probe:spec['local_probe']='local-shadow-v1'
         if local_probe_pair:spec['local_probe_pair']='verified-shadow-pair-v1'
         if selection_intervention is not None:spec['selection_intervention']=list(selection_intervention)
+        if cold_shots:spec['cold_shots']='distinct-exposure-v1'
         self.db.execute('BEGIN IMMEDIATE')
         try:
             chain=self._bind(session)
@@ -380,7 +383,15 @@ class SocialPopulation:
             empty_trigger=bool(empty_shots and not members)
             shot_count=empty_shots if empty_trigger else shots
             available=sorted(eligible-members)
-            shot_ids=random.Random(seed).sample(available,min(shot_count,len(available),member_budget-len(members)))
+            n=min(shot_count,len(available),member_budget-len(members))
+            cold_record=None
+            if cold_shots:
+                from .cold_exposure import choose_cold
+                cold_record=choose_cold(self,session,chain,available,payload,seed,episode,n)
+            selected=cold_record['selected'] if cold_record is not None else None
+            if selected is None:shot_ids=random.Random(seed).sample(available,n)
+            else:
+                shot_ids=[selected]+random.Random(seed).sample([k for k in available if k!=selected],n-1)
             for peer in shot_ids:
                 emit(Op.SHOT,peer);members.add(peer)
             exploration_members=set(shot_ids)
@@ -507,6 +518,7 @@ class SocialPopulation:
                      'released':total if full['verified'] else None,'utility':full['utility'],
                      'without':without,'marginal':marginal,'updates':changes,
                      'core_calls':len(evaluated),'oracle_calls':1+len(without)}
+            if cold_shots:receipt['cold_shots']=cold_record
             if residency is not None:receipt['residency']=residency
             if selection_intervention is not None:receipt['selection_intervention']=list(selection_intervention)
             if coordination is not None:

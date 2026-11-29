@@ -34,7 +34,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     parser.add_argument('--output',type=Path,required=True)
-    parser.add_argument('--seed',type=int,choices=(7,19,41),default=7);args=parser.parse_args()
+    parser.add_argument('--seed',type=int,choices=(7,19,41),default=7)
+    parser.add_argument('--cold-exposure',action='store_true');args=parser.parse_args()
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
     start=perf_counter();seed=args.seed
@@ -49,7 +50,7 @@ def main():
     store=FragmentStore(root/'fragments',device='cpu',max_tokens=63)
     old=datasets()['relation'];clean,shift=fresh()
     specs=[*ARMS,('relation',16,'last-l2-v1',old[0],old[1])]
-    train=[];cores=[];report={'status':'PARENT_ADMISSION_FAILED','seed':seed,'parents':{},'candidates':{}}
+    train=[];cores=[];report={'status':'PARENT_ADMISSION_FAILED','seed':seed,'cold_exposure':args.cold_exposure,'parents':{},'candidates':{}}
     final=[cases(g) for g in FINAL_TEXTS];selection=[cases(g) for g in SELECT_TEXTS]
     usage=[cases(SENT_USAGE+NEW_SENT),cases(FORM_USAGE+NEW_FORM),cases(old[2]+clean['relation']+shift['relation'])]
     for i,(name,depth,pooling,t,a) in enumerate(specs):
@@ -95,8 +96,9 @@ def main():
                     payload,oracle=task(g,examples)
                     rows.append(q.run('s',f'{prefix}-{i}',tv[g][i%len(tv[g])],payload,oracle,oracle_id='blind-use-v1',
                         shots=int(i%period==0),empty_shots=int(i%period!=0),shot_recall=True,seed=shotseed,
-                        proposal_policy='learned-deference-v2',peer_credit_policy='counterfactual-shot-v1'))
-                return metric(rows,ids)
+                        proposal_policy='learned-deference-v2',peer_credit_policy='counterfactual-shot-v1',
+                        cold_shots=bool(args.cold_exposure and ids)))
+                return {**metric(rows,ids),'cold_grants':sum(bool(r.get('cold_shots',{}).get('selected')) for r in rows)}
             report['genesis_training']=train_run(p,schedule(train,900),'genesis',4,())
             db.db.backup(control.db);q=pop(control)
             blind=[]
