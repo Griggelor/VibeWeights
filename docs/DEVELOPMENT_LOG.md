@@ -415,3 +415,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev62 candidate — actual generation-derived evidence
 
 - Base 1cd72f91cc93997e2227399574a538ade3058e01: generation-bound local requests require verified positive contribution by a new identity, exact proof rechecked, old defaults unchanged. Three real histories, first-generation growth then isolated additional verified usage, strict second-generation admission and matched control only if admitted. [Contract](GENERATION_DERIVED_LEARNING.md). CI pending.
+
+### dev63 candidate — correct label coupling in generation experience fixture
+
+- Base d51ea9ec58561e912e4906bd34bb8da4543caf62: dev62 odd offset between alternating labels couples outputs. Retain original result, add crossed permutation control (all four combinations, same inputs/seeds/count), record actual eligible pair counts, all request/admission gates unchanged. [Contract](CROSSED_GENERATION_EXPERIENCE.md). CI pending.

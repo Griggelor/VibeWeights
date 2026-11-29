@@ -14,7 +14,7 @@ from latent_peer_credit_trial import assess
 GEN_ORACLE='generation-utility-v1'
 
 def multigeneration_trial(db,root,cores,inner,admitted,source_sha,held_vectors,explore_vectors,held,usage,
-                          *,oracle_id,experience,second_admission,history_seed):
+                          *,oracle_id,experience,second_admission,history_seed,crossed=False):
     width=len(held_vectors[0][0])
     def population(store,added=()):
         return SocialPopulation(store,[*[OfflineMemo(c) for c in cores],Distractor(),*added],
@@ -42,9 +42,15 @@ def multigeneration_trial(db,root,cores,inner,admitted,source_sha,held_vectors,e
     # No expert is forced into a group; only the ordinary local mechanisms.
     rows=[]
     if len(experience[0])!=len(experience[1]):raise RuntimeError('experience pair mismatch')
+    pair_counts={phase:{f'{a}{b}':0 for a in (0,1) for b in (0,1)} for phase in ('natural','hybrid')}
+    if crossed and (len(experience[0])%4 or any(y!=1-i%2 for group in experience for i,(_,y) in enumerate(group))):
+        raise RuntimeError('crossed experience fixture must be alternating balanced blocks')
     for phase in ('natural','hybrid'):
+        permutation=(0,2,3,1) if phase=='natural' else (1,3,2,0)
         for i,a in enumerate(experience[0]):
-            b=experience[1][(i+5)%len(experience[1])]
+            j=4*(i//4)+permutation[i%4] if crossed else (i+5)%len(experience[1])
+            b=experience[1][j]
+            pair_counts[phase][f'{a[1]}{b[1]}']+=1
             _,payload,oracle,_=task(2,a,b)
             shots=int(phase=='hybrid' and i%4==0)
             r=grown.run('source',f'gen1-{phase}-{i}',explore_vectors[2][i%len(explore_vectors[2])],
@@ -53,7 +59,9 @@ def multigeneration_trial(db,root,cores,inner,admitted,source_sha,held_vectors,e
                 peer_credit_policy='counterfactual-shot-v1')
             helpful=[k for k in first_ids if k in r['members'] and r['marginal'][k]>0]
             rows.append({'episode':r['episode'],'phase':phase,'verified':r['verified'],
-                'helpful_first_generation':helpful,'core_calls':r['core_calls'],'shots':len(r['shot_ids'])})
+                'helpful_first_generation':helpful,'core_calls':r['core_calls'],'shots':len(r['shot_ids']),
+                **({'label_pair':f'{a[1]}{b[1]}'} if crossed else {})})
+    if crossed and any(len(set(v.values()))!=1 for v in pair_counts.values()):raise RuntimeError('crossed label imbalance')
     proof_check(db,first)
     eligible,counts=_window(db,'source',GEN_ORACLE,1024,generation_parent_sha=parent)
     expected={r['episode'] for r in rows if r['verified'] and r['helpful_first_generation']}
@@ -63,6 +71,9 @@ def multigeneration_trial(db,root,cores,inner,admitted,source_sha,held_vectors,e
         'first_experts':list(first_ids),'first_learning':first_learning,'experience':rows,
         'eligible_generation_receipts':len(eligible),'coverage':counts,'second_requests':requests,
         'second_candidates':{},'second_admitted':[]}
+    if crossed:
+        result['experience_pairing']={'policy':'crossed-v1','counts':pair_counts,
+            'eligible_by_pair':{k:sum(r['verified'] and bool(r['helpful_first_generation']) and r['label_pair']==k for r in rows) for k in ('00','01','10','11')}}
     accepted=[]
     for req in requests:
         if req['status']!='REQUESTED':continue
