@@ -227,13 +227,15 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1'):
+            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
         It receives only the additive group value. No oracle calls before
         participation is fixed. It cannot provide an ideal member assignment.
         """
+        if type(empty_shots) is not int or not 0<=empty_shots<=32 or (empty_shots and shots):
+            raise ContractError('social empty workspace shot budget')
         if peer_credit_policy not in ('legacy-v1','counterfactual-shot-v1'):
             raise ContractError('social peer credit policy')
         if peer_credit_policy!='legacy-v1' and self.credit_policy!='isolated-activation-v2':
@@ -260,6 +262,7 @@ class SocialPopulation:
         if proposal_policy!='additive-v1':spec['proposal_policy']=proposal_policy
         if shot_recall:spec['shot_recall']=True
         if peer_credit_policy!='legacy-v1':spec['peer_credit_policy']=peer_credit_policy
+        if empty_shots:spec['empty_shots']=empty_shots
         spec_sha=_hash(spec)
         self.db.execute('BEGIN IMMEDIATE')
         try:
@@ -314,8 +317,10 @@ class SocialPopulation:
                 events.extend(deference['events'])
             # Random exploration, independent of competence scores; only
             # inactive candidates, no repeat, and bounded by remaining budget.
+            empty_trigger=bool(empty_shots and not members)
+            shot_count=empty_shots if empty_trigger else shots
             available=sorted(set(self.cores)-members)
-            shot_ids=random.Random(seed).sample(available,min(shots,len(available),member_budget-len(members)))
+            shot_ids=random.Random(seed).sample(available,min(shot_count,len(available),member_budget-len(members)))
             for peer in shot_ids:
                 emit(Op.SHOT,peer);members.add(peer)
             exploration_members=set(shot_ids)
@@ -393,6 +398,7 @@ class SocialPopulation:
             if coordination is not None:
                 receipt['proposal_coordination']={**coordination,'evaluated':evaluated}
                 receipt['evaluated_members']=sorted(evaluated)
+            if empty_shots:receipt['empty_shots']={'budget':empty_shots,'triggered':empty_trigger,'used':len(shot_ids)}
             if peer_credit_policy!='legacy-v1':receipt['peer_credit_policy']=peer_credit_policy
             if shot_recall:
                 receipt['shot_recall']={'enabled':True,'roots':shot_ids,

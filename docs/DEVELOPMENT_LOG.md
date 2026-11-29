@@ -391,3 +391,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev57 candidate — isolate readout robustness
 
 - Base 87c39bbec95999bca575ecf074a42da46b2ce4c1: original vs matched ordinary/diverse training expansion, pretrained/random/embedding controls; strict original admission unchanged, independent clean/challenge fixtures and reload parity. No social heads or automatic activation of rejected controls. [Contract](READOUT_ROBUSTNESS.md). CI pending.
+
+### dev58 candidate — bounded empty workspace exploration
+
+- Base 33580ec0b6481646d04f11a809b8ec6402b5a361: dev55 failure mode no activation, technical empty-workspace trigger uses existing bounded random shot mechanism, no router/threshold changes or extra oracle attempts. Real matched frozen heads, no shots vs unconditional1/2 vs empty-only1/2; independent tasks, nonempty behavior invariant. [Contract](EMPTY_WORKSPACE_EXPLORATION.md). CI pending.
