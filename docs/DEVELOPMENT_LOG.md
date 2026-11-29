@@ -357,3 +357,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 
 - dev49 real CI46247445997 job141297677894: onehot72/72, shallow30/72, deep mean40/72, deep last32/72, constant0/72; joint6/18/10 out of24 for latent variants, zero without recall. 94.269s CPU. [Evidence](../evidence/v08-latent-perception-depth-ci.json).
 - dev51 940c43a46f7011ad9285d2fcce319cbab9bd8632: source-bound latent joint release proof, no hardcoded goal coordinate, legacy unchanged; local scanner and inner learner integrated. Real deep mean seed7, 600 social episodes, 32 natural and32 exploratory usage attempts, two fresh16 final sets, strict gate; tiny evidence test. [Contract](LATENT_USAGE_EVIDENCE.md). Results pending.
+
+### dev50 measured local replay
+
+- CI46247672129 job141298413300: Matched fresh 24 tasks per seed: one-hot72/72, latent SGD44/72 (14,16,14), latent replay42/72 (12,14,16), both constant controls0/72. Joint SGD10/24 vs replay12/24; without recall joint0/24 vs2/24. Overall no recall34/72 in both latent arms. SGD54 core calls/44 invitations; replay62 calls/24 invitations. 152.729s combined CPU, no isolated latency measure. No overall quality or compute advantage, preserve SGD default. Technical baseline pending at recording. [Evidence](../evidence/v08-local-head-replay-ci.json).
