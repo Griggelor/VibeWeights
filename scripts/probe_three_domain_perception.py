@@ -69,6 +69,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--download-pinned-qwen3',action='store_true',required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--directional-credit',action='store_true')
     args=p.parse_args()
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer
@@ -111,8 +112,9 @@ def main():
         if len(set(flat))!=42 or len(set(held_flat))!=28 or set(flat)&set(held_flat):raise RuntimeError('impulse split')
         if set(held_flat)&{tokens(v) for g in HELD_INSTRUCTIONS for v in g}:raise RuntimeError('previous instruction overlap')
         projections={};report['projection']={}
-        for name,depth,pooling in (('mean16',16,'token-l2-mean-v1'),('last16',16,'last-l2-v1'),
-                                   ('mean6',6,'token-l2-mean-v1'),('last6',6,'last-l2-v1')):
+        settings=(('mean16',16,'token-l2-mean-v1'),('last16',16,'last-l2-v1'),
+                  ('mean6',6,'token-l2-mean-v1'),('last6',6,'last-l2-v1'))
+        for name,depth,pooling in (settings[:2] if args.directional_credit else settings):
             source=FrozenPrefix(store,depth,pooling=pooling)
             report['projection'][name]=fit_impulse(source,flat,output=root/name,rank=16)
             impulse=LatentImpulse(source,root/name)
@@ -132,8 +134,11 @@ def main():
         for seed in (7,19,41):
             rng=random.Random(seed)
             schedule=[(rng.randrange(7),[rng.choice(v) for v in train],rng.randrange(2**63)) for _ in range(900)]
-            for mode in ('onehot','constant','mean16','last16','mean6','last6'):
-                source_sha,tv,hv=projections.get(mode,(None,None,None))
+            modes=(('mean16','last16','mean16-directional','last16-directional') if args.directional_credit else
+                   ('onehot','constant','mean16','last16','mean6','last6'))
+            for mode in modes:
+                directional=mode.endswith('-directional')
+                source_sha,tv,hv=projections.get(mode.removesuffix('-directional'),(None,None,None))
                 width=7 if mode=='onehot' else 17
                 def vector(g,i,final=False):
                     if mode=='onehot':return tuple(float(j==g) for j in range(7))
@@ -143,7 +148,8 @@ def main():
                 def population(db,memos):
                     return SocialPopulation(db,[*memos,Distractor()],width=width,
                         credit_policy='isolated-activation-v2',impulse_source_sha256=source_sha,
-                        reference_abi='signed-binary-multiport-v1' if source_sha is not None else None)
+                        reference_abi='signed-binary-multiport-v1' if source_sha is not None else None,
+                        self_credit_policy='directional-v1' if directional else 'magnitude-v1')
                 path=root/f'{seed}-{mode}.sqlite';db=Cooperation(path)
                 memos=[MultiPortMemo(c) for c in cores]
                 try:
