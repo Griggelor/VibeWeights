@@ -387,3 +387,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev56 candidate — causal credit replication with no-growth controls
 
 - Base 151001675dac59d53dd16a1f5a84065e002267ee: independent histories seed7/19/41, strict independent inner admission, 4 matched control/growth x legacy/causal blockwise arms per eligible history, fresh 18 instructions/36 tasks, same 96 prior-usage exploration cases. No forced admission, no change to default policy. [Contract](CAUSAL_CREDIT_REPLICATION.md). CI pending.
+
+### dev57 candidate — isolate readout robustness
+
+- Base 87c39bbec95999bca575ecf074a42da46b2ce4c1: original vs matched ordinary/diverse training expansion, pretrained/random/embedding controls; strict original admission unchanged, independent clean/challenge fixtures and reload parity. No social heads or automatic activation of rejected controls. [Contract](READOUT_ROBUSTNESS.md). CI pending.
