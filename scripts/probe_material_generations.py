@@ -199,7 +199,7 @@ def main():
                             reference_abi=z.reference_abi,self_credit_policy=z.self_credit_policy,experimental_policy=z.experimental_policy)
                         rows=[]
                         for i,c in enumerate(suites[key]):
-                            rows.append(q.run("s",f"{label}-{key}-{mode}-{i}",c["impulse"],c["payload"],c["oracle"],
+                            rows.append(q.run("s",f"{key}-held-{i}",c["impulse"],c["payload"],c["oracle"],
                                 oracle_id=c["oracle_id"],seed=c["seed"],learn=False,recall=flag,proposal_policy=POLICY))
                         if _source(q,"s")["heads_sha256"]!=before["heads_sha256"] or any(r["updates"] for r in rows):
                             raise ContractError("material frozen changed heads")
@@ -251,7 +251,7 @@ def main():
                     "selection":{k:v["reason"] for k,v in out["selection_reports"].items()},
                     "checkpoint_sha256":receipt["sha256"],
                     "material_bytes":sum(v["bytes"] for k,v in receipt["manifest"]["files"].items() if k.startswith("experts/"))})
-                _write(output/"progress.json",report)
+                _write(output/"progress.json",{**report,"status":"IN_PROGRESS"})
                 boundary=out["next_after_episode"]
                 # Release owned references then reconstruct exact sealed state.
                 for c in z.cores.values():
