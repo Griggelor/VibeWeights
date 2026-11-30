@@ -47,6 +47,32 @@ def test_blind_unknown_candidates_and_experiential_recombination(snapshot,tmp_pa
             assert child.id==request['id'] and child.id not in p.cores
             assert all(q['after']['episode']=='genesis' for q in child.m['parents'])
         assert db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()==old_heads
+        from vibeweights.random_weight_exploration import stage_random_exploration,choose_parent
+        import torch
+        owner=choose_parent(p,'s',seed=71);parent=p.cores[owner]
+        original={k:v.clone() for k,v in parent.t.items()}
+        clone=stage_random_exploration(p,'s',tmp_path/'clone',id='clone',seed=71,rate=0.)
+        mutation=stage_random_exploration(p,'s',tmp_path/'mutated',id='mutated',seed=71)
+        assert clone['parents'][0]['owner']==mutation['parents'][0]['owner']==owner
+        cc=BlindFragmentCore(pool,tmp_path/'clone',evidence_store=db)
+        mm=BlindFragmentCore(pool,tmp_path/'mutated',evidence_store=db)
+        assert cc.m['plan']==mm.m['plan']==parent.m['plan']
+        assert all(torch.equal(cc.t[k],v) and torch.equal(parent.t[k],v) for k,v in original.items())
+        assert not torch.equal(mm.t['w'],original['w'])
+        assert mm.m['parents'][0]['metrics']['w']['relative_delta']==pytest.approx(.05,abs=1e-6)
+        payload=pack_ports([[50],[2],[3]])
+        assert cc.contribute(payload)==parent.contribute(payload)
+        # Admission on an exact copied history leaves parents and heads intact.
+        trial=Cooperation()
+        try:
+            db.db.backup(trial.db)
+            q=SocialPopulation(trial,[anchor,a,b],**options)
+            before=q.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()
+            q=q.extend('s',[BlindFragmentCore(pool,tmp_path/'mutated',evidence_store=trial)],expected_sha=_hash(q.spec))
+            assert q.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()==before
+            q.run('s','mutation-fresh',[1.],payload,oracle,oracle_id='held',learn=False)
+        finally:trial.close()
+
         bad={**local,'chosen':[]}
         with pytest.raises(ContractError,match='stale or not chosen'):
             stage_request(p,bad,selected[0]['id'],tmp_path/'forged-request')
