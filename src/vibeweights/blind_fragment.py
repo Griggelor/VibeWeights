@@ -24,6 +24,7 @@ from . import social_revisions
 CONTRACT='blind-fragment-composition-v1'
 MIN_EXPERIENCE=8
 EXPERIENCE_WINDOW=4096
+RANDOM_EXPLORATION=('IDENTICAL_WEIGHT_CLONE','RANDOM_WEIGHT_MUTATION')
 THRESHOLD=.8
 FEATURE_DEFAULT='concat-mean-v1'
 FEATURE_SEGMENTS='segment-mean-last-v1'
@@ -270,8 +271,8 @@ class BlindFragmentCore:
         if (_hash(m)!=env['sha256'] or m['contract']!=CONTRACT or m['source']!=_source(pool,plan,mode)
             or m['threshold']!=THRESHOLD or m['status']!='EXPERIMENTAL_UNKNOWN_COMPETENCE'
             or type(count) is not int or not 3<=count<=8 or type(m['seed']) is not int or not 0<=m['seed']<2**63
-            or m['creation'] not in ('BLIND_COMPOSITION','EXPERIENTIAL_MUTATION','EXPERIENTIAL_RECOMBINATION','EXPERIENTIAL_CONSOLIDATION')
-            or type(m['parents']) is not list or (m['creation']!='EXPERIENTIAL_CONSOLIDATION' and len(m['parents'])!=({'BLIND_COMPOSITION':0,'EXPERIENTIAL_MUTATION':1,'EXPERIENTIAL_RECOMBINATION':2}.get(m['creation'])))
+            or m['creation'] not in ('BLIND_COMPOSITION','EXPERIENTIAL_MUTATION','EXPERIENTIAL_RECOMBINATION','EXPERIENTIAL_CONSOLIDATION',*RANDOM_EXPLORATION)
+            or type(m['parents']) is not list or (m['creation']!='EXPERIENTIAL_CONSOLIDATION' and len(m['parents'])!=({'BLIND_COMPOSITION':0,'EXPERIENTIAL_MUTATION':1,'EXPERIENTIAL_RECOMBINATION':2,**dict.fromkeys(RANDOM_EXPLORATION,1)}.get(m['creation'])))
             or ('group_evidence' in m)!=(m['creation']=='EXPERIENTIAL_CONSOLIDATION')):
             raise ContractError('blind fragment manifest integrity')
         self.id=identifier(m['id']);self.output_width=count;self.artifact_sha256=env['sha256'];self.m=m;self.pool=pool
@@ -315,6 +316,9 @@ class BlindFragmentCore:
             proof=self.m['group_evidence'];validate_group(self.evidence_store,proof)
             if self.m['parents']!=proof['parents'] or proof['output_width']!=self.output_width:
                 raise ContractError('consolidation parent identity')
+        elif self.m['creation'] in RANDOM_EXPLORATION:
+            from .random_weight_exploration import validate_exploration
+            validate_exploration(self.evidence_store,self.m,self.t)
         else:
             for proof in self.m['parents']:validate_experience(self.evidence_store,proof)
     def assert_admission(self,cooperation,session,count):
