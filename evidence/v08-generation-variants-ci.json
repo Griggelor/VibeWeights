@@ -1,0 +1,59 @@
+{
+  "kind": "CI status and test-log summary",
+  "head": "67e62924fbb95ffe7c17433f4e083e09428906fa",
+  "merged": "756f79329cb593e8c7e9a3a11b56643457f84dda",
+  "cpu_run": 46402341596,
+  "cpu_jobs": [
+    {
+      "id": 141791738003,
+      "passed": 337
+    },
+    {
+      "id": 141791738078,
+      "passed": 337
+    },
+    {
+      "id": 141791738223,
+      "passed": 337
+    },
+    {
+      "id": 141791738346,
+      "passed": 337
+    }
+  ],
+  "real_regression_runs": [
+    {
+      "id": 46402341746,
+      "conclusion": "success"
+    },
+    {
+      "id": 46402341723,
+      "conclusion": "success"
+    },
+    {
+      "id": 46402341678,
+      "conclusion": "success"
+    },
+    {
+      "id": 46402341670,
+      "conclusion": "success"
+    },
+    {
+      "id": 46402341651,
+      "conclusion": "success"
+    },
+    {
+      "id": 46402341650,
+      "conclusion": "success"
+    },
+    {
+      "id": 46402341601,
+      "conclusion": "success"
+    },
+    {
+      "id": 46402341593,
+      "conclusion": "success"
+    }
+  ],
+  "new_population_descendant_measured": false
+}
