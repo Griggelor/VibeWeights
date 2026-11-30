@@ -1,0 +1,152 @@
+{
+  "kind": "Actual CI log summary",
+  "run": 46510052403,
+  "job": 142170618787,
+  "head": "a01e685fdebede0b3f72db72106e57861a11f3ce",
+  "pr": 76,
+  "conclusion": "success",
+  "tiny_passed": 1,
+  "cpu_matrix_pending": true,
+  "main_integrated": false,
+  "report": {
+    "status": "COMPLETED",
+    "recipe_sha256": "869d5f71782552d5cc36274d43dfbc80208b514911c84cee04b953bdfdb4a3fe",
+    "recipe": {
+      "contract": "native-cow-mutation-v1",
+      "source_sha256": "77fa7c2305b4973d0529670d3275b67c7e1b24255f65267a5e3eebeb9e115f69",
+      "plan": [
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "seed": 91004,
+      "rate": 0.05,
+      "block": 1,
+      "original_block_sha256": "6a6e02e7329ad11882ad40a5b5f6e27ec0d9680d6271ffcaf1e8cde3e25b15f4",
+      "original_tensor_sha256": "62bc35fc6d9f40ce2f70da679532891009e3504ac1acc17d325b24ffbd269deb",
+      "variant_tensor_sha256": "abd3ff499ac560998f059f2e9172915ec4ce24ba539251a691a7ed0bd20e3e8c",
+      "torch_version": "2.10.0+cpu",
+      "metrics": {
+        "input_layernorm.weight": {
+          "relative_delta": 0.049999998862859434,
+          "rms": 0.14688239896045693,
+          "elements": 1024,
+          "changed": 1024
+        },
+        "mlp.down_proj.weight": {
+          "relative_delta": 0.05000000001344583,
+          "rms": 0.023023412143239077,
+          "elements": 3145728,
+          "changed": 3145728
+        },
+        "mlp.gate_proj.weight": {
+          "relative_delta": 0.04999999998906155,
+          "rms": 0.044252358847895676,
+          "elements": 3145728,
+          "changed": 3145725
+        },
+        "mlp.up_proj.weight": {
+          "relative_delta": 0.04999999998211237,
+          "rms": 0.02365282829646035,
+          "elements": 3145728,
+          "changed": 3145727
+        },
+        "post_attention_layernorm.weight": {
+          "relative_delta": 0.05000000065213818,
+          "rms": 0.9074638372619197,
+          "elements": 1024,
+          "changed": 1024
+        },
+        "self_attn.k_norm.weight": {
+          "relative_delta": 0.050000000031691284,
+          "rms": 4.609598527656865,
+          "elements": 128,
+          "changed": 128
+        },
+        "self_attn.k_proj.weight": {
+          "relative_delta": 0.0500000000031237,
+          "rms": 0.029285117840890617,
+          "elements": 1048576,
+          "changed": 1048576
+        },
+        "self_attn.o_proj.weight": {
+          "relative_delta": 0.050000000022993166,
+          "rms": 0.0270989063820043,
+          "elements": 2097152,
+          "changed": 2097150
+        },
+        "self_attn.q_norm.weight": {
+          "relative_delta": 0.05000000055283668,
+          "rms": 1.752079757102971,
+          "elements": 128,
+          "changed": 128
+        },
+        "self_attn.q_proj.weight": {
+          "relative_delta": 0.04999999998838969,
+          "rms": 0.03109933855581618,
+          "elements": 2097152,
+          "changed": 2097152
+        },
+        "self_attn.v_proj.weight": {
+          "relative_delta": 0.050000000010613735,
+          "rms": 0.028726535273721203,
+          "elements": 1048576,
+          "changed": 1048575
+        }
+      },
+      "private_parameter_bytes": 62923776,
+      "scope": "CPU_FP32_NATIVE_BLOCK_ONLY"
+    },
+    "cases": [
+      {
+        "tokens": 1,
+        "clone_exact": true,
+        "parent_exact": true,
+        "changed": true,
+        "max_abs_delta": 0.8360152244567871
+      },
+      {
+        "tokens": 5,
+        "clone_exact": true,
+        "parent_exact": true,
+        "changed": true,
+        "max_abs_delta": 0.8625440001487732
+      },
+      {
+        "tokens": 17,
+        "clone_exact": true,
+        "parent_exact": true,
+        "changed": true,
+        "max_abs_delta": 1.0062156915664673
+      },
+      {
+        "tokens": 31,
+        "clone_exact": true,
+        "parent_exact": true,
+        "changed": true,
+        "max_abs_delta": 1.3762052059173584
+      }
+    ],
+    "sharing": {
+      "shared_indices": [
+        0,
+        4,
+        5
+      ],
+      "private_indices": [
+        1
+      ],
+      "private_parameter_bytes": 62923776,
+      "logical_parameter_bytes": 251695104,
+      "scope": "owned parameter payload; not allocator VRAM"
+    },
+    "restore_exact": true,
+    "private_released": true,
+    "scope": "actual pinned Qwen3 native decoder weights and numeric inputs; no semantic competence, no physical GPU"
+  }
+}
