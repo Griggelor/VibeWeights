@@ -33,3 +33,16 @@ dev88 durable archive COMPLETE: main run46509815565 jobs142169775702 and14217204
 no_recall_training: artifact 15423489627, outer 6c307d1d51e9a871edf800ff7ec0c02af159992eabe4620c13ee1db3a6cb9a2f, inner 296f9dd43453829255bcb0a6bcd07bd4bb6e3c0f01a62fe0892489f526466a4e, expires2027-02-28. All six final dev90 branches preserved in Actions; durable draft not yet created.
 
 recall_training: artifact 15425255688, outer 66a5ddec302844211f82dc373f7c42bd4b35a3e7bf21427ba9c855e981873887, inner f7b6e44e464b27358afbc8c56a19421c6c130003cf3cd9ab49e524d296da0a33, expires2027-02-28. All six final dev90 branches preserved in Actions; durable draft not yet created.
+
+
+
+## dev95 actual evidence / P0 bounded decision — 30.11.2026
+
+PR80 merged b83346d1d433fd957cd8c45677e7d985849505c5. Run46515476599 all six real jobs successful, CPU46515476694 and tiny lifecycle46515476638 successful. First candidate46515301561 failed historical parity because the frozen episode IDs changed coordination hashes; corrected in 4247a27b208467343c36f4f5dca41caf5a1ce2a1. All six histories restored exact dev88 source and historical suite parity; all 192 practice hashes identical across all six jobs. Each reaches2820 episodes, exact restored state after both rounds. Each clone/mutation treatment selected u0 then u1 by the same neutral lottery, same child IDs; four mutated and four exact-clone births total, all independent full weights. No new generation selected a material child as parent in this real run (tiny dev93 did verify such a descendant). Each treatment/history new births evaluated35+32=67 during its birth rounds. Positive verified contributions: no-recall-trained clone3, mutation3; recall-trained clone2, mutation2. No promotion or residency transition; all selection decisions INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES.
+
+Control / clone / full mutation:
+- No-recall training practice143/151/144 of192; final frozen recall67/64/64 and no-recall78/77/77 of112.
+- Recall training practice130/140/134 of192; final frozen recall65/65/66 and no-recall79/77/77 of112.
+- Full mutation has no replicated net competence gain over clone or control. Additional expert effect in learning is not durable independent improvement. The bounded two-generation exploration is complete; do not extend it solely to optimize these same tasks. Advance active research to P1 LoopedWSP single published constructed kernel after starting preservation of the actual material snapshots. P0 technical lifecycle demonstrated, not full autonomous learning, structural reproduction for material experts, dependency-clearance/application of residency, inherited head mutation, physical GPU acceptance or full goal acceptance. These remain open, not silently waived.
+
+Actual six artifact uploads successful, total 12270820457 bytes, expire 2027-02-28; both rounds' full material SafeTensors and SQLite included. External original nonmaterial experts pinned to durable dev88 archives. Checkpoint digests and complete CI summaries: [evidence](../evidence/v08-material-generations-ci.json). Durable storage of these large artifacts still pending, not merely a recipe or manifest. GitHub release individual asset limit requires bounded parts, exact SHA256 reconstruction, never publish an app release. Preserve all treatments, not choose by held scores.
