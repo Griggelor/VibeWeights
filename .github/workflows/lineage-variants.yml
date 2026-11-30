@@ -1,0 +1,55 @@
+name: Real Qwen3 lineage variants
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_lineage_variants.py'
+      - 'scripts/lineage_variant_fixtures.py'
+      - '.github/workflows/lineage-variants.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [recall_training, no_recall_training]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONUTF8: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]" pytest==9.0.2
+          python -m pip check
+      - name: Verify boundary and checkpoint tests
+        run: python -m pytest -q tests/test_evolution_checkpoint_v08.py tests/test_fragment_generation_boundary_v08.py
+      - name: Retrieve both exact dev86 checkpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/15371461701/zip > recall.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/15370022788/zip > no-recall.zip
+      - name: Continue lineages with matched mutation and recombination
+        run: python scripts/probe_lineage_variants.py --recall-artifact recall.zip --no-recall-artifact no-recall.zip --arm ${{ matrix.arm }} --output lineage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: variants-${{ matrix.arm }}
+          path: |
+            lineage/report.json
+            lineage/checkpoint.zip
+            lineage/checkpoint-receipt.json
+          retention-days: 90
+          if-no-files-found: warn
