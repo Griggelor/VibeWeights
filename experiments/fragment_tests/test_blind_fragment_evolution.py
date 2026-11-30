@@ -29,9 +29,10 @@ def test_blind_unknown_candidates_and_experiential_recombination(snapshot,tmp_pa
         assert spawn_variant(db,'s',[a,b],tmp_path/'too-soon',id='c',seed=41) is None
         for i in range(8):
             p.run('s',f'experience-{i}',[1.],pack_ports([[10+i],[2],[3]]),oracle,oracle_id='oracle',all_active=True)
-        m=spawn_variant(db,'s',[a,b],tmp_path/'c',id='c',seed=41)
+        assert spawn_variant(db,'s',[a,b],tmp_path/'late',id='late',seed=41,after_episode='experience-0') is None
+        m=spawn_variant(db,'s',[a,b],tmp_path/'c',id='c',seed=41,after_episode='genesis')
         assert m['creation']=='EXPERIENTIAL_RECOMBINATION' and len(m['parents'])==2
-        assert all(len(q['sources'])==8 for q in m['parents'])
+        assert all(len(q['sources'])==8 and q['after']['episode']=='genesis' for q in m['parents'])
         c=BlindFragmentCore(pool,tmp_path/'c',evidence_store=db)
         old=db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()
         p=p.extend('s',[c],expected_sha=_hash(p.spec))

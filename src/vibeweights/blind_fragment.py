@@ -176,20 +176,28 @@ def _observed(cooperation,session,owner,artifact,episode,raw):
             'input_sha256':_hash(r['payload']),'solo_delta':delta,
             'released_positive':bool(r['verified'] and owner in r['members'] and r['marginal'].get(owner,0)>0)}
 
-def _proof(cooperation,session,owner,artifact,rows):
+def _proof(cooperation,session,owner,artifact,rows,boundary=None):
     if not isinstance(cooperation,Cooperation):raise ContractError('blind fragment experience store')
     if len(rows)<MIN_EXPERIENCE or len(rows)>64 or len({r['input_sha256'] for r in rows})!=len(rows):
         raise ContractError('blind fragment distinct experience')
-    return {'session':session,'owner':owner,'artifact_sha256':artifact,'sources':rows,
+    proof={'session':session,'owner':owner,'artifact_sha256':artifact,'sources':rows,
             'mean_solo_delta':math.fsum(r['solo_delta'] for r in rows)/len(rows),
             'positive_solo':sum(r['solo_delta']>0 for r in rows),
             'released_positive':sum(r['released_positive'] for r in rows)}
+    if boundary is not None:proof['after']=boundary
+    return proof
 
-def observe(cooperation,session,owner,artifact):
+def observe(cooperation,session,owner,artifact,*,after_episode=None):
     """Return bounded own real observations; no final holdout labels accepted."""
     if not isinstance(cooperation,Cooperation):raise ContractError('blind fragment experience store')
     identifier(session);identifier(owner)
-    rows=cooperation.db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? ORDER BY rowid DESC LIMIT ?',(session,EXPERIENCE_WINDOW)).fetchall()
+    from .experience_boundary import experience_boundary
+    if after_episode is None:
+        boundary=None
+        rows=cooperation.db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? ORDER BY rowid DESC LIMIT ?',(session,EXPERIENCE_WINDOW)).fetchall()
+    else:
+        cutoff,boundary=experience_boundary(cooperation,session,after_episode,scope='blind fragment experience')
+        rows=cooperation.db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND rowid>? ORDER BY rowid DESC LIMIT ?',(session,cutoff,EXPERIENCE_WINDOW)).fetchall()
     seen=set();eligible=[]
     for ep,*raw in rows:
         rec=_observed(cooperation,session,owner,artifact,ep,raw)
@@ -197,20 +205,26 @@ def observe(cooperation,session,owner,artifact):
             seen.add(rec['input_sha256']);eligible.append(rec)
         if len(eligible)==64:break
     if len(eligible)<MIN_EXPERIENCE:return None
-    return _proof(cooperation,session,owner,artifact,eligible)
+    return _proof(cooperation,session,owner,artifact,eligible,boundary)
 
 def validate_experience(cooperation,proof):
     if not isinstance(cooperation,Cooperation) or not isinstance(proof,dict):
         raise ContractError('blind fragment experience store')
     try:
         session=proof['session'];owner=proof['owner'];artifact=proof['artifact_sha256'];rows=[]
+        cutoff,boundary=None,None
+        if 'after' in proof:
+            from .experience_boundary import experience_boundary
+            cutoff,boundary=experience_boundary(cooperation,session,proof['after']['episode'],scope='blind fragment experience')
+            if proof['after']!=boundary:raise ContractError('blind fragment experience boundary changed')
         for ref in proof['sources']:
-            raw=cooperation.db.execute('SELECT spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?',(session,ref['episode'])).fetchone()
+            raw=cooperation.db.execute('SELECT rowid,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?',(session,ref['episode'])).fetchone()
             if raw is None:raise ContractError('blind fragment experience missing')
-            rec=_observed(cooperation,session,owner,artifact,ref['episode'],raw)
+            if cutoff is not None and raw[0]<=cutoff:raise ContractError('blind fragment experience predates boundary')
+            rec=_observed(cooperation,session,owner,artifact,ref['episode'],raw[1:])
             if rec is None or rec!=ref:raise ContractError('blind fragment experience changed')
             rows.append(rec)
-        if _proof(cooperation,session,owner,artifact,rows)!=proof:raise ContractError('blind fragment experience changed')
+        if _proof(cooperation,session,owner,artifact,rows,boundary)!=proof:raise ContractError('blind fragment experience changed')
     except ContractError:raise
     except (ValueError,TypeError,KeyError) as e:raise ContractError('blind fragment experience integrity') from e
 
@@ -328,7 +342,7 @@ class BlindFragmentCore:
         if not torch.isfinite(z).all():raise ContractError('blind fragment nonfinite')
         return tuple(float(x>THRESHOLD)-float(x< -THRESHOLD) for x in z.tolist())
 
-def spawn_variant(cooperation,session,parents,output,*,id,seed):
+def spawn_variant(cooperation,session,parents,output,*,id,seed,after_episode=None):
     """Additive mutation/recombination after each parent has own experience.
 
     Feedback changes bounded exploration radius only. No target class/port,
@@ -346,7 +360,7 @@ def spawn_variant(cooperation,session,parents,output,*,id,seed):
     proofs=[]
     for parent in parents:
         parent.assert_live()
-        proof=observe(cooperation,session,parent.id,parent.artifact_sha256)
+        proof=observe(cooperation,session,parent.id,parent.artifact_sha256,after_episode=after_episode)
         if proof is None:return None
         proofs.append(proof)
     rng=random.Random(seed)
