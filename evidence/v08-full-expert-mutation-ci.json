@@ -1,0 +1,129 @@
+{
+  "kind": "Actual CI log summary",
+  "run": 46512722784,
+  "job": 142180046624,
+  "head": "ce2101d867862452e953c9d7400942307cb10a91",
+  "pr": 78,
+  "conclusion": "success",
+  "tiny_run": 46512411112,
+  "tiny_passed": 2,
+  "main_integrated": false,
+  "report": {
+    "status": "COMPLETED",
+    "source": {
+      "population_sha256": "98ffb2460b431b4958ef7ace371b7217a527b195825409f9d1a9d84005cdbcc4",
+      "heads_sha256": "e0952c99241622eee2c6266a2fc26635516a97adb767f6a4412012215d5832d7",
+      "episode_count": 1,
+      "episode_tail": [
+        "genesis",
+        "266e9233c63c1bbbfb491cfe61fb880a78bc9d748b68161a0d0d5c0dd85e9c27"
+      ],
+      "residency": null
+    },
+    "plan": [
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "parent_sha256": "25f8f3e480168887ca56f5781d165c994fc0183de85b2353e3076566b9ea901f",
+    "variants": {
+      "clone": {
+        "manifest_sha256": "2be6e753ee977888b0cdf9a0837137bc977a048b8314ac9820dd0562e8790354",
+        "native_sha256": "c3b60aa9e009d73dab7d1b89b8f5439d726e7e76d5cde77443b26bfed7dc617d",
+        "tensor_count": 47,
+        "elements": 218509315,
+        "changed": 0,
+        "relative_delta_min": 0,
+        "relative_delta_max": 0,
+        "private_parameter_bytes": 874037260,
+        "material_disk_bytes": 874076334,
+        "cases": [
+          {
+            "feature_exact": true,
+            "max_abs_delta": 0,
+            "output_equal": true
+          },
+          {
+            "feature_exact": true,
+            "max_abs_delta": 0,
+            "output_equal": true
+          },
+          {
+            "feature_exact": true,
+            "max_abs_delta": 0,
+            "output_equal": true
+          },
+          {
+            "feature_exact": true,
+            "max_abs_delta": 0,
+            "output_equal": true
+          }
+        ],
+        "reload_exact": true,
+        "admission": {
+          "population_sha256": "c226b42c03db94f2d72570186f99f750dbb70991ff285cda57cd48d1a6399426",
+          "heads_sha256": "e0952c99241622eee2c6266a2fc26635516a97adb767f6a4412012215d5832d7",
+          "episode_count": 1,
+          "episode_tail": [
+            "genesis",
+            "266e9233c63c1bbbfb491cfe61fb880a78bc9d748b68161a0d0d5c0dd85e9c27"
+          ],
+          "residency": null
+        },
+        "parent_aliases": false
+      },
+      "mutation": {
+        "manifest_sha256": "e237eb15f4b8c75b06c22fadcd76aa3f85cf775f081248f08873e54b5e53108a",
+        "native_sha256": "c4547bdd1138887fb0e6caeabc25a881f4be384ae925ae94a08091a117f0b14b",
+        "tensor_count": 47,
+        "elements": 218509315,
+        "changed": 218509207,
+        "relative_delta_min": 0.04999999726205414,
+        "relative_delta_max": 0.05000000130296199,
+        "private_parameter_bytes": 874037260,
+        "material_disk_bytes": 874077323,
+        "cases": [
+          {
+            "feature_exact": false,
+            "max_abs_delta": 0.10965588688850403,
+            "output_equal": false
+          },
+          {
+            "feature_exact": false,
+            "max_abs_delta": 0.06646052747964859,
+            "output_equal": true
+          },
+          {
+            "feature_exact": false,
+            "max_abs_delta": 0.07336383312940598,
+            "output_equal": true
+          },
+          {
+            "feature_exact": false,
+            "max_abs_delta": 0.05940762534737587,
+            "output_equal": true
+          }
+        ],
+        "reload_exact": true,
+        "admission": {
+          "population_sha256": "7314d688de33222ee6d27af73d0a3690528bc357cab70cc50bed2cbb8be885a7",
+          "heads_sha256": "e0952c99241622eee2c6266a2fc26635516a97adb767f6a4412012215d5832d7",
+          "episode_count": 1,
+          "episode_tail": [
+            "genesis",
+            "266e9233c63c1bbbfb491cfe61fb880a78bc9d748b68161a0d0d5c0dd85e9c27"
+          ],
+          "residency": null
+        },
+        "parent_aliases": false
+      }
+    },
+    "scope": "real material Qwen3 block/embedding/readout copy, technical numeric test only",
+    "parent_exact": true
+  }
+}

@@ -19,3 +19,10 @@ Archive: main workflow46504227176 successful, draft release ID463894925, all fiv
 dev88 archive PR74 merged 9f8df08e4f887cea12df63b7da71343d1768d4fc after read-only archive run46509155975 successful (both exact ZIPs 23,032,859 + 22,913,532 bytes, verifier2 tests, Linux CPU both successful, Windows matrix still running at merge). Main archive verify job142169775702 successful, draft upload job142172041821 queued at last check; durable dev88 storage not yet confirmed.
 
 [Main workflow](https://github.com/Griggelor/VibeWeights/actions/runs/46509815565); exact pin list [dev88](../evidence/research-checkpoint-archive-dev88-pins.json). Existing dev86 archive unchanged.
+
+
+## dev88 durable archive confirmed
+
+dev88 durable archive COMPLETE: main run46509815565 jobs142169775702 and142172041821 successful; unpublished draft release463936115, both original checkpoint archives and manifest actual uploaded bytes downloaded and SHA256-verified. CPU archive PR run46509155862 all green; historical dev86 draft unchanged.
+
+[Successful main workflow](https://github.com/Griggelor/VibeWeights/actions/runs/46509815565). Full-material dev93 files are much larger than old portable ZIP budget; dev94 directory checkpoint is separate and does not yet claim durable large-file upload.
