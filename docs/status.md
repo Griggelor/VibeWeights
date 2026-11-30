@@ -1,4 +1,4 @@
-<!-- Current results: see CURRENT_RESEARCH_STATUS.md; dev83 integrated 30.11.2026. Historical status retained below. -->
+<!-- Current results: see CURRENT_RESEARCH_STATUS.md; dev89 integrated 30.11.2026. Historical status retained below. -->
 
 # Current research continuation — dev54 candidate / dev53 measured (29.11.2026)
 
@@ -149,3 +149,6 @@ Keine allgemeine Sprachintelligenz, keine autonome Expertensynthese, keine Qwen-
 
 
 **Current research continuation:** see [CURRENT_RESEARCH_STATUS.md](CURRENT_RESEARCH_STATUS.md) for the latest measured results and actual branch/CI state. Historical status above remains preserved.
+
+
+**Active priorities:** [Aktive Roadmap](ACTIVE_ROADMAP.md) supersedes earlier operational ordering; original objectives unchanged.

@@ -1,6 +1,6 @@
-# Current research continuation — dev87 integrated
+# Current research continuation — dev89 integrated
 
-30.11.2026. Main includes dev87; historical evidence retained. Do not equate experiment acceptance with objective 1 acceptance. Package version metadata remains dev28 pending a consolidated release; no hardware acceptance or production chat migration.
+30.11.2026. Main includes dev89; historical evidence retained. Do not equate experiment acceptance with objective 1 acceptance. Package version metadata remains dev28 pending a consolidated release; no hardware acceptance or production chat migration.
 
 | Round | Measured result |
 |---|---|
@@ -61,6 +61,9 @@
 | dev86 | dev86 merged PR69: both exact 1860-episode branches continued to2244; both NO_ELIGIBLE_REQUEST (zero eligible descendant consolidation requests), no new candidate or archive. Practice recall120+124 vs no-recall135+138 of384. No-recall inference on recall-trained line across replay/continuous/fresh suites27/40/36→30/40/39 of56 each; no-recall-trained27/40/32→30/40/39. With-recall inference recall-trained26/39/31→19/32/29 and no-recall-trained23/37/32→22/32/31. Mixed retention, no broad growth claim; CPU336 x4, both real jobs successful. [Evidence](../evidence/v08-lineage-reproduction-ci.json) |
 | dev87 | dev87 merged PR70: optional generation boundary for mutation and recombination, shared integrity reader and unchanged legacy proofs. CPU337 x4; all eight real regression workflows successful. Tiny recombination technical evidence, not a new actual population descendant. [Evidence](../evidence/v08-generation-variants-ci.json) |
 
+| dev88 | dev88 actual: both lineages at 2628 episodes, each control + mutation u4 from consolidated u3 + recombinant u5 from u2/u0. Four staged descendants across two histories; no admission failure. Recall-trained control/mutation/recombination practice262/284/271 of384, frozen final recall129/122/128 of224, no-recall140/143/143. No-recall-trained practice277/302/287, final recall126/121/124, no-recall138/138/138. Per lineage mutation57/56 exposures and1 verified positive each; recombinant56/56 exposures and2 verified positive each. All candidate selection reports INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES; no archive. No generalized improvement, no promotion. CPU337 tests per Linux 3.12 log; all four CPU jobs and both real jobs successful. PR71 merged. [Evidence](../evidence/v08-lineage-variants-ci.json) |
+| dev89 | dev89 local post-boundary reproductive requests: deterministic bounded neutral lotteries, no manual parent IDs, stale/forged-plan guard, technical staging only. CPU338 tests on Linux 3.12; four CPU jobs and eight real regression workflows green. PR73 merged. No real recurring autonomous cycle yet. [Evidence](../evidence/v08-local-reproduction-ci.json) |
+
 **Current code:** dev87 merged at 756f79329cb593e8c7e9a3a11b56643457f84dda. PR47–70 merged. No production hardware/Environment acceptance.
 
 Evidence: [dev51](../evidence/v08-latent-usage-ci.json), [dev52](../evidence/v08-latent-social-growth-ci.json), [dev53](../evidence/v08-latent-perception-rank-ci.json), [dev54](../evidence/v08-causal-peer-credit-ci.json). dev54 is an isolated one-seed structured two-port experiment. Do not compare its fresh holdout scores directly to dev52; the causal-block comparison is matched within dev54 only. All candidates retained strict task admission. No forced participation, global ranking or ideal expert labels.
@@ -73,3 +76,14 @@ Evidence: [dev51](../evidence/v08-latent-usage-ci.json), [dev52](../evidence/v08
 4. Extend beyond narrow structured binary tasks and evaluate generic latent interfaces, teacher bootstrap, Environment and target GPU/UMA acceptance. No central cognitive router, destructive learning, or fixed competency labels.
 
 Working method: preserve existing contracts and evidence; add small opt-in slices with independent fresh holdouts and matched controls, distinguish technical verification from experimental hypothesis. Read [vision](VISION_ARCHITEKTUR_v05.md), [emergent social heads](EMERGENT_SOCIAL_HEADS.md), [fragment assimilation](FRAGMENT_ASSIMILATION.md), [development log](DEVELOPMENT_LOG.md).
+
+
+## Current priority decision (30.11.2026)
+
+dev88 actual: both lineages at 2628 episodes, each control + mutation u4 from consolidated u3 + recombinant u5 from u2/u0. Four staged descendants across two histories; no admission failure. Recall-trained control/mutation/recombination practice262/284/271 of384, frozen final recall129/122/128 of224, no-recall140/143/143. No-recall-trained practice277/302/287, final recall126/121/124, no-recall138/138/138. Per lineage mutation57/56 exposures and1 verified positive each; recombinant56/56 exposures and2 verified positive each. All candidate selection reports INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES; no archive. No generalized improvement, no promotion. CPU337 tests per Linux 3.12 log; all four CPU jobs and both real jobs successful. PR71 merged.
+
+dev89 local post-boundary reproductive requests: deterministic bounded neutral lotteries, no manual parent IDs, stale/forged-plan guard, technical staging only. CPU338 tests on Linux 3.12; four CPU jobs and eight real regression workflows green. PR73 merged. No real recurring autonomous cycle yet.
+
+Archive: main workflow46504227176 successful, draft release ID463894925, all five actual uploaded assets (four original archives plus manifest) downloaded and verified; not published. dev83/84/86 no longer dependent on expiring Actions artifacts. dev88 archives must still be added separately before expiry 2027-02-28.
+
+**Operative Reihenfolge:** [Aktive Roadmap](ACTIVE_ROADMAP.md): P0 wiederkehrender Evolutionszyklus + zufällige 5%-Gewichtsmutation, P1 ein LoopedWSP-Kern, P2 Olmicro 275M, P3 Plattform-/Zielsystemabnahme. Historische Vorschläge oben sind nachrangig.

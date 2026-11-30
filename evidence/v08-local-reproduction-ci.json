@@ -1,0 +1,49 @@
+{
+  "kind": "CI status summary",
+  "head": "b7559dc539087c93bb7d1adc8ff52a22505bbc1c",
+  "merged": "867ff647bfb2a80e6d55bdbbae4b74dde847fcfb",
+  "cpu_run": 46504014064,
+  "cpu_jobs": [
+    142149307290,
+    142149307673,
+    142149307889,
+    142149308119
+  ],
+  "linux_312_passed": 338,
+  "cpu_all_success": true,
+  "real_regression_runs": [
+    {
+      "id": 46504014005,
+      "conclusion": "success"
+    },
+    {
+      "id": 46504013958,
+      "conclusion": "success"
+    },
+    {
+      "id": 46504013924,
+      "conclusion": "success"
+    },
+    {
+      "id": 46504013838,
+      "conclusion": "success"
+    },
+    {
+      "id": 46504013811,
+      "conclusion": "success"
+    },
+    {
+      "id": 46504013803,
+      "conclusion": "success"
+    },
+    {
+      "id": 46504013775,
+      "conclusion": "success"
+    },
+    {
+      "id": 46504013747,
+      "conclusion": "success"
+    }
+  ],
+  "real_recurring_cycle_measured": false
+}
