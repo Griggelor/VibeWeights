@@ -30,6 +30,28 @@ def test_blind_unknown_candidates_and_experiential_recombination(snapshot,tmp_pa
         for i in range(8):
             p.run('s',f'experience-{i}',[1.],pack_ports([[10+i],[2],[3]]),oracle,oracle_id='oracle',all_active=True)
         assert spawn_variant(db,'s',[a,b],tmp_path/'late',id='late',seed=41,after_episode='experience-0') is None
+        from vibeweights.local_reproduction import plan_generation,stage_request
+        args=dict(after_episode='genesis',oracle_id='oracle',seed=17)
+        local=plan_generation(p,'s',**args)
+        assert local==plan_generation(p,'s',**args)
+        assert set(local['experienced'])=={'a','b'}
+        selected=[r for r in local['requests'] if r['id'] in local['chosen']]
+        assert {r['mode'] for r in selected}=={'mutation','recombination'}
+        assert len([r for r in local['requests'] if r['mode']=='recombination'])==1
+        old_heads=db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()
+        for request in selected:
+            out=tmp_path/request['id']
+            result=stage_request(p,local,request['id'],out)
+            assert result['status']=='STAGED_EXPERIMENTAL'
+            child=BlindFragmentCore(pool,out,evidence_store=db)
+            assert child.id==request['id'] and child.id not in p.cores
+            assert all(q['after']['episode']=='genesis' for q in child.m['parents'])
+        assert db.db.execute('SELECT * FROM social_heads_v1 ORDER BY owner,peer,revision').fetchall()==old_heads
+        bad={**local,'chosen':[]}
+        with pytest.raises(ContractError,match='stale or not chosen'):
+            stage_request(p,bad,selected[0]['id'],tmp_path/'forged-request')
+        assert not (tmp_path/'forged-request').exists()
+
         m=spawn_variant(db,'s',[a,b],tmp_path/'c',id='c',seed=41,after_episode='genesis')
         assert m['creation']=='EXPERIENTIAL_RECOMBINATION' and len(m['parents'])==2
         assert all(len(q['sources'])==8 and q['after']['episode']=='genesis' for q in m['parents'])
