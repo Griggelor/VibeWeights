@@ -16,9 +16,9 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 [Architecture](#architecture) · [Memory](#memory-and-context) · [Expert Factory](#expert-factory-and-vibeweighting) · [Bootstrap and assimilation](#bootstrap-and-assimilation) · [Evolution](#continual-learning-and-evolution) · [Research](#research-foundations) · [Status](#current-implementation-v070) · [Quick start](#quick-start) · [Roadmap](#roadmap)
 
-## Current research continuation (dev54 candidate)
+## Current research continuation (dev83 integrated)
 
-The latest measured experiment on this stacked branch is dev53 (284/284 base CPU tests per Windows/Linux matrix job). dev51 demonstrated two real inner-span task admissions learned from latent social history; dev52 integrated both additively, but held-out social performance fell below a matched non-growth control. dev53 found broader unlabeled perception coverage beneficial in this fixture, but doubling PCA rank gave no additional success. dev54 tests a bounded causal negative peer-credit rule and interleaved experience; results pending. The dev28 package badge is historical metadata, not a current release or Environment acceptance. See [current status](docs/status.md), [development log](docs/DEVELOPMENT_LOG.md) and [dev54 contract](docs/CAUSAL_PEER_CREDIT.md).
+dev83 merged (PR66). Original 1,284 episodes and pinned weights restored; historical aggregate 30/56 reproduced. Both arms before 26/56; legacy/composite practice 131/192 vs142/192, child positive2 vs12 (48/49 evaluations); fresh final23/56 vs24/56, no-recall23/56 vs30/56. Child solo8/56 exact,18 positive utility; both replacement audits RETAIN_PARENTS,3 causal replacements below8, losses/coverage/workload gates fail. No general retention gain, no new admission or archive. Four CPU jobs each325 passed, real run46367326069 successful. Conditional seed19 only. See [current research status](docs/CURRENT_RESEARCH_STATUS.md), [population contract](docs/EVOLUTIONARY_POPULATION_CONTRACT.md), and [dev83 evidence](evidence/v08-preserved-evolution-ci.json). Package version remains historical; no Environment or hardware acceptance.
 
 ## Why VibeWeights?
 
@@ -655,4 +655,4 @@ VibeWeights is an experimental public research project. Reproducible counterexam
 Project code, documentation and self-constructed weights are published under the [Apache License 2.0](LICENSE). Third-party dependencies and any subsequently imported models retain their own licenses and terms. No third-party pretrained weights are included in this baseline.
 
 
-**Current research continuation:** [Measured dev50–54 status and next steps](docs/CURRENT_RESEARCH_STATUS.md). The historical package version badge is not the latest research stage.
+**Current research continuation:** [Measured dev83 status and next steps](docs/CURRENT_RESEARCH_STATUS.md). The historical package version badge is not the latest research stage.

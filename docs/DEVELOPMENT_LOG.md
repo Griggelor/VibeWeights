@@ -489,3 +489,9 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev81–82 verified; dev83 continuation
 
 - dev81 all22 workflows green,325 tests x4, real consolidation all3 abstain, no real composite comparison. dev82 all9 green, actual sharing24 references→16 unique blocks,503390208 bytes avoided, exact parity and trim/reload. Both merged. dev83 resumes pinned successful prior dev80 population for matched further learning rather than stochastic readmission. PR66 CI pending.
+
+### dev83 final verification
+
+- dev83 merged (PR66). Original 1,284 episodes and pinned weights restored; historical aggregate 30/56 reproduced. Both arms before 26/56; legacy/composite practice 131/192 vs142/192, child positive2 vs12 (48/49 evaluations); fresh final23/56 vs24/56, no-recall23/56 vs30/56. Child solo8/56 exact,18 positive utility; both replacement audits RETAIN_PARENTS,3 causal replacements below8, losses/coverage/workload gates fail. No general retention gain, no new admission or archive. Four CPU jobs each325 passed, real run46367326069 successful. Conditional seed19 only.
+- Output artifact15352894164 (expires 2027-02-28), SHA256 f29132ca70a7e09979597c87c0ea830c6c4207108da88e7d2d648e5232ee18dc. Contains origin-copy/baseline/composite SQLite and full report; dev80 source artifact15329653108 still required for original adapters. Preserve exact lineage and do not refit.
+- Next: persist a self-contained, integrity-bound population checkpoint and continue multiple matched learning phases with recall intervention, fixed holdouts, unchanged original and no promotion. [Evidence](../evidence/v08-preserved-evolution-ci.json).

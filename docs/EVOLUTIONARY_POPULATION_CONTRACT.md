@@ -42,3 +42,9 @@ Nutzerfrage: Das Prinzip bleibt eine Population unbekannt kompetenter importiert
 ## Verifizierte Fortsetzung dev80–83
 
 - dev80: exakt gleiche Kooperationsnachweise, Kalibrierung4/12→10/12, ein tatsächlicher Nachkomme, drei verifizierte positive Beiträge während Lernphase, keine kausale Ersetzung. dev81 technisch getestet, reale Vergleichsphase mangels neuer Aufnahme nicht erreicht. dev82: echte gemeinsame Blocktensoren,24 Referenzen→16 eindeutige Blöcke,503390208 Byte weniger gehaltene Parametertensoren, exakte numerische Parität. dev81/82 integriert. dev83 setzt die bereits aufgenommene Population aus dev80 unverändert fort, vergleicht neue Lernphasen aus identischer Historie; CI offen. Kein genereller Leistungsgewinn oder GPU-Nachweis.
+
+## Verifizierte Fortsetzung dev83
+
+- dev83 merged (PR66). Original 1,284 episodes and pinned weights restored; historical aggregate 30/56 reproduced. Both arms before 26/56; legacy/composite practice 131/192 vs142/192, child positive2 vs12 (48/49 evaluations); fresh final23/56 vs24/56, no-recall23/56 vs30/56. Child solo8/56 exact,18 positive utility; both replacement audits RETAIN_PARENTS,3 causal replacements below8, losses/coverage/workload gates fail. No general retention gain, no new admission or archive. Four CPU jobs each325 passed, real run46367326069 successful. Conditional seed19 only.
+- Output artifact15352894164 (expires 2027-02-28), SHA256 f29132ca70a7e09979597c87c0ea830c6c4207108da88e7d2d648e5232ee18dc. Contains origin-copy/baseline/composite SQLite and full report; dev80 source artifact15329653108 still required for original adapters. Preserve exact lineage and do not refit.
+- Nächste Priorität: erhaltene Population und getrennte, gepaarte Lern-/Recall-Versuche; danach weitere erfahrungsgebundene Generationen. Keine Archivierung ohne unabhängige Freigabe.

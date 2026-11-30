@@ -1,3 +1,5 @@
+<!-- Current results: see CURRENT_RESEARCH_STATUS.md; dev83 integrated 30.11.2026. Historical status retained below. -->
+
 # Current research continuation — dev54 candidate / dev53 measured (29.11.2026)
 
 This stacked development branch contains dev49–53 verified experiment code and evidence plus the dev54 candidate. Package version metadata is still dev28 and is not a release claim. Objective 1 remains **not accepted**; regular chat/API and physical Windows/Strix Halo GPU runtime remain separate open work.

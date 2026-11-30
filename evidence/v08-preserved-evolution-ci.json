@@ -1,0 +1,388 @@
+{
+  "kind": "CI log summary",
+  "run": 46367326069,
+  "job": 141675941634,
+  "head": "11eaa4d13ba879ea77cce8891b2ea872b4fe6cc4",
+  "merged": "365f2a011afd7b04afca660a056644fbd091dc13",
+  "cpu_run": 46367325921,
+  "cpu_jobs": [
+    {
+      "id": 141675942173,
+      "passed": 325,
+      "seconds": 213.22
+    },
+    {
+      "id": 141675942406,
+      "passed": 325,
+      "seconds": 379.41
+    },
+    {
+      "id": 141675942501,
+      "passed": 325,
+      "seconds": 75.02
+    },
+    {
+      "id": 141675942505,
+      "passed": 325,
+      "seconds": 72.77
+    }
+  ],
+  "output_artifact": {
+    "id": 15352894164,
+    "sha256": "f29132ca70a7e09979597c87c0ea830c6c4207108da88e7d2d648e5232ee18dc",
+    "expires": "2027-02-28T06:34:44Z"
+  },
+  "summary": {
+    "status": "COMPLETED",
+    "artifact_id": 15329653108,
+    "source": {
+      "population_sha256": "59570cffe54f0370686ad2b683d835738d31a1bb881d18d8090f64eb92ce6805",
+      "heads_sha256": "52c79fceaaf66dc165349eae204311648b9a6c5f04f8f5f99a66c0a27dff5971",
+      "episode_count": 1284,
+      "episode_tail": [
+        "consolidation-95",
+        "700dc6381a016b32f1d8df4a84841bf69e61193ae4317e894bc01e0c84bbfff8"
+      ],
+      "residency": null
+    },
+    "practice_cases": 192,
+    "held_cases": 56,
+    "old_diagnostic": {
+      "cases": 56,
+      "passed": 30,
+      "core_calls": 118,
+      "oracle_calls": 347,
+      "relation_positive_contributions": 17,
+      "no_initial": 0,
+      "unknown_evaluations": 2,
+      "unknown_retained": 2,
+      "unknown_verified_positive": 1,
+      "unknown_positive_solo": 2,
+      "child_evaluations": 2,
+      "child_positive": 1,
+      "child_positive_solo": 2,
+      "composite_components": 0
+    },
+    "old_aggregate_match": true,
+    "child_solo": {
+      "verified": 8,
+      "positive": 18
+    },
+    "arms": {
+      "baseline": {
+        "before": {
+          "cases": 56,
+          "passed": 26,
+          "core_calls": 84,
+          "oracle_calls": 280,
+          "relation_positive_contributions": 18,
+          "no_initial": 8,
+          "unknown_evaluations": 0,
+          "unknown_retained": 0,
+          "unknown_verified_positive": 0,
+          "unknown_positive_solo": 0,
+          "child_evaluations": 0,
+          "child_positive": 0,
+          "child_positive_solo": 0,
+          "composite_components": 0
+        },
+        "practice": {
+          "cases": 192,
+          "passed": 131,
+          "core_calls": 445,
+          "oracle_calls": 1216,
+          "relation_positive_contributions": 72,
+          "no_initial": 0,
+          "unknown_evaluations": 101,
+          "unknown_retained": 65,
+          "unknown_verified_positive": 2,
+          "unknown_positive_solo": 40,
+          "child_evaluations": 48,
+          "child_positive": 2,
+          "child_positive_solo": 29,
+          "composite_components": 0
+        },
+        "after": {
+          "cases": 56,
+          "passed": 23,
+          "core_calls": 96,
+          "oracle_calls": 302,
+          "relation_positive_contributions": 15,
+          "no_initial": 8,
+          "unknown_evaluations": 12,
+          "unknown_retained": 11,
+          "unknown_verified_positive": 0,
+          "unknown_positive_solo": 10,
+          "child_evaluations": 12,
+          "child_positive": 0,
+          "child_positive_solo": 10,
+          "composite_components": 0
+        },
+        "no_recall": {
+          "cases": 56,
+          "passed": 23,
+          "core_calls": 90,
+          "oracle_calls": 290,
+          "relation_positive_contributions": 15,
+          "no_initial": 8,
+          "unknown_evaluations": 12,
+          "unknown_retained": 11,
+          "unknown_verified_positive": 0,
+          "unknown_positive_solo": 10,
+          "child_evaluations": 12,
+          "child_positive": 0,
+          "child_positive_solo": 10,
+          "composite_components": 0
+        },
+        "replacement": {
+          "reason": "RETAIN_PARENTS",
+          "gates": {
+            "no_loss": false,
+            "coverage": false,
+            "cost_ok": true,
+            "saved_core_calls": 36,
+            "logical_workload_ok": false,
+            "causal_replacements": 3,
+            "min_causal_replacements": 8
+          },
+          "families": {
+            "g0": {
+              "cases": 8,
+              "parents_verified": 2,
+              "candidate_verified": 0,
+              "regressions": 2,
+              "utility_losses": 2,
+              "parents_core_calls": 2,
+              "candidate_core_calls": 0,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g1": {
+              "cases": 8,
+              "parents_verified": 6,
+              "candidate_verified": 0,
+              "regressions": 6,
+              "utility_losses": 6,
+              "parents_core_calls": 6,
+              "candidate_core_calls": 0,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g2": {
+              "cases": 8,
+              "parents_verified": 8,
+              "candidate_verified": 8,
+              "regressions": 0,
+              "utility_losses": 0,
+              "parents_core_calls": 8,
+              "candidate_core_calls": 8,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g3": {
+              "cases": 8,
+              "parents_verified": 0,
+              "candidate_verified": 2,
+              "regressions": 0,
+              "utility_losses": 2,
+              "parents_core_calls": 16,
+              "candidate_core_calls": 8,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g4": {
+              "cases": 8,
+              "parents_verified": 1,
+              "candidate_verified": 0,
+              "regressions": 1,
+              "utility_losses": 1,
+              "parents_core_calls": 16,
+              "candidate_core_calls": 8,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g5": {
+              "cases": 8,
+              "parents_verified": 8,
+              "candidate_verified": 0,
+              "regressions": 8,
+              "utility_losses": 8,
+              "parents_core_calls": 16,
+              "candidate_core_calls": 10,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g6": {
+              "cases": 8,
+              "parents_verified": 3,
+              "candidate_verified": 4,
+              "regressions": 0,
+              "utility_losses": 2,
+              "parents_core_calls": 20,
+              "candidate_core_calls": 14,
+              "causal_replacements": 3,
+              "parents_verified_positive": 3
+            }
+          }
+        }
+      },
+      "composite": {
+        "before": {
+          "cases": 56,
+          "passed": 26,
+          "core_calls": 84,
+          "oracle_calls": 280,
+          "relation_positive_contributions": 18,
+          "no_initial": 8,
+          "unknown_evaluations": 0,
+          "unknown_retained": 0,
+          "unknown_verified_positive": 0,
+          "unknown_positive_solo": 0,
+          "child_evaluations": 0,
+          "child_positive": 0,
+          "child_positive_solo": 0,
+          "composite_components": 0
+        },
+        "practice": {
+          "cases": 192,
+          "passed": 142,
+          "core_calls": 448,
+          "oracle_calls": 1193,
+          "relation_positive_contributions": 77,
+          "no_initial": 0,
+          "unknown_evaluations": 103,
+          "unknown_retained": 61,
+          "unknown_verified_positive": 13,
+          "unknown_positive_solo": 39,
+          "child_evaluations": 49,
+          "child_positive": 12,
+          "child_positive_solo": 29,
+          "composite_components": 18
+        },
+        "after": {
+          "cases": 56,
+          "passed": 24,
+          "core_calls": 100,
+          "oracle_calls": 299,
+          "relation_positive_contributions": 16,
+          "no_initial": 8,
+          "unknown_evaluations": 12,
+          "unknown_retained": 8,
+          "unknown_verified_positive": 2,
+          "unknown_positive_solo": 10,
+          "child_evaluations": 12,
+          "child_positive": 2,
+          "child_positive_solo": 10,
+          "composite_components": 7
+        },
+        "no_recall": {
+          "cases": 56,
+          "passed": 30,
+          "core_calls": 90,
+          "oracle_calls": 279,
+          "relation_positive_contributions": 18,
+          "no_initial": 8,
+          "unknown_evaluations": 12,
+          "unknown_retained": 8,
+          "unknown_verified_positive": 4,
+          "unknown_positive_solo": 10,
+          "child_evaluations": 12,
+          "child_positive": 4,
+          "child_positive_solo": 10,
+          "composite_components": 7
+        },
+        "replacement": {
+          "reason": "RETAIN_PARENTS",
+          "gates": {
+            "no_loss": false,
+            "coverage": false,
+            "cost_ok": true,
+            "saved_core_calls": 38,
+            "logical_workload_ok": false,
+            "causal_replacements": 3,
+            "min_causal_replacements": 8
+          },
+          "families": {
+            "g0": {
+              "cases": 8,
+              "parents_verified": 2,
+              "candidate_verified": 0,
+              "regressions": 2,
+              "utility_losses": 2,
+              "parents_core_calls": 2,
+              "candidate_core_calls": 0,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g1": {
+              "cases": 8,
+              "parents_verified": 6,
+              "candidate_verified": 0,
+              "regressions": 6,
+              "utility_losses": 6,
+              "parents_core_calls": 6,
+              "candidate_core_calls": 0,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g2": {
+              "cases": 8,
+              "parents_verified": 8,
+              "candidate_verified": 8,
+              "regressions": 0,
+              "utility_losses": 0,
+              "parents_core_calls": 8,
+              "candidate_core_calls": 8,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g3": {
+              "cases": 8,
+              "parents_verified": 0,
+              "candidate_verified": 0,
+              "regressions": 0,
+              "utility_losses": 0,
+              "parents_core_calls": 18,
+              "candidate_core_calls": 10,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g4": {
+              "cases": 8,
+              "parents_verified": 1,
+              "candidate_verified": 0,
+              "regressions": 1,
+              "utility_losses": 1,
+              "parents_core_calls": 16,
+              "candidate_core_calls": 8,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g5": {
+              "cases": 8,
+              "parents_verified": 6,
+              "candidate_verified": 0,
+              "regressions": 6,
+              "utility_losses": 6,
+              "parents_core_calls": 18,
+              "candidate_core_calls": 10,
+              "causal_replacements": 0,
+              "parents_verified_positive": 0
+            },
+            "g6": {
+              "cases": 8,
+              "parents_verified": 3,
+              "candidate_verified": 4,
+              "regressions": 0,
+              "utility_losses": 2,
+              "parents_core_calls": 20,
+              "candidate_core_calls": 14,
+              "causal_replacements": 3,
+              "parents_verified_positive": 3
+            }
+          }
+        }
+      }
+    }
+  }
+}
