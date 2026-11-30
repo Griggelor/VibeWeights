@@ -1,0 +1,19 @@
+{
+  "kind": "Actual CI status summary",
+  "head": "bc3450b42cdd22d4860ef138e3d0112bdb7b469d",
+  "merge_resolution": "dd5bef0b7ab02c51f175d1b6f5ff76620b3f19b4",
+  "merged": "5b47ddcc3cab7c66e63ef7c4a67afe21315d7209",
+  "tiny_run": 46513304552,
+  "tiny_job": 142182091837,
+  "tiny_passed": 2,
+  "cpu_run": 46513304331,
+  "cpu_jobs": [
+    142182098472,
+    142182098887,
+    142182099014,
+    142182099201
+  ],
+  "cpu_all_success": true,
+  "a0_run": 46513304310,
+  "real_recurring_cycle_measured": false
+}

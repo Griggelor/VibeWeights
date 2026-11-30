@@ -26,3 +26,10 @@ dev88 archive PR74 merged 9f8df08e4f887cea12df63b7da71343d1768d4fc after read-on
 dev88 durable archive COMPLETE: main run46509815565 jobs142169775702 and142172041821 successful; unpublished draft release463936115, both original checkpoint archives and manifest actual uploaded bytes downloaded and SHA256-verified. CPU archive PR run46509155862 all green; historical dev86 draft unchanged.
 
 [Successful main workflow](https://github.com/Griggelor/VibeWeights/actions/runs/46509815565). Full-material dev93 files are much larger than old portable ZIP budget; dev94 directory checkpoint is separate and does not yet claim durable large-file upload.
+
+
+## dev90 preservation pending
+
+no_recall_training: artifact 15423489627, outer 6c307d1d51e9a871edf800ff7ec0c02af159992eabe4620c13ee1db3a6cb9a2f, inner 296f9dd43453829255bcb0a6bcd07bd4bb6e3c0f01a62fe0892489f526466a4e, expires2027-02-28. All six final dev90 branches preserved in Actions; durable draft not yet created.
+
+recall_training: artifact 15425255688, outer 66a5ddec302844211f82dc373f7c42bd4b35a3e7bf21427ba9c855e981873887, inner f7b6e44e464b27358afbc8c56a19421c6c130003cf3cd9ab49e524d296da0a33, expires2027-02-28. All six final dev90 branches preserved in Actions; durable draft not yet created.

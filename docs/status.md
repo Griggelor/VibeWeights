@@ -1,4 +1,4 @@
-<!-- Current results: see CURRENT_RESEARCH_STATUS.md; dev89 integrated 30.11.2026. Historical status retained below. -->
+<!-- Current results: see CURRENT_RESEARCH_STATUS.md; dev94 integrated 30.11.2026. Historical status retained below. -->
 
 # Current research continuation — dev54 candidate / dev53 measured (29.11.2026)
 

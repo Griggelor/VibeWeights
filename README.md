@@ -655,7 +655,7 @@ VibeWeights is an experimental public research project. Reproducible counterexam
 Project code, documentation and self-constructed weights are published under the [Apache License 2.0](LICENSE). Third-party dependencies and any subsequently imported models retain their own licenses and terms. No third-party pretrained weights are included in this baseline.
 
 
-**Current research continuation:** [Measured dev89 status and next steps](docs/CURRENT_RESEARCH_STATUS.md). The historical package version badge is not the latest research stage.
+**Current research continuation:** [Measured dev94 status and next steps](docs/CURRENT_RESEARCH_STATUS.md). The historical package version badge is not the latest research stage.
 
 
 **Active roadmap:** [Aktive Forschungs- und Entwicklungsroadmap](docs/ACTIVE_ROADMAP.md) — closed evolution cycle, random weight mutation, LoopedWSP, Olmicro, target platform acceptance.
