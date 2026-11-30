@@ -39,7 +39,9 @@ def main():
     parser.add_argument('--consolidation',action='store_true')
     parser.add_argument('--consolidation-control',action='store_true')
     parser.add_argument('--segment-consolidation',action='store_true')
-    parser.add_argument('--paired-calibration',action='store_true');args=parser.parse_args()
+    parser.add_argument('--paired-calibration',action='store_true')
+    parser.add_argument('--composite-negotiation',action='store_true');args=parser.parse_args()
+    if args.composite_negotiation and not args.paired_calibration:parser.error('composite trial requires paired consolidation')
     if args.paired_calibration and not args.segment_consolidation:parser.error('paired calibration requires nominated segment candidate')
     if args.segment_consolidation and not args.consolidation:parser.error('segment consolidation requires consolidation')
     from huggingface_hub import snapshot_download
@@ -92,19 +94,25 @@ def main():
         def pop(db,extra=()):
             return SocialPopulation(db,[*[MultiPortMemo(c) for c in cores],Distractor(),*extra],**options())
         db=Cooperation(root/'evolution.sqlite');control=Cooperation(root/'control.sqlite')
+        alternative=None;alternative_blind=[]
+        active_policy='learned-deference-v2'
         try:
             p=pop(db);rng=random.Random(seed)
             def schedule(data,n):
                 return [(rng.randrange(7),[rng.choice(v) for v in data],rng.randrange(2**63)) for _ in range(n)]
-            def train_run(q,items,prefix,period,ids):
+            def train_run(q,items,prefix,period,ids,policy='learned-deference-v2'):
                 rows=[]
                 for i,(g,examples,shotseed) in enumerate(items):
                     payload,oracle=task(g,examples)
                     rows.append(q.run('s',f'{prefix}-{i}',tv[g][i%len(tv[g])],payload,oracle,oracle_id='blind-use-v1',
                         shots=int(i%period==0),empty_shots=int(i%period!=0),shot_recall=True,seed=shotseed,
-                        proposal_policy='learned-deference-v2',peer_credit_policy='counterfactual-shot-v1',
+                        proposal_policy=policy,peer_credit_policy='counterfactual-shot-v1',
                         cold_shots=bool(args.cold_exposure and ids)))
-                return {**metric(rows,ids),'cold_grants':sum(bool(r.get('cold_shots',{}).get('selected')) for r in rows)}
+                result={**metric(rows,ids),'cold_grants':sum(bool(r.get('cold_shots',{}).get('selected')) for r in rows)}
+                if args.composite_negotiation and prefix=='consolidation':
+                    result['composite_events']=sum(len(r.get('composite_negotiation',{}).get('components',[])) for r in rows)
+                    result['child_positive']=sum(r['verified'] and r['marginal'].get('u3',0)>0 for r in rows)
+                return result
             report['genesis_training']=train_run(p,schedule(train,900),'genesis',4,())
             db.db.backup(control.db);q=pop(control)
             blind=[]
@@ -163,7 +171,15 @@ def main():
                             raise RuntimeError('consolidation changed old heads')
             if args.consolidation or args.consolidation_control:
                 items=schedule(usage,96)
-                report['consolidation_practice']={'grown':train_run(p,items,'consolidation',2,ids),'control':train_run(q,items,'consolidation',2,())}
+                if args.composite_negotiation and 'u3' in ids:
+                    alternative=Cooperation(root/'composite-control.sqlite');db.db.backup(alternative.db)
+                    alternative_blind=[BlindFragmentCore(pool,root/name,evidence_store=alternative if name in ('u2','u3') else None) for name in ids]
+                    old=pop(alternative,alternative_blind)
+                    report['composite_comparison']={'status':'MATCHED_POST_ADMISSION','same_population_sha256':_hash(p.spec),
+                        'baseline_practice':train_run(old,items,'consolidation',2,ids)}
+                    active_policy='composite-alternatives-v1'
+                elif args.composite_negotiation:report['composite_comparison']={'status':'NO_CONSOLIDATED_CANDIDATE'}
+                report['consolidation_practice']={'grown':train_run(p,items,'consolidation',2,ids,active_policy),'control':train_run(q,items,'consolidation',2,())}
             # Seven mixture families, four cases each, unique full payloads.
             held=[]
             for g in range(7):
@@ -178,7 +194,7 @@ def main():
             pairs=[]
             for i in range(8):
                 pairs.append([per_label[j][(i>>j)&1][sum(((k>>j)&1)==((i>>j)&1) for k in range(i))] for j in range(3)])
-            def eval_copy(original,extra):
+            def eval_copy(original,extra,policy='learned-deference-v2'):
                 d=Cooperation()
                 try:
                     original.db.backup(d.db);z=pop(d,extra);rows=[]
@@ -186,17 +202,24 @@ def main():
                         for i,examples in enumerate(pairs):
                             payload,oracle=task(g,examples)
                             rows.append(z.run('s',f'final-{g}-{i}',hv[g][i//2],payload,oracle,
-                                oracle_id='blind-final-v1',learn=False,seed=seed*1000+i,proposal_policy='learned-deference-v2'))
-                    return metric(rows,[v.id for v in extra])
+                                oracle_id='blind-final-v1',learn=False,seed=seed*1000+i,proposal_policy=policy))
+                    result=metric(rows,[v.id for v in extra])
+                    if args.composite_negotiation:
+                        result['composite_events']=sum(len(r.get('composite_negotiation',{}).get('components',[])) for r in rows)
+                        result['child_positive']=sum(r['verified'] and r['marginal'].get('u3',0)>0 for r in rows)
+                    return result
                 finally:d.close()
-            report['preselection']=eval_copy(db,blind);report['control_final']=eval_copy(control,())
+            report['preselection']=eval_copy(db,blind,active_policy);report['control_final']=eval_copy(control,())
+            if alternative is not None:
+                report['composite_comparison']['baseline_final']=eval_copy(alternative,alternative_blind)
+                report['composite_comparison']['composite_final']=report['preselection']
             if args.consolidation and 'u3' in ids:
                 from vibeweights.consolidation_replacement import audit_replacement
-                audit=audit_replacement(p,'s','u3',[q['owner'] for q in report['candidates']['u3']['parents']],held)
+                audit=audit_replacement(p,'s','u3',[q['owner'] for q in report['candidates']['u3']['parents']],held,proposal_policy=active_policy)
                 report['replacement_audit']=audit
             report['selection']={};revision=0
             for candidate in blind:
-                res=evaluate_selection(p,'s',candidate.id,held,dependencies_clear=True)
+                res=evaluate_selection(p,'s',candidate.id,held,dependencies_clear=True,proposal_policy=active_policy)
                 # Full receipts retained in SQLite and report; no blanket
                 # removal by performance or age, no automatic deletion.
                 if res['proposed']!=res['old']:
@@ -205,7 +228,7 @@ def main():
                 else:
                     state=res['source']['residency'];physical=trim_blind_residency(p,'s')
                 report['selection'][candidate.id]={'report':res,'state':state,'physical':physical}
-            report['postselection']=eval_copy(db,blind)
+            report['postselection']=eval_copy(db,blind,active_policy)
             report['resident_after_selection']=trim_blind_residency(p,'s')
             report['population_sha256']=_hash(p.spec)
             # Reopen actual immutable candidates and same database; compare
@@ -213,10 +236,12 @@ def main():
             db.close();db=Cooperation(root/'evolution.sqlite')
             blind=[BlindFragmentCore(pool,root/name,evidence_store=db if name in ('u2','u3') else None) for name in ids]
             p=pop(db,blind)
-            if eval_copy(db,blind)!=report['postselection']:raise RuntimeError('blind evolution restart parity')
+            if eval_copy(db,blind,active_policy)!=report['postselection']:raise RuntimeError('blind evolution restart parity')
             report['resident_after_restart']=trim_blind_residency(p,'s')
             report['restart_verified']=True;report['status']='COMPLETED'
-        finally:db.close();control.close()
+        finally:
+            if alternative is not None:alternative.close()
+            db.close();control.close()
     report['elapsed_seconds']=perf_counter()-start;_write(root/'report.json',report)
     summary={k:v for k,v in report.items() if k not in ('projection','parents','candidates','parent_observations','selection','replacement_audit')}
     summary['parents']={k:{'admitted':v['manifest']['report']['admitted'],'admission':v['manifest']['report']['holdout']['passed'],

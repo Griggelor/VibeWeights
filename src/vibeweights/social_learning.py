@@ -15,6 +15,7 @@ from .environment import identifier
 from .qwen3_fragments import _hash
 from . import social_revisions
 from . import social_proposals
+from . import social_composite
 from . import social_deference
 from . import social_conflicts
 from . import social_head_replay
@@ -297,7 +298,7 @@ class SocialPopulation:
             raise ContractError('social peer credit policy')
         if peer_credit_policy!='legacy-v1' and self.credit_policy!='isolated-activation-v2':
             raise ContractError('counterfactual peer credit requires isolated activation credit')
-        if proposal_policy not in ('additive-v1',social_proposals.POLICY,social_deference.POLICY,social_conflicts.POLICY):
+        if proposal_policy not in ('additive-v1',social_proposals.POLICY,social_deference.POLICY,social_conflicts.POLICY,social_composite.POLICY):
             raise ContractError('social proposal policy')
         if proposal_policy!= 'additive-v1' and self.credit_policy!='isolated-activation-v2':
             raise ContractError('proposal coordination requires isolated activation credit')
@@ -387,7 +388,7 @@ class SocialPopulation:
                 return reached
             if recall:recruit()
             deference=None
-            if proposal_policy in (social_deference.POLICY,social_conflicts.POLICY):
+            if proposal_policy in (social_deference.POLICY,social_conflicts.POLICY,social_composite.POLICY):
                 members,deference=social_deference.negotiate(self.db,chain,session,episode,z,members,
                     seed=seed,oracle_id=oracle_id,all_active=all_active)
                 events.extend(deference['events'])
@@ -428,9 +429,14 @@ class SocialPopulation:
                 if len(v)!=self.output_width:raise ContractError('social output width')
                 contributions[owner]=list(v);emit(Op.PROBE if owner in exploration_members else Op.PROPOSE,owner)
             evaluated=contributions
-            coordination=None;conflict_trace=None
-            if proposal_policy in (social_proposals.POLICY,social_deference.POLICY,social_conflicts.POLICY):
-                contributions,coordination=social_proposals.coordinate(evaluated,exploration_members,
+            coordination=None;conflict_trace=None;composite_trace=None
+            if proposal_policy in (social_proposals.POLICY,social_deference.POLICY,social_conflicts.POLICY,social_composite.POLICY):
+                proposals=evaluated
+                if proposal_policy==social_composite.POLICY:
+                    proposals,composite_trace=social_composite.negotiate(evaluated,exploration_members,
+                        seed=seed,session=session,episode=episode)
+                    events.extend(composite_trace['events'])
+                contributions,coordination=social_proposals.coordinate(proposals,exploration_members,
                     seed=seed,session=session,episode=episode)
                 if proposal_policy==social_conflicts.POLICY:
                     contributions,coordination,conflict_trace=social_conflicts.resolve(self.db,chain,session,z,
@@ -554,6 +560,7 @@ class SocialPopulation:
             if deference is not None:
                 receipt['peer_deference']=deference
                 receipt['alternative_learning']=learn
+            if composite_trace is not None:receipt['composite_negotiation']=composite_trace
             if conflict_trace is not None:
                 receipt['conflict_negotiation']=conflict_trace
                 receipt['conflict_learning']=learn
