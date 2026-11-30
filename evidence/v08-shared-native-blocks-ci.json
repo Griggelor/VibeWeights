@@ -1,0 +1,201 @@
+{
+  "code_commit": "ec266f509e4d5f4f0e56629e4d60ee09d12c9aeb",
+  "run_id": 46313790017,
+  "source": "GitHub Actions stdout",
+  "replicates": [
+    {
+      "job_id": 141505913724,
+      "artifact_id": 15331087645,
+      "status": "COMPLETED",
+      "source_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "cases": [
+        {
+          "plan": [
+            [
+              0,
+              8
+            ]
+          ],
+          "exact": true,
+          "max_abs_error": 0
+        },
+        {
+          "plan": [
+            [
+              4,
+              12
+            ]
+          ],
+          "exact": true,
+          "max_abs_error": 0
+        },
+        {
+          "plan": [
+            [
+              8,
+              16
+            ]
+          ],
+          "exact": true,
+          "max_abs_error": 0
+        }
+      ],
+      "sharing": {
+        "cached_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "cached_spans": [
+          [
+            0,
+            8
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "span_reference_parameter_bytes": 1510170624,
+        "unique_block_parameter_bytes": 1006780416,
+        "embedding_parameter_bytes": 622329856,
+        "span_reference_count": 24,
+        "unique_block_count": 16,
+        "scope": "pool-owned parameter tensors; not allocator or process-wide memory"
+      },
+      "trim": {
+        "before_bytes": 1629110272,
+        "after_bytes": 1125720064,
+        "released_spans": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "released_blocks": [
+          0,
+          1,
+          2,
+          3,
+          12,
+          13,
+          14,
+          15
+        ],
+        "cached_blocks": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "cached_spans": [
+          [
+            4,
+            12
+          ]
+        ],
+        "embedding_resident": true,
+        "sharing": {
+          "cached_blocks": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "cached_spans": [
+            [
+              4,
+              12
+            ]
+          ],
+          "span_reference_parameter_bytes": 503390208,
+          "unique_block_parameter_bytes": 503390208,
+          "embedding_parameter_bytes": 622329856,
+          "span_reference_count": 8,
+          "unique_block_count": 8,
+          "scope": "pool-owned parameter tensors; not allocator or process-wide memory"
+        }
+      },
+      "retained_exact": true,
+      "reloaded_exact": true,
+      "segment_exact": true,
+      "final_trim": {
+        "before_bytes": 1377415168,
+        "after_bytes": 0,
+        "released_spans": [
+          [
+            0,
+            8
+          ],
+          [
+            4,
+            12
+          ]
+        ],
+        "released_blocks": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "cached_blocks": [],
+        "cached_spans": [],
+        "embedding_resident": false,
+        "sharing": {
+          "cached_blocks": [],
+          "cached_spans": [],
+          "span_reference_parameter_bytes": 0,
+          "unique_block_parameter_bytes": 0,
+          "embedding_parameter_bytes": 0,
+          "span_reference_count": 0,
+          "unique_block_count": 0,
+          "scope": "pool-owned parameter tensors; not allocator or process-wide memory"
+        }
+      },
+      "scope": "CPU structural parity and pool-owned parameter bytes; not GPU allocation or semantic competence",
+      "passed": true
+    }
+  ],
+  "final_ci": {
+    "all_workflows_success": 9,
+    "cpu_tests_each_of_four": 325,
+    "merged_commit": "94a73caa07d13b5f2d397e6eb3b7468f42748602"
+  }
+}

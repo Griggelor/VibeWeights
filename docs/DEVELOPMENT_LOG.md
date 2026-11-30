@@ -485,3 +485,7 @@ Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementier
 ### dev78–80 final verification; dev81–82 continuation
 
 - dev78–80 merged: all6+23+6 workflows green,321/323/323 CPU tests x4. dev80 exact same proof concat4/12 vs segment10/12 calibration, one admitted experimental child,33 evaluations,3 verified positive learning contributions, zero causal replacement; final30/56 vs39 original control. No archive. dev81 exact composite alternatives PR64, matched post-admission study; dev82 block-granular sharing PR65, real structural parity probe. CI pending.
+
+### dev81–82 verified; dev83 continuation
+
+- dev81 all22 workflows green,325 tests x4, real consolidation all3 abstain, no real composite comparison. dev82 all9 green, actual sharing24 references→16 unique blocks,503390208 bytes avoided, exact parity and trim/reload. Both merged. dev83 resumes pinned successful prior dev80 population for matched further learning rather than stochastic readmission. PR66 CI pending.
