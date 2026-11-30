@@ -15,7 +15,7 @@ from safetensors.torch import save_file,load_file
 from .abi import ContractError
 from .environment import identifier
 from .coalition import Cooperation
-from .qwen3_fragments import FragmentStore,_hash,_write
+from .qwen3_fragments import FragmentStore,DecoderSpan,_hash,_write
 from .fragment_adapters import pool_latent
 from .fragment_multiport import unpack_ports,pack_ports
 from .factory import digest
@@ -70,11 +70,43 @@ class BlindNativePool:
         if (not isinstance(store,FragmentStore) or type(separator) is not int
             or not 0<=separator<store.config.vocab_size or store.max_tokens<128):
             raise ContractError('blind fragment source transport')
-        self.store=store;self.separator=separator;self.embedding=None;self.spans={}
+        self.store=store;self.separator=separator;self.embedding=None;self.spans={};self.blocks={}
         self.source_sha=_hash(store.manifest)
+    @staticmethod
+    def _layer_bytes(layer):
+        return sum(p.numel()*p.element_size() for p in layer.parameters())
+
     def weight_bytes(self):
         return ((0 if self.embedding is None else self.embedding.numel()*self.embedding.element_size())
-            +sum(p.numel()*p.element_size() for span in self.spans.values() for layer in span.layers for p in layer.parameters()))
+            +sum(self._layer_bytes(layer) for layer in self.blocks.values()))
+
+    def sharing_report(self):
+        logical=sum(self._layer_bytes(layer) for span in self.spans.values() for layer in span.layers)
+        unique=sum(self._layer_bytes(layer) for layer in self.blocks.values())
+        return {'cached_blocks':sorted(self.blocks),'cached_spans':[list(k) for k in sorted(self.spans)],
+                'span_reference_parameter_bytes':logical,'unique_block_parameter_bytes':unique,
+                'embedding_parameter_bytes':0 if self.embedding is None else self.embedding.numel()*self.embedding.element_size(),
+                'span_reference_count':sum(len(span.layers) for span in self.spans.values()),
+                'unique_block_count':len(self.blocks),
+                'scope':'pool-owned parameter tensors; not allocator or process-wide memory'}
+
+    def _span(self,start,stop):
+        key=(start,stop)
+        if key in self.spans:return self.spans[key]
+        # Load contiguous runs of missing blocks. Each loaded module is keyed
+        # by its original block index within this single pinned source/device.
+        i=start
+        while i<stop:
+            if i in self.blocks:i+=1;continue
+            j=i+1
+            while j<stop and j not in self.blocks:j+=1
+            span=self.store.load_span(i,j)
+            self.blocks.update(zip(range(i,j),span.layers))
+            i=j
+        view=DecoderSpan(self.store.config,[self.blocks[i] for i in range(start,stop)],start,stop,
+                         self.store.device,self.store.max_tokens)
+        self.spans[key]=view
+        return view
 
     def trim(self,active_plans):
         """Drop only owned references no active candidate needs.
@@ -85,15 +117,21 @@ class BlindNativePool:
         """
         active={tuple(pair) for plan in active_plans for pair in _plan(self.store,plan)}
         before=self.weight_bytes();removed=[]
+        needed={i for a,b in active for i in range(a,b)}
         for key in sorted(set(self.spans)-active):
             del self.spans[key];removed.append(list(key))
+        released=sorted(set(self.blocks)-needed)
+        for i in released:del self.blocks[i]
         if not active:self.embedding=None
         return {'before_bytes':before,'after_bytes':self.weight_bytes(),'released_spans':removed,
-                'cached_spans':[list(k) for k in sorted(self.spans)],'embedding_resident':self.embedding is not None}
+                'released_blocks':released,'cached_blocks':sorted(self.blocks),
+                'cached_spans':[list(k) for k in sorted(self.spans)],'embedding_resident':self.embedding is not None,
+                'sharing':self.sharing_report()}
 
     @torch.inference_mode()
     def features(self,plan,payload,count,mode=FEATURE_DEFAULT):
         if _hash(self.store.manifest)!=self.source_sha:raise ContractError('blind fragment source changed')
+        plan=_plan(self.store,plan)
         groups=unpack_ports(payload,count)
         feature_width(self,count,mode)
         if mode==FEATURE_SEGMENTS:
@@ -116,9 +154,7 @@ class BlindNativePool:
             self.embedding=self.store._load(self.store.manifest['embedding'])['weight'].to(self.store.device,dtype=torch.float32)
         h=torch.nn.functional.embedding(torch.tensor([tokens],device=self.store.device),self.embedding)
         for a,b in plan:
-            key=(a,b)
-            if key not in self.spans:self.spans[key]=self.store.load_span(a,b)
-            h=self.spans[key].forward(h)
+            h=self._span(a,b).forward(h)
         return h
 
 def _observed(cooperation,session,owner,artifact,episode,raw):

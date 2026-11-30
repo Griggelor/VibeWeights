@@ -139,3 +139,47 @@ def test_segment_feature_isolation_and_immutable_reload(snapshot,tmp_path):
     assert core2.artifact_sha256==core.artifact_sha256 and core2.contribute(a)==before
     with pytest.raises(ContractError,match='feature mode'):
         pool.features(plan,a,3,'invalid')
+
+
+def test_overlapping_native_ranges_share_exact_modules_and_trim_by_block(snapshot,tmp_path):
+    import torch
+    from vibeweights.fragment_adapters import pool_latent
+    root=tmp_path/'fragments';build(snapshot,root)
+    store=FragmentStore(root,max_tokens=128)
+    pool=BlindNativePool(store,separator=1)
+    payload=pack_ports([[1,2],[3,4],[5,6]])
+    plans=[[[0,3]],[[1,4]],[[0,1],[2,4]]]
+    expected=[];actual=[]
+    for plan in plans:
+        x=pool.features(plan,payload,3)
+        actual.append(x)
+        tokens=[1,2,1,3,4,1,5,6]
+        h=torch.nn.functional.embedding(torch.tensor([tokens]),pool.embedding)
+        for a,b in plan:h=store.load_span(a,b).forward(h)
+        expected.append(pool_latent(h,'token-l2-mean-v1').cpu())
+        assert torch.equal(actual[-1],expected[-1])
+    assert pool.spans[(0,3)].layers[1] is pool.spans[(1,4)].layers[0]
+    assert pool.spans[(0,3)].layers[2] is pool.spans[(2,4)].layers[0]
+    r=pool.sharing_report()
+    assert r['unique_block_count']==4 and r['span_reference_count']==9
+    assert r['span_reference_parameter_bytes']>r['unique_block_parameter_bytes']
+    assert pool.weight_bytes()==r['unique_block_parameter_bytes']+r['embedding_parameter_bytes']
+    before=pool.weight_bytes()
+    trim=pool.trim([plans[1]])
+    assert trim['released_blocks']==[0] and trim['cached_blocks']==[1,2,3]
+    assert pool.weight_bytes()<before and set(pool.spans)=={(1,4)}
+    assert torch.equal(pool.features(plans[1],payload,3),expected[1])
+    assert torch.equal(pool.features(plans[0],payload,3),expected[0])
+    assert pool.spans[(0,3)].layers[1] is pool.spans[(1,4)].layers[0]
+    assert pool.trim([])['after_bytes']==0 and not pool.blocks and not pool.spans
+
+def test_trim_preserves_cached_blocks_for_not_yet_executed_active_ranges(snapshot,tmp_path):
+    root=tmp_path/'fragments';build(snapshot,root)
+    pool=BlindNativePool(FragmentStore(root,max_tokens=128),separator=1)
+    payload=pack_ports([[1],[2],[3]])
+    pool.features([[0,3]],payload,3)
+    shared=pool.blocks[2]
+    trim=pool.trim([[[2,4]]])
+    assert not pool.spans and trim['released_blocks']==[0,1] and trim['cached_blocks']==[2]
+    pool.features([[2,4]],payload,3)
+    assert pool.blocks[2] is shared and sorted(pool.blocks)==[2,3]
