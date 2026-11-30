@@ -13,6 +13,7 @@ from .social_learning import SocialPopulation
 from .social_selection import _source,evaluate_selection,MIN_FAMILIES,MIN_FAMILY_CASES
 from .local_reproduction import plan_generation,stage_request
 from .random_weight_exploration import choose_parent,stage_random_exploration
+from .full_expert_mutation import choose_full_parent,stage_full_expert,FullExpertCore
 from .blind_fragment import BlindFragmentCore
 from .experience_boundary import experience_boundary
 
@@ -67,7 +68,7 @@ def _schedule(pop,session,practice,held):
     return history,hashes
 
 def advance_generation(pop,session,*,after_episode,oracle_id,seed,practice,held,output,
-                       recall=True,random_exploration=False,max_births=MAX_BIRTHS,
+                       recall=True,random_exploration=False,max_births=MAX_BIRTHS,random_mode="full",
                        proposal_policy="composite-alternatives-v1"):
     """Stage/admit from prior local evidence, then learn and independently assess.
 
@@ -81,7 +82,8 @@ def advance_generation(pop,session,*,after_episode,oracle_id,seed,practice,held,
     if (not isinstance(pop,SocialPopulation) or pop.experimental_policy!="blind-fragment-v1"
         or pop.db.in_transaction or type(seed) is not int or not 0<=seed<2**63
         or type(recall) is not bool or type(random_exploration) is not bool
-        or type(max_births) is not int or not 1<=max_births<=MAX_BIRTHS):
+        or type(max_births) is not int or not 0<=max_births<=MAX_BIRTHS
+        or random_mode not in ("full","adapter")):
         raise ContractError("generation contract")
     for x in (session,after_episode,oracle_id):identifier(x)
     source=_source(pop,session)
@@ -91,7 +93,8 @@ def advance_generation(pop,session,*,after_episode,oracle_id,seed,practice,held,
     root=Path(output).resolve()
     if root.exists():raise ContractError("generation output already exists")
     capacity=min(max_births,32-len(pop.cores));random_seed=_seed(seed,"random")
-    random_parent=choose_parent(pop,session,seed=random_seed) if random_exploration and capacity else None
+    chooser=choose_full_parent if random_mode=="full" else choose_parent
+    random_parent=chooser(pop,session,seed=random_seed) if random_exploration and capacity else None
     local_budget=capacity-int(random_parent is not None)
     local=plan_generation(pop,session,after_episode=after_episode,oracle_id=oracle_id,
                           seed=_seed(seed,"local"),max_births=local_budget) if local_budget else None
@@ -111,11 +114,13 @@ def advance_generation(pop,session,*,after_episode,oracle_id,seed,practice,held,
     if random_parent is not None:
         child_id="r-"+_hash([CONTRACT,source,random_parent,random_seed])[:40]
         path=root/child_id
-        m=stage_random_exploration(pop,session,path,id=child_id,seed=random_seed)
+        stage=stage_full_expert if random_mode=="full" else stage_random_exploration
+        m=stage(pop,session,path,id=child_id,seed=random_seed)
         if m is None or m["parents"][0]["owner"]!=random_parent:
             raise ContractError("generation random parent changed")
-        new.append(BlindFragmentCore(pop.cores[random_parent].pool,path,evidence_store=pop._cooperation))
-        attempts.append({"id":child_id,"mode":"random_adapter_weight","status":"STAGED_EXPERIMENTAL",
+        new.append(FullExpertCore(path,evidence_store=pop._cooperation) if random_mode=="full" else
+                   BlindFragmentCore(pop.cores[random_parent].pool,path,evidence_store=pop._cooperation))
+        attempts.append({"id":child_id,"mode":"random_full_weight" if random_mode=="full" else "random_adapter_weight","status":"STAGED_EXPERIMENTAL",
                          "manifest_sha256":_hash(m),"fit":None})
     if _source(pop,session)!=source:raise ContractError("generation staging changed source")
     original_heads=pop.db.execute("SELECT * FROM social_heads_v1 ORDER BY session,owner,peer,revision").fetchall()
@@ -145,7 +150,7 @@ def advance_generation(pop,session,*,after_episode,oracle_id,seed,practice,held,
     report={"contract":CONTRACT,"status":"COMPLETED","source":source,"boundary":boundary,
         "local_plan":local,"attempts":attempts,"new_ids":[c.id for c in new],
         "admitted":admitted,"source_after":after,"next_after_episode":source["episode_tail"][0],
-        "practice_sha256":hashes,"practice":{"cases":len(rows),"passed":sum(r["verified"] for r in rows),
+        "random_mode":random_mode,"birth_budget":max_births,"practice_sha256":hashes,"practice":{"cases":len(rows),"passed":sum(r["verified"] for r in rows),
             "core_calls":sum(r["core_calls"] for r in rows),
             "new_evaluations":{c.id:sum(c.id in r.get("evaluated_members",r["members"]) for r in rows) for c in new},
             "new_positive":{c.id:sum(r["verified"] and r["marginal"].get(c.id,0)>0 for r in rows) for c in new}},

@@ -28,7 +28,7 @@ def test_two_generation_driver(snapshot,tmp_path):
                      "oracle":oracle,"oracle_id":"test","seed":i} for i in range(8)]
         held=[{"family":f"f{i//4}","impulse":[1.],"payload":pack_ports([[100+i],[2],[3]]),
                "oracle":oracle,"oracle_id":"held","seed":i} for i in range(8)]
-        kwargs=dict(oracle_id="test",recall=False,random_exploration=True,max_births=2,held=held)
+        kwargs=dict(oracle_id="test",recall=False,random_exploration=True,random_mode="adapter",max_births=2,held=held)
         bad=practice(1);bad[0]["payload"]=held[0]["payload"]
         with pytest.raises(ContractError,match="practice overlap"):
             advance_generation(p,"s",after_episode="genesis",seed=19,practice=bad,output=tmp_path/"bad",**kwargs)

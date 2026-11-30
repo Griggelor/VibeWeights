@@ -1,9 +1,12 @@
-name: Bounded two-generation lifecycle
+name: Material two-generation lifecycle and restart
 on:
   pull_request:
     paths:
       - 'src/vibeweights/generation_cycle.py'
       - 'experiments/fragment_tests/test_generation_cycle.py'
+      - 'experiments/fragment_tests/test_material_generation_cycle.py'
+      - 'src/vibeweights/material_checkpoint.py'
+      - 'src/vibeweights/full_expert_mutation.py'
       - '.github/workflows/bounded-generation-cycle.yml'
   workflow_dispatch:
 permissions:
@@ -29,4 +32,4 @@ jobs:
           python -m pip install -e ".[fragments]" pytest==9.0.2
           python -m pip check
       - name: Verify tiny native evolutionary contract
-        run: python -m pytest -q experiments/fragment_tests/test_generation_cycle.py
+        run: python -m pytest -q experiments/fragment_tests/test_generation_cycle.py experiments/fragment_tests/test_material_generation_cycle.py
