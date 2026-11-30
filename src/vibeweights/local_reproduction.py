@@ -52,7 +52,7 @@ def plan_generation(pop,session,*,after_episode,oracle_id,seed,max_births=MAX_BI
     source=_source(pop,session)
     _,boundary=experience_boundary(pop._cooperation,session,after_episode,scope="reproductive request")
     resident={k:v for k,v in sorted(pop.cores.items()) if k not in (source["residency"] or {}).get("archived",[])}
-    blind={k:v for k,v in resident.items() if isinstance(v,BlindFragmentCore)}
+    blind={k:v for k,v in resident.items() if isinstance(v,BlindFragmentCore) and not getattr(v,'full_materialized',False)}
     observations={k:observe(pop._cooperation,session,k,v.artifact_sha256,after_episode=after_episode)
                   for k,v in blind.items()}
     experienced={k:v for k,v in blind.items() if observations[k] is not None}

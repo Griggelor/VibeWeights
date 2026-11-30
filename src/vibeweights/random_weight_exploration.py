@@ -50,7 +50,7 @@ def choose_parent(pop,session,*,seed):
         or pop.db.in_transaction or type(seed) is not int or not 0<=seed<2**63):
         raise ContractError("random exploration population")
     source=_source(pop,session);archived=set((source["residency"] or {}).get("archived",[]))
-    eligible=sorted(k for k,c in pop.cores.items() if isinstance(c,BlindFragmentCore) and k not in archived)
+    eligible=sorted(k for k,c in pop.cores.items() if isinstance(c,BlindFragmentCore) and not getattr(c,'full_materialized',False) and k not in archived)
     return random.Random(seed).choice(eligible) if eligible and len(pop.cores)<32 else None
 
 def stage_random_exploration(pop,session,output,*,id,seed,rate=RATE):
