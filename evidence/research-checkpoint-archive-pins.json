@@ -1,0 +1,42 @@
+{
+  "contract": "research-checkpoint-archive-v1",
+  "tag": "research-checkpoints-dev86",
+  "target": "756f79329cb593e8c7e9a3a11b56643457f84dda",
+  "draft": true,
+  "artifacts": [
+    {
+      "name": "dev83-preserved-evolution.zip",
+      "id": 15352894164,
+      "run": 46367326069,
+      "outer_sha256": "f29132ca70a7e09979597c87c0ea830c6c4207108da88e7d2d648e5232ee18dc",
+      "inner_sha256": null,
+      "members": [
+        "report.json",
+        "baseline.sqlite",
+        "composite.sqlite",
+        "origin-copy.sqlite"
+      ]
+    },
+    {
+      "name": "dev84-continuous-evolution.zip",
+      "id": 15356469257,
+      "run": 46376096590,
+      "outer_sha256": "597048f08b74fe9497e072aed0dd74e7d9e057913c15640a3b77c37d11ba108a",
+      "inner_sha256": "efd9f63a5e74efb0117b8b3040ca1691a20e6792800fd9081dfdee984a3c0835"
+    },
+    {
+      "name": "dev86-recall-training.zip",
+      "id": 15371461701,
+      "run": 46402059073,
+      "outer_sha256": "ce740887876072111b91eae3dca5c3202281f2381f304bb7180544eae2da70d9",
+      "inner_sha256": "7f967255ff6f7938f024313ead48090b2b82f632ed9b2d43e185676f64ddb4b1"
+    },
+    {
+      "name": "dev86-no-recall-training.zip",
+      "id": 15370022788,
+      "run": 46402059073,
+      "outer_sha256": "68c87e440398fac1c1f4b3cd8895097d01dd0dc6ca5f6b388e955f6741816fe2",
+      "inner_sha256": "3e3a9b730b9d3ec15e9d66a86770b2b751aa49d9f40aee7d3de795c1bbd55e76"
+    }
+  ]
+}
