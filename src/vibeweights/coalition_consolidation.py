@@ -54,7 +54,7 @@ def _receipt(chain,session,ep,raw,oracle_id):
     except ContractError:raise
     except (ValueError,TypeError,KeyError,OverflowError) as e:raise ContractError('consolidation receipt integrity') from e
 
-def _proof(session,owner,oracle_id,rows):
+def _proof(session,owner,oracle_id,rows,boundary=None):
     if not MIN_CASES<=len(rows)<=MAX_CASES:raise ContractError('consolidation case count')
     parents=rows[0]['parents'];n=len(rows[0]['target'])
     if (owner not in {p['owner'] for p in parents} or any(r['parents']!=parents or len(r['target'])!=n for r in rows)
@@ -62,10 +62,30 @@ def _proof(session,owner,oracle_id,rows):
     ordered=sorted(rows,key=lambda r:r['input_sha256'])
     train,cal=ordered[:-CAL_CASES],ordered[-CAL_CASES:]
     if min(len({tuple(r['target']) for r in part}) for part in (train,cal))<2:return None
-    return {'contract':CONTRACT,'session':session,'requester':owner,'oracle_id':oracle_id,'parents':parents,
+    proof={'contract':CONTRACT,'session':session,'requester':owner,'oracle_id':oracle_id,'parents':parents,
             'output_width':n,'training':train,'calibration':cal}
+    if boundary is not None:proof['after']=boundary
+    return proof
 
-def request_group(cooperation,session,owner,*,oracle_id,seed):
+def _boundary(cooperation,session,episode):
+    """Bind the checkpoint boundary to an actual immutable receipt."""
+    identifier(episode)
+    raw=cooperation.db.execute(
+        'SELECT rowid,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?',
+        (session,episode)).fetchone()
+    if raw is None:raise ContractError('consolidation boundary missing')
+    try:
+        rowid,spec_sha,receipt_raw,sha=raw;r=json.loads(receipt_raw)
+        if (_hash(r)!=sha or r['session']!=session or r['episode']!=episode
+            or r['spec_sha256']!=spec_sha or r['contract']!='social-episodes-v1'):
+            raise ContractError('consolidation boundary integrity')
+        chain=social_revisions.history(cooperation.db,session)
+        social_revisions.historical(chain,r)
+        return rowid,{'episode':episode,'receipt_sha256':sha}
+    except ContractError:raise
+    except (KeyError,ValueError,TypeError) as e:raise ContractError('consolidation boundary integrity') from e
+
+def request_group(cooperation,session,owner,*,oracle_id,seed,after_episode=None):
     """One local request from own actual co-occurrences, not central ranking."""
     if not isinstance(cooperation,Cooperation) or type(seed) is not int or not 0<=seed<2**63:
         raise ContractError('consolidation request')
@@ -73,7 +93,12 @@ def request_group(cooperation,session,owner,*,oracle_id,seed):
     chain=social_revisions.history(cooperation.db,session)
     if not chain or owner not in chain[-1][0]['cores']:raise ContractError('consolidation requester')
     groups={};targets={};conflicts=set()
-    for ep,*raw in cooperation.db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? ORDER BY rowid DESC LIMIT ?',(session,SCAN)):
+    cutoff,boundary=(None,None) if after_episode is None else _boundary(cooperation,session,after_episode)
+    if cutoff is None:
+        receipts=cooperation.db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? ORDER BY rowid DESC LIMIT ?',(session,SCAN))
+    else:
+        receipts=cooperation.db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND rowid>? ORDER BY rowid DESC LIMIT ?',(session,cutoff,SCAN))
+    for ep,*raw in receipts:
         r=_receipt(chain,session,ep,raw,oracle_id)
         if r is None or owner not in {p['owner'] for p in r['parents']}:continue
         key=_hash(r['parents']);x=r['input_sha256'];target=tuple(r['target'])
@@ -85,7 +110,7 @@ def request_group(cooperation,session,owner,*,oracle_id,seed):
     proofs=[]
     for key in sorted(groups):
         if key in conflicts or len(groups[key])<MIN_CASES:continue
-        proof=_proof(session,owner,oracle_id,list(groups[key].values()))
+        proof=_proof(session,owner,oracle_id,list(groups[key].values()),boundary)
         if proof is not None:proofs.append(proof)
     if not proofs:return None
     return random.Random(seed).choice(proofs)
@@ -97,13 +122,18 @@ def validate_group(cooperation,proof):
         session=proof['session'];owner=proof['requester'];oracle_id=proof['oracle_id']
         for s in (session,owner,oracle_id):identifier(s)
         chain=social_revisions.history(cooperation.db,session);rows=[]
+        cutoff,boundary=(None,None)
+        if 'after' in proof:
+            cutoff,boundary=_boundary(cooperation,session,proof['after']['episode'])
+            if proof['after']!=boundary:raise ContractError('consolidation boundary changed')
         for ref in proof['training']+proof['calibration']:
-            raw=cooperation.db.execute('SELECT spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?',(session,ref['episode'])).fetchone()
+            raw=cooperation.db.execute('SELECT rowid,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?',(session,ref['episode'])).fetchone()
             if raw is None:raise ContractError('consolidation receipt missing')
-            r=_receipt(chain,session,ref['episode'],raw,oracle_id)
+            if cutoff is not None and raw[0]<=cutoff:raise ContractError('consolidation receipt predates boundary')
+            r=_receipt(chain,session,ref['episode'],raw[1:],oracle_id)
             if r is None or r!=ref:raise ContractError('consolidation proof changed')
             rows.append(r)
-        if _proof(session,owner,oracle_id,rows)!=proof:raise ContractError('consolidation proof changed')
+        if _proof(session,owner,oracle_id,rows,boundary)!=proof:raise ContractError('consolidation proof changed')
         return rows
     except ContractError:raise
     except (ValueError,TypeError,KeyError,OverflowError) as e:raise ContractError('consolidation proof integrity') from e
