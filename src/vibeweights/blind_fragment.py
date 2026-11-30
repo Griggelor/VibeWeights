@@ -357,6 +357,8 @@ def spawn_variant(cooperation,session,parents,output,*,id,seed,after_episode=Non
         or len({p.id for p in parents})!=len(parents)
         or type(seed) is not int or not 0<=seed<2**63):
         raise ContractError('blind fragment variant contract')
+    if any(getattr(p,'full_materialized',False) for p in parents):
+        raise ContractError('full material experts require material-aware structural reproduction')
     pool=parents[0].pool;count=parents[0].output_width
     mode=parents[0].feature_mode
     if any(p.pool is not pool or p.output_width!=count or p.feature_mode!=mode for p in parents):

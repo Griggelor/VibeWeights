@@ -1,0 +1,46 @@
+name: Full material expert mutation
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/full_expert_mutation.py'
+      - 'experiments/fragment_tests/test_full_expert_mutation.py'
+      - 'scripts/probe_full_expert_mutation.py'
+      - '.github/workflows/full-expert-mutation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONUTF8: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]" pytest==9.0.2
+          python -m pip check
+      - name: Verify tiny native evolutionary contract
+        run: python -m pytest -q experiments/fragment_tests/test_full_expert_mutation.py
+      - name: Real full material Qwen3 expert copy and mutation
+        run: python scripts/probe_full_expert_mutation.py --output full-expert
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-expert-mutation-evidence
+          path: |
+            full-expert/report.json
+            full-expert/clone-manifest.json
+            full-expert/mutation-manifest.json
+            full-expert/clone-native.json
+            full-expert/mutation-native.json
+          if-no-files-found: warn
