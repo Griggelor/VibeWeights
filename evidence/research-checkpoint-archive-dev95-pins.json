@@ -1,0 +1,301 @@
+{
+  "contract": "material-archive-pins-v1",
+  "tag": "research-checkpoints-dev95",
+  "target": "b83346d1d433fd957cd8c45677e7d985849505c5",
+  "artifacts": [
+    {
+      "id": 15425931526,
+      "name": "material-no_recall_training-control",
+      "outer_sha256": "ac0760c8f2f8af9537eb682a1da1b8bb78cd979284cc381dffb95eb78ca64a36",
+      "bytes": 42605002,
+      "expires": "2027-02-28T21:19:16Z",
+      "arm": "no_recall_training",
+      "treatment": "control",
+      "checkpoints": [
+        {
+          "generation": 1,
+          "sha256": "7791cc343e422246d69d74051489d13db16455f5599a13c210538161e4df6986",
+          "source": {
+            "population_sha256": "17c71a26928630a6d917d48346a40e603376aed2ad9ad8432b7a49c23f01f0a6",
+            "heads_sha256": "fa44975aadfdcc2f6e5230eb676216e8c074b1c5a0ed13bb01b2ff87bc36bf43",
+            "episode_count": 2724,
+            "episode_tail": [
+              "material-practice-95",
+              "6a1b0c021ac6edbfff14f6cc954d3cd66db18256e0f4e41b536e94d5687e52f7"
+            ],
+            "residency": null
+          }
+        },
+        {
+          "generation": 2,
+          "sha256": "f960ef9c2b79382f3d7354f9386c081d41ba5589d16b11d3b8775b42389a1918",
+          "source": {
+            "population_sha256": "17c71a26928630a6d917d48346a40e603376aed2ad9ad8432b7a49c23f01f0a6",
+            "heads_sha256": "efe45348c30df9bb2e0eec12073544ea92114ce399bfa86e2d10aa86537a2f9d",
+            "episode_count": 2820,
+            "episode_tail": [
+              "material-practice-191",
+              "5ca7de41e11dd937fa638b81165441b22ed7d2f71e2aa9fcd83d706354aa9442"
+            ],
+            "residency": null
+          }
+        }
+      ],
+      "source_after": {
+        "population_sha256": "17c71a26928630a6d917d48346a40e603376aed2ad9ad8432b7a49c23f01f0a6",
+        "heads_sha256": "efe45348c30df9bb2e0eec12073544ea92114ce399bfa86e2d10aa86537a2f9d",
+        "episode_count": 2820,
+        "episode_tail": [
+          "material-practice-191",
+          "5ca7de41e11dd937fa638b81165441b22ed7d2f71e2aa9fcd83d706354aa9442"
+        ],
+        "residency": null
+      }
+    },
+    {
+      "id": 15425916824,
+      "name": "material-no_recall_training-mutation",
+      "outer_sha256": "3f54c2aea5a4d923dbb1864e8e7831ca94ab8be6d891ef148872405bbb078de5",
+      "bytes": 3045804807,
+      "expires": "2027-02-28T21:19:16Z",
+      "arm": "no_recall_training",
+      "treatment": "mutation",
+      "checkpoints": [
+        {
+          "generation": 1,
+          "sha256": "f10ca94dbc6dc53bd18e1441d347cae3dc154aaa7b8a024bf7f08b1454f88a07",
+          "source": {
+            "population_sha256": "0824c9700f793ba6414be8d82505682b141ba9fbe51f134f3f88ec99235deedd",
+            "heads_sha256": "69f64b3e4786eb604f21a6a8e0d18fda341f1d5851836bdb56d77750bf079633",
+            "episode_count": 2724,
+            "episode_tail": [
+              "material-practice-95",
+              "724db98e1e17a0a43980f94b2407b1512d86d6d5a2ad2602bd24d55a22d60c1d"
+            ],
+            "residency": null
+          }
+        },
+        {
+          "generation": 2,
+          "sha256": "385518c9865dd1a6246e0a87ca0e41055876fcba9557923d8b8d069c8d498bc9",
+          "source": {
+            "population_sha256": "f359060e783501338e2663d98c562118d80eaa8258f31f86c925e0ce1908e5d6",
+            "heads_sha256": "9b40d5b6d257490d8154f62988d4ebb725c23d14abd4944e8b60cd1b0186fe4a",
+            "episode_count": 2820,
+            "episode_tail": [
+              "material-practice-191",
+              "26462f98c59a10696ed8d8a7c1271eb18803816920f7fc3f55201a58456638c4"
+            ],
+            "residency": null
+          }
+        }
+      ],
+      "source_after": {
+        "population_sha256": "f359060e783501338e2663d98c562118d80eaa8258f31f86c925e0ce1908e5d6",
+        "heads_sha256": "9b40d5b6d257490d8154f62988d4ebb725c23d14abd4944e8b60cd1b0186fe4a",
+        "episode_count": 2820,
+        "episode_tail": [
+          "material-practice-191",
+          "26462f98c59a10696ed8d8a7c1271eb18803816920f7fc3f55201a58456638c4"
+        ],
+        "residency": null
+      }
+    },
+    {
+      "id": 15425371473,
+      "name": "material-recall_training-clone",
+      "outer_sha256": "8b05dbaa50a36b5f21029944e47d496b69c0c65585503f39b9c4c61019a2980e",
+      "bytes": 3046658543,
+      "expires": "2027-02-28T21:19:16Z",
+      "arm": "recall_training",
+      "treatment": "clone",
+      "checkpoints": [
+        {
+          "generation": 1,
+          "sha256": "3d01ed6efcd8089afb81e06ecff43fa14a3c44ddcd613fbf1f7e0484c8aea24c",
+          "source": {
+            "population_sha256": "4d773e7909917079bcfa66261edfc29aef393aa6b39da959ccaeabe74fecec20",
+            "heads_sha256": "a4d6d7f0de33105e8d33072cafd448cf0b6889e93d59fd461090e79e10ecdd7c",
+            "episode_count": 2724,
+            "episode_tail": [
+              "material-practice-95",
+              "73d617f7c5afe9a01ceb5527278b220daa48c77a3d14807b68e15030098fb71b"
+            ],
+            "residency": null
+          }
+        },
+        {
+          "generation": 2,
+          "sha256": "682868a72f91c5951c5c1890d596d9bb9804ccb4bc2d198dea755b0a921a9ce9",
+          "source": {
+            "population_sha256": "45a5ee3b2e46925792dab98587b11a13809b849fa5a1abf9bd74727a5bd1105f",
+            "heads_sha256": "43d0c2305642c4f63b588c096d785abf8302cea4bb8bef818c3dfd0a687077ac",
+            "episode_count": 2820,
+            "episode_tail": [
+              "material-practice-191",
+              "c9fe8f20fb84c21f4ebc8f81097a72d63ae24256a22fb48a21ebe3c430719885"
+            ],
+            "residency": null
+          }
+        }
+      ],
+      "source_after": {
+        "population_sha256": "45a5ee3b2e46925792dab98587b11a13809b849fa5a1abf9bd74727a5bd1105f",
+        "heads_sha256": "43d0c2305642c4f63b588c096d785abf8302cea4bb8bef818c3dfd0a687077ac",
+        "episode_count": 2820,
+        "episode_tail": [
+          "material-practice-191",
+          "c9fe8f20fb84c21f4ebc8f81097a72d63ae24256a22fb48a21ebe3c430719885"
+        ],
+        "residency": null
+      }
+    },
+    {
+      "id": 15425201511,
+      "name": "material-recall_training-control",
+      "outer_sha256": "c69d15fd2ee4d52b548ebb6b4a81640d5016b9fab7993ec95e37d6fd3a324fb0",
+      "bytes": 43178428,
+      "expires": "2027-02-28T21:19:16Z",
+      "arm": "recall_training",
+      "treatment": "control",
+      "checkpoints": [
+        {
+          "generation": 1,
+          "sha256": "18e73183506d84ed2160cf0ce2780540a0a9ed10ca1be348581530dc1d9acfcb",
+          "source": {
+            "population_sha256": "5351b619a843b667a6f3cc9d04a3629cc912a5bf2d3b5b5353bb83cb63c7c5c9",
+            "heads_sha256": "dd8081126e68773944a686da945e7f47710683673376eef7c08cbc36b8514504",
+            "episode_count": 2724,
+            "episode_tail": [
+              "material-practice-95",
+              "2a6ff82a07fa34394740569ea67d831a5f780ee97020dbf7c6a392c07c1c30ae"
+            ],
+            "residency": null
+          }
+        },
+        {
+          "generation": 2,
+          "sha256": "f9632570d1cc210912462343039919d1cb34892633f03252a0c6ad989f0c24dc",
+          "source": {
+            "population_sha256": "5351b619a843b667a6f3cc9d04a3629cc912a5bf2d3b5b5353bb83cb63c7c5c9",
+            "heads_sha256": "1dd6907b247183dc2e6ec37b8a9e064cc648840e3a223aaad15db0c5ad1a84f0",
+            "episode_count": 2820,
+            "episode_tail": [
+              "material-practice-191",
+              "32b7d3ecde60cc9260c2b0c05edd92479e894b1bf506cecce00bca72d41e9eae"
+            ],
+            "residency": null
+          }
+        }
+      ],
+      "source_after": {
+        "population_sha256": "5351b619a843b667a6f3cc9d04a3629cc912a5bf2d3b5b5353bb83cb63c7c5c9",
+        "heads_sha256": "1dd6907b247183dc2e6ec37b8a9e064cc648840e3a223aaad15db0c5ad1a84f0",
+        "episode_count": 2820,
+        "episode_tail": [
+          "material-practice-191",
+          "32b7d3ecde60cc9260c2b0c05edd92479e894b1bf506cecce00bca72d41e9eae"
+        ],
+        "residency": null
+      }
+    },
+    {
+      "id": 15424917933,
+      "name": "material-no_recall_training-clone",
+      "outer_sha256": "062a110e0f791e8fd94801ccae0fc274d8d8cca7a3920362a3750d1b8ccbe66b",
+      "bytes": 3045927018,
+      "expires": "2027-02-28T21:19:16Z",
+      "arm": "no_recall_training",
+      "treatment": "clone",
+      "checkpoints": [
+        {
+          "generation": 1,
+          "sha256": "d83b1f61c2ea6c7e97837f283573b9cc512e5ba72f382936ea78e9a95513e48d",
+          "source": {
+            "population_sha256": "4bebbf5b3eb622f7eac44a105541a866bf4f6045d8728d594be3c7ef78fb5547",
+            "heads_sha256": "34edf26003b260ff1de097ea93a0ffda52572e79cd18cea2ae57dc67dc851cc6",
+            "episode_count": 2724,
+            "episode_tail": [
+              "material-practice-95",
+              "7b9ae9c758baa5cfbe96bdb145c72259e77f231da7699442733c7dd4f74bd3dd"
+            ],
+            "residency": null
+          }
+        },
+        {
+          "generation": 2,
+          "sha256": "b7dc39a28125ebf480299e4b6dd1dd8d27ba54987b797d796e916f6b3f602a26",
+          "source": {
+            "population_sha256": "8cec078233241306990165a93555150a83786b11db287f5e40b73509bea5c355",
+            "heads_sha256": "612c5430a2851bb87b1af48e789c4092a2052ad9fe7f690672506c5aaa59bc77",
+            "episode_count": 2820,
+            "episode_tail": [
+              "material-practice-191",
+              "df39d8c28b5206f8586a7fdd0535904a808c84c6ef2cdce4c040b33a9daef262"
+            ],
+            "residency": null
+          }
+        }
+      ],
+      "source_after": {
+        "population_sha256": "8cec078233241306990165a93555150a83786b11db287f5e40b73509bea5c355",
+        "heads_sha256": "612c5430a2851bb87b1af48e789c4092a2052ad9fe7f690672506c5aaa59bc77",
+        "episode_count": 2820,
+        "episode_tail": [
+          "material-practice-191",
+          "df39d8c28b5206f8586a7fdd0535904a808c84c6ef2cdce4c040b33a9daef262"
+        ],
+        "residency": null
+      }
+    },
+    {
+      "id": 15424043471,
+      "name": "material-recall_training-mutation",
+      "outer_sha256": "e9d40c34300ada2be37e5038845190b52fac0ed24c7636521e21a2db4872041b",
+      "bytes": 3046646659,
+      "expires": "2027-02-28T21:19:16Z",
+      "arm": "recall_training",
+      "treatment": "mutation",
+      "checkpoints": [
+        {
+          "generation": 1,
+          "sha256": "fe142311f276f73db23a595d8b3cdd258c250684a4c1d84f953a026bfc11332b",
+          "source": {
+            "population_sha256": "77bdd4ae60d33055b88a7082deb3dab8f9edd1cd7d4f298b463320e070920811",
+            "heads_sha256": "057c6409e667b37f87885fe9f7abb24ab75fab2bec4ff342ebc85c2d98deb64e",
+            "episode_count": 2724,
+            "episode_tail": [
+              "material-practice-95",
+              "c8c5670069013648061f61fda6fed3b4f20d402957385c8eb427bad8dabac165"
+            ],
+            "residency": null
+          }
+        },
+        {
+          "generation": 2,
+          "sha256": "f86801e7d1094550cc9ef940a97eff5b0c06bf74457fec0d12ea22c76d2fa803",
+          "source": {
+            "population_sha256": "1105d00edcf47104e1c46edee55d22b4beb0a24e70dcbe6f40934f286c21a559",
+            "heads_sha256": "899c41800364476fc455131269b232e7d3e05db70d56ffa1ec8e530a6738bc5d",
+            "episode_count": 2820,
+            "episode_tail": [
+              "material-practice-191",
+              "ab7a60f14d1920bcaf3a321c99b91a5a090d3d863a187f8351c4b43fd85ad926"
+            ],
+            "residency": null
+          }
+        }
+      ],
+      "source_after": {
+        "population_sha256": "1105d00edcf47104e1c46edee55d22b4beb0a24e70dcbe6f40934f286c21a559",
+        "heads_sha256": "899c41800364476fc455131269b232e7d3e05db70d56ffa1ec8e530a6738bc5d",
+        "episode_count": 2820,
+        "episode_tail": [
+          "material-practice-191",
+          "ab7a60f14d1920bcaf3a321c99b91a5a090d3d863a187f8351c4b43fd85ad926"
+        ],
+        "residency": null
+      }
+    }
+  ]
+}
