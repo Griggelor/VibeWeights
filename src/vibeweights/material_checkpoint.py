@@ -9,6 +9,7 @@ import json
 import shutil
 import sqlite3
 import tempfile
+from contextlib import closing
 from pathlib import Path
 from .abi import ContractError
 from .environment import identifier
@@ -65,7 +66,7 @@ def seal_material_checkpoint(pop,session,output,*,report):
     stage=Path(tempfile.mkdtemp(prefix=".material-checkpoint-",dir=output.parent))
     try:
         # SQLite's backup API includes committed WAL state in a standalone DB.
-        with sqlite3.connect(stage/"population.sqlite") as db:pop.db.backup(db)
+        with closing(sqlite3.connect(stage/"population.sqlite")) as db:pop.db.backup(db)
         _write(stage/"generation-report.json",report)
         files={}
         for name,p in entries.items():
@@ -124,7 +125,7 @@ def restore_material_checkpoint(root,*,expected_sha256,runtime_db,base_factory):
     base_factory(Cooperation) must rebuild only pinned nonmaterial cores.
     Returned Cooperation is owned by the caller.
     """
-    root=Path(root).resolve();m=verify_material_checkpoint(root,expected_sha256=expected_sha256)
+    root=Path(root);m=verify_material_checkpoint(root,expected_sha256=expected_sha256);root=root.resolve()
     dbpath=Path(runtime_db).resolve()
     if dbpath.exists() or root in dbpath.parents:raise ContractError("material checkpoint runtime path")
     dbpath.parent.mkdir(parents=True,exist_ok=True)
