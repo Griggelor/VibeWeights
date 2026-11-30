@@ -1,0 +1,85 @@
+{
+  "kind": "Actual CI log summary",
+  "run": 46517951721,
+  "job": 142198578393,
+  "head": "ce5a80c3a7c5fcbb22db4910de1a7df149674ad9",
+  "pr": 83,
+  "conclusion": "success",
+  "cpu_run": 46517951543,
+  "main_integrated": false,
+  "artifact": {
+    "id": 15426033235,
+    "outer_sha256": "2af06cc0f16f4cd85d899b30a352d63f1bd32367cebd241266fa9b777f01ba40",
+    "bytes": 26648
+  },
+  "report": {
+    "status": "COMPLETED",
+    "source_revision": "2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c",
+    "provenance": {
+      "revision": "2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c",
+      "weights_sha256": "1d260717a0d7ddd9866b20aba14b8512b072d290e4564e4989e667700f635e13",
+      "weights_blob_sha1": "87bae4224e26b4a36258ca6b5ac8912a87303a97",
+      "config_sha256": "82df645f1d3c606a5ffe7ef66fe7f245c72a949220543faeec7a7d29792761d8",
+      "logical_parameters": 24766,
+      "stored_nonzero_entries": 8227,
+      "precision": "float64",
+      "scope": "isolated published parity core"
+    },
+    "cases": 161,
+    "passed": 161,
+    "exact_logits": 161,
+    "max_bits": 128,
+    "depth": [
+      {
+        "loops": 0,
+        "answer": 0,
+        "verified": true,
+        "block_calls": 0,
+        "exact_logits": true
+      },
+      {
+        "loops": 1,
+        "answer": 0,
+        "verified": true,
+        "block_calls": 33,
+        "exact_logits": true
+      },
+      {
+        "loops": 4,
+        "answer": 0,
+        "verified": true,
+        "block_calls": 132,
+        "exact_logits": true
+      },
+      {
+        "loops": 8,
+        "answer": 0,
+        "verified": true,
+        "block_calls": 264,
+        "exact_logits": true
+      },
+      {
+        "loops": 16,
+        "answer": 1,
+        "verified": false,
+        "block_calls": 528,
+        "exact_logits": true
+      },
+      {
+        "loops": 32,
+        "answer": 0,
+        "verified": true,
+        "block_calls": 1056,
+        "exact_logits": true
+      },
+      {
+        "loops": 64,
+        "answer": 0,
+        "verified": true,
+        "block_calls": 2112,
+        "exact_logits": true
+      }
+    ],
+    "scope": "bounded FP64 isolated core; no population integration or semantic reasoning claim"
+  }
+}
