@@ -16,9 +16,9 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 [Architecture](#architecture) · [Memory](#memory-and-context) · [Expert Factory](#expert-factory-and-vibeweighting) · [Bootstrap and assimilation](#bootstrap-and-assimilation) · [Evolution](#continual-learning-and-evolution) · [Research](#research-foundations) · [Status](#current-implementation-v070) · [Quick start](#quick-start) · [Roadmap](#roadmap)
 
-## Current research continuation (dev83 integrated)
+## Current research continuation (dev85 integrated)
 
-dev83 merged (PR66). Original 1,284 episodes and pinned weights restored; historical aggregate 30/56 reproduced. Both arms before 26/56; legacy/composite practice 131/192 vs142/192, child positive2 vs12 (48/49 evaluations); fresh final23/56 vs24/56, no-recall23/56 vs30/56. Child solo8/56 exact,18 positive utility; both replacement audits RETAIN_PARENTS,3 causal replacements below8, losses/coverage/workload gates fail. No general retention gain, no new admission or archive. Four CPU jobs each325 passed, real run46367326069 successful. Conditional seed19 only. See [current research status](docs/CURRENT_RESEARCH_STATUS.md), [population contract](docs/EVOLUTIONARY_POPULATION_CONTRACT.md), and [dev83 evidence](evidence/v08-preserved-evolution-ci.json). Package version remains historical; no Environment or hardware acceptance.
+dev84 merged PR67. Exact 1476-episode start and prior evaluation parity; each arm ends at1860 episodes. Recall-training fresh with recall35→37→39/56, without39→39→40; retention with recall24→25→26, without30→29→27. No-recall training fresh with recall35→35→37, without39→39→40; retention with recall24→20→23, without30→25→27. Practice recall119+121 vs121+128 of384; both RETAIN_PARENTS. No general retention gain, no new admission or archive. CPU335 tests x4; real CI successful. dev85 merged PR68: strict post-checkpoint consolidation evidence and historical compatibility verified. CPU336 tests x4 and all five real regression workflows successful; no real new-generation reproduction tested yet. See [current research status](docs/CURRENT_RESEARCH_STATUS.md). Package version remains historical; no Environment or hardware acceptance.
 
 ## Why VibeWeights?
 
@@ -655,4 +655,4 @@ VibeWeights is an experimental public research project. Reproducible counterexam
 Project code, documentation and self-constructed weights are published under the [Apache License 2.0](LICENSE). Third-party dependencies and any subsequently imported models retain their own licenses and terms. No third-party pretrained weights are included in this baseline.
 
 
-**Current research continuation:** [Measured dev83 status and next steps](docs/CURRENT_RESEARCH_STATUS.md). The historical package version badge is not the latest research stage.
+**Current research continuation:** [Measured dev85 status and next steps](docs/CURRENT_RESEARCH_STATUS.md). The historical package version badge is not the latest research stage.

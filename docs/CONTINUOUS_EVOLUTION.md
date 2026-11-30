@@ -7,3 +7,11 @@ Two matched 192-case learning phases (384 new full payloads per arm) start from 
 Checkpoint format: bounded exact ZIP authentication, deterministic per-member manifest, external SHA256 required for reading, no implicit filesystem extraction, test corruption, traversal and duplicates. Output contains original immutable adapters/manifests, dev83 predecessor DB/report, start and both final DBs and report; original native source is still reconstructed from pinned authorized Hugging Face model, not shipped. The ZIP is self-contained for continuing the experiment given that source. Record its digest externally and copy to durable storage before Actions retention expires (90 days); this is not yet a persistent release store. CI pending. No objective-1, hardware, broad competence growth or new-generation claim.
 
 Next: after measured results, keep both lineage checkpoints. Request new candidates from actual verified post-boundary cooperation including descendants, strict independent calibration, additive admission, matched continued control, separate selection. Do not select a winning arm by the holdout or lower gates to produce a child.
+
+## Actual result — 30.11.2026
+
+dev84 merged PR67. Exact 1476-episode start and prior evaluation parity; each arm ends at1860 episodes. Recall-training fresh with recall35→37→39/56, without39→39→40; retention with recall24→25→26, without30→29→27. No-recall training fresh with recall35→35→37, without39→39→40; retention with recall24→20→23, without30→25→27. Practice recall119+121 vs121+128 of384; both RETAIN_PARENTS. No general retention gain, no new admission or archive. CPU335 tests x4; real CI successful.
+
+Portable checkpoint artifact15356469257 (expires 2027-02-28), outer ZIP SHA256 597048f08b74fe9497e072aed0dd74e7d9e057913c15640a3b77c37d11ba108a, inner checkpoint SHA256 efd9f63a5e74efb0117b8b3040ca1691a20e6792800fd9081dfdee984a3c0835. Both lineages preserved. Still needs durable storage outside expiring Actions artifacts.
+
+[Evidence](../evidence/v08-continuous-evolution-ci.json).

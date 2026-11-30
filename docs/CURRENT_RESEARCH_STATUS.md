@@ -1,6 +1,6 @@
-# Current research continuation — dev83 integrated
+# Current research continuation — dev85 integrated
 
-30.11.2026. Main includes dev83; historical evidence retained. Do not equate experiment acceptance with objective 1 acceptance. Package version metadata remains dev28 pending a consolidated release; no hardware acceptance or production chat migration.
+30.11.2026. Main includes dev85; historical evidence retained. Do not equate experiment acceptance with objective 1 acceptance. Package version metadata remains dev28 pending a consolidated release; no hardware acceptance or production chat migration.
 
 | Round | Measured result |
 |---|---|
@@ -55,14 +55,17 @@
 
 | dev83 | Resume exact previously admitted dev80 seed19 population (artifact15329653108), member SHA pins, reconstruct identical native source, no refit. Matched legacy/composite 192 novel practice inputs,56 fresh held cases, diagnostic child solo and independent replacement audit. [PR66](https://github.com/Griggelor/VibeWeights/pull/66), 11eaa4d13ba879ea77cce8891b2ea872b4fe6cc4. Actual: 325 CPU tests x4; real CI successful. Historical parity30/56; matched practice131/192 vs142/192, child positives2 vs12, fresh after23/56 vs24/56, no recall23/56 vs30/56. Both retain parents (3 replacements, below8). [Evidence](../evidence/v08-preserved-evolution-ci.json). |
 
-**Current code:** dev83 merged at 365f2a011afd7b04afca660a056644fbd091dc13. PR47–66 merged. No production hardware/Environment acceptance.
+| dev84 | dev84 merged PR67. Exact 1476-episode start and prior evaluation parity; each arm ends at1860 episodes. Recall-training fresh with recall35→37→39/56, without39→39→40; retention with recall24→25→26, without30→29→27. No-recall training fresh with recall35→35→37, without39→39→40; retention with recall24→20→23, without30→25→27. Practice recall119+121 vs121+128 of384; both RETAIN_PARENTS. No general retention gain, no new admission or archive. CPU335 tests x4; real CI successful. [Evidence](../evidence/v08-continuous-evolution-ci.json) |
+| dev85 | dev85 merged PR68: strict post-checkpoint consolidation evidence and historical compatibility verified. CPU336 tests x4 and all five real regression workflows successful; no real new-generation reproduction tested yet. [Evidence](../evidence/v08-descendant-boundary-ci.json) |
+
+**Current code:** dev85 merged at 12a192b7b100775a1eda6e1179aae680573f4f84. PR47–68 merged. No production hardware/Environment acceptance.
 
 Evidence: [dev51](../evidence/v08-latent-usage-ci.json), [dev52](../evidence/v08-latent-social-growth-ci.json), [dev53](../evidence/v08-latent-perception-rank-ci.json), [dev54](../evidence/v08-causal-peer-credit-ci.json). dev54 is an isolated one-seed structured two-port experiment. Do not compare its fresh holdout scores directly to dev52; the causal-block comparison is matched within dev54 only. All candidates retained strict task admission. No forced participation, global ranking or ideal expert labels.
 
 ## Next steps — user clarified evolutionary population growth (29.11.2026)
 
 1. Follow [binding evolutionary population contract](EVOLUTIONARY_POPULATION_CONTRACT.md): unknown competencies, additive blind compositions and local experience, separate independent selection and reversible archive; no predefined competency mapping and no evolutionary deletion.
-2. dev72–82 verified and merged. dev80 exact paired calibration4/12→10/12, one actual child staged,33 evaluations,3 verified positive learning contributions, zero causal replacement. dev81 all candidates abstained, no real matched post-admission comparison. dev82 exact native block sharing reduced owned parameter bytes. dev83 verified exact prior population and history, improved child contribution with composite negotiation but no final retention gain. dev84 should continue the dev83 state against a frozen control, separating recall from additional learning; preserve a self-contained checkpoint. No admission replication claim. Do not relax verification or coverage; actual GPU measurements and dependency clearance automation remain open.
+2. dev72–82 verified and merged. dev80 exact paired calibration4/12→10/12, one actual child staged,33 evaluations,3 verified positive learning contributions, zero causal replacement. dev81 all candidates abstained, no real matched post-admission comparison. dev82 exact native block sharing reduced owned parameter bytes. dev83 verified exact prior population and history, improved child contribution with composite negotiation but no final retention gain. dev84 continued both lineages, preserved a portable checkpoint and observed mixed fresh/retention results. dev85 verified the boundary contract. dev86 resumes both branches and attempts new-generation consolidation without relaxing gates. No admission replication claim. Do not relax verification or coverage; actual GPU measurements and dependency clearance automation remain open.
 3. Consolidate demonstrably useful variants and recurring groups into immutable new candidates; originals and provenance remain. Improve local partner learning (dev71 directional own credit good, recall interference) only in support of genuine evolutionary lifecycle and matched retention.
 4. Extend beyond narrow structured binary tasks and evaluate generic latent interfaces, teacher bootstrap, Environment and target GPU/UMA acceptance. No central cognitive router, destructive learning, or fixed competency labels.
 

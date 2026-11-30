@@ -1,0 +1,51 @@
+{
+  "kind": "CI status and test-log summary",
+  "head": "75e4f3a7a8b76da944f3f022df8df1446bcd240f",
+  "merged": "12a192b7b100775a1eda6e1179aae680573f4f84",
+  "cpu_run": 46376437921,
+  "cpu_jobs": [
+    {
+      "id": 141704948815,
+      "passed": 336,
+      "seconds": 260.43
+    },
+    {
+      "id": 141704949183,
+      "passed": 336,
+      "seconds": 64.98
+    },
+    {
+      "id": 141704949194,
+      "passed": 336,
+      "seconds": 47.7
+    },
+    {
+      "id": 141704949221,
+      "passed": 336,
+      "seconds": 319.75
+    }
+  ],
+  "real_regression_runs": [
+    {
+      "id": 46376437935,
+      "conclusion": "success"
+    },
+    {
+      "id": 46376437915,
+      "conclusion": "success"
+    },
+    {
+      "id": 46376437892,
+      "conclusion": "success"
+    },
+    {
+      "id": 46376437856,
+      "conclusion": "success"
+    },
+    {
+      "id": 46376437816,
+      "conclusion": "success"
+    }
+  ],
+  "new_generation_measured": false
+}
