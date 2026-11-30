@@ -1,0 +1,47 @@
+name: Real Qwen3 preserved evolution replay
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_preserved_evolution.py'
+      - 'scripts/preserved_evolution_fixtures.py'
+      - '.github/workflows/preserved-evolution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONUTF8: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]" pytest==9.0.2
+          python -m pip check
+      - name: Retrieve exact prior experimental artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api repos/${{ github.repository }}/actions/artifacts/15329653108/zip > dev80-origin.zip
+      - name: Resume immutable population and compare paired learning
+        run: python scripts/probe_preserved_evolution.py --artifact dev80-origin.zip --output preserved-evolution
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preserved-evolution-evidence
+          path: |
+            preserved-evolution/report.json
+            preserved-evolution/baseline.sqlite
+            preserved-evolution/composite.sqlite
+            preserved-evolution/origin-copy.sqlite
+          if-no-files-found: warn
