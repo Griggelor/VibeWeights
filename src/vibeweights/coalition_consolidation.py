@@ -68,22 +68,8 @@ def _proof(session,owner,oracle_id,rows,boundary=None):
     return proof
 
 def _boundary(cooperation,session,episode):
-    """Bind the checkpoint boundary to an actual immutable receipt."""
-    identifier(episode)
-    raw=cooperation.db.execute(
-        'SELECT rowid,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?',
-        (session,episode)).fetchone()
-    if raw is None:raise ContractError('consolidation boundary missing')
-    try:
-        rowid,spec_sha,receipt_raw,sha=raw;r=json.loads(receipt_raw)
-        if (_hash(r)!=sha or r['session']!=session or r['episode']!=episode
-            or r['spec_sha256']!=spec_sha or r['contract']!='social-episodes-v1'):
-            raise ContractError('consolidation boundary integrity')
-        chain=social_revisions.history(cooperation.db,session)
-        social_revisions.historical(chain,r)
-        return rowid,{'episode':episode,'receipt_sha256':sha}
-    except ContractError:raise
-    except (KeyError,ValueError,TypeError) as e:raise ContractError('consolidation boundary integrity') from e
+    from .experience_boundary import experience_boundary
+    return experience_boundary(cooperation,session,episode,scope='consolidation')
 
 def request_group(cooperation,session,owner,*,oracle_id,seed,after_episode=None):
     """One local request from own actual co-occurrences, not central ranking."""
