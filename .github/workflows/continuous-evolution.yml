@@ -1,0 +1,52 @@
+name: Real Qwen3 continuous evolution
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_continuous_evolution.py'
+      - 'scripts/continuous_evolution_fixtures.py'
+      - 'src/vibeweights/evolution_checkpoint.py'
+      - '.github/workflows/continuous-evolution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      PYTHONUTF8: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]" pytest==9.0.2
+          python -m pip check
+      - name: Check checkpoint integrity contracts
+        run: python -m pytest -q tests/test_evolution_checkpoint_v08.py
+      - name: Retrieve exact predecessor artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/15329653108/zip > dev80-origin.zip
+          gh api repos/${{ github.repository }}/actions/artifacts/15352894164/zip > dev83-replay.zip
+      - name: Continue same population over two learning phases
+        run: python scripts/probe_continuous_evolution.py --origin dev80-origin.zip --replay dev83-replay.zip --output continuous-evolution
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continuous-evolution-checkpoint
+          path: |
+            continuous-evolution/report.json
+            continuous-evolution/checkpoint.zip
+            continuous-evolution/checkpoint-receipt.json
+          retention-days: 90
+          if-no-files-found: warn
