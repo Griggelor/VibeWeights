@@ -39,6 +39,13 @@ def main():
     value=core.contribute(payload)
     assert value==core.contribute(payload)
     assert core.contribute(pack_ports([[999999]]*3))==(0.,0.,0.)
+    before=kernel.resident_weight_bytes()+core.adapter_bytes()
+    core.release_adapter();kernel.release_weights()
+    core.release_adapter();kernel.release_weights()
+    assert kernel.resident_weight_bytes()==0 and core.adapter_bytes()==0
+    assert digest(kernel.material)==MATERIAL_SHA
+    assert core.contribute(payload)==value
+    assert kernel.resident_weight_bytes()+core.adapter_bytes()==before
     rebuilt=OlmicroPortCore(kernel,transport,a.output/"expert")
     assert rebuilt.artifact_sha256==core.artifact_sha256 and rebuilt.contribute(payload)==value
     db=Cooperation()
@@ -69,6 +76,8 @@ def main():
     report={"status":"COMPLETED","source":manifest["source"],"manifest_sha256":core.artifact_sha256,
             "source_tokens":[len(x) for x in parts],"target_tokens":lengths,"value":list(value),
             "workload":work,"reloaded":True,"neutral_admission":True,
+            "resident_bytes_before_release":before,"resident_bytes_after_release":0,
+            "resident_bytes_after_reload":kernel.resident_weight_bytes()+core.adapter_bytes(),
             "device":str(kernel.device),"hip":torch.version.hip,"cuda":torch.version.cuda,
             "scope":"technical transport and experimental admission, not learned competence"}
     (a.output/"report.json").write_text(json.dumps(report,indent=2)+"\n")

@@ -93,6 +93,7 @@ class NativeOlmicroPrefix:
         self.parameter_bytes=sum(t.numel()*t.element_size() for t in self._t.values())
         self._versions={k:t._version for k,t in self._t.items()}
         self._identity=(self.sha256,json.dumps(raw,sort_keys=True,separators=(",",":")),str(self.device))
+        self._released=False
 
     @classmethod
     def from_source(cls,root,receipt,output,*,device='cpu'):
@@ -118,9 +119,36 @@ class NativeOlmicroPrefix:
         del tensors
         return cls(receipt["config"],output,expected_sha256=_digest(output),device=device)
 
+    def resident_weight_bytes(self):
+        return sum(t.numel()*t.element_size() for t in self._t.values())
+
+    def release_weights(self):
+        """Idle, exclusive owner operation; preserve the pinned material file."""
+        if self._released:
+            if self._t or self._versions:raise ContractError("native Olmicro released weights")
+            return
+        self.assert_live()
+        self._t={};self._versions={};self._released=True
+
+    def _ensure_resident(self):
+        if not self._released:return
+        if self._t or self._versions:raise ContractError("native Olmicro released weights")
+        # Forward runs under inference_mode; reconstructed owned weights
+        # must retain ordinary tensor version counters.
+        with torch.inference_mode(False):
+            restored=NativeOlmicroPrefix(json.loads(self._identity[1]),self.material,
+                         expected_sha256=self._identity[0],device=self.device)
+        if restored._identity!=self._identity or restored.parameter_bytes!=self.parameter_bytes:
+            raise ContractError("native Olmicro restore identity")
+        self._t=restored._t;self._versions=restored._versions;self._released=False
+
     def assert_live(self):
-        if (str(self.device)!=self._identity[2] or set(self._t)!=set(self._versions)
-            or any(t._version!=self._versions[k] or t.device!=self.device or t.dtype!=torch.float32 for k,t in self._t.items())):
+        if str(self.device)!=self._identity[2] or self.sha256!=self._identity[0]:
+            raise ContractError("native Olmicro weights changed")
+        self._ensure_resident()
+        if (set(self._t)!=set(self._versions)
+            or any(t._version!=self._versions[k] or t.device!=self.device or t.dtype!=torch.float32 for k,t in self._t.items())
+            or self.resident_weight_bytes()!=self.parameter_bytes):
             raise ContractError("native Olmicro weights changed")
 
     def fresh_state(self):return NativeState(self._identity)
