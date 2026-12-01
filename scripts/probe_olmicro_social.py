@@ -22,7 +22,7 @@ def main():
     receipt=json.loads((a.data/"source-receipt.json").read_text());root=a.data/"model"
     kernel=NativeOlmicroPrefix.from_source(root,receipt,a.output/"prefix.safetensors")
     assert kernel.sha256==MATERIAL_SHA
-    source=Path(snapshot_download(MODEL_ID,revision=REVISION,allow_patterns=["tokenizer.json"]))/"tokenizer.json"
+    source=Path(snapshot_download(MODEL_ID,revision=REVISION,allow_patterns=["tokenizer.json"],local_dir=a.output/"qwen-tokenizer"))/"tokenizer.json"
     transport=ExactTokenTransport(source,root/"tokenizer.json",source_sha256=digest(source))
     from tokenizers import Tokenizer
     tok=Tokenizer.from_file(str(source))

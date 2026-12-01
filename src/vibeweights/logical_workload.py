@@ -51,7 +51,7 @@ def measure(pop,receipt):
         v['embedding_tokens']+=sum(n)
         v['token_block_visits']+=sum(k*d for k,d in zip(n,depths))
         v['causal_pair_block_visits']+=sum((d-recurrent)*k*(k+1)//2 for k,d in zip(n,depths))
-        if recurrent:v['recurrent_token_visits']=recurrent*sum(n)
+        if recurrent:v['recurrent_token_visits']=v.get('recurrent_token_visits',0)+recurrent*sum(n)
     report['unknown'].sort()
     return report
 

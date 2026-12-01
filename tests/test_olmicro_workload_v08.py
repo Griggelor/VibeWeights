@@ -12,6 +12,8 @@ def test_hybrid_workload():
     result=measure(pop,receipt)
     assert result["native"][source]=={"native_forwards":2,"embedding_tokens":10,
         "token_block_visits":50,"causal_pair_block_visits":34,"recurrent_token_visits":40}
+    doubled=measure(SimpleNamespace(cores={'r':core,'s':core}),{**receipt,'members':['r','s'],'core_calls':2})
+    assert doubled['native'][source]['recurrent_token_visits']==80
     total=empty();_add(total,result);_add(total,result)
     assert total["native"][source]["recurrent_token_visits"]==80
     for invalid in (-1,6,True):
