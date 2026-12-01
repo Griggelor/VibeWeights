@@ -35,13 +35,13 @@ def make_reference(args,receipt,root):
     for n in CASES:
         x=torch.randint(0,p.config.vocab_size,(1,n+4),generator=rng)
         ts[f"{n}/tokens"]=x
-        for i,h in enumerate(p(x)):ts[f"{n}/whole/{i}"]=h.detach().clone()
+        for i,h in enumerate(p(x)):ts[f"{n}/whole/{i}"]=h.detach().contiguous().clone()
         state=p.fresh_cache();pos=0
         for j,length in enumerate((n,1,3)):
-            for i,h in enumerate(p(x[:,pos:pos+length],state)):ts[f"{n}/{j}/h/{i}"]=h.detach().clone()
+            for i,h in enumerate(p(x[:,pos:pos+length],state)):ts[f"{n}/{j}/h/{i}"]=h.detach().contiguous().clone()
             for name in STATE_NAMES:
                 for i,t in enumerate(getattr(state,name)):
-                    if t is not None:ts[f"{n}/{j}/{name}/{i}"]=t.detach().clone()
+                    if t is not None:ts[f"{n}/{j}/{name}/{i}"]=t.detach().contiguous().clone()
             pos+=length
     target=args.output/"reference.safetensors";save_file(ts,str(target))
     info={"model_revision":receipt["revision"],"files":receipt["files"],"reference_sha256":_digest(target),
