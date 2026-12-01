@@ -6,6 +6,12 @@ on:
       - 'scripts/olmicro_population_fixtures.py'
       - '.github/workflows/olmicro-population.yml'
   workflow_dispatch:
+    inputs:
+      cold_policy:
+        description: 'Legacy reproduction or bounded heterogeneous exposure diagnostic'
+        type: choice
+        options: [legacy, heterogeneous]
+        default: legacy
 permissions:
   contents: read
   actions: read
@@ -22,6 +28,7 @@ jobs:
       MKL_NUM_THREADS: '2'
       PYTHONUTF8: '1'
       HF_HUB_DISABLE_TELEMETRY: '1'
+      COLD_MODE: ${{ github.event_name == 'pull_request' && 'heterogeneous' || inputs.cold_policy }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -57,14 +64,35 @@ jobs:
         run: |
           gh api repos/$GITHUB_REPOSITORY/actions/artifacts/15467520015/zip > recall-wsp.zip
           gh api repos/$GITHUB_REPOSITORY/actions/artifacts/15466886787/zip > no-recall-wsp.zip
+      - name: Retrieve exact original dev102 comparator
+        if: env.COLD_MODE == 'heterogeneous'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARM: ${{ matrix.arm }}
+        run: |
+          set -euo pipefail
+          case "$ARM" in
+            recall_training) id=15536044350 ;;
+            no_recall_training) id=15537555726 ;;
+            *) exit 1 ;;
+          esac
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > dev102.zip
       - name: Acquire pinned Olmicro data only
         run: python scripts/acquire_olmicro_source.py --output olmicro-data --pins evidence/olmicro-275m-source-pins.json
       - name: Matched real population with Olmicro
-        run: python scripts/probe_olmicro_population.py --recall-artifact recall.zip --no-recall-artifact no-recall.zip --recall-control recall-control.zip --no-recall-control no-recall-control.zip --wsp-source upstream --pins evidence/research-checkpoint-archive-dev95-pins.json --recall-wsp recall-wsp.zip --no-recall-wsp no-recall-wsp.zip --wsp-pins evidence/research-checkpoint-archive-dev98-pins.json --olmicro-data olmicro-data --olmicro-pins evidence/olmicro-275m-source-pins.json --arm ${{ matrix.arm }} --output lineage
+        run: |
+          set -euo pipefail
+          args=()
+          case "$COLD_MODE" in
+            heterogeneous) args+=(--cold-policy heterogeneous --dev102-artifact dev102.zip --dev102-evidence evidence/v08-olmicro-population-ci.json) ;;
+            legacy) ;;
+            *) exit 1 ;;
+          esac
+          python scripts/probe_olmicro_population.py --recall-artifact recall.zip --no-recall-artifact no-recall.zip --recall-control recall-control.zip --no-recall-control no-recall-control.zip --wsp-source upstream --pins evidence/research-checkpoint-archive-dev95-pins.json --recall-wsp recall-wsp.zip --no-recall-wsp no-recall-wsp.zip --wsp-pins evidence/research-checkpoint-archive-dev98-pins.json --olmicro-data olmicro-data --olmicro-pins evidence/olmicro-275m-source-pins.json --arm ${{ matrix.arm }} --output lineage "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: olmicro-${{ matrix.arm }}
+          name: ${{ env.COLD_MODE == 'heterogeneous' && format('olmicro-heterogeneous-{0}', matrix.arm) || format('olmicro-{0}', matrix.arm) }}
           path: |
             lineage/report.json
             lineage/checkpoint.zip
