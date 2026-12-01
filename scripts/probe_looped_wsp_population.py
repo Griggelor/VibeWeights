@@ -68,6 +68,7 @@ def main():
     parser.add_argument("--no-recall-control",type=Path,required=True)
     parser.add_argument("--wsp-source",type=Path,required=True)
     parser.add_argument("--pins",type=Path,required=True)
+    parser.add_argument("--recover-artifact",type=Path)
     args=parser.parse_args();root=args.output.resolve();root.mkdir(parents=True,exist_ok=False)
     checkpoints={}
     artifacts=root/"original"
@@ -132,7 +133,7 @@ def main():
         core=SocialFragmentCore(f'e{i}',FragmentCompetence(enc,artifacts/name))
         cores.append(MultiPortFragmentCore(core,port=i,count=3))
     source=FrozenPrefix(store,16,pooling='token-l2-mean-v1')
-    impulse=LatentImpulse(source,artifacts/'impulse');sha=impulse.sha256
+    impulse=LatentImpulse(source,artifacts/'impulse');impulse_sha=impulse.sha256
     tv=[[impulse.encode(tokens(v)) for v in g] for g in TRAIN_INSTRUCTIONS]
     hv=[[impulse.encode(tokens(v)) for v in g] for g in INSTRUCTIONS]
     replay_hv=[[impulse.encode(tokens(v)) for v in g] for g in REPLAY_INSTRUCTIONS]
@@ -176,7 +177,7 @@ def main():
         if constructed:base.append(LoopedPortCore(CHILD,restored_kernel or kernel,count=3,alphabet=alphabet,transport_sha256=transport_sha))
         return SocialPopulation(db,base,
             width=17,credit_policy='isolated-activation-v2',self_credit_policy='directional-v1',
-            impulse_source_sha256=sha,reference_abi='signed-binary-multiport-v1',experimental_policy='blind-fragment-v1')
+            impulse_source_sha256=impulse_sha,reference_abi='signed-binary-multiport-v1',experimental_policy='blind-fragment-v1')
     origin=Cooperation(root/f"{args.arm}-dev95.sqlite")
     other_arm=ARMS[1-ARMS.index(args.arm)]
     other=Cooperation(root/f"{other_arm}-dev95.sqlite")
@@ -271,7 +272,7 @@ def main():
                     copy=Cooperation()
                     try:
                         z.db.backup(copy.db)
-                        q=pop(copy,constructed=CHILD in z.cores);rows=[];work=empty()
+                        q=pop(copy,constructed=CHILD in z.cores,restored_kernel=z.cores[CHILD]._kernel if CHILD in z.cores else None);rows=[];work=empty()
                         for i,c in enumerate(suites[key]):
                             r=q.run("s",f"{key}-held-{i}",c["impulse"],c["payload"],c["oracle"],
                                 oracle_id=c["oracle_id"],seed=c["seed"],learn=False,recall=flag,proposal_policy=POLICY)
@@ -285,6 +286,88 @@ def main():
                     finally:copy.close()
             if _source(z,"s")!=before:raise ContractError("constructed frozen origin changed")
             return result
+        def verify_restored(metadata,loaded,sealed_sha,report,*,recovered):
+            # Independently instantiate the original constructed kernel from
+            # checkpoint bytes; use the immutable impulse identity, never
+            # the transport archive digest, when rebuilding the population.
+            if (metadata!={"round":98,"arm":args.arm,"experimental_only":True,"model_id":MODEL_ID,"revision":REVISION,
+                    "origin":state,"branches":{k:v["source_after"] for k,v in report["branches"].items()},"constructed":kernel.provenance}
+                or report["status"]!="COMPLETED" or report["source"]!=state or report["arm"]!=args.arm
+                or report["origin_pin"]!=control_pin or report["kernel"]!=kernel.provenance
+                or report["alphabet"]!=list(alphabet) or report["transport_sha256"]!=transport_sha
+                or report["practice_sha256"]!=hashes or report["held_sha256"]!=[_hash(list(c["payload"])) for c in fresh]
+                or set(report["branches"])!={"control","constructed"}):
+                raise ContractError("constructed saved trial identity")
+            original={f"original/{name}":(artifacts/name).read_bytes() for name in PIN}
+            original.update({"u4/"+name:(root/args.arm/"u4"/name).read_bytes() for name in ("manifest.json","adapter.safetensors")})
+            original.update({"constructed/"+name:(args.wsp_source/name).read_bytes() for name in
+                             ("LICENSE","weights/networks/parity.json","weights/networks/parity.npz")})
+            original["origin.sqlite"]=control_bytes
+            if (set(loaded)!=set(original)|{"control.sqlite","constructed.sqlite","report.json"}
+                or any(loaded[k]!=v for k,v in original.items())
+                or json.loads(loaded["report.json"])!=report):
+                raise ContractError("constructed saved members")
+            restored_root=root/"restored-wsp"
+            for name in ("LICENSE","weights/networks/parity.json","weights/networks/parity.npz"):
+                dest=restored_root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                dest.write_bytes(loaded["constructed/"+name])
+            reloaded_kernel=LoopedParityCore(restored_root)
+            for label in ("control","constructed"):
+                path=root/f"restored-{label}.sqlite";path.write_bytes(loaded[label+".sqlite"])
+                db=Cooperation(path)
+                try:
+                    q=pop(db,constructed=label=="constructed",restored_kernel=reloaded_kernel)
+                    expected_state=metadata["branches"][label]
+                    if _source(q,"s")!=expected_state or expected_state["episode_count"]!=2820+N:
+                        raise ContractError("constructed restored state")
+                    _,_,h=history(db)
+                    if h[:len(history0)]!=history0 or [x[0] for x in h[len(history0):]]!=[f"wsp-practice-{i}" for i in range(N)]:
+                        raise ContractError("constructed restored history prefix")
+                    rows=[json.loads(raw) for (raw,) in db.db.execute(
+                        "SELECT receipt FROM social_episodes_v1 WHERE session=? ORDER BY rowid",("s",))][len(history0):]
+                    if ([_hash(r["payload"]) for r in rows]!=hashes
+                        or summarize(rows,practice)!=report["branches"][label]["practice"]):
+                        raise ContractError("constructed restored practice evidence")
+                    if label=="constructed":
+                        selection=report["branches"][label]["selection"]
+                        raw=db.db.execute("SELECT report FROM social_selection_reports_v1 WHERE id=? AND session=?",
+                                          (selection["id"],"s")).fetchone()
+                        if raw is None:raise ContractError("constructed restored selection missing")
+                        saved=json.loads(raw[0])
+                        if _hash(saved)!=selection["id"] or any(saved[k]!=v for k,v in selection.items() if k!="id"):
+                            raise ContractError("constructed restored selection evidence")
+                    # Repeat the frozen independent evaluation from the exact
+                    # recovered state, not the learning episodes. This also
+                    # exercises the original weights read from the checkpoint.
+                    if recovered and evaluate(q)!=report["branches"][label]["final"]:
+                        raise ContractError("constructed recovered evaluation parity")
+                    if _source(q,"s")!=expected_state:raise ContractError("constructed recovery changed state")
+                finally:db.close()
+            print(json.dumps({"status":"COMPLETED","arm":args.arm,"checkpoint_sha256":sealed_sha,"source":state,
+                "kernel":kernel.provenance,"practice_sha256":hashes,"held_sha256":report["held_sha256"],
+                "before":{k:{m:v["metrics"] for m,v in modes.items()} for k,modes in report["before"].items()},
+                "branches":{k:{"practice":v["practice"],"final":{s:{m:r["metrics"] for m,r in modes.items()} for s,modes in v["final"].items()},
+                              "source_after":v["source_after"],"selection":v.get("selection")} for k,v in report["branches"].items()},
+                "paired":report["paired"],"restart_verified":True,"recovered_original_trial":recovered,
+                "frozen_reverification":recovered},indent=2))
+            return 0
+        if args.recover_artifact:
+            pins98={
+                "recall_training":"3e14164dcdbc9b98147d031a45385df0d93c9fb4b90615c11298fa8ba1c31815",
+                "no_recall_training":"1ad1ddcea81bdb2000072286caae131246739e9760b442e8e26b4e33c18eaba8"}
+            outer=read_exact_zip(args.recover_artifact,expected_sha256=pins98[args.arm],
+                members={"checkpoint.zip","checkpoint-receipt.json","report.json"})
+            sealed_sha=digest(outer["checkpoint.zip"])
+            (root/"checkpoint.zip").write_bytes(outer["checkpoint.zip"])
+            manifest,loaded=read_checkpoint(root/"checkpoint.zip",expected_sha256=sealed_sha)
+            if (json.loads(outer["checkpoint-receipt.json"])!={"sha256":sealed_sha,"manifest":manifest}
+                or loaded["report.json"]!=outer["report.json"]):
+                raise ContractError("constructed recovery transport")
+            report=json.loads(outer["report.json"])
+            # Source artifacts and report are kept byte-identical.
+            for name in ("checkpoint-receipt.json","report.json"):
+                (root/name).write_bytes(outer[name])
+            return verify_restored(manifest["metadata"],loaded,sealed_sha,report,recovered=True)
         before=evaluate(p)
         expected_final=control_previous["rounds"][-1]["evaluation"]["material"]
         for mode in ("recall","no_recall"):
@@ -344,27 +427,11 @@ def main():
         "constructed.sqlite":(root/"result-constructed.sqlite").read_bytes(),"report.json":(root/"report.json").read_bytes()})
     metadata={"round":98,"arm":args.arm,"experimental_only":True,"model_id":MODEL_ID,"revision":REVISION,
               "origin":state,"branches":{k:v["source_after"] for k,v in report["branches"].items()},"constructed":kernel.provenance}
-    sha=write_checkpoint(root/"checkpoint.zip",members,metadata)
-    manifest,loaded=read_checkpoint(root/"checkpoint.zip",expected_sha256=sha)
+    sealed_sha=write_checkpoint(root/"checkpoint.zip",members,metadata)
+    manifest,loaded=read_checkpoint(root/"checkpoint.zip",expected_sha256=sealed_sha)
     if loaded!=members:raise ContractError("constructed checkpoint parity")
-    _write(root/"checkpoint-receipt.json",{"sha256":sha,"manifest":manifest})
-    # Independently re-open both retained states and reinstantiate original kernel.
-    restored_root=root/"restored-wsp"
-    for name in ("LICENSE","weights/networks/parity.json","weights/networks/parity.npz"):
-        dest=restored_root/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(loaded["constructed/"+name])
-    reloaded_kernel=LoopedParityCore(restored_root)
-    for label in ("control","constructed"):
-        path=root/f"restored-{label}.sqlite";path.write_bytes(loaded[label+".sqlite"])
-        db=Cooperation(path)
-        try:
-            q=pop(db,constructed=label=="constructed",restored_kernel=reloaded_kernel)
-            if _source(q,"s")!=metadata["branches"][label]:raise ContractError("constructed restored state")
-        finally:db.close()
-    print(json.dumps({"status":"COMPLETED","arm":args.arm,"checkpoint_sha256":sha,"source":state,
-        "kernel":kernel.provenance,"practice_sha256":hashes,"held_sha256":report["held_sha256"],
-        "before":{k:{m:v["metrics"] for m,v in modes.items()} for k,modes in report["before"].items()},
-        "branches":{k:{"practice":v["practice"],"final":{s:{m:r["metrics"] for m,r in modes.items()} for s,modes in v["final"].items()},
-                      "source_after":v["source_after"],"selection":v.get("selection")} for k,v in report["branches"].items()},
-        "paired":report["paired"],"restart_verified":True},indent=2))
-    return 0
+    _write(root/"checkpoint-receipt.json",{"sha256":sealed_sha,"manifest":manifest})
+    return verify_restored(metadata,loaded,sealed_sha,report,recovered=False)
+
 if __name__=="__main__":raise SystemExit(main())
+

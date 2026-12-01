@@ -6,6 +6,12 @@ on:
       - 'src/vibeweights/looped_wsp_social.py'
       - '.github/workflows/looped-wsp-population.yml'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Verify recovered exact states or repeat training'
+        type: choice
+        options: [recover, train]
+        default: recover
 permissions:
   contents: read
   actions: read
@@ -51,8 +57,25 @@ jobs:
           for name in LICENSE weights/networks/parity.json weights/networks/parity.npz; do
             curl --fail --location --retry 3 "https://raw.githubusercontent.com/mbzuai-oryx/LoopedWSP/2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c/$name" -o "upstream/$name"
           done
+      - name: Retrieve exact original completed-learning artifact
+        if: github.event_name != 'workflow_dispatch' || inputs.mode == 'recover'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARM: ${{ matrix.arm }}
+        run: |
+          set -euo pipefail
+          case "$ARM" in
+            recall_training) id=15455808891 ;;
+            no_recall_training) id=15455999172 ;;
+            *) exit 1 ;;
+          esac
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > recovery.zip
       - name: Real matched constructed and original population
-        run: python scripts/probe_looped_wsp_population.py --recall-artifact recall.zip --no-recall-artifact no-recall.zip --recall-control recall-control.zip --no-recall-control no-recall-control.zip --wsp-source upstream --pins evidence/research-checkpoint-archive-dev95-pins.json --arm ${{ matrix.arm }} --output lineage
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ -f recovery.zip ]; then extra=(--recover-artifact recovery.zip); fi
+          python scripts/probe_looped_wsp_population.py --recall-artifact recall.zip --no-recall-artifact no-recall.zip --recall-control recall-control.zip --no-recall-control no-recall-control.zip --wsp-source upstream --pins evidence/research-checkpoint-archive-dev95-pins.json --arm ${{ matrix.arm }} --output lineage "${extra[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
