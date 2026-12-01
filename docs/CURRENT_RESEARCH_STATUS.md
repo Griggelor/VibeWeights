@@ -157,3 +157,8 @@ Next: verify dev97 actual artifact smoke and full regression suite; repair if ne
 
 
 **dev97 CI correction (01.12.2026):** First actual ABI smoke 46578517877 failed during Python imports before core execution, missing `packaging` used by `safetensors.torch`; workflow-only correction head 5c582863877cc0bb1c618a55060f33df8ccec730 pins packaging==26.0 and adds pip check. Corrected smoke 46579030124 and CPU46579029874 queued; unchanged runtime code. dev98 uses existing fragments dependency install and its unchanged runtime is identical to dev97. Real run46578787100 remains queued, no actual mixed results. Do not merge before the relevant regression and actual smoke evidence.
+
+
+## dev97 final verification and dev98 correction — 01.12.2026
+
+PR84 merged 160709b40519f043b3aa8d1b790e7f383bb6f664. Corrected actual smoke46579030124 PASS: pinned core, uniform ports, numeric abstention, neutral admission, recurrent workload. Four CPU jobs46579029874 successful (Linux 3.12:343 passed); all 21 additional real regression workflows on corrected head successful. The earlier smoke failure was missing packaging; dependency only fix, no numerical change. dev98 original run46578787100 both jobs failed at fixture construction after restoring exact source state (UnboundLocalError from imported fresh() shadowed by held list). Corrected candidate c07fd709c97ed2b7bd2355fa07ce67cbfb39855a, PR85 now targets main; function alias native_readout_fixtures, no changes to schedule, weights, evaluation or thresholds. Rerun46583858938 and CPU46583858966 active at last check. No real mixed competence result yet. Keep P1 bounded; do not begin P2 until measured results. Next verify actual learning, independent holdout, checkpoint restoration and paired comparisons.
