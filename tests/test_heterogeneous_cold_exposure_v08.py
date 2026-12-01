@@ -14,9 +14,15 @@ from vibeweights import blind_fragment, looped_wsp_social, olmicro_social
 
 @pytest.fixture
 def population(tmp_path, monkeypatch):
-    class Blind(AffineSocialCore): pass
-    class WSP(AffineSocialCore): pass
-    class Olmicro(AffineSocialCore): pass
+    class NativeStandIn(AffineSocialCore):
+        def assert_admission(self, cooperation, session, count):
+            # Test double implements the same admission boundary, without
+            # pretending to verify real native material.
+            assert isinstance(cooperation, Cooperation)
+            assert session == "s" and count == self.output_width == 3
+    class Blind(NativeStandIn): pass
+    class WSP(NativeStandIn): pass
+    class Olmicro(NativeStandIn): pass
     monkeypatch.setattr(blind_fragment, "BlindFragmentCore", Blind)
     monkeypatch.setattr(looped_wsp_social, "LoopedPortCore", WSP)
     monkeypatch.setattr(olmicro_social, "OlmicroPortCore", Olmicro)
