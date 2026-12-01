@@ -1,0 +1,47 @@
+{
+  "kind": "Actual original and native numerical CI summary",
+  "reference_run": 46686425613,
+  "reference_cpu_run": 46686425620,
+  "reference_merge": "e0f3bdf4b3ddfb988c0d270491942e96fa8dbfd3",
+  "native_run": 46687464138,
+  "native_jobs": [
+    142785279840,
+    142786026626
+  ],
+  "native_cpu_run": 46687463986,
+  "native_head": "2cca5858c7e6c41a5a51ce453a5b96a47a2d4470",
+  "native_merge": "86491aecd644a6ae974cb0457fc232b22566e247",
+  "prior_failed_run": 46686969600,
+  "all_required_tests_success": true,
+  "artifacts": [
+    {
+      "id": 15509597337,
+      "name": "olmicro-native-parity-evidence",
+      "outer_sha256": "sha256:d107ba57882bb877d27423cf9965667e1d190aa73bfe3947faa698727600d82d",
+      "bytes": 1790,
+      "expires": "2027-03-01T16:08:00Z"
+    },
+    {
+      "id": 15509541381,
+      "name": "olmicro-native-original-reference",
+      "outer_sha256": "sha256:f3a988dc34f64d68d6705c1cb1b7c802ca37c42510bec21e159a52c0668863fa",
+      "bytes": 26652578,
+      "expires": "2027-03-01T16:08:00Z"
+    }
+  ],
+  "report": {
+    "status": "COMPLETED",
+    "model_revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+    "torch_version": "2.10.0+cpu",
+    "transformers_installed_version": "4.57.1",
+    "material_sha256": "7da5cf3f2b39449c69b942a2b5871bebf2b8f623d249af05b5f7ee55309606d3",
+    "parameter_bytes": 550987520,
+    "reference_sha256": "92de2102b66d694b811cbd35e6d315fd6881bb34a6491295e112f8005ce47853",
+    "comparisons": 148,
+    "max_abs_delta": 0.00000476837158203125,
+    "state_bytes_at_35": 4677632,
+    "atol": 0.00002,
+    "rtol": 0.00002,
+    "scope": "standalone PyTorch native numerical parity; no social competence claim"
+  }
+}
