@@ -26,7 +26,7 @@ from probe_continuous_evolution import history,held_suite
 from probe_real_fragment_social import SENT_USAGE,FORM_USAGE
 from probe_social_credit import NEW_SENT,NEW_FORM
 from probe_broader_competence import datasets
-from probe_native_readout import fresh
+from probe_native_readout import fresh as native_readout_fixtures
 from probe_three_domain_population import TRAIN_INSTRUCTIONS,task,Distractor
 from blind_evolution_fixtures import FINAL_INSTRUCTIONS,FINAL_TEXTS
 from three_domain_perception_fixtures import FINAL_INSTRUCTIONS as SELECT_INSTRUCTIONS
@@ -207,7 +207,7 @@ def main():
         for _,texts,vec,seed,oid in historical:
             prior_held.update(_hash(list(c["payload"])) for c in held_suite([cases(g) for g in texts],vec,seed=seed,oracle_id=oid))
         if len(prior_held)!=336 or prior_held&blocked:raise ContractError("constructed prior held overlap")
-        old=datasets()["relation"];clean,shift=fresh()
+        old=datasets()["relation"];clean,shift=native_readout_fixtures()
         usage=[cases(SENT_USAGE+NEW_SENT),cases(FORM_USAGE+NEW_FORM),cases(old[2]+clean["relation"]+shift["relation"])]
         held_text=[cases(g) for g in MATERIAL_TEXTS]
         for i in range(3):
