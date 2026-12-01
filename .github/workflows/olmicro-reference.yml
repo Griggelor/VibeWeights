@@ -4,12 +4,13 @@ on:
     paths:
       - 'src/vibeweights/olmicro_reference.py'
       - 'scripts/acquire_olmicro_source.py'
+      - 'evidence/olmicro-275m-source-pins.json'
       - 'scripts/probe_olmicro_reference.py'
       - '.github/workflows/olmicro-reference.yml'
   workflow_dispatch:
     inputs:
       model_revision:
-        description: 'Exact 40-character HF commit (empty only for initial discovery)'
+        description: 'Exact pinned HF commit (optional; defaults to recorded final revision)'
         required: false
         type: string
 permissions:
@@ -34,15 +35,15 @@ jobs:
           python -m pip install transformers==5.15.1 safetensors==0.8.0 huggingface-hub==1.33.0 numpy==2.4.4 packaging==26.0
           python -m pip install -e . --no-deps
           python -m pip check
-      - name: Resolve final 275M commit and verify allowlisted model data
+      - name: Verify pinned final 275M commit and exact allowlisted data
         env:
           MODEL_REVISION: ${{ inputs.model_revision }}
         run: |
           set -euo pipefail
           if [ -n "$MODEL_REVISION" ]; then
-            python scripts/acquire_olmicro_source.py --output data --revision "$MODEL_REVISION"
+            python scripts/acquire_olmicro_source.py --output data --pins evidence/olmicro-275m-source-pins.json --revision "$MODEL_REVISION"
           else
-            python scripts/acquire_olmicro_source.py --output data
+            python scripts/acquire_olmicro_source.py --output data --pins evidence/olmicro-275m-source-pins.json
           fi
       - name: Retrieve separately pinned reviewed original local source
         run: |

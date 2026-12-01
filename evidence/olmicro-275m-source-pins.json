@@ -1,0 +1,48 @@
+{
+  "contract": "olmicro-source-pins-v1",
+  "model": "allenai/olmicro-275m-base",
+  "revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+  "license": "apache-2.0",
+  "files": {
+    "README.md": {
+      "bytes": 7497,
+      "sha256": "312ba6f13afe6326287ded3f5b121f982ee627f714f09e45fdd33a39c63ba81b",
+      "git_blob": "35315eb1ab0cdcd6da72b83ba1cb1df49a1a5913"
+    },
+    "config.json": {
+      "bytes": 1549,
+      "sha256": "1900e8c4d0650adc1a522f3f1267f33dc3bab0c1dd3bd35e8d8e967861593b45",
+      "git_blob": "d0c5689bf59395d85c5fdc102b21230afc7c52c8"
+    },
+    "model.safetensors": {
+      "bytes": 551009096,
+      "sha256": "bb77306893c698ce69e17d66c6eb855da8766147bf6ecff74f2b5afdbe31ff9d",
+      "git_blob": "24f46b6708a6f8448e8759a9052b4142441e3b03"
+    },
+    "tokenizer.json": {
+      "bytes": 7137558,
+      "sha256": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+      "git_blob": "d602f1d0295c1e4992567f39f0523c81fd314ce0"
+    },
+    "tokenizer_config.json": {
+      "bytes": 332,
+      "sha256": "61ee5d6512841da94f3a8efbea2865d9436d414efaabe900a389741ab2b2537a",
+      "git_blob": "9609d201863ca498b095c63572f0b3d05ebe1d46"
+    }
+  },
+  "architecture": [
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention"
+  ],
+  "code_revision": "7bb974d2687be22a6d3b8f43d82e1c66dab600b9",
+  "reference_prefix_sha256": "7da5cf3f2b39449c69b942a2b5871bebf2b8f623d249af05b5f7ee55309606d3",
+  "reference_prefix_bytes": 550997696
+}

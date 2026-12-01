@@ -1,6 +1,6 @@
-"""Resolve one public final Olmicro checkpoint once, pin and verify data only.
+"""Download the one exact pinned final Olmicro checkpoint, data only.
 
-Discovery never imports or downloads model Python code. A later reference
+Acquisition never imports or downloads model Python code. A later reference
 stage uses the exact receipt, local files and separately pinned Git code.
 """
 import argparse
@@ -25,11 +25,15 @@ def hashes(path):
         while b:=f.read(1024**2):sha.update(b);git.update(b)
     return {"bytes":size,"sha256":sha.hexdigest(),"git_blob":git.hexdigest()}
 
-def acquire(root,revision=None):
+def acquire(root,revision=None,*,pins):
+    if pins["contract"]!="olmicro-source-pins-v1" or pins["model"]!=MODEL or pins["license"]!="apache-2.0":
+        raise ValueError("model pin contract")
+    if revision is not None and revision!=pins["revision"]:raise ValueError("only pinned final checkpoint allowed")
+    revision=pins["revision"]
     root=Path(root);root.mkdir(parents=True,exist_ok=False)
     if revision is not None and not HEX40.fullmatch(revision):raise ValueError("fixed revision required")
-    # Discovery uses main once, then never downloads via a moving branch.
-    api=HfApi();info=api.model_info(MODEL,revision=revision or "main",files_metadata=True)
+    # Use only the exact previously verified model revision.
+    api=HfApi();info=api.model_info(MODEL,revision=revision,files_metadata=True)
     sha=info.sha
     if not isinstance(sha,str) or not HEX40.fullmatch(sha) or revision is not None and revision!=sha:
         raise ValueError("model commit identity")
@@ -53,6 +57,7 @@ def acquire(root,revision=None):
         elif not s.blob_id or got["git_blob"]!=s.blob_id:
             raise ValueError("source git blob")
         files[name]=got
+    if files!=pins["files"]:raise ValueError("model files differ from recorded reference pins")
     config=json.loads((snap/"config.json").read_text())
     layers=config.get("layer_types")
     if (config.get("model_type")!="olmicro" or config.get("num_hidden_layers")!=10
@@ -66,10 +71,11 @@ def acquire(root,revision=None):
     elif {k for k in files if WEIGHTS.fullmatch(k)}!={"model.safetensors"}:
         raise ValueError("unindexed model")
     receipt={"status":"PINNED_DATA","model":MODEL,"revision":sha,"license":license_name,
-             "discovery":revision is None,"files":files,"config":config}
+             "discovery":False,"files":files,"config":config}
     (root/"source-receipt.json").write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
     print(json.dumps({"model":MODEL,"revision":sha,"files":files,"architecture":layers},indent=2))
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--output",type=Path,required=True)
-    p.add_argument("--revision",default=None);a=p.parse_args();acquire(a.output,a.revision)
+    p.add_argument("--revision",default=None);p.add_argument("--pins",type=Path,required=True)
+    a=p.parse_args();acquire(a.output,a.revision,pins=json.loads(a.pins.read_text()))
