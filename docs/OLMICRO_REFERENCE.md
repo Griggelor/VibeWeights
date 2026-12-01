@@ -6,3 +6,6 @@ Experimental CPU FP32 prefix retains independent actual material copies of embed
 
 ## First CI correction — 01.12.2026
 Real workflow46651103725 job142655207132 failed in dependency resolution before model download. Transformers5.15.1 requires safetensors>=0.8.0; initial workflow mistakenly pinned0.7.0 from the Qwen reference environment. Isolate corrected safetensors0.8.0 and observed compatible huggingface-hub1.33.0 in this workflow only. Existing CPU CI46651103636 passed. No change to numerical reference, tolerance, model or existing Qwen dependencies; no model revision/weights or numeric evidence produced by failed run.
+
+
+Offline CPU regression tests now verify exact allowlisted root file set, receipt/hash and shard-map validation, rejection of foreign Python files before import, unpinned reference code, and bounded cache structure/types/bytes/nonfinite states. This evidence is intentionally separate from real original-model parity. The prefix cache accepts only FP32 CPU states matching the declared five-layer layout. No acceptance tolerances changed.

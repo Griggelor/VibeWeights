@@ -8,6 +8,7 @@ import copy
 import hashlib
 import importlib
 import json
+import re
 import sys
 from pathlib import Path
 import torch
@@ -26,6 +27,9 @@ MAX_STATE_BYTES=128*1024**2
 DEPTH=5
 STATE_NAMES=("recurrent_states","key_cache","value_cache","conv_states_q","conv_states_k","conv_states_v")
 CONTRACT="olmicro-prefix-reference-v1"
+DATA_NAMES={"config.json","model.safetensors.index.json","tokenizer.json","tokenizer_config.json",
+            "special_tokens_map.json","LICENSE","README.md","generation_config.json"}
+WEIGHT_NAME=re.compile(r"model(?:-\d{5}-of-\d{5})?\.safetensors")
 
 def _digest(p):
     h=hashlib.sha256()
@@ -55,29 +59,58 @@ def verified_reference(package):
 
 def verify_data(root,receipt):
     root=Path(root)
-    if receipt["status"]!="PINNED_DATA" or receipt["model"]!=MODEL or receipt["license"]!="apache-2.0":
-        raise ContractError("Olmicro source receipt")
-    import re
-    if not re.fullmatch("[0-9a-f]{40}",receipt["revision"]):
-        raise ContractError("Olmicro source revision")
-    if not 2<=len(receipt["files"])<=32 or sum(v["bytes"] for v in receipt["files"].values())>2*1024**3:
-        raise ContractError("Olmicro source bounds")
-    for name,row in receipt["files"].items():
-        if Path(name).name!=name or name.endswith(".py"):raise ContractError("Olmicro data only")
-        p=root/name
-        if not p.is_file() or p.stat().st_size!=row["bytes"] or _digest(p)!=row["sha256"]:
-            raise ContractError("Olmicro source file integrity")
-    if json.loads((root/"config.json").read_text())!=receipt["config"]:
-        raise ContractError("Olmicro source config")
+    try:
+        if receipt["status"]!="PINNED_DATA" or receipt["model"]!=MODEL or receipt["license"]!="apache-2.0":
+            raise ContractError("Olmicro source receipt")
+        if not re.fullmatch("[0-9a-f]{40}",receipt["revision"]):
+            raise ContractError("Olmicro source revision")
+        files=receipt["files"]
+        if (type(files) is not dict or not 2<=len(files)<=32 or "config.json" not in files
+            or not any(WEIGHT_NAME.fullmatch(name) for name in files)
+            or any(type(v["bytes"]) is not int or v["bytes"]<=0 or not re.fullmatch("[0-9a-f]{64}",v["sha256"])
+                   for v in files.values())
+            or sum(v["bytes"] for v in files.values())>2*1024**3):
+            raise ContractError("Olmicro source bounds")
+        for name,row in files.items():
+            if name not in DATA_NAMES and not WEIGHT_NAME.fullmatch(name):
+                raise ContractError("Olmicro data only")
+            p=root/name
+            if p.is_symlink() or not p.is_file() or p.stat().st_size!=row["bytes"] or _digest(p)!=row["sha256"]:
+                raise ContractError("Olmicro source file integrity")
+        if json.loads((root/"config.json").read_text())!=receipt["config"]:
+            raise ContractError("Olmicro source config")
+        # No unlisted model weights, Python files or other regular root files.
+        # HF local_dir may have its own metadata directory; it is not loaded.
+        if {p.name for p in root.iterdir() if p.is_file() or p.is_symlink()}!=set(files):
+            raise ContractError("Olmicro exact data file set")
+        weights={name for name in files if WEIGHT_NAME.fullmatch(name)}
+        if "model.safetensors.index.json" in files:
+            idx=json.loads((root/"model.safetensors.index.json").read_text())
+            if type(idx["weight_map"]) is not dict or set(idx["weight_map"].values())!=weights:
+                raise ContractError("Olmicro shard map")
+        elif weights!={"model.safetensors"}:
+            raise ContractError("Olmicro unindexed weights")
+    except ContractError:raise
+    except (OSError,ValueError,TypeError,KeyError) as e:
+        raise ContractError("Olmicro invalid source receipt") from e
 
 def state_bytes(cache):
     n=0
+    # Account for the full cache before scanning tensor values, so an
+    # oversized state is rejected before finite-check allocations.
+    tensors=[]
     for name in STATE_NAMES:
-        for t in getattr(cache,name):
+        entries=getattr(cache,name,None)
+        if type(entries) is not list or len(entries)!=DEPTH:
+            raise ContractError("Olmicro cache structure")
+        for t in entries:
             if t is not None:
-                if t.device.type!="cpu" or not torch.isfinite(t).all():raise ContractError("Olmicro nonfinite cache")
-                n+=t.numel()*t.element_size()
-    if n>MAX_STATE_BYTES:raise ContractError("Olmicro state budget")
+                if not isinstance(t,torch.Tensor) or t.device.type!="cpu" or t.dtype!=torch.float32:
+                    raise ContractError("Olmicro cache tensor type")
+                n+=t.numel()*t.element_size();tensors.append(t)
+                if n>MAX_STATE_BYTES:raise ContractError("Olmicro state budget")
+    if any(not torch.isfinite(t).all() for t in tensors):
+        raise ContractError("Olmicro nonfinite cache")
     return n
 
 class OlmicroPrefix(nn.Module):
