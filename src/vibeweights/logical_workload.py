@@ -25,7 +25,8 @@ def measure(pop,receipt):
             report['unknown'].append(owner);continue
         row=provider(receipt['payload'])
         if (type(row) is not dict or set(row) not in ({'source','segments','blocks','readout_macs'},
-                {'source','segments','blocks','readout_macs','segment_blocks'})
+                {'source','segments','blocks','readout_macs','segment_blocks'},
+                {'source','segments','blocks','readout_macs','recurrent_blocks'})
             or type(row['segments']) is not list or len(row['segments'])>8
             or any(type(n) is not int or not 1<=n<=128 for n in row['segments'])
             or type(row['blocks']) is not int or not 0<=row['blocks']<=4096
@@ -39,6 +40,9 @@ def measure(pop,receipt):
             or any(type(d) is not int or not 0<=d<=4096 for d in depths)
             or ('segment_blocks' in row and (row['blocks']!=0 or row['source'] is None))):
             raise ContractError('workload segment depth contract')
+        recurrent=row.get('recurrent_blocks',0)
+        if type(recurrent) is not int or not 0<=recurrent<=row['blocks'] or ('recurrent_blocks' in row and row['source'] is None):
+            raise ContractError('workload recurrent blocks contract')
         report['readout_macs']+=row['readout_macs']
         if row['source'] is None:continue
         n=row['segments']
@@ -46,7 +50,8 @@ def measure(pop,receipt):
         v['native_forwards']+=len(n)
         v['embedding_tokens']+=sum(n)
         v['token_block_visits']+=sum(k*d for k,d in zip(n,depths))
-        v['causal_pair_block_visits']+=sum(d*k*(k+1)//2 for k,d in zip(n,depths))
+        v['causal_pair_block_visits']+=sum((d-recurrent)*k*(k+1)//2 for k,d in zip(n,depths))
+        if recurrent:v['recurrent_token_visits']=v.get('recurrent_token_visits',0)+recurrent*sum(n)
     report['unknown'].sort()
     return report
 
@@ -56,6 +61,7 @@ def _add(a,b):
     for source,v in b['native'].items():
         x=a['native'].setdefault(source,{k:0 for k in COUNTERS})
         for k in COUNTERS:x[k]+=v[k]
+        if 'recurrent_token_visits' in v:x['recurrent_token_visits']=x.get('recurrent_token_visits',0)+v['recurrent_token_visits']
 
 def compare(pop,pairs,left,right):
     """Same frozen receipt pairs; compare per family and per source.
@@ -77,7 +83,9 @@ def compare(pop,pairs,left,right):
         known=known and f['complete']
         f['no_increase']=(f['complete'] and b['readout_macs']<=a['readout_macs']
             and all(v[k]<=a['native'].get(source,{}).get(k,0)
-                for source,v in b['native'].items() for k in COUNTERS))
+                for source,v in b['native'].items() for k in COUNTERS)
+            and all(v.get('recurrent_token_visits',0)<=a['native'].get(source,{}).get('recurrent_token_visits',0)
+                for source,v in b['native'].items()))
         ok=ok and f['no_increase']
     return {'contract':CONTRACT,'complete':known,'no_increase':ok,'families':families,'pairs':rows,
             'scope':'uncached equivalent counters only; not GPU performance'}
