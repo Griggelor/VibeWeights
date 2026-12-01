@@ -1,0 +1,107 @@
+name: Durable dev102 research checkpoints
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/research-checkpoint-archive-dev102.yml'
+      - 'scripts/verify_research_archive.py'
+      - 'evidence/research-checkpoint-archive-dev102-pins.json'
+      - 'tests/test_research_archive_v08.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/research-checkpoint-archive-dev102.yml'
+      - 'evidence/research-checkpoint-archive-dev102-pins.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: research-checkpoint-archive-dev102-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Offline verifier tests
+        run: |
+          python -m pip install pytest==9.0.2
+          python -m pytest -q tests/test_research_archive_v08.py
+      - name: Download exact successful CI artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir archived
+          jq -r '.artifacts[] | [.id,.name] | @tsv' evidence/research-checkpoint-archive-dev102-pins.json |
+            while IFS=$'\t' read -r id name; do
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "archived/$name"
+            done
+          python scripts/verify_research_archive.py --pins evidence/research-checkpoint-archive-dev102-pins.json --directory archived
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-dev102-research-archive
+          path: archived/
+          if-no-files-found: error
+          retention-days: 7
+  archive-draft:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-dev102-research-archive
+          path: archived
+      - name: Reverify and create or resume immutable draft archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pins=evidence/research-checkpoint-archive-dev102-pins.json
+          python scripts/verify_research_archive.py --pins "$pins" --directory archived
+          tag=$(jq -er '.tag' "$pins")
+          target=$(jq -er '.target' "$pins")
+          ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | .id")
+          if [ -z "$ids" ]; then
+            id=$(gh api --method POST "repos/$GITHUB_REPOSITORY/releases" \
+              -f tag_name="$tag" -f target_commitish="$target" \
+              -f name="Research checkpoint archive dev102 (not an application release)" \
+              -f body="Pinned actual Qwen3 / LoopedWSP / Olmicro population checkpoints including original LoopedWSP weights, exact adapter bytes and pinned external Qwen/Olmicro native source. Draft only. See evidence/research-checkpoint-archive-dev102-pins.json." \
+              -F draft=true -F prerelease=true --jq '.id')
+          else
+            [[ "$ids" =~ ^[0-9]+$ ]]
+            id="$ids"
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/$id" > release.json
+          jq -e --arg tag "$tag" --arg target "$target" '.draft == true and .tag_name == $tag and .target_commitish == $target' release.json
+          for file in archived/*; do
+            name=$(basename "$file")
+            expected=$(sha256sum "$file" | cut -d' ' -f1)
+            size=$(stat -c %s "$file")
+            existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" --jq ".[] | select(.name == \"$name\") | .id")
+            if [ -z "$existing" ]; then
+              content_type=application/zip
+              if [ "$name" = archive-manifest.json ]; then content_type=application/json; fi
+              existing=$(gh api --method POST -H "Content-Type: $content_type" --input "$file" \
+                "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$id/assets?name=$name" --jq '.id')
+            fi
+            [[ "$existing" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/releases/assets/$existing" > asset.json
+            jq -e --arg name "$name" --arg digest "sha256:$expected" --argjson size "$size" \
+              '.name == $name and .size == $size and .state == "uploaded" and (.digest == null or .digest == $digest)' asset.json
+            # Verify actual stored bytes, even if the API omits a digest.
+            gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$existing" > downloaded
+            echo "$expected  downloaded" | sha256sum --check
+            rm downloaded
+          done
+          echo "Verified durable draft release ID: $id; no publication performed."

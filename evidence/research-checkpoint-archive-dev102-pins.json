@@ -1,0 +1,22 @@
+{
+  "contract": "research-checkpoint-archive-v1",
+  "tag": "research-checkpoints-dev102",
+  "target": "ff96d9f5cb6c14dff7b2a0d0e20754574bf6e8c8",
+  "draft": true,
+  "artifacts": [
+    {
+      "name": "dev102-no-recall-training.zip",
+      "id": 15537555726,
+      "run": 46736855669,
+      "outer_sha256": "988f02584c0047b583d12608acb2f90ab67416eeae046ebf34c067770d264d9e",
+      "inner_sha256": "d237663bb75c4451c183b204d91fa4b1efb58185443a478a8724ba4f8c08df12"
+    },
+    {
+      "name": "dev102-recall-training.zip",
+      "id": 15536044350,
+      "run": 46736855669,
+      "outer_sha256": "2bda4ee9524529664b9602580ba8e82087d4ea3225d0897d831265a218a0ffd1",
+      "inner_sha256": "79e88cf5f06585c3d556397625fb21c5dc61a2e9a7e63228e94792977635fc77"
+    }
+  ]
+}
