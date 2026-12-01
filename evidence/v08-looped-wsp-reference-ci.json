@@ -6,7 +6,7 @@
   "pr": 83,
   "conclusion": "success",
   "cpu_run": 46517951543,
-  "main_integrated": false,
+  "main_integrated": true,
   "artifact": {
     "id": 15426033235,
     "outer_sha256": "2af06cc0f16f4cd85d899b30a352d63f1bd32367cebd241266fa9b777f01ba40",
@@ -81,5 +81,13 @@
       }
     ],
     "scope": "bounded FP64 isolated core; no population integration or semantic reasoning claim"
-  }
+  },
+  "merged": "b97bb05cf2f4cae0703bfd3a2cbe6716ceb22993",
+  "cpu_all_success": true,
+  "cpu_jobs": [
+    142198578660,
+    142198579214,
+    142198579228,
+    142198579267
+  ]
 }

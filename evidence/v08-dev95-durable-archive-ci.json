@@ -1,0 +1,39 @@
+{
+  "kind": "Actual archive verification",
+  "run": 46518065418,
+  "head": "c16a8c27c3fe21bcc5bb486dbde244250678f257",
+  "verify_job": 142198974302,
+  "draft_job": 142199104663,
+  "release_id": 463973635,
+  "draft": true,
+  "published": false,
+  "original_artifact_bytes": 12270820457,
+  "all_six_originals_exact": true,
+  "receipts": [
+    {
+      "job": 142199205684,
+      "receipt": "Verified original bytes reconstructed from durable draft release 463973635: material-no_recall_training-control"
+    },
+    {
+      "job": 142199205770,
+      "receipt": "Verified original bytes reconstructed from durable draft release 463973635: material-no_recall_training-clone"
+    },
+    {
+      "job": 142199205799,
+      "receipt": "Verified original bytes reconstructed from durable draft release 463973635: material-recall_training-clone"
+    },
+    {
+      "job": 142199205964,
+      "receipt": "Verified original bytes reconstructed from durable draft release 463973635: material-recall_training-mutation"
+    },
+    {
+      "job": 142199205973,
+      "receipt": "Verified original bytes reconstructed from durable draft release 463973635: material-no_recall_training-mutation"
+    },
+    {
+      "job": 142199206124,
+      "receipt": "Verified original bytes reconstructed from durable draft release 463973635: material-recall_training-control"
+    }
+  ],
+  "conclusion": "success"
+}
