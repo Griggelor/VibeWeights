@@ -45,5 +45,5 @@ def choose_cold(pop,session,chain,available,payload,seed,episode,slots,*,policy=
     record['requests']=[{'owner':k,'distinct_evaluations':len(seen[k])}
         for k in sorted(owners) if len(seen[k])<LIMIT and current not in seen[k]]
     if record['requests']:
-        record['selected']=random.Random(_hash([policy,seed,session,episode])).choice(record['requests'])['owner']
+        record['selected']=random.Random(_hash([POLICY,seed,session,episode])).choice(record['requests'])['owner']
     return record
