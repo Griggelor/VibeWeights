@@ -1,0 +1,218 @@
+{
+  "kind": "Actual technical ABI evidence",
+  "head": "1d7baea4decd5a86dcaebcd05121b6a108f8d2e8",
+  "pr": 89,
+  "smoke": 46733601056,
+  "smoke_job": 142951342228,
+  "first_failed": 46733512276,
+  "cpu_run": 46733601221,
+  "cpu_all_success": true,
+  "all_workflows_success": false,
+  "regressions": [
+    {
+      "id": 46733601688,
+      "name": "Real fragment isolated activation credit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601631,
+      "name": "Qwen3 structural fragment A0",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601572,
+      "name": "Real Qwen3 local proposal coordination",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601555,
+      "name": "Real Qwen3 same-proof consolidation calibration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601505,
+      "name": "Experiential social-head reference",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601473,
+      "name": "Real Qwen3 local nonlinear social heads",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601463,
+      "name": "Real Qwen3 experiential coalition consolidation",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 46733601431,
+      "name": "Real Qwen3 experiential peer deference",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601414,
+      "name": "Real Qwen3 directional self credit",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601406,
+      "name": "Real Qwen3 shot-rooted coalition recall",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601391,
+      "name": "Real Qwen3 bounded cold exposure",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601350,
+      "name": "Real Qwen3 local shadow practice growth",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601299,
+      "name": "Real Qwen3 fragment social reference",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601295,
+      "name": "Real Qwen3 segment-aware consolidation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601264,
+      "name": "Real Qwen3 verified shadow pair cooperation",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 46733601263,
+      "name": "LoopedWSP social ABI admission",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601221,
+      "name": "VibeWeights CPU CI",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601154,
+      "name": "Real Qwen3 shared native blocks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601056,
+      "name": "Olmicro native social ABI admission",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601053,
+      "name": "Real Qwen3 bounded empty workspace exploration",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601048,
+      "name": "Real Qwen3 additive social population growth",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733601018,
+      "name": "Real Qwen3 historical conflict negotiation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733600851,
+      "name": "Real Qwen3 exact composite negotiation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 46733600794,
+      "name": "Real Qwen3 causal peer credit and experience order",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15535590411,
+      "name": "olmicro-social-abi-evidence",
+      "outer_sha256": "sha256:fb5fea6de290ca80bcf585df00124cb50935e67fed575f188a0ff6e676080845",
+      "bytes": 44607,
+      "expires": "2027-03-01T20:04:49Z"
+    }
+  ],
+  "report": {
+    "status": "COMPLETED",
+    "source": {
+      "model_revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+      "material_sha256": "7da5cf3f2b39449c69b942a2b5871bebf2b8f623d249af05b5f7ee55309606d3",
+      "transport": {
+        "contract": "exact-token-roundtrip-v1",
+        "source_model": "Qwen/Qwen3-0.6B-Base",
+        "source_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "source_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "target_revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+        "target_sha256": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300",
+        "max_target_tokens": 64,
+        "max_text_bytes": 4096
+      },
+      "transport_sha256": "3a98d13e057b0e1a273bbdd0a83cc252c8fd18ffef90fb7a308f5ade987c7e29",
+      "feature_mode": "segment-mean-last-v1",
+      "feature_width": 3840
+    },
+    "manifest_sha256": "c56d0f68525f80f007b90091914a7480a6b4fd8b9eff0eddfbfd41f4bc8dc2a8",
+    "source_tokens": [
+      6,
+      5,
+      6
+    ],
+    "target_tokens": [
+      6,
+      5,
+      6
+    ],
+    "value": [
+      0,
+      0,
+      1
+    ],
+    "workload": {
+      "native": {
+        "7da5cf3f2b39449c69b942a2b5871bebf2b8f623d249af05b5f7ee55309606d3": {
+          "native_forwards": 3,
+          "embedding_tokens": 17,
+          "token_block_visits": 85,
+          "causal_pair_block_visits": 57,
+          "recurrent_token_visits": 68
+        }
+      },
+      "readout_macs": 11580,
+      "unknown": []
+    },
+    "reloaded": true,
+    "neutral_admission": true,
+    "scope": "technical transport and experimental admission, not learned competence"
+  }
+}
