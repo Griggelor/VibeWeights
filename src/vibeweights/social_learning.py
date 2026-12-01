@@ -290,7 +290,8 @@ class SocialPopulation:
                 or selection_intervention is not None or learn is not False or shots or empty_shots
                 or all_active or local_probe or local_probe_pair or cold_shots):
                 raise ContractError('social frozen selection exclusions')
-        if type(cold_shots) is not bool or (cold_shots and (learn is not True or all_active or selection_intervention is not None or self.experimental_policy!='blind-fragment-v1')):
+        from .cold_exposure import POLICY as LEGACY_COLD, HETEROGENEOUS_POLICY
+        if (type(cold_shots) is not bool and (type(cold_shots) is not str or cold_shots!=HETEROGENEOUS_POLICY)) or (cold_shots and (learn is not True or all_active or selection_intervention is not None or self.experimental_policy!='blind-fragment-v1')):
             raise ContractError('social cold shot policy')
         if selection_intervention is not None:
             if (type(selection_intervention) not in (tuple,list) or len(selection_intervention)!=2
@@ -336,7 +337,8 @@ class SocialPopulation:
         if local_probe:spec['local_probe']='local-shadow-v1'
         if local_probe_pair:spec['local_probe_pair']='verified-shadow-pair-v1'
         if selection_intervention is not None:spec['selection_intervention']=list(selection_intervention)
-        if cold_shots:spec['cold_shots']='distinct-exposure-v1'
+        cold_policy=LEGACY_COLD if cold_shots is True else cold_shots
+        if cold_shots:spec['cold_shots']=cold_policy
         if selection_exclusions is not None:spec['selection_exclusions']=list(selection_exclusions)
         self.db.execute('BEGIN IMMEDIATE')
         try:
@@ -410,7 +412,7 @@ class SocialPopulation:
             cold_record=None
             if cold_shots:
                 from .cold_exposure import choose_cold
-                cold_record=choose_cold(self,session,chain,available,payload,seed,episode,n)
+                cold_record=choose_cold(self,session,chain,available,payload,seed,episode,n,policy=cold_policy)
             selected=cold_record['selected'] if cold_record is not None else None
             if selected is None:shot_ids=random.Random(seed).sample(available,n)
             else:

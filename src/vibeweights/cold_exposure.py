@@ -6,19 +6,26 @@ from .qwen3_fragments import _hash
 from . import social_revisions
 
 POLICY='distinct-exposure-v1'
+HETEROGENEOUS_POLICY='heterogeneous-distinct-exposure-v2'
 LIMIT=32
 WINDOW=4096
 
-def choose_cold(pop,session,chain,available,payload,seed,episode,slots):
+def choose_cold(pop,session,chain,available,payload,seed,episode,slots,*,policy=POLICY):
     """Replace at most one already budgeted shot for a blind candidate
     with fewer than LIMIT distinct actual learning evaluations on unseen
     payloads. Bounded history, no verifier outcome or task label in lottery.
     """
     from .blind_fragment import BlindFragmentCore
-    record={'policy':POLICY,'limit':LIMIT,'window':WINDOW,'slots':slots,
+    if policy not in (POLICY,HETEROGENEOUS_POLICY):raise ContractError('cold exposure policy')
+    types=(BlindFragmentCore,)
+    if policy==HETEROGENEOUS_POLICY:
+        from .looped_wsp_social import LoopedPortCore
+        from .olmicro_social import OlmicroPortCore
+        types+=(LoopedPortCore,OlmicroPortCore)
+    record={'policy':policy,'limit':LIMIT,'window':WINDOW,'slots':slots,
             'requests':[],'selected':None,'truncated':False}
     if not slots:return record
-    owners={k:pop.identities[k] for k in available if isinstance(pop.cores[k],BlindFragmentCore)}
+    owners={k:pop.identities[k] for k in available if isinstance(pop.cores[k],types)}
     if not owners:return record
     seen={k:set() for k in owners};current=_hash(list(payload))
     rows=pop.db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? ORDER BY rowid DESC LIMIT ?',(session,WINDOW+1)).fetchall()
@@ -38,5 +45,5 @@ def choose_cold(pop,session,chain,available,payload,seed,episode,slots):
     record['requests']=[{'owner':k,'distinct_evaluations':len(seen[k])}
         for k in sorted(owners) if len(seen[k])<LIMIT and current not in seen[k]]
     if record['requests']:
-        record['selected']=random.Random(_hash([POLICY,seed,session,episode])).choice(record['requests'])['owner']
+        record['selected']=random.Random(_hash([policy,seed,session,episode])).choice(record['requests'])['owner']
     return record
