@@ -1,0 +1,38 @@
+{
+  "contract": "research-checkpoint-archive-v1",
+  "tag": "research-checkpoints-dev106-107",
+  "target": "952704ddf07ee1b9736c2fc74ed54f7a013899d3",
+  "draft": true,
+  "artifacts": [
+    {
+      "name": "dev106-no-recall-training.zip",
+      "id": 15543078291,
+      "run": 46748625737,
+      "outer_sha256": "752f2df4a086bb40b65c85c3f4e94c2e72c3f516f6162733ade3c3b72aa5b759",
+      "inner_sha256": "4d50ed4cbd4e19a83c820aeba4cc6fcde8843158726db17bdef0ec31b71f43a8"
+    },
+    {
+      "name": "dev106-recall-training.zip",
+      "id": 15545046521,
+      "run": 46748625737,
+      "outer_sha256": "5eae32085bf6a38ea8e805d5d0e7149b2588e1936d6a0b32e083fa92215b2d97",
+      "inner_sha256": "4a77af755a6cc5a485dea8fae0db758d79d4258c9c442fb015aa60499a200f5b"
+    },
+    {
+      "name": "dev107-isolated-readouts.zip",
+      "id": 15545030996,
+      "run": 46752992107,
+      "outer_sha256": "2c788926257f1810809b3e0407e025aab293bdea3ae410d33b2602d04836446a",
+      "inner_sha256": null,
+      "members": [
+        "report.json",
+        "no_recall_training/readout-manifest.json",
+        "no_recall_training/native-readout.safetensors",
+        "no_recall_training/embedding-readout.safetensors",
+        "recall_training/readout-manifest.json",
+        "recall_training/native-readout.safetensors",
+        "recall_training/embedding-readout.safetensors"
+      ]
+    }
+  ]
+}
