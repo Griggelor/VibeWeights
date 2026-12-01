@@ -3,7 +3,8 @@
 Adapted from the numerical operators of Allen Institute for AI / Hugging Face
 Olmicro, Apache-2.0, Git revision 7bb974d2687be22a6d3b8f43d82e1c66dab600b9.
 Only the pinned 275M model's first 4 GDN blocks + 1 full attention block.
-No arbitrary model execution, GPU, training, padding or semantic task logic.
+No arbitrary model execution, training, padding or semantic task logic.
+Explicit CPU or CUDA/HIP execution; GPU parity requires target-device evidence.
 """
 import json
 import math
@@ -13,6 +14,7 @@ import torch.nn.functional as F
 from safetensors import safe_open
 from safetensors.torch import save_file
 from .abi import ContractError
+from .execution_device import resolve_device
 from .olmicro_reference import _digest,MAX_TOKENS,MAX_STATE_BYTES,DEPTH,STATE_NAMES,verify_data
 
 CONTRACT="olmicro-native-prefix-v1"
@@ -74,7 +76,8 @@ class NativeState:
 
 class NativeOlmicroPrefix:
     """Immutable owned material tensors and explicit per-call or per-sequence state."""
-    def __init__(self,raw,material,*,expected_sha256):
+    def __init__(self,raw,material,*,expected_sha256,device='cpu'):
+        self.device=resolve_device(device)
         self.config=NativeConfig(raw);self.material=Path(material)
         if self.material.is_symlink() or self.material.stat().st_size>1024**3 or _digest(self.material)!=expected_sha256:
             raise ContractError("native Olmicro material integrity")
@@ -86,13 +89,14 @@ class NativeOlmicroPrefix:
                 t=f.get_tensor(k)
                 if tuple(t.shape)!=shape or t.dtype!=torch.float32 or not torch.isfinite(t).all():
                     raise ContractError("native Olmicro tensor contract "+k)
-                self._t[k]=t.detach().clone()
+                self._t[k]=t.detach().to(device=self.device,copy=True)
         self.parameter_bytes=sum(t.numel()*t.element_size() for t in self._t.values())
         self._versions={k:t._version for k,t in self._t.items()}
-        self._identity=(self.sha256,json.dumps(raw,sort_keys=True,separators=(",",":")))
+        self._identity=(self.sha256,json.dumps(raw,sort_keys=True,separators=(",",":")),str(self.device))
 
     @classmethod
-    def from_source(cls,root,receipt,output):
+    def from_source(cls,root,receipt,output,*,device='cpu'):
+        device=resolve_device(device)
         root=Path(root);verify_data(root,receipt)
         # Exact observed unsharded final model. Do not silently use missing
         # tensors or execute its model Python. Materialization uses FP32.
@@ -112,10 +116,11 @@ class NativeOlmicroPrefix:
                 tensors[k]=v
             save_file(tensors,str(output),metadata={"contract":REFERENCE_CONTRACT})
         del tensors
-        return cls(receipt["config"],output,expected_sha256=_digest(output))
+        return cls(receipt["config"],output,expected_sha256=_digest(output),device=device)
 
     def assert_live(self):
-        if any(t._version!=self._versions[k] for k,t in self._t.items()):
+        if (str(self.device)!=self._identity[2] or set(self._t)!=set(self._versions)
+            or any(t._version!=self._versions[k] or t.device!=self.device or t.dtype!=torch.float32 for k,t in self._t.items())):
             raise ContractError("native Olmicro weights changed")
 
     def fresh_state(self):return NativeState(self._identity)
@@ -139,7 +144,7 @@ class NativeOlmicroPrefix:
                     if t is not None:raise ContractError("native Olmicro unexpected state")
                 else:
                     if (not isinstance(t,torch.Tensor) or tuple(t.shape)!=expected or t.dtype!=torch.float32
-                        or t.device.type!="cpu" or not torch.isfinite(t).all()):
+                        or t.device!=self.device or not torch.isfinite(t).all()):
                         raise ContractError("native Olmicro state tensor")
                     n+=t.numel()*4
         if n>MAX_STATE_BYTES:raise ContractError("native Olmicro state budget")
@@ -168,7 +173,7 @@ class NativeOlmicroPrefix:
         q=q/math.sqrt(c.kd)
         beta=self._linear(x,p+"b_proj").sigmoid()*(2. if c.neg else 1.)
         g=-self._t[p+"A_log"].exp()*F.softplus(self._linear(x,p+"a_proj")+self._t[p+"dt_bias"])
-        mem=state.recurrent_states[i] if old else torch.zeros(1,c.vh,c.kd,c.vd)
+        mem=state.recurrent_states[i] if old else torch.zeros(1,c.vh,c.kd,c.vd,device=x.device,dtype=x.dtype)
         out=[]
         for j in range(n):
             key=k[:,j];val=v[:,j]
@@ -195,7 +200,7 @@ class NativeOlmicroPrefix:
         state.key_cache[4]=k;state.value_cache[4]=v
         k=k.repeat_interleave(c.heads//c.kv,dim=1);v=v.repeat_interleave(c.heads//c.kv,dim=1)
         scores=(q@k.transpose(-1,-2))*(c.dim**-.5)
-        future=torch.arange(state.tokens+n)[None,:]>(torch.arange(n)[:,None]+state.tokens)
+        future=torch.arange(state.tokens+n,device=x.device)[None,:]>(torch.arange(n,device=x.device)[:,None]+state.tokens)
         scores=scores.masked_fill(future,torch.finfo(torch.float32).min)
         y=(scores.softmax(-1)@v).transpose(1,2).contiguous().reshape(1,n,-1)
         return self._linear((y*self._linear(x,p+"attn_gate").sigmoid()).contiguous(),p+"o_proj")
@@ -203,7 +208,7 @@ class NativeOlmicroPrefix:
     @torch.inference_mode()
     def forward(self,tokens,state=None):
         self.assert_live()
-        if (not isinstance(tokens,torch.Tensor) or tokens.device.type!="cpu" or tokens.dtype!=torch.long
+        if (not isinstance(tokens,torch.Tensor) or tokens.device!=self.device or tokens.dtype!=torch.long
             or tokens.ndim!=2 or tokens.shape[0]!=1 or not 1<=tokens.shape[1]<=MAX_TOKENS
             or torch.any(tokens<0) or torch.any(tokens>=self.config.vocab)):
             raise ContractError("native Olmicro numeric input")

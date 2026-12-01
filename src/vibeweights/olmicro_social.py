@@ -117,12 +117,14 @@ class OlmicroPortCore:
         if set(self._t)!=set(expected) or any(t.dtype!=torch.float32 or not torch.equal(t,expected[k]) for k,t in self._t.items()):
             raise ContractError("Olmicro seeded adapter contract")
         self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(self._t.items())})
+        self._t={k:v.to(kernel.device) for k,v in self._t.items()}
         self.assert_live()
 
     def assert_live(self):
         self._kernel.assert_live();self._transport.assert_live()
         if (_hash(self.m)!=self.artifact_sha256 or self.m["source"]!=_source(self._kernel,self._transport,self.output_width)
             or self.id!=self.m["id"] or self.output_width!=self.m["output_width"]
+            or any(v.device!=self._kernel.device or v.dtype!=torch.float32 for v in self._t.values())
             or _hash({k:v.tolist() for k,v in sorted(self._t.items())})!=self._tensor_sha):
             raise ContractError("Olmicro expert changed")
 
@@ -142,9 +144,10 @@ class OlmicroPortCore:
         self.assert_live();parts=self._segments(payload);views=[]
         for tokens in parts:
             if tokens is None:
-                views.extend((torch.zeros(self._kernel.config.hidden),torch.zeros(self._kernel.config.hidden)))
+                views.extend((torch.zeros(self._kernel.config.hidden,device=self._kernel.device,dtype=torch.float32),
+                              torch.zeros(self._kernel.config.hidden,device=self._kernel.device,dtype=torch.float32)))
             else:
-                h=self._kernel.forward(torch.tensor([tokens],dtype=torch.long))[-1]
+                h=self._kernel.forward(torch.tensor([tokens],dtype=torch.long,device=self._kernel.device))[-1]
                 views.extend((pool_latent(h,"token-l2-mean-v1"),pool_latent(h,"last-l2-v1")))
         return torch.cat(views)/math.sqrt(len(views)),any(p is not None for p in parts)
 

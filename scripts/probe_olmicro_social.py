@@ -17,10 +17,10 @@ from vibeweights.logical_workload import measure
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--data",type=Path,required=True)
-    p.add_argument("--output",type=Path,required=True);a=p.parse_args()
+    p.add_argument("--output",type=Path,required=True);p.add_argument("--device",default="cpu");a=p.parse_args()
     a.output.mkdir(parents=True,exist_ok=False)
     receipt=json.loads((a.data/"source-receipt.json").read_text());root=a.data/"model"
-    kernel=NativeOlmicroPrefix.from_source(root,receipt,a.output/"prefix.safetensors")
+    kernel=NativeOlmicroPrefix.from_source(root,receipt,a.output/"prefix.safetensors",device=a.device)
     assert kernel.sha256==MATERIAL_SHA
     source=Path(snapshot_download(MODEL_ID,revision=REVISION,allow_patterns=["tokenizer.json"],local_dir=a.output/"qwen-tokenizer"))/"tokenizer.json"
     transport=ExactTokenTransport(source,root/"tokenizer.json",source_sha256=digest(source))
@@ -33,6 +33,9 @@ def main():
     payload=pack_ports(parts)
     manifest=stage_olmicro(kernel,transport,a.output/"expert",id="o0",count=3,seed=101001)
     core=OlmicroPortCore(kernel,transport,a.output/"expert")
+    features,valid=core.features(payload)
+    assert valid and features.device==kernel.device
+    assert all(v.device==kernel.device for v in core._t.values())
     value=core.contribute(payload)
     assert value==core.contribute(payload)
     assert core.contribute(pack_ports([[999999]]*3))==(0.,0.,0.)
@@ -66,6 +69,7 @@ def main():
     report={"status":"COMPLETED","source":manifest["source"],"manifest_sha256":core.artifact_sha256,
             "source_tokens":[len(x) for x in parts],"target_tokens":lengths,"value":list(value),
             "workload":work,"reloaded":True,"neutral_admission":True,
+            "device":str(kernel.device),"hip":torch.version.hip,"cuda":torch.version.cuda,
             "scope":"technical transport and experimental admission, not learned competence"}
     (a.output/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))
