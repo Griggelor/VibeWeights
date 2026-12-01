@@ -1,0 +1,3427 @@
+{
+  "kind": "Actual CI stdout summaries; outer artifact metadata from GitHub Actions API, not an independent download",
+  "tested_head": "5d4cdeb7b05cfbe94f12cff26ff6788765ac9158",
+  "run": 46736855669,
+  "cpu_run": 46736855258,
+  "cpu_jobs_success": 4,
+  "linux_python312_passed": 348,
+  "dev101_run_count": 24,
+  "dev101_all_success": true,
+  "dev101_merge": "4c429acf372faaa88d2fb0d1d3a86dde879ed7ed",
+  "dev102_merge": "ff96d9f5cb6c14dff7b2a0d0e20754574bf6e8c8",
+  "practice_hashes_match": true,
+  "held_hashes_match": true,
+  "adapter_sha_match": true,
+  "artifacts": [
+    {
+      "id": 15537555726,
+      "name": "olmicro-no_recall_training",
+      "size_in_bytes": 22731823,
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15537555726",
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15537555726/zip",
+      "expired": false,
+      "created_at": "2026-12-01T20:35:02Z",
+      "expires_at": "2027-03-01T20:21:49Z",
+      "updated_at": "2026-12-01T20:35:02Z",
+      "digest": "sha256:988f02584c0047b583d12608acb2f90ab67416eeae046ebf34c067770d264d9e",
+      "workflow_run": {
+        "id": 46736855669,
+        "repository_id": 1474366666,
+        "head_repository_id": 1474366666,
+        "head_branch": "dev102-olmicro-population",
+        "head_sha": "5d4cdeb7b05cfbe94f12cff26ff6788765ac9158"
+      }
+    },
+    {
+      "id": 15536044350,
+      "name": "olmicro-recall_training",
+      "size_in_bytes": 23400476,
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15536044350",
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15536044350/zip",
+      "expired": false,
+      "created_at": "2026-12-01T20:34:57Z",
+      "expires_at": "2027-03-01T20:21:49Z",
+      "updated_at": "2026-12-01T20:34:57Z",
+      "digest": "sha256:2bda4ee9524529664b9602580ba8e82087d4ea3225d0897d831265a218a0ffd1",
+      "workflow_run": {
+        "id": 46736855669,
+        "repository_id": 1474366666,
+        "head_repository_id": 1474366666,
+        "head_branch": "dev102-olmicro-population",
+        "head_sha": "5d4cdeb7b05cfbe94f12cff26ff6788765ac9158"
+      }
+    }
+  ],
+  "reports": [
+    {
+      "job_id": 142962955551,
+      "summary": {
+        "status": "COMPLETED",
+        "arm": "no_recall_training",
+        "checkpoint_sha256": "d237663bb75c4451c183b204d91fa4b1efb58185443a478a8724ba4f8c08df12",
+        "source": {
+          "population_sha256": "8a1724e9ebcc4a9bc10b937714265c22eb66d10ea9668bf2e8fa551e116f3102",
+          "heads_sha256": "760aa420005ab6d9f2829b12d4e35c4e790650f9175e4ba3ca195271859003ee",
+          "episode_count": 3044,
+          "episode_tail": [
+            "wsp-practice-223",
+            "ee5008f46c9207b748301b2e60b1c83d3b0f2a17ee1e338c52626393714de66e"
+          ],
+          "residency": null
+        },
+        "practice_sha256": [
+          "e4b5af8ffd80af820e326e31ffa1c2c0eafb6eeff078bc4c1f08f1e879184a66",
+          "6c01d1ad3cd1c7658d9462cbd0ea457941f46390942971a8b3c0fdb57a4f7ff9",
+          "45845cf368690411fdfc78c2877d71b7e1cd8219a17a57455956990b2e9d5f04",
+          "d8cfde071b23bf7481899a597f6a603fe073f6b3baf148df17dcb4c2b5aca2a1",
+          "ea32bd9537886ed3f0c9bcc28f59a79f46165a5cd11e699b098fa080f10bbfc2",
+          "7926088f061d196ca5765acf03b5bc7ee8b5657e08e6e631b64a3525ce57d5e8",
+          "84adc27bab8a5d0ef355a1d4937cc2e6344461162b0569832492e07e75ff22aa",
+          "54e991051935e7ac12dd8ba1819641b895bdcaeb9c368750f0096c039f9e3d42",
+          "083a144d6d67ce1a34315fdd9317a2c9c94e5bd299704ea60194ec3fe0073708",
+          "206a8ff4c9edda6beee4dfd76f1f0bf7b48989c87a852d2692752f09a0ecd352",
+          "dfa8c936edc186757ee0b2a42b089661aedf870381fa0773bb9a163acd8257bc",
+          "0c83e27af760f513ce30d60a524f8a681470368667f11d3c2c432de3d7f3b17e",
+          "daa704df5d0c6e3ecdc7d163e825f0ef90a8bc19c3d666146360560c3cfa810c",
+          "fafcac3e301a2b96175b4650528afa2d8d0cc7232c72a20a26f6f45f377eb511",
+          "5c576b444548b11456f72bdf88ee3a6448f2445e654ccdeb8895c116a91d2c91",
+          "dd5fc02024913b9ae15daa59bdb836208e0e3909df6e2c6b06ea5d50d4fbac71",
+          "18f80944372af81c52b7e88d5b9885104b2dcce696030d0b4e839bf904d346b5",
+          "36a10eecfcf00ec5f015caad5d616029076753bd95c4d9efa64b002761acc0f8",
+          "056540440a8440abdc74478aed58d50d61e3936dfedbcf9227d0d4b5717645c4",
+          "7a5d3c7e6d730de313051eff71a790150ad04379af993608e228892fe2224109",
+          "43ab8f99c96e7722d9d94b89e0d8d9abae13f8fc8d1144343688a87f2587e4e8",
+          "f4fc5880cddd86f31dcb1d05aaa3355068b154ef7e0bf608340e2234e78d7c69",
+          "3dfce24b05c2c8066fec24235f54a91f6638b95c8a28e10d78aa06f0118fc127",
+          "464b2f8ac24ed495aea6d058cb7635481ab663dab7d3ee42db5bec4f59cd9d53",
+          "ed8b799bf34c642bb51a83c83aa95120a9ac80fc1653b984446dc230fecaf281",
+          "798605edad595cc3d466dfe9ef3450966081dd540da2e2e558288eed74cd46a8",
+          "b582d223f74b717d384c9bb7f6cb031e2012c6a5dac0bd259937c0d03cc244c8",
+          "1a6df4afca202f624c5a35b4b378541d34b7c55ff359e2d0046fa321de395713",
+          "2d5c80617300b1497fb33784b9d6798cc00c86c9434ca4f25b16017974ed2bb6",
+          "4690c24b050840b2bfc2ab600032c1863add709674f0f4b81073476208b72a22",
+          "ff7a34b83de4c0f872224a92d501bc89becf0101ad94ba33b7b3a47068076b0f",
+          "ac2347ca08b4d46075c42f9c375a70706b06e891bb206e05b8a374495a08cdde",
+          "d4d9b5df68b24a1cf0f7edb135902f12e77301d9eff1032a9d6e0f739f588899",
+          "bc096a673335fe7e03ee7a26dd724e87c6059cfc85642a52c11428b0ec584cee",
+          "37b71fe586d2d38743e43509aa383ea7e93ed9967efefd4817851fc1c9c6286c",
+          "276e241e6dfb81dd694508b32b75572f80f354d85f092a894a0b2b874d6f8972",
+          "12421a713d6886e1272bbf79cc569993f762fb16923e98da6d51c2eb459d11af",
+          "321f4caceb858aeb4d98a9dfbd74c7e04357bf46e0fcc66da3bd3dd93474153c",
+          "b3aa917d740cfa064444fe3844d4ce396afb2c8c7735eda7660ea909546cf725",
+          "29f85e9e404c62edfcc120b65aa738a7a503d7cff48664ebf9e2ee179ca2e183",
+          "eb17b2468de14c15e34b22309536db907c4b53a5d4278a6254cc88c5500668ce",
+          "fecc32ab43bf5cd92e792ac06ade6897920d1f415fef8af056517b8101242804",
+          "989c37cb6c543312b0dbc57e890499ae24d8159e47742772326d004ce86cb1db",
+          "2acc0c5f774fc7938f35f54b00a0d8a29c98efe39cdbb3828908aafc2eb80d8a",
+          "8ed6a7da0411f5501bd950d11fd2e73980ae6dfe5ce19d02b30dd715259c9733",
+          "c0aad3080951ef220b06b7313233061243ccd83d18036bc6e2cd49715d861b53",
+          "620af8dce4ce433f9806b32970413716c0948f34fdb5f879d316667aacb297fe",
+          "36461d57cbce2d0839734481a8ded0d1b9fb8e3cb7d905488cc598c589bfa2c9",
+          "696e2576706b9a468b3345e84f831cb0ef878d8e36d5c5be74d3bd8e635e4fa1",
+          "11b9b52886ced0650213fd8068f364fa2631492c7e3638512dd7d0e27d3de292",
+          "b3ae52d85e3a1dc21808182fd94917e9c4609a3bae24e31704a4384d65e5dc07",
+          "afc4f1ae5336bcfaf1880c66d24fb6ba555209ff5bdc7cb0c44a5e82690b63c5",
+          "aff3fb56699b78f07cb4cbdf1f396574d49aeccbb9f43d5cc584ebf07efbc6cb",
+          "1e12fd679444c4f92457ec74d4f0e7790ca2746b865a1e281fba50ad1f8ce95d",
+          "c839e23107bb4813b4e33de7136569806e1338289d13af95817e01cc35a425df",
+          "884269b10a6521bef675842738b6cc494349005627da0842c49cd451318fcb73",
+          "5546b4390182ae80ab4e95d7620841d21f56450f8787a35a285283a2aa013bca",
+          "437a10dc2dcd96d990b78c32023583bf50ff63e49edebd1e295d519401b0b0a0",
+          "4012b0f8b241e3ea38b54f317ccda55224c6f1c04e771ef4d576d6d4e16970eb",
+          "96cb5ed66eb4068dfed8fb37dd5f96cccca6c862861a7afdfd579fefb25a9d11",
+          "4785a5ca45efb58843f6e45e61d0fb8001c7c5f86bb1cc49c2d1726e18048e5c",
+          "a69a86feee7662546d0d2b1c85104dfbeb8990bfe9eb069d7c494b65ff297084",
+          "f5841002d4b7906afdd01f7056fb0f69673eb8c69e5e275d0ba1eeff02470003",
+          "281c3a7fcade3824e4cb80ab5ff1d009d3d677020978f59a628d73fd6ac340f9",
+          "c6eeafee232410fc0a2fc6f1d370e6eaa9a7062a5981a48358294d40235ed701",
+          "6b1a00f259e4d0e10a0cedb09e66f2e18a91a2cbaada504a720407ad5fe23849",
+          "3e288027b37d61c955ffcff9ef048290122a14f79e38e137c0c2d827564e3440",
+          "89837a778b3fc56f31ace583e0df19296a018d2ba684d69bdbf7acec2769736c",
+          "88806e5ccfc387a514a15dba83153d62122d21252a70dc8947f2fe8ff870a267",
+          "f46e18e6f23805f53f86396ec824d5673ca85c6968a2680f817d857f5b4c0e16",
+          "b42af35ae2af462397f14bce8c586a349fed71aa023674956717a9e078c30adb",
+          "e146228785b999a190ade911723a38f409e723bead312f37318ab4befe9beb9b",
+          "01eb4c8cd5f41d1d85ba11a121ef61305cb7b4471282b89e33244940dec61a1d",
+          "826aa78b903541e277fc7524e60c6d521ee0baa2047fdee7c3eefc597a19545c",
+          "ba3892f7ae476d9d18ffb71f93857cf892822ccb71ab79fd10337d918694e575",
+          "828371411b51d025d80a5da4f5bb3c9b101bca25a980bbdd9d4eb787419b3789",
+          "e6486ff0ea724d368db9350be3ac68a24390713d99920c8c8ff0979adfaa8145",
+          "2e6644dcc6f2fd73a5f583d76d10952aa3f692373ac77773236cec251b74c5e1",
+          "59119ecb192f8c8c5c9c8fda2d0322155775556603af0e0eba2868f3ba331d3b",
+          "93dfc6c19c06b4bbee3c777488aed46fb980bc4acce58a8b52215c30890a526a",
+          "f8bb2fb1a45d1d2c471ba2336d70ce4d54e70486ccdf64fd41b2047d4447a1e2",
+          "d0351bf10b1872cecd54689433c4067e75c51bc5a81e98a757d46451e7de53fd",
+          "caa907e3a699949287659b773673fe6d19f79560371f8899f491e72dd5e38a22",
+          "09100f87b1477f7e33bf44bfb8814a382160eebc37dbc9f2eb7c8ccb0fdf0fe1",
+          "c113254b9842a5658a2f1df1b36d553d937acb1d1a99b87c9f859e5c428834bb",
+          "f375027ecc976ff0dc2b318ca5abf4b6ed2ad1d5f2ff908d9259bf8087a8f390",
+          "28f3ecc7c314f2e22d4a43b33978f938a1c8dc9c9936ab934eb8a34389f901c9",
+          "89a6783792ee28c5c2387134c18fa34795ba37a7bd362c0cb2e6117780dee909",
+          "ab138ee4e8d6058e7f84752804ab51a7ecd67f2ca07e0c7765168c838c4d6c41",
+          "b662d713e79c398d70daa15ac24df0f68d52d2e8d0f112afdae1a2e5265269bc",
+          "d201f115b984c1c0dc1c0b137e0c4c44ab1c7b2f7de94e18891716377b0b9059",
+          "46344700cc8aef5fc52b9dca0a56e2c0b0e03f4a7d8e179ef2b270aefb84cd93",
+          "a659872d6b336ec91c67fb68432ddc6c0ab825cf93945a926d4367bfefb44d41",
+          "8bb9ba10096bc760ce69c08b54abf7951a591934400bf890fc385bb890eb2161",
+          "55e4568cd41f4b4c4ec89c1060d0860b282efdffefb64634c3a3b1ee917e4583",
+          "368b8210ef69f21efac3227408d734a7437642657e96624a3ad8608ddbec02e6",
+          "02fc4bc73efd4a6aea7fa2b8049d2e7cccf820fbd53d0473c5240fb692f658a2",
+          "fc30effbf2177ebf8bbbdc7ffa8607454922bbac72d432e84b17d30352e28ce5",
+          "7aa4721576d7173b8497e4ae44f543adc18afdf88b5af3550dcbbf925b4406f4",
+          "68a2dd9bb597e33cbdf64a46e9bcb1c3bd633ebad940a610cb657c7e4fc07261",
+          "ef7e0cd39959c5f076f7b2a468b9fe7401a01f9f2e26ad9b9e17a83a45c925be",
+          "1f8fc7ccbe3a4ab15396722012e2d9c4612bdf08281d9a83aeb97bce60aea67c",
+          "a8dde5e1da5723914b0072c6b272e7badc1de4b3b6007f64b107aeda0c7e8ed3",
+          "57126d02b5215fe959f1d9edcec5d87fda519c17d01f8b5e6164479eb6b734d5",
+          "9e41b7a728e14794ff17cc9a3887d372e081123b64ef33adaaef693c50c3b932",
+          "4fe1c48e8009b6dc5c51d1b0f8ad8e0c8aa6fb33fa8edae56d5fdf6caf41953f",
+          "9d36f720628d8a16da2ec379c77be2154997759da97e5d59112d4f194e69d43b",
+          "bbdf2b04d469971fce55bf9fa1cee910e5033fcbd91b537e0d9c5bdcdedb4067",
+          "b2b5a058de9fe3560ced21fc28cf0201be2fceb590e685653081536fd8218aa1",
+          "10a97a4a879b64e3029b3aeaab18777967b569567fc38156d895d3230bd95056",
+          "c1ad3f8cb574a4ed68d21c33a2e90073b2f5569ad93c92c87acbce10730ab025",
+          "ea31f730ca15751f9170eb50e65a2ace503759aeedc86a56fe329c0909ba9bd7",
+          "ed4b369b670abd1c788f4227f36bf08ac0e45629ebee96f1d49b3a498f76be96",
+          "c081d5fd6141acdd2533867f153c6d20487f1c36e972b1f53b31a573aba04bb1",
+          "ff8804f2df5a0c9d8dcc4ae8b08ec1967f42bd3c3446489fd3328a1924a724ad",
+          "09accbd17a959e8424a5b6745bf825b16dec3166502be396cdecf846d4b3bcbf",
+          "d83b4f0b1ece17cd2c145758cc17876ad7dd7c2355ce0ca82665f97417e634d3",
+          "1887391641b5defda7dda30d10de4df4ca0e2ce8cd5cf5171340ee625eb4b079",
+          "3cb5ba8b4f0ffcdc7f2507b2dfb470a85989bd8d9f96e9ade0e86a5484ecc0da",
+          "591019500b5c45722fee19d81c41c30cf1303eef6bf582638669a730980a9cf1",
+          "c0fa756b56fb280523b112da79ba8894b77549c91237517eee5a1a0f7075754a",
+          "99af0a6702a2875b9556b2ba0ff397a45c36cfd474be7fd112ecfb070ff2581f",
+          "d00ec49b4140632bcdb94533e150222d926f44566ed839635ac9d98b539d9c38",
+          "f926d1b5480d9386d2c391095b7c767b596bebe21333ca4305014a0ff4b61e21",
+          "d03a5feed495a39ef304daca7c99c4f5669a7347adf61e35762a7c7f7441fd2e",
+          "60b8b240fe6cdbea5c6883aee131cf58bd3428598f9bef24b4df84e30cf6c58f",
+          "fbff83fa1aaa7be5b9503e1e186b546ca1d66a67badf711ec96db16a039e231f",
+          "20fd2debb1e3b14f24838379042e5b010cd8f2703fa5599b806e282e7b54ca7b",
+          "ac6c009fbbac6b432d7a84baef1b26939218377ac91d942314d802fc218f089a",
+          "f544748862be0b9bed78b04e311f660491a3e12122ffb496a59666c5eae1c1f9",
+          "847b4f72e1c0fd1ad966972f733e7840091b4d9671d8353b7117856412d4763c",
+          "7812ac25c2fca7c6d2b49d25867d83e55fa2e723e5b2676757832226ee03e4d0",
+          "a36820fb2b9e1958b18aab2b440bd648b0bba9c9aac022e7e0d99c608c289e5c",
+          "5abf4e9945ad0115f5281963bdf289fc20d1c2d8754acd9e38188a8b6c4e7700",
+          "e128939ad3040172103f8dc4599a9430e5bdd0f207b427585ccc95defbbaacfa",
+          "0540ed6a6e295edd231394c7de3a9e4320814348f6c9ae7dc5b5b12d88df2ccd",
+          "c6d02c3d3a9aafb16c2260611f9ac43d9bef266ce8b49646fb348a58e7e18df9",
+          "78001179d0e2e2756aa5cb1adac8a7a2d2031554fb6798e1bea72298e2d2e85d",
+          "e1b248c744a8c0fa6ed0e2e864cb7b51a1c13ced2ac84b7a571112c9465fc64d",
+          "6ade86a11e7981e5ab6c2c2748c2a6df0d60348189b3593993cff7fec17948d2",
+          "4fb1186b8d8d749c1f3a5a2261e86defb31528f7ec20bc84100d9defb90bcca9",
+          "420d5fda5a84b9b5d1021bb0fb93c4c10040f957c21f1583034a127ec6e53571",
+          "dea6d7ba67faf9db9c992426eb198244a9605532614864a0ced4f39be14ec398",
+          "58a721b412e91c8f0c618b063a802df68125fa844faf738ef9ee63b6ed1767f8",
+          "b7b08f14153fd1cf1c6d109ffe93413345c1c374e958be4f55cbcdf100b68d74",
+          "e9a8424e1ef78a754bf6fba93ab10ded8a32eca8cb5168468f08eb3c318c20f7",
+          "49530275a34f82ab0fbf42be4eec65956d3d78c793bab030c402bec77e80814e",
+          "e58a6f7641a563a56cb0bd40cab14a771374f96178cb4829c3315ff63c00aeb0",
+          "f4f93ea1463858f9d5783450bbbeb8ebcdd5e620548a8f3448f5883bb288f66a",
+          "97fac2c135ff11e5255480aded6acd30d494ed376290e237d5e9b4e50aa91f9b",
+          "8524e5a85f8397c1d495235bb6c444f93d044117649d3c2d6dd1499de684ba8a",
+          "eb58e301e84bbdfbeff28640f0d958db229a336ad048f754286406c0d1266baf",
+          "bcf54bb8e441e8b6100babc873ee287edc4cf411f1c4493b7a84b082e6c9a3bb",
+          "b06cc558bd89bdbe95856fb973eeff59191a629d265cef4d5a5e9fc68dcab899",
+          "e42dac0ad3ef3e624f77bd4a701c7f670aa8ad1179e47c062ebc3b3ada439588",
+          "b8f0ae56f048a7b718fc41f03972c38638a9bcb23b613599bc787aed5ab8cce8",
+          "386d0c88bc7db22d76820b1192a622322151eb706dec1da68cd587e4b148d92d",
+          "0124a78b05a59465d1267ae3ae43f8bfef3e373344d862d71fb68269194bcfff",
+          "ef528d6e66a1f2997e96707ad805520d02235e4db7491af6477db84b7556cfd4",
+          "6484d218b655dc963a9489c7b2d988e8216b2358ff0ce99472731cbe740c7e8c",
+          "8ecc62de13540fd737b068cd147c00815f080ca13285f0ee3c9c408ce50a3821",
+          "d02d322c3fc90da96f1317da38d78ac40bbf1bb4329d24aa2d95fdd39ffb1599",
+          "0b7d2dc969cfb2b2b71fdc2e65d3bff01379a3c5b35f08d426cb77cb88198bdb",
+          "50b30ac326285f6dbcf4f2caadb412a804fc98b642256f78a4bbf697eeb9be9b",
+          "dd4d6c9d8f30cb3cedf2ca8e67c0f394efd6ce2d16c9fe7e043186cf01c8d89f",
+          "5975b280618dd819a1ce29cb7bdd662514ae5c7682dda75ff5c66b732cf9be4a",
+          "82f0303546e863f37bc9e67638b32ba4f562ef5f90a5b9eb182f5b95ddc0bfa7",
+          "198f33e0ee493654033dd5591eef4b85642c541f8795dc5fdfe44010114b5cd6",
+          "d0eebdecf1bbde315f5275476cc6285dbfd49f681c1d126c388e5fed65c9ffae",
+          "74d66fdf7dcb5a47ebf3c846ceb5409298caafe277ced8c004bfe22e1f4babcc",
+          "af9acd6788aa26da01b6bf3d7143e7569ab5be2fdacef99ba11dd69e651de2dd",
+          "bf7073bf4610638280c9c07d0e0471a4b94550e841806c5580751b7e9bce98bf",
+          "17d59070c27f5e792025d3eeecf08513d9d807df2c8626652e5c464e1a82dcac",
+          "06cb8e406f8dd3c20b978952ef0a4489f8afffcbf67618ac5b7471afbe3f69b3",
+          "d53f1dd8ec9b13fff32f26876ce5cfd46d205bb786c86ccf9134dffbe7ec8400",
+          "0e071db03f7bdbe350ccdb77b0d438a208f3507cd0e790941ca51f1b634e045e",
+          "1887d09112b1577102e82ccc95fcb70cd7ff211ee664adf75fb26d0e59c10c23",
+          "fdee2d4bb10281f39ca16495095c8666287b994e09c8ea524af0e11ab8371323",
+          "617f5e282ddaf94366c020d21eafc24ad22a97ec5cbfaa033fcd5d067c4f99dc",
+          "ca38fb2feb79eb821dda120ec643f65e8b2c8a90d2293d2dd97dd5288e6ad5d1",
+          "54c00b5a724690564e128665281cea1c4cb5786c5603d4d25fa79810f6b2c5fd",
+          "fd8514b889ab638487060046c45f08260a61ab99403b8d03aefb3edbbeb0ea95",
+          "1dcaba57b5959febc4b26cdb4ca8e07f49a7d713f2991bf3c2de543d6b324ed3",
+          "a409608ea106510ba5440781bec183c3312bfa654ea07def9a860868f24ec18a",
+          "c8f348ac6092cbbd3f85e44d9ccb4577eea95ce0a6ac6bbb5c629bbae86b1f07",
+          "2bdfb7457a1e9b30b286a65c8f18bbba12c84f3fc17a49dc544c6f6b5552da04",
+          "e8c59428189da3858b21aec00ade84375286d4894b369481876ec2e9cde1bdc8",
+          "8fa7a79ad1a3f56628beee73d0c0e68454c634409941c792fc8e19bf34d3d7d4",
+          "d3b2acacc608068fd47c4a171f6e9fbf39349d4809e7124b31e7136af1eeb7d9",
+          "27df5dec20fb50e7f9e1a9eb8382104807cf55b47270a04cf2cb281de3e24974",
+          "b3566a6d7b524cbb19bbbeb96493b98b2850750b7f39af9a625f647e1bb7aa11",
+          "485b96d682d1c7e5d9005c72c5593a38ab0effbad8acc7ab9b8500f78be45bad"
+        ],
+        "held_sha256": [
+          "9ecd9e3b685a1999fcd4f1299326f97ceaf2daae6f3b149042d0115b6d319c44",
+          "bb527abac7ad121b4dd63d75b0d555e181fc80a022d22e00f981b4681d9b45a8",
+          "9a2dc1169aa9179d30f864816772489473275dea46fb43c1906c10c46d71dbfb",
+          "3ccef85949cca5d3473f741c22713afeaa9f8fb8a26e586f8e457635f0d90740",
+          "30224306b11fc4a48dbea51c581215a37fa9973e2195bdb8db5b98e53e84cfbf",
+          "8164da1ef33ff9622a085a1d32e12668036f7197cd3ec80ad54f7add96751e28",
+          "a14814c68fe86f72c580f8ddd2645f35f6558d1f5a6f833c6ab3183d5fa0a8f7",
+          "86643aba6c7cb868010f4118c902347df967d3a5b956794f0c92034b76b82122",
+          "34c4edda7d77493e4cb182d58407352e27cfebe8394ccab814f8b3c914dd8007",
+          "29e8d7886da705f7611ba38a5e9c08da26ac24257e2879f5dacd80e751e5b701",
+          "ec37ade26315bb890dc913b148b74092526a2959cdf5941fdc1ebd0076090dd5",
+          "9e551c97eeffa8b34792a55cc3692a26258a280d43530994acb2018e778be0c5",
+          "2a693d998709825ba8a908785944cd96da1101ae53a7ef1ed4271871edd1e754",
+          "d72c9390f9b6d472555795e1b7a9821f035867c773318dda9e80378cd71a9eaa",
+          "20ef911aa07686d1b7275aa29bfb9e9c10e6a72b4da0d50edd970e6f97be5fc1",
+          "d64656f7772e0005fe27c5766efd202f96471acd57cfbcab27c1bfede9a0bbf4",
+          "e756650a895ac5c74237acc98fd77d041b294eab2035cb946af0463c1f81d4a1",
+          "1868e36999acf18a9e1429fba78c59ff5647935e0ef3a72e3334f06b6435597c",
+          "6110a31813e23f755ed47ed8ff4d0ddfbd16413703b01566f7599b2116948b40",
+          "3c37f1ce391b1955738f0e86ecf40a9e6d029237971b6c1190e7ec61a7f91450",
+          "54bee9bf1db5139c90fc1553d2f3edb48ddec81ee6f8967279081be903fde268",
+          "7b437483571415977ca6e05da8421118665d4b245abb2c927f3abd4d6f95611e",
+          "902100436290df200f9dc49fc173d5e8d8015cd6489319b5e8f258424b055041",
+          "43ae5b12aba2efd10e8ba83590e9d02d1160594158e83101359db8b83ec8c71d",
+          "9b97dc17769a723907b4bc131fb60caa21e38d844a7aa74846fc0d405e5a6871",
+          "173476b6662a636a8a9e7270d8698ba517b8ff32388a91e2687161a55ecec905",
+          "45e676aa5402ebc3432a319a2485916743f2cb8338263a3a6e8992631f44ca3c",
+          "c4b4027c74091dd50f3a3503378b7e607f01cebf0f91d8803da8e94d5cfe76a7",
+          "338259d4a9a180469a714b9058549517d489940580cba0b74e46c7a4a959c0db",
+          "c59bccdafafead17af47e911292034bb43d47277d216fd3d6acd54b59b8bd897",
+          "87af708080e2c22714cd793dd91d708d1728e7a0a6a078aab545d81c2832e5ce",
+          "65564116e88797fa07cfce2b544f028ac50a476b6ff742f7d69942a03e31a2eb",
+          "4fbe8d20a176ef1c9b0fe67aa56cabf4e697e0f4eb7ae2bbeaaa6873d761b204",
+          "e90cbc5123cba44b36ade2a8e349a6097b216bfa81eeea2f6f284b6229078765",
+          "f53278979f7ecc6ea047753649d25972b2fdcbe81abb88c44428276c321b0be6",
+          "25c1cb8f7a867230082daffc881f3bcb02427e187af85e3236c8b6add69642ea",
+          "afe715b56841dd684c414dc385484021b3a6a589039eb2e484886e249986a09d",
+          "b8f82f3d985c85bf5a8bf2a9561e0cd0ace6af4906610796c48c60991d3b3972",
+          "136732817749bea7d54559f50f26ad12ae4d68ed201dfa6d2e3f7c103a0d45ec",
+          "e7e60ff8a960bbdd4bc1ed006f6c756dcb073b68a2ee84784fa1df198a2b6313",
+          "13d6b1af577e33631213604ff0da3087a56f532148b3dadda482052351672941",
+          "8fd66668872f1ce482504b0115769fdeb585bd9d75031ccac59fd087da3dcc95",
+          "654c376b93fb70f54ffd305053ddb1f6b9b3f34a7a667d43505c547dbbe5246f",
+          "e159eb5647b5ffb4c8c27577894fd83b4cd58c53ad999eca31ca9cdd81d9cd6d",
+          "202279e8468bf626ae8871b27a4b71f0cf5f9230b8aefb3fbcde2cfd57acd579",
+          "851cb5135f64c5a2ecac277128fdd8015874ff90c7d81a84bacf678b4eef6131",
+          "2df58f3e1642d0369f31fc87ff70b779eda29915e44a7831c86cd90530313e7a",
+          "7adfdbd636a2627ac79c5b9f665c540d50cdad541c9e05fa70a9c9387d5bcc40",
+          "b4ec9062ddbccefb3cf8f3def172931d27d6c683a24e277b5112fc5c99c98a0a",
+          "1bbe36f32821f5c121eea07ee4acb897af71a789bff261da8c71a3c8b2007859",
+          "3b7c933ea9d6e1a752a49f8b8006fdd7afe5add9b5cad18bca5339d65f3e70f0",
+          "181071c5604c7b0addc0e65193ece510847d49738ce3ea9ae461924d139c945b",
+          "c00571ad8c50a7080a09b2bfa543430690439c2cdd981864a911a645f099c0d8",
+          "02c19348a38918bca7f9b75d13d18dfc2d6b618c902e5b3d730ab1562a95c574",
+          "821aff6e257b09f9be645018e4c79f861d0a9381d7b29a8cf73b73a891110838",
+          "23211136f09b550a0d5eebd477f93e2898659547de4ca2339e7f353789ad131a",
+          "6d2e1c23099718e755058837454ba8463ffb09a9a8a45396cc34d9d9c90029d1",
+          "01afe8337c426be91cf4a633092922f09a25b9fd81799440c137ecdc9cbfc465",
+          "75134cfa8c9fd55cdf48e07b8e9c1ad6cf41654de7b7bf322946f3ebf802fe13",
+          "fb87a1d815754482c5984cdcf3fe93b043e3169bfe212a37b2edc555a671ab70",
+          "652154644e96a846439949d7ac7f14e9a69f13315f9818425e85c0532ddc6038",
+          "1b002c8b7f69da115853a53641a559fdd96ba611905d1f5ea86126402018bff3",
+          "e8a6001ec3783ea6013228600291dc1bc01e175095241ba20cca1d6bd5cea185",
+          "0a29a29b2c2a8660288f9dcdd66f1fe7c3836a29757f53b068f53e25cada973e"
+        ],
+        "olmicro": {
+          "adapter_sha256": "dc407fd32209e8231d32c466524a9d60feaa5eca50d774383624c74f09743ff9",
+          "contract": "olmicro-experimental-multiport-v1",
+          "id": "o0",
+          "output_width": 3,
+          "seed": 101001,
+          "source": {
+            "feature_mode": "segment-mean-last-v1",
+            "feature_width": 3840,
+            "material_sha256": "7da5cf3f2b39449c69b942a2b5871bebf2b8f623d249af05b5f7ee55309606d3",
+            "model_revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+            "transport": {
+              "contract": "exact-token-roundtrip-v1",
+              "max_target_tokens": 64,
+              "max_text_bytes": 4096,
+              "source_model": "Qwen/Qwen3-0.6B-Base",
+              "source_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "source_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+              "target_revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+              "target_sha256": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300"
+            },
+            "transport_sha256": "3a98d13e057b0e1a273bbdd0a83cc252c8fd18ffef90fb7a308f5ade987c7e29"
+          },
+          "status": "EXPERIMENTAL_UNKNOWN_COMPETENCE",
+          "threshold": 0.8
+        },
+        "before": {
+          "material": {
+            "recall": {
+              "cases": 56,
+              "passed": 18,
+              "core_calls": 182,
+              "families": {
+                "g0": {
+                  "cases": 8,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "g1": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g2": {
+                  "cases": 8,
+                  "passed": 2,
+                  "olmicro_positive": 0
+                },
+                "g3": {
+                  "cases": 8,
+                  "passed": 1,
+                  "olmicro_positive": 0
+                },
+                "g4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g6": {
+                  "cases": 8,
+                  "passed": 7,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 42,
+                "self_activated": 38,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            },
+            "no_recall": {
+              "cases": 56,
+              "passed": 13,
+              "core_calls": 148,
+              "families": {
+                "g0": {
+                  "cases": 8,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "g1": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g2": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g3": {
+                  "cases": 8,
+                  "passed": 1,
+                  "olmicro_positive": 0
+                },
+                "g4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g6": {
+                  "cases": 8,
+                  "passed": 4,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 38,
+                "self_activated": 38,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            }
+          },
+          "mixed": {
+            "recall": {
+              "cases": 56,
+              "passed": 10,
+              "core_calls": 264,
+              "families": {
+                "mix-1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "olmicro_positive": 0
+                },
+                "mix-2": {
+                  "cases": 8,
+                  "passed": 3,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-4": {
+                  "cases": 8,
+                  "passed": 3,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 56,
+                "self_activated": 56,
+                "shots": 0,
+                "positive": 7,
+                "joint_positive": 7
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            },
+            "no_recall": {
+              "cases": 56,
+              "passed": 24,
+              "core_calls": 184,
+              "families": {
+                "mix-1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "olmicro_positive": 0
+                },
+                "mix-2": {
+                  "cases": 8,
+                  "passed": 4,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 8,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "mix-4": {
+                  "cases": 8,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 56,
+                "self_activated": 56,
+                "shots": 0,
+                "positive": 24,
+                "joint_positive": 24
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            }
+          },
+          "fresh": {
+            "recall": {
+              "cases": 64,
+              "passed": 14,
+              "core_calls": 356,
+              "families": {
+                "mix-0": {
+                  "cases": 8,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "mix-1": {
+                  "cases": 8,
+                  "passed": 3,
+                  "olmicro_positive": 0
+                },
+                "mix-2": {
+                  "cases": 8,
+                  "passed": 2,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-4": {
+                  "cases": 8,
+                  "passed": 1,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 64,
+                "self_activated": 64,
+                "shots": 0,
+                "positive": 1,
+                "joint_positive": 1
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            },
+            "no_recall": {
+              "cases": 64,
+              "passed": 20,
+              "core_calls": 292,
+              "families": {
+                "mix-0": {
+                  "cases": 8,
+                  "passed": 4,
+                  "olmicro_positive": 0
+                },
+                "mix-1": {
+                  "cases": 8,
+                  "passed": 5,
+                  "olmicro_positive": 0
+                },
+                "mix-2": {
+                  "cases": 8,
+                  "passed": 4,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-4": {
+                  "cases": 8,
+                  "passed": 6,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 8,
+                  "passed": 1,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 64,
+                "self_activated": 64,
+                "shots": 0,
+                "positive": 11,
+                "joint_positive": 11
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            }
+          }
+        },
+        "branches": {
+          "control": {
+            "practice": {
+              "cases": 192,
+              "passed": 83,
+              "core_calls": 776,
+              "families": {
+                "mix-4": {
+                  "cases": 24,
+                  "passed": 9,
+                  "olmicro_positive": 0
+                },
+                "mix-0": {
+                  "cases": 24,
+                  "passed": 9,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 24,
+                  "passed": 3,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 24,
+                  "passed": 11,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 24,
+                  "passed": 15,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 24,
+                  "passed": 6,
+                  "olmicro_positive": 0
+                },
+                "mix-1": {
+                  "cases": 24,
+                  "passed": 16,
+                  "olmicro_positive": 0
+                },
+                "mix-2": {
+                  "cases": 24,
+                  "passed": 14,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 188,
+                "self_activated": 191,
+                "shots": 1,
+                "positive": 69,
+                "joint_positive": 63
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            },
+            "final": {
+              "material": {
+                "recall": {
+                  "cases": 56,
+                  "passed": 17,
+                  "core_calls": 198,
+                  "families": {
+                    "g0": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "g1": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "g2": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g3": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "g4": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g6": {
+                      "cases": 8,
+                      "passed": 6,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 42,
+                    "self_activated": 26,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 56,
+                  "passed": 21,
+                  "core_calls": 128,
+                  "families": {
+                    "g0": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "g1": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "g2": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g3": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "g4": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "g5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g6": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 26,
+                    "self_activated": 26,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              },
+              "mixed": {
+                "recall": {
+                  "cases": 56,
+                  "passed": 19,
+                  "core_calls": 228,
+                  "families": {
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 56,
+                    "self_activated": 56,
+                    "shots": 0,
+                    "positive": 16,
+                    "joint_positive": 16
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 56,
+                  "passed": 20,
+                  "core_calls": 152,
+                  "families": {
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 56,
+                    "self_activated": 56,
+                    "shots": 0,
+                    "positive": 20,
+                    "joint_positive": 20
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              },
+              "fresh": {
+                "recall": {
+                  "cases": 64,
+                  "passed": 13,
+                  "core_calls": 376,
+                  "families": {
+                    "mix-0": {
+                      "cases": 8,
+                      "passed": 7,
+                      "olmicro_positive": 0
+                    },
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 64,
+                    "self_activated": 64,
+                    "shots": 0,
+                    "positive": 1,
+                    "joint_positive": 1
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 64,
+                  "passed": 31,
+                  "core_calls": 252,
+                  "families": {
+                    "mix-0": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 6,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 64,
+                    "self_activated": 64,
+                    "shots": 0,
+                    "positive": 23,
+                    "joint_positive": 23
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              }
+            },
+            "source_after": {
+              "population_sha256": "8a1724e9ebcc4a9bc10b937714265c22eb66d10ea9668bf2e8fa551e116f3102",
+              "heads_sha256": "b5ae8d2c2ea57bb06216245d96be18eafb182a46a828e9fb0c4c76f7c510bda7",
+              "episode_count": 3236,
+              "episode_tail": [
+                "olmicro-practice-191",
+                "3e2886384f391c57fa5a3b257cb43bda4b995a1c6ef5458a687596dfa32ed6cf"
+              ],
+              "residency": null
+            },
+            "selection": null
+          },
+          "olmicro": {
+            "practice": {
+              "cases": 192,
+              "passed": 91,
+              "core_calls": 755,
+              "families": {
+                "mix-4": {
+                  "cases": 24,
+                  "passed": 7,
+                  "olmicro_positive": 0
+                },
+                "mix-0": {
+                  "cases": 24,
+                  "passed": 9,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 24,
+                  "passed": 4,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 24,
+                  "passed": 20,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 24,
+                  "passed": 14,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 24,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "mix-1": {
+                  "cases": 24,
+                  "passed": 16,
+                  "olmicro_positive": 1
+                },
+                "mix-2": {
+                  "cases": 24,
+                  "passed": 13,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 191,
+                "self_activated": 191,
+                "shots": 0,
+                "positive": 77,
+                "joint_positive": 69
+              },
+              "o0": {
+                "evaluated": 11,
+                "self_activated": 0,
+                "shots": 11,
+                "positive": 1,
+                "joint_positive": 1
+              },
+              "olmicro_wsp_joint_positive": 0
+            },
+            "final": {
+              "material": {
+                "recall": {
+                  "cases": 56,
+                  "passed": 15,
+                  "core_calls": 210,
+                  "families": {
+                    "g0": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "g1": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "g2": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g3": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "g4": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g6": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 42,
+                    "self_activated": 26,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 56,
+                  "passed": 19,
+                  "core_calls": 146,
+                  "families": {
+                    "g0": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "g1": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "g2": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g3": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "g4": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "g5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g6": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 26,
+                    "self_activated": 26,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              },
+              "mixed": {
+                "recall": {
+                  "cases": 56,
+                  "passed": 12,
+                  "core_calls": 336,
+                  "families": {
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 56,
+                    "self_activated": 56,
+                    "shots": 0,
+                    "positive": 7,
+                    "joint_positive": 7
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 56,
+                  "passed": 24,
+                  "core_calls": 152,
+                  "families": {
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 56,
+                    "self_activated": 56,
+                    "shots": 0,
+                    "positive": 24,
+                    "joint_positive": 24
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              },
+              "fresh": {
+                "recall": {
+                  "cases": 64,
+                  "passed": 2,
+                  "core_calls": 448,
+                  "families": {
+                    "mix-0": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 64,
+                    "self_activated": 64,
+                    "shots": 0,
+                    "positive": 1,
+                    "joint_positive": 1
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 64,
+                  "passed": 28,
+                  "core_calls": 264,
+                  "families": {
+                    "mix-0": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 64,
+                    "self_activated": 64,
+                    "shots": 0,
+                    "positive": 21,
+                    "joint_positive": 21
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              }
+            },
+            "source_after": {
+              "population_sha256": "e4b8e580c69cc651966d54d566bae4aa493f02f7d33ca5eff7a13bb722f4b8ce",
+              "heads_sha256": "a818716cb5304a6546cae43c9cd2523dfaeb762e13a6cf35ade63fb86c06a1d5",
+              "episode_count": 3236,
+              "episode_tail": [
+                "olmicro-practice-191",
+                "cbe7097176883452ecbc8c812dc3b9820cdc77b9485de61458bb3c5c1e91ff67"
+              ],
+              "residency": null
+            },
+            "selection": {
+              "id": "b0603edbc8cc00772a0c7b952a170a63305397a3f49b151730957a3e52a74fa3",
+              "reason": "INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES",
+              "metrics": {
+                "window": 4096,
+                "truncated": false,
+                "opportunities": 192,
+                "evaluations": 11,
+                "distinct_evaluated_inputs": 11,
+                "retained_contributions": 3,
+                "verified_positive_contributions": 1,
+                "distinct_positive_inputs": 1
+              },
+              "families": {
+                "mix-0": {
+                  "cases": 8,
+                  "included_verified": 3,
+                  "excluded_verified": 3,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 40,
+                  "excluded_core_calls": 40,
+                  "included_owner_evaluations": 0
+                },
+                "mix-1": {
+                  "cases": 8,
+                  "included_verified": 8,
+                  "excluded_verified": 8,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 32,
+                  "excluded_core_calls": 32,
+                  "included_owner_evaluations": 0
+                },
+                "mix-2": {
+                  "cases": 8,
+                  "included_verified": 4,
+                  "excluded_verified": 4,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 36,
+                  "excluded_core_calls": 36,
+                  "included_owner_evaluations": 0
+                },
+                "mix-3": {
+                  "cases": 8,
+                  "included_verified": 8,
+                  "excluded_verified": 8,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 16,
+                  "excluded_core_calls": 16,
+                  "included_owner_evaluations": 0
+                },
+                "mix-4": {
+                  "cases": 8,
+                  "included_verified": 2,
+                  "excluded_verified": 2,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 44,
+                  "excluded_core_calls": 44,
+                  "included_owner_evaluations": 0
+                },
+                "mix-5": {
+                  "cases": 8,
+                  "included_verified": 2,
+                  "excluded_verified": 2,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 36,
+                  "excluded_core_calls": 36,
+                  "included_owner_evaluations": 0
+                },
+                "mix-6": {
+                  "cases": 8,
+                  "included_verified": 1,
+                  "excluded_verified": 1,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 44,
+                  "excluded_core_calls": 44,
+                  "included_owner_evaluations": 0
+                },
+                "mix-7": {
+                  "cases": 8,
+                  "included_verified": 0,
+                  "excluded_verified": 0,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 16,
+                  "excluded_core_calls": 16,
+                  "included_owner_evaluations": 0
+                }
+              },
+              "retention_policy": {
+                "protected_families": [],
+                "missing_protected_families": [],
+                "no_core_call_increase": true
+              }
+            }
+          }
+        },
+        "paired": {
+          "material": {
+            "recall": {
+              "gains": 2,
+              "losses": 4
+            },
+            "no_recall": {
+              "gains": 0,
+              "losses": 2
+            }
+          },
+          "mixed": {
+            "recall": {
+              "gains": 1,
+              "losses": 8
+            },
+            "no_recall": {
+              "gains": 4,
+              "losses": 0
+            }
+          },
+          "fresh": {
+            "recall": {
+              "gains": 0,
+              "losses": 11
+            },
+            "no_recall": {
+              "gains": 2,
+              "losses": 5
+            }
+          }
+        },
+        "restart_verified": true
+      }
+    },
+    {
+      "job_id": 142962955879,
+      "summary": {
+        "status": "COMPLETED",
+        "arm": "recall_training",
+        "checkpoint_sha256": "79e88cf5f06585c3d556397625fb21c5dc61a2e9a7e63228e94792977635fc77",
+        "source": {
+          "population_sha256": "a45ebb46ea9df1668936aca055afad80a28a4aae0145aca52d85a0b0c8cdb2da",
+          "heads_sha256": "a97b4fa2f8a9f3c79f21213b3c14ae631d4e3f88eb58b582adb2e38a216f82ce",
+          "episode_count": 3044,
+          "episode_tail": [
+            "wsp-practice-223",
+            "970e4f5d900ab4cbe41a6ca9b53358ee805633dd19fd4e6ceabd3c1358713e43"
+          ],
+          "residency": null
+        },
+        "practice_sha256": [
+          "e4b5af8ffd80af820e326e31ffa1c2c0eafb6eeff078bc4c1f08f1e879184a66",
+          "6c01d1ad3cd1c7658d9462cbd0ea457941f46390942971a8b3c0fdb57a4f7ff9",
+          "45845cf368690411fdfc78c2877d71b7e1cd8219a17a57455956990b2e9d5f04",
+          "d8cfde071b23bf7481899a597f6a603fe073f6b3baf148df17dcb4c2b5aca2a1",
+          "ea32bd9537886ed3f0c9bcc28f59a79f46165a5cd11e699b098fa080f10bbfc2",
+          "7926088f061d196ca5765acf03b5bc7ee8b5657e08e6e631b64a3525ce57d5e8",
+          "84adc27bab8a5d0ef355a1d4937cc2e6344461162b0569832492e07e75ff22aa",
+          "54e991051935e7ac12dd8ba1819641b895bdcaeb9c368750f0096c039f9e3d42",
+          "083a144d6d67ce1a34315fdd9317a2c9c94e5bd299704ea60194ec3fe0073708",
+          "206a8ff4c9edda6beee4dfd76f1f0bf7b48989c87a852d2692752f09a0ecd352",
+          "dfa8c936edc186757ee0b2a42b089661aedf870381fa0773bb9a163acd8257bc",
+          "0c83e27af760f513ce30d60a524f8a681470368667f11d3c2c432de3d7f3b17e",
+          "daa704df5d0c6e3ecdc7d163e825f0ef90a8bc19c3d666146360560c3cfa810c",
+          "fafcac3e301a2b96175b4650528afa2d8d0cc7232c72a20a26f6f45f377eb511",
+          "5c576b444548b11456f72bdf88ee3a6448f2445e654ccdeb8895c116a91d2c91",
+          "dd5fc02024913b9ae15daa59bdb836208e0e3909df6e2c6b06ea5d50d4fbac71",
+          "18f80944372af81c52b7e88d5b9885104b2dcce696030d0b4e839bf904d346b5",
+          "36a10eecfcf00ec5f015caad5d616029076753bd95c4d9efa64b002761acc0f8",
+          "056540440a8440abdc74478aed58d50d61e3936dfedbcf9227d0d4b5717645c4",
+          "7a5d3c7e6d730de313051eff71a790150ad04379af993608e228892fe2224109",
+          "43ab8f99c96e7722d9d94b89e0d8d9abae13f8fc8d1144343688a87f2587e4e8",
+          "f4fc5880cddd86f31dcb1d05aaa3355068b154ef7e0bf608340e2234e78d7c69",
+          "3dfce24b05c2c8066fec24235f54a91f6638b95c8a28e10d78aa06f0118fc127",
+          "464b2f8ac24ed495aea6d058cb7635481ab663dab7d3ee42db5bec4f59cd9d53",
+          "ed8b799bf34c642bb51a83c83aa95120a9ac80fc1653b984446dc230fecaf281",
+          "798605edad595cc3d466dfe9ef3450966081dd540da2e2e558288eed74cd46a8",
+          "b582d223f74b717d384c9bb7f6cb031e2012c6a5dac0bd259937c0d03cc244c8",
+          "1a6df4afca202f624c5a35b4b378541d34b7c55ff359e2d0046fa321de395713",
+          "2d5c80617300b1497fb33784b9d6798cc00c86c9434ca4f25b16017974ed2bb6",
+          "4690c24b050840b2bfc2ab600032c1863add709674f0f4b81073476208b72a22",
+          "ff7a34b83de4c0f872224a92d501bc89becf0101ad94ba33b7b3a47068076b0f",
+          "ac2347ca08b4d46075c42f9c375a70706b06e891bb206e05b8a374495a08cdde",
+          "d4d9b5df68b24a1cf0f7edb135902f12e77301d9eff1032a9d6e0f739f588899",
+          "bc096a673335fe7e03ee7a26dd724e87c6059cfc85642a52c11428b0ec584cee",
+          "37b71fe586d2d38743e43509aa383ea7e93ed9967efefd4817851fc1c9c6286c",
+          "276e241e6dfb81dd694508b32b75572f80f354d85f092a894a0b2b874d6f8972",
+          "12421a713d6886e1272bbf79cc569993f762fb16923e98da6d51c2eb459d11af",
+          "321f4caceb858aeb4d98a9dfbd74c7e04357bf46e0fcc66da3bd3dd93474153c",
+          "b3aa917d740cfa064444fe3844d4ce396afb2c8c7735eda7660ea909546cf725",
+          "29f85e9e404c62edfcc120b65aa738a7a503d7cff48664ebf9e2ee179ca2e183",
+          "eb17b2468de14c15e34b22309536db907c4b53a5d4278a6254cc88c5500668ce",
+          "fecc32ab43bf5cd92e792ac06ade6897920d1f415fef8af056517b8101242804",
+          "989c37cb6c543312b0dbc57e890499ae24d8159e47742772326d004ce86cb1db",
+          "2acc0c5f774fc7938f35f54b00a0d8a29c98efe39cdbb3828908aafc2eb80d8a",
+          "8ed6a7da0411f5501bd950d11fd2e73980ae6dfe5ce19d02b30dd715259c9733",
+          "c0aad3080951ef220b06b7313233061243ccd83d18036bc6e2cd49715d861b53",
+          "620af8dce4ce433f9806b32970413716c0948f34fdb5f879d316667aacb297fe",
+          "36461d57cbce2d0839734481a8ded0d1b9fb8e3cb7d905488cc598c589bfa2c9",
+          "696e2576706b9a468b3345e84f831cb0ef878d8e36d5c5be74d3bd8e635e4fa1",
+          "11b9b52886ced0650213fd8068f364fa2631492c7e3638512dd7d0e27d3de292",
+          "b3ae52d85e3a1dc21808182fd94917e9c4609a3bae24e31704a4384d65e5dc07",
+          "afc4f1ae5336bcfaf1880c66d24fb6ba555209ff5bdc7cb0c44a5e82690b63c5",
+          "aff3fb56699b78f07cb4cbdf1f396574d49aeccbb9f43d5cc584ebf07efbc6cb",
+          "1e12fd679444c4f92457ec74d4f0e7790ca2746b865a1e281fba50ad1f8ce95d",
+          "c839e23107bb4813b4e33de7136569806e1338289d13af95817e01cc35a425df",
+          "884269b10a6521bef675842738b6cc494349005627da0842c49cd451318fcb73",
+          "5546b4390182ae80ab4e95d7620841d21f56450f8787a35a285283a2aa013bca",
+          "437a10dc2dcd96d990b78c32023583bf50ff63e49edebd1e295d519401b0b0a0",
+          "4012b0f8b241e3ea38b54f317ccda55224c6f1c04e771ef4d576d6d4e16970eb",
+          "96cb5ed66eb4068dfed8fb37dd5f96cccca6c862861a7afdfd579fefb25a9d11",
+          "4785a5ca45efb58843f6e45e61d0fb8001c7c5f86bb1cc49c2d1726e18048e5c",
+          "a69a86feee7662546d0d2b1c85104dfbeb8990bfe9eb069d7c494b65ff297084",
+          "f5841002d4b7906afdd01f7056fb0f69673eb8c69e5e275d0ba1eeff02470003",
+          "281c3a7fcade3824e4cb80ab5ff1d009d3d677020978f59a628d73fd6ac340f9",
+          "c6eeafee232410fc0a2fc6f1d370e6eaa9a7062a5981a48358294d40235ed701",
+          "6b1a00f259e4d0e10a0cedb09e66f2e18a91a2cbaada504a720407ad5fe23849",
+          "3e288027b37d61c955ffcff9ef048290122a14f79e38e137c0c2d827564e3440",
+          "89837a778b3fc56f31ace583e0df19296a018d2ba684d69bdbf7acec2769736c",
+          "88806e5ccfc387a514a15dba83153d62122d21252a70dc8947f2fe8ff870a267",
+          "f46e18e6f23805f53f86396ec824d5673ca85c6968a2680f817d857f5b4c0e16",
+          "b42af35ae2af462397f14bce8c586a349fed71aa023674956717a9e078c30adb",
+          "e146228785b999a190ade911723a38f409e723bead312f37318ab4befe9beb9b",
+          "01eb4c8cd5f41d1d85ba11a121ef61305cb7b4471282b89e33244940dec61a1d",
+          "826aa78b903541e277fc7524e60c6d521ee0baa2047fdee7c3eefc597a19545c",
+          "ba3892f7ae476d9d18ffb71f93857cf892822ccb71ab79fd10337d918694e575",
+          "828371411b51d025d80a5da4f5bb3c9b101bca25a980bbdd9d4eb787419b3789",
+          "e6486ff0ea724d368db9350be3ac68a24390713d99920c8c8ff0979adfaa8145",
+          "2e6644dcc6f2fd73a5f583d76d10952aa3f692373ac77773236cec251b74c5e1",
+          "59119ecb192f8c8c5c9c8fda2d0322155775556603af0e0eba2868f3ba331d3b",
+          "93dfc6c19c06b4bbee3c777488aed46fb980bc4acce58a8b52215c30890a526a",
+          "f8bb2fb1a45d1d2c471ba2336d70ce4d54e70486ccdf64fd41b2047d4447a1e2",
+          "d0351bf10b1872cecd54689433c4067e75c51bc5a81e98a757d46451e7de53fd",
+          "caa907e3a699949287659b773673fe6d19f79560371f8899f491e72dd5e38a22",
+          "09100f87b1477f7e33bf44bfb8814a382160eebc37dbc9f2eb7c8ccb0fdf0fe1",
+          "c113254b9842a5658a2f1df1b36d553d937acb1d1a99b87c9f859e5c428834bb",
+          "f375027ecc976ff0dc2b318ca5abf4b6ed2ad1d5f2ff908d9259bf8087a8f390",
+          "28f3ecc7c314f2e22d4a43b33978f938a1c8dc9c9936ab934eb8a34389f901c9",
+          "89a6783792ee28c5c2387134c18fa34795ba37a7bd362c0cb2e6117780dee909",
+          "ab138ee4e8d6058e7f84752804ab51a7ecd67f2ca07e0c7765168c838c4d6c41",
+          "b662d713e79c398d70daa15ac24df0f68d52d2e8d0f112afdae1a2e5265269bc",
+          "d201f115b984c1c0dc1c0b137e0c4c44ab1c7b2f7de94e18891716377b0b9059",
+          "46344700cc8aef5fc52b9dca0a56e2c0b0e03f4a7d8e179ef2b270aefb84cd93",
+          "a659872d6b336ec91c67fb68432ddc6c0ab825cf93945a926d4367bfefb44d41",
+          "8bb9ba10096bc760ce69c08b54abf7951a591934400bf890fc385bb890eb2161",
+          "55e4568cd41f4b4c4ec89c1060d0860b282efdffefb64634c3a3b1ee917e4583",
+          "368b8210ef69f21efac3227408d734a7437642657e96624a3ad8608ddbec02e6",
+          "02fc4bc73efd4a6aea7fa2b8049d2e7cccf820fbd53d0473c5240fb692f658a2",
+          "fc30effbf2177ebf8bbbdc7ffa8607454922bbac72d432e84b17d30352e28ce5",
+          "7aa4721576d7173b8497e4ae44f543adc18afdf88b5af3550dcbbf925b4406f4",
+          "68a2dd9bb597e33cbdf64a46e9bcb1c3bd633ebad940a610cb657c7e4fc07261",
+          "ef7e0cd39959c5f076f7b2a468b9fe7401a01f9f2e26ad9b9e17a83a45c925be",
+          "1f8fc7ccbe3a4ab15396722012e2d9c4612bdf08281d9a83aeb97bce60aea67c",
+          "a8dde5e1da5723914b0072c6b272e7badc1de4b3b6007f64b107aeda0c7e8ed3",
+          "57126d02b5215fe959f1d9edcec5d87fda519c17d01f8b5e6164479eb6b734d5",
+          "9e41b7a728e14794ff17cc9a3887d372e081123b64ef33adaaef693c50c3b932",
+          "4fe1c48e8009b6dc5c51d1b0f8ad8e0c8aa6fb33fa8edae56d5fdf6caf41953f",
+          "9d36f720628d8a16da2ec379c77be2154997759da97e5d59112d4f194e69d43b",
+          "bbdf2b04d469971fce55bf9fa1cee910e5033fcbd91b537e0d9c5bdcdedb4067",
+          "b2b5a058de9fe3560ced21fc28cf0201be2fceb590e685653081536fd8218aa1",
+          "10a97a4a879b64e3029b3aeaab18777967b569567fc38156d895d3230bd95056",
+          "c1ad3f8cb574a4ed68d21c33a2e90073b2f5569ad93c92c87acbce10730ab025",
+          "ea31f730ca15751f9170eb50e65a2ace503759aeedc86a56fe329c0909ba9bd7",
+          "ed4b369b670abd1c788f4227f36bf08ac0e45629ebee96f1d49b3a498f76be96",
+          "c081d5fd6141acdd2533867f153c6d20487f1c36e972b1f53b31a573aba04bb1",
+          "ff8804f2df5a0c9d8dcc4ae8b08ec1967f42bd3c3446489fd3328a1924a724ad",
+          "09accbd17a959e8424a5b6745bf825b16dec3166502be396cdecf846d4b3bcbf",
+          "d83b4f0b1ece17cd2c145758cc17876ad7dd7c2355ce0ca82665f97417e634d3",
+          "1887391641b5defda7dda30d10de4df4ca0e2ce8cd5cf5171340ee625eb4b079",
+          "3cb5ba8b4f0ffcdc7f2507b2dfb470a85989bd8d9f96e9ade0e86a5484ecc0da",
+          "591019500b5c45722fee19d81c41c30cf1303eef6bf582638669a730980a9cf1",
+          "c0fa756b56fb280523b112da79ba8894b77549c91237517eee5a1a0f7075754a",
+          "99af0a6702a2875b9556b2ba0ff397a45c36cfd474be7fd112ecfb070ff2581f",
+          "d00ec49b4140632bcdb94533e150222d926f44566ed839635ac9d98b539d9c38",
+          "f926d1b5480d9386d2c391095b7c767b596bebe21333ca4305014a0ff4b61e21",
+          "d03a5feed495a39ef304daca7c99c4f5669a7347adf61e35762a7c7f7441fd2e",
+          "60b8b240fe6cdbea5c6883aee131cf58bd3428598f9bef24b4df84e30cf6c58f",
+          "fbff83fa1aaa7be5b9503e1e186b546ca1d66a67badf711ec96db16a039e231f",
+          "20fd2debb1e3b14f24838379042e5b010cd8f2703fa5599b806e282e7b54ca7b",
+          "ac6c009fbbac6b432d7a84baef1b26939218377ac91d942314d802fc218f089a",
+          "f544748862be0b9bed78b04e311f660491a3e12122ffb496a59666c5eae1c1f9",
+          "847b4f72e1c0fd1ad966972f733e7840091b4d9671d8353b7117856412d4763c",
+          "7812ac25c2fca7c6d2b49d25867d83e55fa2e723e5b2676757832226ee03e4d0",
+          "a36820fb2b9e1958b18aab2b440bd648b0bba9c9aac022e7e0d99c608c289e5c",
+          "5abf4e9945ad0115f5281963bdf289fc20d1c2d8754acd9e38188a8b6c4e7700",
+          "e128939ad3040172103f8dc4599a9430e5bdd0f207b427585ccc95defbbaacfa",
+          "0540ed6a6e295edd231394c7de3a9e4320814348f6c9ae7dc5b5b12d88df2ccd",
+          "c6d02c3d3a9aafb16c2260611f9ac43d9bef266ce8b49646fb348a58e7e18df9",
+          "78001179d0e2e2756aa5cb1adac8a7a2d2031554fb6798e1bea72298e2d2e85d",
+          "e1b248c744a8c0fa6ed0e2e864cb7b51a1c13ced2ac84b7a571112c9465fc64d",
+          "6ade86a11e7981e5ab6c2c2748c2a6df0d60348189b3593993cff7fec17948d2",
+          "4fb1186b8d8d749c1f3a5a2261e86defb31528f7ec20bc84100d9defb90bcca9",
+          "420d5fda5a84b9b5d1021bb0fb93c4c10040f957c21f1583034a127ec6e53571",
+          "dea6d7ba67faf9db9c992426eb198244a9605532614864a0ced4f39be14ec398",
+          "58a721b412e91c8f0c618b063a802df68125fa844faf738ef9ee63b6ed1767f8",
+          "b7b08f14153fd1cf1c6d109ffe93413345c1c374e958be4f55cbcdf100b68d74",
+          "e9a8424e1ef78a754bf6fba93ab10ded8a32eca8cb5168468f08eb3c318c20f7",
+          "49530275a34f82ab0fbf42be4eec65956d3d78c793bab030c402bec77e80814e",
+          "e58a6f7641a563a56cb0bd40cab14a771374f96178cb4829c3315ff63c00aeb0",
+          "f4f93ea1463858f9d5783450bbbeb8ebcdd5e620548a8f3448f5883bb288f66a",
+          "97fac2c135ff11e5255480aded6acd30d494ed376290e237d5e9b4e50aa91f9b",
+          "8524e5a85f8397c1d495235bb6c444f93d044117649d3c2d6dd1499de684ba8a",
+          "eb58e301e84bbdfbeff28640f0d958db229a336ad048f754286406c0d1266baf",
+          "bcf54bb8e441e8b6100babc873ee287edc4cf411f1c4493b7a84b082e6c9a3bb",
+          "b06cc558bd89bdbe95856fb973eeff59191a629d265cef4d5a5e9fc68dcab899",
+          "e42dac0ad3ef3e624f77bd4a701c7f670aa8ad1179e47c062ebc3b3ada439588",
+          "b8f0ae56f048a7b718fc41f03972c38638a9bcb23b613599bc787aed5ab8cce8",
+          "386d0c88bc7db22d76820b1192a622322151eb706dec1da68cd587e4b148d92d",
+          "0124a78b05a59465d1267ae3ae43f8bfef3e373344d862d71fb68269194bcfff",
+          "ef528d6e66a1f2997e96707ad805520d02235e4db7491af6477db84b7556cfd4",
+          "6484d218b655dc963a9489c7b2d988e8216b2358ff0ce99472731cbe740c7e8c",
+          "8ecc62de13540fd737b068cd147c00815f080ca13285f0ee3c9c408ce50a3821",
+          "d02d322c3fc90da96f1317da38d78ac40bbf1bb4329d24aa2d95fdd39ffb1599",
+          "0b7d2dc969cfb2b2b71fdc2e65d3bff01379a3c5b35f08d426cb77cb88198bdb",
+          "50b30ac326285f6dbcf4f2caadb412a804fc98b642256f78a4bbf697eeb9be9b",
+          "dd4d6c9d8f30cb3cedf2ca8e67c0f394efd6ce2d16c9fe7e043186cf01c8d89f",
+          "5975b280618dd819a1ce29cb7bdd662514ae5c7682dda75ff5c66b732cf9be4a",
+          "82f0303546e863f37bc9e67638b32ba4f562ef5f90a5b9eb182f5b95ddc0bfa7",
+          "198f33e0ee493654033dd5591eef4b85642c541f8795dc5fdfe44010114b5cd6",
+          "d0eebdecf1bbde315f5275476cc6285dbfd49f681c1d126c388e5fed65c9ffae",
+          "74d66fdf7dcb5a47ebf3c846ceb5409298caafe277ced8c004bfe22e1f4babcc",
+          "af9acd6788aa26da01b6bf3d7143e7569ab5be2fdacef99ba11dd69e651de2dd",
+          "bf7073bf4610638280c9c07d0e0471a4b94550e841806c5580751b7e9bce98bf",
+          "17d59070c27f5e792025d3eeecf08513d9d807df2c8626652e5c464e1a82dcac",
+          "06cb8e406f8dd3c20b978952ef0a4489f8afffcbf67618ac5b7471afbe3f69b3",
+          "d53f1dd8ec9b13fff32f26876ce5cfd46d205bb786c86ccf9134dffbe7ec8400",
+          "0e071db03f7bdbe350ccdb77b0d438a208f3507cd0e790941ca51f1b634e045e",
+          "1887d09112b1577102e82ccc95fcb70cd7ff211ee664adf75fb26d0e59c10c23",
+          "fdee2d4bb10281f39ca16495095c8666287b994e09c8ea524af0e11ab8371323",
+          "617f5e282ddaf94366c020d21eafc24ad22a97ec5cbfaa033fcd5d067c4f99dc",
+          "ca38fb2feb79eb821dda120ec643f65e8b2c8a90d2293d2dd97dd5288e6ad5d1",
+          "54c00b5a724690564e128665281cea1c4cb5786c5603d4d25fa79810f6b2c5fd",
+          "fd8514b889ab638487060046c45f08260a61ab99403b8d03aefb3edbbeb0ea95",
+          "1dcaba57b5959febc4b26cdb4ca8e07f49a7d713f2991bf3c2de543d6b324ed3",
+          "a409608ea106510ba5440781bec183c3312bfa654ea07def9a860868f24ec18a",
+          "c8f348ac6092cbbd3f85e44d9ccb4577eea95ce0a6ac6bbb5c629bbae86b1f07",
+          "2bdfb7457a1e9b30b286a65c8f18bbba12c84f3fc17a49dc544c6f6b5552da04",
+          "e8c59428189da3858b21aec00ade84375286d4894b369481876ec2e9cde1bdc8",
+          "8fa7a79ad1a3f56628beee73d0c0e68454c634409941c792fc8e19bf34d3d7d4",
+          "d3b2acacc608068fd47c4a171f6e9fbf39349d4809e7124b31e7136af1eeb7d9",
+          "27df5dec20fb50e7f9e1a9eb8382104807cf55b47270a04cf2cb281de3e24974",
+          "b3566a6d7b524cbb19bbbeb96493b98b2850750b7f39af9a625f647e1bb7aa11",
+          "485b96d682d1c7e5d9005c72c5593a38ab0effbad8acc7ab9b8500f78be45bad"
+        ],
+        "held_sha256": [
+          "9ecd9e3b685a1999fcd4f1299326f97ceaf2daae6f3b149042d0115b6d319c44",
+          "bb527abac7ad121b4dd63d75b0d555e181fc80a022d22e00f981b4681d9b45a8",
+          "9a2dc1169aa9179d30f864816772489473275dea46fb43c1906c10c46d71dbfb",
+          "3ccef85949cca5d3473f741c22713afeaa9f8fb8a26e586f8e457635f0d90740",
+          "30224306b11fc4a48dbea51c581215a37fa9973e2195bdb8db5b98e53e84cfbf",
+          "8164da1ef33ff9622a085a1d32e12668036f7197cd3ec80ad54f7add96751e28",
+          "a14814c68fe86f72c580f8ddd2645f35f6558d1f5a6f833c6ab3183d5fa0a8f7",
+          "86643aba6c7cb868010f4118c902347df967d3a5b956794f0c92034b76b82122",
+          "34c4edda7d77493e4cb182d58407352e27cfebe8394ccab814f8b3c914dd8007",
+          "29e8d7886da705f7611ba38a5e9c08da26ac24257e2879f5dacd80e751e5b701",
+          "ec37ade26315bb890dc913b148b74092526a2959cdf5941fdc1ebd0076090dd5",
+          "9e551c97eeffa8b34792a55cc3692a26258a280d43530994acb2018e778be0c5",
+          "2a693d998709825ba8a908785944cd96da1101ae53a7ef1ed4271871edd1e754",
+          "d72c9390f9b6d472555795e1b7a9821f035867c773318dda9e80378cd71a9eaa",
+          "20ef911aa07686d1b7275aa29bfb9e9c10e6a72b4da0d50edd970e6f97be5fc1",
+          "d64656f7772e0005fe27c5766efd202f96471acd57cfbcab27c1bfede9a0bbf4",
+          "e756650a895ac5c74237acc98fd77d041b294eab2035cb946af0463c1f81d4a1",
+          "1868e36999acf18a9e1429fba78c59ff5647935e0ef3a72e3334f06b6435597c",
+          "6110a31813e23f755ed47ed8ff4d0ddfbd16413703b01566f7599b2116948b40",
+          "3c37f1ce391b1955738f0e86ecf40a9e6d029237971b6c1190e7ec61a7f91450",
+          "54bee9bf1db5139c90fc1553d2f3edb48ddec81ee6f8967279081be903fde268",
+          "7b437483571415977ca6e05da8421118665d4b245abb2c927f3abd4d6f95611e",
+          "902100436290df200f9dc49fc173d5e8d8015cd6489319b5e8f258424b055041",
+          "43ae5b12aba2efd10e8ba83590e9d02d1160594158e83101359db8b83ec8c71d",
+          "9b97dc17769a723907b4bc131fb60caa21e38d844a7aa74846fc0d405e5a6871",
+          "173476b6662a636a8a9e7270d8698ba517b8ff32388a91e2687161a55ecec905",
+          "45e676aa5402ebc3432a319a2485916743f2cb8338263a3a6e8992631f44ca3c",
+          "c4b4027c74091dd50f3a3503378b7e607f01cebf0f91d8803da8e94d5cfe76a7",
+          "338259d4a9a180469a714b9058549517d489940580cba0b74e46c7a4a959c0db",
+          "c59bccdafafead17af47e911292034bb43d47277d216fd3d6acd54b59b8bd897",
+          "87af708080e2c22714cd793dd91d708d1728e7a0a6a078aab545d81c2832e5ce",
+          "65564116e88797fa07cfce2b544f028ac50a476b6ff742f7d69942a03e31a2eb",
+          "4fbe8d20a176ef1c9b0fe67aa56cabf4e697e0f4eb7ae2bbeaaa6873d761b204",
+          "e90cbc5123cba44b36ade2a8e349a6097b216bfa81eeea2f6f284b6229078765",
+          "f53278979f7ecc6ea047753649d25972b2fdcbe81abb88c44428276c321b0be6",
+          "25c1cb8f7a867230082daffc881f3bcb02427e187af85e3236c8b6add69642ea",
+          "afe715b56841dd684c414dc385484021b3a6a589039eb2e484886e249986a09d",
+          "b8f82f3d985c85bf5a8bf2a9561e0cd0ace6af4906610796c48c60991d3b3972",
+          "136732817749bea7d54559f50f26ad12ae4d68ed201dfa6d2e3f7c103a0d45ec",
+          "e7e60ff8a960bbdd4bc1ed006f6c756dcb073b68a2ee84784fa1df198a2b6313",
+          "13d6b1af577e33631213604ff0da3087a56f532148b3dadda482052351672941",
+          "8fd66668872f1ce482504b0115769fdeb585bd9d75031ccac59fd087da3dcc95",
+          "654c376b93fb70f54ffd305053ddb1f6b9b3f34a7a667d43505c547dbbe5246f",
+          "e159eb5647b5ffb4c8c27577894fd83b4cd58c53ad999eca31ca9cdd81d9cd6d",
+          "202279e8468bf626ae8871b27a4b71f0cf5f9230b8aefb3fbcde2cfd57acd579",
+          "851cb5135f64c5a2ecac277128fdd8015874ff90c7d81a84bacf678b4eef6131",
+          "2df58f3e1642d0369f31fc87ff70b779eda29915e44a7831c86cd90530313e7a",
+          "7adfdbd636a2627ac79c5b9f665c540d50cdad541c9e05fa70a9c9387d5bcc40",
+          "b4ec9062ddbccefb3cf8f3def172931d27d6c683a24e277b5112fc5c99c98a0a",
+          "1bbe36f32821f5c121eea07ee4acb897af71a789bff261da8c71a3c8b2007859",
+          "3b7c933ea9d6e1a752a49f8b8006fdd7afe5add9b5cad18bca5339d65f3e70f0",
+          "181071c5604c7b0addc0e65193ece510847d49738ce3ea9ae461924d139c945b",
+          "c00571ad8c50a7080a09b2bfa543430690439c2cdd981864a911a645f099c0d8",
+          "02c19348a38918bca7f9b75d13d18dfc2d6b618c902e5b3d730ab1562a95c574",
+          "821aff6e257b09f9be645018e4c79f861d0a9381d7b29a8cf73b73a891110838",
+          "23211136f09b550a0d5eebd477f93e2898659547de4ca2339e7f353789ad131a",
+          "6d2e1c23099718e755058837454ba8463ffb09a9a8a45396cc34d9d9c90029d1",
+          "01afe8337c426be91cf4a633092922f09a25b9fd81799440c137ecdc9cbfc465",
+          "75134cfa8c9fd55cdf48e07b8e9c1ad6cf41654de7b7bf322946f3ebf802fe13",
+          "fb87a1d815754482c5984cdcf3fe93b043e3169bfe212a37b2edc555a671ab70",
+          "652154644e96a846439949d7ac7f14e9a69f13315f9818425e85c0532ddc6038",
+          "1b002c8b7f69da115853a53641a559fdd96ba611905d1f5ea86126402018bff3",
+          "e8a6001ec3783ea6013228600291dc1bc01e175095241ba20cca1d6bd5cea185",
+          "0a29a29b2c2a8660288f9dcdd66f1fe7c3836a29757f53b068f53e25cada973e"
+        ],
+        "olmicro": {
+          "adapter_sha256": "dc407fd32209e8231d32c466524a9d60feaa5eca50d774383624c74f09743ff9",
+          "contract": "olmicro-experimental-multiport-v1",
+          "id": "o0",
+          "output_width": 3,
+          "seed": 101001,
+          "source": {
+            "feature_mode": "segment-mean-last-v1",
+            "feature_width": 3840,
+            "material_sha256": "7da5cf3f2b39449c69b942a2b5871bebf2b8f623d249af05b5f7ee55309606d3",
+            "model_revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+            "transport": {
+              "contract": "exact-token-roundtrip-v1",
+              "max_target_tokens": 64,
+              "max_text_bytes": 4096,
+              "source_model": "Qwen/Qwen3-0.6B-Base",
+              "source_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+              "source_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+              "target_revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+              "target_sha256": "18e309ad7f9c60037eaf26aca401a96128187cad2bdfa01a508dca7526bf6300"
+            },
+            "transport_sha256": "3a98d13e057b0e1a273bbdd0a83cc252c8fd18ffef90fb7a308f5ade987c7e29"
+          },
+          "status": "EXPERIMENTAL_UNKNOWN_COMPETENCE",
+          "threshold": 0.8
+        },
+        "before": {
+          "material": {
+            "recall": {
+              "cases": 56,
+              "passed": 19,
+              "core_calls": 180,
+              "families": {
+                "g0": {
+                  "cases": 8,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "g1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "olmicro_positive": 0
+                },
+                "g2": {
+                  "cases": 8,
+                  "passed": 2,
+                  "olmicro_positive": 0
+                },
+                "g3": {
+                  "cases": 8,
+                  "passed": 1,
+                  "olmicro_positive": 0
+                },
+                "g4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g6": {
+                  "cases": 8,
+                  "passed": 6,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 40,
+                "self_activated": 38,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            },
+            "no_recall": {
+              "cases": 56,
+              "passed": 17,
+              "core_calls": 154,
+              "families": {
+                "g0": {
+                  "cases": 8,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "g1": {
+                  "cases": 8,
+                  "passed": 2,
+                  "olmicro_positive": 0
+                },
+                "g2": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g3": {
+                  "cases": 8,
+                  "passed": 1,
+                  "olmicro_positive": 0
+                },
+                "g4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "g6": {
+                  "cases": 8,
+                  "passed": 6,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 38,
+                "self_activated": 38,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            }
+          },
+          "mixed": {
+            "recall": {
+              "cases": 56,
+              "passed": 14,
+              "core_calls": 232,
+              "families": {
+                "mix-1": {
+                  "cases": 8,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "mix-2": {
+                  "cases": 8,
+                  "passed": 5,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-4": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 8,
+                  "passed": 1,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 56,
+                "self_activated": 56,
+                "shots": 0,
+                "positive": 13,
+                "joint_positive": 13
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            },
+            "no_recall": {
+              "cases": 56,
+              "passed": 18,
+              "core_calls": 176,
+              "families": {
+                "mix-1": {
+                  "cases": 8,
+                  "passed": 4,
+                  "olmicro_positive": 0
+                },
+                "mix-2": {
+                  "cases": 8,
+                  "passed": 3,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 8,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "mix-4": {
+                  "cases": 8,
+                  "passed": 3,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 56,
+                "self_activated": 56,
+                "shots": 0,
+                "positive": 16,
+                "joint_positive": 16
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            }
+          },
+          "fresh": {
+            "recall": {
+              "cases": 64,
+              "passed": 22,
+              "core_calls": 308,
+              "families": {
+                "mix-0": {
+                  "cases": 8,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "mix-1": {
+                  "cases": 8,
+                  "passed": 5,
+                  "olmicro_positive": 0
+                },
+                "mix-2": {
+                  "cases": 8,
+                  "passed": 2,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 8,
+                  "passed": 1,
+                  "olmicro_positive": 0
+                },
+                "mix-4": {
+                  "cases": 8,
+                  "passed": 3,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 8,
+                  "passed": 2,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 8,
+                  "passed": 1,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 64,
+                "self_activated": 64,
+                "shots": 0,
+                "positive": 7,
+                "joint_positive": 7
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            },
+            "no_recall": {
+              "cases": 64,
+              "passed": 26,
+              "core_calls": 280,
+              "families": {
+                "mix-0": {
+                  "cases": 8,
+                  "passed": 8,
+                  "olmicro_positive": 0
+                },
+                "mix-1": {
+                  "cases": 8,
+                  "passed": 5,
+                  "olmicro_positive": 0
+                },
+                "mix-2": {
+                  "cases": 8,
+                  "passed": 4,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 8,
+                  "passed": 1,
+                  "olmicro_positive": 0
+                },
+                "mix-4": {
+                  "cases": 8,
+                  "passed": 5,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 8,
+                  "passed": 2,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 8,
+                  "passed": 1,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 8,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 64,
+                "self_activated": 64,
+                "shots": 0,
+                "positive": 10,
+                "joint_positive": 10
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            }
+          }
+        },
+        "branches": {
+          "control": {
+            "practice": {
+              "cases": 192,
+              "passed": 75,
+              "core_calls": 911,
+              "families": {
+                "mix-4": {
+                  "cases": 24,
+                  "passed": 10,
+                  "olmicro_positive": 0
+                },
+                "mix-0": {
+                  "cases": 24,
+                  "passed": 16,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 24,
+                  "passed": 2,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 24,
+                  "passed": 4,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 24,
+                  "passed": 13,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 24,
+                  "passed": 0,
+                  "olmicro_positive": 0
+                },
+                "mix-1": {
+                  "cases": 24,
+                  "passed": 20,
+                  "olmicro_positive": 0
+                },
+                "mix-2": {
+                  "cases": 24,
+                  "passed": 10,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 190,
+                "self_activated": 191,
+                "shots": 2,
+                "positive": 51,
+                "joint_positive": 51
+              },
+              "o0": {
+                "evaluated": 0,
+                "self_activated": 0,
+                "shots": 0,
+                "positive": 0,
+                "joint_positive": 0
+              },
+              "olmicro_wsp_joint_positive": 0
+            },
+            "final": {
+              "material": {
+                "recall": {
+                  "cases": 56,
+                  "passed": 13,
+                  "core_calls": 178,
+                  "families": {
+                    "g0": {
+                      "cases": 8,
+                      "passed": 6,
+                      "olmicro_positive": 0
+                    },
+                    "g1": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g2": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g3": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "g4": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g6": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 40,
+                    "self_activated": 24,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 56,
+                  "passed": 17,
+                  "core_calls": 140,
+                  "families": {
+                    "g0": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "g1": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "g2": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g3": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "g4": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g5": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "g6": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 24,
+                    "self_activated": 24,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              },
+              "mixed": {
+                "recall": {
+                  "cases": 56,
+                  "passed": 20,
+                  "core_calls": 200,
+                  "families": {
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 56,
+                    "self_activated": 56,
+                    "shots": 0,
+                    "positive": 20,
+                    "joint_positive": 20
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 56,
+                  "passed": 16,
+                  "core_calls": 136,
+                  "families": {
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 56,
+                    "self_activated": 56,
+                    "shots": 0,
+                    "positive": 16,
+                    "joint_positive": 16
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              },
+              "fresh": {
+                "recall": {
+                  "cases": 64,
+                  "passed": 16,
+                  "core_calls": 316,
+                  "families": {
+                    "mix-0": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 6,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 64,
+                    "self_activated": 64,
+                    "shots": 0,
+                    "positive": 6,
+                    "joint_positive": 6
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 64,
+                  "passed": 30,
+                  "core_calls": 220,
+                  "families": {
+                    "mix-0": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 7,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 64,
+                    "self_activated": 64,
+                    "shots": 0,
+                    "positive": 23,
+                    "joint_positive": 23
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              }
+            },
+            "source_after": {
+              "population_sha256": "a45ebb46ea9df1668936aca055afad80a28a4aae0145aca52d85a0b0c8cdb2da",
+              "heads_sha256": "60b6b7bdaf2e0059dcbb12c304e5f38150f64adfc273d17a84076c5ab7d6fc4c",
+              "episode_count": 3236,
+              "episode_tail": [
+                "olmicro-practice-191",
+                "7794cc769243658e0724d354dfe001f69e45b89bed1616e5db2512014a485348"
+              ],
+              "residency": null
+            },
+            "selection": null
+          },
+          "olmicro": {
+            "practice": {
+              "cases": 192,
+              "passed": 86,
+              "core_calls": 920,
+              "families": {
+                "mix-4": {
+                  "cases": 24,
+                  "passed": 11,
+                  "olmicro_positive": 1
+                },
+                "mix-0": {
+                  "cases": 24,
+                  "passed": 16,
+                  "olmicro_positive": 0
+                },
+                "mix-6": {
+                  "cases": 24,
+                  "passed": 3,
+                  "olmicro_positive": 0
+                },
+                "mix-3": {
+                  "cases": 24,
+                  "passed": 4,
+                  "olmicro_positive": 0
+                },
+                "mix-5": {
+                  "cases": 24,
+                  "passed": 13,
+                  "olmicro_positive": 0
+                },
+                "mix-7": {
+                  "cases": 24,
+                  "passed": 5,
+                  "olmicro_positive": 0
+                },
+                "mix-1": {
+                  "cases": 24,
+                  "passed": 21,
+                  "olmicro_positive": 0
+                },
+                "mix-2": {
+                  "cases": 24,
+                  "passed": 13,
+                  "olmicro_positive": 0
+                }
+              },
+              "w0": {
+                "evaluated": 184,
+                "self_activated": 191,
+                "shots": 1,
+                "positive": 59,
+                "joint_positive": 54
+              },
+              "o0": {
+                "evaluated": 15,
+                "self_activated": 0,
+                "shots": 14,
+                "positive": 1,
+                "joint_positive": 1
+              },
+              "olmicro_wsp_joint_positive": 1
+            },
+            "final": {
+              "material": {
+                "recall": {
+                  "cases": 56,
+                  "passed": 16,
+                  "core_calls": 182,
+                  "families": {
+                    "g0": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "g1": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g2": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g3": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "g4": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g5": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "g6": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 38,
+                    "self_activated": 14,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 56,
+                  "passed": 16,
+                  "core_calls": 126,
+                  "families": {
+                    "g0": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "g1": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "g2": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g3": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "g4": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "g6": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 14,
+                    "self_activated": 14,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              },
+              "mixed": {
+                "recall": {
+                  "cases": 56,
+                  "passed": 19,
+                  "core_calls": 180,
+                  "families": {
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 56,
+                    "self_activated": 56,
+                    "shots": 0,
+                    "positive": 19,
+                    "joint_positive": 19
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 56,
+                  "passed": 15,
+                  "core_calls": 144,
+                  "families": {
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 3,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 56,
+                    "self_activated": 56,
+                    "shots": 0,
+                    "positive": 15,
+                    "joint_positive": 15
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              },
+              "fresh": {
+                "recall": {
+                  "cases": 64,
+                  "passed": 22,
+                  "core_calls": 300,
+                  "families": {
+                    "mix-0": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 64,
+                    "self_activated": 64,
+                    "shots": 0,
+                    "positive": 8,
+                    "joint_positive": 8
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                },
+                "no_recall": {
+                  "cases": 64,
+                  "passed": 29,
+                  "core_calls": 232,
+                  "families": {
+                    "mix-0": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-1": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-2": {
+                      "cases": 8,
+                      "passed": 4,
+                      "olmicro_positive": 0
+                    },
+                    "mix-3": {
+                      "cases": 8,
+                      "passed": 8,
+                      "olmicro_positive": 0
+                    },
+                    "mix-4": {
+                      "cases": 8,
+                      "passed": 6,
+                      "olmicro_positive": 0
+                    },
+                    "mix-5": {
+                      "cases": 8,
+                      "passed": 2,
+                      "olmicro_positive": 0
+                    },
+                    "mix-6": {
+                      "cases": 8,
+                      "passed": 1,
+                      "olmicro_positive": 0
+                    },
+                    "mix-7": {
+                      "cases": 8,
+                      "passed": 0,
+                      "olmicro_positive": 0
+                    }
+                  },
+                  "w0": {
+                    "evaluated": 64,
+                    "self_activated": 64,
+                    "shots": 0,
+                    "positive": 22,
+                    "joint_positive": 22
+                  },
+                  "o0": {
+                    "evaluated": 0,
+                    "self_activated": 0,
+                    "shots": 0,
+                    "positive": 0,
+                    "joint_positive": 0
+                  },
+                  "olmicro_wsp_joint_positive": 0
+                }
+              }
+            },
+            "source_after": {
+              "population_sha256": "e7112adc09d750d9d57422f9a0ced82e6f7aba7c3b45268eda2d1fb1fa35a985",
+              "heads_sha256": "81033976267e8ca439e98ab386c3d44c73b51e24ba1f3f23912f0cf3df3c554b",
+              "episode_count": 3236,
+              "episode_tail": [
+                "olmicro-practice-191",
+                "59d7fc832d075268fb82f4ce7ed96fc2dcf7ddc7718d6a6bf8c9ad5dba3ccf78"
+              ],
+              "residency": null
+            },
+            "selection": {
+              "id": "a6a511b2b057dcd88ecc9175b5916e52a27483f294d852e0426c8b61a98400a3",
+              "reason": "INSUFFICIENT_EXPOSURE_COVERAGE_OR_DEPENDENCIES",
+              "metrics": {
+                "window": 4096,
+                "truncated": false,
+                "opportunities": 192,
+                "evaluations": 15,
+                "distinct_evaluated_inputs": 15,
+                "retained_contributions": 5,
+                "verified_positive_contributions": 1,
+                "distinct_positive_inputs": 1
+              },
+              "families": {
+                "mix-0": {
+                  "cases": 8,
+                  "included_verified": 8,
+                  "excluded_verified": 8,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 40,
+                  "excluded_core_calls": 40,
+                  "included_owner_evaluations": 0
+                },
+                "mix-1": {
+                  "cases": 8,
+                  "included_verified": 8,
+                  "excluded_verified": 8,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 36,
+                  "excluded_core_calls": 36,
+                  "included_owner_evaluations": 0
+                },
+                "mix-2": {
+                  "cases": 8,
+                  "included_verified": 4,
+                  "excluded_verified": 4,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 40,
+                  "excluded_core_calls": 40,
+                  "included_owner_evaluations": 0
+                },
+                "mix-3": {
+                  "cases": 8,
+                  "included_verified": 1,
+                  "excluded_verified": 1,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 24,
+                  "excluded_core_calls": 24,
+                  "included_owner_evaluations": 0
+                },
+                "mix-4": {
+                  "cases": 8,
+                  "included_verified": 1,
+                  "excluded_verified": 1,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 48,
+                  "excluded_core_calls": 48,
+                  "included_owner_evaluations": 0
+                },
+                "mix-5": {
+                  "cases": 8,
+                  "included_verified": 0,
+                  "excluded_verified": 0,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 40,
+                  "excluded_core_calls": 40,
+                  "included_owner_evaluations": 0
+                },
+                "mix-6": {
+                  "cases": 8,
+                  "included_verified": 0,
+                  "excluded_verified": 0,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 48,
+                  "excluded_core_calls": 48,
+                  "included_owner_evaluations": 0
+                },
+                "mix-7": {
+                  "cases": 8,
+                  "included_verified": 0,
+                  "excluded_verified": 0,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0,
+                  "included_core_calls": 24,
+                  "excluded_core_calls": 24,
+                  "included_owner_evaluations": 0
+                }
+              },
+              "retention_policy": {
+                "protected_families": [],
+                "missing_protected_families": [],
+                "no_core_call_increase": true
+              }
+            }
+          }
+        },
+        "paired": {
+          "material": {
+            "recall": {
+              "gains": 3,
+              "losses": 0
+            },
+            "no_recall": {
+              "gains": 0,
+              "losses": 1
+            }
+          },
+          "mixed": {
+            "recall": {
+              "gains": 0,
+              "losses": 1
+            },
+            "no_recall": {
+              "gains": 0,
+              "losses": 1
+            }
+          },
+          "fresh": {
+            "recall": {
+              "gains": 6,
+              "losses": 0
+            },
+            "no_recall": {
+              "gains": 0,
+              "losses": 1
+            }
+          }
+        },
+        "restart_verified": true
+      }
+    }
+  ]
+}
