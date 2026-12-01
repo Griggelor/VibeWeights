@@ -21,7 +21,8 @@ def test_native_device_resolution_rejects_unavailable_gpu(monkeypatch,tmp_path):
 
 def test_native_material_state_device_boundary(monkeypatch,tmp_path):
     class TinyConfig:
-        def __init__(self,raw):self.vocab=2
+        def __init__(self,raw):
+            self.vocab=2;self.vh=self.kh=self.kv=1;self.kd=self.vd=self.dim=2;self.conv=2
         def shapes(self):return {"test":(2,)}
     monkeypatch.setattr(native,"NativeConfig",TinyConfig)
     path=tmp_path/"tiny.safetensors"
