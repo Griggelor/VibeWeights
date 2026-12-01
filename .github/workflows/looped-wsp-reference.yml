@@ -36,12 +36,15 @@ jobs:
           done
       - name: Verify native FP64 parity against original and independent oracle
         run: python scripts/probe_looped_wsp.py --source upstream --output looped-wsp
+      - name: Explicit Torch FP64 CPU parity against the same original
+        run: python scripts/probe_looped_wsp.py --source upstream --output looped-wsp-torch --device cpu
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: looped-wsp-parity-reference
           path: |
             looped-wsp/report.json
+            looped-wsp-torch/report.json
             upstream/LICENSE
             upstream/weights/networks/parity.json
             upstream/weights/networks/parity.npz

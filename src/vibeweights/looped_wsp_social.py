@@ -32,9 +32,9 @@ class LoopedPortCore:
                       "transport_sha256":self.transport_sha256})
 
     def assert_live(self):
-        if (self._identity()!=self.artifact_sha256 or
-            self._kernel._hash_weights()!=self._kernel._weight_hash):
+        if self._identity()!=self.artifact_sha256:
             raise ContractError("constructed core changed")
+        self._kernel.assert_live()
 
     def assert_admission(self,cooperation,session,count):
         identifier(session)
