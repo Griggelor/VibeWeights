@@ -1,0 +1,2515 @@
+{
+  "kind": "Actual CI recovered original trial summaries",
+  "run": 46606635455,
+  "head": "3c2d28aa6c58a9cf991a59df61522840ab7eae1f",
+  "merged": "cc6c21f00b8300de9599b59f4c40d36bd3e78eea",
+  "cpu_run": 46606635469,
+  "prior_failed_runs": [
+    46578787100,
+    46583858938
+  ],
+  "all_success": true,
+  "same_practice_schedule": true,
+  "same_held_schedule": true,
+  "all_restarts_verified": true,
+  "artifacts": [
+    {
+      "id": 15467520015,
+      "name": "constructed-recall_training",
+      "outer_sha256": "db3c25a7750ca5b75dccb6527119fc2069c47c565b1bd5ff87df43a758d1cfa6",
+      "bytes": 20884260,
+      "expires": "2027-03-01T08:24:25Z"
+    },
+    {
+      "id": 15466886787,
+      "name": "constructed-no_recall_training",
+      "outer_sha256": "426f1be6a60c04d3ed800ccd586666c02198c61015155b4e6a18c586931ee10a",
+      "bytes": 20609780,
+      "expires": "2027-03-01T08:24:25Z"
+    }
+  ],
+  "summaries": [
+    {
+      "job": 142500971988,
+      "status": "COMPLETED",
+      "arm": "no_recall_training",
+      "checkpoint_sha256": "019a2bb3fe11d6908eb9ddf6130192709ce4a27566669ce7357ed1d76d566c47",
+      "source": {
+        "population_sha256": "17c71a26928630a6d917d48346a40e603376aed2ad9ad8432b7a49c23f01f0a6",
+        "heads_sha256": "efe45348c30df9bb2e0eec12073544ea92114ce399bfa86e2d10aa86537a2f9d",
+        "episode_count": 2820,
+        "episode_tail": [
+          "material-practice-191",
+          "5ca7de41e11dd937fa638b81165441b22ed7d2f71e2aa9fcd83d706354aa9442"
+        ],
+        "residency": null
+      },
+      "kernel": {
+        "revision": "2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c",
+        "weights_sha256": "1d260717a0d7ddd9866b20aba14b8512b072d290e4564e4989e667700f635e13",
+        "weights_blob_sha1": "87bae4224e26b4a36258ca6b5ac8912a87303a97",
+        "config_sha256": "82df645f1d3c606a5ffe7ef66fe7f245c72a949220543faeec7a7d29792761d8",
+        "logical_parameters": 24766,
+        "stored_nonzero_entries": 8227,
+        "precision": "float64",
+        "scope": "isolated published parity core"
+      },
+      "practice_sha256": [
+        "dc0a01234e36a071e522ce3e7ac6a7ad3bbfdb04d0b4599c064c84f341917a9a",
+        "f9e4bb4b0e6170663005632897aeaa0da99119006d0a3bef62768b88af055cc2",
+        "ff5b00a96b5e62b1384fc4e64295e285521b16ce1b8336c38ee1a7c7473df4f7",
+        "6171c9c1e9e6da8ff0de43421b6275559ed62ff5b8deddcae10c3cbb6ac791f8",
+        "8f87fe6223daacf4c7b3b4bf37d0bce07b9f845cdeb1ac1dd6610da11d9b96a0",
+        "6cde36d6dcb63cf009d16fba1f9ea54bae0f40932fd43cf4aa18bfb17294f972",
+        "405027f6e19d4f7c3dc79905b7acac4ded67cf03785b7aa0158c5d02c5110278",
+        "27c725ad5231d0f237229a26d587abf3e2b016ac6c06d13b10d106bed7283aa9",
+        "5556f3aefab3ca0f9f4e9079146ab9b7bf0b405a1d2ca27ce3f819f8c5a0be49",
+        "137d7d93d8380be945a9a4c9dba8d482ae50d4b652aa9d6334ad438f266283d1",
+        "f7348a35095ee6a03104c59ee219e41f5fbfa084e33ff9bd3bbe4f17a4868042",
+        "298fab151225b743ab892b3f12b53f1e3254756474ba16cf4fc3a204f9431b26",
+        "0515a11583f3353ee6f976d89753f0b2fddc927a05ff45e0af23e3512f1b8da5",
+        "31970f01dfb0da7d974d5d5fa21e9fa4750fdc99cd39df67bd00e04a8db95b38",
+        "559baf2af65b65182c125a570d73b2674c468ddeaa4597be03a1150e761239e6",
+        "4a80c2a1523c02dfdd786e29110ed29c916d187c87477fec8474bd76388ee2b7",
+        "12d44ab15b0605ffaad1d31ac6c04c50f4c6d33d81ce86159d3fc76c671aeac1",
+        "580efad7fa8b52c363138649deafa12197fa55db75b4dc9803c24bbc26616569",
+        "74fa3fa9f93fc60d05aa3503dcadd122716f65ce50de20e598b67337c382c6c4",
+        "4d4d5d51db590c9a288fda700a4e58f05dd551226e8e2a4be256292d9b4f3445",
+        "a4eac5de3af9e8ea5e9fe0727dd54aabeb9308b247c9f5119afd674b356b8acd",
+        "a8a0328375118f4b436482bced914600f23093248aab91e0dcba9821eb28f43b",
+        "c8550ae75233626476a4d1c4047e1240a4c7844252422ccf0ddec5aa024a550d",
+        "f08204b1b1efb288ade5de6fe73dfc61b4446ad0c66d4621a381806e6151b0f3",
+        "84e2be970e155dce856c3368e27f15d95da72a987e41b6321b93bf88cce13f34",
+        "6439045123246e65e1f1d90819ca44f81b7ca0212f5e00b36eab8b45cf602e62",
+        "a80184d6a93e03e7185ecaca7d863029b318f98865a73ec3cb11843a1a80a717",
+        "64a63e84ec9bf17f2a6d58169b8525b9d37fcf7c35e3fa723ceb34f6bd00153e",
+        "b767d5b67f8ea938f11dd8930e8ce83fc770e3b3e08b96c06f49247db106d398",
+        "47b9f48b7cce4c916854f145c9d9c2efd7e86b98f36f73e1e0de7fa0b3b3a0d0",
+        "cfa4dfc0d2df2bc69f3be3229990330b203bf7e7575fe603e7d07cf16d5a13f6",
+        "07f8b365cb09be7629a0f7bcf0636c0d59f164eae81d36adc895a266d92b8317",
+        "14e631ce06a2e25b7d2f2d0c7e0482f82722c313d4e7f854b562c895ac43393b",
+        "11d606ce6658ca09132a66ee980c943b0e2fa6292fd0668542915837fe913c0b",
+        "307a45f4427fafffa5a1838db421d3eda1fa1feb4dc0081ed47eaeca6b91df94",
+        "218d279076a973dc77df131faab5d39b8e9fd040f37c4e03e764e73f07f9bf64",
+        "5e78f69f3c9e1573d47d71124843643d1976d352140660d7fe5e207be6ebf599",
+        "d6861037e9431360935ed9f3d00c62106c46f1f7b01d9ee1413206e3d8106e43",
+        "7b9d58e90cfd3a77fe9a9ea728a588cbed6f3e73e346095ed0be7a348d881956",
+        "5d2556cf8bcfcdba82bf3c4296d9561942fe05e62fe9e5af660290dd11cf6744",
+        "9dc075006305ba5127f48fcbe92c016d9114b0dacb4e0d63e31f53b733d66690",
+        "01650106e1341e4a304c1d722164e14b4abc80bfeaafc8ee96de83f3ab54250c",
+        "d494bce5453f54ab393f62f3de0edfdd4404b743e0ed3dd5ba5e6e02e7a771df",
+        "50d839f912b8ff5583cf75cde57c0b54197589c9a926ee39e003ef614a8f8350",
+        "e0aec0b54e73783690e03eadc22472a6edc95d0f42369c9efe451d076c8072f8",
+        "54f10383d073c041390990aac428f2b8db6ba658afc96cff641383f1a72a6841",
+        "0cf6c5209588f13205c731d3a25567c4d7229678d89b42d25a16bf65eeba83d9",
+        "5c84441d543af53eb4a26c41916ce29fc79b9a292218b1761e49834a51165aad",
+        "f09794e1c934041fd825f3082f44a9f5bedfa07b385e2caf7e4f86da811a8ab0",
+        "52947d9981137c998d6027bff42dbf1ef8b265643ece885702f374412093358a",
+        "95dbb7467843669b7623b721b7f8513afdf48a7cd20c78caaa5855cd94ec3fae",
+        "5759c6a46a77dfb3164171591f9a1a282222fa9b6d23239355832a44d8671f45",
+        "0770a8a885bc171562410ade4f7e75e13f35d047cf83622bb543e4ffce742d6d",
+        "f46cff89e17bcc61b4c6c95161c5264637a34c39ce5692eb26bdc394222772da",
+        "cb073dda268e055451c4ac6c71d76a2932b44063d17346ad737bb05a2a98b880",
+        "c3106596f42da5e990503aaf209728a4235cacfd00b9b30495377395bf659b44",
+        "e8caa8f711f099853e559cd166160e79f04a068572e327cc431491b834133f56",
+        "cc9a4a362a2b16f50157cf3f6cc01ce813baddc9c40aa976ca0a32fd84a3cd4f",
+        "fd6f6a4e7e4e23063ea6d3067c783dd587fdcbf05098160489f1bb8f2ee6e060",
+        "81041118e29ee6676f2080cf17587d2be92c42cd6570ff77199e57d3f2781b7d",
+        "762c9792fbca93b0e94a3918f91c58c836837f20664dceee9f9db0698a2dc869",
+        "e0ec109ade1e5e7984306c925c492623e2de57711b9b667121970cdb07e9cb72",
+        "bf639ce3b79e84921ba2079934286dd9f3b7215d19739dc255357f4aa1ab225d",
+        "1cb788867e988d10e9665d57743e9d41d386ee80defc65d6374088c8f2f048eb",
+        "1c5da3afbae494b52216d366a02e890f4a4115008de84a52f7ff102defd41f9a",
+        "e9861fa1a76f60330a71299105c169e3fa5faa0674c2af976f0aab61005cb873",
+        "ee86d7a589f61300238b30e1a9f159dabd72f063465090d98008920586f9bf8a",
+        "a9bca6de22c87bf42093e49d00d4b6241e71967ec1f5f877e5f54f39c8ac7446",
+        "f917075330c15b365e9970305d6ca442031a43d9277b086a4cdfc6da5eb687cb",
+        "0396ebfdf255b830ba610882add73548a7220d456db311cbee8554aaab2a37ca",
+        "f49379fbae98e3f885a4d509f720307bbad46a6db4b47671c79a1d898d9f3b34",
+        "e5b9fa12cc106dff500d69980814cee240d808d01b4e00cd43aa2a52a5a6c7ff",
+        "fc718ab83d1600f10b4fbc6ce9e1438d911bdb38cba9f528c70d7b1fb86e9a83",
+        "ce9d1f268741edd3dd632e77d03330552e72a06605da2c3fec1c02603ab8c8ea",
+        "a2c95d7e483ddc157de5e39e7b0f9f0943dbc4d71e788e4944828c447d972ab0",
+        "46c161ab99f7de07899b02fecced2411ed8b9db2dfdac7817acd0750ae1d0103",
+        "8974bc3bd78d8624560910807748333b67b7c4f3fa7da066d6bcfe584055ba5c",
+        "6cf8bafcdd4f3346cb16bfa4845d4813d2c8bcdbfe0db9b2d54c82c46d9996ca",
+        "7e6464f7aafe40a9c2ac8229898fea1314c6e817dd9d2cc2636e3aa9849d91b0",
+        "fef2eb46e9b4b5ec6bc38b5d1c19cda5b2cfc82966347df338bff854b2a13440",
+        "cb1ab5675a93103374972063a2cd41c617d980ec1c152421358828da0469ae84",
+        "40ad454cb8fcaf674961f751114c2e5fcdf7f67d74026f71e1f82549eff71c67",
+        "f2c5bf94bdea89c1c0961298efee016e32f1ed2c90ad6d4c0a41e39c138f22a5",
+        "a01fac5a703cfb614bdf150c38688172ce7b3a6cb963e7d71caa048202fc6ed3",
+        "849bb383a3604c75da169d12dbce5c2ebc169a6fa26f84b46a9234ac0849ba72",
+        "2cf8977ec97ab289201402d0a3c750ce9d3bb10c1cb4acd99490a759486f12b2",
+        "63a182083a7438c9dc2a49d355dc9c7a7bca2b878f2502ef014baaaf7b4ccf21",
+        "6594c6e905ef572fcb7ac57e044777a36ec330b822f32f54aca61604901c72de",
+        "9ca5f536f3f6b3802dbf86c7095a96aa8959a2f0ef1730be8b97b5fe731df293",
+        "0dea19291597f1a5f2c13306d69a853f4bd54945da0d8e3ee490c434de0f6e3f",
+        "9a908d55bf961f57e1686407f87f3b032cc713e5099ece07d806f13e5db2c26d",
+        "5ebba12e94a2e3f6fdbfd213b812f6392bb29196a826a514b5dd1a3083701baa",
+        "a233b767aa70f515c790b39b6547094c271a17a19cd120ed06f061bf55086459",
+        "3ce785139ac282afa9c3b2fc473862b20a8abed94738cc5b2a431af2fb87dfb1",
+        "63214cff235905cc4b71c0725505f5ada8ce2b78b876ba541fa2337b7b55cb22",
+        "e145048b6a178524b5bad0b05eb924796504cf1aa7bc6eaaeb6ea0e08361be2e",
+        "c7d175d71892d38477df0150598780375cbbb966fa8d7a9c68dfa972aa9eac6a",
+        "0976db2a24c6dc5b29587f5b4bd55b3d8deca13f2606a59d3d3b856ef1c78b1e",
+        "5241cac974b46504fec2774833ab600c4e2523561d077c177f9ab1c40956a4f4",
+        "35bdd6f4858d42c3b2d0e086ba654aa2a5769c9546202cf9a7a38268ddb9ab25",
+        "7d73df9ec0b788eab286f9ea97abdd769e81a7304e536619b8b10c60d08f3cc5",
+        "4326b01f2fc0fe2a6e1cdf547df12a370a96ca458745b9e3da440e731a9fc488",
+        "e443a6ac691747ad0a4b03f6033a9011e4e0e450db3a7c84a71f471df4886204",
+        "d888fe70780046e68cb1e999006ff070305e6b8825af0f4937d94c4fc7cc75a4",
+        "740a9c7f9bd84f2d906806231ffe659e0e6d90c56b4d0478b36d26ed24036917",
+        "93632e8905b8113f0f75beaeab0021d97de2193f873b2338b254344a8661550e",
+        "b0be2eb83d8bb71fe577e2aab0b3759cdc77dc9db114eb22f5c83e260275e5e5",
+        "45650f808927bcdc8774a9aa7556c1e6da19298e0117374b32490974c366d488",
+        "2f913a25707ce8e9c610e6485f323c34afbf503e7688938cbff571087dd64845",
+        "293926ff5b0c57457aafd9ccec20cc6d0f5fd67612e3b4e52f2c043b3d07e450",
+        "edff67b5a1c0f42cdbd76faa8c19cdf8fadd2ff0cf6e28d73a40f6fdf3b6ec84",
+        "9fcfd754429352695ff8b520765fbee5a9d45c0b35104ddf3bed7a8aecd9fa23",
+        "873baafd18520e3a226c3942a19b40bedba183cb6c1f6182c25ac7c3e8ebac21",
+        "02c02380ceacba01638a0cd4cd2163264a064a9f1b1058f32bcdbf9934230564",
+        "1dd76b07e2c406c745f40826043b24249823b63a5a4d6c1bee7795ad33f386fe",
+        "98f006ee8d4753a59276c70bf877726c40b5f2532b42b5248f98048cfbac803f",
+        "2763495bc26908b0cde86976c0bb62344ae50b17b6d35ca77867c83892b18858",
+        "e11940f935a1ae08d9abeb2fd109700f16c1b62a8465a244eaa2f4dd7b20e0be",
+        "b9531a9e1c02e6650324f59e84877fce3c17f225bf42442dad8914a53c6512c9",
+        "95ed4bbe2fca220135289f1dd135a481c6081e7c8cf7bd86f4f97d702896a57d",
+        "ad7d4f05cfbc690f810f63670ad134deb2daae05a47fe3296bb8e748a54197ae",
+        "d0a4da9892b4dcbc9db47000e966a48311afd01bff8ed7c3d3dce410482d41c4",
+        "455d51177ab1c28695db0c4293085ed024a9fe959edc0b6e740345bf2bfa38df",
+        "a20ae9c4b6a62fd767a786a050070729a541814afdc39b37fb4f07fd95c3d456",
+        "303759c1b9e748987ccb86e3adbf2ab0bcf7466928e70d71ee04f86bb263687d",
+        "af9f74eccbbac8bb9fe238a74ab859362d9273f7caa2e5c37fae8ed465f0c31e",
+        "60ded2aaa232d80180f3a152c2900f4ca4704c31d440e25bc665fa759063b085",
+        "f73811347e068562e10b18425110be2114b252933ed442664a8618a0dd2fe947",
+        "1a5e3a834f08feff9e1a2d39b4e84e45cbf669ed1d31987562e8855e1a774634",
+        "2a633933b8acacf1b02312b1bad496648d3171b2865f32f2bfb55f7a5e28f59a",
+        "c6f5218740f6926469e1f88b4a129e7c5079e22ddee04310426d3b434f39daf2",
+        "136628015072578909640074609921fe1488ba5bbbbcb3dc77e87959614e79b8",
+        "b5afb28a75f0fd2632eb80f3955f48ad66d4d737430d2014a05c4d918a7aa0a2",
+        "f32e085acb5313f750f0bed8586abfee34dcbb1361f107454f83304cfea3c398",
+        "b524923ab11f4d265966848462b8f1fdace1929fdfafeb9461b67bc5ab3aadf0",
+        "cb685fa6bddcb2dd4ed914bd4e0508f5fe3ae30b719ab2fbcca7ba71285c9628",
+        "390a250fffe41102627c513f39920abd5d36acc3fc6aac2224e624e7a7b60969",
+        "4dfff003139dc55d66459618b4a4732d038e711213524aa85c22e0d94bffc27a",
+        "3c7d3f8ab5d3cbf6a009f13a770eb9c50760d5beb2ced258ce97000aebb22505",
+        "c532b609e8d3fad932b2309548161e6d272c3975075aa99ac652248b2f874fa3",
+        "cc59d505a16d185754e594a3e8c116a414a875467a77b532d61bd5384b82f392",
+        "8d3a28f77cff0d03da85ae9834f2f64caa8e71a2ab970c50d15b5efa6ff00fcd",
+        "1507131ca7393fb5003f36eea4eaa55ba8554f865fb1d31ecdc1a31569ff61a1",
+        "94dabf7232b2fecdab390144ab8be18d598f4d1d3fe81b52ae7ad915bd1a9e45",
+        "494f0d425aedf81fec76f65ebf7aafe4f8ff1e58ff41972b5c2f1e98410e68b1",
+        "9b6df4e41e54b70534ba64b8e2f9e470887a6538c7fd24897f42700a39fc7d55",
+        "bb67013bc06ff1835021e5f6924d29b509e12aab2dd177222657d519d3d56b90",
+        "2e53ac3bcd9850f7390652fd9377e9a4392bff9fa7ac07c659bf46d3297782ce",
+        "76ac6465655f3f347fe480ecb211b170eeb8bc7cf3e08311b149a2bbff3b417a",
+        "5eb871438cc307747f0462644d1c8b4d617c0b02c69881936ab4c56b1219e51b",
+        "f94e68d98340a49986406ae408e7ed4805902ced9d73bbe11a9398b9b72fd890",
+        "2d1738a0c6efcff3b28de1407d3387597a37fc79bd8ba2f4849aa184801ceb0d",
+        "38cdf232dbecc305ef3e497ad5bec545ac91f696ce485c36087e1132fd4f8fc6",
+        "920a848c054101a33c447dea040f2f74078b8c8411caf5adb55aaecbb2d3b2ec",
+        "38ae24cce1b6b36a9601f6504e2fb827bd819c67e3b80a62e8a36210d99f70ae",
+        "c4e9b609c9267da5be177711e94f5227f0659b478319282ec55a0d5890ea7a27",
+        "4c3a9ec8b8fce81958add0a487061cbdb3bd314a6c9bbb4875ad88632f08e5fa",
+        "28e9c525b5cb4af180081c98dbb171fd9dee3e578b83f488edd42eaac43b0b97",
+        "b853ab8443ace367e05a74e3079857e6119e9250dc83352b96f3b19053cbb5d7",
+        "41c93d83b3fb5775c804ca9412e1bb106a56debd782cc960633b9403aa31bb26",
+        "3c209d365c30612c513c3783106539b12a9e56dc769ee9129685aa05e4c6811a",
+        "e553f5bf56b061765e88a27f4902d608bc2ae51bc505cde9eca5260ae9ba6c76",
+        "204ba92399bb00ab995b7f044c9fc1f82e7536aa1ef71be33257d6748d5f6584",
+        "362ce1b5a7bfb5d6e1b2fc84b3d42302b1f2382707a958514642ac583d15ce3c",
+        "fccd9cfbd8aca02c9612009e083dc0888a2cd74b73bd0de6ea5523513bd3b23b",
+        "0b4702b55e5f4d6ff03ade2ba9a775fde8a39e9a326b8e657e21bddec1def003",
+        "70524f6f87a85a4e192e358209047b26fc52c292f94954dc3e74f89851ff34e8",
+        "2e38e1c693cfe67df9a13845af52db7b38d0d44fe56b0fc5987feca02cca7a03",
+        "5a0d18d2ca3e3f55eca1c040234e62e5f10f0c131b649e438ab54f05412149a3",
+        "154700f3f06946bf6ada57ca274e65b9c64c05c135751e473b8e765106d438e2",
+        "b75e4f2edb35cd3fe3e03ab05a53b301e292d7b37beafae39b06d3014789bc97",
+        "5f5c22b06b004db3e4e0bde45b2260fd925ab07fdc86186c12ab92ee4fccb2b6",
+        "685ef4d3fc616e576dedc0f67590e3b6e82595c80fc9a8d5b898237884442223",
+        "456a2dbac00e8aba5dabbadd4967d0c8b62266dde67eca440be3604c859340b7",
+        "b697a1edd4cb5006d52ea0e2ba39f62511bc147ab89d4ffc47f57103e9e358c1",
+        "57bd5db121714a32d6a0bad76c59ef5265d0bad5ff0bf8053714d53244afc6c9",
+        "d44b31b012f4b3b37d4cdc3ae866fd9cbea898ea0e7954e7f4d309520289c41a",
+        "2081c1e5ac70f265fe71b16e667c3d89ba363b554ac30fa18e6523c4ec12a3a1",
+        "005b0f1958bc23f1b01fdcd430976af1f6387949171251d4f31de2f883752bf0",
+        "fbf682ff7a277835890c16be444a879a67322a4d50d6d54a573a2bb5c82de8e8",
+        "5e36c7731bbece5875990eae721e2ff99cb8e58c5bd31e5c74e107f351a18774",
+        "a34945ef3e579519204774c4f2f02f8e7021f043dca6cbc2ff9cb208d10a4381",
+        "89508fb518d91dff203fff792050be52ee344742f4dc2e3a692859bf8df12011",
+        "a03183d8c76e25c2af5536c59e78ed617b461fda757618be5dd5e92716f75ea5",
+        "7a730cc18bd1b3c0e29237ee78fd1c2ac0da457fa76475faa5acf75573e7f177",
+        "ffcfeb8884f8c6a2a7a293ff47baf9e1ea6ef9b4012252d6fbe158be88eb715f",
+        "5bebf44fcc1e4e2a691cea5ed1d5084a04eb0eb6d5feb28846d90d6cdb7a9712",
+        "9bf618591d08a30943848e90838eb760fd13ecf9acc851aacd2aed189bb290b4",
+        "ca580fbc0276d8a97a44df6f422d4df6dd52c1d532551735a4e34d86e7fff28a",
+        "feed4fce87e0cc3f1e8e1bb0123824066b8b827bfd9cc56ba92b1ef291673921",
+        "d4b068faf4a38da543fa1cf567815fe4d99e8b0c6bd5e0bf99f5b4245fc05ec2",
+        "4177dbbfbf77043b0a3d51a3efb9c38df9bfb242805339f0bf56ec1873f466f8",
+        "9d9ef964de8844cd7abfa8cd29fbd94ca9e8a46962d9fc150812f77a5d56cba7",
+        "999c174e52d821231d6c37f15a286f67628e9d1605529be0c5878a702c027cf9",
+        "3d1b41e04f561d2991b1883e5edf20d33b1acc4778333fcd56092cac7515d035",
+        "eeaa54c18c0669602b3db564dc2c3f3ed60af309b61fb59c6e4679e9b533933f",
+        "8d41009ec066ef1d7fff2b9ba5fd7baac112f9f4da6655ea69a5e31fa7bdbb9b",
+        "31af952dbe4c621f63db208bc993c099b6f0e73c8cd8c9f746b9edd0e9fb6964",
+        "a1454a0d574541841ddc97ed0c106053f0f07327a83e1a9eb35fdf697410a1d8",
+        "df5d1a58b21f4fb4c706f8c4f08fe62fbf47714209890602e22b6519073ad1e4",
+        "c228c7d5d3675e4e0e5b9b5145105e2da9303fd427aeba12500ca0359ab45a6b",
+        "c8a62bf0297dc3235b1122a476e61cce68fa610b499ef6fdc073eaa9c67057c7",
+        "c7c432a5603383113d865b018ae2dd335a62646e96e6c4e3defd465d13e1a42d",
+        "18ca4f28be892275b321c90cd7621df92fd031d3d473c08c912116e3dae7a30a",
+        "7d8d4d73243b66b6f2d15558d39ce1c0cf9e4e6971c75c2412aa2a0e26b699d4",
+        "444fdb43ba8d6f59cdbcc859b9db4f421fbe4ee7308f86e57fe8a2defc5f8ef8",
+        "e24654d9c0af91daf3f836f1c4e82a3470176eeca91ce21c1c2f3fd3c602798c",
+        "604d9d7f4973a2d17571aa6e91a50507c40367a6a59fd1c3dd989c24329e8180",
+        "3229d4fb1576a035ecac01b51e3e61360a1bf5b6f33070fb3cb51ff961e8f61a",
+        "0b0d27382c892df44b218ea6796c7780cdb77cc88a389836750c7d56b77f6152",
+        "afc2379fc13eaa0f56e626b56a9b4c3b7c0a30745d26f8c05c24b76a5bb3f329",
+        "87a050d1e90a1f7cb6926e1ce2e363e6b2938eb32ca0faae7b13a78f680c688e",
+        "f72593100b39d126ce2f0c7fe46d9f305614cf5c52223fc68a50ed0c9a1ed35d",
+        "43edca10aad32ecf11f13fb65a691ea327288914392de19cb1040aefb19a52d3",
+        "5d3a7de0cbdff4813a99f2e1bf0c8148c4368a3a7492e046c685a44bc294b18d",
+        "db6358245b0ad434e293d21210df0c89b448030f8ab3b13599b0b32d9c9a681c",
+        "ea8f6d415fd2fd86d01006c333b238d8293832fbb10b9ba726e86b52c4ad69f1",
+        "3ecb7034cacac888d3f24228df6e1d51a00be2fac9a603167b8abf0875e4ef18",
+        "a0de142494d08a67a1d14f735f3226ac48dbd86bee782f934e693331681a538d",
+        "c2f3e2a8db8d7fa2bb5ef8dc5a08d8fbfed536d4507e97291bdad1d451e87d9b",
+        "b8edb594e6ff6a192aa425bc3e97025de2e311f4af3491a75b82a3643b6708b1",
+        "17447a1d5e658f7d3f3a8ce53c4866ab4a60a45e7fe8b49c6c4724fb2533f65e",
+        "65ecd0fac3dbe7b19425165bb7afa21a27a8002f1e8914ab43c9887d4ed20538",
+        "2e8bbb5d0d36c4d673755c0b867fb4aaa72a80eb5d79841d668f5d99362abc02"
+      ],
+      "held_sha256": [
+        "49d71fb0f5656ed9cb2a716b175c0021ad118e4b0c60d317142da764f22b2643",
+        "b81cdca2f58aee44c2f8e37a2f17b333c352f63b80fb2d5f1f732b9e7978532f",
+        "e369544710cece41f42d5bfe3916404dd2b77ac62ca31e07d5b698f6f9586180",
+        "638f6a9c5b527530489f59041ee37d2c710ff480dfdd8a0e6dcf406da8e51388",
+        "1d6e57668347960b9cede373a0e69198a9b45a45495fb89d7110dba35c42d46c",
+        "dd0e3bfaa33887fdc7ff9778dbabdd86109c938bbe87fe776fce0fa260148832",
+        "de5e227b3ba4660da6ec8023bc7d23fd94a7395a86de28982400a5f4d22d8aa6",
+        "3ca99a432b6da661c976e05c8ed0ff16f86d0a27f3886c5a66f0e1effeb69c0a",
+        "2b944fb1a40ad00cef267770b55ad3c70368cba80e095dbfb79485a9ec6ec781",
+        "9755be1fa860943721c71144e27b3931e0726981b52d8a9aa37e0de8d2a25628",
+        "5d3d09be60723d5ec226a384dd84ef0f78e2c3beb457f5e4f5e30dea566d30c0",
+        "19f21065a1348285c3d60a5f3e8692103df5fe361cf3a9e376ee982dcb9bb133",
+        "3493b0851d4097a7625fdfce25b1ee7b3573bc5b7beb125ad1262f3351677bf0",
+        "6df1bec47b1da67b117f8a9d2353c47c7c7ed577b79f14c1445bfbbacfeea862",
+        "6cc5c89abaa5306e1bd2ee8978eb2f6404f0725cb63a29613b3731981b89d938",
+        "cc2ab30ecb4a86e4a62b11bfa0033b9a90a3c96ce32cd987ce42aa260701ed08",
+        "02466aa3beb8e2fd89f7f0a76a6541097e540c1e4757ad99e66882532200d705",
+        "fbd6f55550b8ae74be8c879ddb1653fac258f77889c3a1fd2acacb8701d92a25",
+        "f4712c7882453ec3a924ad2a90d427609222b22205255df053a1db5297d2ea0d",
+        "5ff27673396e8c72f764107feb5447622bec1ea940438742825cde647d87af72",
+        "45ce587665cb8f1a447fcb9f32adbdfd844bc2433e120abb3c05befff6de70b3",
+        "0aaabc5745aa2fc1dd3dbde0b6798c766c1c8ffa7692e1cea710681f270262e7",
+        "fffbb29b44eb3ca213014e4aefcc70f619b56ef696af835553b322fb891d78c4",
+        "379ea29147ba42ae19b846284ed921d0045f56ecdb18478da07d165d8a676c14",
+        "2f165980de002d2b475347954f71d467c04d90086f775f30ffb471a0c9c966d4",
+        "2f3920947352a88972fa3565140b2d5e1df8469693daf914ced3de563120c100",
+        "7f6722b461b9acead501e719ad6f5585ce42c6db5b407d7740a4afdd283e9d2a",
+        "1b004c944ea096fc4a8f069fc3ec2946ab553cc7f3bba55847dd5005a2d3ce27",
+        "589fe9125c4df86934e14ffc2e9cd7a757bc4c76bd2817501c379b17eba5bc28",
+        "600b9db87774950329db94e0ad415bd6dba094638cb9646ef475fa9ea76cc2bc",
+        "421df3d074717168cdb8bfe01c49838bb7cb72c535fc7fe3ca34a87f7ed16362",
+        "49875c7aa8228881ffc03e65085242f4e76f7c716ec7f24d4aea1f1e4bd98531",
+        "fc9d6efb852201ae642aabad0bdfe0ac051bb5afab043ce313bc6125202df7c5",
+        "e5c8c38de02f836965e415681b35dfd1381315b28b255cad5b4feb3dc434a701",
+        "b441de8c549af761b116c58aa5ece307ff0204eef1a633237bde5e2e50d1908b",
+        "e688ba0a0de5a9a8f4f8110c40be01f746a90c161ac0e5c1f13f919c5deed38e",
+        "d944043e56a321450a43eb4d1ec9b9024078e524474a6e877c4ed5208f559973",
+        "920c76bee419d781520836fb610f36d987c01c917a8ad0ae7501c42031aa98d3",
+        "3d2e86a8cdb836f4031733de1559a64d96d78f1f60ee180cf50179a02d889ec0",
+        "c339bb90c8ed03c59b2e3de9d2aefd1c1ffa39b6427b62f35c391f0aaa53b286",
+        "0686c3c40fd6ed1fd1556552aea342bcb417df7c235c69abf17504ead3a0164d",
+        "69573b2483b363b72bf78956d33526278aa308c4a69d2387f6a0927925b69a28",
+        "448fc6cef87ef00b5a89afda3c3f6f0ca3ba34b1ded4c63b57aa59aada331bcb",
+        "4b615ccbe63f5a2517c71393005014e82955233544e56755c86ac486d5ed795b",
+        "bf08491affcedf41651c1a53dd7d822a91b104ba471953ea96ee829eaf2e8ae2",
+        "5e75cea2898dc24ec6f6d3700fe2a090ee24dd4573219fe9a01678b82b391884",
+        "359cc23035137f0d17e6a73296c65d29eceb135e2100b5026dc42bd1a1b3666a",
+        "2d63f57ce2d7aedd0c7f89ca52e52299defbc77e29bbadbbf56f3ba6723657c5",
+        "fb3842447e8abd2c984a13dbf38f064bf77ba7ef93f46a8bbc3f5a7d06744423",
+        "628b20de830d771e8bb5d2c55a6b8d9935347b58c9cf527cd35e34030887465e",
+        "b1349b73fff845e9144a30b783bd0a08c73dd1e03578d9246d97c8bd83e0c9f9",
+        "ebeffd3088eda49d6b612f6fe171b006cc18957cabfa5db9881c161be3b35a3d",
+        "6b22446133cdd764b347f5ec0e26492083945f84071fe97252aed7fe22e9b39f",
+        "09dcde9e82e96df19950b77843042846ebb7e81fb51c4e7c6ae4ef7a6acccb9f",
+        "47195168bf3b294eb1a1f4bc35a73307753b8ddd68888a8cb9897733e8084cd1",
+        "1749d0e17ef29175cbe9efc6d22b46b0d43b1daa569d905f096f8279687efa43"
+      ],
+      "before": {
+        "material": {
+          "no_recall": {
+            "cases": 56,
+            "constructed_evaluated": 0,
+            "constructed_positive": 0,
+            "constructed_self_activated": 0,
+            "constructed_shots": 0,
+            "core_calls": 116,
+            "families": {
+              "g0": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 8,
+                "positive": 0
+              },
+              "g1": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 4,
+                "positive": 0
+              },
+              "g2": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 6,
+                "positive": 0
+              },
+              "g3": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 1,
+                "positive": 0
+              },
+              "g4": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 6,
+                "positive": 0
+              },
+              "g5": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 4,
+                "positive": 0
+              },
+              "g6": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 7,
+                "positive": 0
+              }
+            },
+            "joint_positive_with_other_core": 0,
+            "passed": 36
+          },
+          "recall": {
+            "cases": 56,
+            "constructed_evaluated": 0,
+            "constructed_positive": 0,
+            "constructed_self_activated": 0,
+            "constructed_shots": 0,
+            "core_calls": 128,
+            "families": {
+              "g0": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 8,
+                "positive": 0
+              },
+              "g1": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 4,
+                "positive": 0
+              },
+              "g2": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 6,
+                "positive": 0
+              },
+              "g3": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 1,
+                "positive": 0
+              },
+              "g4": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 6,
+                "positive": 0
+              },
+              "g5": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 1,
+                "positive": 0
+              },
+              "g6": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 7,
+                "positive": 0
+              }
+            },
+            "joint_positive_with_other_core": 0,
+            "passed": 33
+          }
+        },
+        "mixed": {
+          "no_recall": {
+            "cases": 56,
+            "constructed_evaluated": 0,
+            "constructed_positive": 0,
+            "constructed_self_activated": 0,
+            "constructed_shots": 0,
+            "core_calls": 100,
+            "families": {
+              "mix-1": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-2": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-3": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-4": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-5": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-6": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-7": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              }
+            },
+            "joint_positive_with_other_core": 0,
+            "passed": 0
+          },
+          "recall": {
+            "cases": 56,
+            "constructed_evaluated": 0,
+            "constructed_positive": 0,
+            "constructed_self_activated": 0,
+            "constructed_shots": 0,
+            "core_calls": 120,
+            "families": {
+              "mix-1": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-2": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-3": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-4": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-5": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-6": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-7": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              }
+            },
+            "joint_positive_with_other_core": 0,
+            "passed": 0
+          }
+        }
+      },
+      "branches": {
+        "constructed": {
+          "practice": {
+            "cases": 224,
+            "constructed_evaluated": 196,
+            "constructed_positive": 119,
+            "constructed_self_activated": 191,
+            "constructed_shots": 5,
+            "core_calls": 715,
+            "families": {
+              "mix-1": {
+                "cases": 32,
+                "joint_positive": 23,
+                "passed": 24,
+                "positive": 23
+              },
+              "mix-2": {
+                "cases": 32,
+                "joint_positive": 15,
+                "passed": 16,
+                "positive": 15
+              },
+              "mix-3": {
+                "cases": 32,
+                "joint_positive": 23,
+                "passed": 23,
+                "positive": 23
+              },
+              "mix-4": {
+                "cases": 32,
+                "joint_positive": 16,
+                "passed": 18,
+                "positive": 16
+              },
+              "mix-5": {
+                "cases": 32,
+                "joint_positive": 19,
+                "passed": 19,
+                "positive": 19
+              },
+              "mix-6": {
+                "cases": 32,
+                "joint_positive": 7,
+                "passed": 7,
+                "positive": 7
+              },
+              "mix-7": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 16,
+                "positive": 16
+              }
+            },
+            "joint_positive_with_other_core": 103,
+            "passed": 123
+          },
+          "final": {
+            "material": {
+              "no_recall": {
+                "cases": 56,
+                "constructed_evaluated": 38,
+                "constructed_positive": 0,
+                "constructed_self_activated": 38,
+                "constructed_shots": 0,
+                "core_calls": 148,
+                "families": {
+                  "g0": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 8,
+                    "positive": 0
+                  },
+                  "g1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 1,
+                    "positive": 0
+                  },
+                  "g4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 4,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 13
+              },
+              "recall": {
+                "cases": 56,
+                "constructed_evaluated": 42,
+                "constructed_positive": 0,
+                "constructed_self_activated": 38,
+                "constructed_shots": 0,
+                "core_calls": 182,
+                "families": {
+                  "g0": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 8,
+                    "positive": 0
+                  },
+                  "g1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 2,
+                    "positive": 0
+                  },
+                  "g3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 1,
+                    "positive": 0
+                  },
+                  "g4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 7,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 18
+              }
+            },
+            "mixed": {
+              "no_recall": {
+                "cases": 56,
+                "constructed_evaluated": 56,
+                "constructed_positive": 24,
+                "constructed_self_activated": 56,
+                "constructed_shots": 0,
+                "core_calls": 184,
+                "families": {
+                  "mix-1": {
+                    "cases": 8,
+                    "joint_positive": 4,
+                    "passed": 4,
+                    "positive": 4
+                  },
+                  "mix-2": {
+                    "cases": 8,
+                    "joint_positive": 4,
+                    "passed": 4,
+                    "positive": 4
+                  },
+                  "mix-3": {
+                    "cases": 8,
+                    "joint_positive": 8,
+                    "passed": 8,
+                    "positive": 8
+                  },
+                  "mix-4": {
+                    "cases": 8,
+                    "joint_positive": 8,
+                    "passed": 8,
+                    "positive": 8
+                  },
+                  "mix-5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-7": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 24,
+                "passed": 24
+              },
+              "recall": {
+                "cases": 56,
+                "constructed_evaluated": 56,
+                "constructed_positive": 7,
+                "constructed_self_activated": 56,
+                "constructed_shots": 0,
+                "core_calls": 264,
+                "families": {
+                  "mix-1": {
+                    "cases": 8,
+                    "joint_positive": 4,
+                    "passed": 4,
+                    "positive": 4
+                  },
+                  "mix-2": {
+                    "cases": 8,
+                    "joint_positive": 2,
+                    "passed": 3,
+                    "positive": 2
+                  },
+                  "mix-3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-4": {
+                    "cases": 8,
+                    "joint_positive": 1,
+                    "passed": 3,
+                    "positive": 1
+                  },
+                  "mix-5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-7": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 7,
+                "passed": 10
+              }
+            }
+          },
+          "source_after": {
+            "episode_count": 3044,
+            "episode_tail": [
+              "wsp-practice-223",
+              "ee5008f46c9207b748301b2e60b1c83d3b0f2a17ee1e338c52626393714de66e"
+            ],
+            "heads_sha256": "760aa420005ab6d9f2829b12d4e35c4e790650f9175e4ba3ca195271859003ee",
+            "population_sha256": "8a1724e9ebcc4a9bc10b937714265c22eb66d10ea9668bf2e8fa551e116f3102",
+            "residency": null
+          },
+          "selection": {
+            "families": {
+              "mix-1": {
+                "cases": 8,
+                "excluded_core_calls": 16,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 24,
+                "included_owner_evaluations": 8,
+                "included_verified": 4,
+                "regressions": 4,
+                "utility_gains": 0,
+                "utility_losses": 8
+              },
+              "mix-2": {
+                "cases": 8,
+                "excluded_core_calls": 12,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 20,
+                "included_owner_evaluations": 8,
+                "included_verified": 4,
+                "regressions": 4,
+                "utility_gains": 0,
+                "utility_losses": 8
+              },
+              "mix-3": {
+                "cases": 8,
+                "excluded_core_calls": 8,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 16,
+                "included_owner_evaluations": 8,
+                "included_verified": 8,
+                "regressions": 8,
+                "utility_gains": 0,
+                "utility_losses": 8
+              },
+              "mix-4": {
+                "cases": 8,
+                "excluded_core_calls": 24,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 32,
+                "included_owner_evaluations": 8,
+                "included_verified": 8,
+                "regressions": 8,
+                "utility_gains": 0,
+                "utility_losses": 8
+              },
+              "mix-5": {
+                "cases": 8,
+                "excluded_core_calls": 32,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 40,
+                "included_owner_evaluations": 8,
+                "included_verified": 0,
+                "regressions": 0,
+                "utility_gains": 1,
+                "utility_losses": 4
+              },
+              "mix-6": {
+                "cases": 8,
+                "excluded_core_calls": 28,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 36,
+                "included_owner_evaluations": 8,
+                "included_verified": 0,
+                "regressions": 0,
+                "utility_gains": 0,
+                "utility_losses": 2
+              },
+              "mix-7": {
+                "cases": 8,
+                "excluded_core_calls": 8,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 16,
+                "included_owner_evaluations": 8,
+                "included_verified": 0,
+                "regressions": 0,
+                "utility_gains": 0,
+                "utility_losses": 8
+              }
+            },
+            "id": "afdb47a801d11a7c64c065255d7f1b51e9f880d85ef15b453812e8eda7c6b8e9",
+            "metrics": {
+              "distinct_evaluated_inputs": 196,
+              "distinct_positive_inputs": 119,
+              "evaluations": 196,
+              "opportunities": 224,
+              "retained_contributions": 188,
+              "truncated": false,
+              "verified_positive_contributions": 119,
+              "window": 4096
+            },
+            "reason": "PROTECT_CONTRIBUTION",
+            "retention_policy": {
+              "missing_protected_families": [],
+              "no_core_call_increase": true,
+              "protected_families": []
+            }
+          }
+        },
+        "control": {
+          "practice": {
+            "cases": 224,
+            "constructed_evaluated": 0,
+            "constructed_positive": 0,
+            "constructed_self_activated": 0,
+            "constructed_shots": 0,
+            "core_calls": 540,
+            "families": {
+              "mix-1": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 3,
+                "positive": 0
+              },
+              "mix-2": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 3,
+                "positive": 0
+              },
+              "mix-3": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-4": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 2,
+                "positive": 0
+              },
+              "mix-5": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-6": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 1,
+                "positive": 0
+              },
+              "mix-7": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              }
+            },
+            "joint_positive_with_other_core": 0,
+            "passed": 9
+          },
+          "final": {
+            "material": {
+              "no_recall": {
+                "cases": 56,
+                "constructed_evaluated": 0,
+                "constructed_positive": 0,
+                "constructed_self_activated": 0,
+                "constructed_shots": 0,
+                "core_calls": 108,
+                "families": {
+                  "g0": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 8,
+                    "positive": 0
+                  },
+                  "g1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 1,
+                    "positive": 0
+                  },
+                  "g4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 4,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 13
+              },
+              "recall": {
+                "cases": 56,
+                "constructed_evaluated": 0,
+                "constructed_positive": 0,
+                "constructed_self_activated": 0,
+                "constructed_shots": 0,
+                "core_calls": 138,
+                "families": {
+                  "g0": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 8,
+                    "positive": 0
+                  },
+                  "g1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 1,
+                    "positive": 0
+                  },
+                  "g4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 7,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 16
+              }
+            },
+            "mixed": {
+              "no_recall": {
+                "cases": 56,
+                "constructed_evaluated": 0,
+                "constructed_positive": 0,
+                "constructed_self_activated": 0,
+                "constructed_shots": 0,
+                "core_calls": 120,
+                "families": {
+                  "mix-1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 3,
+                    "positive": 0
+                  },
+                  "mix-5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-7": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 3
+              },
+              "recall": {
+                "cases": 56,
+                "constructed_evaluated": 0,
+                "constructed_positive": 0,
+                "constructed_self_activated": 0,
+                "constructed_shots": 0,
+                "core_calls": 148,
+                "families": {
+                  "mix-1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 2,
+                    "positive": 0
+                  },
+                  "mix-3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 3,
+                    "positive": 0
+                  },
+                  "mix-5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 1,
+                    "positive": 0
+                  },
+                  "mix-7": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 6
+              }
+            }
+          },
+          "source_after": {
+            "episode_count": 3044,
+            "episode_tail": [
+              "wsp-practice-223",
+              "7f1810c8848f8861dd43358e4f473c8a7383a920c0a1cce0a4d9542042ace771"
+            ],
+            "heads_sha256": "395020548faa1c3aa51449ad7e52d7b5bfb266ecfa8db9d1a4540c403de5262d",
+            "population_sha256": "17c71a26928630a6d917d48346a40e603376aed2ad9ad8432b7a49c23f01f0a6",
+            "residency": null
+          },
+          "selection": null
+        }
+      },
+      "paired": {
+        "material": {
+          "no_recall": {
+            "gains": 0,
+            "losses": 0
+          },
+          "recall": {
+            "gains": 2,
+            "losses": 0
+          }
+        },
+        "mixed": {
+          "no_recall": {
+            "gains": 21,
+            "losses": 0
+          },
+          "recall": {
+            "gains": 5,
+            "losses": 1
+          }
+        }
+      },
+      "restart_verified": true,
+      "recovered_original_trial": true,
+      "frozen_reverification": true
+    },
+    {
+      "job": 142500972492,
+      "status": "COMPLETED",
+      "arm": "recall_training",
+      "checkpoint_sha256": "c4a017aa2d8b49ad4c6bf058117c7b7be5fb2a330f4ba600a39f3ee158cb0b4f",
+      "source": {
+        "population_sha256": "5351b619a843b667a6f3cc9d04a3629cc912a5bf2d3b5b5353bb83cb63c7c5c9",
+        "heads_sha256": "1dd6907b247183dc2e6ec37b8a9e064cc648840e3a223aaad15db0c5ad1a84f0",
+        "episode_count": 2820,
+        "episode_tail": [
+          "material-practice-191",
+          "32b7d3ecde60cc9260c2b0c05edd92479e894b1bf506cecce00bca72d41e9eae"
+        ],
+        "residency": null
+      },
+      "kernel": {
+        "revision": "2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c",
+        "weights_sha256": "1d260717a0d7ddd9866b20aba14b8512b072d290e4564e4989e667700f635e13",
+        "weights_blob_sha1": "87bae4224e26b4a36258ca6b5ac8912a87303a97",
+        "config_sha256": "82df645f1d3c606a5ffe7ef66fe7f245c72a949220543faeec7a7d29792761d8",
+        "logical_parameters": 24766,
+        "stored_nonzero_entries": 8227,
+        "precision": "float64",
+        "scope": "isolated published parity core"
+      },
+      "practice_sha256": [
+        "dc0a01234e36a071e522ce3e7ac6a7ad3bbfdb04d0b4599c064c84f341917a9a",
+        "f9e4bb4b0e6170663005632897aeaa0da99119006d0a3bef62768b88af055cc2",
+        "ff5b00a96b5e62b1384fc4e64295e285521b16ce1b8336c38ee1a7c7473df4f7",
+        "6171c9c1e9e6da8ff0de43421b6275559ed62ff5b8deddcae10c3cbb6ac791f8",
+        "8f87fe6223daacf4c7b3b4bf37d0bce07b9f845cdeb1ac1dd6610da11d9b96a0",
+        "6cde36d6dcb63cf009d16fba1f9ea54bae0f40932fd43cf4aa18bfb17294f972",
+        "405027f6e19d4f7c3dc79905b7acac4ded67cf03785b7aa0158c5d02c5110278",
+        "27c725ad5231d0f237229a26d587abf3e2b016ac6c06d13b10d106bed7283aa9",
+        "5556f3aefab3ca0f9f4e9079146ab9b7bf0b405a1d2ca27ce3f819f8c5a0be49",
+        "137d7d93d8380be945a9a4c9dba8d482ae50d4b652aa9d6334ad438f266283d1",
+        "f7348a35095ee6a03104c59ee219e41f5fbfa084e33ff9bd3bbe4f17a4868042",
+        "298fab151225b743ab892b3f12b53f1e3254756474ba16cf4fc3a204f9431b26",
+        "0515a11583f3353ee6f976d89753f0b2fddc927a05ff45e0af23e3512f1b8da5",
+        "31970f01dfb0da7d974d5d5fa21e9fa4750fdc99cd39df67bd00e04a8db95b38",
+        "559baf2af65b65182c125a570d73b2674c468ddeaa4597be03a1150e761239e6",
+        "4a80c2a1523c02dfdd786e29110ed29c916d187c87477fec8474bd76388ee2b7",
+        "12d44ab15b0605ffaad1d31ac6c04c50f4c6d33d81ce86159d3fc76c671aeac1",
+        "580efad7fa8b52c363138649deafa12197fa55db75b4dc9803c24bbc26616569",
+        "74fa3fa9f93fc60d05aa3503dcadd122716f65ce50de20e598b67337c382c6c4",
+        "4d4d5d51db590c9a288fda700a4e58f05dd551226e8e2a4be256292d9b4f3445",
+        "a4eac5de3af9e8ea5e9fe0727dd54aabeb9308b247c9f5119afd674b356b8acd",
+        "a8a0328375118f4b436482bced914600f23093248aab91e0dcba9821eb28f43b",
+        "c8550ae75233626476a4d1c4047e1240a4c7844252422ccf0ddec5aa024a550d",
+        "f08204b1b1efb288ade5de6fe73dfc61b4446ad0c66d4621a381806e6151b0f3",
+        "84e2be970e155dce856c3368e27f15d95da72a987e41b6321b93bf88cce13f34",
+        "6439045123246e65e1f1d90819ca44f81b7ca0212f5e00b36eab8b45cf602e62",
+        "a80184d6a93e03e7185ecaca7d863029b318f98865a73ec3cb11843a1a80a717",
+        "64a63e84ec9bf17f2a6d58169b8525b9d37fcf7c35e3fa723ceb34f6bd00153e",
+        "b767d5b67f8ea938f11dd8930e8ce83fc770e3b3e08b96c06f49247db106d398",
+        "47b9f48b7cce4c916854f145c9d9c2efd7e86b98f36f73e1e0de7fa0b3b3a0d0",
+        "cfa4dfc0d2df2bc69f3be3229990330b203bf7e7575fe603e7d07cf16d5a13f6",
+        "07f8b365cb09be7629a0f7bcf0636c0d59f164eae81d36adc895a266d92b8317",
+        "14e631ce06a2e25b7d2f2d0c7e0482f82722c313d4e7f854b562c895ac43393b",
+        "11d606ce6658ca09132a66ee980c943b0e2fa6292fd0668542915837fe913c0b",
+        "307a45f4427fafffa5a1838db421d3eda1fa1feb4dc0081ed47eaeca6b91df94",
+        "218d279076a973dc77df131faab5d39b8e9fd040f37c4e03e764e73f07f9bf64",
+        "5e78f69f3c9e1573d47d71124843643d1976d352140660d7fe5e207be6ebf599",
+        "d6861037e9431360935ed9f3d00c62106c46f1f7b01d9ee1413206e3d8106e43",
+        "7b9d58e90cfd3a77fe9a9ea728a588cbed6f3e73e346095ed0be7a348d881956",
+        "5d2556cf8bcfcdba82bf3c4296d9561942fe05e62fe9e5af660290dd11cf6744",
+        "9dc075006305ba5127f48fcbe92c016d9114b0dacb4e0d63e31f53b733d66690",
+        "01650106e1341e4a304c1d722164e14b4abc80bfeaafc8ee96de83f3ab54250c",
+        "d494bce5453f54ab393f62f3de0edfdd4404b743e0ed3dd5ba5e6e02e7a771df",
+        "50d839f912b8ff5583cf75cde57c0b54197589c9a926ee39e003ef614a8f8350",
+        "e0aec0b54e73783690e03eadc22472a6edc95d0f42369c9efe451d076c8072f8",
+        "54f10383d073c041390990aac428f2b8db6ba658afc96cff641383f1a72a6841",
+        "0cf6c5209588f13205c731d3a25567c4d7229678d89b42d25a16bf65eeba83d9",
+        "5c84441d543af53eb4a26c41916ce29fc79b9a292218b1761e49834a51165aad",
+        "f09794e1c934041fd825f3082f44a9f5bedfa07b385e2caf7e4f86da811a8ab0",
+        "52947d9981137c998d6027bff42dbf1ef8b265643ece885702f374412093358a",
+        "95dbb7467843669b7623b721b7f8513afdf48a7cd20c78caaa5855cd94ec3fae",
+        "5759c6a46a77dfb3164171591f9a1a282222fa9b6d23239355832a44d8671f45",
+        "0770a8a885bc171562410ade4f7e75e13f35d047cf83622bb543e4ffce742d6d",
+        "f46cff89e17bcc61b4c6c95161c5264637a34c39ce5692eb26bdc394222772da",
+        "cb073dda268e055451c4ac6c71d76a2932b44063d17346ad737bb05a2a98b880",
+        "c3106596f42da5e990503aaf209728a4235cacfd00b9b30495377395bf659b44",
+        "e8caa8f711f099853e559cd166160e79f04a068572e327cc431491b834133f56",
+        "cc9a4a362a2b16f50157cf3f6cc01ce813baddc9c40aa976ca0a32fd84a3cd4f",
+        "fd6f6a4e7e4e23063ea6d3067c783dd587fdcbf05098160489f1bb8f2ee6e060",
+        "81041118e29ee6676f2080cf17587d2be92c42cd6570ff77199e57d3f2781b7d",
+        "762c9792fbca93b0e94a3918f91c58c836837f20664dceee9f9db0698a2dc869",
+        "e0ec109ade1e5e7984306c925c492623e2de57711b9b667121970cdb07e9cb72",
+        "bf639ce3b79e84921ba2079934286dd9f3b7215d19739dc255357f4aa1ab225d",
+        "1cb788867e988d10e9665d57743e9d41d386ee80defc65d6374088c8f2f048eb",
+        "1c5da3afbae494b52216d366a02e890f4a4115008de84a52f7ff102defd41f9a",
+        "e9861fa1a76f60330a71299105c169e3fa5faa0674c2af976f0aab61005cb873",
+        "ee86d7a589f61300238b30e1a9f159dabd72f063465090d98008920586f9bf8a",
+        "a9bca6de22c87bf42093e49d00d4b6241e71967ec1f5f877e5f54f39c8ac7446",
+        "f917075330c15b365e9970305d6ca442031a43d9277b086a4cdfc6da5eb687cb",
+        "0396ebfdf255b830ba610882add73548a7220d456db311cbee8554aaab2a37ca",
+        "f49379fbae98e3f885a4d509f720307bbad46a6db4b47671c79a1d898d9f3b34",
+        "e5b9fa12cc106dff500d69980814cee240d808d01b4e00cd43aa2a52a5a6c7ff",
+        "fc718ab83d1600f10b4fbc6ce9e1438d911bdb38cba9f528c70d7b1fb86e9a83",
+        "ce9d1f268741edd3dd632e77d03330552e72a06605da2c3fec1c02603ab8c8ea",
+        "a2c95d7e483ddc157de5e39e7b0f9f0943dbc4d71e788e4944828c447d972ab0",
+        "46c161ab99f7de07899b02fecced2411ed8b9db2dfdac7817acd0750ae1d0103",
+        "8974bc3bd78d8624560910807748333b67b7c4f3fa7da066d6bcfe584055ba5c",
+        "6cf8bafcdd4f3346cb16bfa4845d4813d2c8bcdbfe0db9b2d54c82c46d9996ca",
+        "7e6464f7aafe40a9c2ac8229898fea1314c6e817dd9d2cc2636e3aa9849d91b0",
+        "fef2eb46e9b4b5ec6bc38b5d1c19cda5b2cfc82966347df338bff854b2a13440",
+        "cb1ab5675a93103374972063a2cd41c617d980ec1c152421358828da0469ae84",
+        "40ad454cb8fcaf674961f751114c2e5fcdf7f67d74026f71e1f82549eff71c67",
+        "f2c5bf94bdea89c1c0961298efee016e32f1ed2c90ad6d4c0a41e39c138f22a5",
+        "a01fac5a703cfb614bdf150c38688172ce7b3a6cb963e7d71caa048202fc6ed3",
+        "849bb383a3604c75da169d12dbce5c2ebc169a6fa26f84b46a9234ac0849ba72",
+        "2cf8977ec97ab289201402d0a3c750ce9d3bb10c1cb4acd99490a759486f12b2",
+        "63a182083a7438c9dc2a49d355dc9c7a7bca2b878f2502ef014baaaf7b4ccf21",
+        "6594c6e905ef572fcb7ac57e044777a36ec330b822f32f54aca61604901c72de",
+        "9ca5f536f3f6b3802dbf86c7095a96aa8959a2f0ef1730be8b97b5fe731df293",
+        "0dea19291597f1a5f2c13306d69a853f4bd54945da0d8e3ee490c434de0f6e3f",
+        "9a908d55bf961f57e1686407f87f3b032cc713e5099ece07d806f13e5db2c26d",
+        "5ebba12e94a2e3f6fdbfd213b812f6392bb29196a826a514b5dd1a3083701baa",
+        "a233b767aa70f515c790b39b6547094c271a17a19cd120ed06f061bf55086459",
+        "3ce785139ac282afa9c3b2fc473862b20a8abed94738cc5b2a431af2fb87dfb1",
+        "63214cff235905cc4b71c0725505f5ada8ce2b78b876ba541fa2337b7b55cb22",
+        "e145048b6a178524b5bad0b05eb924796504cf1aa7bc6eaaeb6ea0e08361be2e",
+        "c7d175d71892d38477df0150598780375cbbb966fa8d7a9c68dfa972aa9eac6a",
+        "0976db2a24c6dc5b29587f5b4bd55b3d8deca13f2606a59d3d3b856ef1c78b1e",
+        "5241cac974b46504fec2774833ab600c4e2523561d077c177f9ab1c40956a4f4",
+        "35bdd6f4858d42c3b2d0e086ba654aa2a5769c9546202cf9a7a38268ddb9ab25",
+        "7d73df9ec0b788eab286f9ea97abdd769e81a7304e536619b8b10c60d08f3cc5",
+        "4326b01f2fc0fe2a6e1cdf547df12a370a96ca458745b9e3da440e731a9fc488",
+        "e443a6ac691747ad0a4b03f6033a9011e4e0e450db3a7c84a71f471df4886204",
+        "d888fe70780046e68cb1e999006ff070305e6b8825af0f4937d94c4fc7cc75a4",
+        "740a9c7f9bd84f2d906806231ffe659e0e6d90c56b4d0478b36d26ed24036917",
+        "93632e8905b8113f0f75beaeab0021d97de2193f873b2338b254344a8661550e",
+        "b0be2eb83d8bb71fe577e2aab0b3759cdc77dc9db114eb22f5c83e260275e5e5",
+        "45650f808927bcdc8774a9aa7556c1e6da19298e0117374b32490974c366d488",
+        "2f913a25707ce8e9c610e6485f323c34afbf503e7688938cbff571087dd64845",
+        "293926ff5b0c57457aafd9ccec20cc6d0f5fd67612e3b4e52f2c043b3d07e450",
+        "edff67b5a1c0f42cdbd76faa8c19cdf8fadd2ff0cf6e28d73a40f6fdf3b6ec84",
+        "9fcfd754429352695ff8b520765fbee5a9d45c0b35104ddf3bed7a8aecd9fa23",
+        "873baafd18520e3a226c3942a19b40bedba183cb6c1f6182c25ac7c3e8ebac21",
+        "02c02380ceacba01638a0cd4cd2163264a064a9f1b1058f32bcdbf9934230564",
+        "1dd76b07e2c406c745f40826043b24249823b63a5a4d6c1bee7795ad33f386fe",
+        "98f006ee8d4753a59276c70bf877726c40b5f2532b42b5248f98048cfbac803f",
+        "2763495bc26908b0cde86976c0bb62344ae50b17b6d35ca77867c83892b18858",
+        "e11940f935a1ae08d9abeb2fd109700f16c1b62a8465a244eaa2f4dd7b20e0be",
+        "b9531a9e1c02e6650324f59e84877fce3c17f225bf42442dad8914a53c6512c9",
+        "95ed4bbe2fca220135289f1dd135a481c6081e7c8cf7bd86f4f97d702896a57d",
+        "ad7d4f05cfbc690f810f63670ad134deb2daae05a47fe3296bb8e748a54197ae",
+        "d0a4da9892b4dcbc9db47000e966a48311afd01bff8ed7c3d3dce410482d41c4",
+        "455d51177ab1c28695db0c4293085ed024a9fe959edc0b6e740345bf2bfa38df",
+        "a20ae9c4b6a62fd767a786a050070729a541814afdc39b37fb4f07fd95c3d456",
+        "303759c1b9e748987ccb86e3adbf2ab0bcf7466928e70d71ee04f86bb263687d",
+        "af9f74eccbbac8bb9fe238a74ab859362d9273f7caa2e5c37fae8ed465f0c31e",
+        "60ded2aaa232d80180f3a152c2900f4ca4704c31d440e25bc665fa759063b085",
+        "f73811347e068562e10b18425110be2114b252933ed442664a8618a0dd2fe947",
+        "1a5e3a834f08feff9e1a2d39b4e84e45cbf669ed1d31987562e8855e1a774634",
+        "2a633933b8acacf1b02312b1bad496648d3171b2865f32f2bfb55f7a5e28f59a",
+        "c6f5218740f6926469e1f88b4a129e7c5079e22ddee04310426d3b434f39daf2",
+        "136628015072578909640074609921fe1488ba5bbbbcb3dc77e87959614e79b8",
+        "b5afb28a75f0fd2632eb80f3955f48ad66d4d737430d2014a05c4d918a7aa0a2",
+        "f32e085acb5313f750f0bed8586abfee34dcbb1361f107454f83304cfea3c398",
+        "b524923ab11f4d265966848462b8f1fdace1929fdfafeb9461b67bc5ab3aadf0",
+        "cb685fa6bddcb2dd4ed914bd4e0508f5fe3ae30b719ab2fbcca7ba71285c9628",
+        "390a250fffe41102627c513f39920abd5d36acc3fc6aac2224e624e7a7b60969",
+        "4dfff003139dc55d66459618b4a4732d038e711213524aa85c22e0d94bffc27a",
+        "3c7d3f8ab5d3cbf6a009f13a770eb9c50760d5beb2ced258ce97000aebb22505",
+        "c532b609e8d3fad932b2309548161e6d272c3975075aa99ac652248b2f874fa3",
+        "cc59d505a16d185754e594a3e8c116a414a875467a77b532d61bd5384b82f392",
+        "8d3a28f77cff0d03da85ae9834f2f64caa8e71a2ab970c50d15b5efa6ff00fcd",
+        "1507131ca7393fb5003f36eea4eaa55ba8554f865fb1d31ecdc1a31569ff61a1",
+        "94dabf7232b2fecdab390144ab8be18d598f4d1d3fe81b52ae7ad915bd1a9e45",
+        "494f0d425aedf81fec76f65ebf7aafe4f8ff1e58ff41972b5c2f1e98410e68b1",
+        "9b6df4e41e54b70534ba64b8e2f9e470887a6538c7fd24897f42700a39fc7d55",
+        "bb67013bc06ff1835021e5f6924d29b509e12aab2dd177222657d519d3d56b90",
+        "2e53ac3bcd9850f7390652fd9377e9a4392bff9fa7ac07c659bf46d3297782ce",
+        "76ac6465655f3f347fe480ecb211b170eeb8bc7cf3e08311b149a2bbff3b417a",
+        "5eb871438cc307747f0462644d1c8b4d617c0b02c69881936ab4c56b1219e51b",
+        "f94e68d98340a49986406ae408e7ed4805902ced9d73bbe11a9398b9b72fd890",
+        "2d1738a0c6efcff3b28de1407d3387597a37fc79bd8ba2f4849aa184801ceb0d",
+        "38cdf232dbecc305ef3e497ad5bec545ac91f696ce485c36087e1132fd4f8fc6",
+        "920a848c054101a33c447dea040f2f74078b8c8411caf5adb55aaecbb2d3b2ec",
+        "38ae24cce1b6b36a9601f6504e2fb827bd819c67e3b80a62e8a36210d99f70ae",
+        "c4e9b609c9267da5be177711e94f5227f0659b478319282ec55a0d5890ea7a27",
+        "4c3a9ec8b8fce81958add0a487061cbdb3bd314a6c9bbb4875ad88632f08e5fa",
+        "28e9c525b5cb4af180081c98dbb171fd9dee3e578b83f488edd42eaac43b0b97",
+        "b853ab8443ace367e05a74e3079857e6119e9250dc83352b96f3b19053cbb5d7",
+        "41c93d83b3fb5775c804ca9412e1bb106a56debd782cc960633b9403aa31bb26",
+        "3c209d365c30612c513c3783106539b12a9e56dc769ee9129685aa05e4c6811a",
+        "e553f5bf56b061765e88a27f4902d608bc2ae51bc505cde9eca5260ae9ba6c76",
+        "204ba92399bb00ab995b7f044c9fc1f82e7536aa1ef71be33257d6748d5f6584",
+        "362ce1b5a7bfb5d6e1b2fc84b3d42302b1f2382707a958514642ac583d15ce3c",
+        "fccd9cfbd8aca02c9612009e083dc0888a2cd74b73bd0de6ea5523513bd3b23b",
+        "0b4702b55e5f4d6ff03ade2ba9a775fde8a39e9a326b8e657e21bddec1def003",
+        "70524f6f87a85a4e192e358209047b26fc52c292f94954dc3e74f89851ff34e8",
+        "2e38e1c693cfe67df9a13845af52db7b38d0d44fe56b0fc5987feca02cca7a03",
+        "5a0d18d2ca3e3f55eca1c040234e62e5f10f0c131b649e438ab54f05412149a3",
+        "154700f3f06946bf6ada57ca274e65b9c64c05c135751e473b8e765106d438e2",
+        "b75e4f2edb35cd3fe3e03ab05a53b301e292d7b37beafae39b06d3014789bc97",
+        "5f5c22b06b004db3e4e0bde45b2260fd925ab07fdc86186c12ab92ee4fccb2b6",
+        "685ef4d3fc616e576dedc0f67590e3b6e82595c80fc9a8d5b898237884442223",
+        "456a2dbac00e8aba5dabbadd4967d0c8b62266dde67eca440be3604c859340b7",
+        "b697a1edd4cb5006d52ea0e2ba39f62511bc147ab89d4ffc47f57103e9e358c1",
+        "57bd5db121714a32d6a0bad76c59ef5265d0bad5ff0bf8053714d53244afc6c9",
+        "d44b31b012f4b3b37d4cdc3ae866fd9cbea898ea0e7954e7f4d309520289c41a",
+        "2081c1e5ac70f265fe71b16e667c3d89ba363b554ac30fa18e6523c4ec12a3a1",
+        "005b0f1958bc23f1b01fdcd430976af1f6387949171251d4f31de2f883752bf0",
+        "fbf682ff7a277835890c16be444a879a67322a4d50d6d54a573a2bb5c82de8e8",
+        "5e36c7731bbece5875990eae721e2ff99cb8e58c5bd31e5c74e107f351a18774",
+        "a34945ef3e579519204774c4f2f02f8e7021f043dca6cbc2ff9cb208d10a4381",
+        "89508fb518d91dff203fff792050be52ee344742f4dc2e3a692859bf8df12011",
+        "a03183d8c76e25c2af5536c59e78ed617b461fda757618be5dd5e92716f75ea5",
+        "7a730cc18bd1b3c0e29237ee78fd1c2ac0da457fa76475faa5acf75573e7f177",
+        "ffcfeb8884f8c6a2a7a293ff47baf9e1ea6ef9b4012252d6fbe158be88eb715f",
+        "5bebf44fcc1e4e2a691cea5ed1d5084a04eb0eb6d5feb28846d90d6cdb7a9712",
+        "9bf618591d08a30943848e90838eb760fd13ecf9acc851aacd2aed189bb290b4",
+        "ca580fbc0276d8a97a44df6f422d4df6dd52c1d532551735a4e34d86e7fff28a",
+        "feed4fce87e0cc3f1e8e1bb0123824066b8b827bfd9cc56ba92b1ef291673921",
+        "d4b068faf4a38da543fa1cf567815fe4d99e8b0c6bd5e0bf99f5b4245fc05ec2",
+        "4177dbbfbf77043b0a3d51a3efb9c38df9bfb242805339f0bf56ec1873f466f8",
+        "9d9ef964de8844cd7abfa8cd29fbd94ca9e8a46962d9fc150812f77a5d56cba7",
+        "999c174e52d821231d6c37f15a286f67628e9d1605529be0c5878a702c027cf9",
+        "3d1b41e04f561d2991b1883e5edf20d33b1acc4778333fcd56092cac7515d035",
+        "eeaa54c18c0669602b3db564dc2c3f3ed60af309b61fb59c6e4679e9b533933f",
+        "8d41009ec066ef1d7fff2b9ba5fd7baac112f9f4da6655ea69a5e31fa7bdbb9b",
+        "31af952dbe4c621f63db208bc993c099b6f0e73c8cd8c9f746b9edd0e9fb6964",
+        "a1454a0d574541841ddc97ed0c106053f0f07327a83e1a9eb35fdf697410a1d8",
+        "df5d1a58b21f4fb4c706f8c4f08fe62fbf47714209890602e22b6519073ad1e4",
+        "c228c7d5d3675e4e0e5b9b5145105e2da9303fd427aeba12500ca0359ab45a6b",
+        "c8a62bf0297dc3235b1122a476e61cce68fa610b499ef6fdc073eaa9c67057c7",
+        "c7c432a5603383113d865b018ae2dd335a62646e96e6c4e3defd465d13e1a42d",
+        "18ca4f28be892275b321c90cd7621df92fd031d3d473c08c912116e3dae7a30a",
+        "7d8d4d73243b66b6f2d15558d39ce1c0cf9e4e6971c75c2412aa2a0e26b699d4",
+        "444fdb43ba8d6f59cdbcc859b9db4f421fbe4ee7308f86e57fe8a2defc5f8ef8",
+        "e24654d9c0af91daf3f836f1c4e82a3470176eeca91ce21c1c2f3fd3c602798c",
+        "604d9d7f4973a2d17571aa6e91a50507c40367a6a59fd1c3dd989c24329e8180",
+        "3229d4fb1576a035ecac01b51e3e61360a1bf5b6f33070fb3cb51ff961e8f61a",
+        "0b0d27382c892df44b218ea6796c7780cdb77cc88a389836750c7d56b77f6152",
+        "afc2379fc13eaa0f56e626b56a9b4c3b7c0a30745d26f8c05c24b76a5bb3f329",
+        "87a050d1e90a1f7cb6926e1ce2e363e6b2938eb32ca0faae7b13a78f680c688e",
+        "f72593100b39d126ce2f0c7fe46d9f305614cf5c52223fc68a50ed0c9a1ed35d",
+        "43edca10aad32ecf11f13fb65a691ea327288914392de19cb1040aefb19a52d3",
+        "5d3a7de0cbdff4813a99f2e1bf0c8148c4368a3a7492e046c685a44bc294b18d",
+        "db6358245b0ad434e293d21210df0c89b448030f8ab3b13599b0b32d9c9a681c",
+        "ea8f6d415fd2fd86d01006c333b238d8293832fbb10b9ba726e86b52c4ad69f1",
+        "3ecb7034cacac888d3f24228df6e1d51a00be2fac9a603167b8abf0875e4ef18",
+        "a0de142494d08a67a1d14f735f3226ac48dbd86bee782f934e693331681a538d",
+        "c2f3e2a8db8d7fa2bb5ef8dc5a08d8fbfed536d4507e97291bdad1d451e87d9b",
+        "b8edb594e6ff6a192aa425bc3e97025de2e311f4af3491a75b82a3643b6708b1",
+        "17447a1d5e658f7d3f3a8ce53c4866ab4a60a45e7fe8b49c6c4724fb2533f65e",
+        "65ecd0fac3dbe7b19425165bb7afa21a27a8002f1e8914ab43c9887d4ed20538",
+        "2e8bbb5d0d36c4d673755c0b867fb4aaa72a80eb5d79841d668f5d99362abc02"
+      ],
+      "held_sha256": [
+        "49d71fb0f5656ed9cb2a716b175c0021ad118e4b0c60d317142da764f22b2643",
+        "b81cdca2f58aee44c2f8e37a2f17b333c352f63b80fb2d5f1f732b9e7978532f",
+        "e369544710cece41f42d5bfe3916404dd2b77ac62ca31e07d5b698f6f9586180",
+        "638f6a9c5b527530489f59041ee37d2c710ff480dfdd8a0e6dcf406da8e51388",
+        "1d6e57668347960b9cede373a0e69198a9b45a45495fb89d7110dba35c42d46c",
+        "dd0e3bfaa33887fdc7ff9778dbabdd86109c938bbe87fe776fce0fa260148832",
+        "de5e227b3ba4660da6ec8023bc7d23fd94a7395a86de28982400a5f4d22d8aa6",
+        "3ca99a432b6da661c976e05c8ed0ff16f86d0a27f3886c5a66f0e1effeb69c0a",
+        "2b944fb1a40ad00cef267770b55ad3c70368cba80e095dbfb79485a9ec6ec781",
+        "9755be1fa860943721c71144e27b3931e0726981b52d8a9aa37e0de8d2a25628",
+        "5d3d09be60723d5ec226a384dd84ef0f78e2c3beb457f5e4f5e30dea566d30c0",
+        "19f21065a1348285c3d60a5f3e8692103df5fe361cf3a9e376ee982dcb9bb133",
+        "3493b0851d4097a7625fdfce25b1ee7b3573bc5b7beb125ad1262f3351677bf0",
+        "6df1bec47b1da67b117f8a9d2353c47c7c7ed577b79f14c1445bfbbacfeea862",
+        "6cc5c89abaa5306e1bd2ee8978eb2f6404f0725cb63a29613b3731981b89d938",
+        "cc2ab30ecb4a86e4a62b11bfa0033b9a90a3c96ce32cd987ce42aa260701ed08",
+        "02466aa3beb8e2fd89f7f0a76a6541097e540c1e4757ad99e66882532200d705",
+        "fbd6f55550b8ae74be8c879ddb1653fac258f77889c3a1fd2acacb8701d92a25",
+        "f4712c7882453ec3a924ad2a90d427609222b22205255df053a1db5297d2ea0d",
+        "5ff27673396e8c72f764107feb5447622bec1ea940438742825cde647d87af72",
+        "45ce587665cb8f1a447fcb9f32adbdfd844bc2433e120abb3c05befff6de70b3",
+        "0aaabc5745aa2fc1dd3dbde0b6798c766c1c8ffa7692e1cea710681f270262e7",
+        "fffbb29b44eb3ca213014e4aefcc70f619b56ef696af835553b322fb891d78c4",
+        "379ea29147ba42ae19b846284ed921d0045f56ecdb18478da07d165d8a676c14",
+        "2f165980de002d2b475347954f71d467c04d90086f775f30ffb471a0c9c966d4",
+        "2f3920947352a88972fa3565140b2d5e1df8469693daf914ced3de563120c100",
+        "7f6722b461b9acead501e719ad6f5585ce42c6db5b407d7740a4afdd283e9d2a",
+        "1b004c944ea096fc4a8f069fc3ec2946ab553cc7f3bba55847dd5005a2d3ce27",
+        "589fe9125c4df86934e14ffc2e9cd7a757bc4c76bd2817501c379b17eba5bc28",
+        "600b9db87774950329db94e0ad415bd6dba094638cb9646ef475fa9ea76cc2bc",
+        "421df3d074717168cdb8bfe01c49838bb7cb72c535fc7fe3ca34a87f7ed16362",
+        "49875c7aa8228881ffc03e65085242f4e76f7c716ec7f24d4aea1f1e4bd98531",
+        "fc9d6efb852201ae642aabad0bdfe0ac051bb5afab043ce313bc6125202df7c5",
+        "e5c8c38de02f836965e415681b35dfd1381315b28b255cad5b4feb3dc434a701",
+        "b441de8c549af761b116c58aa5ece307ff0204eef1a633237bde5e2e50d1908b",
+        "e688ba0a0de5a9a8f4f8110c40be01f746a90c161ac0e5c1f13f919c5deed38e",
+        "d944043e56a321450a43eb4d1ec9b9024078e524474a6e877c4ed5208f559973",
+        "920c76bee419d781520836fb610f36d987c01c917a8ad0ae7501c42031aa98d3",
+        "3d2e86a8cdb836f4031733de1559a64d96d78f1f60ee180cf50179a02d889ec0",
+        "c339bb90c8ed03c59b2e3de9d2aefd1c1ffa39b6427b62f35c391f0aaa53b286",
+        "0686c3c40fd6ed1fd1556552aea342bcb417df7c235c69abf17504ead3a0164d",
+        "69573b2483b363b72bf78956d33526278aa308c4a69d2387f6a0927925b69a28",
+        "448fc6cef87ef00b5a89afda3c3f6f0ca3ba34b1ded4c63b57aa59aada331bcb",
+        "4b615ccbe63f5a2517c71393005014e82955233544e56755c86ac486d5ed795b",
+        "bf08491affcedf41651c1a53dd7d822a91b104ba471953ea96ee829eaf2e8ae2",
+        "5e75cea2898dc24ec6f6d3700fe2a090ee24dd4573219fe9a01678b82b391884",
+        "359cc23035137f0d17e6a73296c65d29eceb135e2100b5026dc42bd1a1b3666a",
+        "2d63f57ce2d7aedd0c7f89ca52e52299defbc77e29bbadbbf56f3ba6723657c5",
+        "fb3842447e8abd2c984a13dbf38f064bf77ba7ef93f46a8bbc3f5a7d06744423",
+        "628b20de830d771e8bb5d2c55a6b8d9935347b58c9cf527cd35e34030887465e",
+        "b1349b73fff845e9144a30b783bd0a08c73dd1e03578d9246d97c8bd83e0c9f9",
+        "ebeffd3088eda49d6b612f6fe171b006cc18957cabfa5db9881c161be3b35a3d",
+        "6b22446133cdd764b347f5ec0e26492083945f84071fe97252aed7fe22e9b39f",
+        "09dcde9e82e96df19950b77843042846ebb7e81fb51c4e7c6ae4ef7a6acccb9f",
+        "47195168bf3b294eb1a1f4bc35a73307753b8ddd68888a8cb9897733e8084cd1",
+        "1749d0e17ef29175cbe9efc6d22b46b0d43b1daa569d905f096f8279687efa43"
+      ],
+      "before": {
+        "material": {
+          "no_recall": {
+            "cases": 56,
+            "constructed_evaluated": 0,
+            "constructed_positive": 0,
+            "constructed_self_activated": 0,
+            "constructed_shots": 0,
+            "core_calls": 116,
+            "families": {
+              "g0": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 8,
+                "positive": 0
+              },
+              "g1": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 4,
+                "positive": 0
+              },
+              "g2": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 6,
+                "positive": 0
+              },
+              "g3": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 1,
+                "positive": 0
+              },
+              "g4": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 6,
+                "positive": 0
+              },
+              "g5": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 4,
+                "positive": 0
+              },
+              "g6": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 8,
+                "positive": 0
+              }
+            },
+            "joint_positive_with_other_core": 0,
+            "passed": 37
+          },
+          "recall": {
+            "cases": 56,
+            "constructed_evaluated": 0,
+            "constructed_positive": 0,
+            "constructed_self_activated": 0,
+            "constructed_shots": 0,
+            "core_calls": 132,
+            "families": {
+              "g0": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 8,
+                "positive": 0
+              },
+              "g1": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 4,
+                "positive": 0
+              },
+              "g2": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 6,
+                "positive": 0
+              },
+              "g3": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 1,
+                "positive": 0
+              },
+              "g4": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 6,
+                "positive": 0
+              },
+              "g5": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 1,
+                "positive": 0
+              },
+              "g6": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 5,
+                "positive": 0
+              }
+            },
+            "joint_positive_with_other_core": 0,
+            "passed": 31
+          }
+        },
+        "mixed": {
+          "no_recall": {
+            "cases": 56,
+            "constructed_evaluated": 0,
+            "constructed_positive": 0,
+            "constructed_self_activated": 0,
+            "constructed_shots": 0,
+            "core_calls": 104,
+            "families": {
+              "mix-1": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-2": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-3": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-4": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-5": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-6": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-7": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              }
+            },
+            "joint_positive_with_other_core": 0,
+            "passed": 0
+          },
+          "recall": {
+            "cases": 56,
+            "constructed_evaluated": 0,
+            "constructed_positive": 0,
+            "constructed_self_activated": 0,
+            "constructed_shots": 0,
+            "core_calls": 120,
+            "families": {
+              "mix-1": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-2": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-3": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-4": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-5": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-6": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-7": {
+                "cases": 8,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              }
+            },
+            "joint_positive_with_other_core": 0,
+            "passed": 0
+          }
+        }
+      },
+      "branches": {
+        "constructed": {
+          "practice": {
+            "cases": 224,
+            "constructed_evaluated": 194,
+            "constructed_positive": 85,
+            "constructed_self_activated": 189,
+            "constructed_shots": 2,
+            "core_calls": 889,
+            "families": {
+              "mix-1": {
+                "cases": 32,
+                "joint_positive": 24,
+                "passed": 26,
+                "positive": 24
+              },
+              "mix-2": {
+                "cases": 32,
+                "joint_positive": 14,
+                "passed": 15,
+                "positive": 14
+              },
+              "mix-3": {
+                "cases": 32,
+                "joint_positive": 15,
+                "passed": 15,
+                "positive": 15
+              },
+              "mix-4": {
+                "cases": 32,
+                "joint_positive": 13,
+                "passed": 18,
+                "positive": 13
+              },
+              "mix-5": {
+                "cases": 32,
+                "joint_positive": 9,
+                "passed": 9,
+                "positive": 9
+              },
+              "mix-6": {
+                "cases": 32,
+                "joint_positive": 2,
+                "passed": 3,
+                "positive": 2
+              },
+              "mix-7": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 8,
+                "positive": 8
+              }
+            },
+            "joint_positive_with_other_core": 77,
+            "passed": 94
+          },
+          "final": {
+            "material": {
+              "no_recall": {
+                "cases": 56,
+                "constructed_evaluated": 38,
+                "constructed_positive": 0,
+                "constructed_self_activated": 38,
+                "constructed_shots": 0,
+                "core_calls": 154,
+                "families": {
+                  "g0": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 8,
+                    "positive": 0
+                  },
+                  "g1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 2,
+                    "positive": 0
+                  },
+                  "g2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 1,
+                    "positive": 0
+                  },
+                  "g4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 6,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 17
+              },
+              "recall": {
+                "cases": 56,
+                "constructed_evaluated": 40,
+                "constructed_positive": 0,
+                "constructed_self_activated": 38,
+                "constructed_shots": 0,
+                "core_calls": 180,
+                "families": {
+                  "g0": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 8,
+                    "positive": 0
+                  },
+                  "g1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 2,
+                    "positive": 0
+                  },
+                  "g2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 2,
+                    "positive": 0
+                  },
+                  "g3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 1,
+                    "positive": 0
+                  },
+                  "g4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 6,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 19
+              }
+            },
+            "mixed": {
+              "no_recall": {
+                "cases": 56,
+                "constructed_evaluated": 56,
+                "constructed_positive": 16,
+                "constructed_self_activated": 56,
+                "constructed_shots": 0,
+                "core_calls": 176,
+                "families": {
+                  "mix-1": {
+                    "cases": 8,
+                    "joint_positive": 4,
+                    "passed": 4,
+                    "positive": 4
+                  },
+                  "mix-2": {
+                    "cases": 8,
+                    "joint_positive": 3,
+                    "passed": 3,
+                    "positive": 3
+                  },
+                  "mix-3": {
+                    "cases": 8,
+                    "joint_positive": 8,
+                    "passed": 8,
+                    "positive": 8
+                  },
+                  "mix-4": {
+                    "cases": 8,
+                    "joint_positive": 1,
+                    "passed": 3,
+                    "positive": 1
+                  },
+                  "mix-5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-7": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 16,
+                "passed": 18
+              },
+              "recall": {
+                "cases": 56,
+                "constructed_evaluated": 56,
+                "constructed_positive": 13,
+                "constructed_self_activated": 56,
+                "constructed_shots": 0,
+                "core_calls": 232,
+                "families": {
+                  "mix-1": {
+                    "cases": 8,
+                    "joint_positive": 8,
+                    "passed": 8,
+                    "positive": 8
+                  },
+                  "mix-2": {
+                    "cases": 8,
+                    "joint_positive": 5,
+                    "passed": 5,
+                    "positive": 5
+                  },
+                  "mix-3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 1,
+                    "positive": 0
+                  },
+                  "mix-7": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 13,
+                "passed": 14
+              }
+            }
+          },
+          "source_after": {
+            "episode_count": 3044,
+            "episode_tail": [
+              "wsp-practice-223",
+              "970e4f5d900ab4cbe41a6ca9b53358ee805633dd19fd4e6ceabd3c1358713e43"
+            ],
+            "heads_sha256": "a97b4fa2f8a9f3c79f21213b3c14ae631d4e3f88eb58b582adb2e38a216f82ce",
+            "population_sha256": "a45ebb46ea9df1668936aca055afad80a28a4aae0145aca52d85a0b0c8cdb2da",
+            "residency": null
+          },
+          "selection": {
+            "families": {
+              "mix-1": {
+                "cases": 8,
+                "excluded_core_calls": 24,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 32,
+                "included_owner_evaluations": 8,
+                "included_verified": 8,
+                "regressions": 8,
+                "utility_gains": 0,
+                "utility_losses": 8
+              },
+              "mix-2": {
+                "cases": 8,
+                "excluded_core_calls": 16,
+                "excluded_verified": 1,
+                "improvements": 0,
+                "included_core_calls": 28,
+                "included_owner_evaluations": 8,
+                "included_verified": 5,
+                "regressions": 4,
+                "utility_gains": 0,
+                "utility_losses": 7
+              },
+              "mix-3": {
+                "cases": 8,
+                "excluded_core_calls": 8,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 28,
+                "included_owner_evaluations": 8,
+                "included_verified": 0,
+                "regressions": 0,
+                "utility_gains": 0,
+                "utility_losses": 8
+              },
+              "mix-4": {
+                "cases": 8,
+                "excluded_core_calls": 32,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 40,
+                "included_owner_evaluations": 8,
+                "included_verified": 0,
+                "regressions": 0,
+                "utility_gains": 0,
+                "utility_losses": 2
+              },
+              "mix-5": {
+                "cases": 8,
+                "excluded_core_calls": 28,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 36,
+                "included_owner_evaluations": 8,
+                "included_verified": 0,
+                "regressions": 0,
+                "utility_gains": 0,
+                "utility_losses": 5
+              },
+              "mix-6": {
+                "cases": 8,
+                "excluded_core_calls": 24,
+                "excluded_verified": 1,
+                "improvements": 0,
+                "included_core_calls": 40,
+                "included_owner_evaluations": 8,
+                "included_verified": 1,
+                "regressions": 0,
+                "utility_gains": 1,
+                "utility_losses": 5
+              },
+              "mix-7": {
+                "cases": 8,
+                "excluded_core_calls": 8,
+                "excluded_verified": 0,
+                "improvements": 0,
+                "included_core_calls": 28,
+                "included_owner_evaluations": 8,
+                "included_verified": 0,
+                "regressions": 0,
+                "utility_gains": 0,
+                "utility_losses": 5
+              }
+            },
+            "id": "23d18ed5ecc622d49faa633717a15df52de13126f7403bce6a90310fcc7d8118",
+            "metrics": {
+              "distinct_evaluated_inputs": 194,
+              "distinct_positive_inputs": 85,
+              "evaluations": 194,
+              "opportunities": 224,
+              "retained_contributions": 185,
+              "truncated": false,
+              "verified_positive_contributions": 85,
+              "window": 4096
+            },
+            "reason": "PROTECT_CONTRIBUTION",
+            "retention_policy": {
+              "missing_protected_families": [],
+              "no_core_call_increase": true,
+              "protected_families": []
+            }
+          }
+        },
+        "control": {
+          "practice": {
+            "cases": 224,
+            "constructed_evaluated": 0,
+            "constructed_positive": 0,
+            "constructed_self_activated": 0,
+            "constructed_shots": 0,
+            "core_calls": 638,
+            "families": {
+              "mix-1": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 1,
+                "positive": 0
+              },
+              "mix-2": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 4,
+                "positive": 0
+              },
+              "mix-3": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              },
+              "mix-4": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 5,
+                "positive": 0
+              },
+              "mix-5": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 1,
+                "positive": 0
+              },
+              "mix-6": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 3,
+                "positive": 0
+              },
+              "mix-7": {
+                "cases": 32,
+                "joint_positive": 0,
+                "passed": 0,
+                "positive": 0
+              }
+            },
+            "joint_positive_with_other_core": 0,
+            "passed": 14
+          },
+          "final": {
+            "material": {
+              "no_recall": {
+                "cases": 56,
+                "constructed_evaluated": 0,
+                "constructed_positive": 0,
+                "constructed_self_activated": 0,
+                "constructed_shots": 0,
+                "core_calls": 104,
+                "families": {
+                  "g0": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 8,
+                    "positive": 0
+                  },
+                  "g1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 1,
+                    "positive": 0
+                  },
+                  "g4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 1,
+                    "positive": 0
+                  },
+                  "g6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 5,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 15
+              },
+              "recall": {
+                "cases": 56,
+                "constructed_evaluated": 0,
+                "constructed_positive": 0,
+                "constructed_self_activated": 0,
+                "constructed_shots": 0,
+                "core_calls": 134,
+                "families": {
+                  "g0": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 8,
+                    "positive": 0
+                  },
+                  "g1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 3,
+                    "positive": 0
+                  },
+                  "g4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "g5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 1,
+                    "positive": 0
+                  },
+                  "g6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 5,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 17
+              }
+            },
+            "mixed": {
+              "no_recall": {
+                "cases": 56,
+                "constructed_evaluated": 0,
+                "constructed_positive": 0,
+                "constructed_self_activated": 0,
+                "constructed_shots": 0,
+                "core_calls": 104,
+                "families": {
+                  "mix-1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-7": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 0
+              },
+              "recall": {
+                "cases": 56,
+                "constructed_evaluated": 0,
+                "constructed_positive": 0,
+                "constructed_self_activated": 0,
+                "constructed_shots": 0,
+                "core_calls": 120,
+                "families": {
+                  "mix-1": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-2": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-3": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-4": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-5": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-6": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  },
+                  "mix-7": {
+                    "cases": 8,
+                    "joint_positive": 0,
+                    "passed": 0,
+                    "positive": 0
+                  }
+                },
+                "joint_positive_with_other_core": 0,
+                "passed": 0
+              }
+            }
+          },
+          "source_after": {
+            "episode_count": 3044,
+            "episode_tail": [
+              "wsp-practice-223",
+              "c46ac08de9283178ec1b6f299f9ffb2bad3330e1c2a1c9eb7817c8815b8df5e8"
+            ],
+            "heads_sha256": "e6e121aeffa28add33a590a907c4c6ca18e18c4015a9f8bd33d6947727e89b7b",
+            "population_sha256": "5351b619a843b667a6f3cc9d04a3629cc912a5bf2d3b5b5353bb83cb63c7c5c9",
+            "residency": null
+          },
+          "selection": null
+        }
+      },
+      "paired": {
+        "material": {
+          "no_recall": {
+            "gains": 4,
+            "losses": 2
+          },
+          "recall": {
+            "gains": 5,
+            "losses": 3
+          }
+        },
+        "mixed": {
+          "no_recall": {
+            "gains": 18,
+            "losses": 0
+          },
+          "recall": {
+            "gains": 14,
+            "losses": 0
+          }
+        }
+      },
+      "restart_verified": true,
+      "recovered_original_trial": true,
+      "frozen_reverification": true
+    }
+  ]
+}
