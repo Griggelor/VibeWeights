@@ -1,0 +1,41 @@
+name: LoopedWSP social ABI admission
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/looped_wsp_social.py'
+      - 'src/vibeweights/social_learning.py'
+      - 'src/vibeweights/logical_workload.py'
+      - 'scripts/probe_looped_wsp_social.py'
+      - 'tests/test_recurrent_workload_v08.py'
+      - '.github/workflows/looped-wsp-social.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.4.4 safetensors==0.7.0 packaging==26.0
+          python -m pip install -e .
+          python -m pip check
+      - name: Retrieve exact original published weight files and license
+        run: |
+          set -euo pipefail
+          mkdir -p upstream/weights/networks
+          for name in LICENSE weights/run.py weights/networks/parity.json weights/networks/parity.npz; do
+            curl --fail --location --retry 3 "https://raw.githubusercontent.com/mbzuai-oryx/LoopedWSP/2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c/$name" -o "upstream/$name"
+          done
+      - name: Verify actual constructed-core experimental admission
+        run: python scripts/probe_looped_wsp_social.py --source upstream

@@ -24,7 +24,8 @@ def measure(pop,receipt):
         if not callable(provider):
             report['unknown'].append(owner);continue
         row=provider(receipt['payload'])
-        if (type(row) is not dict or set(row)!={'source','segments','blocks','readout_macs'}
+        if (type(row) is not dict or set(row) not in ({'source','segments','blocks','readout_macs'},
+                {'source','segments','blocks','readout_macs','segment_blocks'})
             or type(row['segments']) is not list or len(row['segments'])>8
             or any(type(n) is not int or not 1<=n<=128 for n in row['segments'])
             or type(row['blocks']) is not int or not 0<=row['blocks']<=4096
@@ -33,14 +34,19 @@ def measure(pop,receipt):
             or (row['source'] is not None and (type(row['source']) is not str
                 or not re.fullmatch('[0-9a-f]{64}',row['source']) or not row['segments']))):
             raise ContractError('workload provider contract')
+        depths=row.get('segment_blocks',[row['blocks']]*len(row['segments']))
+        if (type(depths) is not list or len(depths)!=len(row['segments'])
+            or any(type(d) is not int or not 0<=d<=4096 for d in depths)
+            or ('segment_blocks' in row and (row['blocks']!=0 or row['source'] is None))):
+            raise ContractError('workload segment depth contract')
         report['readout_macs']+=row['readout_macs']
         if row['source'] is None:continue
-        n=row['segments'];d=row['blocks']
+        n=row['segments']
         v=report['native'].setdefault(row['source'],{k:0 for k in COUNTERS})
         v['native_forwards']+=len(n)
         v['embedding_tokens']+=sum(n)
-        v['token_block_visits']+=d*sum(n)
-        v['causal_pair_block_visits']+=d*sum(k*(k+1)//2 for k in n)
+        v['token_block_visits']+=sum(k*d for k,d in zip(n,depths))
+        v['causal_pair_block_visits']+=sum(d*k*(k+1)//2 for k,d in zip(n,depths))
     report['unknown'].sort()
     return report
 

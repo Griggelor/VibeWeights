@@ -136,8 +136,9 @@ class SocialPopulation:
         if experimental_policy is not None and (experimental_policy!='blind-fragment-v1' or reference_abi!='signed-binary-multiport-v1'):
             raise ContractError('social experimental population policy')
         from .blind_fragment import BlindFragmentCore
-        if any(isinstance(c,BlindFragmentCore) for c in cores) and experimental_policy!='blind-fragment-v1':
-            raise ContractError('blind fragment requires experimental population')
+        from .looped_wsp_social import LoopedPortCore
+        if any(isinstance(c,(BlindFragmentCore,LoopedPortCore)) for c in cores) and experimental_policy!='blind-fragment-v1':
+            raise ContractError('blind fragment requires experimental population' if any(isinstance(c,BlindFragmentCore) for c in cores) else 'constructed core requires experimental population')
         self.experimental_policy=experimental_policy
         self.identities={k:c.artifact_sha256 for k,c in sorted(self.cores.items())}
         self.db.executescript('''
@@ -167,8 +168,9 @@ class SocialPopulation:
         if not chain:
             if self.experimental_policy is not None:
                 from .blind_fragment import BlindFragmentCore
+                from .looped_wsp_social import LoopedPortCore
                 for core in self.cores.values():
-                    if isinstance(core,BlindFragmentCore):core.assert_admission(self._cooperation,session,self.output_width)
+                    if isinstance(core,(BlindFragmentCore,LoopedPortCore)):core.assert_admission(self._cooperation,session,self.output_width)
             self.db.execute('INSERT INTO social_population_v1 VALUES(?,?,?)',(session,spec,sha))
             return [(self.spec,sha)]
         if chain[-1]!=(self.spec,sha):raise ContractError('social session population changed')
@@ -187,6 +189,7 @@ class SocialPopulation:
         from .inner_span_social import InnerSpanPortCore
         from .fragment_multiport import MultiPortFragmentCore
         from .blind_fragment import BlindFragmentCore
+        from .looped_wsp_social import LoopedPortCore
         identifier(session)
         if type(allow_reference) is not bool:raise ContractError('social growth reference flag')
         if self.db.in_transaction:raise ContractError('social growth requires idle store')
@@ -220,6 +223,9 @@ class SocialPopulation:
                     core.assert_admission(self._cooperation,session,chain[0][1])
                 elif isinstance(core,BlindFragmentCore):
                     if self.experimental_policy!='blind-fragment-v1':raise ContractError('blind fragment requires experimental population')
+                    core.assert_admission(self._cooperation,session,self.output_width)
+                elif isinstance(core,LoopedPortCore):
+                    if self.experimental_policy!='blind-fragment-v1':raise ContractError('constructed core requires experimental population')
                     core.assert_admission(self._cooperation,session,self.output_width)
                 elif isinstance(core,InnerSpanPortCore):
                     core.assert_admission(self._cooperation)
