@@ -27,6 +27,8 @@ jobs:
           python -m pip install safetensors==0.7.0
           python -m pip install -e ".[fragments]" pytest==9.0.2
           python -m pip check
+      - name: Verify script imports before model acquisition
+        run: PYTHONPATH=.:scripts python -m scripts.probe_olmicro_receipt_readout --help
       - name: Retrieve both exact original dev102 artifacts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -40,7 +42,7 @@ jobs:
       - name: Exact pinned Olmicro model data
         run: python scripts/acquire_olmicro_source.py --output data --pins evidence/olmicro-275m-source-pins.json
       - name: Fixed isolated readout test
-        run: python -m scripts.probe_olmicro_receipt_readout --pins evidence/research-checkpoint-archive-dev102-pins.json --directory archived --data data --model-pins evidence/olmicro-275m-source-pins.json --output readout
+        run: PYTHONPATH=.:scripts python -m scripts.probe_olmicro_receipt_readout --pins evidence/research-checkpoint-archive-dev102-pins.json --directory archived --data data --model-pins evidence/olmicro-275m-source-pins.json --output readout
       - uses: actions/upload-artifact@v4
         if: always()
         with:
