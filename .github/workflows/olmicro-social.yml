@@ -1,0 +1,47 @@
+name: Olmicro native social ABI admission
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/olmicro_social.py'
+      - 'src/vibeweights/olmicro_native.py'
+      - 'src/vibeweights/social_learning.py'
+      - 'src/vibeweights/logical_workload.py'
+      - 'scripts/probe_olmicro_social.py'
+      - 'tests/test_olmicro_workload_v08.py'
+      - '.github/workflows/olmicro-social.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing Qwen dependency environment
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]" pytest==9.0.2
+          python -m pip check
+      - name: Hybrid workload regression
+        run: python -m pytest -q tests/test_olmicro_workload_v08.py tests/test_recurrent_workload_v08.py
+      - name: Exact original data only
+        run: python scripts/acquire_olmicro_source.py --output data --pins evidence/olmicro-275m-source-pins.json
+      - name: Actual pinned model and common transport
+        run: python scripts/probe_olmicro_social.py --data data --output expert
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: olmicro-social-abi-evidence
+          path: |
+            expert/report.json
+            expert/expert/
+          if-no-files-found: warn
