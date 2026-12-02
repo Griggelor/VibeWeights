@@ -18,6 +18,7 @@ from vibeweights.looped_wsp import LoopedParityCore
 from vibeweights.looped_wsp_social import LoopedPortCore
 from vibeweights.olmicro_social import ExactTokenTransport,OlmicroPortCore,stage_olmicro,MATERIAL_SHA
 from vibeweights.olmicro_native import NativeOlmicroPrefix
+from vibeweights.cold_exposure import HETEROGENEOUS_POLICY
 from olmicro_population_fixtures import TEXTS as FRESH_TEXTS,PHRASES as FRESH_PHRASES
 from vibeweights.fragment_multiport import pack_ports
 from vibeweights.logical_workload import measure,_add,empty
@@ -77,7 +78,42 @@ def main():
     parser.add_argument("--olmicro-data",type=Path,required=True)
     parser.add_argument("--wsp-pins",type=Path,required=True)
     parser.add_argument("--olmicro-pins",type=Path,required=True)
-    args=parser.parse_args();root=args.output.resolve();root.mkdir(parents=True,exist_ok=False)
+    parser.add_argument("--cold-policy",choices=("legacy","heterogeneous"),default="legacy")
+    parser.add_argument("--dev102-artifact",type=Path)
+    parser.add_argument("--dev102-evidence",type=Path)
+    args=parser.parse_args()
+    hetero=args.cold_policy=="heterogeneous"
+    if (hetero and (args.dev102_artifact is None or args.dev102_evidence is None)
+        or not hetero and (args.dev102_artifact is not None or args.dev102_evidence is not None)):
+        parser.error("heterogeneous comparison requires exact dev102 evidence and original artifact")
+    root=args.output.resolve();root.mkdir(parents=True,exist_ok=False)
+    reference=None;reference_pin=None
+    if hetero:
+        # The prior run is a fixed comparator, not a selection or fitting source.
+        evidence=json.loads(args.dev102_evidence.read_text())
+        if evidence["run"]!=46736855669 or evidence["tested_head"]!="5d4cdeb7b05cfbe94f12cff26ff6788765ac9158":
+            raise ContractError("heterogeneous exact comparator run")
+        old=next(x["summary"] for x in evidence["reports"] if x["summary"]["arm"]==args.arm)
+        artifact=next(x for x in evidence["artifacts"] if x["name"]=="olmicro-"+args.arm)
+        if artifact["workflow_run"]["id"]!=evidence["run"] or artifact["workflow_run"]["head_sha"]!=evidence["tested_head"]:
+            raise ContractError("heterogeneous exact comparator artifact")
+        outer_sha=artifact["digest"].removeprefix("sha256:")
+        inner_sha=old["checkpoint_sha256"]
+        outer=read_exact_zip(args.dev102_artifact,expected_sha256=outer_sha,
+            members={"checkpoint.zip","checkpoint-receipt.json","report.json"})
+        old_path=root/"reference-dev102.zip";old_path.write_bytes(outer["checkpoint.zip"])
+        manifest,files=read_checkpoint(old_path,expected_sha256=inner_sha)
+        reference=json.loads(outer["report.json"]);meta=manifest["metadata"]
+        if (json.loads(outer["checkpoint-receipt.json"])!={"sha256":inner_sha,"manifest":manifest}
+            or files["report.json"]!=outer["report.json"] or meta["round"]!=102
+            or meta["arm"]!=args.arm or meta["experimental_only"] is not True
+            or reference["status"]!="COMPLETED" or reference["arm"]!=args.arm
+            or meta["branches"]!={k:v["source_after"] for k,v in reference["branches"].items()}):
+            raise ContractError("heterogeneous reference checkpoint")
+        reference_pin={"run":evidence["run"],"artifact_id":artifact["id"],
+                       "outer_sha256":outer_sha,"inner_sha256":inner_sha}
+        del outer,files
+
     checkpoints={}
     artifacts=root/"original"
     for arm,path in zip(ARMS,(args.recall_artifact,args.no_recall_artifact)):
@@ -387,6 +423,12 @@ def main():
                             q["joint_positive"]+=int(any(k!=owner and v>0 for k,v in r["marginal"].items()))
                             if owner=="o0":f["olmicro_positive"]+=1
                     result["olmicro_wsp_joint_positive"]+=int(r["verified"] and r["marginal"].get("o0",0)>0 and r["marginal"].get("w0",0)>0)
+                if hetero:
+                    result["cold"]={"slots":sum(r.get("cold_shots",{}).get("slots",0) for r in rows),
+                        "o0_requests":sum(any(v["owner"]=="o0" for v in r.get("cold_shots",{}).get("requests",[])) for r in rows),
+                        "o0_grants":sum(r.get("cold_shots",{}).get("selected")=="o0" for r in rows),
+                        "o0_positive_solo":sum(r.get("isolated_activation",{}).get("utility_delta",{}).get("o0",0)>1e-12 for r in rows),
+                        "o0_negative_solo":sum(r.get("isolated_activation",{}).get("utility_delta",{}).get("o0",0)<-1e-12 for r in rows)}
                 return result
             def evaluate(z,keys=("material","mixed","fresh")):
                 before=_source(z,"s");result={}
@@ -423,6 +465,14 @@ def main():
             print("Exact dev98 origin and both historical held suites verified",flush=True)
             report={"status":"COMPLETED","arm":args.arm,"source":startstate,"origin_pin":pin98,
                     "olmicro":olcore.m,"practice_sha256":hashes102,"held_sha256":held102,"before":before,"branches":{}}
+            if hetero:
+                if (reference["source"]!=startstate or reference["practice_sha256"]!=hashes102
+                    or reference["held_sha256"]!=held102 or reference["olmicro"]!=olcore.m
+                    or any(reference["before"][key][mode]["cases"]!=before[key][mode]["cases"]
+                           for key in suites for mode in ("recall","no_recall"))):
+                    raise ContractError("heterogeneous comparator origin/schedule parity")
+                report.update(exposure_policy=HETEROGENEOUS_POLICY,reference=reference_pin,
+                              reused_diagnostic_holdout=True)
             # Matched new learning; no semantic admission gate, no fitting
             # or selecting random readouts by held performance.
             for label in ("control","olmicro"):
@@ -438,7 +488,7 @@ def main():
                     for i,c in enumerate(practice102):
                         r=z.run("s",f"olmicro-practice-{i}",c["impulse"],c["payload"],c["oracle"],oracle_id=c["oracle_id"],
                             seed=c["seed"],recall=recall,learn=True,shots=int(i%2==0),empty_shots=int(i%2!=0),
-                            cold_shots=True,shot_recall=True,peer_credit_policy="counterfactual-shot-v1",proposal_policy=POLICY)
+                            cold_shots=HETEROGENEOUS_POLICY if hetero else True,shot_recall=True,peer_credit_policy="counterfactual-shot-v1",proposal_policy=POLICY)
                         if r["historical"]:raise ContractError("Olmicro replayed practice")
                         rows.append(r)
                         if (i+1)%48==0:print(f"{label}: {i+1}/192 practice",flush=True)
@@ -462,6 +512,24 @@ def main():
                         raise ContractError("Olmicro paired task identity")
                     report["paired"][key][mode]={"gains":sum(not x["verified"] and y["verified"] for x,y in zip(a,b)),
                         "losses":sum(x["verified"] and not y["verified"] for x,y in zip(a,b))}
+            if hetero:
+                comparison={}
+                for label in ("control","olmicro"):
+                    old=reference["branches"][label];new=report["branches"][label]
+                    delta={"practice":{"passed_delta":new["practice"]["passed"]-old["practice"]["passed"],
+                        "o0":{k:new["practice"]["o0"][k]-old["practice"]["o0"][k] for k in old["practice"]["o0"]}},
+                        "final":{}}
+                    for key in suites:
+                        delta["final"][key]={}
+                        for mode in ("recall","no_recall"):
+                            x=old["final"][key][mode]["cases"];y=new["final"][key][mode]["cases"]
+                            if [v["payload_sha256"] for v in x]!=[v["payload_sha256"] for v in y]:
+                                raise ContractError("heterogeneous paired case identity")
+                            delta["final"][key][mode]={
+                                "gains":sum(not a["verified"] and b["verified"] for a,b in zip(x,y)),
+                                "losses":sum(a["verified"] and not b["verified"] for a,b in zip(x,y))}
+                    comparison[label]=delta
+                report["comparison_to_legacy"]=comparison
             _write(root/"report.json",report)
             members={f"original/{name}":(artifacts/name).read_bytes() for name in PIN}
             for name in ("manifest.json","adapter.safetensors"):
@@ -472,9 +540,10 @@ def main():
             members.update({"origin.sqlite":origin98_bytes,"control.sqlite":(root/"result-control.sqlite").read_bytes(),
                 "olmicro.sqlite":(root/"result-olmicro.sqlite").read_bytes(),"report.json":(root/"report.json").read_bytes(),
                 "olmicro/source-pins.json":args.olmicro_pins.read_bytes(),"olmicro/source-receipt.json":(args.olmicro_data/"source-receipt.json").read_bytes()})
-            metadata={"round":102,"arm":args.arm,"experimental_only":True,"model_id":MODEL_ID,"revision":REVISION,
+            metadata={"round":106 if hetero else 102,"arm":args.arm,"experimental_only":True,"model_id":MODEL_ID,"revision":REVISION,
                       "origin":startstate,"branches":{k:v["source_after"] for k,v in report["branches"].items()},
                       "constructed":kernel.provenance,"olmicro":olcore.m}
+            if hetero:metadata.update(exposure_policy=HETEROGENEOUS_POLICY,reference=reference_pin)
             sealed_sha=write_checkpoint(root/"checkpoint.zip",members,metadata)
             manifest,loaded=read_checkpoint(root/"checkpoint.zip",expected_sha256=sealed_sha)
             if loaded!=members:raise ContractError("Olmicro checkpoint parity")
@@ -527,7 +596,9 @@ def main():
                 "before":{k:{m:v["metrics"] for m,v in modes.items()} for k,modes in before.items()},
                 "branches":{k:{"practice":v["practice"],"final":{s:{m:r["metrics"] for m,r in modes.items()} for s,modes in v["final"].items()},
                     "source_after":v["source_after"],"selection":v.get("selection")} for k,v in report["branches"].items()},
-                "paired":report["paired"],"restart_verified":True},indent=2))
+                "paired":report["paired"],"restart_verified":True,**({"exposure_policy":HETEROGENEOUS_POLICY,
+                    "reference":reference_pin,"reused_diagnostic_holdout":True,
+                    "comparison_to_legacy":report["comparison_to_legacy"]} if hetero else {})},indent=2))
         finally:source98.close()
     finally:origin.close();other.close()
     return 0
