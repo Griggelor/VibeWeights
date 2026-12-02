@@ -232,3 +232,31 @@ def test_trim_preserves_cached_blocks_for_not_yet_executed_active_ranges(snapsho
     assert not pool.spans and trim['released_blocks']==[0,1] and trim['cached_blocks']==[2]
     pool.features([[2,4]],payload,3)
     assert pool.blocks[2] is shared and sorted(pool.blocks)==[2,3]
+
+
+@pytest.mark.parametrize('device',['cpu','cuda:0'])
+def test_device_resident_readout_and_historical_cpu_view(snapshot,tmp_path,device):
+    import torch
+    from vibeweights.blind_fragment import FEATURE_SEGMENTS
+    if device=='cuda:0' and not torch.cuda.is_available():
+        pytest.skip('explicit target device unavailable')
+    root=tmp_path/'fragments';build(snapshot,root)
+    store=FragmentStore(root,max_tokens=128,device=device)
+    pool=BlindNativePool(store,separator=1)
+    payload=pack_ports([[1,2],[3,4],[5]])
+    for i,mode in enumerate(('joined-token-l2-mean-v1',FEATURE_SEGMENTS)):
+        # Use the actual versioned default rather than introduce a new mode.
+        from vibeweights.blind_fragment import FEATURE_DEFAULT
+        mode=FEATURE_DEFAULT if i==0 else mode
+        stage_blind(pool,tmp_path/f'a{i}',id=f'a{i}',count=3,plan=[[0,1],[2,3]],seed=7,feature_mode=mode)
+        core=BlindFragmentCore(pool,tmp_path/f'a{i}')
+        h=pool.features_on_device(core.m['plan'],payload,3,mode)
+        assert h.device==store.device
+        assert torch.equal(h.cpu(),pool.features(core.m['plan'],payload,3,mode))
+        assert all(v.device==store.device for v in core.resident_adapter().values())
+        assert all(v.device.type=='cpu' for v in core.t.values())
+        value=core.contribute(payload);identity=core.artifact_sha256
+        core.release_adapter();pool.trim([])
+        assert core.adapter_bytes()==pool.weight_bytes()==0
+        assert core.contribute(payload)==value and core.artifact_sha256==identity
+        assert all(v.device==store.device for v in core.resident_adapter().values())
