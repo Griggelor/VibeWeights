@@ -132,6 +132,7 @@ class LoopedParityCore:
             self._sparse={k:TorchSparseMatrix(v,self.device) for k,v in sparse.items()}
             self._versions={k:(id(t),t._version) for k,t in self._torch_tensors().items()}
         self._released=False
+        self.required_weight_bytes=self.parameter_bytes()
         self.assert_live()
 
     def _torch_tensors(self):
@@ -153,7 +154,7 @@ class LoopedParityCore:
         with torch.inference_mode(False):
             restored=LoopedParityCore(self._root,device=None if self.backend=='numpy' else self.device)
         if (restored._execution_identity!=self._execution_identity or restored.provenance!=self.provenance
-            or restored._weight_hash!=self._weight_hash):
+            or restored._weight_hash!=self._weight_hash or restored.required_weight_bytes!=self.required_weight_bytes):
             raise ContractError("looped WSP restore identity")
         self._dense=restored._dense;self._sparse=restored._sparse
         self._versions=getattr(restored,'_versions',{});self._released=False
@@ -167,7 +168,7 @@ class LoopedParityCore:
             if (set(ts)!=set(self._versions) or any(t.device!=self.device or
                 (id(t),t._version)!=self._versions[k] for k,t in ts.items())):
                 raise ContractError("looped WSP resident weights changed")
-        if self._hash_weights()!=self._weight_hash:
+        if self._hash_weights()!=self._weight_hash or self.parameter_bytes()!=self.required_weight_bytes:
             raise ContractError("looped WSP weight changed")
 
     def parameter_bytes(self):
