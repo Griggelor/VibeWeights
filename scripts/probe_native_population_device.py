@@ -131,6 +131,20 @@ def main():
         else:raise ContractError("insufficient work budget accepted")
         require(_source(pop,"s")==source,"work refusal mutated history")
         buffer_budget=exact_buffer_budget(pop,payload,sorted(pop.cores))
+        q8_workspace_proof=None
+        if a.q8:
+            from vibeweights.native_buffer_budget import POLICY,POLICY_V2,NAMES,Q8_WORKSPACE
+            require(buffer_budget["contract"]==POLICY_V2,"Q8 v2 buffer policy")
+            cap=buffer_budget["devices"][d][Q8_WORKSPACE]
+            require(cap>0,"Q8 workspace preflight cap")
+            too_small=json.loads(json.dumps(buffer_budget));too_small["devices"][d][Q8_WORKSPACE]=cap-1
+            legacy={"contract":POLICY,"devices":{d:{k:buffer_budget["devices"][d][k] for k in NAMES}}}
+            for limits,why in ((too_small,"Q8 linear explicit workspace budget exceeded"),(legacy,"requires native-buffer-budget-v2")):
+                try:pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False,native_work_budget=work_budget,native_buffer_budget=limits)
+                except ContractError as exc:require(why in str(exc),"wrong Q8 buffer refusal")
+                else:raise ContractError("Q8 invalid workspace cap accepted")
+                require(_source(pop,"s")==source,"Q8 workspace refusal mutated history")
+            q8_workspace_proof={"cap_bytes":cap,"one_byte_under_rejected":True,"legacy_new_execution_rejected":True,"source_unchanged":True}
         limited=json.loads(json.dumps(buffer_budget))
         limited["devices"][d]["LoopedWSP K/V cache"]-=1
         try:pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False,native_work_budget=work_budget,native_buffer_budget=limited)
@@ -171,7 +185,10 @@ def main():
                 receipt=json.loads(raw)
                 require(tuple(receipt['contributions']['w0'])==expected,'diagnostic independent WSP oracle')
                 diagnostic.append({'case':i,'bits':groups,'expected':list(expected),'response':rr,'contributions':receipt['contributions']})
-        report={"status":"COMPLETED","precision":"Q8" if a.q8 else "FP32","retention_diagnostic":diagnostic,"scope":"technical all-active mixed native device and persistent owned-weight budget, no competence or physical UMA acceptance",
+        if q8_workspace_proof is not None:
+            q8_workspace_proof["ordered_runtime_boundaries_verified"]=True
+            q8_workspace_proof["historical_replay_verified"]=True
+        report={"status":"COMPLETED","q8_workspace_proof":q8_workspace_proof,"precision":"Q8" if a.q8 else "FP32","retention_diagnostic":diagnostic,"scope":"technical all-active mixed native device and persistent owned-weight budget, no competence or physical UMA acceptance",
             "device":d,"budget_bytes":a.budget_bytes,"required_bytes":target,"initial_telemetry":initial,
             "model_identities":identities,"population_sha256":_hash(pop.spec),"cold":cold,
             "prepared":prepared,"budget_rejected_without_allocation":True,

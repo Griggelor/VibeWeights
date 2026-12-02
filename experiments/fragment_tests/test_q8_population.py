@@ -14,7 +14,7 @@ from vibeweights.fragment_multiport import pack_ports
 from vibeweights.full_expert_mutation import choose_full_parent
 from vibeweights.random_weight_exploration import choose_parent
 
-def test_q8_population(tmp_path):
+def test_q8_population(tmp_path,monkeypatch):
     src=tmp_path/'source';src.mkdir()
     torch.manual_seed(128)
     model=Qwen3ForCausalLM(Qwen3Config(vocab_size=128,hidden_size=64,intermediate_size=128,
@@ -55,6 +55,26 @@ def test_q8_population(tmp_path):
         assert plan_native_resources(p,'s')==cold
         assert prepare_native_resources(p,'s',budgets={'cpu':required})['after']['devices']['cpu']['resident_bytes']==required
         assert [c.contribute(payload) for c in cores]==expected
+        from vibeweights.native_buffer_budget import exact_test_budget,POLICY,POLICY_V2,NAMES,Q8_WORKSPACE
+        from vibeweights.q8_linear import Q8Linear
+        from vibeweights.social_selection import _source
+        budget=exact_test_budget(p,payload,sorted(p.cores))
+        assert budget["contract"]==POLICY_V2 and budget["devices"]["cpu"][Q8_WORKSPACE]>0
+        before=_source(p,"s");calls=[];original=Q8Linear.forward
+        def counted(self,*args,**kwargs):
+            calls.append(1);return original(self,*args,**kwargs)
+        monkeypatch.setattr(Q8Linear,"forward",counted)
+        cap=budget["devices"]["cpu"][Q8_WORKSPACE]
+        limited={"contract":POLICY_V2,"devices":{"cpu":{**budget["devices"]["cpu"],Q8_WORKSPACE:cap-1}}}
+        legacy={"contract":POLICY,"devices":{"cpu":{k:budget["devices"]["cpu"][k] for k in NAMES}}}
+        for b,msg in ((limited,"Q8 linear explicit workspace budget exceeded"),(legacy,"requires native-buffer-budget-v2")):
+            with pytest.raises(ContractError,match=msg):p.run("s","budget",[1.],payload,oracle,oracle_id="test",all_active=True,learn=False,native_buffer_budget=b)
+            assert not calls and _source(p,"s")==before
+        result=p.run("s","budget",[1.],payload,oracle,oracle_id="test",all_active=True,learn=False,native_buffer_budget=budget)
+        assert result["native_buffer_budget"]["contract"]==POLICY_V2 and len(calls)==28
+        n=len(calls)
+        assert p.run("s","budget",[1.],payload,oracle,oracle_id="test",all_active=True,learn=False,native_buffer_budget=budget)["historical"] is True
+        assert len(calls)==n
         assert choose_full_parent(p,'s',seed=1) is None and choose_parent(p,'s',seed=1) is None
         with pytest.raises(ContractError,match='material-aware'):spawn_variant(db,'s',[cores[0]],tmp_path/'child',id='child',seed=1)
         pool.trim([plans[1]])

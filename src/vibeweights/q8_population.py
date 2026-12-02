@@ -10,6 +10,8 @@ from .abi import ContractError
 from .blind_fragment import BlindNativePool
 from .q8_material import inspect_q8_block,load_q8_block,CONTRACT
 from .qwen3_fragments import DecoderSpan,_hash
+from .q8_linear import explicit_workspace_bytes
+from .native_buffer_budget import Q8_WORKSPACE
 
 
 class Q8NativePool(BlindNativePool):
@@ -42,6 +44,21 @@ class Q8NativePool(BlindNativePool):
         indices=sorted({i for a,b in plan for i in range(a,b)})
         return {"contract":CONTRACT,"blocks":[{"index":i,"sha256":self._entry(i)[1],
                  "payload_bytes":self._entry(i)[2]} for i in indices]}
+
+    def workspace_boundaries(self,plan,lengths):
+        """Predict exact named call sequence from pinned Qwen architecture, without loads."""
+        self.material_source(plan)
+        c=self.store.config;h=c.hidden_size;d=c.head_dim
+        q=c.num_attention_heads*d;kv=c.num_key_value_heads*d;m=c.intermediate_size
+        # Qwen3 eager attention q,k,v,o and MLP gate,up,down in forward order.
+        shapes=((h,q),(h,kv),(h,kv),(q,h),(h,m),(h,m),(m,h))
+        bounds=[]
+        for n in lengths:
+            for a,b in plan:
+                bounds.append(["Qwen explicit mask buffers",DecoderSpan.mask_payload_bytes(n)])
+                for _ in range(a,b):
+                    bounds.extend([Q8_WORKSPACE,explicit_workspace_bytes(n,i,o)] for i,o in shapes)
+        return bounds
 
     def required_block_bytes(self,i):
         return self._entry(i)[2]
