@@ -152,11 +152,19 @@ class BlindNativePool:
             tokens.extend(g)
         return pool_latent(self._encode(plan,tokens),'token-l2-mean-v1')
 
+    def ensure_plans(self,plans):
+        """Eagerly reconstruct only authorized active plans, without inference."""
+        if _hash(self.store.manifest)!=self.source_sha:raise ContractError('blind fragment source changed')
+        spans={tuple(p) for plan in plans for p in _plan(self.store,plan)}
+        if not spans:return
+        if self.embedding is None:
+            self.embedding=self.store._load(self.store.manifest['embedding'])['weight'].to(self.store.device,dtype=torch.float32)
+        for a,b in sorted(spans):self._span(a,b)
+
     def _encode(self,plan,tokens):
         if not 1<=len(tokens)<=self.store.max_tokens or any(t>=self.store.config.vocab_size for t in tokens):
             raise ContractError('blind fragment native input')
-        if self.embedding is None:
-            self.embedding=self.store._load(self.store.manifest['embedding'])['weight'].to(self.store.device,dtype=torch.float32)
+        self.ensure_plans([plan])
         h=torch.nn.functional.embedding(torch.tensor([tokens],device=self.store.device),self.embedding)
         for a,b in plan:
             h=self._span(a,b).forward(h)
