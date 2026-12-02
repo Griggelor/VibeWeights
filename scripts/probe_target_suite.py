@@ -151,7 +151,7 @@ def validate_extended(out,device,budget):
     comparison['inputs_sha256']={str(p.relative_to(out)):sha(p) for p in (fp,q,before,after)}
     comparison['restart_checkpoint_linkage']=True
     path=out/'extended-comparison.json'
-    path.write_text(json.dumps(comparison,indent=2,sort_keys=True,allow_nan=False)+'\\n',encoding='utf-8')
+    path.write_text(json.dumps(comparison,indent=2,sort_keys=True,allow_nan=False)+'\n',encoding='utf-8')
     return {'report':path.name,'sha256':sha(path),'scope':comparison['scope'],'restart_checkpoint_linkage':True}
 
 def execute(repo,out,stages,device,budget,timeout):
