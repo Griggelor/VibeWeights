@@ -44,6 +44,8 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 - **Q4 material and upgraded target diagnostic (dev123–124):** both native and both CPU-matrix workflows passed. Original-free exact reload of experimental packed block, wrong expected identity and tampered bytes rejected. Six new real-token inputs show 12.90–14.88% relative hidden RMS drift (larger than synthetic 4.36–5.35%); no competence admission. All five upgraded CPU diagnostic stages PASS, including coalition buffer and scoped memory evidence. Maintainer can retrieve verified durable reference; read-only CI access to unpublished asset was denied (HTTP403), so corrected CI explicitly uses the same pinned original Actions ZIP, valid until 2027-03-01, not an automatic fallback. [Actual evidence](evidence/v08-q4-material-and-upgraded-suite-ci.json).
 
+**Precision direction (2 December 2026):** prioritize Q8 weight-only quantization for suitable native kernels, with FP32 compute and original material retained; existing Q4 experiments remain comparison evidence, not the next optimization priority. Q8 candidate dev127 is not yet validated. No mandatory quantization of precision-sensitive WSP FP64 or states. Estimated owned payload of the tested Qwen block: 16,720,896 bytes (73.4% below FP32), actual Q8 drift and performance pending.
+
 [Active roadmap](docs/ACTIVE_ROADMAP.md) · [Current research evidence and decisions](docs/CURRENT_RESEARCH_STATUS.md) · [Development journal](docs/DEVELOPMENT_LOG.md) · [CI](https://github.com/Griggelor/VibeWeights/actions) · [Target platform](docs/TARGET_WINDOWS_STRIX_HALO.md)
 
 ## Why VibeWeights?

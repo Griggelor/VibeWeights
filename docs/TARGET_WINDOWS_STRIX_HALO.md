@@ -28,3 +28,5 @@ Der letzte Befehl setzt einen funktionierenden PyTorch-GPU-Build voraus. Bei HIP
 - Separat prüfen: Gewichtsresidenz und Archivierung bei wachsender Population, reale UMA-/Allocator-Grenzen, freie Systemressourcen und stabile Wiederaufnahme.
 - Hostgetriebene synchrone Affine-Referenz ist noch keine parallele GPU-Kooperation. Keine Durchsatz- oder Latenzziele ohne Messungen.
 - CPU-Basis bleibt erhalten. Keine Auswahl oder Installation eines alternativen Backends ohne kompatiblen, reproduzierbaren Testpfad. Weitere Backends und Training auf GPU bedürfen eines eigenen Implementierungs- und Abnahmeabschnitts.
+
+Precision direction 02.12.2026: Q8 preferred for suitable native weight material; Q4 comparison retained, WSP FP64 unchanged, actual Q8 device and competence evidence pending.
