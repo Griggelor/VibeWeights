@@ -1,0 +1,42 @@
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import pytest
+
+SPEC=importlib.util.spec_from_file_location("target_suite",Path(__file__).resolve().parents[1]/"scripts/probe_target_suite.py")
+suite=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(suite)
+
+def test_target_suite_plan_is_explicit(tmp_path):
+    p=suite.plan(tmp_path,tmp_path/"out","cuda:0",2048,tmp_path/"data",tmp_path/"pins",tmp_path/"wsp",tmp_path/"ref",True)
+    assert [x[0] for x in p]==["operators","wsp","qwen","olmicro","mixed"]
+    assert all(x[1][0]==sys.executable and x[1][x[1].index("--device")+1]=="cuda:0" for x in p)
+    assert "--require-windows" in p[0][1] and "--require-windows" in p[-1][1]
+    assert p[-1][1][p[-1][1].index("--budget-bytes")+1]=="2048"
+
+def test_child_failure_stops_and_keeps_log(tmp_path):
+    out=tmp_path/"out";out.mkdir()
+    stages=[("operators",[sys.executable,"-c","print('failure marker');raise SystemExit(2)"],out/"operators.json"),
+            ("mixed",[sys.executable,"-c","raise SystemExit(0)"],out/"mixed.json")]
+    rows=suite.execute(tmp_path,out,stages,"cpu",2048,10)
+    assert len(rows)==1 and rows[0]["status"]=="FAIL" and rows[0]["returncode"]==2
+    assert b"failure marker" in (out/"operators.log").read_bytes()
+    assert rows[0]["log_sha256"]==suite.sha(out/"operators.log")
+    assert not (out/"mixed.log").exists()
+
+def test_report_rejects_wrong_device_or_missing_proof():
+    r=dict(status="COMPLETED",device="cuda:0",backend="torch",passed=161,comparisons=168,
+           cache_budget_refusals=1,max_cache_payload_bytes=32)
+    assert suite.verify("wsp",r,"cuda:0",2048)
+    assert not suite.verify("wsp",r,"cpu",2048)
+    assert not suite.verify("wsp",{**r,"cache_budget_refusals":0},"cuda:0",2048)
+    assert not suite.verify("wsp",{**r,"status":"FAIL"},"cuda:0",2048)
+
+def test_reference_must_match_pinned_bytes(tmp_path,monkeypatch):
+    (tmp_path/"reference.safetensors").write_bytes(b"fixture")
+    (tmp_path/"reference.json").write_text(json.dumps({"reference_sha256":"0"*64}))
+    with pytest.raises(ValueError,match="digest mismatch"):suite.validate_reference(tmp_path)
+    pin=suite.sha(tmp_path/"reference.safetensors")
+    monkeypatch.setattr(suite,"REFERENCE_SHA",pin)
+    (tmp_path/"reference.json").write_text(json.dumps({"reference_sha256":pin}))
+    suite.validate_reference(tmp_path)
