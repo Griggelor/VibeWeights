@@ -276,13 +276,16 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None,cold_shots=False,selection_exclusions=None,native_work_budget=None):
+            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None,cold_shots=False,selection_exclusions=None,native_work_budget=None,native_buffer_budget=None):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
         It receives only the additive group value. No oracle calls before
         participation is fixed. It cannot provide an ideal member assignment.
         """
+        from . import native_buffer_budget as buffers
+        if native_buffer_budget is not None:
+            native_buffer_budget=buffers.normalize(native_buffer_budget)
         if native_work_budget is not None:
             from .native_work_budget import normalize,check
             native_work_budget=normalize(native_work_budget)
@@ -344,11 +347,12 @@ class SocialPopulation:
         if cold_shots:spec['cold_shots']=cold_policy
         if selection_exclusions is not None:spec['selection_exclusions']=list(selection_exclusions)
         if native_work_budget is not None:spec['native_work_budget']=native_work_budget
+        if native_buffer_budget is not None:spec['native_buffer_budget']=native_buffer_budget
         self.db.execute('BEGIN IMMEDIATE')
         try:
             # Genesis may execute native admission checks. Those are not
             # episode work; a budgeted episode requires prior explicit admission.
-            if native_work_budget is not None and not social_revisions.history(self.db,session):
+            if (native_work_budget is not None or native_buffer_budget is not None) and not social_revisions.history(self.db,session):
                 raise ContractError('native work budget requires bound population')
             chain=self._bind(session)
             from .social_selection import residency_snapshot
@@ -448,9 +452,13 @@ class SocialPopulation:
                 # resource refusal aborts the whole episode, never picks a subset.
                 planned=sorted(members|({probe_owner} if probe_owner is not None else set()))
                 work_guard=check(self,payload,planned,native_work_budget)
+            buffer_guard=None
+            if native_buffer_budget is not None:
+                planned=sorted(members|({probe_owner} if probe_owner is not None else set()))
+                buffer_guard=buffers.check(self,payload,planned,native_buffer_budget)
             contributions={}
             for owner in sorted(members):
-                v=_vector(self.cores[owner].contribute(payload),limit=64)
+                v=_vector(buffers.contribute(self.cores[owner],payload,buffer_guard),limit=64)
                 if len(v)!=self.output_width:raise ContractError('social output width')
                 contributions[owner]=list(v);emit(Op.PROBE if owner in exploration_members else Op.PROPOSE,owner)
             evaluated=contributions
@@ -498,7 +506,7 @@ class SocialPopulation:
                 probe_record={'policy':'local-shadow-v1','revision_limit':LOCAL_PROBE_REVISION_LIMIT,
                     'requests':probe_requests,'owner':probe_owner,'observation':None}
                 if probe_owner is not None:
-                    probe_value=_vector(self.cores[probe_owner].contribute(payload),limit=64)
+                    probe_value=_vector(buffers.contribute(self.cores[probe_owner],payload,buffer_guard),limit=64)
                     if len(probe_value)!=self.output_width:raise ContractError('social local probe output width')
                     solo_probe=assess(probe_value)
                     delta=solo_probe['utility']-isolated['empty']['utility']
@@ -567,6 +575,10 @@ class SocialPopulation:
                 if actual!=work_guard['owners'] or receipt['core_calls']+int(probe_owner is not None)!=len(actual):
                     raise ContractError('native work budget invocation mismatch')
                 receipt['native_work_budget']=work_guard
+            if buffer_guard is not None:
+                actual=sorted(set(evaluated)|({probe_owner} if probe_owner is not None else set()))
+                if actual!=buffer_guard['owners']:raise ContractError('native buffer invocation mismatch')
+                receipt['native_buffer_budget']=buffer_guard
             if selection_exclusions is not None:receipt['selection_exclusions']=list(selection_exclusions)
             if cold_shots:receipt['cold_shots']=cold_record
             if residency is not None:receipt['residency']=residency

@@ -350,6 +350,15 @@ class BlindFragmentCore:
         out=self.contribute(pack_ports([[0] for _ in range(count)]))
         if len(out)!=count or any(v not in (-1.,0.,1.) for v in out):
             raise ContractError('blind fragment technical admission')
+    def named_buffer_requirements(self,payload):
+        groups=unpack_ports(payload,self.output_width)
+        lengths=[len(g) for g in groups]
+        if self.feature_mode==FEATURE_DEFAULT:lengths=[sum(lengths)+len(lengths)-1]
+        plan=_plan(self.pool.store,self.m['plan'])
+        return {"device":str(self.pool.store.device),"boundaries":[
+            ["Qwen explicit mask buffers",DecoderSpan.mask_payload_bytes(n)]
+            for n in lengths for _ in plan]}
+
     def logical_workload(self,payload):
         groups=unpack_ports(payload,self.output_width)
         lengths=[len(g) for g in groups]

@@ -179,6 +179,15 @@ class OlmicroPortCore:
         if not torch.isfinite(z).all():raise ContractError("Olmicro nonfinite output")
         return tuple(float(x>THRESHOLD)-float(x< -THRESHOLD) for x in z.tolist())
 
+    def named_buffer_requirements(self,payload):
+        # Every representable segment starts with a fresh native state.
+        bounds=[]
+        for part in self._segments(payload):
+            if part is not None:
+                size=self._kernel.state_payload_bytes(len(part))
+                bounds.extend([["Olmicro prospective state",size],["Olmicro state transition",size]])
+        return {"device":str(self._kernel.device),"boundaries":bounds}
+
     def logical_workload(self,payload):
         lengths=[len(p) for p in self._segments(payload) if p is not None]
         if not lengths:return {"source":None,"segments":[],"blocks":0,"readout_macs":0}
