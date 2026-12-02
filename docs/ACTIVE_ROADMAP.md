@@ -1,4 +1,6 @@
-# Aktive Forschungs- und Entwicklungsroadmap — dev127 integriert, 02.12.2026
+# Aktive Forschungs- und Entwicklungsroadmap — dev128 integriert, 02.12.2026
+
+**Latest integration:** dev128/PR116 merged at 57cfdbf7d2d8ddecb44d33abbd6a8ac32849cbf6 after all14 exact-head workflows SUCCESS. Main combined CPU run46984758070 pending/in progress at handover. PR117 retargeted to main, dev129/130/131 remain candidates; their successful real tests do not replace pending complete CPU gates. Next verify merge regression and exact-head CI before further merges.
 
 **Current pointer — 02.12.2026: dev127 integrated, P3 active; dev128–131 implemented as stacked candidates.** Combined dev126/127 main CPU PASS. dev128 actual mixed Q8 owned payload 1,362,480,100 -> 1,223,871,460 bytes; exact reload and 24/24 equal Qwen contributions, 0/12 verified both arms. dev129 real two-process restart PASS. dev130 fixed relational readout Q8 functional retention 31/32 vs31/32 FP32, zero changed predictions/loss, original-free exact reload; 1,629,110,272 -> 889,864,192 weight bytes incl embedding. dev131 extended target suite and strict Windows HIP gfx1151 gate candidate. No production admission, learned mixed-population retention or actual GPU/UMA acceptance. See [current continuation](DEVELOPMENT_CONTINUATION_DEV131.md) and [CI evidence](../evidence/v08-dev126-131-ci.json). Earlier pointers are historical.
 

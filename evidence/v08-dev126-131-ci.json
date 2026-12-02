@@ -201,5 +201,14 @@
       "bounded_retention": true
     }
   },
-  "scope": "Actual GitHub status/log snapshot; pending gates not accepted. No physical GPU/UMA or production admission."
+  "scope": "Actual GitHub status/log snapshot; pending gates not accepted. No physical GPU/UMA or production admission.",
+  "latest_integration": {
+    "dev": 128,
+    "merge_commit": "57cfdbf7d2d8ddecb44d33abbd6a8ac32849cbf6",
+    "exact_head_workflows": 14,
+    "all_success": true,
+    "combined_main_cpu_run": 46984758070,
+    "combined_status": "pending_at_handover",
+    "pr117_retargeted": "main"
+  }
 }

@@ -1,5 +1,7 @@
 # VibeWeights — aktuelle Übergabe dev131 Kandidat
 
+**Latest integration:** dev128/PR116 merged at 57cfdbf7d2d8ddecb44d33abbd6a8ac32849cbf6 after all14 exact-head workflows SUCCESS. Main combined CPU run46984758070 pending/in progress at handover. PR117 retargeted to main, dev129/130/131 remain candidates; their successful real tests do not replace pending complete CPU gates. Next verify merge regression and exact-head CI before further merges.
+
 ## dev126–131 — Fortsetzung nach Wiederantritt, 02.12.2026
 
 **Integrierte Codebasis dev127:** PR114/dev126 exact-head b5284407bba063945bbc8d5fd1c47135c26419fb merged 3c6f57b9f14321a1df37583c73e68a976acada1b; CI 46964899601, 46964899750, 46964899560 SUCCESS. PR115/dev127 head 3504970dff95fde6615e9ffac6acf7543e22a0ce merged 68a0fb291c90380e94e7c76b31a789943fe39614; CI 46966121390, 46966121166 SUCCESS. Combined main CPU 46980260848 SUCCESS. dev125/PR113 Q4 remains paused; Windows 3.12 local HTTP WinError10053 not proved harmless. No Q4 merge.
