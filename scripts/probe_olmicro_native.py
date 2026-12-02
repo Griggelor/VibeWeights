@@ -57,14 +57,16 @@ def verify_native(args,receipt,root):
         raise ContractError("native reference fixture identity")
     ts=load_file(str(path));used=set();errors=[]
     material=args.output/"prefix.safetensors"
-    p=NativeOlmicroPrefix.from_source(root,receipt,material)
+    p=NativeOlmicroPrefix.from_source(root,receipt,material,device=args.device)
     def compare(key,t):
         expected=ts[key];used.add(key)
+        if t.device!=p.device:raise ContractError("native numerical parity device")
+        t=t.cpu()
         if tuple(expected.shape)!=tuple(t.shape) or expected.dtype!=t.dtype or not torch.allclose(t,expected,atol=ATOL,rtol=RTOL):
             raise ContractError("native numerical parity "+key+" "+str(float((t-expected).abs().max())))
         errors.append({"key":key,"max_abs_delta":float((t-expected).abs().max())})
     for n in CASES:
-        key=f"{n}/tokens";x=ts[key];used.add(key)
+        key=f"{n}/tokens";x=ts[key].to(p.device);used.add(key)
         for i,h in enumerate(p.forward(x)):compare(f"{n}/whole/{i}",h)
         state=p.fresh_state();pos=0
         for j,length in enumerate((n,1,3)):
@@ -79,6 +81,7 @@ def verify_native(args,receipt,root):
     report={"status":"COMPLETED","model_revision":receipt["revision"],"torch_version":str(torch.__version__),
         "transformers_installed_version":importlib.metadata.version("transformers"),
         "material_sha256":p.sha256,"parameter_bytes":p.parameter_bytes,
+        "device":str(p.device),"hip":torch.version.hip,"cuda":torch.version.cuda,
         "reference_sha256":refmeta["reference_sha256"],"comparisons":len(errors),
         "max_abs_delta":max(e["max_abs_delta"] for e in errors),"state_bytes_at_35":p.state_bytes(state),
         "atol":ATOL,"rtol":RTOL,"errors":errors,"scope":"standalone PyTorch native numerical parity; no social competence claim"}
@@ -88,7 +91,9 @@ def verify_native(args,receipt,root):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--data",type=Path,required=True)
     parser.add_argument("--mode",choices=("reference","native"),required=True);parser.add_argument("--code",type=Path)
-    parser.add_argument("--reference",type=Path);parser.add_argument("--output",type=Path,required=True);args=parser.parse_args()
+    parser.add_argument("--reference",type=Path);parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--device",default="cpu");args=parser.parse_args()
+    if args.mode=="reference" and args.device!="cpu":parser.error("upstream reference remains CPU")
     args.output.mkdir(parents=True,exist_ok=False);root=args.data/"model"
     receipt=json.loads((args.data/"source-receipt.json").read_text());verify_data(root,receipt)
     torch.set_num_threads(2)

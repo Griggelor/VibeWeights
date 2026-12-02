@@ -1,0 +1,41 @@
+"""Strict device resolution and Olmicro native material/state boundary.
+
+Small injected shape config only for device lifecycle checks. Actual model
+numerical parity and social ABI smoke remain the separate pinned workflows.
+"""
+import pytest
+import torch
+from safetensors.torch import save_file
+from vibeweights import olmicro_native as native
+from vibeweights.abi import ContractError
+from vibeweights.execution_device import resolve_device
+
+
+def test_native_device_resolution_rejects_unavailable_gpu(monkeypatch,tmp_path):
+    monkeypatch.setattr(torch.cuda,"is_available",lambda:False)
+    with pytest.raises(RuntimeError,match="no CPU fallback"):
+        native.NativeOlmicroPrefix({},tmp_path/"absent",expected_sha256="0"*64,device="cuda:0")
+    with pytest.raises(ValueError):resolve_device("cpu:1")
+    with pytest.raises(ValueError):resolve_device("meta")
+
+
+def test_native_material_state_device_boundary(monkeypatch,tmp_path):
+    class TinyConfig:
+        def __init__(self,raw):
+            self.vocab=2;self.vh=self.kh=self.kv=1;self.kd=self.vd=self.dim=2;self.conv=2
+        def shapes(self):return {"test":(2,)}
+    monkeypatch.setattr(native,"NativeConfig",TinyConfig)
+    path=tmp_path/"tiny.safetensors"
+    save_file({"test":torch.tensor([1.,2.])},str(path))
+    sha=native._digest(path)
+    p=native.NativeOlmicroPrefix({},path,expected_sha256=sha,device="cpu")
+    assert p.device==torch.device("cpu") and p.parameter_bytes==8
+    assert p._t["test"].device==p.device
+    assert p.state_bytes(p.fresh_state())==0
+    with pytest.raises(ContractError,match="numeric input"):
+        p.forward(torch.empty((1,1),device="meta",dtype=torch.long))
+    state=p.fresh_state()
+    state.identity=(*state.identity[:-1],"cuda:0")
+    with pytest.raises(ContractError,match="state identity"):p.state_bytes(state)
+    p.device=torch.device("meta")
+    with pytest.raises(ContractError,match="weights changed"):p.assert_live()
