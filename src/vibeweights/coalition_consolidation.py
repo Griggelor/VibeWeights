@@ -146,6 +146,7 @@ def fit_readout(x,y,cal_x,cal_y):
 
 def stage_consolidation(cooperation,pool,proof,output,*,id,plan,seed,feature_mode='concat-mean-v1',diagnostic_only=False):
     from .blind_fragment import _stage,_plan
+    if getattr(pool,'q8_experimental',False):raise ContractError('Q8 reproduction requires a material-aware contract')
     if type(diagnostic_only) is not bool:raise ContractError('consolidation diagnostic mode')
     validate_group(cooperation,proof);plan=_plan(pool.store,plan);n=proof['output_width']
     def data(rows):

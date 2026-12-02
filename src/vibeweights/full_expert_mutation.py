@@ -169,7 +169,8 @@ def choose_full_parent(pop,session,*,seed):
         raise ContractError("full mutation population")
     state=_source(pop,session);archived=set((state["residency"] or {}).get("archived",[]))
     eligible=sorted(k for k,c in pop.cores.items() if isinstance(c,BlindFragmentCore)
-                    and k not in archived and c.pool.store.device.type=="cpu")
+                    and k not in archived and c.pool.store.device.type=="cpu"
+                    and not getattr(c.pool,'q8_experimental',False))
     return random.Random(seed).choice(eligible) if eligible and len(pop.cores)<32 else None
 
 def stage_full_expert(pop,session,output,*,id,seed,rate=RATE):

@@ -54,7 +54,10 @@ def _plan_resources(pop,session):
             entries=key.store.manifest
             blocks={i for c in live for a,b in _plan(key.store,c.m["plan"]) for i in range(a,b)}
             # Store source may be FP16/BF16; actual execution is FP32.
-            kernel_required=4*sum(_bytes(entries["blocks"][i]["parameters"]) for i in blocks)
+            if getattr(key,'q8_experimental',False):
+                kernel_required=sum(_bytes(key.required_block_bytes(i)) for i in blocks)
+            else:
+                kernel_required=4*sum(_bytes(entries["blocks"][i]["parameters"]) for i in blocks)
             if live:kernel_required+=4*_bytes(entries["embedding"]["parameters"])
             kernel_current=key.weight_bytes()
         elif family=="olmicro":
@@ -72,6 +75,8 @@ def _plan_resources(pop,session):
         total["required_bytes"]=_bytes(total["required_bytes"]+required)
         total["resident_bytes"]=_bytes(total["resident_bytes"]+current)
         rows.append({"family":family,"device":device,"owners":sorted(c.id for c in owners),
+            **({"precision":"Q8","material":key.material_source([list(p) for c in live for p in c.m['plan']])}
+               if family=='qwen' and getattr(key,'q8_experimental',False) else {}),
             "retained":sorted(c.id for c in live),"archived":sorted(c.id for c in owners if c.id in archived),
             "kernel_required_bytes":kernel_required,"adapter_required_bytes":adapter_required,
             "required_bytes":required,"resident_bytes":current})

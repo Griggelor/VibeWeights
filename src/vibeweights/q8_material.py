@@ -45,7 +45,8 @@ def stage_q8_block(store,index,root):
     identity=_hash(manifest);_write(root/"manifest.json",{"manifest":manifest,"sha256":identity})
     return identity
 
-def load_q8_block(store,index,root,*,expected_sha256):
+def inspect_q8_block(store,index,root,*,expected_sha256):
+    """Verify pinned material metadata and file bytes without tensor allocation."""
     source=_source(store,index);_hex(expected_sha256);root=Path(root)
     mpath=root/"manifest.json";path=root/"block.safetensors"
     if (not mpath.is_file() or mpath.is_symlink() or mpath.stat().st_size>65536 or not path.is_file()
@@ -57,6 +58,14 @@ def load_q8_block(store,index,root,*,expected_sha256):
         or m["contract"]!=CONTRACT or m["experimental_only"] is not True or m["source"]!=source
         or m["group"]!=GROUP or m["tile"]!=TILE or m["file_bytes"]!=path.stat().st_size or m["file_sha256"]!=digest(path)):
         raise ContractError("Q8 material identity")
+    if type(m['payload_bytes']) is not int or not 0<m['payload_bytes']<=m['file_bytes']:
+        raise ContractError('Q8 material payload')
+    return m
+
+
+def load_q8_block(store,index,root,*,expected_sha256):
+    m=inspect_q8_block(store,index,root,expected_sha256=expected_sha256)
+    path=Path(root)/'block.safetensors'
     t=load_file(str(path));payload=sum(v.numel()*v.element_size() for v in t.values())
     if payload!=m["payload_bytes"]:raise ContractError("Q8 material payload")
     _,_,Layer,_,_=_hf()

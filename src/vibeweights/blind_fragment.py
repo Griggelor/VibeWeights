@@ -59,6 +59,7 @@ def _source(pool,plan,mode=FEATURE_DEFAULT):
             'max_tokens':store.max_tokens,'separator':pool.separator,
             'pooling':'token-l2-mean-v1'}
     if mode!=FEATURE_DEFAULT:result['feature_mode']=mode
+    if getattr(pool,'q8_experimental',False):result['q8_material']=pool.material_source(plan)
     return result
 
 class BlindNativePool:
@@ -91,6 +92,9 @@ class BlindNativePool:
                 'unique_block_count':len(self.blocks),
                 'scope':'pool-owned parameter tensors; not allocator or process-wide memory'}
 
+    def _load_span(self,start,stop):
+        return self.store.load_span(start,stop)
+
     def _span(self,start,stop):
         key=(start,stop)
         if key in self.spans:return self.spans[key]
@@ -101,7 +105,7 @@ class BlindNativePool:
             if i in self.blocks:i+=1;continue
             j=i+1
             while j<stop and j not in self.blocks:j+=1
-            span=self.store.load_span(i,j)
+            span=self._load_span(i,j)
             self.blocks.update(zip(range(i,j),span.layers))
             i=j
         view=DecoderSpan(self.store.config,[self.blocks[i] for i in range(start,stop)],start,stop,
@@ -245,6 +249,8 @@ def _stage(pool,output,*,id,count,plan,seed,w,b,parents,creation,scale,group_evi
     identifier(id)
     if not isinstance(pool,BlindNativePool) or type(count) is not int or not 3<=count<=8 or type(seed) is not int or not 0<=seed<2**63:
         raise ContractError('blind fragment candidate contract')
+    if getattr(pool,'q8_experimental',False) and creation!='BLIND_COMPOSITION':
+        raise ContractError('Q8 reproduction requires a material-aware contract')
     plan=_plan(pool.store,plan);h=feature_width(pool,count,feature_mode)
     if (w.shape!=(count,h) or b.shape!=(count,) or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in (w,b))):
         raise ContractError('blind fragment adapter shape')
@@ -287,6 +293,8 @@ class BlindFragmentCore:
             or type(m['parents']) is not list or (m['creation']!='EXPERIENTIAL_CONSOLIDATION' and len(m['parents'])!=({'BLIND_COMPOSITION':0,'EXPERIENTIAL_MUTATION':1,'EXPERIENTIAL_RECOMBINATION':2,**dict.fromkeys(RANDOM_EXPLORATION,1)}.get(m['creation'])))
             or ('group_evidence' in m)!=(m['creation']=='EXPERIENTIAL_CONSOLIDATION')):
             raise ContractError('blind fragment manifest integrity')
+        if getattr(pool,'q8_experimental',False) and m['creation']!='BLIND_COMPOSITION':
+            raise ContractError('Q8 reproduction requires a material-aware contract')
         self.id=identifier(m['id']);self.output_width=count;self.artifact_sha256=env['sha256'];self.m=m;self.pool=pool
         self.evidence_store=evidence_store
         self.feature_mode=mode;self.feature_width=feature_width(pool,count,mode)
@@ -363,7 +371,10 @@ class BlindFragmentCore:
         groups=unpack_ports(payload,self.output_width)
         lengths=[len(g) for g in groups]
         if self.feature_mode==FEATURE_DEFAULT:lengths=[sum(lengths)+len(lengths)-1]
-        return {'source':self.pool.source_sha,'segments':lengths,
+        source=self.pool.source_sha
+        if getattr(self.pool,'q8_experimental',False):
+            source=_hash([source,self.pool.material_source(self.m['plan'])])
+        return {'source':source,'segments':lengths,
                 'blocks':sum(end-start for start,end in self.m['plan']),
                 'readout_macs':self.feature_width*self.output_width}
 
@@ -388,6 +399,8 @@ def spawn_variant(cooperation,session,parents,output,*,id,seed,after_episode=Non
         or len({p.id for p in parents})!=len(parents)
         or type(seed) is not int or not 0<=seed<2**63):
         raise ContractError('blind fragment variant contract')
+    if any(getattr(p.pool,'q8_experimental',False) for p in parents):
+        raise ContractError('Q8 reproduction requires a material-aware contract')
     if any(getattr(p,'full_materialized',False) for p in parents):
         raise ContractError('full material experts require material-aware structural reproduction')
     pool=parents[0].pool;count=parents[0].output_width
