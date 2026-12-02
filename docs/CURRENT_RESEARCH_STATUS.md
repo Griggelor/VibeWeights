@@ -1,5 +1,7 @@
 # Current research status — dev124 integrated, 02.12.2026
 
+**Neuester Kandidatenstand nach Wiederantritt (02.12.2026):** dev126/PR114 exakter Head b5284407bba063945bbc8d5fd1c47135c26419fb: CPU, mixed native und komplette CPU-Zielgerätesuite SUCCESS. dev127/PR115 exakter Head 3504970dff95fde6615e9ffac6acf7543e22a0ce: Q8 Realtest und CPU SUCCESS. Beide noch nicht integriert; keine semantische Q8-Promotion oder Hardwareabnahme. dev125/PR113 Q4 Realtest SUCCESS, CPU-Matrix 1/4 FAIL (Windows 3.12, tests/test_platform.py::test_local_http, WinError 10053); Q4 pausiert. [Verifizierte Kandidaten und nächste Schritte](RESEARCH_CONTINUATION_2026-12-02.md) · [Wiederhergestelltes Forschungsdossier](VibeWeights_Forschungsdossier_2026-12-02.md). Historische Angaben zu ausstehenden CI-Läufen weiter unten bleiben als Zeitpunkte erhalten.
+
 **Current pointer — 02.12.2026: dev124 integrated, P3 active.** P0–P2 bounded research decisions remain closed (no stable generalized competence/retention gain); dev115–121 actual mixed CPU weight/work/buffer/reload/scoped memory proof passed. dev122–123 isolated Q4 85.9% owned payload reduction and exact material reload, real-token RMS drift12.9–14.9%, no admission. dev124 upgraded full CPU suite all5 PASS, original reference durably archived, read-only CI uses expiring identical pinned artifact. Actual GPU/UMA/peak/workspace budgets and production Environment acceptance open. See [latest measured status](CURRENT_RESEARCH_STATUS.md) and newest journal entries. Earlier plans and status entries are historical.
 
 
