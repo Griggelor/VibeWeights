@@ -50,9 +50,10 @@ def main():
             require(positive['verified'] and positive['output']==list(EXPECTED),'positive verified release')
             require(not negative['verified'] and negative['output'] is None,'negative withheld release')
             sha=save_native_checkpoint(app,verifier_sha256=VERIFIER)
-            (a.output/'checkpoint.json').write_text(json.dumps({'sha256':sha,'positive':positive,'negative':negative},sort_keys=True),encoding='utf-8')
+            (a.output/'checkpoint.json').write_text(json.dumps({'status':'COMPLETED','device':str(d),'sha256':sha,'positive':positive,'negative':negative},sort_keys=True),encoding='utf-8')
         else:
             saved=json.loads((a.output/'checkpoint.json').read_text(encoding='utf-8'))
+            require(saved.get('status')=='COMPLETED' and saved.get('device')==str(d),'checkpoint device binding')
             kernel.release_weights()
             app=restore_native_checkpoint(db,'s',saved['sha256'],cores=[core],oracle=oracle,oracle_id='parity',verifier_sha256=VERIFIER)
             try:app.run('positive',[1.],PARTS,recall=False)

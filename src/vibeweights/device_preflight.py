@@ -63,6 +63,11 @@ def _check(op,d,dtype,atol,rtol):
             'atol':atol,'rtol':rtol}
 
 
+def is_strix_halo_target(system,hip,architecture):
+    # Strict explicit ROCm architecture evidence; don't infer from name or memory size.
+    return (system=='Windows' and isinstance(hip,str) and bool(hip) and isinstance(architecture,str)
+            and architecture.split(':',1)[0]=='gfx1151')
+
 @torch.inference_mode()
 def probe(request):
     d=_device(request)
@@ -72,7 +77,11 @@ def probe(request):
           'scope':'small synthetic operator checks only; no native model, GPU residency, Q4 or performance acceptance'}
     if d.type=='cuda':
         info['device_name']=torch.cuda.get_device_name(d)
-        info['reported_device_total_memory_bytes']=int(torch.cuda.get_device_properties(d).total_memory)
+        props=torch.cuda.get_device_properties(d)
+        info['reported_device_total_memory_bytes']=int(props.total_memory)
+        arch=getattr(props,'gcnArchName',None)
+        info['gcn_arch_name']=str(arch) if arch is not None else None
+        info['strix_halo_verified']=is_strix_halo_target(platform.system(),torch.version.hip,info['gcn_arch_name'])
     specs=[('embedding_linear_fp32',_embedding_linear,torch.float32,2e-5,2e-5),
            ('causal_attention_fp32',_attention,torch.float32,2e-5,2e-5),
            ('recurrent_conv_fp32',_recurrent,torch.float32,2e-5,2e-5),

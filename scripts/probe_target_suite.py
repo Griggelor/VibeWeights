@@ -32,7 +32,7 @@ def validate_reference(root):
     if sha(p)!=REFERENCE_SHA or json.loads(meta.read_text(encoding="utf-8"))["reference_sha256"]!=REFERENCE_SHA:
         raise ValueError("pinned Olmicro reference digest mismatch")
 
-def plan(repo,out,device,budget,data,pins,wsp,reference,windows):
+def plan(repo,out,device,budget,data,pins,wsp,reference,windows,*,extended=False,strix_halo=False):
     scripts=repo/"scripts"
     common=["--device",device]
     win=["--require-windows"] if windows else []
@@ -51,7 +51,25 @@ def plan(repo,out,device,budget,data,pins,wsp,reference,windows):
         "mixed":["probe_native_population_device.py",*common,*win,"--budget-bytes",str(budget),
                  "--olmicro-data",str(data),"--olmicro-pins",str(pins),"--wsp-source",str(wsp),
                  "--output",str(paths["mixed"].parent)]}
+    if strix_halo:args['operators'].append('--require-strix-halo')
+    if extended:
+        args['mixed'].append('--retention-diagnostic')
+        paths.update({'mixed-q8':out/'mixed-q8'/'report.json','restart-save':out/'restart'/'checkpoint.json',
+                      'restart-restore':out/'restart'/'report.json'})
+        args['mixed-q8']=[*args['mixed']]
+        args['mixed-q8'][args['mixed-q8'].index('--output')+1]=str(paths['mixed-q8'].parent)
+        args['mixed-q8'].append('--q8')
+        for name,phase in (('restart-save','save'),('restart-restore','restore')):
+            args[name]=['probe_native_application_restart.py',*common,'--phase',phase,'--source',str(wsp),'--output',str(paths[name].parent)]
     return [(name,[sys.executable,str(scripts/argv[0]),*argv[1:]],paths[name]) for name,argv in args.items()]
+
+def _verified_response(r,expected):
+    return (type(r) is dict and r.get('contract')=='native-numeric-application-v1' and r.get('verified') is True
+            and r.get('status')=='VERIFIED' and r.get('output')==expected)
+
+def _negative_response(r):
+    return (type(r) is dict and r.get('contract')=='native-numeric-application-v1' and r.get('verified') is False
+            and r.get('status')=='UNVERIFIED' and 'output' in r and r['output'] is None)
 
 def verify(name,r,device,budget):
     if name=="operators":
@@ -72,6 +90,22 @@ def verify(name,r,device,budget):
         return (r.get("comparisons")==148 and r.get("material_sha256")==MATERIAL_SHA
             and r.get("reference_sha256")==REFERENCE_SHA and r.get("state_budget_refusals")==6
             and len(r.get("transition_payload_bytes",[]))==6)
+    if name=='restart-save':
+        return (_verified_response(r.get('positive'),[-1.,1.,1.]) and _negative_response(r.get('negative'))
+                and isinstance(r.get('sha256'),str) and len(r['sha256'])==64)
+    if name=='restart-restore':
+        return (_verified_response(r.get('positive'),[-1.,1.,1.]) and _negative_response(r.get('negative'))
+                and _verified_response(r.get('new_verified'),[-1.,1.,1.]) and r.get('exact_historical_replay') is True
+                and type(r.get('verifier_calls_after_new')) is int and r['verifier_calls_after_new']>0
+                and isinstance(r.get('old_checkpoint'),str) and isinstance(r.get('new_checkpoint'),str)
+                and len(r['old_checkpoint'])==len(r['new_checkpoint'])==64 and r['old_checkpoint']!=r['new_checkpoint'])
+    if name=='mixed-q8':
+        groups=r.get('prepared',{}).get('after',{}).get('groups',[])
+        q=[g for g in groups if g.get('precision')=='Q8']
+        return (verify('mixed',r,device,budget) and r.get('precision')=='Q8' and len(q)==1
+                and q[0].get('owners')==['q0','q1']
+                and [b.get('index') for b in q[0].get('material',{}).get('blocks',[])]==[0,1,2]
+                and len(r.get('retention_diagnostic',[]))==12)
     if name=="mixed":
         return (r.get("budget_bytes")==budget and type(r.get("required_bytes")) is int
             and 0<r["required_bytes"]<=budget and r.get("budget_rejected_without_allocation") is True
@@ -102,6 +136,24 @@ def verify_memory(r,device):
             if any(type(v.get(k)) is not int or v[k]<0 for k in ("peak_additional_allocated_bytes","peak_additional_reserved_bytes")):return False
     return True
 
+def validate_extended(out,device,budget):
+    """Cross-bind independently generated child evidence before suite PASS."""
+    from compare_q8_population import compare
+    def load(p):return json.loads(p.read_text(encoding='utf-8'))
+    fp=out/'mixed'/'report.json';q=out/'mixed-q8'/'report.json'
+    before=out/'restart'/'checkpoint.json';after=out/'restart'/'report.json'
+    f,qr,b,a=map(load,(fp,q,before,after))
+    for name,row in (('mixed',f),('mixed-q8',qr),('restart-save',b),('restart-restore',a)):
+        if not verify(name,row,device,budget):raise ValueError('extended child evidence invalid: '+name)
+    if a['old_checkpoint']!=b['sha256'] or a['positive']!=b['positive'] or a['negative']!=b['negative']:
+        raise ValueError('restart checkpoint linkage mismatch')
+    comparison=compare(f,qr)
+    comparison['inputs_sha256']={str(p.relative_to(out)):sha(p) for p in (fp,q,before,after)}
+    comparison['restart_checkpoint_linkage']=True
+    path=out/'extended-comparison.json'
+    path.write_text(json.dumps(comparison,indent=2,sort_keys=True,allow_nan=False)+'\n',encoding='utf-8')
+    return {'report':path.name,'sha256':sha(path),'scope':comparison['scope'],'restart_checkpoint_linkage':True}
+
 def execute(repo,out,stages,device,budget,timeout):
     results=[]
     for name,argv,path in stages:
@@ -131,6 +183,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--device",required=True,help="cpu or explicit cuda:N (HIP uses torch.cuda)")
     p.add_argument("--require-windows",action="store_true")
+    p.add_argument('--extended',action='store_true',help='include Q8 mixed and actual two-process application restart')
+    p.add_argument('--require-strix-halo',action='store_true',help='require Windows HIP gfx1151 explicitly; no fallback')
     p.add_argument("--budget-bytes",type=int,required=True)
     p.add_argument("--timeout-seconds",type=int,default=1200)
     p.add_argument("--olmicro-data",type=Path,required=True)
@@ -141,19 +195,27 @@ def main():
     if not 0<a.budget_bytes<2**63 or not 1<=a.timeout_seconds<=7200:p.error("explicit positive budget / bounded timeout required")
     import re
     if a.device!="cpu" and not re.fullmatch(r"cuda:(0|[1-9][0-9]*)",a.device):p.error("explicit cpu or cuda:N required")
+    if a.require_strix_halo and (not a.require_windows or not a.extended or not a.device.startswith('cuda:')):
+        p.error('Strix Halo acceptance requires --require-windows --extended and explicit GPU')
     repo=Path(__file__).resolve().parents[1]
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
     report={"contract":"target-device-suite-v1","status":"FAIL","device":a.device,
         "platform":platform.platform(),"python":sys.version.split()[0],"budget_bytes":a.budget_bytes,
         "timeout_seconds_per_probe":a.timeout_seconds,"reference_sha256":REFERENCE_SHA,
         "scope":"sequential technical probes; no physical VRAM/UMA, peak, throughput or competence acceptance","stages":[]}
+    if a.extended:report['extended']=True
+    if a.require_strix_halo:report['required_target']='Windows HIP gfx1151'
     try:
         if a.require_windows and platform.system()!="Windows":raise RuntimeError("Windows required")
         reference=a.olmicro_reference.resolve();validate_reference(reference)
         stages=plan(repo,out,a.device,a.budget_bytes,a.olmicro_data.resolve(),repo/"evidence/olmicro-275m-source-pins.json",
-                    a.wsp_source.resolve(),reference,a.require_windows)
+                    a.wsp_source.resolve(),reference,a.require_windows,extended=a.extended,strix_halo=a.require_strix_halo)
         report["stages"]=execute(repo,out,stages,a.device,a.budget_bytes,a.timeout_seconds)
         if len(report["stages"])==len(stages) and all(s["status"]=="PASS" for s in report["stages"]):
+            if a.extended:report['extended_evidence']=validate_extended(out,a.device,a.budget_bytes)
+            if a.require_strix_halo:
+                op=json.loads((out/'operators.json').read_text(encoding='utf-8'))
+                if op.get('strix_halo_verified') is not True:raise ValueError('target identity proof missing')
             report["status"]="PASS"
     except (OSError,ValueError,RuntimeError,KeyError,TypeError) as exc:
         report["error"]=f"{type(exc).__name__}: {exc}"

@@ -50,3 +50,28 @@ def test_scoped_memory_required_in_upgraded_suite():
     assert suite.verify_memory(r,"cpu")
     assert not suite.verify_memory(r,"cuda:0")
     assert not suite.verify_memory({**r,"phases":r["phases"][:-1]},"cpu")
+
+
+def test_extended_target_suite_and_strict_strix_identity(tmp_path):
+    from vibeweights.device_preflight import is_strix_halo_target
+    p=suite.plan(tmp_path,tmp_path/'out','cuda:0',2048,tmp_path/'data',tmp_path/'pins',tmp_path/'wsp',tmp_path/'ref',True,extended=True,strix_halo=True)
+    assert [x[0] for x in p]==['operators','wsp','qwen','olmicro','mixed','mixed-q8','restart-save','restart-restore']
+    assert '--require-strix-halo' in p[0][1] and '--q8' in p[5][1]
+    assert '--retention-diagnostic' in p[4][1] and '--retention-diagnostic' in p[5][1]
+    assert all(x[1][x[1].index('--device')+1]=='cuda:0' for x in p)
+    assert is_strix_halo_target('Windows','7.2.1','gfx1151:sramecc-:xnack-')
+    assert not is_strix_halo_target('Windows','7.2.1','gfx1100')
+    assert not is_strix_halo_target('Linux','7.2.1','gfx1151')
+    assert not is_strix_halo_target('Windows',None,'gfx1151')
+    assert not is_strix_halo_target('Windows','7.2.1',None)
+
+def test_restart_report_requires_verified_and_negative_paths():
+    good={'contract':'native-numeric-application-v1','verified':True,'status':'VERIFIED','output':[-1.,1.,1.]}
+    bad={'contract':'native-numeric-application-v1','verified':False,'status':'UNVERIFIED','output':None}
+    r={'status':'COMPLETED','device':'cpu','sha256':'1'*64,'positive':good,'negative':bad}
+    assert suite.verify('restart-save',r,'cpu',2048)
+    assert not suite.verify('restart-save',{**r,'negative':good},'cpu',2048)
+    rr={**r,'old_checkpoint':'1'*64,'new_checkpoint':'2'*64,'exact_historical_replay':True,'new_verified':good,'verifier_calls_after_new':4}
+    assert suite.verify('restart-restore',rr,'cpu',2048)
+    assert not suite.verify('restart-restore',{**rr,'exact_historical_replay':False},'cpu',2048)
+    assert not suite.verify('restart-restore',{**rr,'device':'cuda:0'},'cpu',2048)

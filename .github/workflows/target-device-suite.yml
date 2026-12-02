@@ -7,6 +7,9 @@ on:
       - 'scripts/unpack_target_reference.py'
       - 'src/vibeweights/scoped_memory.py'
       - 'scripts/probe_native_population_device.py'
+      - 'scripts/probe_native_application_restart.py'
+      - 'scripts/probe_native_device.py'
+      - 'src/vibeweights/device_preflight.py'
       - '.github/workflows/target-device-suite.yml'
   workflow_dispatch:
 permissions:
@@ -54,7 +57,7 @@ jobs:
       - name: Acquire pinned Olmicro data
         run: python scripts/acquire_olmicro_source.py --output olmicro-data --pins evidence/olmicro-275m-source-pins.json
       - name: Complete sequential CPU reference suite
-        run: python scripts/probe_target_suite.py --device cpu --budget-bytes 2147483648 --olmicro-data olmicro-data --olmicro-reference reference --wsp-source upstream --output target-suite
+        run: python scripts/probe_target_suite.py --device cpu --budget-bytes 2147483648 --olmicro-data olmicro-data --olmicro-reference reference --wsp-source upstream --output target-suite --extended
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -64,4 +67,6 @@ jobs:
             target-suite/*.log
             target-suite/operators.json
             target-suite/*/report.json
+            target-suite/restart/checkpoint.json
+            target-suite/extended-comparison.json
           if-no-files-found: warn
