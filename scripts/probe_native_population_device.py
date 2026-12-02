@@ -1,0 +1,117 @@
+"""Technical mixed-native population/device/weight-budget probe, not competence training."""
+import argparse
+import json
+import platform
+from pathlib import Path
+import torch
+from vibeweights.abi import ContractError
+from vibeweights.coalition import Cooperation
+from vibeweights.execution_device import resolve_device
+from vibeweights.native_resources import plan_native_resources,prepare_native_resources,device_memory_snapshot
+from vibeweights.qwen3_fragments import MODEL_ID,REVISION,extract,FragmentStore,_hash
+from vibeweights.blind_fragment import BlindNativePool,BlindFragmentCore,stage_blind,FEATURE_SEGMENTS
+from vibeweights.looped_wsp import LoopedParityCore
+from vibeweights.looped_wsp_social import LoopedPortCore
+from vibeweights.olmicro_native import NativeOlmicroPrefix
+from vibeweights.olmicro_social import ExactTokenTransport,OlmicroPortCore,stage_olmicro,MATERIAL_SHA
+from vibeweights.fragment_multiport import pack_ports
+from vibeweights.social_learning import SocialPopulation
+from vibeweights.social_selection import _source
+from vibeweights.factory import digest
+
+TOKENIZER_SHA="c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+
+def require(ok,why):
+    if not ok:raise ContractError(why)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--device",required=True)
+    p.add_argument("--require-windows",action="store_true")
+    p.add_argument("--budget-bytes",type=int,required=True)
+    p.add_argument("--olmicro-data",type=Path,required=True)
+    p.add_argument("--olmicro-pins",type=Path,required=True)
+    p.add_argument("--wsp-source",type=Path,required=True)
+    p.add_argument("--output",type=Path,required=True)
+    a=p.parse_args()
+    require(not a.require_windows or platform.system()=="Windows","Windows required")
+    require(0<a.budget_bytes<2**63,"explicit positive weight budget")
+    device=resolve_device(a.device);torch.set_num_threads(2)
+    a.output.mkdir(parents=True,exist_ok=False)
+    initial=device_memory_snapshot(device)
+    from huggingface_hub import snapshot_download
+    from tokenizers import Tokenizer
+    qwen=Path(snapshot_download(MODEL_ID,revision=REVISION,
+                     allow_patterns=["config.json","model.safetensors","LICENSE","tokenizer.json"]))
+    require(digest(qwen/"tokenizer.json")==TOKENIZER_SHA,"Qwen tokenizer pin")
+    extract(qwen,a.output/"qwen",model_id=MODEL_ID,revision=REVISION,origin="PRETRAINED",scales=[6,8,16])
+    pool=BlindNativePool(FragmentStore(a.output/"qwen",device=device,max_tokens=128),separator=1)
+    qs=[]
+    for i,plan in enumerate(([[0,2]],[[1,3]])):
+        root=a.output/f"q{i}";stage_blind(pool,root,id=f"q{i}",count=3,plan=plan,
+                    seed=115001+i,feature_mode=FEATURE_SEGMENTS)
+        qs.append(BlindFragmentCore(pool,root))
+    pins=json.loads(a.olmicro_pins.read_text());receipt=json.loads((a.olmicro_data/"source-receipt.json").read_text())
+    require(receipt["revision"]==pins["revision"] and receipt["files"]==pins["files"],"Olmicro pinned receipt")
+    kernel=NativeOlmicroPrefix.from_source(a.olmicro_data/"model",receipt,a.output/"olmicro.safetensors",device=device)
+    require(kernel.sha256==MATERIAL_SHA,"Olmicro prefix pin")
+    transport=ExactTokenTransport(qwen/"tokenizer.json",a.olmicro_data/"model/tokenizer.json",source_sha256=TOKENIZER_SHA)
+    stage_olmicro(kernel,transport,a.output/"o0",id="o0",count=3,seed=101001)
+    o=OlmicroPortCore(kernel,transport,a.output/"o0")
+    tok=Tokenizer.from_file(str(qwen/"tokenizer.json"))
+    alphabet=[tok.encode(x,add_special_tokens=False).ids for x in ("0","1")]
+    require(all(len(x)==1 for x in alphabet) and alphabet[0]!=alphabet[1],"binary numeric transport")
+    wkernel=LoopedParityCore(a.wsp_source,device=device)
+    w=LoopedPortCore("w0",wkernel,count=3,alphabet=tuple(x[0] for x in alphabet),transport_sha256=TOKENIZER_SHA)
+    cores=[*qs,o,w]
+    bits=[(0,1,1),(1,0,0,1),(1,1,1)]
+    payload=pack_ports([[alphabet[v][0] for v in group] for group in bits])
+    expected=tuple(float(2*(sum(group)%2)-1) for group in bits)
+    def oracle(value):
+        return value==expected,max(-1.,1.-sum(abs(x-y) for x,y in zip(value,expected))/3)
+    db=Cooperation(a.output/"population.sqlite")
+    try:
+        pop=SocialPopulation(db,cores,width=1,credit_policy="isolated-activation-v2",
+             impulse_source_sha256="1"*64,reference_abi="signed-binary-multiport-v1",experimental_policy="blind-fragment-v1")
+        # Fixed technical all-active test, not a production routing policy.
+        first=pop.run("s","before",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False)
+        require(tuple(first["contributions"]["w0"])==expected,"independent WSP oracle")
+        require(set(first["contributions"])==set(pop.cores),"mixed native invocation")
+        identities=dict(pop.identities);source=_source(pop,"s")
+        # Explicit test-only cold-runtime reset at idle; never automatic
+        # eviction of active owners in the production resource manager.
+        for c in qs:c.release_adapter()
+        pool.trim([]);o.release_adapter();kernel.release_weights();wkernel.release_weights()
+        cold=plan_native_resources(pop,"s")
+        d=str(device)
+        require(set(cold["devices"])=={d} and not cold["unmanaged"],"single managed device")
+        target=cold["devices"][d]["required_bytes"]
+        require(target>0 and cold["devices"][d]["resident_bytes"]==0,"cold owned payload")
+        try:prepare_native_resources(pop,"s",budgets={d:target-1})
+        except ContractError as exc:
+            require("budget exceeded" in str(exc),"wrong refusal")
+        else:raise ContractError("insufficient budget accepted")
+        require(plan_native_resources(pop,"s")==cold,"budget rejection mutated resources")
+        prepared=prepare_native_resources(pop,"s",budgets={d:a.budget_bytes})
+        require(prepared["after"]["devices"][d]["resident_bytes"]==target,"resident target")
+        require(set(pool.blocks)=={0,1,2},"shared native blocks")
+        require(_source(pop,"s")==source and pop.identities==identities,"preparation changed history")
+        second=pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False)
+        require(second["contributions"]==first["contributions"] and second["candidate"]==first["candidate"]
+             and second["verified"]==first["verified"],"same-device replay")
+        require(all(v.device==device for c in qs for v in c.resident_adapter().values()),"Qwen adapter device")
+        require(pool.embedding.device==device and all(p.device==device for layer in pool.blocks.values() for p in layer.parameters()),"Qwen native device")
+        require(all(v.device==device for v in kernel._t.values()) and all(v.device==device for v in o._t.values()),"Olmicro material device")
+        require(all(v.device==device for v in wkernel._torch_tensors().values()),"WSP material device")
+        report={"status":"COMPLETED","scope":"technical all-active mixed native device and persistent owned-weight budget, no competence or physical UMA acceptance",
+            "device":d,"budget_bytes":a.budget_bytes,"required_bytes":target,"initial_telemetry":initial,
+            "model_identities":identities,"population_sha256":_hash(pop.spec),"cold":cold,
+            "prepared":prepared,"budget_rejected_without_allocation":True,
+            "same_device_replay":True,"independent_wsp_oracle":True,
+            "combined_verified":second["verified"],"combined_candidate":second["candidate"],
+            "contributions":second["contributions"],"final_telemetry":device_memory_snapshot(device)}
+        (a.output/"report.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+        print(json.dumps({k:v for k,v in report.items() if k not in ("cold","prepared")},indent=2))
+    finally:db.close()
+    return 0
+if __name__=="__main__":raise SystemExit(main())
