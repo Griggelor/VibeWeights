@@ -33,6 +33,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--device",required=True)
     p.add_argument("--require-windows",action="store_true")
+    p.add_argument('--q8',action='store_true',help='explicit experimental Q8 block material')
+    p.add_argument('--retention-diagnostic',action='store_true',help='fixed matched frozen diagnostic cases')
     p.add_argument("--budget-bytes",type=int,required=True)
     p.add_argument("--olmicro-data",type=Path,required=True)
     p.add_argument("--olmicro-pins",type=Path,required=True)
@@ -56,7 +58,19 @@ def main():
     shutil.copyfile(qwen/"tokenizer.json",source_tokenizer)
     require(not source_tokenizer.is_symlink() and digest(source_tokenizer)==TOKENIZER_SHA,"Qwen tokenizer copy pin")
     extract(qwen,a.output/"qwen",model_id=MODEL_ID,revision=REVISION,origin="PRETRAINED",scales=[6,8,16])
-    pool=BlindNativePool(FragmentStore(a.output/"qwen",device=device,max_tokens=128),separator=1)
+    store=FragmentStore(a.output/'qwen',device=device,max_tokens=128)
+    if a.q8:
+        from vibeweights.q8_material import stage_q8_block
+        from vibeweights.q8_population import Q8NativePool
+        cpu=FragmentStore(store.root,device='cpu',max_tokens=128)
+        materials={i:(a.output/'q8'/str(i),stage_q8_block(cpu,i,a.output/'q8'/str(i))) for i in range(3)}
+        pool=Q8NativePool(store,separator=1,materials=materials)
+        # Only the probe-owned extracted block copies are removed from the load path.
+        for i in range(3):
+            path=store.root/(store.manifest['blocks'][i]['sha256']+'.safetensors')
+            path.rename(a.output/('original-'+str(i)+'.safetensors'))
+    else:
+        pool=BlindNativePool(store,separator=1)
     qs=[]
     for i,plan in enumerate(([[0,2]],[[1,3]])):
         root=a.output/f"q{i}";stage_blind(pool,root,id=f"q{i}",count=3,plan=plan,
@@ -136,10 +150,28 @@ def main():
         require(second["contributions"]==first["contributions"] and second["candidate"]==first["candidate"]
              and second["verified"]==first["verified"],"same-device replay")
         require(all(v.device==device for c in qs for v in c.resident_adapter().values()),"Qwen adapter device")
-        require(pool.embedding.device==device and all(p.device==device for layer in pool.blocks.values() for p in layer.parameters()),"Qwen native device")
+        require(pool.embedding.device==device and all(p.device==device for layer in pool.blocks.values() for p in layer.state_dict().values()),"Qwen native device")
         require(all(v.device==device for v in kernel._t.values()) and all(v.device==device for v in o._t.values()),"Olmicro material device")
         require(all(v.device==device for v in wkernel._torch_tensors().values()),"WSP material device")
-        report={"status":"COMPLETED","scope":"technical all-active mixed native device and persistent owned-weight budget, no competence or physical UMA acceptance",
+        diagnostic=[]
+        if a.retention_diagnostic:
+            # Fixed fresh cases, not a learned Qwen competence or promotion gate.
+            import random
+            rng=random.Random(128003)
+            for i in range(12):
+                groups=[[rng.randrange(2) for _ in range(2+(i+j)%7)] for j in range(3)]
+                expected=tuple(float(2*(sum(group)%2)-1) for group in groups)
+                parts=[[alphabet[v][0] for v in group] for group in groups]
+                pl=pack_ports(parts)
+                case_app=NativeApplication(pop,'s',oracle=oracle,oracle_id='parity',weight_budgets={d:a.budget_bytes},
+                    work_budget=exact_test_budget(pop,pl,sorted(pop.cores)),
+                    buffer_budget=exact_buffer_budget(pop,pl,sorted(pop.cores)),diagnostic_all_active=True)
+                rr=case_app.run(f'diagnostic-{i}',[1.],parts,learn=False,recall=False)
+                raw=db.db.execute('SELECT receipt FROM social_episodes_v1 WHERE session=? AND episode=?',('s',f'diagnostic-{i}')).fetchone()[0]
+                receipt=json.loads(raw)
+                require(tuple(receipt['contributions']['w0'])==expected,'diagnostic independent WSP oracle')
+                diagnostic.append({'case':i,'bits':groups,'expected':list(expected),'response':rr,'contributions':receipt['contributions']})
+        report={"status":"COMPLETED","precision":"Q8" if a.q8 else "FP32","retention_diagnostic":diagnostic,"scope":"technical all-active mixed native device and persistent owned-weight budget, no competence or physical UMA acceptance",
             "device":d,"budget_bytes":a.budget_bytes,"required_bytes":target,"initial_telemetry":initial,
             "model_identities":identities,"population_sha256":_hash(pop.spec),"cold":cold,
             "prepared":prepared,"budget_rejected_without_allocation":True,

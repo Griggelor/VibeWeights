@@ -4,6 +4,11 @@ on:
     paths:
       - 'scripts/probe_native_population_device.py'
       - 'src/vibeweights/native_resources.py'
+      - 'src/vibeweights/q8_population.py'
+      - 'src/vibeweights/q8_material.py'
+      - 'src/vibeweights/blind_fragment.py'
+      - 'experiments/fragment_tests/test_q8_population.py'
+      - 'scripts/compare_q8_population.py'
       - '.github/workflows/native-population-device.yml'
   workflow_dispatch:
 permissions:
@@ -30,6 +35,8 @@ jobs:
           python -m pip check
       - name: Verify resource plan
         run: python -m pytest -q tests/test_native_resources_v08.py
+      - name: Q8 residency integration tests
+        run: python -m pytest -q experiments/fragment_tests/test_q8_population.py
       - name: Acquire pinned WSP material
         run: |
           set -euo pipefail
@@ -40,10 +47,17 @@ jobs:
       - name: Acquire pinned Olmicro data
         run: python scripts/acquire_olmicro_source.py --output olmicro-data --pins evidence/olmicro-275m-source-pins.json
       - name: Real mixed native explicit CPU preparation and replay
-        run: python scripts/probe_native_population_device.py --device cpu --budget-bytes 2147483648 --olmicro-data olmicro-data --olmicro-pins evidence/olmicro-275m-source-pins.json --wsp-source upstream --output mixed-device
+        run: python scripts/probe_native_population_device.py --device cpu --budget-bytes 2147483648 --olmicro-data olmicro-data --olmicro-pins evidence/olmicro-275m-source-pins.json --wsp-source upstream --output mixed-device --retention-diagnostic
+      - name: Matched Q8 population diagnostic
+        run: |
+          python scripts/probe_native_population_device.py --device cpu --budget-bytes 2147483648 --olmicro-data olmicro-data --olmicro-pins evidence/olmicro-275m-source-pins.json --wsp-source upstream --output mixed-q8 --q8 --retention-diagnostic
+          python scripts/compare_q8_population.py mixed-device/report.json mixed-q8/report.json --output comparison.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: mixed-native-device-evidence
-          path: mixed-device/report.json
+          path: |
+            mixed-device/report.json
+            mixed-q8/report.json
+            comparison.json
           if-no-files-found: warn
