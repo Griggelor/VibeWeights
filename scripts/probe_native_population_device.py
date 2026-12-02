@@ -10,6 +10,7 @@ from vibeweights.coalition import Cooperation
 from vibeweights.execution_device import resolve_device
 from vibeweights.native_resources import plan_native_resources,prepare_native_resources,device_memory_snapshot
 from vibeweights.native_work_budget import exact_test_budget
+from vibeweights.scoped_memory import ScopedMemory
 from vibeweights.native_buffer_budget import exact_test_budget as exact_buffer_budget
 from vibeweights.qwen3_fragments import MODEL_ID,REVISION,extract,FragmentStore,_hash
 from vibeweights.blind_fragment import BlindNativePool,BlindFragmentCore,stage_blind,FEATURE_SEGMENTS
@@ -42,6 +43,7 @@ def main():
     device=resolve_device(a.device);torch.set_num_threads(2)
     a.output.mkdir(parents=True,exist_ok=False)
     initial=device_memory_snapshot(device)
+    memory=ScopedMemory(device)
     from huggingface_hub import snapshot_download
     from tokenizers import Tokenizer
     qwen=Path(snapshot_download(MODEL_ID,revision=REVISION,
@@ -82,14 +84,16 @@ def main():
         pop=SocialPopulation(db,cores,width=1,credit_policy="isolated-activation-v2",
              impulse_source_sha256="1"*64,reference_abi="signed-binary-multiport-v1",experimental_policy="blind-fragment-v1")
         # Fixed technical all-active test, not a production routing policy.
-        first=pop.run("s","before",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False)
+        first=memory.measure("initial_admission_and_inference",lambda:pop.run("s","before",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False))
         require(tuple(first["contributions"]["w0"])==expected,"independent WSP oracle")
         require(set(first["contributions"])==set(pop.cores),"mixed native invocation")
         identities=dict(pop.identities);source=_source(pop,"s")
         # Explicit test-only cold-runtime reset at idle; never automatic
         # eviction of active owners in the production resource manager.
-        for c in qs:c.release_adapter()
-        pool.trim([]);o.release_adapter();kernel.release_weights();wkernel.release_weights()
+        def drop_owned():
+            for c in qs:c.release_adapter()
+            pool.trim([]);o.release_adapter();kernel.release_weights();wkernel.release_weights()
+        memory.measure("release_owned_weights",drop_owned)
         cold=plan_native_resources(pop,"s")
         d=str(device)
         require(set(cold["devices"])=={d} and not cold["unmanaged"],"single managed device")
@@ -100,7 +104,7 @@ def main():
             require("budget exceeded" in str(exc),"wrong refusal")
         else:raise ContractError("insufficient budget accepted")
         require(plan_native_resources(pop,"s")==cold,"budget rejection mutated resources")
-        prepared=prepare_native_resources(pop,"s",budgets={d:a.budget_bytes})
+        prepared=memory.measure("cold_weight_preparation",lambda:prepare_native_resources(pop,"s",budgets={d:a.budget_bytes}))
         require(prepared["after"]["devices"][d]["resident_bytes"]==target,"resident target")
         require(set(pool.blocks)=={0,1,2},"shared native blocks")
         require(_source(pop,"s")==source and pop.identities==identities,"preparation changed history")
@@ -118,7 +122,7 @@ def main():
         except ContractError as exc:require("LoopedWSP K/V cache budget exceeded" in str(exc),"wrong buffer refusal")
         else:raise ContractError("insufficient buffer budget accepted")
         require(_source(pop,"s")==source,"buffer refusal mutated history")
-        second=pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False,native_work_budget=work_budget,native_buffer_budget=buffer_budget)
+        second=memory.measure("budgeted_warm_inference",lambda:pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False,native_work_budget=work_budget,native_buffer_budget=buffer_budget))
         require(second["contributions"]==first["contributions"] and second["candidate"]==first["candidate"]
              and second["verified"]==first["verified"],"same-device replay")
         require(all(v.device==device for c in qs for v in c.resident_adapter().values()),"Qwen adapter device")
@@ -133,7 +137,8 @@ def main():
             "native_work_budget":second["native_work_budget"],"insufficient_work_rejected":True,
             "native_buffer_budget":second["native_buffer_budget"],"insufficient_buffer_rejected":True,
             "combined_verified":second["verified"],"combined_candidate":second["candidate"],
-            "contributions":second["contributions"],"final_telemetry":device_memory_snapshot(device)}
+            "contributions":second["contributions"],"final_telemetry":device_memory_snapshot(device),
+            "scoped_memory":memory.report()}
         (a.output/"report.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")
         print(json.dumps({k:v for k,v in report.items() if k not in ("cold","prepared")},indent=2))
     finally:db.close()
