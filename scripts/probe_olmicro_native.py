@@ -65,12 +65,22 @@ def verify_native(args,receipt,root):
         if tuple(expected.shape)!=tuple(t.shape) or expected.dtype!=t.dtype or not torch.allclose(t,expected,atol=ATOL,rtol=RTOL):
             raise ContractError("native numerical parity "+key+" "+str(float((t-expected).abs().max())))
         errors.append({"key":key,"max_abs_delta":float((t-expected).abs().max())})
+    rejected=0;transitions=[]
     for n in CASES:
         key=f"{n}/tokens";x=ts[key].to(p.device);used.add(key)
-        for i,h in enumerate(p.forward(x)):compare(f"{n}/whole/{i}",h)
+        for i,h in enumerate(p.forward(x,state_transition_budget_bytes=p.state_payload_bytes(x.shape[1]))):compare(f"{n}/whole/{i}",h)
         state=p.fresh_state();pos=0
         for j,length in enumerate((n,1,3)):
-            for i,h in enumerate(p.forward(x[:,pos:pos+length],state)):compare(f"{n}/{j}/h/{i}",h)
+            cap=p.state_bytes(state)+p.state_payload_bytes(pos+length)
+            prior={name:list(getattr(state,name)) for name in STATE_NAMES}
+            try:p.forward(x[:,pos:pos+length],state,state_transition_budget_bytes=cap-1)
+            except ContractError as exc:
+                if "Olmicro state transition budget exceeded" not in str(exc):raise
+            else:raise ContractError("Olmicro insufficient state budget accepted")
+            if state.tokens!=pos or any(a is not b for name in STATE_NAMES for a,b in zip(prior[name],getattr(state,name))):
+                raise ContractError("Olmicro refusal changed state")
+            rejected+=1;transitions.append(cap)
+            for i,h in enumerate(p.forward(x[:,pos:pos+length],state,state_transition_budget_bytes=cap)):compare(f"{n}/{j}/h/{i}",h)
             for name in STATE_NAMES:
                 for i,t in enumerate(getattr(state,name)):
                     if t is not None:compare(f"{n}/{j}/{name}/{i}",t)
@@ -84,6 +94,7 @@ def verify_native(args,receipt,root):
         "device":str(p.device),"hip":torch.version.hip,"cuda":torch.version.cuda,
         "reference_sha256":refmeta["reference_sha256"],"comparisons":len(errors),
         "max_abs_delta":max(e["max_abs_delta"] for e in errors),"state_bytes_at_35":p.state_bytes(state),
+        "state_budget_refusals":rejected,"transition_payload_bytes":transitions,
         "atol":ATOL,"rtol":RTOL,"errors":errors,"scope":"standalone PyTorch native numerical parity; no social competence claim"}
     (args.output/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({k:v for k,v in report.items() if k!="errors"},indent=2))
