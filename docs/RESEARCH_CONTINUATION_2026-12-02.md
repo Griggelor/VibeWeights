@@ -1,5 +1,7 @@
 # VibeWeights — Rekonstruktion und operative Fortsetzung nach Literaturrecherche
 
+**Fortsetzung nach diesem historischen Planungsstand:** [DEVELOPMENT_CONTINUATION_DEV131.md](DEVELOPMENT_CONTINUATION_DEV131.md) enthält neuere integrierte dev126/127, Kandidaten dev128–131, tatsächliche Testergebnisse und nächste Arbeitsschritte. Die hier beschriebene ursprüngliche Planung bleibt als Historie erhalten.
+
 Stand: 02.12.2026 · Planungsstand nach Chat-Abbruch. Keine neue Architekturfreigabe, keine Codeintegration in diesem Dokumentationsschritt.
 
 ## Einstieg für die nächste Instanz

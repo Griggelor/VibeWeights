@@ -3,7 +3,7 @@
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)
-![Research stage](https://img.shields.io/badge/research-dev124-blue)
+![Research stage](https://img.shields.io/badge/research-dev127-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue)
 
 **Local-first AI research · Decentralized neural experts · Weight-space programming · Continual learning**
@@ -18,7 +18,7 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 ## Current research status
 
-**Updated 2 December 2026 · dev124 integrated · P3 platform/runtime work.** Development rounds are research milestones; the Python package metadata remains the historical `0.8.0.dev28` until a consolidated application release. No production Environment, general intelligence, or target GPU acceptance is claimed.
+**Updated 2 December 2026 · dev127 integrated · P3 platform/runtime work · dev128–131 candidates.** Development rounds are research milestones; the Python package metadata remains the historical `0.8.0.dev28` until a consolidated application release. No production Environment, general intelligence, or target GPU acceptance is claimed.
 
 | Research track | Demonstrated | Still open |
 |---|---|---|
@@ -28,6 +28,8 @@ The long-term ambition is a system that becomes more capable through use, with l
 | **P3 — shared runtime and residency (dev110–124)** | Explicit device paths for all three native families, exact source reload, shared-weight accounting, managed per-device weight budget, real mixed CPU test, per-episode logical work limits, named native buffer ceilings, coalition preflight, scoped memory telemetry, full target-device CPU diagnostic suite and isolated Q4 feasibility | Actual Windows/Strix Halo GPU execution, physical VRAM/UMA and peak/workspace limits, quantized inference and unified production path |
 
 ### Measured evidence
+
+**Latest actual candidate evidence (not merged):** dev128 mixed Q8 shared residency and original-free reload, owned payload 1.362 -> 1.224 GB, equal Qwen contributions24/24 but neither population verified any of12 diagnostic cases. dev129 actual two-process application restart PASS. dev130 frozen previously demonstrated relational readout retained 31/32 classifications exactly (FP32 and Q8), 45.4% fewer weight bytes incl embedding. dev131 extended target-suite candidate. Main combined CPU CI after dev126/127 PASS. See [continuation and exact-head CI](docs/DEVELOPMENT_CONTINUATION_DEV131.md). No GPU/physical UMA or production acceptance.
 
 - **Native Olmicro:** 148 upstream hidden-state/cache comparisons passed at fixed FP32 tolerances; maximum absolute delta 5.72e-6. The original source and material hash are unchanged.
 - **LoopedWSP:** 161/161 independent parity cases; 168 numerical comparisons including seven loop-depth variations match the original exactly on NumPy and explicit Torch FP64 CPU. A deliberately different 16-loop depth still fails the oracle exactly as the original.

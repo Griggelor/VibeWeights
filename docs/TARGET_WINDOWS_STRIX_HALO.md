@@ -1,5 +1,7 @@
 # Zielsystem: Windows 11 / AMD Strix Halo
 
+**Latest pointer (02.12.2026):** dev127 integrated; dev128–131 candidates extend mixed Q8 residency and two-process restart. Proposed dev131 extended suite on [PR119](https://github.com/Griggelor/VibeWeights/pull/119) adds explicit Windows HIP gfx1151 check; use only after integrated/verified. Actual hardware, DXGI and physical UMA still OPEN. [Continuation](DEVELOPMENT_CONTINUATION_DEV131.md).
+
 Primäre Zielplattform laut Nutzer: Windows 11 auf AMD Strix Halo. Linux bleibt CPU-Referenz, nicht Abnahmeersatz. Konkrete RAM-/UMA-Konfiguration, Treiberversion, PyTorch-Build und GPU-Backend sind noch nicht erhoben. Keine Annahme eines bestimmten verfügbaren HIP-Builds oder einer bestimmten VRAM-Größe.
 
 ## Aktueller Stand (02.12.2026, dev124 integriert)

@@ -1,4 +1,8 @@
-# Aktive Forschungs- und Entwicklungsroadmap — dev124 integriert, 02.12.2026
+# Aktive Forschungs- und Entwicklungsroadmap — dev127 integriert, 02.12.2026
+
+**Current pointer — 02.12.2026: dev127 integrated, P3 active; dev128–131 implemented as stacked candidates.** Combined dev126/127 main CPU PASS. dev128 actual mixed Q8 owned payload 1,362,480,100 -> 1,223,871,460 bytes; exact reload and 24/24 equal Qwen contributions, 0/12 verified both arms. dev129 real two-process restart PASS. dev130 fixed relational readout Q8 functional retention 31/32 vs31/32 FP32, zero changed predictions/loss, original-free exact reload; 1,629,110,272 -> 889,864,192 weight bytes incl embedding. dev131 extended target suite and strict Windows HIP gfx1151 gate candidate. No production admission, learned mixed-population retention or actual GPU/UMA acceptance. See [current continuation](DEVELOPMENT_CONTINUATION_DEV131.md) and [CI evidence](../evidence/v08-dev126-131-ci.json). Earlier pointers are historical.
+
+Immediate order: complete dev128–131 gates/merges; then named Q8 workspace budget, non-vacuous trained mixed-population retention, actual target-device run and resource telemetry. [Fortsetzungsjournal](DEVELOPMENT_CONTINUATION_DEV131.md). R1–R5 unchanged.
 
 ## Aktueller Einstieg nach Literaturrecherche / Chat-Abbruch — 02.12.2026
 
