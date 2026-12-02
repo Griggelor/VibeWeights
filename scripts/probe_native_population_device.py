@@ -10,6 +10,7 @@ from vibeweights.coalition import Cooperation
 from vibeweights.execution_device import resolve_device
 from vibeweights.native_resources import plan_native_resources,prepare_native_resources,device_memory_snapshot
 from vibeweights.native_work_budget import exact_test_budget
+from vibeweights.native_buffer_budget import exact_test_budget as exact_buffer_budget
 from vibeweights.qwen3_fragments import MODEL_ID,REVISION,extract,FragmentStore,_hash
 from vibeweights.blind_fragment import BlindNativePool,BlindFragmentCore,stage_blind,FEATURE_SEGMENTS
 from vibeweights.looped_wsp import LoopedParityCore
@@ -110,7 +111,14 @@ def main():
         except ContractError as exc:require("native work budget exceeded" in str(exc),"wrong work refusal")
         else:raise ContractError("insufficient work budget accepted")
         require(_source(pop,"s")==source,"work refusal mutated history")
-        second=pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False,native_work_budget=work_budget)
+        buffer_budget=exact_buffer_budget(pop,payload,sorted(pop.cores))
+        limited=json.loads(json.dumps(buffer_budget))
+        limited["devices"][d]["LoopedWSP K/V cache"]-=1
+        try:pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False,native_work_budget=work_budget,native_buffer_budget=limited)
+        except ContractError as exc:require("LoopedWSP K/V cache budget exceeded" in str(exc),"wrong buffer refusal")
+        else:raise ContractError("insufficient buffer budget accepted")
+        require(_source(pop,"s")==source,"buffer refusal mutated history")
+        second=pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False,native_work_budget=work_budget,native_buffer_budget=buffer_budget)
         require(second["contributions"]==first["contributions"] and second["candidate"]==first["candidate"]
              and second["verified"]==first["verified"],"same-device replay")
         require(all(v.device==device for c in qs for v in c.resident_adapter().values()),"Qwen adapter device")
@@ -123,6 +131,7 @@ def main():
             "prepared":prepared,"budget_rejected_without_allocation":True,
             "same_device_replay":True,"independent_wsp_oracle":True,
             "native_work_budget":second["native_work_budget"],"insufficient_work_rejected":True,
+            "native_buffer_budget":second["native_buffer_budget"],"insufficient_buffer_rejected":True,
             "combined_verified":second["verified"],"combined_candidate":second["candidate"],
             "contributions":second["contributions"],"final_telemetry":device_memory_snapshot(device)}
         (a.output/"report.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")

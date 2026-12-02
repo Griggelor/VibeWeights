@@ -62,6 +62,11 @@ class LoopedPortCore:
             result.append(2.*bit-1.)
         return tuple(result)
 
+    def named_buffer_requirements(self,payload):
+        parts=[p for p in self._represent(payload) if p is not None]
+        return {"device":str(self._kernel.device),"boundaries":[
+            ["LoopedWSP K/V cache",self._kernel.cache_payload_bytes(len(p),len(p)-1)] for p in parts]}
+
     def logical_workload(self,payload):
         parts=[p for p in self._represent(payload) if p is not None]
         if not parts:return {"source":None,"segments":[],"blocks":0,"readout_macs":0}
