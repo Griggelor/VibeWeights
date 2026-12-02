@@ -1,0 +1,26 @@
+{
+  "contract": "target-reference-archive-v1",
+  "tag": "target-reference-dev118",
+  "target": "d13d33fabc44b4cf23a8fa562aa7c0ee0529778b",
+  "draft": true,
+  "artifacts": [
+    {
+      "name": "olmicro-original-reference.zip",
+      "id": 15545023487,
+      "run": 46755077896,
+      "kind": "olmicro-reference",
+      "outer_sha256": "821309ce5d83b79c651dcac757c29b540bbbe4f001d144abd565e8112ea57ad4",
+      "bytes": 26652799,
+      "reference_sha256": "9ed90a1ac3915e8120b2ec6eab3b07d48344d6163fd4d30c1b45cba0f3cb451e"
+    },
+    {
+      "name": "dev118-cpu-suite.zip",
+      "id": 15641278368,
+      "run": 46947321846,
+      "kind": "cpu-suite",
+      "outer_sha256": "8cb16c8ab97bb24fe453057200eb6905bd1772271a9d65c3f28dc8029475971c",
+      "bytes": 12196,
+      "reference_sha256": "9ed90a1ac3915e8120b2ec6eab3b07d48344d6163fd4d30c1b45cba0f3cb451e"
+    }
+  ]
+}
