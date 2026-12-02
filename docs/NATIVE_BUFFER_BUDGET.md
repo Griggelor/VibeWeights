@@ -1,4 +1,4 @@
-# dev117 — native named-buffer ceilings (candidate)
+# dev117 — native named-buffer ceilings (integrated, 02.12.2026)
 
 P3 step after the integrated work guard. This is intentionally not an estimated full peak-memory limit. Three exact logical named-buffer contracts at the native execution boundaries:
 
@@ -8,4 +8,4 @@ P3 step after the integrated work guard. This is intentionally not an estimated 
 
 All optional limits default to None (existing behavior) except earlier prospective enforcement of already established Olmicro ceiling. No hidden CPU fallback, no new routing or changes to identities. Not integrated as a per-population physical cap yet; direct native caller limits and exact reference probes. These count tensor payloads, not allocator alignment, backing-storage aliases, rotary/internal attention/FFN/GDN scratch, retained layer outputs, external state, weights, host transfer or driver workspace. The next step is common preflight and scoped target peak measurements, not calling the sum a physical VRAM cap.
 
-Tests: tiny preflight rejects before weight reload / layer access; actual original Olmicro reference tests use exact prospective transition limits and one-byte-under refusal at every streaming step, verify unchanged caller state, WSP tests all original tasks and depths under exact cache cap, Qwen real shared block probe exercises exact mask limit/refusal. Real native CI pending. No new competence or GPU acceptance.
+Tests: tiny preflight rejects before weight reload / layer access; actual original Olmicro reference tests use exact prospective transition limits and one-byte-under refusal at every streaming step, verify unchanged caller state, WSP tests all original tasks and depths under exact cache cap, Qwen real shared block probe exercises exact mask limit/refusal. All six exact-head workflows passed; PR105 merged. Actual native Olmicro148 comparisons and six state-transition refusals, WSP168 comparisons exact per CPU backend and cache refusal, Qwen three exact mask refusals. [Actual CI evidence](../evidence/v08-native-buffer-and-target-suite-ci.json). No new competence or GPU acceptance.

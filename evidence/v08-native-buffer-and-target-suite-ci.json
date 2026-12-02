@@ -1,0 +1,475 @@
+{
+  "scope": "Actual successful CI stdout summaries; full target CPU suite artifact. No target GPU/physical acceptance.",
+  "dev117": {
+    "head": "e111ca299c3df7d317f6e2a273d9a47cfec5f2c7",
+    "native_run": 46946832636,
+    "native_job": 143698256575,
+    "olmicro": [
+      {
+        "status": "COMPLETED",
+        "model_revision": "04437a6ce781aa9fbd3063f74d372cf7e1999c06",
+        "torch_version": "2.10.0+cpu",
+        "transformers_installed_version": "4.57.1",
+        "material_sha256": "7da5cf3f2b39449c69b942a2b5871bebf2b8f623d249af05b5f7ee55309606d3",
+        "parameter_bytes": 550987520,
+        "device": "cpu",
+        "hip": null,
+        "cuda": null,
+        "reference_sha256": "9ed90a1ac3915e8120b2ec6eab3b07d48344d6163fd4d30c1b45cba0f3cb451e",
+        "comparisons": 148,
+        "max_abs_delta": 0.0000057220458984375,
+        "state_bytes_at_35": 4677632,
+        "state_budget_refusals": 6,
+        "transition_payload_bytes": [
+          4431872,
+          8871936,
+          8904704,
+          4644864,
+          9297920,
+          9330688
+        ],
+        "atol": 0.00002,
+        "rtol": 0.00002,
+        "scope": "standalone PyTorch native numerical parity; no social competence claim"
+      }
+    ],
+    "wsp_run": 46946832576,
+    "wsp_job": 143697401553,
+    "wsp": [
+      {
+        "status": "COMPLETED",
+        "source_revision": "2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c",
+        "provenance": {
+          "revision": "2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c",
+          "weights_sha256": "1d260717a0d7ddd9866b20aba14b8512b072d290e4564e4989e667700f635e13",
+          "weights_blob_sha1": "87bae4224e26b4a36258ca6b5ac8912a87303a97",
+          "config_sha256": "82df645f1d3c606a5ffe7ef66fe7f245c72a949220543faeec7a7d29792761d8",
+          "logical_parameters": 24766,
+          "stored_nonzero_entries": 8227,
+          "precision": "float64",
+          "scope": "isolated published parity core"
+        },
+        "backend": "numpy",
+        "device": "cpu",
+        "parameter_bytes": 197600,
+        "atol": 0,
+        "rtol": 0,
+        "max_abs_delta": 0,
+        "comparisons": 168,
+        "cache_budget_refusals": 1,
+        "max_cache_payload_bytes": 528384,
+        "cases": 161,
+        "passed": 161,
+        "exact_logits": 161,
+        "max_bits": 128,
+        "depth": [
+          {
+            "loops": 0,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 0,
+            "exact_logits": true
+          },
+          {
+            "loops": 1,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 33,
+            "exact_logits": true
+          },
+          {
+            "loops": 4,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 132,
+            "exact_logits": true
+          },
+          {
+            "loops": 8,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 264,
+            "exact_logits": true
+          },
+          {
+            "loops": 16,
+            "answer": 1,
+            "verified": false,
+            "block_calls": 528,
+            "exact_logits": true
+          },
+          {
+            "loops": 32,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 1056,
+            "exact_logits": true
+          },
+          {
+            "loops": 64,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 2112,
+            "exact_logits": true
+          }
+        ],
+        "scope": "bounded FP64 isolated core; no population integration or semantic reasoning claim"
+      },
+      {
+        "status": "COMPLETED",
+        "source_revision": "2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c",
+        "provenance": {
+          "revision": "2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c",
+          "weights_sha256": "1d260717a0d7ddd9866b20aba14b8512b072d290e4564e4989e667700f635e13",
+          "weights_blob_sha1": "87bae4224e26b4a36258ca6b5ac8912a87303a97",
+          "config_sha256": "82df645f1d3c606a5ffe7ef66fe7f245c72a949220543faeec7a7d29792761d8",
+          "logical_parameters": 24766,
+          "stored_nonzero_entries": 8227,
+          "precision": "float64",
+          "scope": "isolated published parity core"
+        },
+        "backend": "torch",
+        "device": "cpu",
+        "parameter_bytes": 197824,
+        "atol": 1e-8,
+        "rtol": 1e-10,
+        "max_abs_delta": 0,
+        "comparisons": 168,
+        "cache_budget_refusals": 1,
+        "max_cache_payload_bytes": 528384,
+        "cases": 161,
+        "passed": 161,
+        "exact_logits": 161,
+        "max_bits": 128,
+        "depth": [
+          {
+            "loops": 0,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 0,
+            "exact_logits": true
+          },
+          {
+            "loops": 1,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 33,
+            "exact_logits": true
+          },
+          {
+            "loops": 4,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 132,
+            "exact_logits": true
+          },
+          {
+            "loops": 8,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 264,
+            "exact_logits": true
+          },
+          {
+            "loops": 16,
+            "answer": 1,
+            "verified": false,
+            "block_calls": 528,
+            "exact_logits": true
+          },
+          {
+            "loops": 32,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 1056,
+            "exact_logits": true
+          },
+          {
+            "loops": 64,
+            "answer": 0,
+            "verified": true,
+            "block_calls": 2112,
+            "exact_logits": true
+          }
+        ],
+        "scope": "bounded FP64 isolated core; no population integration or semantic reasoning claim"
+      }
+    ],
+    "qwen_run": 46946832599,
+    "qwen_job": 143697396996,
+    "qwen": [
+      {
+        "status": "COMPLETED",
+        "source_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+        "cases": [
+          {
+            "plan": [
+              [
+                0,
+                8
+              ]
+            ],
+            "exact": true,
+            "max_abs_error": 0
+          },
+          {
+            "plan": [
+              [
+                4,
+                12
+              ]
+            ],
+            "exact": true,
+            "max_abs_error": 0
+          },
+          {
+            "plan": [
+              [
+                8,
+                16
+              ]
+            ],
+            "exact": true,
+            "max_abs_error": 0
+          }
+        ],
+        "sharing": {
+          "cached_blocks": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "cached_spans": [
+            [
+              0,
+              8
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              8,
+              16
+            ]
+          ],
+          "span_reference_parameter_bytes": 1510170624,
+          "unique_block_parameter_bytes": 1006780416,
+          "embedding_parameter_bytes": 622329856,
+          "span_reference_count": 24,
+          "unique_block_count": 16,
+          "scope": "pool-owned parameter tensors; not allocator or process-wide memory"
+        },
+        "trim": {
+          "before_bytes": 1629110272,
+          "after_bytes": 1125720064,
+          "released_spans": [
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              16
+            ]
+          ],
+          "released_blocks": [
+            0,
+            1,
+            2,
+            3,
+            12,
+            13,
+            14,
+            15
+          ],
+          "cached_blocks": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "cached_spans": [
+            [
+              4,
+              12
+            ]
+          ],
+          "embedding_resident": true,
+          "sharing": {
+            "cached_blocks": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "cached_spans": [
+              [
+                4,
+                12
+              ]
+            ],
+            "span_reference_parameter_bytes": 503390208,
+            "unique_block_parameter_bytes": 503390208,
+            "embedding_parameter_bytes": 622329856,
+            "span_reference_count": 8,
+            "unique_block_count": 8,
+            "scope": "pool-owned parameter tensors; not allocator or process-wide memory"
+          }
+        },
+        "retained_exact": true,
+        "reloaded_exact": true,
+        "segment_exact": true,
+        "final_trim": {
+          "before_bytes": 1125720064,
+          "after_bytes": 0,
+          "released_spans": [
+            [
+              4,
+              12
+            ]
+          ],
+          "released_blocks": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "cached_blocks": [],
+          "cached_spans": [],
+          "embedding_resident": false,
+          "sharing": {
+            "cached_blocks": [],
+            "cached_spans": [],
+            "span_reference_parameter_bytes": 0,
+            "unique_block_parameter_bytes": 0,
+            "embedding_parameter_bytes": 0,
+            "span_reference_count": 0,
+            "unique_block_count": 0,
+            "scope": "pool-owned parameter tensors; not allocator or process-wide memory"
+          }
+        },
+        "device": "cpu",
+        "resident_adapter_bytes": 73740,
+        "readout_reload_exact": true,
+        "mask_budget_refusals": 3,
+        "scope": "same-device structural parity and pool-owned parameter bytes; not physical GPU allocation or semantic competence",
+        "passed": true
+      }
+    ]
+  },
+  "dev118": {
+    "head": "0a6c9dad7a9f96ec120e5ff66810ee6a0edc0a4c",
+    "run": 46947321846,
+    "job": 143699112634,
+    "suite": {
+      "budget_bytes": 2147483648,
+      "contract": "target-device-suite-v1",
+      "device": "cpu",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "python": "3.12.16",
+      "reference_sha256": "9ed90a1ac3915e8120b2ec6eab3b07d48344d6163fd4d30c1b45cba0f3cb451e",
+      "scope": "sequential technical probes; no physical VRAM/UMA, peak, throughput or competence acceptance",
+      "stages": [
+        {
+          "elapsed_seconds": 1.567496337999998,
+          "log": "operators.log",
+          "log_sha256": "c79eda19813253a48120bfb9981ae4ef28ce9282b127e52bc0f35449ee2fa202",
+          "name": "operators",
+          "report": "operators.json",
+          "report_sha256": "c79eda19813253a48120bfb9981ae4ef28ce9282b127e52bc0f35449ee2fa202",
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "elapsed_seconds": 52.327118995999996,
+          "log": "wsp.log",
+          "log_sha256": "09e453cffa9b41d993ef882f841614a56c6a4719ef2420f5a0d9974937c0bfa3",
+          "name": "wsp",
+          "report": "wsp/report.json",
+          "report_sha256": "03ada951dd63ddf8d2e576cd6e12cb59d18718a0490facb8c711ee8b2bbaece4",
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "elapsed_seconds": 20.36602474300001,
+          "log": "qwen.log",
+          "log_sha256": "679c9e3f406b83266dab6a5f62c7a636d50dbb96d4ed78259582ddf15ece8bb1",
+          "name": "qwen",
+          "report": "qwen/report.json",
+          "report_sha256": "71f25df3754dccffc035949169ee4587241717f0e52cc52bbb0a05f33313288c",
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "elapsed_seconds": 5.026202147999982,
+          "log": "olmicro.log",
+          "log_sha256": "b4658cc083d8e7f5d4a3ae110b0a39e3c5fb7239b7bbfe5ae8a65a8a561e463f",
+          "name": "olmicro",
+          "report": "olmicro/report.json",
+          "report_sha256": "c0fb408aac00ee588f8159c9ae203966648a13fde07c31ca6b50436c924a40af",
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "elapsed_seconds": 17.154560059999994,
+          "log": "mixed.log",
+          "log_sha256": "40be1291ab1c3502a9f27c36264885a3cac838bb8bfb85b531f17bc6faa56be4",
+          "name": "mixed",
+          "report": "mixed/report.json",
+          "report_sha256": "a4119ca49aecb1d6a2a379ff53271522568cb8b09034d12dd2d12202add8981f",
+          "returncode": 0,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "timeout_seconds_per_probe": 1200
+    },
+    "artifacts": [
+      {
+        "id": 15641278368,
+        "name": "target-device-suite-evidence",
+        "size_in_bytes": 12196,
+        "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15641278368",
+        "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15641278368/zip",
+        "expired": false,
+        "created_at": "2026-12-02T19:08:31Z",
+        "expires_at": "2027-03-02T19:05:58Z",
+        "updated_at": "2026-12-02T19:08:31Z",
+        "digest": "sha256:8cb16c8ab97bb24fe453057200eb6905bd1772271a9d65c3f28dc8029475971c",
+        "workflow_run": {
+          "id": 46947321846,
+          "repository_id": 1474366666,
+          "head_repository_id": 1474366666,
+          "head_branch": "dev118-target-device-suite",
+          "head_sha": "0a6c9dad7a9f96ec120e5ff66810ee6a0edc0a4c"
+        }
+      }
+    ]
+  }
+}
