@@ -1,0 +1,84 @@
+{
+  "tested_head": "ec61a1287a8cc7a01fc16cdb9963b37b8a895761",
+  "run": 46959506348,
+  "job": 143743189393,
+  "summary": {
+    "status": "COMPLETED",
+    "device": "cpu",
+    "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "artifact_sha256": "22f1c4a752314f9a33b5dfd7a787937b76e723b2385cc22f0d5c24b7c5f7d87e",
+    "manifest": {
+      "contract": "qwen3-q4-material-block-v1",
+      "experimental_only": true,
+      "file_bytes": 8858200,
+      "file_sha256": "01b74901e35b9f1305c4be22b74bf481f9f599969a7e4a310d72f4e1a8f925c5",
+      "group": 64,
+      "payload_bytes": 8856576,
+      "source": {
+        "block_sha256": "695213bca689e96a0f7e62846d21982358aa635dbc407d3d936c7e22b7301bf7",
+        "index": 0,
+        "store_sha256": "77fa7c2305b4973d0529670d3275b67c7e1b24255f65267a5e3eebeb9e115f69"
+      },
+      "tile": 64
+    },
+    "exact_reload": true,
+    "original_block_absent_on_reload": true,
+    "wrong_identity_rejected": true,
+    "tamper_rejected": true,
+    "cases": [
+      {
+        "tokens": 5,
+        "relative_rms_delta": 0.12895157206810415,
+        "max_abs_delta": 0.15236437320709229
+      },
+      {
+        "tokens": 8,
+        "relative_rms_delta": 0.14436378684829196,
+        "max_abs_delta": 0.24521976709365845
+      },
+      {
+        "tokens": 10,
+        "relative_rms_delta": 0.1440173475784478,
+        "max_abs_delta": 0.1970432996749878
+      },
+      {
+        "tokens": 12,
+        "relative_rms_delta": 0.14882215709145621,
+        "max_abs_delta": 0.15236341953277588
+      },
+      {
+        "tokens": 11,
+        "relative_rms_delta": 0.14646985938420828,
+        "max_abs_delta": 0.2096177339553833
+      },
+      {
+        "tokens": 12,
+        "relative_rms_delta": 0.1458481444419193,
+        "max_abs_delta": 0.301677942276001
+      }
+    ],
+    "scope": "isolated approximate Q4 block real-token diagnostics; not population competence or GPU acceptance"
+  },
+  "artifacts": [
+    {
+      "id": 15647517322,
+      "name": "q4-material-evidence",
+      "size_in_bytes": 7279720,
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15647517322",
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15647517322/zip",
+      "expired": false,
+      "created_at": "2026-12-02T20:07:13Z",
+      "expires_at": "2027-03-02T20:06:07Z",
+      "updated_at": "2026-12-02T20:07:13Z",
+      "digest": "sha256:9dcf3aae8ec5c89f83a8a1cd32d80afbc8afe903ff688d70ca0c51a4fd87f1b0",
+      "workflow_run": {
+        "id": 46959506348,
+        "repository_id": 1474366666,
+        "head_repository_id": 1474366666,
+        "head_branch": "dev123-q4-material-reload",
+        "head_sha": "ec61a1287a8cc7a01fc16cdb9963b37b8a895761"
+      }
+    }
+  ],
+  "scope": "actual successful isolated real-token Q4 reload; CPU only; candidate pending full CI"
+}
