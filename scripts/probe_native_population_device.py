@@ -2,6 +2,7 @@
 import argparse
 import json
 import platform
+import shutil
 from pathlib import Path
 import torch
 from vibeweights.abi import ContractError
@@ -44,6 +45,11 @@ def main():
     qwen=Path(snapshot_download(MODEL_ID,revision=REVISION,
                      allow_patterns=["config.json","model.safetensors","LICENSE","tokenizer.json"]))
     require(digest(qwen/"tokenizer.json")==TOKENIZER_SHA,"Qwen tokenizer pin")
+    # HF cached snapshots can contain symlinks; transport requires an owned
+    # regular file and validates its unchanged pinned digest.
+    source_tokenizer=a.output/"qwen-tokenizer.json"
+    shutil.copyfile(qwen/"tokenizer.json",source_tokenizer)
+    require(not source_tokenizer.is_symlink() and digest(source_tokenizer)==TOKENIZER_SHA,"Qwen tokenizer copy pin")
     extract(qwen,a.output/"qwen",model_id=MODEL_ID,revision=REVISION,origin="PRETRAINED",scales=[6,8,16])
     pool=BlindNativePool(FragmentStore(a.output/"qwen",device=device,max_tokens=128),separator=1)
     qs=[]
@@ -55,10 +61,10 @@ def main():
     require(receipt["revision"]==pins["revision"] and receipt["files"]==pins["files"],"Olmicro pinned receipt")
     kernel=NativeOlmicroPrefix.from_source(a.olmicro_data/"model",receipt,a.output/"olmicro.safetensors",device=device)
     require(kernel.sha256==MATERIAL_SHA,"Olmicro prefix pin")
-    transport=ExactTokenTransport(qwen/"tokenizer.json",a.olmicro_data/"model/tokenizer.json",source_sha256=TOKENIZER_SHA)
+    transport=ExactTokenTransport(source_tokenizer,a.olmicro_data/"model/tokenizer.json",source_sha256=TOKENIZER_SHA)
     stage_olmicro(kernel,transport,a.output/"o0",id="o0",count=3,seed=101001)
     o=OlmicroPortCore(kernel,transport,a.output/"o0")
-    tok=Tokenizer.from_file(str(qwen/"tokenizer.json"))
+    tok=Tokenizer.from_file(str(source_tokenizer))
     alphabet=[tok.encode(x,add_special_tokens=False).ids for x in ("0","1")]
     require(all(len(x)==1 for x in alphabet) and alphabet[0]!=alphabet[1],"binary numeric transport")
     wkernel=LoopedParityCore(a.wsp_source,device=device)
