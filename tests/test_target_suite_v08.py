@@ -40,3 +40,13 @@ def test_reference_must_match_pinned_bytes(tmp_path,monkeypatch):
     monkeypatch.setattr(suite,"REFERENCE_SHA",pin)
     (tmp_path/"reference.json").write_text(json.dumps({"reference_sha256":pin}))
     suite.validate_reference(tmp_path)
+
+
+def test_scoped_memory_required_in_upgraded_suite():
+    names=["initial_admission_and_inference","release_owned_weights","cold_weight_preparation","budgeted_warm_inference"]
+    host={"source":"test","process_resident_bytes":1}
+    r={"contract":"scoped-native-memory-v1","device":"cpu","phases":[{"name":n,"elapsed_seconds":0.,
+         "host_before":host,"host_after":host,"allocator_before":None,"allocator_after":None} for n in names]}
+    assert suite.verify_memory(r,"cpu")
+    assert not suite.verify_memory(r,"cuda:0")
+    assert not suite.verify_memory({**r,"phases":r["phases"][:-1]},"cpu")
