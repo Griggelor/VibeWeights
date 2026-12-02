@@ -10,6 +10,7 @@ from vibeweights.coalition import Cooperation
 from vibeweights.execution_device import resolve_device
 from vibeweights.native_resources import plan_native_resources,prepare_native_resources,device_memory_snapshot
 from vibeweights.native_work_budget import exact_test_budget
+from vibeweights.native_application import NativeApplication
 from vibeweights.scoped_memory import ScopedMemory
 from vibeweights.native_buffer_budget import exact_test_budget as exact_buffer_budget
 from vibeweights.qwen3_fragments import MODEL_ID,REVISION,extract,FragmentStore,_hash
@@ -122,7 +123,16 @@ def main():
         except ContractError as exc:require("LoopedWSP K/V cache budget exceeded" in str(exc),"wrong buffer refusal")
         else:raise ContractError("insufficient buffer budget accepted")
         require(_source(pop,"s")==source,"buffer refusal mutated history")
-        second=memory.measure("budgeted_warm_inference",lambda:pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False,native_work_budget=work_budget,native_buffer_budget=buffer_budget))
+        app=NativeApplication(pop,"s",oracle=oracle,oracle_id="parity",weight_budgets={d:a.budget_bytes},
+                              work_budget=work_budget,buffer_budget=buffer_budget,diagnostic_all_active=True)
+        parts=[[alphabet[v][0] for v in group] for group in bits]
+        response=memory.measure("budgeted_warm_inference",lambda:app.run("after",[1.],parts,learn=False,recall=False))
+        raw,receipt_sha=db.db.execute("SELECT receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?",("s","after")).fetchone()
+        second=json.loads(raw)
+        require(response["receipt_sha256"]==receipt_sha and response["output"]==second["released"],"application verified release")
+        require(response["verified"]==second["verified"] and "candidate" not in response,"application candidate isolation")
+        replay=app.run("after",[1.],parts,learn=False,recall=False)
+        require(replay=={**response,"historical":True},"application historical replay")
         require(second["contributions"]==first["contributions"] and second["candidate"]==first["candidate"]
              and second["verified"]==first["verified"],"same-device replay")
         require(all(v.device==device for c in qs for v in c.resident_adapter().values()),"Qwen adapter device")
@@ -138,7 +148,7 @@ def main():
             "native_buffer_budget":second["native_buffer_budget"],"insufficient_buffer_rejected":True,
             "combined_verified":second["verified"],"combined_candidate":second["candidate"],
             "contributions":second["contributions"],"final_telemetry":device_memory_snapshot(device),
-            "scoped_memory":memory.report()}
+            "scoped_memory":memory.report(),"application_response":response,"application_historical_replay":True}
         (a.output/"report.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")
         print(json.dumps({k:v for k,v in report.items() if k not in ("cold","prepared")},indent=2))
     finally:db.close()
