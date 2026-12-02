@@ -203,12 +203,30 @@
   },
   "scope": "Actual GitHub status/log snapshot; pending gates not accepted. No physical GPU/UMA or production admission.",
   "latest_integration": {
-    "dev": 128,
-    "merge_commit": "57cfdbf7d2d8ddecb44d33abbd6a8ac32849cbf6",
-    "exact_head_workflows": 14,
+    "dev": 131,
+    "merge_commit": "6a0c1bab0f535a3437c91e71c96dceebe3e528ac",
+    "dev128_combined_main_cpu": {
+      "id": 46984876019,
+      "conclusion": "success"
+    },
+    "merges": [
+      {
+        "dev": 129,
+        "sha": "ab388f4074c8ed0cc4948dcda12e5366d35aee66",
+        "workflows": 2
+      },
+      {
+        "dev": 130,
+        "sha": "7d99577113aa6b6110ffa77cca005b51671edab6",
+        "workflows": 2
+      },
+      {
+        "dev": 131,
+        "sha": "6a0c1bab0f535a3437c91e71c96dceebe3e528ac",
+        "workflows": 3
+      }
+    ],
     "all_success": true,
-    "combined_main_cpu_run": 46984758070,
-    "combined_status": "pending_at_handover",
-    "pr117_retargeted": "main"
+    "combined_final_main_status": "pending_at_handover"
   }
 }

@@ -1,0 +1,106 @@
+{
+  "contract": "vibeweights-ci-snapshot-v1",
+  "date": "2026-12-02",
+  "main_code": "6a0c1bab0f535a3437c91e71c96dceebe3e528ac",
+  "main_integrated_dev": 131,
+  "previous_main_cpu": {
+    "id": 46984876019,
+    "conclusion": "success"
+  },
+  "candidate": {
+    "dev": 132,
+    "pr": 120,
+    "head": "30a85673e01af2fc926a792ff377eda9541081e9",
+    "workflows": [
+      {
+        "id": 46985647035,
+        "name": "Real Qwen3 exact composite negotiation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46985646808,
+        "name": "Real Qwen Q8 frozen functional retention",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46985646700,
+        "name": "Real Qwen3 bounded cold exposure",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 46985646628,
+        "name": "Full sequential target-device suite (CPU reference)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46985646618,
+        "name": "Real Qwen3 shared native blocks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46985646623,
+        "name": "Real Qwen3 blind fragment evolution",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46985646707,
+        "name": "Real mixed native device and weight budget",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 46985646760,
+        "name": "Real Qwen3 experiential coalition consolidation",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 46985646741,
+        "name": "Real Qwen Q8 material and numerical retention",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46985646724,
+        "name": "Qwen3 structural fragment A0",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 46985646730,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 46985646805,
+        "name": "Real Qwen3 segment-aware consolidation",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 46985646758,
+        "name": "Real Qwen3 same-proof consolidation calibration",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "observed": {
+      "extended_run": 46985646628,
+      "job": 143838486250,
+      "stages": 8,
+      "passed": 8,
+      "unit_tests": 7,
+      "artifact_id": 15663965546,
+      "artifact_zip_sha256": "e0368f5de56b601d41356cf62f372e7e958462cdd9f91a39643eeadd6a09df3a",
+      "functional_retention_regression": 46985646808
+    }
+  },
+  "scope": "Actual exact-head workflow/log evidence; no physical GPU or production acceptance."
+}

@@ -1,5 +1,7 @@
 # VibeWeights — aktuelle Übergabe dev131 Kandidat
 
+**Latest pointer (02.12.2026): dev131 integrated; dev132 workspace candidate.** dev129–131 all exact-head workflows passed (2+2+3); dev128 combined main CPU PASS. dev131 extended CPU suite all8 PASS. dev132 Q8 explicit workspace cap candidate, extended8/8 PASS and functional retention regression PASS; remaining gates pending. No actual Windows HIP/UMA, total peak cap or production admission. See [current continuation](DEVELOPMENT_CONTINUATION_DEV132.md).
+
 **Latest integration:** dev128/PR116 merged at 57cfdbf7d2d8ddecb44d33abbd6a8ac32849cbf6 after all14 exact-head workflows SUCCESS. Main combined CPU run46984758070 pending/in progress at handover. PR117 retargeted to main, dev129/130/131 remain candidates; their successful real tests do not replace pending complete CPU gates. Next verify merge regression and exact-head CI before further merges.
 
 ## dev126–131 — Fortsetzung nach Wiederantritt, 02.12.2026
