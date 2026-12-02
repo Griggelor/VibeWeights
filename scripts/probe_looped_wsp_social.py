@@ -21,6 +21,13 @@ def main():
     assert core.contribute(x)==(1.,-1.,0.)
     assert core.contribute(pack_ports([[99],[11],[12]]))==(0.,-1.,1.)
     assert core.contribute(pack_ports([[99],[98],[97]]))==(0.,0.,0.)
+    identity=core.artifact_sha256
+    before=core._kernel.parameter_bytes()
+    core._kernel.release_weights();core._kernel.release_weights()
+    assert before>0 and core._kernel.parameter_bytes()==0
+    assert core.contribute(x)==(1.,-1.,0.)
+    assert core.artifact_sha256==identity and core._kernel.parameter_bytes()==before
+    print("RESIDENCY PASS: owned bytes",before,0,core._kernel.parameter_bytes(),core._kernel.backend)
     db=Cooperation()
     try:
         # Fixed affine core only in the technical admission smoke test.

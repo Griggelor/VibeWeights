@@ -110,23 +110,43 @@ class OlmicroPortCore:
             or m["status"]!="EXPERIMENTAL_UNKNOWN_COMPETENCE" or m["threshold"]!=THRESHOLD):
             raise ContractError("Olmicro candidate identity")
         self.m=m;self.artifact_sha256=e["sha256"];self.feature_width=source["feature_width"]
-        path=self.root/"adapter.safetensors"
-        if path.is_symlink() or path.stat().st_size>4*self.output_width*(self.feature_width+1)+65536 or digest(path)!=m["adapter_sha256"]:
-            raise ContractError("Olmicro adapter integrity")
-        self._t=load_file(str(path));expected=_seeded(self.output_width,self.feature_width,m["seed"])
-        if set(self._t)!=set(expected) or any(t.dtype!=torch.float32 or not torch.equal(t,expected[k]) for k,t in self._t.items()):
-            raise ContractError("Olmicro seeded adapter contract")
-        self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(self._t.items())})
-        self._t={k:v.to(kernel.device) for k,v in self._t.items()}
+        t=self._read_adapter()
+        self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(t.items())})
+        self._t={k:v.to(kernel.device) for k,v in t.items()}
         self.assert_live()
 
-    def assert_live(self):
-        self._kernel.assert_live();self._transport.assert_live()
-        if (_hash(self.m)!=self.artifact_sha256 or self.m["source"]!=_source(self._kernel,self._transport,self.output_width)
-            or self.id!=self.m["id"] or self.output_width!=self.m["output_width"]
-            or any(v.device!=self._kernel.device or v.dtype!=torch.float32 for v in self._t.values())
+    def _read_adapter(self):
+        path=self.root/"adapter.safetensors"
+        if path.is_symlink() or not path.is_file() or path.stat().st_size>4*self.output_width*(self.feature_width+1)+65536 or digest(path)!=self.m["adapter_sha256"]:
+            raise ContractError("Olmicro adapter integrity")
+        t=load_file(str(path));expected=_seeded(self.output_width,self.feature_width,self.m["seed"])
+        if set(t)!=set(expected) or any(v.dtype!=torch.float32 or not torch.equal(v,expected[k]) for k,v in t.items()):
+            raise ContractError("Olmicro seeded adapter contract")
+        return t
+
+    def adapter_bytes(self):
+        return 0 if self._t is None else sum(v.numel()*v.element_size() for v in self._t.values())
+
+    def _check_adapter(self):
+        if (self._t is None or any(v.device!=self._kernel.device or v.dtype!=torch.float32 for v in self._t.values())
             or _hash({k:v.tolist() for k,v in sorted(self._t.items())})!=self._tensor_sha):
             raise ContractError("Olmicro expert changed")
+
+    def release_adapter(self):
+        if self._t is not None:self._check_adapter()
+        self._t=None
+
+    def assert_live(self):
+        self._transport.assert_live()
+        if (_hash(self.m)!=self.artifact_sha256 or self.m["source"]!=_source(self._kernel,self._transport,self.output_width)
+            or self.id!=self.m["id"] or self.output_width!=self.m["output_width"]):
+            raise ContractError("Olmicro expert changed")
+        if self._t is None:
+            t=self._read_adapter()
+            if _hash({k:v.tolist() for k,v in sorted(t.items())})!=self._tensor_sha:
+                raise ContractError("Olmicro restored adapter identity")
+            self._t={k:v.to(self._kernel.device) for k,v in t.items()}
+        self._check_adapter();self._kernel.assert_live()
 
     def assert_admission(self,cooperation,session,count):
         identifier(session)

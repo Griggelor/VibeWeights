@@ -39,3 +39,22 @@ def test_native_material_state_device_boundary(monkeypatch,tmp_path):
     with pytest.raises(ContractError,match="state identity"):p.state_bytes(state)
     p.device=torch.device("meta")
     with pytest.raises(ContractError,match="weights changed"):p.assert_live()
+
+
+def test_native_rehydrate_requires_exact_original_material(monkeypatch,tmp_path):
+    class TinyConfig:
+        def __init__(self,raw):
+            self.vocab=2;self.vh=self.kh=self.kv=1;self.kd=self.vd=self.dim=2;self.conv=2
+        def shapes(self):return {"test":(2,)}
+    monkeypatch.setattr(native,"NativeConfig",TinyConfig)
+    path=tmp_path/"tiny.safetensors"
+    save_file({"test":torch.tensor([1.,2.])},str(path))
+    p=native.NativeOlmicroPrefix({},path,expected_sha256=native._digest(path))
+    p.release_weights();p.release_weights()
+    assert p.resident_weight_bytes()==0 and p.parameter_bytes==8
+    with torch.inference_mode():p.assert_live()
+    assert p.resident_weight_bytes()==8 and p._t["test"].tolist()==[1.,2.]
+    p.release_weights()
+    save_file({"test":torch.tensor([3.,4.])},str(path))
+    with pytest.raises(ContractError,match="material integrity"):p.assert_live()
+    assert p.resident_weight_bytes()==0
