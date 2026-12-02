@@ -1,6 +1,6 @@
-# Development status — dev118 integrated, 02.12.2026
+# Development status — dev122 integrated, 02.12.2026
 
-**Current pointer — 02.12.2026: dev118 integrated, P3 active.** P0–P2 bounded research decisions remain closed (no stable generalized competence/retention gain); dev115 actual mixed CPU preparation/replay passes with 1,362,480,100 bytes under 2 GiB managed weight cap; dev116 all25 workflows passed; dev117 named-buffer ceilings and dev118 full five-stage CPU diagnostic passed. Actual GPU/UMA/peak/workspace budgets and production Environment acceptance open. See [latest measured status](CURRENT_RESEARCH_STATUS.md) and newest journal entries. Earlier plans and status entries are historical.
+**Current pointer — 02.12.2026: dev122 integrated, P3 active.** P0–P2 bounded research decisions remain closed (no stable generalized competence/retention gain); dev115–121 actual mixed CPU weight/work/buffer/reload and scoped memory proof passed, five-stage CPU diagnostic passed, original reference durably archived. dev122 isolated Q4 block reduces owned weight payload 85.9%, with 4.36–5.35% hidden RMS drift and slower CPU execution. No semantic admission. Actual GPU/UMA/peak/workspace budgets and production Environment acceptance open. See [latest measured status](CURRENT_RESEARCH_STATUS.md) and newest journal entries. Earlier plans and status entries are historical.
 
 See [active roadmap](ACTIVE_ROADMAP.md). Historical status retained below.
 
