@@ -3,7 +3,7 @@
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)
-![Version](https://img.shields.io/badge/development-v0.8.0.dev28-blue)
+![Research stage](https://img.shields.io/badge/research-dev115-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue)
 
 **Local-first AI research · Decentralized neural experts · Weight-space programming · Continual learning**
@@ -14,11 +14,27 @@ VibeWeights explores an AI system that does not remain fixed after deployment. I
 
 The long-term ambition is a system that becomes more capable through use, with learning integrated into its normal lifecycle rather than exposed as a separate training environment the user must operate. **This is a research hypothesis, not a demonstrated property of the current prototype or a claim of AGI.**
 
-[Architecture](#architecture) · [Memory](#memory-and-context) · [Expert Factory](#expert-factory-and-vibeweighting) · [Bootstrap and assimilation](#bootstrap-and-assimilation) · [Evolution](#continual-learning-and-evolution) · [Research](#research-foundations) · [Status](#current-implementation-v070) · [Quick start](#quick-start) · [Roadmap](#roadmap)
+[Architecture](#architecture) · [Memory](#memory-and-context) · [Expert Factory](#expert-factory-and-vibeweighting) · [Bootstrap and assimilation](#bootstrap-and-assimilation) · [Evolution](#continual-learning-and-evolution) · [Research](#research-foundations) · [Status](#current-research-status) · [Quick start](#quick-start) · [Roadmap](#roadmap)
 
-## Current research continuation (dev85 integrated)
+## Current research status
 
-dev84 merged PR67. Exact 1476-episode start and prior evaluation parity; each arm ends at1860 episodes. Recall-training fresh with recall35→37→39/56, without39→39→40; retention with recall24→25→26, without30→29→27. No-recall training fresh with recall35→35→37, without39→39→40; retention with recall24→20→23, without30→25→27. Practice recall119+121 vs121+128 of384; both RETAIN_PARENTS. No general retention gain, no new admission or archive. CPU335 tests x4; real CI successful. dev85 merged PR68: strict post-checkpoint consolidation evidence and historical compatibility verified. CPU336 tests x4 and all five real regression workflows successful; no real new-generation reproduction tested yet. See [current research status](docs/CURRENT_RESEARCH_STATUS.md). Package version remains historical; no Environment or hardware acceptance.
+**Updated 2 December 2026 · dev115 integrated · P3 platform/runtime work.** Development rounds are research milestones; the Python package metadata remains the historical `0.8.0.dev28` until a consolidated application release. No production Environment, general intelligence, or target GPU acceptance is claimed.
+
+| Research track | Demonstrated | Still open |
+|---|---|---|
+| P0 — evolutionary lifecycle (through dev95) | Two material generations; additive admission, complete independent expert copies and weight mutation, exact checkpoint restoration | Stable net improvement and rare-competence retention; no automatic replacement |
+| P1 — constructed recurrent core (dev98) | Published LoopedWSP parity weights reproduced; actual cooperative benefit on bounded binary/mixed tasks | Transfer to broader competencies and reliable retention |
+| P2 — heterogeneous assimilation (dev102–109) | Real Qwen3, LoopedWSP and Olmicro in one population; corrected fair exposure; both experimental histories and isolated readouts durably archived | No stable additional competence from Olmicro; native receipt-trained readouts failed calibration and were not admitted |
+| **P3 — shared runtime and residency (dev110–115)** | Explicit device paths for all three native families, exact source reload, shared-weight accounting, managed per-device budget and real mixed CPU test | Actual Windows/Strix Halo GPU execution, physical VRAM/UMA and peak/workspace limits, quantized inference and unified production path |
+
+### Measured evidence
+
+- **Native Olmicro:** 148 upstream hidden-state/cache comparisons passed at fixed FP32 tolerances; maximum absolute delta 5.72e-6. The original source and material hash are unchanged.
+- **LoopedWSP:** 161/161 independent parity cases; 168 numerical comparisons including seven loop-depth variations match the original exactly on NumPy and explicit Torch FP64 CPU. A deliberately different 16-loop depth still fails the oracle exactly as the original.
+- **Heterogeneous exploration:** Olmicro evaluations rose from 26 to 97 across two matched learning histories, with six verified positive learning contributions and four frozen positive contributions, but no self-activation during learning or stable net population gain. The isolated native readout trained from verified receipts did not beat the embedding-only control reliably; zero full-vector solutions on either 64-case independent holdout. No admission.
+- **Actual mixed device/resource probe (dev115):** four real experts (two overlapping Qwen spans, Olmicro and LoopedWSP), 1,362,480,100 bytes (about 1.27 GiB) of persistent managed weights under a 2 GiB explicit CPU cap. A one-byte-under-target cap is rejected before loading; exact material rehydration and identical signed contributions after reload pass. LoopedWSP passes the independent oracle; the combined population output is not verified. These are technical results, not generalized competence or physical GPU memory results.
+
+[Active roadmap](docs/ACTIVE_ROADMAP.md) · [Current research evidence and decisions](docs/CURRENT_RESEARCH_STATUS.md) · [Development journal](docs/DEVELOPMENT_LOG.md) · [CI](https://github.com/Griggelor/VibeWeights/actions) · [Target platform](docs/TARGET_WINDOWS_STRIX_HALO.md)
 
 ## Why VibeWeights?
 
@@ -352,17 +368,17 @@ flowchart TB
 | Expert artifacts | Independently versioned SafeTensors reference weights, planned GGUF quantized inference artifacts, manifests and validation records |
 | Persistent data | Separately retained knowledge, experience, feedback, configuration and backups |
 | Distribution | Windows 11 x64 portable first; no separate Python install, WSL or Docker required in the eventual release; platform-specific builds with portable artifact formats |
-| Hardware | AMD Ryzen AI Max+ 395 / Strix Halo as an initial optimization target; CPU fallback, Vulkan and HIP evaluation |
+| Hardware | AMD Ryzen AI Max+ 395 / Strix Halo as an initial optimization target; explicit CPU reference and CUDA/HIP device selection (no silent fallback), Vulkan evaluation planned |
 
 Q4 is the primary target for suitable inference kernels. Mixed precision remains necessary for sensitive heads, accumulations and other numerically critical operations. Quantized behavior must be independently tested. A GGUF container alone does not make an arbitrary architecture compatible with existing inference runtimes.
 
 The initial planning example is around 512 experts with variable sizes (often 100–500M parameters); neither value is a fixed limit. Smaller and larger modules are welcome where justified by competence. At 200M average, 512 experts represent 102.4B parameters or about 47.7 GiB of **ideal raw Q4 weights**. At 500M average, 256B parameters require about 119.2 GiB. Real quantization metadata, imported models, caches, activation and runtime buffers add overhead.
 
-A 96 GiB GPU-memory allocation on Strix Halo is a reference target, not a guarantee of fit or speed. The population may exceed resident memory: small perception heads can remain available while larger cores are loaded and cached on demand. More hardware should permit more resident experts or deeper processing, not force a new architecture.
+A 96 GiB GPU-memory allocation on Strix Halo is a reference target, not a guarantee of fit or speed. The population may exceed resident memory. The target residency contract keeps ACTIVE and LOW_ACTIVE_IMPORTANT native weights on the selected GPU and ARCHIVED material on SSD for reversible reactivation, without a permanent host-weight tier. Existing code releases owned references, rehydrates exact files, and prepares retained experts under a managed weight-payload cap. Physical UMA, allocator overhead, temporary workspaces and recurrent states still require target measurement. More hardware should permit more resident experts or deeper processing, not force a new architecture.
 
 ## Research foundations
 
-VibeWeights combines several established research directions and newer experimental ideas. The references below motivate specific mechanisms; they are not claims that the complete VibeWeights architecture already exists or works. Existing results have not been independently replicated by this project.
+VibeWeights combines several established research directions and newer experimental ideas. The references below motivate specific mechanisms; they are not claims that the complete VibeWeights architecture already exists or works. Most cited research findings have not been independently replicated by this project; the bounded LoopedWSP and Olmicro numerical reference reproductions are documented above.
 
 | Research direction / primary reference | Relevance to VibeWeights and boundary |
 |---|---|
@@ -400,153 +416,9 @@ The full [research survey](docs/FORSCHUNG_2026-11-26.md) and [learning/evolution
 
 Independent holdouts must not become synthesis inputs. Report failures as research results. Distinguish expert activation, causal contribution, user satisfaction, factual correctness, resource consumption and independent capability. Do not equate greater parameter count or test count with intelligence.
 
-## Development snapshot v0.8.0.dev28 — experiential social heads
+## Implementation history
 
-266/266 baseline CPU tests on all four Windows/Linux Python 3.12/3.13 jobs; 13/13 optional fragment tests on Windows/Linux. Three seeded, persistent five-core social learning experiments: 72/72 new magnitudes after restart with learned local heads and historical invitations, 144 core calls, 72 invitations; no recall 0/72, no training shots 0/72, frozen random shots 3/72, all active 0/72. Narrow synthetic additive numeric contract, host-defined goal features and utility; no general semantic routing or real multi-fragment cooperation claim. [CI](https://github.com/Griggelor/VibeWeights/actions/runs/46171935723), [verified summary](evidence/v08-social-learning-ci.json), [contract](docs/EMERGENT_SOCIAL_HEADS.md). Optional dev27 competence diagnostic retained; not a prerequisite for social specialization. Next: genuine pretrained readout bridge, learned social interactions, independent evaluation.
-
-## Historical development snapshot v0.8.0.dev26 — conditioned latent fragment adapter
-
-Real pretrained Qwen3 16-block prefix with tokenwise L2 pooling and training-only centered-radius scaling passed all 16 training and 16 distinct authored sentiment holdouts, including local-head replay. Six-block conditioned variants 15/16, six-block baseline 13/16, random 6/16-block and embedding-only controls each 11/16. One narrowly qualified experimental candidate; no broad or autonomous assimilation claim. All CPU workflows green. [CI](https://github.com/Griggelor/VibeWeights/actions/runs/46163192152), [full report](evidence/v08-fragment-conditioning-a1.json), [contract](docs/FRAGMENT_CONDITIONING_A1.md). Next: systematic competence localization, untouched follow-up and general population/latent interfaces.
-
-## Historical development snapshot v0.8.0.dev25 — first controlled frozen-fragment adapter experiment
-
-CPU baseline and separate architecture tests passed. Real Qwen3 six-block prefix vs random decoder vs embedding-only: training 11/12, 12/12, 12/12; held-out 7/12, 5/12, 6/12. All local metadata heads 8/8 held out. No candidate admitted. This is a negative competence result, not an assimilation claim. The experimental adapter mechanism supports immutable reports, independent acceptance and local abstention. [CI](https://github.com/Griggelor/VibeWeights/actions/runs/46160839256), [raw report](evidence/v08-fragment-adapter-a1.json), [contract](docs/FRAGMENT_ADAPTER_A1.md). GPU and general Population integration remain open.
-
-## Historical development snapshot v0.8.0.dev24 — Qwen3 structural fragments A0
-
-Actual pinned Qwen3-0.6B-Base weights extracted into immutable decoder-block artifacts; 596,049,920 parameters, 1,192,099,840 bytes unique source tensor payload. Three logical partitions (6/8/16 blocks, including remainders) reproduce all 15 reference comparisons with zero maximum logit error in FP32 CPU execution. Four tiny architecture tests pass on both Windows and Linux; baseline CPU CI passed. [CI](https://github.com/Griggelor/VibeWeights/actions/runs/46148469004), [raw report](evidence/v08-qwen3-fragment-a0.json), [contract](docs/QWEN3_FRAGMENT_A0.md). Fixed original order only; no semantic assimilation, admitted fragment experts or GPU acceptance yet.
-
-## Historical development snapshot v0.8.0.dev23 — trainable MLP experts
-
-**262/262 CPU tests passed on Windows and Linux with Python 3.12/3.13**, including device probes, artifact reproduction and all smoke tests ([CI](https://github.com/Griggelor/VibeWeights/actions/runs/46145571563), [JSON evidence](evidence/v08-mlp-transfer-ci.json)). Verified nonlinear coalition observations train both affine layers of an independent ReLU MLP. Four content-bound FP32 tensors, actual tensor-byte budget, independent holdout gate, recovery, weight-only inference, rejoining and quarantine. The model architecture is host-selected; synthetic controlled task only. Negative experiments and inspected development holdouts are documented separately. No pretrained fragment or GPU/UMA acceptance yet. See [contract](docs/MLP_TRANSFER_v08.md), [isolated experiments](evidence/v08-mlp-transfer-isolated.json) and [journal](docs/DEVELOPMENT_LOG.md).
-
-## Historical development snapshot v0.8.0.dev22 — nonlinear quadratic competency transfer
-
-**258/258 CPU tests passed on Windows and Linux with Python 3.12/3.13**, including device probe, artifact reproduction and all smoke tests ([CI](https://github.com/Griggelor/VibeWeights/actions/runs/46143869357), [JSON evidence](evidence/v08-quadratic-transfer-ci.json)). A two-core coalition with a quadratic and an affine expert transfers verified input/output observations into a separate trained nonlinear core. Fixed quadratic feature ABI; learned readout, immutable operation-bound SafeTensors artifact, independent holdouts, resident byte accounting, restart, rejoining and quarantine gates. No parent tensor copy or removal. This is a bounded nonlinear reference, not arbitrary learned features or pretrained fragment assimilation. Windows 11 / AMD Strix Halo GPU/UMA acceptance remains open. See [contract](docs/QUADRATIC_TRANSFER_v08.md), [isolated evidence](evidence/v08-quadratic-transfer-isolated.json) and [journal](docs/DEVELOPMENT_LOG.md).
-
-## Historical development snapshot v0.8.0.dev21 — learned recruitment and bound task continuation
-
-**253/253 CPU tests passed on all four Windows/Linux × Python 3.12/3.13 configurations**, including explicit CPU device lifecycle, byte-exact artifact reproduction and all smoke tests ([CI](https://github.com/Griggelor/VibeWeights/actions/runs/46142418702), [JSON evidence](evidence/v08-task-continuation-ci.json)). dev19 adds local opt-in missing-input requests and durable idempotent dispatch; dev20 adds independently trained core-bound request heads with deliberate abstention and no symbolic fallback; dev21 continues a single typed task through locally emitted child events without a host-selected requester or child, preserving group scope, task identity and persistent budgets. Controlled three-run chain yields 95 from input 4, excludes unrelated group, and recovers after interruption. Host still supplies group key, typed task, acceptance labels and validators; fixed metadata features, affine numeric reference. Windows 11 / AMD Strix Halo is the primary target; hardware GPU/UMA acceptance remains open. See [local requests](docs/LOCAL_RECRUITMENT_v08.md), [learned heads](docs/NEURAL_REQUEST_HEADS_v08.md), [continuation](docs/TASK_CONTINUATION_v08.md), [target acceptance](docs/TARGET_WINDOWS_STRIX_HALO.md) and [journal](docs/DEVELOPMENT_LOG.md).
-
-## Historical development snapshot v0.8.0.dev18 — targeted recursive recruitment
-
-**242/242 CPU tests passed on Windows and Linux with Python 3.12 and 3.13**; artifact reproduction and all smoke tests passed in [GitHub CI](https://github.com/Griggelor/VibeWeights/actions/runs/46141672717). A stagnating voluntary group can publish a missing-input RECRUIT event bound to its current run, participating cores/heads and ancestry. New v2 local perception heads independently decide whether to join; v1 heads abstain. Controlled two-depth chain consumer → middle → provider yields 95 from input 4 after restart; unrelated expert abstains. Missing/stale evidence, quarantine, receipt tampering and depth exhaustion are tested. Global event carries topic metadata, not task values. Host still selects the requester and starts each run; no learned request initiation or automatic continuation in this version. Primary target is Windows 11 / AMD Strix Halo; CPU CI is not GPU/UMA acceptance. See [contract](docs/TARGETED_RECRUITMENT_v08.md), [CI evidence](evidence/v08-targeted-recruitment-ci-final.json) and [journal](docs/DEVELOPMENT_LOG.md).
-
-## Historical development snapshot v0.8.0.dev17 — learned experts rejoin cooperation
-
-**240 local CPU tests passed** (236 previous + 4 new). Independently admitted GroupLearning competencies can now publish hash-bound KNOWLEDGE events through the existing learning bus. Newly trained experts receive separately trained and evaluated perception heads and join further groups. In the controlled two-generation experiment, the first SGD-trained expert (6x+5) cooperates with a new affine expert (4z−1), producing two verified observations (2,67) and (5,139). A second expert learns 24x+19 from these observations using 256 SGD steps; loss 5952.5 → 5.05e-29 before FP32 export, 3/3 independent holdouts and 36/36 additional disjoint inputs after restart. Two new heads pass 64/64 disjoint acceptance cases collectively. Original artifacts remain unchanged. The second generation also publishes its own event and proposes a group after restart. A third learning cycle is not executed. Staged/rejected artifacts cannot publish, and stale reports or quarantined ancestors invalidate live announcements. See [implementation](docs/RECURSIVE_GROUP_v08.md), [raw demo](evidence/v08-recursive-group-demo.json), [test evidence](evidence/v08-recursive-group-summary.json) and [development journal](docs/DEVELOPMENT_LOG.md). Host-authorized training, events, group labels and tasks; synthetic affine kernels and binary perception features. No autonomous targeted recursive recruitment, nonlinear competency transfer, real fragment/LLM experiment, GPU/Windows or remote CI validation.
-
-## Development snapshot v0.8.0.dev16 — trained group competency transfer
-
-**236 local CPU tests passed** (230 previous + 6 new). The new TRAINED group-learning mode fits a zero-initialized affine expert by bounded SGD exclusively from verified group input/output observations; parent tensors are used for evidence replay, not supplied to the optimizer. Two successful group observations (4,29) and (7,47) suffice for this affine family: 256 optimization steps, loss 762.5 → 7.89e-29 before FP32 export. Independent evaluation accepts 3/3 disjoint holdouts; 96/96 additional unseen inputs are correct, versus 0/96 for a zero-weight control. An isolated process computes 41/41 points from the new weight file alone (including some training and holdout inputs). Parent hashes unchanged; resident core payload grows 76 → 84 bytes. A separate multivariate trainer test covers a two-input/two-output affine mapping. Undertraining, rank deficiency, bad holdouts and interrupted artifact staging tested. See [implementation](docs/TRAINED_GROUP_v08.md), [raw demo and learning curve](evidence/v08-trained-group-demo.json), [test evidence](evidence/v08-trained-group-summary.json) and [development journal](docs/DEVELOPMENT_LOG.md). Host-selected examples, fixed affine model class, trusted independent verification and source lock during training; no generic nonlinear transfer, autonomous learning, real model/fragment, GPU/Windows or remote CI validation.
-
-## Development snapshot v0.8.0.dev15 — source-guarded atomic memory writes
-
-**230 local CPU tests passed** (223 previous + 7 new). The opt-in guarded Population REMEMBER path now commits a verified goal record, current head, source-index events and a hash-bound historical run receipt in the same source SQLite transaction. Conservative provenance includes loaded records, proposing cores and declared ancestors' source revisions. Public nested writes are rejected before opening a transaction. Two real process-exit tests show no partial record/receipt before commit and both durable after commit; a stable run ID prevents duplicate execution. A later source revision invalidates the remembered result for live verified reads and quarantines the dependent cores. See [implementation](docs/MEMORY_TRANSACTION_v08.md), [test evidence](evidence/v08-memory-transaction-summary.json) and [development journal](docs/DEVELOPMENT_LOG.md). This is source-local atomicity, not a catalog/file-wide transaction. A test-only REMEMBER action adapter drives actual affine weights; no new neural memory head, automatic learning intake, real LLM/fragment, GPU/Windows or remote CI validation.
-
-## Development snapshot v0.8.0.dev14 — indexed provenance and incremental source validation
-
-**223 local CPU tests passed** (217 previous + 6 new). The live source guard now uses SQLite reverse indexes for declared source revisions and expert-parent edges, transaction-local change journals, and process-local checkpoints. A first or explicitly requested full audit revalidates the catalog; an unchanged incremental audit reloads no job snapshots. In the 100-job plus three-descendant demonstration, 100 alternating measurements per mode yielded median 53.39 µs incremental vs 10,780.77 µs full guard-only validation. A source correction checks one job and quarantines its four affected experts, leaving 99 resident and every original artifact hash unchanged. No general inference speedup or GPU claim. See [implementation](docs/DEPENDENCY_INDEX_v08.md), [raw measurements](evidence/v08-dependency-demo.json), [test evidence](evidence/v08-dependency-summary.json) and [development journal](docs/DEVELOPMENT_LOG.md). Trusted single owner, declared provenance only, startup rebuild and validation remain linear, growing journals, other catalog scans and cross-database recovery still open. No real LLM, fragment or GPU/Windows validation.
-
-## Development snapshot v0.8.0.dev13 — evidence-bound additive group consolidation
-
-**217 local CPU tests passed** (212 previous + 5 new). Two successful independently validated runs of the same voluntary neural group are bound to an immutable consolidation job. The existing affine compiler analytically creates a new DIRECT expert, with separate disjoint holdout admission and historical parent dependencies. In the demonstration, 4 → 9 → 29 and 7 → 15 → 47 become the two-parameter function 6x+5; all parent artifacts remain unchanged. Two replay cases and three independent holdout cases pass. A fresh process computes 21/21 cases using the single new weight file alone. The demo records 100/100 correct queries per path: median two-parent computation 494.79 µs vs new expert 380.76 µs with identical outer source guard. Single CPU run during regression, not an end-to-end or GPU benchmark. Core population grows from 76 to 84 bytes; no automatic removal. See [implementation](docs/GROUP_LEARNING_v08.md), [raw demo](evidence/v08-group-learning-demo.json), [test evidence](evidence/v08-group-learning-summary.json) and the new [development journal](docs/DEVELOPMENT_LOG.md), which retains intermediate failures and corrections. Host-initiated two-affine-core DIRECT composition, not trained distillation or autonomous group learning. Source indexing, shared transactions, recursive recruitment, semantic perception, real fragment assimilation, LLM and GPU/Windows validation remain open.
-
-## Development snapshot v0.8.0.dev12 — executing voluntary neural groups
-
-**212 local CPU tests passed** (206 previous + 6 new). The new group-work adapter connects admitted local perception heads and their event groups to the existing numerical Environment. Only current participating resident cores can execute; group signals are isolated by run, intermediate proposals require independent validation, and no central cognitive router orders members. The synthetic demonstration uses two DIRECT affine experts with trained participation heads: input 4 yields intermediate 9 and answer 29, input 7 after restart yields 47. Either member's ablation prevents the answer, even with an equivalent nonmember shortcut still resident. Historical receipts bind event, group, task, member/core/head hashes, limits, verification topics, hypotheses and traces. See [group execution](docs/GROUP_WORK_v08.md) and [test evidence](evidence/v08-group-work-summary.json). Host-defined numeric tasks, validators and invocation; no autonomous recursive recruitment, semantic routing, learned cooperation consolidation, real LLM, imported fragment or GPU/Windows validation.
-
-## Development snapshot v0.8.0.dev11 — trained local perception heads
-
-**206 local CPU tests passed** (201 previous + 5 new). A small independently trained affine multilabel head now makes local group participation proposals from six binary event metadata features. Heads are bound to immutable core hashes, persist as hashed SafeTensors payloads, and require disjoint positive/negative acceptance inputs. Two heads trained on different local policies make different decisions for the same event. Tests cover restart, rejection, artifact corruption, stale events, multiple repair targets and archive exclusion. Group labels and feature encoders remain host-defined. This is actual weight-based local participation, not learned semantic perception, autonomous group execution or fragment assimilation. See [perception implementation](docs/PERCEPTION_HEADS_v08.md) and [evidence](evidence/v08-perception-summary.json). The structural assimilation research objective and two principle graphics are now documented separately.
-
-## Development snapshot v0.8.0.dev10 — persistent global learning events
-
-**201 local CPU tests passed** (194 previous + 7 new). Persistent global RELEARN events reflect live conflict and reconstruction snapshots. Explicit KNOWLEDGE events announce newly admitted, independently verified experts for further exploration. Resident experts can receive the same global events and local proposal adapters may form overlapping groups or decline participation. Decisions and memberships are committed together, repeated responses are idempotent, obsolete events are withheld, and a persistent round-robin cursor bounds delivery and prevents repeated callback failure from starving later participants. No automatic archive loading, training, or admission. See [implementation](docs/LEARNING_EVENTS_v08.md) and [evidence](evidence/v08-learning-events-summary.json). This is a host-driven persistent pull/outbox transport with local Python callbacks, not a distributed network push, trained perception heads, autonomous group execution, or a full compute/time/VRAM budget.
-
-## Development snapshot v0.8.0.dev9 — global relearning impulses
-
-**194 local CPU tests passed** (191 previous + 3 new). Relearning may be local, group-scoped or global. A durable conflict is exposed as a pollable global impulse. After local correction, the impulse persists until pending declared downstream competencies are independently re-established and admitted. Three typed domains demonstrate transitive cross-domain reconstruction, unchanged originals, evidence rejection, restart and retry with new IDs after failed admission. New DIRECT/TRAINED candidates use independent current evidence rather than replaying obsolete facts. See [implementation](docs/GLOBAL_RELEARNING_v08.md) and [evidence](evidence/v08-global-relearning-summary.json). The slice does not yet broadcast events, recruit groups autonomously, run a global scheduler, replay arbitrary original relation programs or prove real LLM/GPU/Windows operation.
-
-## Development snapshot v0.8.0.dev8 — conflict-triggered correction and relearning
-
-**191 local CPU tests passed** (184 previous cases, including one intentionally updated conflict-contract test, and seven new cases). The typed task path now marks disputed facts CONFLICTED in the immutable knowledge ledger, atomically records a persistent repair case and withholds the answer. Conflicting participants and declared dependents enter separate safety quarantine; original weights remain intact. Independently verified evidence can confirm or correct the fact and stage a new DIRECT or TRAINED expert. Other independently confirmed current facts of affected same-domain experts are restored where possible; unresolved dependents remain listed for reconstruction. The typed conflict closes only after independent promotion. The source guard blocks outdated records for live memory reads and bootstrap context. Recovery tests use injected exceptions and database reopen, not new hard process-crash tests.
-
-See [implementation](docs/CONFLICT_LEARNING_v08.md), [tests](tests/test_conflict_learning_v08.py) and [evidence](evidence/v08-conflict-summary.json). Evidence acquisition, repair execution and promotion remain trusted host operations. External contradictions, natural-language conflicts, cross-domain reconstruction, retry after terminal rejection, indexed dependencies and the unified cross-database transaction remain open. No real LLM, physical GPU, Windows or remote CI validation is claimed.
-
-## Development snapshot v0.8.0.dev7 — additive extension of existing knowledge domains
-
-**184 local CPU tests passed** (174 regression cases + 10 new cases). A recorded abstention in an existing typed domain can now trigger a host-authorized, single-fact teacher intake. The current gap is checked before and after model I/O. Independent verification, durable fact/intake commit, DIRECT or TRAINED staging and separate promotion add a new expert without changing its predecessors. The new expert must abstain on all other entity IDs. Existing facts, including historical or pending records, block redundant intake. Persistent conflict reviews compare live conflicting outputs against an independent oracle but do not modify weights, quarantine or archive experts automatically. Tests use synthetic oracles and model doubles, including an injected conflicting output. See [implementation](docs/EXTENSION_LEARNING_v08.md), [tests](tests/test_extension_learning_v08.py) and [evidence](evidence/v08-extension-summary.json). The three VRAM/SSD states, additive consolidation and independent selection are unchanged. No general semantic learning, real LLM, physical GPU measurement, Windows validation or remote CI is claimed.
-
-## Development snapshot v0.8.0.dev6 — learning from observed task gaps
-
-**174 local CPU tests passed** (165 regression cases + 9 new cases). The opt-in typed knowledge-query path records observed answers, abstentions, conflicts, reserved domains and genuinely missing domains. An indexed task journal restricts the model's learning choices to observed, currently eligible gaps among host-approved domains. Persistent plans bind the policy and evidence; empty plans cause no model calls. The existing independently verified teacher intake and additive promotion remain separate. The extended LM Studio calendar exercise tests the same query before learning and after promotion; the local tests simulate model responses, not real LLM inference. This is not yet a general chat migration or free-form autonomous learning.
-
-See [implementation and exercise](docs/TASK_LEARNING_v08.md), [task-learning tests](tests/test_task_learning_v08.py) and [test evidence](evidence/v08-task-learning-summary.json). Existing domain extension, automatic reactivation, general source dependency indexing and combined source/memory transactions remain open.
-
-## Development snapshot v0.8.0.dev5 — bounded model-initiated learning
-
-**165 local CPU tests passed** (153 regression cases + 12 new cases). The bootstrap model can select or decline a missing knowledge domain from a bounded host-approved opportunity set. The persistent initiative receipt binds the approved policy and selected target to the subsequent teacher intake. Strict JSON, independent factual verification, explicit host staging and independent candidate promotion remain mandatory. No model can authorize its own admission.
-
-An opt-in LM Studio exercise offers two Gregorian calendar domains, with Python's standard-library calendar as an independent oracle. Separate propose, stage, promote and inspect commands are provided; promotion requires no model server. The local HTTP transport test uses simulated responses, not a real LLM. This is bounded model-directed selection, not autonomous semantic discovery or open-ended self-learning.
-
-See [implementation and LM Studio instructions](docs/LEARNING_INITIATIVE_v08.md), [exercise](scripts/learning_initiative_lmstudio.py) and [test evidence](evidence/v08-initiative-summary.json). The additive population and three VRAM/SSD lifecycle states remain unchanged.
-
-## Development snapshot v0.8.0.dev4 — recoverable learning and learning economics
-
-**153 local CPU tests passed** (142 regression cases + 11 new cases). Verified teacher and relation fact batches now commit a durable learning intent in the same source-database transaction. Explicit recovery reconstructs incomplete jobs and builds, checks source revisions and identity, and returns an existing staged or admitted artifact without duplicating it. Recovery never bypasses independent promotion. Six actual process-exit tests cover committed boundaries through admission; this is not universal cross-database or power-loss atomicity.
-
-The synthetic economics demo compares 100 identical known/unknown queries per path: indexed lookup (median 3.85 µs), two-hop live expert cooperation (743.02 µs), and an additive aggregate expert (664.85 µs). All 300 answers are correct. Guards differ in scope, so these are implementation-level CPU measurements, not isolated kernel comparisons. The aggregate needs 21 parameters rather than 43 for the two parents, but all originals remain available and the total grows to 64. No claim that weights outperform indexed factual memory.
-
-Ten sequential disjoint knowledge packages pass full replay after each addition and retain 100/100 cases after restart. Original artifact hashes remain unchanged. This demonstrates bounded additive retention, not general continual learning within a jointly trained model.
-
-See [recovery and economics implementation](docs/LEARNING_RECOVERY_v08.md), [demo](evidence/v08-learning-economics-demo.json) and [test evidence](evidence/v08-learning-recovery-summary.json). Real teacher inference, autonomous job initiation, unified source/memory transactions, scalable source guards, GPU/Windows and remote CI remain open.
-
-## Development snapshot v0.8.0.dev3 — relational knowledge transfer
-
-**142 local CPU tests passed** (127 regression cases + 15 new cases). Two independently acquired associative experts can now be connected through an explicitly declared identity bridge. Their forward outputs yield a new derived relation, checked against an independent synthetic oracle before atomic fact-batch storage and separate DIRECT/TRAINED candidate admission. Original experts remain available. In the demo the new 21-parameter expert learns three derived facts in 80 SGD steps and passes all eight known/unknown cases; isolated-process tests load only the new candidate weights.
-
-Live knowledge-bound population operations automatically check source revisions before inference, admission and selection. Stale sources quarantine declared descendants, retaining the artifacts. Unbound inference with learned weights requires explicit historical-offline opt-in. The local teacher adapter accepts strict numeric JSON proposals only after independent verification. Tests use a transport double, not a real LLM.
-
-See [implementation and reproducible demo](docs/RELATION_LEARNING_v08.md), [demo results](evidence/v08-relations-demo.json) and [test evidence](evidence/v08-relations-summary.json). The relation bridge and learning goal are host-declared; no autonomous semantic discovery, generalization beyond the declared composition, real teacher inference, full cross-database recovery, GPU or Windows measurement is claimed.
-
-## Development snapshot v0.8.0.dev2 — first knowledge acquisition in weights
-
-**127 local CPU tests passed** (115 regression tests + 12 new tests). The numerical knowledge-learning slice constructs DIRECT associative weights or learns the same associations through actual SGD optimization. The learning ledger links immutable candidates to source revisions, dataset hashes, build statistics and an independent fixture evaluation. Admission is additive; failed evaluations and exhausted budgets leave the candidate unadmitted.
-
-In the reproducible synthetic demo, both 65-parameter experts retain 6 known facts and abstain on 8 unknown queries (14/14 after restart without the knowledge database). The TRAINED expert uses 80 optimization steps. Separate-process tests load only the weight artifact and identity dimensions; zero-weight ablation loses all known facts. This is finite associative recall, not semantic generalization or autonomous assimilation. Explicit source audits can quarantine affected experts and declared descendants while preserving artifacts. Automatic source-revision enforcement is still pending.
-
-See [implementation and demo](docs/KNOWLEDGE_LEARNING_v08.md), [demo results](evidence/v08-knowledge-learning-demo.json) and [test evidence](evidence/v08-knowledge-learning-summary.json). Run `python scripts/knowledge_learning_demo.py` from the installed repository. The three-state VRAM/SSD target and additive consolidation remain unchanged. No real teacher model, Windows, physical GPU residency or remote CI was tested in this run.
-
-## Development snapshot v0.8.0.dev1 — resident population
-
-The first executable population manager now implements the three approved expert states (ACTIVE, LOW_ACTIVE_IMPORTANT and ARCHIVED), additive admission and composition, separate evidence-gated selection with persistent revision history, and budgeted reactivation of immutable artifacts. The numerical Environment can run only the resident population. No automatic eviction or physical deletion is implemented.
-
-**115 local CPU tests passed** (104 baseline + 11 new). This is a CPU reference for the target VRAM/SSD design, not a physical GPU-memory measurement. Selection evidence is supplied by trusted host code, not autonomously inferred. The legacy chat path has not yet migrated; no actual new knowledge was learned into weights in this round.
-
-See [implementation and usage](docs/POPULATION_v08.md) and [test evidence](evidence/v08-population-summary.json). The original v0.7.0 evidence remains historical.
-
-## Current implementation (v0.7.0)
-
-**Goal 1 — Environment is in development; it has not passed the full acceptance gate.**
-
-| Implemented / demonstrated | Scope |
-|---|---|
-| Analytically constructed native experts | Five small formal competence cores in the original reference path; 338 DIRECT parameters including heads and language functions |
-| Numerical Environment slice | Separate hypotheses for competing versions, bounded processing and independent task-specific verifiers; opt-in runtime |
-| Expert Factory | Affine compilation, persistent versioned SafeTensors catalog, hash checks, explicit candidate acceptance, demand loading with a file-byte limit |
-| Analytic consolidation | Seven parameters reduced to two; 201 additional inputs checked |
-| Exploration and feedback infrastructure | Seeded probes, telemetry, stored feedback and linked response revisions; not autonomous reflection |
-| Indexed knowledge ledger | Immutable revisions, scopes, bounded views, exact indexes and explicit-vector retrieval |
-| Memory reuse demonstration | 7 + recalled 6 = 13; verified result persisted and reused by another expert after restart with 1,000 distractors, giving 26 |
-| Bootstrap adapter | Local OpenAI-compatible text transport with explicitly selected verified record references; test server only |
-| Local regression evidence | 104 passing CPU tests, including 17 new tests, zero training steps in this version |
-
-See [test summary](evidence/summary.json), [memory experiment](evidence/v07-memory-demo.json) and [technical implementation v0.6](docs/platform_v06.md).
-
-**Not yet demonstrated:** general linguistic intelligence, autonomous coalition formation, a universal semantic ABI, unified production runtime, real Qwen inference, autonomous skill synthesis/assimilation, learned semantic indexing, automatic knowledge consolidation, full cross-database recovery, native Q4/GGUF computation, GPU acceleration or Windows portable operation. GitHub CI is configured; consult [Actions](https://github.com/Griggelor/VibeWeights/actions) for actual remote results rather than inferring them from the local test count.
-
-The original narrow arithmetic chat/API remains the default reference path; the newer Environment and memory mechanisms are opt-in. The project is not yet a general-purpose chatbot or a runnable replacement for Qwen.
+The early affine runtime, persistent memory, Factory, learned local heads and first native-fragment experiments remain available in the [historical implementation snapshots](docs/README_HISTORICAL_SNAPSHOTS.md). The regular arithmetic chat/API is still a reference path; the newer heterogeneous population is experimental and has not been migrated into a unified production application.
 
 ## Quick start
 
@@ -597,19 +469,17 @@ The commands above are for the existing Python research prototype, not the futur
 
 ## Roadmap
 
-| Stage | Priority / deliverable |
-|---|---|
-| Public baseline | v0.7.0 source, weights and evidence imported; verify Windows/Linux CI |
-| Knowledge-first learning (P0) | Bounded recall, relational transfer, recovery, retention, model-directed selection, task-driven learning, additive extension and conflict-triggered correction implemented. Global cross-domain repair slice implemented. Persistent event delivery and local callback groups implemented. First trained binary-metadata perception heads implemented. First voluntary group execution and evidence-bound DIRECT group consolidation demonstrated. Indexed declared dependencies and incremental source guard implemented. Source-local atomic REMEMBER implemented. First affine TRAINED group transfer demonstrated. Two-generation learned-expert participation demonstrated. Targeted recursive recruitment demonstrated. Learned local request initiation and bound task continuation demonstrated. Next: nonlinear transfer, semantic perception, broader catalog/file recovery, bounded scheduling and real model/fragment experiments |
-| Unified Environment | Migrate the regular chat/API to the new core; generic events, dynamic topology, private recurrence, independent result release |
-| Memory | Universal semantic ABI, source/relationship indexing, cooperation and feedback integration, recovery, physical budgets |
-| Bootstrap | Real authorized local models; text vs latent adapter experiments, independent ablations |
-| Factory and evolution | Declarative operator graphs, safe candidate generation, feedback reflection, learning jobs, consolidation and independently retained skill acquisition |
-| Hardware and Studio | Q4 tests, GGUF, native CPU parity, Vulkan/HIP benchmarking on Strix Halo, cache, portable Windows release |
-| Structural assimilation research | Small-model reconstruction, multi-scale blind and intelligent fragment import, local heads and adapters, matched controls, additive consolidation and independent selection; see [experiment contract](docs/FRAGMENT_ASSIMILATION.md) |
-| Environment acceptance | End-to-end tests, followed by systematic bootstrap intelligence, assimilation, research and curiosity experiments |
+The five development objectives above remain the acceptance gates. P0–P3 are the operational research sequence, not replacements for those objectives.
 
-See [development status and acceptance plan](docs/status.md) for implementation details.
+| Stage | Current decision |
+|---|---|
+| P0 — repeatable evolution | Bounded investigation completed; preserve lineages, no generalized gain or automatic replacement |
+| P1 — constructed native competence | Bounded LoopedWSP import and cooperative contribution demonstrated |
+| P2 — heterogeneous native assimilation | Technical cooperation demonstrated; bounded additional competence experiment negative, artifacts preserved |
+| **P3 — platform and target system** | **Active.** Explicit shared device and managed native weight preparation tested on CPU. Next: operational recurrence/workspace limits, real target GPU/UMA telemetry, quantization where appropriate, unified Environment/application path |
+| Objective 1 acceptance and beyond | End-to-end production acceptance still open; bootstrap intelligence, lasting assimilation, research and curiosity remain separate behavioral gates |
+
+See [active roadmap](docs/ACTIVE_ROADMAP.md) for the current ordered work and [development status](docs/status.md) for the historical implementation record.
 
 ## Documentation
 
@@ -644,7 +514,15 @@ The detailed project documents are currently primarily in German; this English o
 | [Knowledge acquisition v0.8.dev2](docs/KNOWLEDGE_LEARNING_v08.md) | First DIRECT/TRAINED weights, learning ledger, evaluation, source audit and evidence |
 | [Population / residency v0.8.dev1](docs/POPULATION_v08.md) | Three states, additive learning interface, separate selection and CPU evidence |
 | [Knowledge-first learning](docs/KNOWLEDGE_FIRST_LEARNING.md) | Learning safety, provenance, isolation, evaluation and weight-acquisition milestones |
-| [Roadmap](docs/status.md) | Development priorities and acceptance |
+| [Active roadmap](docs/ACTIVE_ROADMAP.md) | Current priorities, decisions and gates |
+| [Current research status](docs/CURRENT_RESEARCH_STATUS.md) | Measured results, negative findings, CI and exact lineage evidence |
+| [Evolutionary population contract](docs/EVOLUTIONARY_POPULATION_CONTRACT.md) | Additive evolution, independent selection and retention |
+| [Research checkpoint archive](docs/RESEARCH_CHECKPOINT_ARCHIVE.md) | Exact preserved material and research histories |
+| [Native resource budget](docs/NATIVE_RESOURCE_BUDGET.md) | Managed persistent weight limits, shared resources and preparation |
+| [Mixed native device probe](docs/MIXED_NATIVE_DEVICE_PROBE.md) | Actual four-expert CPU proof and target invocation |
+| [Target Windows / Strix Halo](docs/TARGET_WINDOWS_STRIX_HALO.md) | Hardware acceptance boundary |
+| [Historical snapshots](docs/README_HISTORICAL_SNAPSHOTS.md) | Earlier implementation milestones and evidence |
+| [Development status archive](docs/status.md) | Historical implementation and acceptance |
 | [Original project brief](docs/PROJEKTAUFTRAG.md) | Historical starting point |
 | [Test evidence](evidence/summary.json) | Reproducible, bounded results |
 
@@ -655,7 +533,4 @@ VibeWeights is an experimental public research project. Reproducible counterexam
 Project code, documentation and self-constructed weights are published under the [Apache License 2.0](LICENSE). Third-party dependencies and any subsequently imported models retain their own licenses and terms. No third-party pretrained weights are included in this baseline.
 
 
-**Current research continuation:** [Measured dev94 status and next steps](docs/CURRENT_RESEARCH_STATUS.md). The historical package version badge is not the latest research stage.
-
-
-**Active roadmap:** [Aktive Forschungs- und Entwicklungsroadmap](docs/ACTIVE_ROADMAP.md) — closed evolution cycle, random weight mutation, LoopedWSP, Olmicro, target platform acceptance.
+For every subsequent integrated development round, update this landing-page status and the current roadmap/status headers together with the measured evidence. Keep historical results and the package-release version distinct.
