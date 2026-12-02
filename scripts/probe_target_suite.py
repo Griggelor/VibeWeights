@@ -77,8 +77,30 @@ def verify(name,r,device,budget):
             and 0<r["required_bytes"]<=budget and r.get("budget_rejected_without_allocation") is True
             and r.get("same_device_replay") is True and r.get("independent_wsp_oracle") is True
             and r.get("insufficient_work_rejected") is True
-            and r.get("native_work_budget",{}).get("owners")==["o0","q0","q1","w0"])
+            and r.get("native_work_budget",{}).get("owners")==["o0","q0","q1","w0"]
+            and r.get("insufficient_buffer_rejected") is True
+            and r.get("native_buffer_budget",{}).get("owners")==["o0","q0","q1","w0"]
+            and verify_memory(r.get("scoped_memory",{}),device))
     raise ValueError("unknown probe")
+
+def verify_memory(r,device):
+    names=["initial_admission_and_inference","release_owned_weights","cold_weight_preparation","budgeted_warm_inference"]
+    if r.get("contract")!="scoped-native-memory-v1" or r.get("device")!=device:return False
+    rows=r.get("phases",[])
+    if [v.get("name") for v in rows]!=names:return False
+    for v in rows:
+        if not isinstance(v.get("elapsed_seconds"),(int,float)) or v["elapsed_seconds"]<0:return False
+        for key in ("host_before","host_after"):
+            h=v.get(key,{})
+            if h.get("source")=="unsupported" or type(h.get("process_resident_bytes")) is not int or h["process_resident_bytes"]<=0:return False
+        if device=="cpu":
+            if v.get("allocator_before") is not None or v.get("allocator_after") is not None:return False
+        else:
+            for key in ("allocator_before","allocator_after"):
+                h=v.get(key)
+                if type(h) is not dict or any(type(h.get(k)) is not int or h[k]<0 for k in ("allocated_bytes","reserved_bytes","peak_allocated_bytes","peak_reserved_bytes","backend_reported_free_bytes","backend_reported_total_bytes")):return False
+            if any(type(v.get(k)) is not int or v[k]<0 for k in ("peak_additional_allocated_bytes","peak_additional_reserved_bytes")):return False
+    return True
 
 def execute(repo,out,stages,device,budget,timeout):
     results=[]

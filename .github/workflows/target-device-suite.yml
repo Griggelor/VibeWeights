@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/probe_target_suite.py'
       - 'tests/test_target_suite_v08.py'
+      - 'scripts/unpack_target_reference.py'
+      - 'src/vibeweights/scoped_memory.py'
+      - 'scripts/probe_native_population_device.py'
       - '.github/workflows/target-device-suite.yml'
   workflow_dispatch:
 permissions:
@@ -32,23 +35,13 @@ jobs:
           python -m pip check
       - name: Verify suite contract
         run: python -m pytest -q tests/test_target_suite_v08.py
-      - name: Retrieve exact original Olmicro reference artifact
+      - name: Retrieve exact original Olmicro reference from verified draft archive
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15545023487/zip" > reference.zip
-          echo "821309ce5d83b79c651dcac757c29b540bbbe4f001d144abd565e8112ea57ad4  reference.zip" | sha256sum --check
-          python - <<'PY'
-          import zipfile
-          from pathlib import Path
-          with zipfile.ZipFile("reference.zip") as z:
-              assert set(z.namelist())=={"reference.json","reference.safetensors"}
-              assert sum(x.file_size for x in z.infolist())<=65*1024**2
-              root=Path("reference");root.mkdir()
-              for n in ("reference.json","reference.safetensors"):
-                  (root/n).write_bytes(z.read(n))
-          PY
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/823865066" > reference.zip
+          python scripts/unpack_target_reference.py --archive reference.zip --output reference
       - name: Acquire pinned WSP source
         run: |
           set -euo pipefail
