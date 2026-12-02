@@ -3,7 +3,7 @@
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)
-![Research stage](https://img.shields.io/badge/research-dev122-blue)
+![Research stage](https://img.shields.io/badge/research-dev124-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue)
 
 **Local-first AI research · Decentralized neural experts · Weight-space programming · Continual learning**
@@ -18,14 +18,14 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 ## Current research status
 
-**Updated 2 December 2026 · dev122 integrated · P3 platform/runtime work.** Development rounds are research milestones; the Python package metadata remains the historical `0.8.0.dev28` until a consolidated application release. No production Environment, general intelligence, or target GPU acceptance is claimed.
+**Updated 2 December 2026 · dev124 integrated · P3 platform/runtime work.** Development rounds are research milestones; the Python package metadata remains the historical `0.8.0.dev28` until a consolidated application release. No production Environment, general intelligence, or target GPU acceptance is claimed.
 
 | Research track | Demonstrated | Still open |
 |---|---|---|
 | P0 — evolutionary lifecycle (through dev95) | Two material generations; additive admission, complete independent expert copies and weight mutation, exact checkpoint restoration | Stable net improvement and rare-competence retention; no automatic replacement |
 | P1 — constructed recurrent core (dev98) | Published LoopedWSP parity weights reproduced; actual cooperative benefit on bounded binary/mixed tasks | Transfer to broader competencies and reliable retention |
 | P2 — heterogeneous assimilation (dev102–109) | Real Qwen3, LoopedWSP and Olmicro in one population; corrected fair exposure; both experimental histories and isolated readouts durably archived | No stable additional competence from Olmicro; native receipt-trained readouts failed calibration and were not admitted |
-| **P3 — shared runtime and residency (dev110–122)** | Explicit device paths for all three native families, exact source reload, shared-weight accounting, managed per-device weight budget, real mixed CPU test, per-episode logical work limits, named native buffer ceilings, coalition preflight, scoped memory telemetry, full target-device CPU diagnostic suite and isolated Q4 feasibility | Actual Windows/Strix Halo GPU execution, physical VRAM/UMA and peak/workspace limits, quantized inference and unified production path |
+| **P3 — shared runtime and residency (dev110–124)** | Explicit device paths for all three native families, exact source reload, shared-weight accounting, managed per-device weight budget, real mixed CPU test, per-episode logical work limits, named native buffer ceilings, coalition preflight, scoped memory telemetry, full target-device CPU diagnostic suite and isolated Q4 feasibility | Actual Windows/Strix Halo GPU execution, physical VRAM/UMA and peak/workspace limits, quantized inference and unified production path |
 
 ### Measured evidence
 
@@ -41,6 +41,8 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 - **Coalition buffer and memory evidence (dev119–121):** all 31 applicable workflows passed. Actual four-expert CPU replay with explicit named-buffer/work/weight caps, exact outputs, insufficient budget rejection. Process RSS after initial inference/release/cold preparation/warm inference: 1.92/1.34/2.16/2.16 GiB; lifetime RSS high-water mark 2.67 GiB. Managed weights 1.27 GiB. Separate GPU allocator measurement code is implemented; no actual GPU numbers. Exact original Olmicro reference and successful dev118 suite logs now durably preserved in verified unpublished draft release 466821704.
 - **Isolated Q4 feasibility (dev122):** fixed group64 symmetric packed Q4 on all seven linear modules of real Qwen block0: 62,923,776 FP32 bytes to 8,856,576 packed/remaining FP32 bytes (85.92% reduction, 7.1x smaller). Four synthetic hidden-input cases: relative RMS drift 4.36–5.35%, single-pass CPU timings 1.89–2.80x slower than FP32. Not full model, physical memory, fused GPU kernel or competence acceptance. Original FP32 and WSP FP64 unchanged. [Evidence](evidence/v08-q4-and-target-archive-ci.json).
+
+- **Q4 material and upgraded target diagnostic (dev123–124):** both native and both CPU-matrix workflows passed. Original-free exact reload of experimental packed block, wrong expected identity and tampered bytes rejected. Six new real-token inputs show 12.90–14.88% relative hidden RMS drift (larger than synthetic 4.36–5.35%); no competence admission. All five upgraded CPU diagnostic stages PASS, including coalition buffer and scoped memory evidence. Maintainer can retrieve verified durable reference; read-only CI access to unpublished asset was denied (HTTP403), so corrected CI explicitly uses the same pinned original Actions ZIP, valid until 2027-03-01, not an automatic fallback. [Actual evidence](evidence/v08-q4-material-and-upgraded-suite-ci.json).
 
 [Active roadmap](docs/ACTIVE_ROADMAP.md) · [Current research evidence and decisions](docs/CURRENT_RESEARCH_STATUS.md) · [Development journal](docs/DEVELOPMENT_LOG.md) · [CI](https://github.com/Griggelor/VibeWeights/actions) · [Target platform](docs/TARGET_WINDOWS_STRIX_HALO.md)
 
@@ -484,7 +486,7 @@ The five development objectives above remain the acceptance gates. P0–P3 are t
 | P0 — repeatable evolution | Bounded investigation completed; preserve lineages, no generalized gain or automatic replacement |
 | P1 — constructed native competence | Bounded LoopedWSP import and cooperative contribution demonstrated |
 | P2 — heterogeneous native assimilation | Technical cooperation demonstrated; bounded additional competence experiment negative, artifacts preserved |
-| **P3 — platform and target system** | **Active.** Explicit shared device and managed native weight preparation tested on CPU. Next: immutable Q4 material, complete target suite with telemetry, real target GPU/UMA measurements and application integration, quantization where appropriate, unified Environment/application path |
+| **P3 — platform and target system** | **Active.** Explicit shared device and managed native weight preparation tested on CPU. Next: fixed precision sensitivity, resource-bounded native application boundary, real target GPU/UMA measurements, quantization where appropriate, unified Environment/application path |
 | Objective 1 acceptance and beyond | End-to-end production acceptance still open; bootstrap intelligence, lasting assimilation, research and curiosity remain separate behavioral gates |
 
 See [active roadmap](docs/ACTIVE_ROADMAP.md) for the current ordered work and [development status](docs/status.md) for the historical implementation record.
@@ -529,6 +531,7 @@ The detailed project documents are currently primarily in German; this English o
 | [Native resource budget](docs/NATIVE_RESOURCE_BUDGET.md) | Managed persistent weight limits, shared resources and preparation |
 | [Population buffer budget](docs/POPULATION_BUFFER_BUDGET.md) | Whole-coalition preflight and scoped boundary verification |
 | [Scoped native memory](docs/SCOPED_NATIVE_MEMORY.md) | OS process memory and separate GPU allocator peak measurements |
+| [Q4 material](docs/Q4_MATERIAL_BLOCK.md) | Source-bound immutable experimental packed block |
 | [Q4 feasibility](docs/Q4_NATIVE_FEASIBILITY.md) | Isolated actual packed native block experiment |
 | [Target reference archive](docs/TARGET_REFERENCE_ARCHIVE.md) | Verified durable original reference and CPU suite |
 | [Named native buffer budgets](docs/NATIVE_BUFFER_BUDGET.md) | Prospective state and explicit native buffer ceilings |

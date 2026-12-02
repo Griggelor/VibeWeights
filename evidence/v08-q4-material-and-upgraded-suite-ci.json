@@ -1,0 +1,178 @@
+{
+  "scope": "Actual successful CI stdout summaries; isolated Q4 material and full CPU target suite. No physical GPU or semantic acceptance.",
+  "dev123": {
+    "head": "ec61a1287a8cc7a01fc16cdb9963b37b8a895761",
+    "run": 46959506348,
+    "job": 143743189393,
+    "summary": {
+      "status": "COMPLETED",
+      "device": "cpu",
+      "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "artifact_sha256": "22f1c4a752314f9a33b5dfd7a787937b76e723b2385cc22f0d5c24b7c5f7d87e",
+      "manifest": {
+        "contract": "qwen3-q4-material-block-v1",
+        "experimental_only": true,
+        "file_bytes": 8858200,
+        "file_sha256": "01b74901e35b9f1305c4be22b74bf481f9f599969a7e4a310d72f4e1a8f925c5",
+        "group": 64,
+        "payload_bytes": 8856576,
+        "source": {
+          "block_sha256": "695213bca689e96a0f7e62846d21982358aa635dbc407d3d936c7e22b7301bf7",
+          "index": 0,
+          "store_sha256": "77fa7c2305b4973d0529670d3275b67c7e1b24255f65267a5e3eebeb9e115f69"
+        },
+        "tile": 64
+      },
+      "exact_reload": true,
+      "original_block_absent_on_reload": true,
+      "wrong_identity_rejected": true,
+      "tamper_rejected": true,
+      "cases": [
+        {
+          "tokens": 5,
+          "relative_rms_delta": 0.12895157206810415,
+          "max_abs_delta": 0.15236437320709229
+        },
+        {
+          "tokens": 8,
+          "relative_rms_delta": 0.14436378684829196,
+          "max_abs_delta": 0.24521976709365845
+        },
+        {
+          "tokens": 10,
+          "relative_rms_delta": 0.1440173475784478,
+          "max_abs_delta": 0.1970432996749878
+        },
+        {
+          "tokens": 12,
+          "relative_rms_delta": 0.14882215709145621,
+          "max_abs_delta": 0.15236341953277588
+        },
+        {
+          "tokens": 11,
+          "relative_rms_delta": 0.14646985938420828,
+          "max_abs_delta": 0.2096177339553833
+        },
+        {
+          "tokens": 12,
+          "relative_rms_delta": 0.1458481444419193,
+          "max_abs_delta": 0.301677942276001
+        }
+      ],
+      "scope": "isolated approximate Q4 block real-token diagnostics; not population competence or GPU acceptance"
+    },
+    "artifacts": [
+      {
+        "id": 15647517322,
+        "name": "q4-material-evidence",
+        "size_in_bytes": 7279720,
+        "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15647517322",
+        "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15647517322/zip",
+        "expired": false,
+        "created_at": "2026-12-02T20:07:13Z",
+        "expires_at": "2027-03-02T20:06:07Z",
+        "updated_at": "2026-12-02T20:07:13Z",
+        "digest": "sha256:9dcf3aae8ec5c89f83a8a1cd32d80afbc8afe903ff688d70ca0c51a4fd87f1b0",
+        "workflow_run": {
+          "id": 46959506348,
+          "repository_id": 1474366666,
+          "head_repository_id": 1474366666,
+          "head_branch": "dev123-q4-material-reload",
+          "head_sha": "ec61a1287a8cc7a01fc16cdb9963b37b8a895761"
+        }
+      }
+    ]
+  },
+  "dev124": {
+    "initial_failed_head": "4bd47ba2c6da4f8f13ac07afdbeb773683a035a1",
+    "initial_failed_run": 46959729872,
+    "reason": "read-only CI HTTP403 for unpublished draft release asset; no permissions expanded",
+    "head": "ef0ea595b0646c5e76a836855eef308d24745048",
+    "run": 46960171393,
+    "job": 143745641693,
+    "summary": {
+      "budget_bytes": 2147483648,
+      "contract": "target-device-suite-v1",
+      "device": "cpu",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "python": "3.12.16",
+      "reference_sha256": "9ed90a1ac3915e8120b2ec6eab3b07d48344d6163fd4d30c1b45cba0f3cb451e",
+      "scope": "sequential technical probes; no physical VRAM/UMA, peak, throughput or competence acceptance",
+      "stages": [
+        {
+          "elapsed_seconds": 1.6684331769999972,
+          "log": "operators.log",
+          "log_sha256": "c79eda19813253a48120bfb9981ae4ef28ce9282b127e52bc0f35449ee2fa202",
+          "name": "operators",
+          "report": "operators.json",
+          "report_sha256": "c79eda19813253a48120bfb9981ae4ef28ce9282b127e52bc0f35449ee2fa202",
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "elapsed_seconds": 39.82184352,
+          "log": "wsp.log",
+          "log_sha256": "09e453cffa9b41d993ef882f841614a56c6a4719ef2420f5a0d9974937c0bfa3",
+          "name": "wsp",
+          "report": "wsp/report.json",
+          "report_sha256": "03ada951dd63ddf8d2e576cd6e12cb59d18718a0490facb8c711ee8b2bbaece4",
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "elapsed_seconds": 21.122503977999997,
+          "log": "qwen.log",
+          "log_sha256": "5f7f5336b3d77ba979016d16ed2b76b540fb438e46adbacc1736c06c7af007c5",
+          "name": "qwen",
+          "report": "qwen/report.json",
+          "report_sha256": "71f25df3754dccffc035949169ee4587241717f0e52cc52bbb0a05f33313288c",
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "elapsed_seconds": 5.027477811000011,
+          "log": "olmicro.log",
+          "log_sha256": "b4658cc083d8e7f5d4a3ae110b0a39e3c5fb7239b7bbfe5ae8a65a8a561e463f",
+          "name": "olmicro",
+          "report": "olmicro/report.json",
+          "report_sha256": "c0fb408aac00ee588f8159c9ae203966648a13fde07c31ca6b50436c924a40af",
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "elapsed_seconds": 17.858359699000005,
+          "log": "mixed.log",
+          "log_sha256": "766c145f837b249ea915c9a48b49c094f59ad5f45c6353e8f4a616c5c1b4e1ee",
+          "name": "mixed",
+          "report": "mixed/report.json",
+          "report_sha256": "78d105521df5ea22b4e039a33b462ffe49236cc9011754f7e5a972ea5a803436",
+          "returncode": 0,
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS",
+      "timeout_seconds_per_probe": 1200
+    },
+    "artifacts": [
+      {
+        "id": 15647288187,
+        "name": "target-device-suite-evidence",
+        "size_in_bytes": 13745,
+        "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15647288187",
+        "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15647288187/zip",
+        "expired": false,
+        "created_at": "2026-12-02T20:12:01Z",
+        "expires_at": "2027-03-02T20:09:40Z",
+        "updated_at": "2026-12-02T20:12:01Z",
+        "digest": "sha256:95ac6a16e9c38e2aca3b0b5927917611db04d112210c08161f4ea9bc697c8ffb",
+        "workflow_run": {
+          "id": 46960171393,
+          "repository_id": 1474366666,
+          "head_repository_id": 1474366666,
+          "head_branch": "dev124-durable-target-reference",
+          "head_sha": "ef0ea595b0646c5e76a836855eef308d24745048"
+        }
+      }
+    ]
+  }
+}
