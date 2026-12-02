@@ -2,9 +2,9 @@
 
 Primäre Zielplattform laut Nutzer: Windows 11 auf AMD Strix Halo. Linux bleibt CPU-Referenz, nicht Abnahmeersatz. Konkrete RAM-/UMA-Konfiguration, Treiberversion, PyTorch-Build und GPU-Backend sind noch nicht erhoben. Keine Annahme eines bestimmten verfügbaren HIP-Builds oder einer bestimmten VRAM-Größe.
 
-## Aktueller Stand (02.12.2026, dev115 integriert)
+## Aktueller Stand (02.12.2026, dev116 integriert)
 
-Die drei nativen Kernfamilien besitzen explizite Gerätepfade. Der gemeinsame CPU-Test mit vier echten Experten und einer persistenten Gewichtsbudgetgrenze ist erfolgreich; tatsächliche Ziel-GPU-Ausführung und physische UMA-Belegung stehen aus. Siehe [native Geräteprüfung](NATIVE_DEVICE_PREFLIGHT.md), [gemischter Geräte-/Budgettest](MIXED_NATIVE_DEVICE_PROBE.md) und [Ressourcenbudget](NATIVE_RESOURCE_BUDGET.md). Die Tests messen verwaltete Tensorbytes und ggf. Backend-Allocator-Werte, nicht den gesamten physischen Speicher. Keine stillschweigende CPU-Rückfallstrategie.
+Die drei nativen Kernfamilien besitzen explizite Gerätepfade. Der gemeinsame CPU-Test mit vier echten Experten und einer persistenten Gewichtsbudgetgrenze ist erfolgreich; dev116 prüft zusätzlich die geplante native Arbeit vor der Ausführung; tatsächliche Ziel-GPU-Ausführung und physische UMA-Belegung stehen aus. Siehe [native Geräteprüfung](NATIVE_DEVICE_PREFLIGHT.md), [gemischter Geräte-/Budgettest](MIXED_NATIVE_DEVICE_PROBE.md) und [Ressourcenbudget](NATIVE_RESOURCE_BUDGET.md). Die Tests messen verwaltete Tensorbytes und ggf. Backend-Allocator-Werte, nicht den gesamten physischen Speicher. Keine stillschweigende CPU-Rückfallstrategie.
 
 ## Stufe 1: reproduzierbare CPU-Basis
 

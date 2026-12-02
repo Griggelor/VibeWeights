@@ -1,0 +1,151 @@
+{
+  "tested_head": "413fc8e6ccf362796878fdd5dbb095c7cf7ab6b7",
+  "run": 46831097212,
+  "job": 143288080120,
+  "summary": {
+    "status": "COMPLETED",
+    "scope": "technical all-active mixed native device and persistent owned-weight budget, no competence or physical UMA acceptance",
+    "device": "cpu",
+    "budget_bytes": 2147483648,
+    "required_bytes": 1362480100,
+    "initial_telemetry": {
+      "device": "cpu",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "torch": "2.10.0+cpu",
+      "hip": null,
+      "cuda": null,
+      "scope": "backend allocator and reported device memory only; physical UMA not measured"
+    },
+    "model_identities": {
+      "o0": "c56d0f68525f80f007b90091914a7480a6b4fd8b9eff0eddfbfd41f4bc8dc2a8",
+      "q0": "9fd3837f7df1198725d667ad885d95780071ec898e27921cf8ae138ed7eb062d",
+      "q1": "9674ec51149f7d5c6d70dfe00952ed8074b001963e48561fdc63bcb8e444c390",
+      "w0": "93e9ef4a0e521346c25c974929da04a9f5072a9e759a362eb2a8204a4fa6c5c8"
+    },
+    "population_sha256": "bfdf86d38d59617290437bdf1c3de749cc216cd484e7d4a3fbf7dc37305f6d8a",
+    "budget_rejected_without_allocation": true,
+    "same_device_replay": true,
+    "independent_wsp_oracle": true,
+    "native_work_budget": {
+      "contract": "native-work-budget-v1",
+      "limits": {
+        "contract": "native-work-budget-v1",
+        "core_calls": 4,
+        "readout_macs": 48420,
+        "native": {
+          "1d260717a0d7ddd9866b20aba14b8512b072d290e4564e4989e667700f635e13": {
+            "native_forwards": 3,
+            "embedding_tokens": 13,
+            "token_block_visits": 44,
+            "causal_pair_block_visits": 120,
+            "recurrent_token_visits": 0
+          },
+          "77fa7c2305b4973d0529670d3275b67c7e1b24255f65267a5e3eebeb9e115f69": {
+            "native_forwards": 6,
+            "embedding_tokens": 20,
+            "token_block_visits": 40,
+            "causal_pair_block_visits": 88,
+            "recurrent_token_visits": 0
+          },
+          "7da5cf3f2b39449c69b942a2b5871bebf2b8f623d249af05b5f7ee55309606d3": {
+            "native_forwards": 3,
+            "embedding_tokens": 4,
+            "token_block_visits": 20,
+            "causal_pair_block_visits": 5,
+            "recurrent_token_visits": 16
+          }
+        }
+      },
+      "owners": [
+        "o0",
+        "q0",
+        "q1",
+        "w0"
+      ],
+      "planned": {
+        "native": {
+          "7da5cf3f2b39449c69b942a2b5871bebf2b8f623d249af05b5f7ee55309606d3": {
+            "native_forwards": 3,
+            "embedding_tokens": 4,
+            "token_block_visits": 20,
+            "causal_pair_block_visits": 5,
+            "recurrent_token_visits": 16
+          },
+          "77fa7c2305b4973d0529670d3275b67c7e1b24255f65267a5e3eebeb9e115f69": {
+            "native_forwards": 6,
+            "embedding_tokens": 20,
+            "token_block_visits": 40,
+            "causal_pair_block_visits": 88
+          },
+          "1d260717a0d7ddd9866b20aba14b8512b072d290e4564e4989e667700f635e13": {
+            "native_forwards": 3,
+            "embedding_tokens": 13,
+            "token_block_visits": 44,
+            "causal_pair_block_visits": 120
+          }
+        },
+        "readout_macs": 48420,
+        "unknown": []
+      }
+    },
+    "insufficient_work_rejected": true,
+    "combined_verified": false,
+    "combined_candidate": [
+      -3,
+      -3,
+      1
+    ],
+    "contributions": {
+      "o0": [
+        -1,
+        -1,
+        0
+      ],
+      "q0": [
+        0,
+        -1,
+        1
+      ],
+      "q1": [
+        -1,
+        0,
+        -1
+      ],
+      "w0": [
+        -1,
+        -1,
+        1
+      ]
+    },
+    "final_telemetry": {
+      "device": "cpu",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+      "torch": "2.10.0+cpu",
+      "hip": null,
+      "cuda": null,
+      "scope": "backend allocator and reported device memory only; physical UMA not measured"
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15579667995,
+      "name": "mixed-native-device-evidence",
+      "size_in_bytes": 2396,
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15579667995",
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15579667995/zip",
+      "expired": false,
+      "created_at": "2026-12-02T07:19:58Z",
+      "expires_at": "2027-03-02T07:14:56Z",
+      "updated_at": "2026-12-02T07:19:58Z",
+      "digest": "sha256:0847299e126b61cc4921fa83fba51a2a6c86fb03ee90e35eb8bdf30eb8e9831d",
+      "workflow_run": {
+        "id": 46831097212,
+        "repository_id": 1474366666,
+        "head_repository_id": 1474366666,
+        "head_branch": "dev116-native-work-budget",
+        "head_sha": "413fc8e6ccf362796878fdd5dbb095c7cf7ab6b7"
+      }
+    }
+  ],
+  "scope": "actual successful CI stdout summary and artifact metadata; CPU only"
+}

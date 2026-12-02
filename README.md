@@ -3,7 +3,7 @@
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)
-![Research stage](https://img.shields.io/badge/research-dev115-blue)
+![Research stage](https://img.shields.io/badge/research-dev116-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue)
 
 **Local-first AI research · Decentralized neural experts · Weight-space programming · Continual learning**
@@ -18,14 +18,14 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 ## Current research status
 
-**Updated 2 December 2026 · dev115 integrated · P3 platform/runtime work.** Development rounds are research milestones; the Python package metadata remains the historical `0.8.0.dev28` until a consolidated application release. No production Environment, general intelligence, or target GPU acceptance is claimed.
+**Updated 2 December 2026 · dev116 integrated · P3 platform/runtime work.** Development rounds are research milestones; the Python package metadata remains the historical `0.8.0.dev28` until a consolidated application release. No production Environment, general intelligence, or target GPU acceptance is claimed.
 
 | Research track | Demonstrated | Still open |
 |---|---|---|
 | P0 — evolutionary lifecycle (through dev95) | Two material generations; additive admission, complete independent expert copies and weight mutation, exact checkpoint restoration | Stable net improvement and rare-competence retention; no automatic replacement |
 | P1 — constructed recurrent core (dev98) | Published LoopedWSP parity weights reproduced; actual cooperative benefit on bounded binary/mixed tasks | Transfer to broader competencies and reliable retention |
 | P2 — heterogeneous assimilation (dev102–109) | Real Qwen3, LoopedWSP and Olmicro in one population; corrected fair exposure; both experimental histories and isolated readouts durably archived | No stable additional competence from Olmicro; native receipt-trained readouts failed calibration and were not admitted |
-| **P3 — shared runtime and residency (dev110–115)** | Explicit device paths for all three native families, exact source reload, shared-weight accounting, managed per-device budget and real mixed CPU test | Actual Windows/Strix Halo GPU execution, physical VRAM/UMA and peak/workspace limits, quantized inference and unified production path |
+| **P3 — shared runtime and residency (dev110–116)** | Explicit device paths for all three native families, exact source reload, shared-weight accounting, managed per-device weight budget, real mixed CPU test and opt-in per-episode logical work limits | Actual Windows/Strix Halo GPU execution, physical VRAM/UMA and peak/workspace limits, quantized inference and unified production path |
 
 ### Measured evidence
 
@@ -33,6 +33,8 @@ The long-term ambition is a system that becomes more capable through use, with l
 - **LoopedWSP:** 161/161 independent parity cases; 168 numerical comparisons including seven loop-depth variations match the original exactly on NumPy and explicit Torch FP64 CPU. A deliberately different 16-loop depth still fails the oracle exactly as the original.
 - **Heterogeneous exploration:** Olmicro evaluations rose from 26 to 97 across two matched learning histories, with six verified positive learning contributions and four frozen positive contributions, but no self-activation during learning or stable net population gain. The isolated native readout trained from verified receipts did not beat the embedding-only control reliably; zero full-vector solutions on either 64-case independent holdout. No admission.
 - **Actual mixed device/resource probe (dev115):** four real experts (two overlapping Qwen spans, Olmicro and LoopedWSP), 1,362,480,100 bytes (about 1.27 GiB) of persistent managed weights under a 2 GiB explicit CPU cap. A one-byte-under-target cap is rejected before loading; exact material rehydration and identical signed contributions after reload pass. LoopedWSP passes the independent oracle; the combined population output is not verified. These are technical results, not generalized competence or physical GPU memory results.
+
+- **Operational work guard (dev116):** all 25 exact-head workflows passed (364 baseline CPU tests on Linux 3.12; full Windows/Linux matrix green). The real four-expert diagnostic refuses insufficient work before native forward and independently verifies the same outputs on retry under explicit per-source limits: 12 native forwards, 104 token-block visits, 213 causal-pair visits, 16 recurrent-token visits (separately counted), 48,420 readout MACs. No change to local membership decisions. This is not a physical peak-memory or latency limit.
 
 [Active roadmap](docs/ACTIVE_ROADMAP.md) · [Current research evidence and decisions](docs/CURRENT_RESEARCH_STATUS.md) · [Development journal](docs/DEVELOPMENT_LOG.md) · [CI](https://github.com/Griggelor/VibeWeights/actions) · [Target platform](docs/TARGET_WINDOWS_STRIX_HALO.md)
 
@@ -476,7 +478,7 @@ The five development objectives above remain the acceptance gates. P0–P3 are t
 | P0 — repeatable evolution | Bounded investigation completed; preserve lineages, no generalized gain or automatic replacement |
 | P1 — constructed native competence | Bounded LoopedWSP import and cooperative contribution demonstrated |
 | P2 — heterogeneous native assimilation | Technical cooperation demonstrated; bounded additional competence experiment negative, artifacts preserved |
-| **P3 — platform and target system** | **Active.** Explicit shared device and managed native weight preparation tested on CPU. Next: operational recurrence/workspace limits, real target GPU/UMA telemetry, quantization where appropriate, unified Environment/application path |
+| **P3 — platform and target system** | **Active.** Explicit shared device and managed native weight preparation tested on CPU. Next: native named-buffer limits, operational workspace limits, real target GPU/UMA telemetry, quantization where appropriate, unified Environment/application path |
 | Objective 1 acceptance and beyond | End-to-end production acceptance still open; bootstrap intelligence, lasting assimilation, research and curiosity remain separate behavioral gates |
 
 See [active roadmap](docs/ACTIVE_ROADMAP.md) for the current ordered work and [development status](docs/status.md) for the historical implementation record.
@@ -519,6 +521,7 @@ The detailed project documents are currently primarily in German; this English o
 | [Evolutionary population contract](docs/EVOLUTIONARY_POPULATION_CONTRACT.md) | Additive evolution, independent selection and retention |
 | [Research checkpoint archive](docs/RESEARCH_CHECKPOINT_ARCHIVE.md) | Exact preserved material and research histories |
 | [Native resource budget](docs/NATIVE_RESOURCE_BUDGET.md) | Managed persistent weight limits, shared resources and preparation |
+| [Native work budget](docs/NATIVE_WORK_BUDGET.md) | Explicit fail-closed per-episode logical work limits |
 | [Mixed native device probe](docs/MIXED_NATIVE_DEVICE_PROBE.md) | Actual four-expert CPU proof and target invocation |
 | [Target Windows / Strix Halo](docs/TARGET_WINDOWS_STRIX_HALO.md) | Hardware acceptance boundary |
 | [Historical snapshots](docs/README_HISTORICAL_SNAPSHOTS.md) | Earlier implementation milestones and evidence |
