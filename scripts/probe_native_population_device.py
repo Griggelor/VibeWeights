@@ -9,6 +9,7 @@ from vibeweights.abi import ContractError
 from vibeweights.coalition import Cooperation
 from vibeweights.execution_device import resolve_device
 from vibeweights.native_resources import plan_native_resources,prepare_native_resources,device_memory_snapshot
+from vibeweights.native_work_budget import exact_test_budget
 from vibeweights.qwen3_fragments import MODEL_ID,REVISION,extract,FragmentStore,_hash
 from vibeweights.blind_fragment import BlindNativePool,BlindFragmentCore,stage_blind,FEATURE_SEGMENTS
 from vibeweights.looped_wsp import LoopedParityCore
@@ -102,7 +103,14 @@ def main():
         require(prepared["after"]["devices"][d]["resident_bytes"]==target,"resident target")
         require(set(pool.blocks)=={0,1,2},"shared native blocks")
         require(_source(pop,"s")==source and pop.identities==identities,"preparation changed history")
-        second=pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False)
+        # Diagnostic exact logical limits, not an inferred production policy.
+        work_budget=exact_test_budget(pop,payload,sorted(pop.cores))
+        too_small={**work_budget,"core_calls":work_budget["core_calls"]-1}
+        try:pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False,native_work_budget=too_small)
+        except ContractError as exc:require("native work budget exceeded" in str(exc),"wrong work refusal")
+        else:raise ContractError("insufficient work budget accepted")
+        require(_source(pop,"s")==source,"work refusal mutated history")
+        second=pop.run("s","after",[1.],payload,oracle,oracle_id="parity",all_active=True,learn=False,recall=False,native_work_budget=work_budget)
         require(second["contributions"]==first["contributions"] and second["candidate"]==first["candidate"]
              and second["verified"]==first["verified"],"same-device replay")
         require(all(v.device==device for c in qs for v in c.resident_adapter().values()),"Qwen adapter device")
@@ -114,6 +122,7 @@ def main():
             "model_identities":identities,"population_sha256":_hash(pop.spec),"cold":cold,
             "prepared":prepared,"budget_rejected_without_allocation":True,
             "same_device_replay":True,"independent_wsp_oracle":True,
+            "native_work_budget":second["native_work_budget"],"insufficient_work_rejected":True,
             "combined_verified":second["verified"],"combined_candidate":second["candidate"],
             "contributions":second["contributions"],"final_telemetry":device_memory_snapshot(device)}
         (a.output/"report.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n",encoding="utf-8")
