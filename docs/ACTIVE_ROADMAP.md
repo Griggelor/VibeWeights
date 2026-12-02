@@ -1,5 +1,23 @@
 # Aktive Forschungs- und Entwicklungsroadmap — dev124 integriert, 02.12.2026
 
+## Aktueller Einstieg nach Literaturrecherche / Chat-Abbruch — 02.12.2026
+
+**Codebasis weiterhin dev124 integriert; P3 aktiv.** Das vollständige [Forschungsdossier](VibeWeights_Forschungsdossier_2026-12-02.md) wurde byteidentisch wiederhergestellt. Die [operative Fortsetzungsplanung](RESEARCH_CONTINUATION_2026-12-02.md) konkretisiert die nächste Hauptstrecke und die nach P3 vorgeschlagenen Forschungsversuche. Die Vision v0.5 und die fünf Entwicklungsziele bleiben unverändert.
+
+Live verifiziert: [PR114/dev126](https://github.com/Griggelor/VibeWeights/pull/114) (CPU, mixed native und komplette CPU-Zielgerätesuite erfolgreich) und [PR115/dev127](https://github.com/Griggelor/VibeWeights/pull/115) (Q8 Realtest und CPU-Matrix erfolgreich) sind noch nicht integriert. [PR113/dev125](https://github.com/Griggelor/VibeWeights/pull/113) Q4-Realtest erfolgreich, Windows-3.12-Matrix fehlgeschlagen: test_local_http / WinError 10053; kein nachgewiesener Q4-Rechenfehler, nicht als harmloser Flake bewiesen. Q4 bleibt gemäß Nutzerentscheidung pausiert.
+
+| Reihenfolge | Nächster Nachweis |
+|---|---|
+| P3a | dev126 und dev127 mit exakten Heads und kombinierter Regression integrieren; Q8-Material in bestehender Residency-/Budgetplanung, funktionale Retention, Reload und unveränderte Originale nachweisen. |
+| P3b | Native Anwendung nach Neustart, positive/negative Freigabe und Replay; echte Windows/Strix-Halo-Abnahme, physische UMA-/Peakmessung, dauerhafter autorisierter CI-Referenzzugriff. |
+| R1 | Neue unabhängige formal prüfbare Aufgabenfamilie mit getrennten Splits und Kontrollen. |
+| R2 | Latent Bridge 0: relative Anker und kleine Übersetzer gegen bisherigen Readout; kausale Funktion und Kooperation statt bloßer Vektorähnlichkeit. |
+| R3 | Begrenzte reproduzierbare Gewichtsprogramme in Expert Factory; neuer lehrerfreier Kompetenznachweis und Retention. |
+| R4 | Typisierter rekurrenter Workspace, lokaler Fortschritt, kausaler Credit und Enthaltung; keine zentrale Route. |
+| R5 | Knowledge-first Konsolidierung und Curiosity, wiederholbare Kompetenzzuwächse ohne Lehrer und getrennt von Retrieval. |
+
+P3a/P3b präzisieren die bestehende Hauptstrecke; R1–R5 sind abgeleitete Forschungsangebote mit eigenen Gates, keine implizite Architekturfreigabe. P0–P2 bleiben als begrenzte Forschungsentscheidungen geschlossen, ohne Behauptung nachhaltiger generalisierter Kompetenz. Kein weiterer Modellimport ohne neue Hypothese. Hardwaregate offen, falls Zielgerät nicht verfügbar; CPU-Vorbereitung ersetzt es nicht. Alle früheren Roadmap-Einträge unterhalb dieses aktuellen Einstiegs bleiben historische Evidenz.
+
 **Current pointer — 02.12.2026: dev124 integrated, P3 active.** P0–P2 bounded research decisions remain closed (no stable generalized competence/retention gain); dev115–121 actual mixed CPU weight/work/buffer/reload/scoped memory proof passed. dev122–123 isolated Q4 85.9% owned payload reduction and exact material reload, real-token RMS drift12.9–14.9%, no admission. dev124 upgraded full CPU suite all5 PASS, original reference durably archived, read-only CI uses expiring identical pinned artifact. Actual GPU/UMA/peak/workspace budgets and production Environment acceptance open. See [latest measured status](CURRENT_RESEARCH_STATUS.md) and newest journal entries. Earlier plans and status entries are historical.
 
 
