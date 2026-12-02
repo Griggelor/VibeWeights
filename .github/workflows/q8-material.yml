@@ -1,0 +1,40 @@
+name: Real Qwen Q8 material and numerical retention
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/q8_linear.py'
+      - 'src/vibeweights/q8_material.py'
+      - 'tests/test_q8_linear_v08.py'
+      - 'scripts/probe_q8_material.py'
+      - '.github/workflows/q8-material.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]" pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_q8_linear_v08.py
+      - run: python scripts/probe_q8_material.py --device cpu --output q8-material
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q8-material-evidence
+          path: |
+            q8-material/report.json
+            q8-material/q8/
+          if-no-files-found: warn
