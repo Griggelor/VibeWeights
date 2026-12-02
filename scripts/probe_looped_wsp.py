@@ -36,10 +36,17 @@ def main():
     for n in (8,16,32,64,128):
         tests.extend([tuple([0]*n),tuple([1]*n),tuple(i%2 for i in range(n))])
         tests.extend(tuple(rng.randrange(2) for _ in range(n)) for _ in range(4))
-    rows=[];depth=[]
+    rows=[];depth=[];rejected=0
     for bits in tests:
         toks=[2,*bits];expected=sum(bits)%2
-        a=core.forward(toks);R=len(bits)
+        R=len(bits);cap=core.cache_payload_bytes(len(toks),R)
+        if not rows:
+            try:core.forward(toks,cache_budget_bytes=cap-1)
+            except ContractError as exc:
+                if "LoopedWSP K/V cache budget exceeded" not in str(exc):raise
+            else:raise ContractError("looped WSP insufficient cache budget accepted")
+            rejected+=1
+        a=core.forward(toks,cache_budget_bytes=cap)
         caches=[[ref.Cache() for _ in net["layers"]] for _ in range(R)]
         for i,t in enumerate(toks):logits=ref.forward(net,[[t]],i,R,caches)
         official=int(np.argmax(logits[-1]))
@@ -53,7 +60,7 @@ def main():
     # Explicit bounded loop-depth comparison: no parity calculation in execution.
     bits=[2,*[rng.randrange(2) for _ in range(32)]]
     for R in (0,1,4,8,16,32,64):
-        a=core.forward(bits,loops=R)
+        a=core.forward(bits,loops=R,cache_budget_bytes=core.cache_payload_bytes(len(bits),R))
         caches=[[ref.Cache() for _ in net["layers"]] for _ in range(R)]
         for i,t in enumerate(bits):logits=ref.forward(net,[[t]],i,R,caches)
         exact=compare(a["logits"],logits[-1])
@@ -76,6 +83,7 @@ def main():
             "backend":core.backend,"device":str(core.device),"parameter_bytes":core.parameter_bytes(),
             "atol":atol if args.device is not None else 0.,"rtol":rtol if args.device is not None else 0.,
             "max_abs_delta":max(errors),"comparisons":len(errors),
+            "cache_budget_refusals":rejected,"max_cache_payload_bytes":max(core.cache_payload_bytes(len(bits)+1,len(bits)) for bits in tests),
             "cases":len(rows),"passed":sum(r["verified"] for r in rows),
             "exact_logits":sum(r["exact_logits"] for r in rows),"max_bits":MAX_BITS,
             "results":rows,"depth":depth,"scope":"bounded FP64 isolated core; no population integration or semantic reasoning claim"}

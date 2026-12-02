@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import torch
+from vibeweights.abi import ContractError
 from vibeweights.qwen3_fragments import FragmentStore,extract,MODEL_ID,REVISION
 from vibeweights.fragment_adapters import pool_latent
 from vibeweights.blind_fragment import BlindNativePool,BlindFragmentCore,stage_blind,FEATURE_SEGMENTS
@@ -28,7 +29,12 @@ def main():
         v=pool.features(plan,payload,3)
         h=torch.nn.functional.embedding(torch.tensor([[10,11,12,1,13,14,1,15,16,17]],device=store.device),pool.embedding)
         baseline=store.load_span(a,b)
-        target=pool_latent(baseline.forward(h),'token-l2-mean-v1').cpu()
+        cap=baseline.mask_payload_bytes(h.shape[1])
+        try:baseline.forward(h,mask_budget_bytes=cap-1)
+        except ContractError as exc:
+            if "Qwen explicit mask buffers budget exceeded" not in str(exc):raise
+        else:raise ContractError("Qwen insufficient mask budget accepted")
+        target=pool_latent(baseline.forward(h,mask_budget_bytes=cap),'token-l2-mean-v1').cpu()
         del baseline
         expected.append(target)
         cases.append({'plan':plan,'exact':bool(torch.equal(v,target)),'max_abs_error':float((v-target).abs().max())})
@@ -67,7 +73,7 @@ def main():
     report={'status':'COMPLETED','source_revision':REVISION,'cases':cases,'sharing':sharing,
         'trim':trim,'retained_exact':retained,'reloaded_exact':reloaded,'segment_exact':segment_exact,
         'final_trim':released,'device':str(store.device),'resident_adapter_bytes':adapter_bytes,
-        'readout_reload_exact':True,'scope':'same-device structural parity and pool-owned parameter bytes; not physical GPU allocation or semantic competence'}
+        'readout_reload_exact':True,'mask_budget_refusals':len(cases),'scope':'same-device structural parity and pool-owned parameter bytes; not physical GPU allocation or semantic competence'}
     report['passed']=all(c['exact'] for c in cases) and retained and reloaded and segment_exact and released['after_bytes']==0
     (root/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2));return 0 if report['passed'] else 1

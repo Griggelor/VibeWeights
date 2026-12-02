@@ -14,6 +14,7 @@ import torch
 from safetensors import safe_open
 from safetensors.torch import save_file
 from .abi import ContractError
+from .native_buffer_budget import require_bytes
 from .factory import digest
 
 MODEL_ID='Qwen/Qwen3-0.6B-Base'
@@ -229,9 +230,16 @@ class DecoderSpan:
         _,_,_,Rotary,_=_hf()
         self.rotary=Rotary(config).to(device).eval().requires_grad_(False)
 
+    @staticmethod
+    def mask_payload_bytes(tokens):
+        # FP32 additive mask and two Boolean construction temporaries.
+        if type(tokens) is not int or not 1<=tokens<=128:
+            raise ContractError("fragment mask token budget")
+        return 6*tokens*tokens
+
     @torch.inference_mode()
-    def forward(self,hidden):
-        return self._execute(hidden)
+    def forward(self,hidden,*,mask_budget_bytes=None):
+        return self._execute(hidden,mask_budget_bytes=mask_budget_bytes)
 
     def forward_grad(self,hidden):
         """Training-only input gradient through a frozen, evaluation-mode span."""
@@ -243,13 +251,15 @@ class DecoderSpan:
             raise ContractError('fragment frozen gradient boundary')
         return self._execute(hidden)
 
-    def _execute(self,hidden):
+    def _execute(self,hidden,*,mask_budget_bytes=None):
         if (not isinstance(hidden,torch.Tensor) or hidden.ndim!=3 or not 1<=hidden.shape[0]<=4 or
             not 1<=hidden.shape[1]<=min(self.max_tokens,self.config.max_position_embeddings) or
             hidden.shape[2]!=self.config.hidden_size or hidden.dtype!=torch.float32 or hidden.device!=self.device or
             not torch.isfinite(hidden).all()):
             raise ContractError('fragment latent boundary')
-        n=hidden.shape[1];pos=torch.arange(n,device=self.device);ids=pos.unsqueeze(0)
+        n=hidden.shape[1]
+        require_bytes("Qwen explicit mask buffers",self.mask_payload_bytes(n),mask_budget_bytes)
+        pos=torch.arange(n,device=self.device);ids=pos.unsqueeze(0)
         mask=torch.zeros((1,1,n,n),device=self.device,dtype=hidden.dtype)
         mask.masked_fill_(torch.ones((n,n),device=self.device,dtype=torch.bool).triu(1),torch.finfo(hidden.dtype).min)
         rotary=self.rotary(hidden,ids)

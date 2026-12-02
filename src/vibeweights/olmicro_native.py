@@ -15,6 +15,7 @@ from safetensors import safe_open
 from safetensors.torch import save_file
 from .abi import ContractError
 from .execution_device import resolve_device
+from .native_buffer_budget import require_bytes
 from .olmicro_reference import _digest,MAX_TOKENS,MAX_STATE_BYTES,DEPTH,STATE_NAMES,verify_data
 
 CONTRACT="olmicro-native-prefix-v1"
@@ -153,6 +154,15 @@ class NativeOlmicroPrefix:
 
     def fresh_state(self):return NativeState(self._identity)
 
+    def state_payload_bytes(self,tokens):
+        """Exact logical FP32 state tensor payload, without allocating tensors."""
+        if type(tokens) is not int or not 0<=tokens<=MAX_TOKENS:
+            raise ContractError("native Olmicro token budget")
+        if not tokens:return 0
+        c=self.config
+        recurrent=(DEPTH-1)*(c.vh*c.kd*c.vd+(2*c.kh*c.kd+c.vh*c.vd)*(c.conv-1))
+        return 4*(recurrent+2*c.kv*tokens*c.dim)
+
     def state_bytes(self,state):
         c=self.config
         if type(state) is not NativeState or state.identity!=self._identity or type(state.tokens) is not int or not 0<=state.tokens<=MAX_TOKENS:
@@ -176,6 +186,7 @@ class NativeOlmicroPrefix:
                         raise ContractError("native Olmicro state tensor")
                     n+=t.numel()*4
         if n>MAX_STATE_BYTES:raise ContractError("native Olmicro state budget")
+        if n!=self.state_payload_bytes(state.tokens):raise ContractError("native Olmicro state accounting")
         return n
 
     def _norm(self,x,p,eps):
@@ -234,15 +245,18 @@ class NativeOlmicroPrefix:
         return self._linear((y*self._linear(x,p+"attn_gate").sigmoid()).contiguous(),p+"o_proj")
 
     @torch.inference_mode()
-    def forward(self,tokens,state=None):
-        self.assert_live()
+    def forward(self,tokens,state=None,*,state_transition_budget_bytes=None):
         if (not isinstance(tokens,torch.Tensor) or tokens.device!=self.device or tokens.dtype!=torch.long
             or tokens.ndim!=2 or tokens.shape[0]!=1 or not 1<=tokens.shape[1]<=MAX_TOKENS
             or torch.any(tokens<0) or torch.any(tokens>=self.config.vocab)):
             raise ContractError("native Olmicro numeric input")
         if state is None:state=self.fresh_state()
-        self.state_bytes(state)
-        if state.tokens+tokens.shape[1]>MAX_TOKENS:raise ContractError("native Olmicro token budget")
+        prior_bytes=self.state_bytes(state)
+        next_bytes=self.state_payload_bytes(state.tokens+tokens.shape[1])
+        require_bytes("Olmicro prospective state",next_bytes,MAX_STATE_BYTES)
+        # Old and replacement logical state payload coexist until commit.
+        require_bytes("Olmicro state transition",prior_bytes+next_bytes,state_transition_budget_bytes)
+        self.assert_live()
         c=self.config;x=self._norm(F.embedding(tokens,self._t["embed_tokens.weight"])*c.scale,"embed_norm",c.embed_eps)
         # Use a private working state; failed forward leaves supplied state intact.
         nxt=self.fresh_state();nxt.tokens=state.tokens
@@ -257,8 +271,9 @@ class NativeOlmicroPrefix:
             x=x+self._norm(y,p+"post_feedforward_layernorm",c.eps)
             if not torch.isfinite(x).all():raise ContractError("native Olmicro nonfinite output")
             out.append(x)
-        nxt.tokens+=tokens.shape[1];self.state_bytes(nxt)
+        nxt.tokens+=tokens.shape[1]
+        if self.state_bytes(nxt)!=next_bytes:raise ContractError("native Olmicro prospective state mismatch")
+        self.assert_live()
         state.tokens=nxt.tokens
         for name in STATE_NAMES:setattr(state,name,getattr(nxt,name))
-        self.assert_live()
         return out

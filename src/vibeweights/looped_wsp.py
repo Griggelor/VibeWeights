@@ -14,6 +14,7 @@ import numpy as np
 import torch
 from .abi import ContractError
 from .execution_device import resolve_device
+from .native_buffer_budget import require_bytes
 
 REVISION="2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c"
 PINS={"weights/networks/parity.json":("e0b9b13692691593c68e94c7cab22085232364f9",260),
@@ -188,19 +189,28 @@ class LoopedParityCore:
             for v in (a.rows,a.values,a.columns,a.starts):h.update(raw(v))
         return h.hexdigest()
 
-    def forward(self,tokens,*,loops=None):
+    @staticmethod
+    def cache_payload_bytes(tokens,loops):
+        if (type(tokens) is not int or not 2<=tokens<=MAX_BITS+1
+            or type(loops) is not int or not 0<=loops<=MAX_LOOPS
+            or loops*tokens*(tokens+1)//2>MAX_ATTENTION_PAIRS):
+            raise ContractError("looped WSP recurrence budget")
+        return 2*loops*tokens*2*8  # two [R,n,2] FP64 arrays
+
+    def forward(self,tokens,*,loops=None,cache_budget_bytes=None):
         if (type(tokens) not in (list,tuple) or not 2<=len(tokens)<=MAX_BITS+1
             or tokens[0]!=2 or any(type(t) is not int or t not in (0,1) for t in tokens[1:])
             or type(tokens[0]) is not int):
             raise ContractError("looped WSP numeric input")
         n=len(tokens);R=n-1 if loops is None else loops
-        if type(R) is not int or not 0<=R<=MAX_LOOPS or R*n*(n+1)//2>MAX_ATTENTION_PAIRS:
-            raise ContractError("looped WSP recurrence budget")
+        required=self.cache_payload_bytes(n,R)
+        require_bytes("LoopedWSP K/V cache",required,cache_budget_bytes)
         self.assert_live()
         if self.backend=='torch':return self._forward_torch(tokens,R)
         # Cache each loop's prior K/V separately. Earlier rows never see
         # future tokens. Same sparse accumulation and softmax as reference.
         keys=np.empty((R,n,2),dtype=np.float64);values=np.empty_like(keys)
+        if keys.nbytes+values.nbytes!=required:raise ContractError("looped WSP cache accounting")
         d=self._dense;s=self._sparse
         for pos,t in enumerate(tokens):
             h=d["emb.tok"][t:t+1].copy()+d["emb.pos"][pos:pos+1]
@@ -224,6 +234,8 @@ class LoopedParityCore:
         n=len(tokens);d=self._dense;s=self._sparse
         keys=torch.empty((R,n,2),dtype=torch.float64,device=self.device)
         values=torch.empty_like(keys)
+        if sum(v.numel()*v.element_size() for v in (keys,values))!=self.cache_payload_bytes(n,R):
+            raise ContractError("looped WSP cache accounting")
         for pos,t in enumerate(tokens):
             h=d["emb.tok"][t:t+1]+d["emb.pos"][pos:pos+1]
             for r in range(R):

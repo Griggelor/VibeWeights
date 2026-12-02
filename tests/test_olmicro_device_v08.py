@@ -58,3 +58,24 @@ def test_native_rehydrate_requires_exact_original_material(monkeypatch,tmp_path)
     save_file({"test":torch.tensor([3.,4.])},str(path))
     with pytest.raises(ContractError,match="material integrity"):p.assert_live()
     assert p.resident_weight_bytes()==0
+
+
+def test_state_transition_rejected_before_weights_reload(monkeypatch,tmp_path):
+    class TinyConfig:
+        def __init__(self,raw):
+            self.vocab=2;self.vh=self.kh=self.kv=1;self.kd=self.vd=self.dim=2;self.conv=2
+        def shapes(self):return {"test":(2,)}
+    monkeypatch.setattr(native,"NativeConfig",TinyConfig)
+    path=tmp_path/"tiny.safetensors"
+    save_file({"test":torch.tensor([1.,2.])},str(path))
+    p=native.NativeOlmicroPrefix({},path,expected_sha256=native._digest(path))
+    p.release_weights()
+    state=p.fresh_state()
+    assert p.state_payload_bytes(0)==0
+    assert p.state_payload_bytes(1)==176
+    assert p.state_payload_bytes(2)==192
+    for cap in (175,True,-1):
+        with pytest.raises(ContractError,match="state transition budget"):
+            p.forward(torch.tensor([[0]]),state,state_transition_budget_bytes=cap)
+        assert state.tokens==0 and p.resident_weight_bytes()==0
+    with pytest.raises(ContractError,match="token budget"):p.state_payload_bytes(65)
