@@ -129,8 +129,12 @@ class BlindNativePool:
                 'cached_spans':[list(k) for k in sorted(self.spans)],'embedding_resident':self.embedding is not None,
                 'sharing':self.sharing_report()}
 
-    @torch.inference_mode()
     def features(self,plan,payload,count,mode=FEATURE_DEFAULT):
+        """Historical CPU feature boundary for reproducible fitting."""
+        return self.features_on_device(plan,payload,count,mode).cpu()
+
+    @torch.inference_mode()
+    def features_on_device(self,plan,payload,count,mode=FEATURE_DEFAULT):
         if _hash(self.store.manifest)!=self.source_sha:raise ContractError('blind fragment source changed')
         plan=_plan(self.store,plan)
         groups=unpack_ports(payload,count)
@@ -140,13 +144,13 @@ class BlindNativePool:
             views=[]
             for g in groups:
                 h=self._encode(plan,list(g))
-                views.extend((pool_latent(h,'token-l2-mean-v1').cpu(),pool_latent(h,'last-l2-v1').cpu()))
+                views.extend((pool_latent(h,'token-l2-mean-v1'),pool_latent(h,'last-l2-v1')))
             return torch.cat(views)/math.sqrt(len(views))
         tokens=[]
         for i,g in enumerate(groups):
             if i:tokens.append(self.separator)
             tokens.extend(g)
-        return pool_latent(self._encode(plan,tokens),'token-l2-mean-v1').cpu()
+        return pool_latent(self._encode(plan,tokens),'token-l2-mean-v1')
 
     def _encode(self,plan,tokens):
         if not 1<=len(tokens)<=self.store.max_tokens or any(t>=self.store.config.vocab_size for t in tokens):
@@ -286,10 +290,16 @@ class BlindFragmentCore:
         if (set(t)!={'w','b'} or t['w'].shape!=(count,h) or t['b'].shape!=(count,)
             or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in t.values())):
             raise ContractError('blind fragment adapter tensor')
-        self._t=t;self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(t.items())});self.assert_live()
+        self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(t.items())})
+        self._t={k:v.to(self.pool.store.device) for k,v in t.items()};self.assert_live()
         self._t=None  # Reconstruction does not keep an archived adapter resident.
     @property
     def t(self):
+        """Historical CPU material view used by mutation/fitting; no GPU host cache."""
+        t=self.resident_adapter()
+        return t if self.pool.store.device.type=='cpu' else {k:v.detach().cpu() for k,v in t.items()}
+
+    def resident_adapter(self):
         if self._t is None:
             path=self.root/'adapter.safetensors'
             if not path.is_file() or path.stat().st_size>4*self.output_width*(self.feature_width+1)+65536 or digest(path)!=self.m['adapter_sha256']:
@@ -299,7 +309,9 @@ class BlindFragmentCore:
                 or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in t.values())
                 or _hash({k:v.tolist() for k,v in sorted(t.items())})!=self._tensor_sha):
                 raise ContractError('blind fragment adapter tensor')
-            self._t=t
+            self._t={k:v.to(self.pool.store.device) for k,v in t.items()}
+        if (set(self._t)!={'w','b'} or any(v.device!=self.pool.store.device or v.dtype!=torch.float32 for v in self._t.values())):
+            raise ContractError('blind fragment adapter device')
         return self._t
     def adapter_bytes(self):
         return 0 if self._t is None else sum(v.numel()*v.element_size() for v in self._t.values())
@@ -309,7 +321,7 @@ class BlindFragmentCore:
         if (_hash(self.m)!=self.artifact_sha256 or self.m['source']!=_source(self.pool,self.m['plan'],self.feature_mode)
             or self.feature_width!=feature_width(self.pool,self.output_width,self.feature_mode)
             or self.id!=self.m['id'] or self.output_width!=self.m['output_width']
-            or _hash({k:v.tolist() for k,v in sorted(self.t.items())})!=self._tensor_sha):
+            or _hash({k:v.tolist() for k,v in sorted(self.resident_adapter().items())})!=self._tensor_sha):
             raise ContractError('blind fragment changed')
         if self.m['creation']=='EXPERIENTIAL_CONSOLIDATION':
             from .coalition_consolidation import validate_group
@@ -341,8 +353,10 @@ class BlindFragmentCore:
     @torch.inference_mode()
     def contribute(self,payload):
         self.assert_live()
-        h=self.pool.features(self.m['plan'],payload,self.output_width,self.feature_mode)
-        z=self.t['w']@h+self.t['b']
+        h=self.pool.features_on_device(self.m['plan'],payload,self.output_width,self.feature_mode)
+        t=self.resident_adapter()
+        if h.device!=self.pool.store.device:raise ContractError('blind fragment feature device')
+        z=t['w']@h+t['b']
         if not torch.isfinite(z).all():raise ContractError('blind fragment nonfinite')
         return tuple(float(x>THRESHOLD)-float(x< -THRESHOLD) for x in z.tolist())
 

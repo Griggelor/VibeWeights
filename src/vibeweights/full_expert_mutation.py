@@ -13,6 +13,7 @@ from pathlib import Path
 import torch
 from safetensors.torch import save_file,load_file
 from .abi import ContractError
+from .execution_device import resolve_device
 from .environment import identifier
 from .factory import digest
 from .qwen3_fragments import FragmentStore,_artifact,_config,_hash,_write
@@ -77,8 +78,8 @@ def mutate_tensor(t,*,seed,rate,zero_scale):
 
 class MaterialStore(FragmentStore):
     """Only the child's own material tensors, with no parent fallback."""
-    def __init__(self,root,*,expected_sha256,max_tokens):
-        self.root=Path(root).resolve();self.device=torch.device("cpu");self.max_tokens=max_tokens
+    def __init__(self,root,*,expected_sha256,max_tokens,device="cpu"):
+        self.root=Path(root).resolve();self.device=resolve_device(device);self.max_tokens=max_tokens
         env=json.loads((self.root/"native.json").read_text(encoding="utf-8"));m=env["manifest"]
         if (_hash(m)!=expected_sha256 or env["sha256"]!=expected_sha256 or m["contract"]!=STORE_CONTRACT
             or digest(self.root/"config.json")!=m["config_sha256"]
@@ -108,7 +109,7 @@ class MaterialStore(FragmentStore):
 class FullExpertCore(BlindFragmentCore):
     """Same experimental population ABI; complete independent native store."""
     full_materialized=True
-    def __init__(self,root,*,evidence_store):
+    def __init__(self,root,*,evidence_store,device="cpu"):
         self.root=Path(root).resolve()
         env=json.loads((self.root/"manifest.json").read_text(encoding="utf-8"));m=env["manifest"]
         if (_hash(m)!=env["sha256"] or m["contract"]!=CONTRACT or m["status"]!="EXPERIMENTAL_UNKNOWN_COMPETENCE"
@@ -119,7 +120,7 @@ class FullExpertCore(BlindFragmentCore):
         self.m=m;self.id=identifier(m["id"]);self.artifact_sha256=env["sha256"];self.output_width=m["output_width"]
         self.evidence_store=evidence_store;self.feature_mode=m["source"].get("feature_mode",FEATURE_DEFAULT)
         self.pool=BlindNativePool(MaterialStore(self.root,expected_sha256=m["native_sha256"],
-                    max_tokens=m["source"]["max_tokens"]),separator=m["source"]["separator"])
+                    max_tokens=m["source"]["max_tokens"],device=device),separator=m["source"]["separator"])
         self.feature_width=feature_width(self.pool,self.output_width,self.feature_mode)
         self._t=None
         path=self.root/"adapter.safetensors"
@@ -129,7 +130,8 @@ class FullExpertCore(BlindFragmentCore):
         if (set(t)!={"w","b"} or t["w"].shape!=(self.output_width,h) or t["b"].shape!=(self.output_width,)
             or any(v.dtype!=torch.float32 or not torch.isfinite(v).all() for v in t.values())):
             raise ContractError("full mutation adapter tensor")
-        self._t=t;self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(t.items())})
+        self._tensor_sha=_hash({k:v.tolist() for k,v in sorted(t.items())})
+        self._t={k:v.to(self.pool.store.device) for k,v in t.items()}
         self.assert_live();self._t=None
 
     def assert_live(self):
@@ -143,7 +145,7 @@ class FullExpertCore(BlindFragmentCore):
             or type(rate) not in (int,float) or rate not in (0.,RATE)
             or m["creation"]!=("FULL_EXPERT_MUTATION" if rate else "FULL_EXPERT_CLONE")
             or p["session"]!=identifier(p["session"])
-            or _hash({k:v.tolist() for k,v in sorted(self.t.items())})!=self._tensor_sha):
+            or _hash({k:v.tolist() for k,v in sorted(self.resident_adapter().items())})!=self._tensor_sha):
             raise ContractError("full mutation expert identity")
         _,boundary=experience_boundary(self.evidence_store,p["session"],p["after"]["episode"],scope="full mutation")
         raw=self.evidence_store.db.execute("SELECT receipt FROM social_episodes_v1 WHERE session=? AND episode=?",
