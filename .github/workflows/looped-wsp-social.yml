@@ -38,4 +38,6 @@ jobs:
             curl --fail --location --retry 3 "https://raw.githubusercontent.com/mbzuai-oryx/LoopedWSP/2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c/$name" -o "upstream/$name"
           done
       - name: Verify actual constructed-core experimental admission
-        run: python scripts/probe_looped_wsp_social.py --source upstream
+        run: |
+          python scripts/probe_looped_wsp_social.py --source upstream
+          python scripts/probe_looped_wsp_social.py --source upstream --device cpu

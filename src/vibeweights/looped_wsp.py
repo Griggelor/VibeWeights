@@ -11,7 +11,9 @@ import math
 import zipfile
 from pathlib import Path
 import numpy as np
+import torch
 from .abi import ContractError
+from .execution_device import resolve_device
 
 REVISION="2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c"
 PINS={"weights/networks/parity.json":("e0b9b13692691593c68e94c7cab22085232364f9",260),
@@ -55,6 +57,22 @@ class SparseMatrix:
             out[:,self.columns]=np.add.reduceat(x[:,self.rows]*self.values,self.starts,axis=1)
         return out
 
+class TorchSparseMatrix:
+    """Same sorted sparse entries, explicitly resident FP64 arithmetic."""
+    def __init__(self,matrix,device):
+        self.width=matrix.width
+        for name in ("rows","values","columns","starts"):
+            setattr(self,name,torch.from_numpy(getattr(matrix,name).copy()).to(device))
+        ends=np.append(matrix.starts[1:],len(matrix.values))
+        self.destinations=torch.from_numpy(np.repeat(matrix.columns,ends-matrix.starts)).to(device)
+    def multiply(self,x):
+        if x.device!=self.values.device or x.dtype!=torch.float64:
+            raise ContractError("looped WSP sparse device")
+        out=torch.zeros((len(x),self.width),dtype=x.dtype,device=x.device)
+        if self.values.numel():
+            out.index_add_(1,self.destinations,x[:,self.rows]*self.values)
+        return out
+
 class LoopedParityCore:
     """Immutable original weights; numeric fields -> two logits.
 
@@ -62,7 +80,12 @@ class LoopedParityCore:
     The input is a token sequence with BOS=2 and binary numeric tokens;
     no task parsing or algorithmic solution in the core.
     """
-    def __init__(self,root):
+    def __init__(self,root,*,device=None):
+        # None preserves the exact original NumPy CPU execution. An explicit
+        # device selects the independent PyTorch FP64 executor, even on CPU.
+        self.device=resolve_device('cpu' if device is None else device)
+        self.backend='numpy' if device is None else 'torch'
+        self._execution_identity=(self.backend,str(self.device))
         self._root=Path(root)
         cfg=json.loads(pinned_file(root,"weights/networks/parity.json"))
         if cfg!=CONFIG:raise ContractError("looped WSP config")
@@ -104,14 +127,42 @@ class LoopedParityCore:
             "logical_parameters":sum(math.prod(v) for v in shapes.values()),"stored_nonzero_entries":nnz,
             "precision":"float64","scope":"isolated published parity core"}
         self._weight_hash=self._hash_weights()
+        if self.backend=='torch':
+            self._dense={k:torch.from_numpy(v.copy()).to(self.device) for k,v in dense.items()}
+            self._sparse={k:TorchSparseMatrix(v,self.device) for k,v in sparse.items()}
+            self._versions={k:(id(t),t._version) for k,t in self._torch_tensors().items()}
+        self.assert_live()
+
+    def _torch_tensors(self):
+        return {**self._dense,**{k+'/'+name:getattr(m,name) for k,m in self._sparse.items()
+                for name in ('rows','values','columns','starts','destinations')}}
+
+    def assert_live(self):
+        if (self.backend,str(self.device))!=self._execution_identity:
+            raise ContractError("looped WSP execution identity")
+        if self.backend=='torch':
+            ts=self._torch_tensors()
+            if (set(ts)!=set(self._versions) or any(t.device!=self.device or
+                (id(t),t._version)!=self._versions[k] for k,t in ts.items())):
+                raise ContractError("looped WSP resident weights changed")
+        if self._hash_weights()!=self._weight_hash:
+            raise ContractError("looped WSP weight changed")
+
+    def parameter_bytes(self):
+        # Owned execution arrays only (including sparse indices), not allocator VRAM.
+        if self.backend=='torch':
+            return sum(t.numel()*t.element_size() for t in self._torch_tensors().values())
+        return sum(t.nbytes for t in self._dense.values())+sum(
+            t.nbytes for m in self._sparse.values() for t in (m.rows,m.values,m.columns,m.starts))
 
     def _hash_weights(self):
         h=hashlib.sha256()
+        def raw(t):return t.detach().cpu().contiguous().numpy().tobytes() if isinstance(t,torch.Tensor) else t.tobytes()
         for k,a in sorted(self._dense.items()):
-            h.update(k.encode());h.update(a.tobytes())
+            h.update(k.encode());h.update(raw(a))
         for k,a in sorted(self._sparse.items()):
             h.update(k.encode())
-            for v in (a.rows,a.values,a.columns,a.starts):h.update(v.tobytes())
+            for v in (a.rows,a.values,a.columns,a.starts):h.update(raw(v))
         return h.hexdigest()
 
     def forward(self,tokens,*,loops=None):
@@ -122,7 +173,8 @@ class LoopedParityCore:
         n=len(tokens);R=n-1 if loops is None else loops
         if type(R) is not int or not 0<=R<=MAX_LOOPS or R*n*(n+1)//2>MAX_ATTENTION_PAIRS:
             raise ContractError("looped WSP recurrence budget")
-        if self._hash_weights()!=self._weight_hash:raise ContractError("looped WSP weight changed")
+        self.assert_live()
+        if self.backend=='torch':return self._forward_torch(tokens,R)
         # Cache each loop's prior K/V separately. Earlier rows never see
         # future tokens. Same sparse accumulation and softmax as reference.
         keys=np.empty((R,n,2),dtype=np.float64);values=np.empty_like(keys)
@@ -141,5 +193,30 @@ class LoopedParityCore:
         if not np.isfinite(logits).all() or self._hash_weights()!=self._weight_hash:
             raise ContractError("looped WSP result integrity")
         return {"logits":logits[0].copy(),"id":int(np.argmax(logits[0])),"loops":R,
+                "tokens":n,"block_calls":n*R,"attention_pairs":R*n*(n+1)//2,
+                "weights_sha256":self.provenance["weights_sha256"]}
+
+    @torch.inference_mode()
+    def _forward_torch(self,tokens,R):
+        n=len(tokens);d=self._dense;s=self._sparse
+        keys=torch.empty((R,n,2),dtype=torch.float64,device=self.device)
+        values=torch.empty_like(keys)
+        for pos,t in enumerate(tokens):
+            h=d["emb.tok"][t:t+1]+d["emb.pos"][pos:pos+1]
+            for r in range(R):
+                q=s["L0.Wq"].multiply(h);keys[r,pos]=s["L0.Wk"].multiply(h)[0]
+                values[r,pos]=s["L0.Wv"].multiply(h)[0]
+                scores=q@keys[r,:pos+1].T/math.sqrt(2)
+                e=torch.exp(scores-scores.max(dim=-1,keepdim=True).values)
+                a=e/e.sum(dim=-1,keepdim=True)
+                h=h+s["L0.Wo"].multiply(a@values[r,:pos+1])
+                h=h+s["L0.W2"].multiply(torch.clamp_min(s["L0.W1"].multiply(h)+d["L0.b1"],0.))+d["L0.b2"]
+                if not torch.isfinite(h).all():raise ContractError("looped WSP nonfinite state")
+        logits=s["out.W"].multiply(h)+d["out.b"]
+        if logits.device!=self.device or logits.dtype!=torch.float64 or not torch.isfinite(logits).all():
+            raise ContractError("looped WSP result integrity")
+        self.assert_live()
+        # Explicit output boundary. No resident NumPy reference or host cache.
+        return {"logits":logits[0].cpu().numpy().copy(),"id":int(logits[0].argmax().item()),"loops":R,
                 "tokens":n,"block_calls":n*R,"attention_pairs":R*n*(n+1)//2,
                 "weights_sha256":self.provenance["weights_sha256"]}

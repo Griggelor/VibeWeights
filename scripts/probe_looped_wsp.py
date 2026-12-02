@@ -13,9 +13,19 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument('--device',default=None,help='explicit cpu/cuda selects Torch FP64; omitted uses NumPy')
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
-    core=LoopedParityCore(args.source)
+    core=LoopedParityCore(args.source,device=args.device)
+    original=LoopedParityCore(args.source) if args.device is not None else core
+    atol=1e-8;rtol=1e-10
+    errors=[]
+    def compare(result,expected):
+        exact=np.array_equal(result,expected)
+        errors.append(float(np.max(np.abs(result-expected))))
+        if not (exact if args.device is None else np.allclose(result,expected,atol=atol,rtol=rtol)):
+            raise ContractError('looped WSP numerical parity')
+        return bool(exact)
     # Pinned upstream runner is only a comparison, not inference dependency.
     pinned_file(args.source,"weights/run.py")
     spec=importlib.util.spec_from_file_location("pinned_looped_wsp_reference",args.source/"weights/run.py")
@@ -33,8 +43,10 @@ def main():
         caches=[[ref.Cache() for _ in net["layers"]] for _ in range(R)]
         for i,t in enumerate(toks):logits=ref.forward(net,[[t]],i,R,caches)
         official=int(np.argmax(logits[-1]))
-        exact=np.array_equal(a["logits"],logits[-1])
-        if not exact or a["id"]!=official or official!=expected:
+        exact=compare(a["logits"],logits[-1])
+        if args.device is not None and not np.array_equal(original.forward(toks)["logits"],logits[-1]):
+            raise ContractError("looped WSP unchanged NumPy reference")
+        if a["id"]!=official or official!=expected:
             raise ContractError("looped WSP original parity or independent oracle failed")
         rows.append({"length":R,"verified":True,"exact_logits":bool(exact),"block_calls":a["block_calls"],
                      "attention_pairs":a["attention_pairs"],"answer":official})
@@ -44,9 +56,12 @@ def main():
         a=core.forward(bits,loops=R)
         caches=[[ref.Cache() for _ in net["layers"]] for _ in range(R)]
         for i,t in enumerate(bits):logits=ref.forward(net,[[t]],i,R,caches)
-        if not np.array_equal(a["logits"],logits[-1]):raise ContractError("looped WSP loop-depth parity")
+        exact=compare(a["logits"],logits[-1])
+        if args.device is not None and not np.array_equal(original.forward(bits,loops=R)["logits"],logits[-1]):
+            raise ContractError("looped WSP unchanged NumPy depth reference")
+        if a["id"]!=int(np.argmax(logits[-1])):raise ContractError("looped WSP depth output")
         depth.append({"loops":R,"answer":a["id"],"verified":a["id"]==sum(bits[1:])%2,
-                      "block_calls":a["block_calls"],"exact_logits":True})
+                      "block_calls":a["block_calls"],"exact_logits":exact})
     for invalid in ([2],[2,3],[2,True],[2]+[0]*(MAX_BITS+1)):
         try:core.forward(invalid)
         except ContractError:pass
@@ -54,7 +69,13 @@ def main():
     try:core.forward([2,0],loops=129)
     except ContractError:pass
     else:raise ContractError("looped WSP loop bound not enforced")
+    core.assert_live()
+    if args.device is not None and core._weight_hash!=original._weight_hash:
+        raise ContractError("looped WSP original tensor identity")
     report={"status":"COMPLETED","source_revision":REVISION,"provenance":core.provenance,
+            "backend":core.backend,"device":str(core.device),"parameter_bytes":core.parameter_bytes(),
+            "atol":atol if args.device is not None else 0.,"rtol":rtol if args.device is not None else 0.,
+            "max_abs_delta":max(errors),"comparisons":len(errors),
             "cases":len(rows),"passed":sum(r["verified"] for r in rows),
             "exact_logits":sum(r["exact_logits"] for r in rows),"max_bits":MAX_BITS,
             "results":rows,"depth":depth,"scope":"bounded FP64 isolated core; no population integration or semantic reasoning claim"}

@@ -14,8 +14,9 @@ from vibeweights.qwen3_fragments import _hash
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source",type=Path,required=True)
+    parser.add_argument('--device',default=None)
     a=parser.parse_args()
-    core=LoopedPortCore("r",LoopedParityCore(a.source),count=3,alphabet=(11,12),transport_sha256="1"*64)
+    core=LoopedPortCore("r",LoopedParityCore(a.source,device=a.device),count=3,alphabet=(11,12),transport_sha256="1"*64)
     x=pack_ports([[11,12],[12,12,11],[99]])
     assert core.contribute(x)==(1.,-1.,0.)
     assert core.contribute(pack_ports([[99],[11],[12]]))==(0.,-1.,1.)
@@ -43,7 +44,9 @@ def main():
         assert work["native"][core._kernel.provenance["weights_sha256"]]["token_block_visits"]==18
         assert work["native"][core._kernel.provenance["weights_sha256"]]["causal_pair_block_visits"]==42
         assert _source(p,"s")["heads_sha256"]==state["heads_sha256"]
-        print("PASS: pinned core, uniform ports, numeric abstention, neutral admission, recurrent workload")
+        core._kernel.assert_live()
+        print("PASS: pinned core, uniform ports, numeric abstention, neutral admission, recurrent workload",
+              core._kernel.backend,str(core._kernel.device),core._kernel.parameter_bytes())
     finally:db.close()
     return 0
 if __name__=="__main__":raise SystemExit(main())
