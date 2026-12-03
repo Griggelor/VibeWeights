@@ -97,6 +97,14 @@ def aggregate_budgets(pop,rows):
             for k,v in counts.items():caps[k]=max(caps[k],v)
     return w,b
 
+def assess_receipt(r,parts,graph_id,parity_id):
+    target=expected(parts)
+    verified=r["verified"] and tuple(r["released"])==target
+    g=r["contributions"].get(graph_id,[0.]*3);w=r["contributions"].get(parity_id,[0.]*3)
+    compatible=all((g[i],w[i])==((target[i],0.) if p[0]==13 else (0.,target[i])) for i,p in enumerate(parts))
+    joint=verified and compatible and set(r["contributions"])=={graph_id,parity_id} and all(v>0 for v in r["marginal"].values())
+    return {"verified":bool(verified),"jointly_necessary":bool(joint),"members":r["members"],"contributions":r["contributions"],"marginal":r["marginal"]}
+
 def verify_receipt(r,parts,graph_id,parity_id):
     target=expected(parts)
     require(r["verified"] and tuple(r["released"])==target,"mixed verified release")
@@ -136,16 +144,23 @@ def save(root,wsp):
                     learn=True,recall=False,native_work_budget=wb,native_buffer_budget=bb)
                 verify_receipt(r,row["parts"],name,"w")
             frozen=_source(pop,mode)["heads_sha256"];counts={sp:0 for sp in SPLITS if sp!="practice"}
+            jointly=dict(counts);forced=dict(counts);held=[]
             last=None
             for row in rows[SPLITS["practice"]:]:
                 verifier.set(row["parts"])
                 response=app.run(row["episode"],[1.],row["parts"],learn=False,recall=False)
-                r=receipt(db,mode,row["episode"]);verify_receipt(r,row["parts"],name,"w")
-                require(response["verified"],"mixed application withheld")
-                counts[row["split"]]+=1;last=response
+                r=receipt(db,mode,row["episode"]);obs=assess_receipt(r,row["parts"],name,"w")
+                counts[row["split"]]+=int(obs["verified"]);jointly[row["split"]]+=int(obs["jointly_necessary"])
+                # Frozen forced counterpart distinguishes native competence
+                # from local participation failure; not a rescue of the gate.
+                control=pop.run(mode,"forced-"+row["episode"],[1.],pack_ports(row["parts"]),verifier,oracle_id="mixed",all_active=True,
+                    learn=False,recall=False,native_work_budget=wb,native_buffer_budget=bb)
+                verify_receipt(control,row["parts"],name,"w");forced[row["split"]]+=1
+                held.append({"episode":row["episode"],"split":row["split"],"natural":obs,"forced":assess_receipt(control,row["parts"],name,"w")})
+                last=response
             require(_source(pop,mode)["heads_sha256"]==frozen,"held heads changed")
             registry=save_registered_checkpoint(app,material_root=root.parent,verifier_sha256=VERIFIER)
-            info["arms"][mode]={"registry":registry,"response":last,"source":_source(pop,mode),"counts":counts,
+            info["arms"][mode]={"registry":registry,"response":last,"source":_source(pop,mode),"counts":counts,"jointly":jointly,"forced":forced,"held":held,
                 "owned_weight_bytes":caps,"identities":pop.identities,"graph_material":pin,"verifier_calls":verifier.calls,
                 "receipt":receipt(db,mode,rows[-1]["episode"])}
             g.release_weights();w._kernel.release_weights()
@@ -168,11 +183,11 @@ def restore(root):
             require(replay["historical"] and replay["receipt_sha256"]==saved["response"]["receipt_sha256"] and v.calls==0,"mixed historical replay")
             # Deliberate same input fresh episode, not another independent holdout.
             new=app.run("restart-fresh",[1.],rows[-1]["parts"],learn=False,recall=False)
-            r=receipt(db,mode,"restart-fresh");verify_receipt(r,rows[-1]["parts"],f"g-{mode}","w")
-            require(new["verified"] and r["contributions"]==saved["receipt"]["contributions"] and v.calls>0,"mixed fresh restart")
-            results[mode]={"held_verified":saved["counts"],"held_jointly_necessary":saved["counts"],"owned_weight_bytes":saved["owned_weight_bytes"],
-                "registry":saved["registry"],"exact_historical_replay":True,"fresh_same_input_verified":True,"new_verifier_calls":v.calls}
-        report={"status":"MIXED_REFERENCE_PASS","dataset_sha256":info["dataset_sha256"],"practice_episodes":24,"held_episodes":36,
+            r=receipt(db,mode,"restart-fresh")
+            require(new["verified"]==saved["response"]["verified"] and r["contributions"]==saved["receipt"]["contributions"] and v.calls>0,"mixed fresh restart")
+            results[mode]={"held_verified":saved["counts"],"held_jointly_necessary":saved["jointly"],"forced_verified":saved["forced"],"owned_weight_bytes":saved["owned_weight_bytes"],
+                "registry":saved["registry"],"exact_historical_replay":True,"fresh_same_input_verified":new["verified"],"fresh_same_input_matches":True,"new_verifier_calls":v.calls}
+        report={"status":"COMPLETED","mixed_reference_pass":all(sum(r["held_verified"].values())==36 and sum(r["held_jointly_necessary"].values())==36 for r in results.values()),"dataset_sha256":info["dataset_sha256"],"practice_episodes":24,"held_episodes":36,
             "unique_graphs":120,"results":results,"scope":"explicit transport complementarity and local head practice; not semantic latent transfer or autonomous acquisition"}
         _write(root/"report.json",report);print(json.dumps(report,indent=2))
     finally:db.close()
