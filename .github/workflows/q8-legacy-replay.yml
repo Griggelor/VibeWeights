@@ -1,0 +1,54 @@
+name: Actual dev131 Q8 journal compatibility
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_q8_legacy_replay.py'
+      - 'src/vibeweights/native_application_checkpoint.py'
+      - 'src/vibeweights/native_buffer_budget.py'
+      - 'src/vibeweights/q8_population.py'
+      - 'src/vibeweights/q8_linear.py'
+      - 'src/vibeweights/social_learning.py'
+      - '.github/workflows/q8-legacy-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 566585d8d42dab5c468d9cad5facca8efd5ca852
+          path: legacy-src
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]" pytest==9.0.2
+          python -m pip check
+      - name: Real old code creates Q8 v1 checkpoint and journal
+        run: |
+          test "$(git -C legacy-src rev-parse HEAD)" = "566585d8d42dab5c468d9cad5facca8efd5ca852"
+          PYTHONPATH="$PWD/legacy-src/src" python scripts/probe_q8_legacy_replay.py --phase save --output compatibility --expected-package-root "$PWD/legacy-src/src"
+      - name: Current code restores old checkpoint and executes v2
+        run: |
+          PYTHONPATH="$PWD/src" python scripts/probe_q8_legacy_replay.py --phase restore --output compatibility --expected-package-root "$PWD/src"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q8-legacy-replay-evidence
+          path: |
+            compatibility/report.json
+            compatibility/legacy.json
+            compatibility/population.sqlite
+            compatibility/material.json
+          if-no-files-found: warn
