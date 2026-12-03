@@ -21,3 +21,10 @@ def test_controls_and_relabel():
     with pytest.raises(ContractError,match="practice budget"):
         fit_ridge(torch.zeros(16,12),[0,1]*8)
     with pytest.raises(ContractError,match="case count"):score(test,p,[])
+
+
+def test_native_encoder_mode_contract():
+    from vibeweights.fragment_adapters import MODES,POOLINGS
+    from vibeweights.reachability_baselines import ENCODER_ARMS,POOLING
+    assert tuple(mode for mode,_ in ENCODER_ARMS)==("embedding-only","random","pretrained")
+    assert all(mode in MODES for mode,_ in ENCODER_ARMS) and POOLING in POOLINGS

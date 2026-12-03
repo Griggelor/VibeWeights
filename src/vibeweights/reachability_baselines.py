@@ -12,6 +12,7 @@ from .qwen3_fragments import _hash
 RIDGE=.1
 DEPTH=4
 POOLING="mean-l2-v1"
+ENCODER_ARMS=(("embedding-only","embedding"),("random","random"),("pretrained","pretrained"))
 ARMS=("statistics","adjacency","embedding","random","pretrained","pretrained_q8","shuffled_labels")
 TEST_SPLITS=("anchors","calibration","selection","holdout","length_ood","structure_ood")
 GATE_SPLITS=("holdout","length_ood","structure_ood")

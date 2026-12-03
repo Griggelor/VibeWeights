@@ -13,7 +13,7 @@ from vibeweights.q8_material import stage_q8_block
 from vibeweights.q8_population import Q8NativePool
 from vibeweights.reachability_protocol import generate,audit,model_input,bfs_oracle,closure_oracle,SEEDS
 from vibeweights.reachability_baselines import (statistics,adjacency,relabel,fit_ridge,evaluate,score,
-    DEPTH,POOLING,RIDGE,DATA_SHA,ARMS,TEST_SPLITS,GATE_SPLITS)
+    DEPTH,POOLING,RIDGE,DATA_SHA,ARMS,TEST_SPLITS,GATE_SPLITS,ENCODER_ARMS)
 
 def require(ok,why):
     if not ok:raise ContractError(why)
@@ -52,11 +52,12 @@ def main():
                 predictions[name][str(seed)][split]=[{"case":rows[i]["case"],"prediction":u,"relabel_prediction":v} for i,u,v in zip(idx,p,t)]
         feature_records[name]={"reference":reference,"feature_width":x.shape[1],"trainable_coefficients":x.shape[1]+1,
             "features_sha256":_hash(x.tolist()),"relabel_features_sha256":_hash(q.tolist()),"elapsed_seconds":time.perf_counter()-tick}
+        _write(root/"partial.json",{"status":"INCOMPLETE","completed_arms":list(result),"results":result,"feature_records":feature_records})
         print(name,json.dumps({s:result[name][s]["holdout"] for s in result[name]}),flush=True)
         return x,q
     run_arm("statistics",statistics,reference="12 local degree/count/index statistics")
     run_arm("adjacency",adjacency,reference="180 padded adjacency and query coordinates; no graph traversal")
-    for mode,name in (("embedding","embedding"),("random","random"),("pretrained","pretrained")):
+    for mode,name in ENCODER_ARMS:
         enc=FrozenPrefix(store,DEPTH,mode=mode,pooling=POOLING)
         x,q=run_arm(name,enc.features,reference=enc.ref)
         if name=="pretrained":assess("shuffled_labels",x,q,enc.ref,time.perf_counter(),shuffle=True)

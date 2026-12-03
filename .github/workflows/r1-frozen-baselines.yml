@@ -51,4 +51,5 @@ jobs:
           path: |
             r1-baselines/report.json
             r1-baselines/predictions.json
+            r1-baselines/partial.json
           if-no-files-found: error
