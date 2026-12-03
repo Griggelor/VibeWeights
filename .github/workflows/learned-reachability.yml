@@ -1,0 +1,58 @@
+name: TRAINED local rule recurrent reachability
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/reachability_learned_gates.py'
+      - 'src/vibeweights/reachability_learning_evaluation.py'
+      - 'src/vibeweights/reachability_weights.py'
+      - 'src/vibeweights/reachability_direct_evaluation.py'
+      - 'tests/test_reachability_learned_gates_v08.py'
+      - 'scripts/probe_learned_reachability.py'
+      - '.github/workflows/learned-reachability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_reachability_learned_gates_v08.py
+      - run: python scripts/probe_learned_reachability.py --phase train --output learned-reachability
+      - run: |
+          mv learned-reachability/teacher.json teacher-evidence.json
+          python scripts/probe_learned_reachability.py --phase evaluate --output learned-reachability
+      - name: Require actual complete learned evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vibeweights.qwen3_fragments import _hash
+          p=Path('learned-reachability')
+          r=json.loads((p/'report.json').read_text())
+          assert r['status']=='COMPLETED' and r['contract']=='trained-local-rule-experiment-v1'
+          assert r['prediction_sha256']==_hash(json.loads((p/'predictions.json').read_text()))
+          assert r['protocol']['dataset_sha256']==_hash(json.loads((p/'fixtures.json').read_text()))
+          assert r['protocol']['cases']==432 and r['protocol']['pairs']==216
+          assert len(r['pins'])==11 and len(r['results'])==12
+          assert r['separate_process_teacher_free'] and r['exact_clone_rebuild']
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: learned-reachability-evidence
+          path: |
+            learned-reachability/
+            teacher-evidence.json
+          if-no-files-found: error
