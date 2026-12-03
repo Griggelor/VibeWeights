@@ -3,7 +3,7 @@
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)
-![Research stage](https://img.shields.io/badge/research-dev131-blue)
+![Research stage](https://img.shields.io/badge/research-dev139-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue)
 
 **Local-first AI research · Decentralized neural experts · Weight-space programming · Continual learning**
@@ -18,7 +18,11 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 ## Current research status
 
-**Updated 2 December 2026 · dev131 integrated · P3 platform/runtime work · dev132 candidate.** Development rounds are research milestones; the Python package metadata remains the historical `0.8.0.dev28` until a consolidated application release. No production Environment, general intelligence, or target GPU acceptance is claimed.
+**Latest pointer (03.12.2026): dev139 integrated; dev140–141 candidates.** Combined dev139 CPU47079481032 SUCCESS. dev140 complete seven-arm baseline run47086425204 SUCCESS, scientific screen negative FP32/Q8 all three splits. Local stats39/42/36 vs pretrained20/21/27 of48. dev141 degree-matched counterfactual protocol47086702380 SUCCESS,216 pairs/432 distinct graphs,432 oracle agreements, local-stat controls exactly50%. Both candidate CPU gates still pending at snapshot. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV141.md). Hardware, automatic application cycle and learned competence remain open.
+
+**Latest pointer (03.12.2026): dev139 integrated; dev140 R1 frozen baseline candidate.** All exact-head dev137–139 workflows succeeded (2+6+2), merged PR125–127. Actual pretrained Q8 reproduction: all25 logical tensors,187,017,104/187,062,787 coefficients changed; exact parent-free reload. Opt-in local Q8 generation real architecture test PASS. R1 public protocol216 graphs/432 paired cases, independent oracle agreement432/432. New seven-arm frozen baseline screen implemented; no actual baseline result yet. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV140.md). Actual target GPU/physical UMA, automatic application-loop orchestration, final private evaluation and competence gain remain open.
+
+**Updated 3 December 2026 · dev139 integrated · P3 platform/runtime work and R1 baseline candidate.** Development rounds are research milestones; the Python package metadata remains the historical `0.8.0.dev28` until a consolidated application release. No production Environment, general intelligence, or target GPU acceptance is claimed.
 
 | Research track | Demonstrated | Still open |
 |---|---|---|
@@ -28,6 +32,12 @@ The long-term ambition is a system that becomes more capable through use, with l
 | **P3 — shared runtime and residency (dev110–124)** | Explicit device paths for all three native families, exact source reload, shared-weight accounting, managed per-device weight budget, real mixed CPU test, per-episode logical work limits, named native buffer ceilings, coalition preflight, scoped memory telemetry, full target-device CPU diagnostic suite and isolated Q4 feasibility | Actual Windows/Strix Halo GPU execution, physical VRAM/UMA and peak/workspace limits, quantized inference and unified production path |
 
 ### Measured evidence
+
+**Latest pointer (03.12.2026): dev136 integrated; dev137–139 candidates.** dev135/136 corrected all7 gates and combined dev136 CPU PASS. dev137 actual pretrained full-Q8 reproduction PASS (187m logical coefficients, all25 tensors changed, exact clone and parent-free reload; 0.628% max requant error). dev138 local full-Q8 generation actual targeted test and pretrained deterministic regression PASS; default v1 unchanged. dev139 R1 graph reachability protocol candidate, no model training. Check exact-head gates before merging. No actual Windows HIP/physical UMA or competence gain from mutation. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV139.md). Staged docs branch preserves main CI.
+
+**Latest pointer (03.12.2026): dev134 integrated; dev135–136 candidates.** dev133/134 both exact-head matrices green, merged. dev135 independent full-Q8 reproduction initial tiny real-architecture tests PASS; Windows tamper test failed on live mapped file, corrected copy-based test pending. dev136 initial actual mixed three-family/four-owner registry restart PASS, corrected-head regressions pending. No actual pretrained-scale mutation, target GPU/physical UMA or production acceptance. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV136.md). Staged docs branch preserves main CI.
+
+**Latest pointer (03.12.2026): dev132 integrated; dev133–134 candidates.** dev132 exact-head all13 and previous main CPU SUCCESS; combined dev132 merge CI still separately checked. dev133 real cooperative Q8 retention: 31/32 verified in both arms, both experts necessary in all31, identical final local heads, zero lost tasks, 45.37% lower owned weights. dev134 real dev131→current cross-version Q8 checkpoint and historical journal replay SUCCESS without rewrites, fresh v1 refused, new v2 execution successful. Full candidate CPU matrices pending at snapshot. No target GPU/physical UMA or production acceptance. [Continuation](docs/DEVELOPMENT_CONTINUATION_DEV134.md). This is a staged docs branch snapshot, not an updated main pointer until integrated.
 
 **Latest pointer (02.12.2026): dev131 integrated; dev132 workspace candidate.** dev129–131 all exact-head workflows passed (2+2+3); dev128 combined main CPU PASS. dev131 extended CPU suite all8 PASS. dev132 Q8 explicit workspace cap candidate, extended8/8 PASS and functional retention regression PASS; remaining gates pending. No actual Windows HIP/UMA, total peak cap or production admission. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV132.md).
 

@@ -1,0 +1,23 @@
+# VibeWeights — aktuelle Übergabe dev141
+
+## Integrated baseline
+
+Main code dev139 5557f9ff203b7204d9230c8935e23ae076cb7ca1; combined CPU regression47079481032 SUCCESS. dev137–139 all10 exact-head gates SUCCESS, merged. Prior full documentation staged at docs/dev140-continuation (head d8be3a86eca418e09f4c07594293502d7691b146); accumulated docs in that branch remain available and must be transferred (older continuation and evidence files). No Q4 or new model imports.
+
+## dev140 actual complete result (PR128)
+
+Initial head070ebe30b3e4bae3684f16a71d59cefa9c11bc66 run47079897999 SUCCESS but invoked old protocol only; NOT baseline evidence. Second headc9577c759a944e79c6972f04735460bc9299ae3a real47080285690/job144162130229 FAILED after 3 tests passed and actual partial stats39/48, adjacency21/48. Unsupported FrozenPrefix mode 'embedding', actual 'embedding-only'. CPU47080285855 SUCCESS. Corrected head493113370021223bce41eb8f04ace44c36584c9f explicit tested ENCODER_ARMS mapping, partial.json after completed arms, unchanged scientific parameters and screen. Actual complete run47086425204/job144183608074 SUCCESS, 4 tests passed, complete 7 arms, dataset and prediction hash verified. CPU47086425270 separately gated.
+
+Original correct /48 (holdout,length OOD,structure OOD):
+statistics39/42/36; adjacency21/23/27; embedding24/23/26; random18/28/25; pretrained FP32 20/21/27; pretrained Q8 20/21/27; shuffled labels28/23/25.
+Both-correct graphs /24: statistics16/18/13; pretrained FP32 and Q8 2/2/4. Relabel correct /48 statistics40/40/37, FP32 23/24/25, Q8 22/24/25. Both pretrained screens NEGATIVE all3 splits. Separate fits, not precision retention, public fixtures, unequal feature widths/work, no competence admission. Prediction SHA bc1253b04eba63513bc9d8b8b7de1f02510a8b579a296ddb587e077cd09c1de1. Artifact15710075108 ZIP SHA 7500dba42e6ac89b6aab57a84094a2172794411f3eaac9725bfeda0613bf5db6; elapsed171.99s. Preserve negative result, do not optimize on v1 held labels.
+
+## dev141 actual counterfactual protocol (PR129)
+
+Branch dev141-r1-degree-matched-counterfactuals, head b20362054f292129141ba4784d161701373b13c7 stacked on dev140. New reachability_counterfactual.py, tests/test_reachability_counterfactual_v08.py, scripts/probe_r1_counterfactual_protocol.py, workflow and docs/R1_COUNTERFACTUAL_PROTOCOL.md. Independent public seeds141001–141003; 24 practice pairs and8 per other split per seed. Two graphs per pair with identical n,s,t, every vertex in/out degree and edge count, opposite reachability after exactly one directed two-edge degree-preserving swap. Require no direct edge in either, positive path >=2 (>=3 length OOD), DAG8–9 in-domain, DAG10–12 length OOD, cyclic8–9 structure OOD. Reject repeated directed WL signature including all216 prior dev139 signatures. Independent BFS/Warshall, strict pair identity, actual dev140 12 local-stat feature equality.
+
+Actual run47086702380/job144184605889 SUCCESS, 2 tests passed in4.25s. Dataset SHA118986a6e236080d627d1cb1c5589bded159f1680bbd26f0242798d8d1ce664f. 216 pairs,432 unique graphs/cases,216 prior excluded structures,432/432 oracle agreements,216/216 identical local-stat vectors. Any deterministic classifier using those exact features yields exactly50% per split and zero complete pairs. Artifact15709915193 ZIP SHA2a94644705888d437fc8ecb3f55ef8d5d1d220d4bc2b9d5c645e7b1b17925b53. CPU47086702142 separately gated. No model learning or universal shortcut immunity; public fixtures, edge order and near-neighbor issues remain.
+
+## Next
+
+Verify exact-head CPU gates dev140/141; merge sequentially, compare base allowing only documentation changes. Run fixed matched baseline on fresh dev141 counterfactual pairs with pair_id not graph_id, shared node permutation for both pair members. Predeclare sample/work budgets and thresholds, no reuse of v1 held labels for training. Private locked evaluator still necessary. P3 open: actual Windows HIP gfx1151 hardware & DXGI physical UMA (unavailable here), authorized durable Olmicro source access before 2027-03-01, full FP32 registry coverage, automatic application-cycle orchestration. R2 semantic bridge only after suitable measurable task baseline; no new model imports, Q4, production or Objective1 acceptance. Prior docs branch still holds accumulated evidence, link [dev140 continuation](https://github.com/Griggelor/VibeWeights/blob/docs/dev140-continuation/docs/DEVELOPMENT_CONTINUATION_DEV140.md).
