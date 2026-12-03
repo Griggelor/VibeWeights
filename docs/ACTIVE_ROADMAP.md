@@ -1,4 +1,6 @@
-# Aktive Forschungs- und Entwicklungsroadmap — dev131 integriert, 02.12.2026
+# Aktive Forschungs- und Entwicklungsroadmap — dev132 integriert, 03.12.2026
+
+**Latest pointer (03.12.2026): dev132 integrated; dev133–134 candidates.** dev132 exact-head all13 and previous main CPU SUCCESS; combined dev132 merge CI still separately checked. dev133 real cooperative Q8 retention: 31/32 verified in both arms, both experts necessary in all31, identical final local heads, zero lost tasks, 45.37% lower owned weights. dev134 real dev131→current cross-version Q8 checkpoint and historical journal replay SUCCESS without rewrites, fresh v1 refused, new v2 execution successful. Full candidate CPU matrices pending at snapshot. No target GPU/physical UMA or production acceptance. [Continuation](DEVELOPMENT_CONTINUATION_DEV134.md). This is a staged docs branch snapshot, not an updated main pointer until integrated.
 
 **Latest pointer (02.12.2026): dev131 integrated; dev132 workspace candidate.** dev129–131 all exact-head workflows passed (2+2+3); dev128 combined main CPU PASS. dev131 extended CPU suite all8 PASS. dev132 Q8 explicit workspace cap candidate, extended8/8 PASS and functional retention regression PASS; remaining gates pending. No actual Windows HIP/UMA, total peak cap or production admission. See [current continuation](DEVELOPMENT_CONTINUATION_DEV132.md).
 

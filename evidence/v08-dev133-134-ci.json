@@ -1,0 +1,105 @@
+{
+  "contract": "vibeweights-ci-snapshot-v1",
+  "date": "2026-12-03",
+  "main_code": "7a7f61b6d2cfad6eb5b43673389a67b1fb2e2fd2",
+  "main_integrated_dev": 132,
+  "previous_main_cpu": {
+    "id": 46986627627,
+    "conclusion": "success"
+  },
+  "dev132_exact_head": {
+    "sha": "30a85673e01af2fc926a792ff377eda9541081e9",
+    "success": 13,
+    "total": 13
+  },
+  "status": [
+    {
+      "dev": 132,
+      "head": "7a7f61b6d2cfad6eb5b43673389a67b1fb2e2fd2",
+      "workflows": [
+        {
+          "id": 47049773703,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 133,
+      "head": "af64214958c1b24d8a3c112f60d8b03ab462ad68",
+      "workflows": [
+        {
+          "id": 47050138913,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47050139122,
+          "name": "Real cooperative Q8 functional retention",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 134,
+      "head": "07e4117d316588503ca3280c6c9485388a400106",
+      "workflows": [
+        {
+          "id": 47050362221,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47050362412,
+          "name": "Actual dev131 Q8 journal compatibility",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "dev133": {
+      "run": 47050139122,
+      "job": 144059727146,
+      "clean_fp32": 16,
+      "clean_q8": 16,
+      "shift_fp32": 15,
+      "shift_q8": 15,
+      "joint_fp32": 31,
+      "joint_q8": 31,
+      "training_fp32": 16,
+      "training_q8": 16,
+      "lost_joint": 0,
+      "lost_verified": 0,
+      "membership_changes": 0,
+      "matched_final_heads": true,
+      "fp32_owned_weight_bytes": 1629312196,
+      "q8_owned_weight_bytes": 890066116,
+      "original_free_reload": true,
+      "artifact_id": 15692631103,
+      "artifact_zip_sha256": "cc7fa0a8d11bd18939108771fc1df37a96042684a0d35951d9e5a71593a174ce"
+    },
+    "dev134": {
+      "run": 47050362412,
+      "job": 144060495155,
+      "legacy_policy": "native-buffer-budget-v1",
+      "new_policy": "native-buffer-budget-v2",
+      "historical_replay_exact": true,
+      "historical_rows_unchanged": true,
+      "legacy_fresh_execution_refused": true,
+      "original_free_reload": true,
+      "new_v2_execution": true,
+      "new_forward_calls": 28,
+      "new_verifier_calls": 6,
+      "verified": false,
+      "artifact_id": 15692980642,
+      "artifact_zip_sha256": "316a695c92880a33cf19a5240c494178d31d55284c7ed7fb5e414091289935a3"
+    }
+  },
+  "scope": "Actual exact-head workflow/log evidence; no physical GPU or production acceptance. Staged docs branch preserves active main CI."
+}
