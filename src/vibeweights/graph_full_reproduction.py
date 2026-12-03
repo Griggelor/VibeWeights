@@ -59,7 +59,8 @@ def _validate(m):
             or (v["changed"]==0)!=(m["rate"]==0)):
             raise ContractError("graph reproduction mutation metrics")
     p=m["parent"]
-    if (type(p) is not dict or set(p)!={"session","owner","artifact_sha256","material_sha256","kind","population_sha256","after"}
+    if (type(p) is not dict or set(p) not in ({"session","owner","artifact_sha256","material_sha256","kind","population_sha256","after"},
+            {"session","owner","artifact_sha256","material_sha256","kind","population_sha256","after","local_experience"})
         or p["owner"]==m["id"] or p["kind"] not in (m["architecture"],CONTRACT)
         or type(p["after"]) is not dict or set(p["after"])!={"episode","receipt_sha256"}):
         raise ContractError("graph reproduction parent contract")
@@ -72,6 +73,31 @@ def _validate(m):
         raise ContractError("graph reproduction parent identity")
     return shapes,size
 
+def _supported_graph_key(cooperation,session,episode,count):
+    from .fragment_multiport import unpack_ports
+    from .graph_native_core import TAG
+    from .reachability_protocol import decode
+    raw=cooperation.db.execute("SELECT receipt FROM social_episodes_v1 WHERE session=? AND episode=?",(session,episode)).fetchone()
+    if raw is None:raise ContractError("graph experience receipt missing")
+    parts=unpack_ports(json.loads(raw[0])["payload"],count)
+    graphs=[p[1:] for p in parts if p[0]==TAG]
+    for p in graphs:decode(p)
+    # Distinct supported graph input, not arbitrary irrelevant port variation.
+    return _hash(sorted(graphs)) if graphs else None
+
+def observe_graph(cooperation,session,core,*,after_episode):
+    """Reuse bounded own actual observations; exclude mere incompatible ports."""
+    from .blind_fragment import observe,_proof,MIN_EXPERIENCE
+    proof=observe(cooperation,session,core.id,core.artifact_sha256,after_episode=after_episode)
+    if proof is None:return None
+    seen=set();rows=[]
+    for rec in proof["sources"]:
+        key=_supported_graph_key(cooperation,session,rec["episode"],core.output_width)
+        if key is not None and key not in seen:
+            seen.add(key);rows.append(rec)
+    if len(rows)<MIN_EXPERIENCE:return None
+    return _proof(cooperation,session,core.id,core.artifact_sha256,rows,proof["after"])
+
 def verify_parent_boundary(cooperation,session,m):
     _validate(m);p=m["parent"]
     if session!=p["session"]:raise ContractError("graph reproduction parent session")
@@ -82,6 +108,18 @@ def verify_parent_boundary(cooperation,session,m):
     r=json.loads(raw[0]);spec,sha=social_revisions.historical(social_revisions.history(cooperation.db,session),r)
     if sha!=p["population_sha256"] or spec["cores"].get(p["owner"])!=p["artifact_sha256"] or p["owner"] not in r.get("evaluated_members",r["members"]):
         raise ContractError("graph reproduction parent historical evaluation")
+    if "local_experience" in p:
+        from .blind_fragment import validate_experience
+        obs=p["local_experience"];validate_experience(cooperation,obs)
+        if (obs["session"],obs["owner"],obs["artifact_sha256"])!=(session,p["owner"],p["artifact_sha256"]) or "after" not in obs:
+            raise ContractError("graph reproduction local proof identity")
+        cutoff,_=experience_boundary(cooperation,session,boundary["episode"],scope="graph reproduction local proof")
+        seen=set()
+        for rec in obs["sources"]:
+            rowid,_=experience_boundary(cooperation,session,rec["episode"],scope="graph reproduction local observation")
+            key=_supported_graph_key(cooperation,session,rec["episode"],m["count"])
+            if rowid>cutoff or key is None or key in seen:raise ContractError("graph reproduction local proof scope")
+            seen.add(key)
 
 class GraphDescendantKernel:
     """Closed original forward operators over complete descendant material."""
@@ -113,7 +151,7 @@ class GraphDescendantKernel:
         return cls.forward(self,x,steps=steps)
     def predict(self,x,*,steps=11):return [int(v>.5) for v in self.forward(x,steps=steps).tolist()]
 
-def stage_graph_expert(pop,session,output,*,parent_id,id,seed,rate=RATE):
+def stage_graph_expert(pop,session,output,*,parent_id,id,seed,rate=RATE,experience=None):
     """Explicit parent, exact live historical source; no automated promotion."""
     from .graph_native_core import GraphNativeCore
     identifier(id);identifier(parent_id)
@@ -123,12 +161,23 @@ def stage_graph_expert(pop,session,output,*,parent_id,id,seed,rate=RATE):
     state=_source(pop,session);parent=pop.cores[parent_id]
     if state["episode_tail"] is None or parent_id in (state["residency"] or {}).get("archived",[]):
         raise ContractError("graph reproduction requires retained evaluated parent")
-    _,boundary=experience_boundary(pop._cooperation,session,state["episode_tail"][0],scope="graph reproduction")
+    population_sha=state["population_sha256"]
+    parent_episode=state["episode_tail"][0]
+    if experience is not None:
+        from .blind_fragment import validate_experience
+        validate_experience(pop._cooperation,experience)
+        if ("after" not in experience or observe_graph(pop._cooperation,session,parent,after_episode=experience["after"]["episode"])!=experience):
+            raise ContractError("graph reproduction local parent binding")
+        # Latest actually supported observation, not an unrelated journal tail.
+        parent_episode=experience["sources"][0]["episode"]
+        population_sha=experience["sources"][0]["population_sha256"]
+    _,boundary=experience_boundary(pop._cooperation,session,parent_episode,scope="graph reproduction")
     parent.assert_live();pm=parent._manifest();kind=pm["architecture"] if parent.kind==CONTRACT else parent.kind
     shapes,size=architecture(kind);t=parent._kernel.t
     zero=rms(t["message.w"]) or 1.
     proof={"session":session,"owner":parent_id,"artifact_sha256":parent.artifact_sha256,
-        "material_sha256":parent.material_sha256,"kind":parent.kind,"population_sha256":state["population_sha256"],"after":boundary}
+        "material_sha256":parent.material_sha256,"kind":parent.kind,"population_sha256":population_sha,"after":boundary}
+    if experience is not None:proof["local_experience"]=experience
     output=Path(output).resolve()
     if output.exists():raise ContractError("graph reproduction output exists")
     output.parent.mkdir(parents=True,exist_ok=True)
