@@ -1,0 +1,59 @@
+name: R1 real degree-matched counterfactual baselines
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/reachability_counterfactual.py'
+      - 'src/vibeweights/reachability_baselines.py'
+      - 'tests/test_reachability_counterfactual_baselines_v08.py'
+      - 'scripts/probe_r1_frozen_baselines.py'
+      - '.github/workflows/r1-counterfactual-baselines.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]" pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_reachability_counterfactual_v08.py tests/test_reachability_counterfactual_baselines_v08.py
+      - name: Run actual seven-arm frozen baselines
+        run: python scripts/probe_r1_frozen_baselines.py --protocol counterfactual --output r1-counterfactual-baselines
+      - name: Require actual complete baseline evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vibeweights.reachability_baselines import ARMS
+          from vibeweights.qwen3_fragments import _hash
+          r = json.loads(Path('r1-counterfactual-baselines/report.json').read_text())
+          p = json.loads(Path('r1-counterfactual-baselines/predictions.json').read_text())
+          assert r['contract'] == 'r1-counterfactual-frozen-baselines-v1' and r['status'] == 'COMPLETED'
+          assert r['protocol']['dataset_sha256'] == '118986a6e236080d627d1cb1c5589bded159f1680bbd26f0242798d8d1ce664f'
+          assert set(r['results']) == set(r['aggregate']) == set(p) == set(ARMS)
+          assert r['prediction_sha256'] == _hash(p)
+          assert r['pair_key'] == 'pair_id'
+          for split, m in r['aggregate']['statistics'].items():
+              assert m['correct'] * 2 == m['cases'] and m['both_correct_graphs'] == 0
+              assert m['relabel_correct'] * 2 == m['cases'] and m['relabel_both_correct_graphs'] == 0
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r1-counterfactual-baseline-evidence
+          path: |
+            r1-counterfactual-baselines/report.json
+            r1-counterfactual-baselines/predictions.json
+            r1-counterfactual-baselines/partial.json
+          if-no-files-found: error

@@ -59,15 +59,16 @@ def evaluate(w,b,x):
     if x.ndim!=2 or x.shape[1]!=len(w) or not torch.isfinite(x).all():raise ContractError("R1 baseline features")
     return [int(v>0) for v in (x.double()@w+b).tolist()]
 
-def score(rows,original,permuted):
+def score(rows,original,permuted,*,pair_key='graph_id'):
     if len(rows)!=len(original) or len(rows)!=len(permuted) or not rows:
         raise ContractError("R1 score case count")
+    if pair_key not in ('graph_id','pair_id'):raise ContractError('R1 score pair key')
     pairs={};correct=permutation_correct=agreement=0
     for row,p,q in zip(rows,original,permuted):
         if type(p) is not int or type(q) is not int or p not in (0,1) or q not in (0,1):
             raise ContractError("R1 binary prediction")
         y=row["expected"];correct+=p==y;permutation_correct+=q==y;agreement+=p==q
-        pairs.setdefault(row["graph_id"],[]).append((y,p,q))
+        pairs.setdefault(row[pair_key],[]).append((y,p,q))
     if any(len(v)!=2 or {x[0] for x in v}!={0,1} for v in pairs.values()):
         raise ContractError("R1 graph pairing")
     return {"cases":len(rows),"graphs":len(pairs),"correct":correct,
