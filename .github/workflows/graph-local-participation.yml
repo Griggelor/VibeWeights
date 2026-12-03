@@ -1,0 +1,57 @@
+name: Fresh graph and WSP local participation controls
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_graph_local_participation.py'
+      - '.github/workflows/graph-local-participation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - name: Acquire pinned WSP material
+        run: |
+          set -euo pipefail
+          mkdir -p upstream/weights/networks
+          for name in LICENSE weights/networks/parity.json weights/networks/parity.npz; do
+            curl --fail --location --retry 3 "https://raw.githubusercontent.com/mbzuai-oryx/LoopedWSP/2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c/$name" -o "upstream/$name"
+          done
+      - run: python scripts/probe_graph_local_participation.py --output graph-participation --wsp-source upstream
+      - name: Require actual mixed evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vibeweights.qwen3_fragments import _hash
+          p=Path('graph-participation')
+          r=json.loads((p/'report.json').read_text())
+          assert r['status']=='COMPLETED'
+          assert r['dataset_sha256']==_hash(json.loads((p/'fixtures.json').read_text()))
+          assert r['contract']=='graph-local-participation-v1'
+          assert r['diagnostics_sha256']==_hash(json.loads((p/'diagnostics.json').read_text()))
+          assert set(r['results'])=={'direct','trained'}
+          assert all(set(x)=={'magnitude-v1','directional-v1'} for x in r['results'].values())
+          assert all(set(y['arms'])=={'recall_off','recall_on'} for x in r['results'].values() for y in x.values())
+          assert r['hypotheses_supported']==all(all(x.values()) for x in r['gates'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graph-local-participation-evidence
+          path: graph-participation/
+          if-no-files-found: error
