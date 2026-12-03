@@ -49,5 +49,22 @@
       ]
     }
   ],
-  "scope": "dev140 preregistered public baseline screen; no results yet"
+  "scope": "dev140 preregistered public baseline screen; no results yet",
+  "initial_dev140_workflow": {
+    "head": "070ebe30b3e4bae3684f16a71d59cefa9c11bc66",
+    "run": 47079897999,
+    "job": 144160781290,
+    "conclusion": "success",
+    "targeted_tests": 3,
+    "actual_baseline_executed": false,
+    "artifact_id": 15705019959,
+    "artifact_zip_sha256": "ef48adfa43c862fd77ff3131235194ea32f194442d66b8881b6fcd4b16745431",
+    "issue": "workflow invoked old protocol probe, not new seven-arm script"
+  },
+  "corrected_head": {
+    "sha": "c9577c759a944e79c6972f04735460bc9299ae3a",
+    "real_run": 47080285690,
+    "cpu_run": 47080285855,
+    "correction": "call actual seven-arm probe and assert complete evidence, dataset pin, prediction hash; no scientific parameters changed"
+  }
 }
