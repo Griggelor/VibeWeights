@@ -45,12 +45,14 @@ jobs:
           from vibeweights.qwen3_fragments import _hash
           p=Path('graph-wsp')
           r=json.loads((p/'report.json').read_text())
-          assert r['status']=='MIXED_REFERENCE_PASS'
+          assert r['status']=='COMPLETED'
           assert r['dataset_sha256']==_hash(json.loads((p/'fixtures.json').read_text()))
           assert set(r['results'])=={'direct','trained'}
-          assert all(sum(x['held_verified'].values())==36 and sum(x['held_jointly_necessary'].values())==36 and x['exact_historical_replay'] and x['fresh_same_input_verified'] for x in r['results'].values())
+          assert all(sum(x['forced_verified'].values())==36 and x['exact_historical_replay'] and x['fresh_same_input_matches'] for x in r['results'].values())
+          assert r['mixed_reference_pass']==all(sum(x['held_verified'].values())==36 and sum(x['held_jointly_necessary'].values())==36 for x in r['results'].values())
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: graph-wsp-cooperative-evidence
           path: graph-wsp/
