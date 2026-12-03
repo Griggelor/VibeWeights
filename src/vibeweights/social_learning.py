@@ -114,7 +114,7 @@ class SocialPopulation:
             raise ContractError('social self credit policy')
         self.self_credit_policy=self_credit_policy
         self.impulse_source_sha256=impulse_source_sha256
-        if head_policy not in ('online-sgd-v1',social_head_replay.POLICY,social_quadratic.POLICY):raise ContractError('social head policy')
+        if head_policy not in ('online-sgd-v1',social_head_replay.POLICY,social_head_replay.STRATIFIED_POLICY,social_quadratic.POLICY):raise ContractError('social head policy')
         self.head_policy=head_policy
         self.head_width=social_quadratic.feature_width(width) if head_policy==social_quadratic.POLICY else width
         self._cooperation=cooperation;self.db=cooperation.db;self.width=width;self.credit_policy=credit_policy
@@ -268,6 +268,8 @@ class SocialPopulation:
         observations=None
         if self.head_policy==social_head_replay.POLICY:
             w,observations=social_head_replay.fit(self.db,session,owner,peer,rev,x,reward)
+        elif self.head_policy==social_head_replay.STRATIFIED_POLICY:
+            w,observations=social_head_replay.fit_stratified(self.db,session,owner,peer,rev,x,reward)
         else:w=w+lr*(reward-score)*x
         if not torch.isfinite(w).all():raise ContractError('social nonfinite update')
         v=w.tolist();sha=_hash([session,owner,peer,rev+1,episode,prior,v])
