@@ -1,0 +1,55 @@
+name: R1 real frozen reachability baselines
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/reachability_protocol.py'
+      - 'src/vibeweights/reachability_baselines.py'
+      - 'tests/test_reachability_baselines_v08.py'
+      - 'scripts/probe_r1_frozen_baselines.py'
+      - '.github/workflows/r1-frozen-baselines.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]" pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_reachability_protocol_v08.py tests/test_reachability_baselines_v08.py
+      - name: Run actual seven-arm frozen baselines
+        run: python scripts/probe_r1_frozen_baselines.py --output r1-baselines
+      - name: Require actual complete baseline evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vibeweights.reachability_baselines import ARMS, DATA_SHA
+          from vibeweights.qwen3_fragments import _hash
+          r = json.loads(Path('r1-baselines/report.json').read_text())
+          p = json.loads(Path('r1-baselines/predictions.json').read_text())
+          assert r['contract'] == 'r1-frozen-baselines-v1' and r['status'] == 'COMPLETED'
+          assert r['protocol']['dataset_sha256'] == DATA_SHA
+          assert set(r['results']) == set(r['aggregate']) == set(p) == set(ARMS)
+          assert r['prediction_sha256'] == _hash(p)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r1-frozen-baseline-evidence
+          path: |
+            r1-baselines/report.json
+            r1-baselines/predictions.json
+            r1-baselines/partial.json
+          if-no-files-found: error
