@@ -46,12 +46,13 @@ def target(parts):
         elif all(v in (0,1) for v in p):out.append(2.*(sum(p)%2)-1.)
         else:out.append(0.)
     return tuple(out)
-def fixtures():
+def fixtures(*,seed=SEED,exclude_structures=(),exclude_parity=()):
     seen={r["structure"] for f in (original_data,cf_data,direct_data,learning_data) for r in f()["rows"]}
     seen.update(s for row in mixed() for s in row["structures"])
     seen.update(r["structure"] for r in reproduced()[0])
     seen.update(s for row in prior_participation()[0] for s in row["structures"])
-    prior=len(seen);rng=random.Random(SEED);rows=[];parity_seen=set();unknown_counter=100
+    seen.update(exclude_structures)
+    prior=len(seen);rng=random.Random(seed);rows=[];parity_seen=set(exclude_parity);unknown_counter=100
     def parity():
         for _ in range(20000):
             bits=tuple(rng.randrange(2) for _ in range(rng.randrange(5,12)))
