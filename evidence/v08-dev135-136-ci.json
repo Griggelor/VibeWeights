@@ -1,0 +1,118 @@
+{
+  "contract": "vibeweights-ci-snapshot-v1",
+  "date": "2026-12-03",
+  "main_code": "a2fbe83736f196ac107089d6c5ddcff9e5226a55",
+  "main_integrated_dev": 134,
+  "previous_main_cpu": {
+    "id": 47049773703,
+    "conclusion": "success"
+  },
+  "status": [
+    {
+      "dev": 134,
+      "head": "a2fbe83736f196ac107089d6c5ddcff9e5226a55",
+      "workflows": [
+        {
+          "id": 47051644764,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 135,
+      "head": "2c057948abbab80940dd365d478a0218dd391628",
+      "workflows": [
+        {
+          "id": 47052207816,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47052207929,
+          "name": "Real architecture Q8 full expert reproduction",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47052207805,
+          "name": "Qwen3 structural fragment A0",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 136,
+      "head": "b41bce91bf1451954f0f89e4c0138a32625d7a23",
+      "workflows": [
+        {
+          "id": 47052224920,
+          "name": "Qwen3 structural fragment A0",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47052225109,
+          "name": "Real architecture Q8 full expert reproduction",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47052224906,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47052224938,
+          "name": "Real mixed native material registry restart",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "dev135": {
+      "initial_head": "44707348fd42237567bf7cd3fe7d18c5c450507f",
+      "targeted_run": 47051558212,
+      "job": 144064488812,
+      "conclusion": "success",
+      "tests_passed": 2,
+      "windows_failure": {
+        "run": 47051557923,
+        "job": 144064488021,
+        "passed": 48,
+        "skipped": 1,
+        "failed": 1,
+        "error": "OSError errno22 truncating live mmap file in tamper test"
+      },
+      "correction": "corrupt independent copy, verify original unchanged, no skip/runtime code change"
+    },
+    "dev136": {
+      "initial_head": "310f6906b911e466752c0b1333a31b1ca1a0a960",
+      "run": 47052083333,
+      "job": 144066258828,
+      "conclusion": "success",
+      "targeted_tests": 1,
+      "registry": "37a567207aaa4f9749065d74dae32ea034e8243aa5dc4c52ecb8b4f4f2fb0f18",
+      "families": 3,
+      "owners": 4,
+      "shared_q8_pool": true,
+      "cold_restore": true,
+      "explicit_prepare": true,
+      "exact_historical_replay": true,
+      "same_native_contributions": true,
+      "new_verifier_calls": 10,
+      "verified": false,
+      "owned_bytes": 1223871460,
+      "original_free_q8_reload": true,
+      "artifact_id": 15693670222,
+      "artifact_zip_sha256": "7b659ee2c4f5442b74498647e3e5042cd49bfcaf51e06123a9c3fa1d770b04af"
+    }
+  },
+  "scope": "Actual exact-head workflow/log evidence with failed/cancelled initial gates preserved; no hardware acceptance."
+}
