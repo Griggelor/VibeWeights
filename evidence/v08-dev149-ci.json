@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-03",
+  "main_integrated_dev": 145,
+  "main_sha": "bec8c9411abd08c9c00cee8c7cb41e1f06383a9b",
+  "main_initial_cpu_failure": {
+    "run": 47188375319,
+    "job": 144546654951,
+    "platform": "windows-latest Python3.13",
+    "test": "tests/test_platform.py::test_local_http",
+    "error": "WinError10053 on denied Origin POST response",
+    "passed": 402,
+    "failed": 1,
+    "other_jobs": "success",
+    "retry_job": 144566056325
+  },
+  "status": [
+    {
+      "dev": 145,
+      "head": "bec8c9411abd08c9c00cee8c7cb41e1f06383a9b",
+      "workflows": [
+        {
+          "id": 47188375319,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 146,
+      "head": "749d3b5272b57920f929a5f5f39a5cdf87d37895",
+      "workflows": [
+        {
+          "id": 47187416361,
+          "name": "Real graph and WSP cooperative reference restart",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47187416411,
+          "name": "VibeWeights CPU CI",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 147,
+      "head": "cb119505e6981d2f7548973e0f8a9692bb4e32bf",
+      "workflows": [
+        {
+          "id": 47187488414,
+          "name": "Graph recurrent native integration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47187488516,
+          "name": "Real graph and WSP cooperative reference restart",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47187488396,
+          "name": "Graph complete weight reproduction and retention",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47187488425,
+          "name": "VibeWeights CPU CI",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 148,
+      "head": "6d276591b6f0d023fbc412d3b3bd27cb65074090",
+      "workflows": [
+        {
+          "id": 47188270362,
+          "name": "Fresh graph and WSP local participation controls",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47188270148,
+          "name": "VibeWeights CPU CI",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 149,
+      "head": "7bb7527276232dcd6fdb83be963c346c72b88d17",
+      "workflows": [
+        {
+          "id": 47194164535,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47194164868,
+          "name": "Graph selective participation and abstention",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": "HTTP fix",
+      "head": "2c6f1a89bddffda497c407a139ec0c82d067d751",
+      "workflows": [
+        {
+          "id": 47194362788,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "dev149": {
+    "head": "7bb7527276232dcd6fdb83be963c346c72b88d17",
+    "run": 47194164868,
+    "job": 144567492876,
+    "conclusion": "success",
+    "prior_excluded": 1896,
+    "new_graphs": 192,
+    "practice": 96,
+    "held": 96,
+    "supported": 72,
+    "unsupported": 24,
+    "columns": [
+      "correct",
+      "exact_members",
+      "calls",
+      "unnecessary",
+      "missing"
+    ],
+    "constant_off": [
+      48,
+      24,
+      96,
+      48,
+      48
+    ],
+    "constant_on": [
+      96,
+      24,
+      192,
+      96,
+      0
+    ],
+    "histogram_magnitude_off": [
+      72,
+      72,
+      72,
+      0,
+      24
+    ],
+    "histogram_magnitude_on": [
+      96,
+      48,
+      144,
+      48,
+      0
+    ],
+    "histogram_directional_off": [
+      96,
+      96,
+      96,
+      0,
+      0
+    ],
+    "histogram_directional_on": [
+      96,
+      48,
+      144,
+      48,
+      0
+    ],
+    "forced": [
+      96,
+      24,
+      192,
+      96,
+      0
+    ],
+    "unsupported_releases": 0,
+    "dataset_sha256": "ef61f03da8eeda7736e4756c389474605f282f426d314530fb37ecf4984c5762",
+    "diagnostics_sha256": "9bb196e2066ed572ab50ca45da607ea461eba7bef5d332898cd51ff86808ac95",
+    "artifact_id": 15768921931,
+    "artifact_zip_sha256": "93b6936725155a2812b82b29f0f1c036d6cbe761b61661d5b247d9f2ee411bc2"
+  },
+  "http_fix": {
+    "head": "2c6f1a89bddffda497c407a139ec0c82d067d751",
+    "pr": 138,
+    "scope": "bounded denied POST body discard; hypothesis, CPU pending"
+  }
+}
