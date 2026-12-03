@@ -1,0 +1,59 @@
+name: Real graph and WSP cooperative reference restart
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/graph_native_core.py'
+      - 'src/vibeweights/native_material_registry.py'
+      - 'src/vibeweights/native_work_budget.py'
+      - 'src/vibeweights/native_buffer_budget.py'
+      - 'scripts/probe_graph_wsp_cooperation.py'
+      - '.github/workflows/graph-wsp-cooperation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - name: Acquire pinned WSP material
+        run: |
+          set -euo pipefail
+          mkdir -p upstream/weights/networks
+          for name in LICENSE weights/networks/parity.json weights/networks/parity.npz; do
+            curl --fail --location --retry 3 "https://raw.githubusercontent.com/mbzuai-oryx/LoopedWSP/2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c/$name" -o "upstream/$name"
+          done
+      - run: python scripts/probe_graph_wsp_cooperation.py --phase save --output graph-wsp --wsp-source upstream
+      - run: python scripts/probe_graph_wsp_cooperation.py --phase restore --output graph-wsp
+      - name: Require actual mixed evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vibeweights.qwen3_fragments import _hash
+          p=Path('graph-wsp')
+          r=json.loads((p/'report.json').read_text())
+          assert r['status']=='COMPLETED'
+          assert r['dataset_sha256']==_hash(json.loads((p/'fixtures.json').read_text()))
+          assert set(r['results'])=={'direct','trained'}
+          assert all(sum(x['forced_verified'].values())==36 and x['exact_historical_replay'] and x['fresh_same_input_matches'] for x in r['results'].values())
+          assert r['mixed_reference_pass']==all(sum(x['held_verified'].values())==36 and sum(x['held_jointly_necessary'].values())==36 for x in r['results'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graph-wsp-cooperative-evidence
+          path: graph-wsp/
+          if-no-files-found: error
