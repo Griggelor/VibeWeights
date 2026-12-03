@@ -99,7 +99,12 @@ def test_q8_descendant_registry(tmp_path):
         restored=Q8FullExpertCore(tmp_path/"mutant",evidence_store=db)
         assert restored.contribute(payload)==expected
         with pytest.raises(ContractError,match="no FP32"):restored.pool.store.load_span(0,1)
-        file=tmp_path/"mutant"/"q8"/"0"/"block.safetensors"
+        # Never overwrite an immutable material file still mapped by a live expert.
+        # Corrupt an independent on-disk copy; also works with Windows mmap locks.
+        import shutil
+        corrupt=tmp_path/"corrupt";shutil.copytree(tmp_path/"mutant",corrupt)
+        file=corrupt/"q8"/"0"/"block.safetensors"
         data=bytearray(file.read_bytes());data[-1]^=1;file.write_bytes(data)
-        with pytest.raises(ContractError,match="file integrity"):Q8FullExpertCore(tmp_path/"mutant",evidence_store=db)
+        with pytest.raises(ContractError,match="file integrity"):Q8FullExpertCore(corrupt,evidence_store=db)
+        assert restored.contribute(payload)==expected
     finally:db.close()
