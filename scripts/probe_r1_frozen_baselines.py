@@ -84,7 +84,7 @@ def main():
             for split in TEST_SPLITS:
                 st=result["statistics"][str(seed)][split]
                 require(st["correct"]*2==st["cases"] and st["both_correct_graphs"]==0 and st["relabel_correct"]*2==st["cases"] and st["relabel_both_correct_graphs"]==0,"counterfactual statistical control invariant")
-    aggregate={name:{split:{key:sum(per[str(seed)][split][key] for seed in SEEDS) for key in per[str(seeds[0])][split]} for split in TEST_SPLITS} for name,per in result.items()}
+    aggregate={name:{split:{key:sum(per[str(seed)][split][key] for seed in seeds) for key in per[str(seeds[0])][split]} for split in TEST_SPLITS} for name,per in result.items()}
     # A descriptive, predeclared screen only. Public data are not final test.
     controls=("statistics","adjacency","embedding","random","shuffled_labels")
     screens={}
@@ -97,7 +97,7 @@ def main():
             per[split]={"minimum_case_correct":36,"minimum_graph_pairs_correct":12,"best_control_correct":best,
                 "best_control_pairs_correct":best_pairs,"passes":a["correct"]>=36 and a["relabel_correct"]>=36
                     and a["both_correct_graphs"]>=12 and a["correct"]>=best+5 and a["both_correct_graphs"]>best_pairs
-                    and all(result[name][str(seed)][split]["correct"]>=10 for seed in SEEDS)}
+                    and all(result[name][str(seed)][split]["correct"]>=10 for seed in seeds)}
         screens[name]={"splits":per,"passes":all(v["passes"] for v in per.values())}
     report={"status":"COMPLETED","protocol":audit_report,"source":store.manifest["source"],
         "contract":contract,"transport":"literal numeric payload values used as Qwen token IDs; no language encoding or solution hints",
