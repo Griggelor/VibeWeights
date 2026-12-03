@@ -138,6 +138,15 @@ class Q8FullExpertCore(BlindFragmentCore):
         spec,sha=social_revisions.historical(social_revisions.history(self.evidence_store.db,p["session"]),json.loads(raw[0]))
         if boundary!=p["after"] or sha!=p["population_sha256"] or spec["cores"].get(p["owner"])!=p["artifact_sha256"]:
             raise ContractError("Q8 descendant historical parent")
+        if "local_experience" in p:
+            from .blind_fragment import validate_experience
+            exp=p["local_experience"];validate_experience(self.evidence_store,exp)
+            if (exp["session"]!=p["session"] or exp["owner"]!=p["owner"] or exp["artifact_sha256"]!=p["artifact_sha256"]
+                or "after" not in exp):raise ContractError("Q8 descendant local experience binding")
+            cutoff,_=experience_boundary(self.evidence_store,p["session"],p["after"]["episode"],scope="Q8 descendant")
+            for row in exp["sources"]:
+                pos,_=experience_boundary(self.evidence_store,p["session"],row["episode"],scope="Q8 local experience")
+                if pos>cutoff:raise ContractError("Q8 descendant future experience")
         expected={"embedding/weight":False,"adapter/w":False,"adapter/b":False}
         for i,b in enumerate(self.pool.store.manifest["blocks"]):
             if b is not None:
@@ -156,19 +165,38 @@ class Q8FullExpertCore(BlindFragmentCore):
                 or (not rate and (r["changed"] or r["relative_delta"] or r["quantization_error"]))):
                 raise ContractError("Q8 descendant metrics")
 
-def choose_q8_parent(pop,session,*,seed):
+def eligible_q8_parents(pop,session):
+    """Read-only material eligibility; no task labels or utility ranking."""
     if (not isinstance(pop,SocialPopulation) or pop.experimental_policy!="blind-fragment-v1" or pop.db.in_transaction
-        or type(seed) is not int or not 0<=seed<2**63):raise ContractError("Q8 descendant population")
+        ):raise ContractError("Q8 descendant population")
     state=_source(pop,session);archived=set((state["residency"] or {}).get("archived",[]))
     eligible=sorted(k for k,c in pop.cores.items() if isinstance(c,BlindFragmentCore)
         and isinstance(c.pool,Q8NativePool) and c.pool.store.device.type=="cpu" and k not in archived)
-    return random.Random(seed).choice(eligible) if eligible and len(pop.cores)<32 else None
+    return eligible if len(pop.cores)<32 else []
 
-def stage_q8_expert(pop,session,output,*,id,seed,rate=RATE):
+def choose_q8_parent(pop,session,*,seed):
+    if type(seed) is not int or not 0<=seed<2**63:raise ContractError("Q8 descendant seed")
+    eligible=eligible_q8_parents(pop,session)
+    return random.Random(seed).choice(eligible) if eligible else None
+
+def stage_q8_expert(pop,session,output,*,id,seed,rate=RATE,parent_id=None,experience=None):
     identifier(id)
     if type(rate) not in (int,float) or rate not in (0.,RATE) or id in pop.cores:raise ContractError("Q8 descendant candidate")
-    owner=choose_q8_parent(pop,session,seed=seed)
-    if owner is None:return None
+    if type(seed) is not int or not 0<=seed<2**63:raise ContractError("Q8 descendant seed")
+    if parent_id is None:
+        if experience is not None:raise ContractError("Q8 local parent binding")
+        owner=choose_q8_parent(pop,session,seed=seed)
+        if owner is None:return None
+    else:
+        from .blind_fragment import validate_experience,observe
+        owner=identifier(parent_id)
+        if owner not in eligible_q8_parents(pop,session) or type(experience) is not dict:
+            raise ContractError("Q8 local parent eligibility")
+        validate_experience(pop._cooperation,experience)
+        if (experience["session"]!=session or experience["owner"]!=owner
+            or experience["artifact_sha256"]!=pop.identities[owner] or "after" not in experience
+            or observe(pop._cooperation,session,owner,pop.identities[owner],after_episode=experience["after"]["episode"])!=experience):
+            raise ContractError("Q8 local parent binding")
     state=_source(pop,session);parent=pop.cores[owner];parent.assert_live()
     _,boundary=experience_boundary(pop._cooperation,session,state["episode_tail"][0],scope="Q8 descendant")
     store=parent.pool.store;plan=_plan(store,parent.m["plan"]);indices=[i for a,b in plan for i in range(a,b)]
@@ -214,6 +242,7 @@ def stage_q8_expert(pop,session,output,*,id,seed,rate=RATE):
                              separator=parent.pool.separator,materials={int(i):(stage/"q8"/i,sha) for i,sha in pins.items()})
         proof={"session":session,"owner":owner,"artifact_sha256":parent.artifact_sha256,
                "parent_manifest":parent.m,"population_sha256":state["population_sha256"],"after":boundary}
+        if experience is not None:proof["local_experience"]=experience
         m={"contract":CONTRACT,"id":id,"source":native_source(private,plan,parent.feature_mode),
            "plan":plan,"output_width":parent.output_width,"seed":seed,"rate":rate,"zero_scale":zero_scale,
            "creation":"FULL_Q8_MUTATION" if rate else "FULL_Q8_CLONE","parents":[proof],"pins":pins,
