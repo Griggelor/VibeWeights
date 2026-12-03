@@ -230,14 +230,35 @@ class LoopedParityCore:
                 "weights_sha256":self.provenance["weights_sha256"]}
 
     @torch.inference_mode()
-    def _forward_torch(self,tokens,R):
-        n=len(tokens);d=self._dense;s=self._sparse
+    def forward_embeddings(self,embeddings,*,loops=None,cache_budget_bytes=None):
+        """Experimental CPU activation ingress; no token decoding or lookup.
+
+        BOS and positional embeddings remain original. All subsequent rows
+        are supplied FP64 activations; same pinned recurrent network.
+        Standalone diagnostic, not native population admission.
+        """
+        if (self.backend!="torch" or self.device.type!="cpu" or not isinstance(embeddings,torch.Tensor)
+            or embeddings.device!=self.device or embeddings.dtype!=torch.float64 or embeddings.ndim!=2
+            or not 1<=len(embeddings)<=MAX_BITS or embeddings.shape[1]!=6
+            or not torch.isfinite(embeddings).all() or bool((embeddings.abs()>1e6).any())):
+            raise ContractError("looped WSP activation input")
+        n=len(embeddings)+1;R=n-1 if loops is None else loops
+        require_bytes("LoopedWSP K/V cache",self.cache_payload_bytes(n,R),cache_budget_bytes)
+        self.assert_live()
+        return self._forward_torch(None,R,embeddings=embeddings)
+
+    @torch.inference_mode()
+    def _forward_torch(self,tokens,R,*,embeddings=None):
+        n=len(tokens) if embeddings is None else len(embeddings)+1;d=self._dense;s=self._sparse
         keys=torch.empty((R,n,2),dtype=torch.float64,device=self.device)
         values=torch.empty_like(keys)
         if sum(v.numel()*v.element_size() for v in (keys,values))!=self.cache_payload_bytes(n,R):
             raise ContractError("looped WSP cache accounting")
-        for pos,t in enumerate(tokens):
-            h=d["emb.tok"][t:t+1]+d["emb.pos"][pos:pos+1]
+        for pos in range(n):
+            if embeddings is None:
+                t=tokens[pos];h=d["emb.tok"][t:t+1]+d["emb.pos"][pos:pos+1]
+            else:
+                h=(d["emb.tok"][2:3] if pos==0 else embeddings[pos-1:pos])+d["emb.pos"][pos:pos+1]
             for r in range(R):
                 q=s["L0.Wq"].multiply(h);keys[r,pos]=s["L0.Wk"].multiply(h)[0]
                 values[r,pos]=s["L0.Wv"].multiply(h)[0]

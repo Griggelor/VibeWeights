@@ -144,8 +144,8 @@ class ReachabilityWeights:
             raise ContractError("reachability live identity")
 
     @torch.inference_mode()
-    def forward(self,x,*,steps=STEPS):
-        if (type(steps) is not int or not 1<=steps<=STEPS or not isinstance(x,torch.Tensor)
+    def forward(self,x,*,steps=STEPS,return_state=False):
+        if (type(return_state) is not bool or type(steps) is not int or not 1<=steps<=STEPS or not isinstance(x,torch.Tensor)
             or x.device.type!="cpu" or x.dtype!=torch.float32 or x.ndim!=2
             or not 1<=len(x)<=MAX_BATCH or x.shape[1]!=180 or not ((x==0)|(x==1)).all()):
             raise ContractError("reachability neural input")
@@ -159,6 +159,9 @@ class ReachabilityWeights:
             msg=F.relu(affine("message",torch.cat((a,r),dim=1)))
             counts=F.relu(affine("sum",torch.cat((msg,r),dim=1)))
             r=affine("clip",counts)*mask
+        if return_state:
+            if not torch.isfinite(r).all():raise ContractError("graph nonfinite latent state")
+            return r
         score=affine("read",F.relu(affine("query",torch.cat((r,q),dim=1)))).squeeze(1)
         if not torch.isfinite(score).all():raise ContractError("reachability nonfinite output")
         return score
