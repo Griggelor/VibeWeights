@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-03",
+  "main_integrated_dev": 139,
+  "main_sha": "5557f9ff203b7204d9230c8935e23ae076cb7ca1",
+  "merges": [
+    {
+      "dev": 137,
+      "sha": "4d90ab638fb1e1f7f788144e7bb433ad1e06f6a9",
+      "exact_head_gates": 2
+    },
+    {
+      "dev": 138,
+      "sha": "93e33cdc16de357a2e8b67cd4ce57c0f61615d75",
+      "exact_head_gates": 6
+    },
+    {
+      "dev": 139,
+      "sha": "5557f9ff203b7204d9230c8935e23ae076cb7ca1",
+      "exact_head_gates": 2
+    }
+  ],
+  "status": [
+    {
+      "head": "5557f9ff203b7204d9230c8935e23ae076cb7ca1",
+      "workflows": [
+        {
+          "id": 47079481032,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "head": "070ebe30b3e4bae3684f16a71d59cefa9c11bc66",
+      "workflows": [
+        {
+          "id": 47079897872,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47079897999,
+          "name": "R1 real frozen reachability baselines",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "scope": "dev140 preregistered public baseline screen; no results yet"
+}
