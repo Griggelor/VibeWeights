@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-03",
+  "main_integrated_dev": 144,
+  "main_sha": "06f08b7d5e1ffe381587a66e3cdb07a8b060de12",
+  "status": [
+    {
+      "dev": 144,
+      "head": "06f08b7d5e1ffe381587a66e3cdb07a8b060de12",
+      "workflows": [
+        {
+          "id": 47185184609,
+          "name": "VibeWeights CPU CI",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 145,
+      "head": "e100ba729ba807829182fe5630ce1690252f52b8",
+      "workflows": [
+        {
+          "id": 47185760106,
+          "name": "Graph recurrent native integration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759686,
+          "name": "Real Qwen3 historical conflict negotiation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759702,
+          "name": "Olmicro native social ABI admission",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759803,
+          "name": "LoopedWSP social ABI admission",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759752,
+          "name": "Real Qwen3 bounded empty workspace exploration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759858,
+          "name": "Real Qwen3 verified shadow pair cooperation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759980,
+          "name": "Real Qwen3 causal peer credit and experience order",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759982,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47185759658,
+          "name": "Real cooperative Q8 functional retention",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759766,
+          "name": "Real Qwen3 directional self credit",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47185759968,
+          "name": "Real Qwen3 shot-rooted coalition recall",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185760086,
+          "name": "Qwen3 structural fragment A0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759820,
+          "name": "Real Qwen3 local nonlinear social heads",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759808,
+          "name": "Real Qwen3 same-proof consolidation calibration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759743,
+          "name": "Real Qwen3 experiential coalition consolidation",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47185759706,
+          "name": "Real Qwen3 exact composite negotiation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185760268,
+          "name": "Real Qwen3 additive social population growth",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759966,
+          "name": "Real fragment isolated activation credit",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47185760126,
+          "name": "Real Qwen3 local shadow practice growth",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47185760207,
+          "name": "Real Qwen3 shared native blocks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759900,
+          "name": "Real mixed native material registry restart",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759950,
+          "name": "Experiential social-head reference",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185760346,
+          "name": "Real mixed native device and weight budget",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759902,
+          "name": "Real Qwen3 local proposal coordination",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185760552,
+          "name": "Real Qwen3 experiential peer deference",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47185760159,
+          "name": "Real Qwen3 fragment social reference",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47185760626,
+          "name": "Full sequential target-device suite (CPU reference)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759815,
+          "name": "Real Qwen3 bounded cold exposure",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47185759903,
+          "name": "Real Qwen3 segment-aware consolidation",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47185759975,
+          "name": "Actual dev131 Q8 journal compatibility",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 146,
+      "head": "749d3b5272b57920f929a5f5f39a5cdf87d37895",
+      "workflows": [
+        {
+          "id": 47187416411,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47187416361,
+          "name": "Real graph and WSP cooperative reference restart",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 147,
+      "head": "cb119505e6981d2f7548973e0f8a9692bb4e32bf",
+      "workflows": [
+        {
+          "id": 47187488396,
+          "name": "Graph complete weight reproduction and retention",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47187488516,
+          "name": "Real graph and WSP cooperative reference restart",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47187488425,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47187488414,
+          "name": "Graph recurrent native integration",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "dev145": {
+    "head": "e100ba729ba807829182fe5630ce1690252f52b8",
+    "targeted_run": 47185760106,
+    "job": 144537129458,
+    "targeted_tests": 5,
+    "conclusion": "success"
+  },
+  "dev146": {
+    "initial_head": "cfa59fe92900509c0faec2a47ee05cf190418629",
+    "initial_run": 47186126614,
+    "job": 144538454860,
+    "conclusion": "failure",
+    "error": "mixed verified release at natural held episode after forced DIRECT genesis/practice",
+    "complete_metrics": false,
+    "corrected_head": "749d3b5272b57920f929a5f5f39a5cdf87d37895",
+    "correction": "complete natural and forced counterpart evidence; gate unchanged",
+    "actual_result": null
+  },
+  "dev147": {
+    "initial_head": "84ee297838d74496bb270e1c66d464cf245d9d97",
+    "head": "cb119505e6981d2f7548973e0f8a9692bb4e32bf",
+    "actual_result": null,
+    "planned_cases": 144,
+    "planned_pairs": 72,
+    "mutation_rate": 0.05,
+    "seeds": [
+      147001,
+      147002,
+      147003
+    ],
+    "architectures": [
+      "DIRECT",
+      "TRAINED"
+    ]
+  }
+}
