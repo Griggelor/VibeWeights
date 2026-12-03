@@ -1,0 +1,349 @@
+{
+  "date": "2026-12-03",
+  "main_integrated_dev": 152,
+  "main_sha": "7d0da1adca461515d36954d2c6a9c607522e13a5",
+  "merged_prs": [
+    139,
+    140,
+    141
+  ],
+  "exact_head_gates": 39,
+  "status": [
+    {
+      "dev": 152,
+      "head": "7d0da1adca461515d36954d2c6a9c607522e13a5",
+      "workflows": [
+        {
+          "id": 47207321869,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 153,
+      "head": "f13d607427fe6b59741ca71b67ebb61a2edd9122",
+      "workflows": [
+        {
+          "id": 47207589333,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47207589370,
+          "name": "Graph selective participation and abstention",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47207589542,
+          "name": "Graph rare needed peer and exposure order stress",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 154,
+      "head": "7625a299d91ee10bc6932004baead57dbb08995c",
+      "workflows": [
+        {
+          "id": 47208076405,
+          "name": "Graph two-cycle local evolution and retention",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47208076262,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 155,
+      "head": "c2b7dbc7477ff5014107a29aec3e46e0974c37f9",
+      "workflows": [
+        {
+          "id": 47208622009,
+          "name": "Graph stratified local reward replay",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208621163,
+          "name": "Real Qwen3 local proposal coordination",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620633,
+          "name": "Real Qwen3 exact composite negotiation",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620814,
+          "name": "Real Qwen3 fragment social reference",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208621115,
+          "name": "Real Qwen3 historical conflict negotiation",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620818,
+          "name": "Real cooperative Q8 functional retention",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208621009,
+          "name": "Real Qwen3 directional self credit",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620755,
+          "name": "Qwen3 structural fragment A0",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620967,
+          "name": "Real Qwen3 local head experience replay",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620607,
+          "name": "Real Qwen3 local shadow practice growth",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620816,
+          "name": "Real Qwen3 segment-aware consolidation",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620858,
+          "name": "Real Qwen3 shot-rooted coalition recall",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620908,
+          "name": "Real fragment isolated activation credit",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208621085,
+          "name": "Real Qwen3 verified shadow pair cooperation",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620852,
+          "name": "Real Qwen3 bounded empty workspace exploration",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620773,
+          "name": "VibeWeights CPU CI",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620906,
+          "name": "Real Qwen3 shared native blocks",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620830,
+          "name": "LoopedWSP social ABI admission",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208621719,
+          "name": "Real Qwen3 experiential coalition consolidation",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620587,
+          "name": "Real Qwen3 same-proof consolidation calibration",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620806,
+          "name": "Actual dev131 Q8 journal compatibility",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620574,
+          "name": "Real Qwen3 bounded cold exposure",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47208620681,
+          "name": "Real Qwen3 causal peer credit and experience order",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47208620532,
+          "name": "Real Qwen3 additive social population growth",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47208620726,
+          "name": "Real Qwen3 local nonlinear social heads",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47208620601,
+          "name": "Graph recurrent native integration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47208620623,
+          "name": "Olmicro native social ABI admission",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47208621024,
+          "name": "Graph verified redundant invitation feedback",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47208620682,
+          "name": "Real Qwen3 experiential peer deference",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47208620604,
+          "name": "Experiential social-head reference",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "dev153": {
+    "head": "f13d607427fe6b59741ca71b67ebb61a2edd9122",
+    "run": 47207589542,
+    "job": 144615943390,
+    "conclusion": "success",
+    "scientific_full_selectivity": false,
+    "prior_excluded": 2424,
+    "new_graphs": 264,
+    "practice_counts": {
+      "both": 6,
+      "graph": 78,
+      "parity": 6,
+      "neither": 6
+    },
+    "held": 96,
+    "histories": 12,
+    "arms": 36,
+    "columns": [
+      "correct",
+      "exact_members",
+      "calls",
+      "unnecessary",
+      "missing"
+    ],
+    "recall_on": {
+      "interleaved_legacy_magnitude": [
+        72,
+        48,
+        96,
+        24,
+        24
+      ],
+      "interleaved_legacy_directional": [
+        96,
+        24,
+        192,
+        96,
+        0
+      ],
+      "rare_first_legacy_both": [
+        96,
+        24,
+        192,
+        96,
+        0
+      ],
+      "neutral_cost_interleaved_magnitude": [
+        48,
+        48,
+        48,
+        0,
+        48
+      ],
+      "neutral_cost_other": [
+        48,
+        24,
+        96,
+        48,
+        48
+      ]
+    },
+    "forced": [
+      96,
+      24,
+      192,
+      96,
+      0
+    ],
+    "unsupported_releases": 0,
+    "dataset_sha256": "347a66c74dc24ee4aeca7b02f4e206aa6b8582d4c62650150d8cc85142d0ca82",
+    "diagnostics_sha256": "858004025d018c2c34653edb7732aa6378b94368d8dbbafd2a492f48bb78a7e9",
+    "artifact_id": 15774891978,
+    "artifact_zip_sha256": "82fc9aad080cbe8cea1118dafd1600c2edc4dfac6e1f5e703176b0f0add0376a"
+  },
+  "dev154": {
+    "head": "7625a299d91ee10bc6932004baead57dbb08995c",
+    "run": 47208076405,
+    "job": 144617714009,
+    "actual_result": null,
+    "planned_new_graphs": 162,
+    "planned_birth_cycles": 2,
+    "planned_histories": 8,
+    "planned_final": 24,
+    "scope": "explicit local chosen full material births and independent selection"
+  },
+  "dev155": {
+    "head": "c2b7dbc7477ff5014107a29aec3e46e0974c37f9",
+    "run": 47208622009,
+    "actual_result": null,
+    "scan": 512,
+    "per_sign": 16,
+    "ridge": 0.05,
+    "planned_histories": 12,
+    "planned_new_graphs": 264,
+    "scope": "opt-in local reward sign replay; no general retention claim"
+  }
+}

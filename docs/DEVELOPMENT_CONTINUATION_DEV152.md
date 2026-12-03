@@ -48,3 +48,8 @@ Latest exact-head gates:
 - dev152: 5/6 success; remaining 47204306580 VibeWeights CPU CI in_progress
 
 Next: verify exact-head dev150–152 and docs-only main gates; merge sequentially with expected heads and docs-only base differences. Continue rare weak-needed partner stress, actual multi-generation full-weight lifecycle/retention, and functional Qwen/Olmicro semantic bridge. Existing source and hardware blockers remain. No automatic policy switch or production claim.
+
+
+## Final integration
+
+All39 exact-head gates dev150/151/152 SUCCESS (29+4+6), prior docs main d4ccf5056eda386bf21fe815696e58c282c14705 CPU SUCCESS. Exact base comparisons contained only README/docs/evidence files. PR139 merged74aec7cb1d40cf3fb1a5351e0126dcd68b83e57d, PR140 merged1bf3d0f33d2ddf50f552b583762642f13e1893c9, PR141 merged7d0da1adca461515d36954d2c6a9c607522e13a5. Combined main CPU47207321869 separately gated. See latest dev155 continuation.

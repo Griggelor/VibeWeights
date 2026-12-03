@@ -665,5 +665,37 @@
     "head": "bbcb22efd359a320959bcacc8bc4c9fd8789b61f",
     "latest_pointer_commit": "bf2da3b72416adb9d0f4d1b5479a202f0117ba6c",
     "historical_files_restored": 17
+  },
+  "final_integration": {
+    "main": "7d0da1adca461515d36954d2c6a9c607522e13a5",
+    "dev": 152,
+    "prior_docs_main": "d4ccf5056eda386bf21fe815696e58c282c14705",
+    "prior_main_cpu": "success",
+    "exact_head_gates": 39,
+    "merged": [
+      {
+        "pr": 139,
+        "sha": "74aec7cb1d40cf3fb1a5351e0126dcd68b83e57d",
+        "gates": 29
+      },
+      {
+        "pr": 140,
+        "sha": "1bf3d0f33d2ddf50f552b583762642f13e1893c9",
+        "gates": 4
+      },
+      {
+        "pr": 141,
+        "sha": "7d0da1adca461515d36954d2c6a9c607522e13a5",
+        "gates": 6
+      }
+    ],
+    "combined_main": [
+      {
+        "id": 47207321869,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
   }
 }
