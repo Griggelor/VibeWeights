@@ -36,6 +36,10 @@ class GraphNativeCore:
             self._cls=ReachabilityWeights;self._required=DIRECT_BYTES;self._shapes=DIRECT_SHAPES
         elif self.kind=="trained-recurrent-local-gates-v1" and m["recipe"]["mode"]=="trained":
             self._cls=LearnedReachability;self._required=TRAINED_BYTES;self._shapes=TRAINED_SHAPES
+        elif self.kind=="graph-full-reproduction-v1":
+            from .graph_full_reproduction import GraphDescendantKernel,architecture
+            self._cls=GraphDescendantKernel;self._shapes,self._required=architecture(m["architecture"])
+            if m["count"]!=count:raise ContractError("graph descendant port binding")
         else:raise ContractError("graph native supported material only")
         self.artifact_sha256=self._identity()
     def _manifest(self):
@@ -64,6 +68,9 @@ class GraphNativeCore:
         from .coalition import Cooperation
         identifier(session)
         if not isinstance(cooperation,Cooperation) or count!=self.output_width:raise ContractError("graph native admission")
+        if self.kind=="graph-full-reproduction-v1":
+            from .graph_full_reproduction import verify_parent_boundary
+            verify_parent_boundary(cooperation,session,self._manifest())
         self.assert_live()
     def _parts(self,payload):
         from .fragment_multiport import unpack_ports
@@ -101,6 +108,11 @@ class GraphNativeCore:
         require_bytes(WORKSPACE,self._workspace(len(indices)),None)
         scores=self._kernel.forward(torch.stack([encode_input(parts[i]) for i in indices]))
         for i,v in zip(indices,scores.tolist()):
-            if v not in (0.,1.):raise ContractError("graph native binary result")
-            out[i]=2.*v-1.
+            if self.kind=="graph-full-reproduction-v1":
+                # Same fixed decision threshold as the original standalone
+                # reference; mutated scores need not be exactly binary.
+                out[i]=1. if v>.5 else -1.
+            else:
+                if v not in (0.,1.):raise ContractError("graph native binary result")
+                out[i]=2.*v-1.
         return tuple(out)
