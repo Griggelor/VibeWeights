@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-03",
+  "main_integrated_dev": 142,
+  "main_sha": "fe200c5471f1bb23565a9bea05061531f0499eae",
+  "merges": [
+    {
+      "dev": 140,
+      "sha": "3fdbb3ef1c089de7bc21f80eea973b102b6046b6",
+      "gates": 2
+    },
+    {
+      "dev": 141,
+      "sha": "c3695e5eb9f5a3d6f242e4012f0be887c8d7b79d",
+      "gates": 2
+    },
+    {
+      "dev": 142,
+      "sha": "fe200c5471f1bb23565a9bea05061531f0499eae",
+      "gates": 4
+    }
+  ],
+  "status": [
+    {
+      "dev": 142,
+      "head": "fe200c5471f1bb23565a9bea05061531f0499eae",
+      "workflows": [
+        {
+          "id": 47174630080,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 143,
+      "head": "8c6b7daa871010211cea0b45bb88c891aa5c7509",
+      "workflows": [
+        {
+          "id": 47175190796,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47175190981,
+          "name": "DIRECT recurrent reachability weight construction",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 144,
+      "head": "c5afa73a2bda2bdb52e0ef353b510585bae739e7",
+      "workflows": [
+        {
+          "id": 47175909487,
+          "name": "TRAINED local rule recurrent reachability",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47175909480,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "dev142": {
+    "run": 47087608879,
+    "job": 144187767120,
+    "scientific_screen": "negative both precision arms all3 splits",
+    "correct_of_48": {
+      "statistics": [
+        24,
+        24,
+        24
+      ],
+      "adjacency": [
+        23,
+        24,
+        18
+      ],
+      "embedding": [
+        24,
+        24,
+        24
+      ],
+      "random": [
+        24,
+        24,
+        23
+      ],
+      "pretrained": [
+        24,
+        25,
+        24
+      ],
+      "pretrained_q8": [
+        23,
+        25,
+        24
+      ],
+      "shuffled_labels": [
+        23,
+        24,
+        25
+      ]
+    },
+    "prediction_sha256": "573dd0f42abc846d93f59758e27ef1c3794a398e1c457cccff3398ac55a57f61",
+    "artifact_id": 15709673716,
+    "artifact_zip_sha256": "43e05aefefe2740b6a3134a9361ba7d46ee3446edefff23ccea75259d2f35145"
+  },
+  "dev143": {
+    "head": "8c6b7daa871010211cea0b45bb88c891aa5c7509",
+    "run": 47175190981,
+    "job": 144498990545,
+    "scientific_result": "DIRECT_REFERENCE_PASS",
+    "cases": 432,
+    "pairs": 216,
+    "prior_excluded": 648,
+    "correct": 432,
+    "relabel_correct": 432,
+    "random_correct": 214,
+    "zero_correct": 216,
+    "one_step_correct": 216,
+    "parameters": 26989,
+    "weight_bytes": 107956,
+    "MAC_per_case": 291756,
+    "training_examples": 0,
+    "dataset_sha256": "15b2e67de5b599b2acca897e74b51f532812cdfd838311608c59be0990931085",
+    "prediction_sha256": "f09e7c0b22269a307dd3f46ec767775f5e85fa3a46e5da140a594033ac9899f1",
+    "weight_sha256": "83e7fbcf190fce972166ffc7db5abb0dd1130b5b76ec304b61a84eb87cefb905",
+    "artifact_id": 15761250237,
+    "artifact_zip_sha256": "f7c292fb603a3f70b246d0af85d0a15435baaf53d24b519149c8ada0ad5e666b"
+  },
+  "dev144": {
+    "head": "c5afa73a2bda2bdb52e0ef353b510585bae739e7",
+    "run": 47175909487,
+    "job": 144501564234,
+    "scientific_result": "all five learned_reference gates true",
+    "cases": 432,
+    "pairs": 216,
+    "prior_excluded": 1080,
+    "fit_seeds": [
+      144001,
+      144002,
+      144003
+    ],
+    "correct_per_seed": [
+      432,
+      432,
+      432
+    ],
+    "relabel_correct_per_seed": [
+      432,
+      432,
+      432
+    ],
+    "initial_and_wrong_label_each_correct": 216,
+    "teacher_examples": 17,
+    "graph_training_examples": 0,
+    "trained_shared_coefficients": 5,
+    "dense_parameters": 24805,
+    "weight_bytes": 99220,
+    "MAC_per_case": 267996,
+    "separate_process_teacher_free": true,
+    "dataset_sha256": "de87c826a12162f4ca6416e7de2609b66403421ce6e54a0c77cb84cfb2eb72ce",
+    "prediction_sha256": "d6f3eb7969914c5310690b65cca3ad7ae8faf6e3d553d1e5a58fd522c536d9b5",
+    "artifact_id": 15760431274,
+    "artifact_zip_sha256": "550e3b9fa187c04e9dfe100f57ff994c838b326ff025f15212e8bd1da2cd056d"
+  },
+  "latest_integration": {
+    "main": "06f08b7d5e1ffe381587a66e3cdb07a8b060de12",
+    "dev": 144,
+    "all_exact_head_gates": "success",
+    "merges": [
+      "4b85fb3d5af494818cc8ba26fc58e3fcc114a08c",
+      "06f08b7d5e1ffe381587a66e3cdb07a8b060de12"
+    ],
+    "combined_dev142_cpu": {
+      "id": 47174630080,
+      "conclusion": "success"
+    },
+    "main_cpu": [
+      {
+        "id": 47185184609,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
+}

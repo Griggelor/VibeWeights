@@ -3,7 +3,7 @@
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)
-![Research stage](https://img.shields.io/badge/research-dev139-blue)
+![Research stage](https://img.shields.io/badge/research-dev144-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue)
 
 **Local-first AI research · Decentralized neural experts · Weight-space programming · Continual learning**
@@ -17,6 +17,10 @@ The long-term ambition is a system that becomes more capable through use, with l
 [Architecture](#architecture) · [Memory](#memory-and-context) · [Expert Factory](#expert-factory-and-vibeweighting) · [Bootstrap and assimilation](#bootstrap-and-assimilation) · [Evolution](#continual-learning-and-evolution) · [Research](#research-foundations) · [Status](#current-research-status) · [Quick start](#quick-start) · [Roadmap](#roadmap)
 
 ## Current research status
+
+**Latest pointer (03.12.2026): dev144 integrated; dev145–146 candidates.** DIRECT and TRAINED positive bounded graph references merged PR131/132, all four exact-head gates passed. dev145 managed graph population integration targeted 5 tests PASS, broad regressions pending. dev146 real graph+WSP complementarity and cold registry restart implemented; actual result pending. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV146.md). No autonomous discovery, latent semantic transfer, production or target hardware acceptance.
+
+**Latest pointer (03.12.2026): dev142 integrated; dev143–144 real experiments successful, CPU gates pending.** dev140 and dev142 frozen numeric-Qwen FP32/Q8 screens remain negative. dev143 DIRECT recurrent operator exact on432 fresh graphs and432 relabeled; dev144 learned five local rule coefficients from17 supplied examples, all three seeds exact on432 other fresh graphs and relabels, teacher-free separate process. This is bounded algorithmic competence under supplied topology, not autonomous discovery or production admission. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV144.md).
 
 **Latest pointer (03.12.2026): dev139 integrated; dev140–141 candidates.** Combined dev139 CPU47079481032 SUCCESS. dev140 complete seven-arm baseline run47086425204 SUCCESS, scientific screen negative FP32/Q8 all three splits. Local stats39/42/36 vs pretrained20/21/27 of48. dev141 degree-matched counterfactual protocol47086702380 SUCCESS,216 pairs/432 distinct graphs,432 oracle agreements, local-stat controls exactly50%. Both candidate CPU gates still pending at snapshot. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV141.md). Hardware, automatic application cycle and learned competence remain open.
 
