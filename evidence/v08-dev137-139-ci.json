@@ -1,0 +1,178 @@
+{
+  "contract": "vibeweights-ci-snapshot-v1",
+  "date": "2026-12-03",
+  "main_code": "59532f7f73cbaf3316183b94194353d702f75828",
+  "main_integrated_dev": 136,
+  "previous_main_cpu": {
+    "id": 47051644764,
+    "conclusion": "success"
+  },
+  "status": [
+    {
+      "dev": 136,
+      "head": "59532f7f73cbaf3316183b94194353d702f75828",
+      "workflows": [
+        {
+          "id": 47058580024,
+          "name": "VibeWeights CPU CI",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 137,
+      "head": "e5b2e10878a89fe33236f2b3f8c5c609e78e689b",
+      "workflows": [
+        {
+          "id": 47058945768,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47058945990,
+          "name": "Real pretrained Q8 full expert reproduction",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 138,
+      "head": "18705c08fbc71e7dc42aef39332860a8f78c007f",
+      "workflows": [
+        {
+          "id": 47059146956,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47059146581,
+          "name": "Real architecture Q8 full expert reproduction",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47059146853,
+          "name": "Q8 local evolutionary generation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47059146957,
+          "name": "Real mixed native material registry restart",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47059146803,
+          "name": "Real pretrained Q8 full expert reproduction",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47059146755,
+          "name": "Qwen3 structural fragment A0",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 139,
+      "head": "f60c0293c66b24dd033c731754a1289b177cb96b",
+      "workflows": [
+        {
+          "id": 47059640932,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47059640548,
+          "name": "R1 formal reachability protocol",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "observed": {
+    "dev137": {
+      "run": 47058945990,
+      "job": 144089273629,
+      "conclusion": "success",
+      "blocks": [
+        0,
+        8
+      ],
+      "logical_tensors": 25,
+      "logical_elements": 187062787,
+      "changed_elements": 187017104,
+      "max_requantization_error": 0.006283310445852489,
+      "min_realized_delta": 0.049999996238346604,
+      "max_realized_delta": 0.050393756298529234,
+      "clone_exact": true,
+      "parent_unchanged": true,
+      "independent_exact_reload": true,
+      "changed_features": 8,
+      "changed_contributions": 2,
+      "managed_weight_bytes": 1311690776,
+      "lifetime_peak_rss_bytes": 3176751104,
+      "verified": false,
+      "clone_manifest": "7c0f5a957d4d540b4754494c6e658c2777446fcf641b438bc3271b9398397a30",
+      "mutant_manifest": "30adfec16522e42b0cac563d55bcacd67d77bc8f4460f5118dd3ba49b75393ee",
+      "artifact_id": 15696656153,
+      "artifact_zip_sha256": "51f8aaec43e51ff3ef7c88cd8b50ec5f6fddb82033543e0e037196db51448c93"
+    },
+    "dev138": {
+      "local_run": 47059146853,
+      "job": 144089937615,
+      "tests_passed": 1,
+      "conclusion": "success",
+      "pretrained_regression": 47059146803,
+      "pretrained_job": 144089937468,
+      "exact_manifest_and_metrics": true,
+      "artifact_id": 15696836023,
+      "artifact_zip_sha256": "05b3d1df7175a5ec1cc63bf05c233ea2e711c70c597e3cf8b4a5446cc0eed72c"
+    },
+    "dev139": {
+      "protocol_run": 47059640548,
+      "job": 144091613026,
+      "job_conclusion": "success",
+      "tests_passed": 2,
+      "status": "PROTOCOL_PASS",
+      "graphs": 216,
+      "cases": 432,
+      "structural_signatures": 216,
+      "oracle_agreement": 432,
+      "practice_cases": 144,
+      "other_split_cases": 48,
+      "trivial_controls_accuracy": 0.5,
+      "dataset_sha256": "799009fecceb4e2643a217e76dcfab4c885718e1415924f02a5960dd32f75580",
+      "artifact_id": 15697396080,
+      "artifact_zip_sha256": "5c767bb714266a121314ae1a5d79071e4ef972ba11875ce491030d4ffb85c1c4"
+    }
+  },
+  "scope": "Actual exact-head workflow/log evidence; R1 public fixture protocol only; no hardware or semantic acceptance.",
+  "latest_integration": {
+    "main": "5557f9ff203b7204d9230c8935e23ae076cb7ca1",
+    "dev": 139,
+    "all_exact_head_gates": "success",
+    "merge_shas": [
+      "4d90ab638fb1e1f7f788144e7bb433ad1e06f6a9",
+      "93e33cdc16de357a2e8b67cd4ce57c0f61615d75",
+      "5557f9ff203b7204d9230c8935e23ae076cb7ca1"
+    ],
+    "main_cpu": [
+      {
+        "id": 47079481032,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
+}

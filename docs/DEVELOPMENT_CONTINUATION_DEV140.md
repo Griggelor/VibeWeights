@@ -1,7 +1,5 @@
 # VibeWeights — aktuelle Übergabe dev140
 
-**Latest pointer (03.12.2026): dev139 integrated; dev140–141 candidates.** Combined dev139 CPU47079481032 SUCCESS. dev140 complete seven-arm baseline run47086425204 SUCCESS, scientific screen negative FP32/Q8 all three splits. Local stats39/42/36 vs pretrained20/21/27 of48. dev141 degree-matched counterfactual protocol47086702380 SUCCESS,216 pairs/432 distinct graphs,432 oracle agreements, local-stat controls exactly50%. Both candidate CPU gates still pending at snapshot. See [current continuation](DEVELOPMENT_CONTINUATION_DEV141.md). Hardware, automatic application cycle and learned competence remain open.
-
 ## Integration dev137–139
 
 All exact-head gates confirmed SUCCESS. PR125/dev137 head e5b2e10878a89fe33236f2b3f8c5c609e78e689b runs47058945990,47058945768, merge4d90ab638fb1e1f7f788144e7bb433ad1e06f6a9. PR126/dev138 head18705c08fbc71e7dc42aef39332860a8f78c007f runs47059146581,47059146853,47059146957,47059146803,47059146956,47059146755, merge93e33cdc16de357a2e8b67cd4ce57c0f61615d75. PR127/dev139 headf60c0293c66b24dd033c731754a1289b177cb96b runs47059640932,47059640548, merge5557f9ff203b7204d9230c8935e23ae076cb7ca1. Exact base diffs empty before each merge; combined main CPU47079481032 pending at snapshot. See dev139 continuation for measured evidence. Previous interrupted turn had already created dev137–139; verified existing branches and PRs rather than duplicating them.

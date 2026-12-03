@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-03",
+  "main_integrated_dev": 139,
+  "main_sha": "5557f9ff203b7204d9230c8935e23ae076cb7ca1",
+  "merges": [
+    {
+      "dev": 137,
+      "sha": "4d90ab638fb1e1f7f788144e7bb433ad1e06f6a9",
+      "exact_head_gates": 2
+    },
+    {
+      "dev": 138,
+      "sha": "93e33cdc16de357a2e8b67cd4ce57c0f61615d75",
+      "exact_head_gates": 6
+    },
+    {
+      "dev": 139,
+      "sha": "5557f9ff203b7204d9230c8935e23ae076cb7ca1",
+      "exact_head_gates": 2
+    }
+  ],
+  "status": [
+    {
+      "head": "5557f9ff203b7204d9230c8935e23ae076cb7ca1",
+      "workflows": [
+        {
+          "id": 47079481032,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "head": "070ebe30b3e4bae3684f16a71d59cefa9c11bc66",
+      "workflows": [
+        {
+          "id": 47079897872,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47079897999,
+          "name": "R1 real frozen reachability baselines",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "scope": "dev140 preregistered public baseline screen; no results yet",
+  "initial_dev140_workflow": {
+    "head": "070ebe30b3e4bae3684f16a71d59cefa9c11bc66",
+    "run": 47079897999,
+    "job": 144160781290,
+    "conclusion": "success",
+    "targeted_tests": 3,
+    "actual_baseline_executed": false,
+    "artifact_id": 15705019959,
+    "artifact_zip_sha256": "ef48adfa43c862fd77ff3131235194ea32f194442d66b8881b6fcd4b16745431",
+    "issue": "workflow invoked old protocol probe, not new seven-arm script"
+  },
+  "corrected_head": {
+    "sha": "c9577c759a944e79c6972f04735460bc9299ae3a",
+    "real_run": 47080285690,
+    "cpu_run": 47080285855,
+    "correction": "call actual seven-arm probe and assert complete evidence, dataset pin, prediction hash; no scientific parameters changed"
+  }
+}

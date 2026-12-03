@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-03",
+  "main_code_dev": 139,
+  "main_doc_commit": "51706eaaca1f88af2198b8337729f49c73c7d8d1",
+  "prior_main_cpu": {
+    "id": 47079481032,
+    "conclusion": "success"
+  },
+  "status": [
+    {
+      "dev": 139,
+      "head": "51706eaaca1f88af2198b8337729f49c73c7d8d1",
+      "workflows": [
+        {
+          "id": 47087319989,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 140,
+      "head": "493113370021223bce41eb8f04ace44c36584c9f",
+      "workflows": [
+        {
+          "id": 47086425270,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47086425204,
+          "name": "R1 real frozen reachability baselines",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 141,
+      "head": "b20362054f292129141ba4784d161701373b13c7",
+      "workflows": [
+        {
+          "id": 47086702142,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47086702380,
+          "name": "R1 degree-matched counterfactual protocol",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 142,
+      "head": "82a48a50829ca0e32216863176766db36ab0f4ee",
+      "workflows": [
+        {
+          "id": 47087608879,
+          "name": "R1 real degree-matched counterfactual baselines",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47087608731,
+          "name": "R1 degree-matched counterfactual protocol",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47087608952,
+          "name": "R1 real frozen reachability baselines",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47087608770,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "dev140": {
+    "head": "493113370021223bce41eb8f04ace44c36584c9f",
+    "run": 47086425204,
+    "job": 144183608074,
+    "conclusion": "success",
+    "targeted_tests": 4,
+    "scientific_screen": "negative both precision arms all 3 splits",
+    "splits": [
+      "holdout",
+      "length_ood",
+      "structure_ood"
+    ],
+    "correct_of_48": {
+      "statistics": [
+        39,
+        42,
+        36
+      ],
+      "adjacency": [
+        21,
+        23,
+        27
+      ],
+      "embedding": [
+        24,
+        23,
+        26
+      ],
+      "random": [
+        18,
+        28,
+        25
+      ],
+      "pretrained": [
+        20,
+        21,
+        27
+      ],
+      "pretrained_q8": [
+        20,
+        21,
+        27
+      ],
+      "shuffled_labels": [
+        28,
+        23,
+        25
+      ]
+    },
+    "both_correct_of_24": {
+      "statistics": [
+        16,
+        18,
+        13
+      ],
+      "pretrained": [
+        2,
+        2,
+        4
+      ],
+      "pretrained_q8": [
+        2,
+        2,
+        4
+      ]
+    },
+    "relabel_correct_of_48": {
+      "statistics": [
+        40,
+        40,
+        37
+      ],
+      "pretrained": [
+        23,
+        24,
+        25
+      ],
+      "pretrained_q8": [
+        22,
+        24,
+        25
+      ]
+    },
+    "prediction_sha256": "bc1253b04eba63513bc9d8b8b7de1f02510a8b579a296ddb587e077cd09c1de1",
+    "artifact_id": 15710075108,
+    "artifact_zip_sha256": "7500dba42e6ac89b6aab57a84094a2172794411f3eaac9725bfeda0613bf5db6"
+  },
+  "dev141": {
+    "head": "b20362054f292129141ba4784d161701373b13c7",
+    "run": 47086702380,
+    "job": 144184605889,
+    "conclusion": "success",
+    "targeted_tests": 2,
+    "pairs": 216,
+    "graphs": 432,
+    "cases": 432,
+    "prior_excluded_structures": 216,
+    "oracle_agreement": 432,
+    "local_statistics_identical_pairs": 216,
+    "dataset_sha256": "118986a6e236080d627d1cb1c5589bded159f1680bbd26f0242798d8d1ce664f",
+    "artifact_id": 15709915193,
+    "artifact_zip_sha256": "2a94644705888d437fc8ecb3f55ef8d5d1d220d4bc2b9d5c645e7b1b17925b53"
+  },
+  "dev142": {
+    "head": "82a48a50829ca0e32216863176766db36ab0f4ee",
+    "superseded": "8c9b66c9ebe9286adab4076742f9ee2d5152204e",
+    "correction": "aggregate and screen use selected protocol seeds",
+    "actual_result": null
+  }
+}
