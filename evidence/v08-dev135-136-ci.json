@@ -49,12 +49,6 @@
       "head": "b41bce91bf1451954f0f89e4c0138a32625d7a23",
       "workflows": [
         {
-          "id": 47052224920,
-          "name": "Qwen3 structural fragment A0",
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
           "id": 47052225109,
           "name": "Real architecture Q8 full expert reproduction",
           "status": "completed",
@@ -69,6 +63,12 @@
         {
           "id": 47052224938,
           "name": "Real mixed native material registry restart",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47052224920,
+          "name": "Qwen3 structural fragment A0",
           "status": "completed",
           "conclusion": "success"
         }
@@ -114,5 +114,26 @@
       "artifact_zip_sha256": "7b659ee2c4f5442b74498647e3e5042cd49bfcaf51e06123a9c3fa1d770b04af"
     }
   },
-  "scope": "Actual exact-head workflow/log evidence with failed/cancelled initial gates preserved; no hardware acceptance."
+  "scope": "Actual exact-head workflow/log evidence with failed/cancelled initial gates preserved; no hardware acceptance.",
+  "corrected_evidence": {
+    "dev135": {
+      "structural": 47052207805,
+      "windows": 144066669737,
+      "ubuntu": 144066669159,
+      "architecture": 47052207929,
+      "conclusion": "success"
+    },
+    "dev136": {
+      "structural": 47052224920,
+      "architecture": 47052225109,
+      "registry_run": 47052224938,
+      "job": 144066729216,
+      "conclusion": "success",
+      "targeted_tests": 1,
+      "artifact_id": 15692344057,
+      "artifact_zip_sha256": "2535ddf0d7ce59b8be7f2bbf02088b8b72dd9a09949af08cb4f2d032a6190651",
+      "same_registry_digest": true,
+      "same_metrics": true
+    }
+  }
 }

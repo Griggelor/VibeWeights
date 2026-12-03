@@ -17,3 +17,12 @@ dev136 b41bce91bf1451954f0f89e4c0138a32625d7a23: 47052224920 Qwen3 structural fr
 
 
 [Previous continuation](DEVELOPMENT_CONTINUATION_DEV134.md) · [Roadmap](ACTIVE_ROADMAP.md) · [Evidence](../evidence/v08-dev135-136-ci.json)
+
+
+## Corrected-head follow-up
+
+Windows and Ubuntu structural tests for corrected dev135 47052207805 SUCCESS (jobs144066669737 and144066669159; optional pretrained reference skipped by workflow condition), targeted reproduction47052207929 SUCCESS. Corrected dev136 structural47052224920 and reproduction47052225109 SUCCESS. Real mixed registry47052224938/job144066729216 SUCCESS, descendant registry unit1 passed in4.60s, same registry digest and all prior metrics exactly reproduced. Artifact15692344057 ZIP SHA256 2535ddf0d7ce59b8be7f2bbf02088b8b72dd9a09949af08cb4f2d032a6190651. Initial Windows mmap corruption-test failure retained, corrected copies tested on both OSes. Latest exact-head gates:
+
+- dev134: 47051644764 VibeWeights CPU CI: in_progress
+- dev135: 47052207816 VibeWeights CPU CI: in_progress; 47052207929 Real architecture Q8 full expert reproduction: success; 47052207805 Qwen3 structural fragment A0: success
+- dev136: 47052225109 Real architecture Q8 full expert reproduction: success; 47052224906 VibeWeights CPU CI: in_progress; 47052224938 Real mixed native material registry restart: success; 47052224920 Qwen3 structural fragment A0: success
