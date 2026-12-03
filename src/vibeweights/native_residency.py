@@ -5,6 +5,7 @@ One trusted exclusive owner per pool/kernel; never deletes source files.
 This is lazy rehydration, not a physical allocator or global budget manager.
 """
 from .abi import ContractError
+from .graph_native_core import GraphNativeCore
 from .blind_fragment import BlindFragmentCore
 from .blind_residency import trim_blind_residency
 from .looped_wsp_social import LoopedPortCore
@@ -24,6 +25,8 @@ def trim_heterogeneous_residency(pop,session):
     for core in pop.cores.values():
         if isinstance(core,LoopedPortCore):family="looped-wsp"
         elif isinstance(core,OlmicroPortCore):family="olmicro"
+        elif isinstance(core,GraphNativeCore):
+            groups.setdefault(("graph-recurrent",core),[]).append(core);continue
         elif isinstance(core,BlindFragmentCore):continue
         else:
             unmanaged.append(core.id);continue

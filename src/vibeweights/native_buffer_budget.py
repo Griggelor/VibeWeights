@@ -14,10 +14,14 @@ NAMES=("Qwen explicit mask buffers","Olmicro prospective state","Olmicro state t
 POLICY_V2="native-buffer-budget-v2"
 Q8_WORKSPACE="Q8 linear explicit workspace"
 NAMES_V2=(*NAMES,Q8_WORKSPACE)
+POLICY_V3="native-buffer-budget-v3"
+GRAPH_WORKSPACE="Graph explicit workspace"
+NAMES_V3=(*NAMES_V2,GRAPH_WORKSPACE)
 
 def _names(policy):
     if policy==POLICY:return NAMES
     if policy==POLICY_V2:return NAMES_V2
+    if policy==POLICY_V3:return NAMES_V3
     raise ContractError("native buffer episode budget contract")
 _ACTIVE=ContextVar("native_buffer_guard",default=None)
 
@@ -45,7 +49,7 @@ def execution_scope(expected):
     finally:_ACTIVE.reset(token)
 
 def normalize(budget):
-    if type(budget) is not dict or set(budget)!={"contract","devices"} or budget["contract"] not in (POLICY,POLICY_V2) or type(budget["devices"]) is not dict or len(budget["devices"])>32:
+    if type(budget) is not dict or set(budget)!={"contract","devices"} or budget["contract"] not in (POLICY,POLICY_V2,POLICY_V3) or type(budget["devices"]) is not dict or len(budget["devices"])>32:
         raise ContractError("native buffer episode budget contract")
     names=_names(budget["contract"]);result={}
     for device,caps in budget["devices"].items():
@@ -59,7 +63,7 @@ def plan(pop,payload,owners,*,policy=None):
     if policy is not None:_names(policy)
     if type(owners) is not list or owners!=sorted(set(owners)) or len(owners)>32:
         raise ContractError("native buffer owners")
-    rows={};maxima={};has_q8=False
+    rows={};maxima={};has_q8=False;has_graph=False
     for owner in owners:
         if owner not in pop.cores:raise ContractError("native buffer owner")
         provider=getattr(pop.cores[owner],"named_buffer_requirements",None)
@@ -69,15 +73,17 @@ def plan(pop,payload,owners,*,policy=None):
         d=row["device"];bounds=row["boundaries"]
         if type(d) is not str or (d!="cpu" and not re.fullmatch(r"cuda:(0|[1-9][0-9]*)",d)) or type(bounds) is not list or len(bounds)>1024:
             raise ContractError("native buffer provider contract")
-        caps=maxima.setdefault(d,dict.fromkeys(NAMES_V2,0))
+        caps=maxima.setdefault(d,dict.fromkeys(NAMES_V3,0))
         for pair in bounds:
-            if type(pair) is not list or len(pair)!=2 or pair[0] not in NAMES_V2 or not _valid_bytes(pair[1]):
+            if type(pair) is not list or len(pair)!=2 or pair[0] not in NAMES_V3 or not _valid_bytes(pair[1]):
                 raise ContractError("native buffer provider boundary")
             if pair[0]==Q8_WORKSPACE:has_q8=True
+            if pair[0]==GRAPH_WORKSPACE:has_graph=True
             caps[pair[0]]=max(caps[pair[0]],pair[1])
         rows[owner]={"device":d,"boundaries":[list(p) for p in bounds]}
     if policy==POLICY and has_q8:raise ContractError("Q8 execution requires native-buffer-budget-v2")
-    selected=policy or (POLICY_V2 if has_q8 else POLICY)
+    if policy in (POLICY,POLICY_V2) and has_graph:raise ContractError("graph execution requires native-buffer-budget-v3")
+    selected=policy or (POLICY_V3 if has_graph else POLICY_V2 if has_q8 else POLICY)
     if selected==POLICY and any(len(r["boundaries"])>64 for r in rows.values()):
         raise ContractError("native buffer provider contract")
     names=_names(selected)
@@ -93,7 +99,7 @@ def check(pop,payload,owners,budget):
 
 def exact_test_budget(pop,payload,owners):
     caps=plan(pop,payload,owners)["max_per_named_buffer"]
-    policy=POLICY_V2 if any(Q8_WORKSPACE in c for c in caps.values()) else POLICY
+    policy=POLICY_V3 if any(GRAPH_WORKSPACE in c for c in caps.values()) else POLICY_V2 if any(Q8_WORKSPACE in c for c in caps.values()) else POLICY
     return normalize({"contract":policy,"devices":caps})
 
 def contribute(core,payload,guard):

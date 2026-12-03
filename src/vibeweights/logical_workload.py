@@ -24,6 +24,12 @@ def measure(pop,receipt):
         if not callable(provider):
             report['unknown'].append(owner);continue
         row=provider(receipt['payload'])
+        if type(row) is dict and set(row)=={'source','segments','blocks','readout_macs','dense_macs'}:
+            if (type(row['source']) is not str or not re.fullmatch('[0-9a-f]{64}',row['source']) or row['segments']!=[]
+                or row['blocks']!=0 or row['readout_macs']!=0 or type(row['dense_macs']) is not int or not 0<row['dense_macs']<2**31):
+                raise ContractError('workload dense provider contract')
+            v=report['native'].setdefault(row['source'],{k:0 for k in COUNTERS})
+            v['dense_macs']=v.get('dense_macs',0)+row['dense_macs'];continue
         if (type(row) is not dict or set(row) not in ({'source','segments','blocks','readout_macs'},
                 {'source','segments','blocks','readout_macs','segment_blocks'},
                 {'source','segments','blocks','readout_macs','recurrent_blocks'})
@@ -62,6 +68,7 @@ def _add(a,b):
         x=a['native'].setdefault(source,{k:0 for k in COUNTERS})
         for k in COUNTERS:x[k]+=v[k]
         if 'recurrent_token_visits' in v:x['recurrent_token_visits']=x.get('recurrent_token_visits',0)+v['recurrent_token_visits']
+        if 'dense_macs' in v:x['dense_macs']=x.get('dense_macs',0)+v['dense_macs']
 
 def compare(pop,pairs,left,right):
     """Same frozen receipt pairs; compare per family and per source.
@@ -85,7 +92,8 @@ def compare(pop,pairs,left,right):
             and all(v[k]<=a['native'].get(source,{}).get(k,0)
                 for source,v in b['native'].items() for k in COUNTERS)
             and all(v.get('recurrent_token_visits',0)<=a['native'].get(source,{}).get('recurrent_token_visits',0)
-                for source,v in b['native'].items()))
+                for source,v in b['native'].items())
+            and all(v.get('dense_macs',0)<=a['native'].get(source,{}).get('dense_macs',0) for source,v in b['native'].items()))
         ok=ok and f['no_increase']
     return {'contract':CONTRACT,'complete':known,'no_increase':ok,'families':families,'pairs':rows,
             'scope':'uncached equivalent counters only; not GPU performance'}
