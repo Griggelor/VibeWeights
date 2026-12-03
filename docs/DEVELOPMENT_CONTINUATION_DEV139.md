@@ -20,3 +20,14 @@ dev139 f60c0293c66b24dd033c731754a1289b177cb96b: 47059640548 R1 formal reachabil
 
 
 [Previous continuation](DEVELOPMENT_CONTINUATION_DEV136.md) · [Roadmap](ACTIVE_ROADMAP.md) · [Evidence](../evidence/v08-dev137-139-ci.json)
+
+
+## Actual R1 protocol result
+
+Actual dev139 protocol run47059640548/job144091613026 completed successfully at job level: 2 tests passed in1.84s; report PROTOCOL_PASS, 216 graphs, 432 cases, 216 unique structural signatures, 432/432 independent oracle agreement, all split counts as preregistered (practice144; six other splits48 each), always-negative and direct-edge controls exactly50% in every split. Dataset SHA256 799009fecceb4e2643a217e76dcfab4c885718e1415924f02a5960dd32f75580; artifact15697396080 ZIP SHA256 5c767bb714266a121314ae1a5d79071e4ef972ba11875ce491030d4ffb85c1c4. Public paired development fixtures, not secret or independent 432 graphs, no learned competence evidence.
+
+Latest workflow snapshot:
+- dev136: 47058580024 VibeWeights CPU CI: success
+- dev137: 47058945768 VibeWeights CPU CI: in_progress; 47058945990 Real pretrained Q8 full expert reproduction: success
+- dev138: 47059146956 VibeWeights CPU CI: in_progress; 47059146581 Real architecture Q8 full expert reproduction: success; 47059146853 Q8 local evolutionary generation: success; 47059146957 Real mixed native material registry restart: success; 47059146803 Real pretrained Q8 full expert reproduction: success; 47059146755 Qwen3 structural fragment A0: success
+- dev139: 47059640932 VibeWeights CPU CI: in_progress; 47059640548 R1 formal reachability protocol: success

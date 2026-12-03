@@ -85,16 +85,16 @@
       "head": "f60c0293c66b24dd033c731754a1289b177cb96b",
       "workflows": [
         {
-          "id": 47059640548,
-          "name": "R1 formal reachability protocol",
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
           "id": 47059640932,
           "name": "VibeWeights CPU CI",
           "status": "in_progress",
           "conclusion": null
+        },
+        {
+          "id": 47059640548,
+          "name": "R1 formal reachability protocol",
+          "status": "completed",
+          "conclusion": "success"
         }
       ]
     }
@@ -141,8 +141,20 @@
     "dev139": {
       "protocol_run": 47059640548,
       "job": 144091613026,
-      "conclusion": "pending_at_snapshot"
+      "job_conclusion": "success",
+      "tests_passed": 2,
+      "status": "PROTOCOL_PASS",
+      "graphs": 216,
+      "cases": 432,
+      "structural_signatures": 216,
+      "oracle_agreement": 432,
+      "practice_cases": 144,
+      "other_split_cases": 48,
+      "trivial_controls_accuracy": 0.5,
+      "dataset_sha256": "799009fecceb4e2643a217e76dcfab4c885718e1415924f02a5960dd32f75580",
+      "artifact_id": 15697396080,
+      "artifact_zip_sha256": "5c767bb714266a121314ae1a5d79071e4ef972ba11875ce491030d4ffb85c1c4"
     }
   },
-  "scope": "Actual exact-head workflow/log evidence; R1 fixture planned until verified, no hardware or semantic acceptance."
+  "scope": "Actual exact-head workflow/log evidence; R1 public fixture protocol only; no hardware or semantic acceptance."
 }
