@@ -10,6 +10,9 @@ on:
       - 'scripts/probe_native_application_restart.py'
       - 'scripts/probe_native_device.py'
       - 'src/vibeweights/device_preflight.py'
+      - 'src/vibeweights/q8_linear.py'
+      - 'src/vibeweights/q8_population.py'
+      - 'src/vibeweights/native_buffer_budget.py'
       - '.github/workflows/target-device-suite.yml'
   workflow_dispatch:
 permissions:

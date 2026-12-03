@@ -363,9 +363,10 @@ class BlindFragmentCore:
         lengths=[len(g) for g in groups]
         if self.feature_mode==FEATURE_DEFAULT:lengths=[sum(lengths)+len(lengths)-1]
         plan=_plan(self.pool.store,self.m['plan'])
-        return {"device":str(self.pool.store.device),"boundaries":[
-            ["Qwen explicit mask buffers",DecoderSpan.mask_payload_bytes(n)]
-            for n in lengths for _ in plan]}
+        if getattr(self.pool,"q8_experimental",False):
+            bounds=self.pool.workspace_boundaries(plan,lengths)
+        else:bounds=[["Qwen explicit mask buffers",DecoderSpan.mask_payload_bytes(n)] for n in lengths for _ in plan]
+        return {"device":str(self.pool.store.device),"boundaries":bounds}
 
     def logical_workload(self,payload):
         groups=unpack_ports(payload,self.output_width)

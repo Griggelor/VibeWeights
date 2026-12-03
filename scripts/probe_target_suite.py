@@ -102,7 +102,11 @@ def verify(name,r,device,budget):
     if name=='mixed-q8':
         groups=r.get('prepared',{}).get('after',{}).get('groups',[])
         q=[g for g in groups if g.get('precision')=='Q8']
+        proof=r.get('q8_workspace_proof') or {}
         return (verify('mixed',r,device,budget) and r.get('precision')=='Q8' and len(q)==1
+                and type(proof.get('cap_bytes')) is int and proof['cap_bytes']>0
+                and all(proof.get(k) is True for k in ('one_byte_under_rejected','legacy_new_execution_rejected',
+                    'source_unchanged','ordered_runtime_boundaries_verified','historical_replay_verified'))
                 and q[0].get('owners')==['q0','q1']
                 and [b.get('index') for b in q[0].get('material',{}).get('blocks',[])]==[0,1,2]
                 and len(r.get('retention_diagnostic',[]))==12)

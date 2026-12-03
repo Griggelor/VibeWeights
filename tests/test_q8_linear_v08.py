@@ -28,3 +28,25 @@ def test_invalid_q8_storage():
     with pytest.raises(ContractError):Q8Linear(torch.full((1,64),-128,dtype=torch.int8),torch.ones((1,1)))
     with pytest.raises(ContractError):Q8Linear(torch.zeros((1,64),dtype=torch.uint8),torch.ones((1,1)))
     with pytest.raises(ContractError):Q8Linear(torch.zeros((1,64),dtype=torch.int8),torch.zeros((1,1)))
+
+
+def test_q8_explicit_workspace_preflight_and_boundary(monkeypatch):
+    from vibeweights.q8_linear import explicit_workspace_bytes
+    from vibeweights.native_buffer_budget import execution_scope,Q8_WORKSPACE
+    q=Q8Linear.from_linear(torch.nn.Linear(128,70))
+    x=torch.ones((1,5,128));cap=explicit_workspace_bytes(5,128,70)
+    assert cap==4*5*70+8*64*128+4*5*64
+    expected=q(x);calls=[];original=q.tile_weight
+    def counted(*args):
+        calls.append(1);return original(*args)
+    monkeypatch.setattr(q,"tile_weight",counted)
+    with pytest.raises(ContractError,match="workspace budget exceeded"):
+        q(x,workspace_budget_bytes=cap-1)
+    assert not calls
+    with execution_scope([[Q8_WORKSPACE,cap]]):
+        assert torch.equal(q(x,workspace_budget_bytes=cap),expected)
+    assert len(calls)==2
+    with pytest.raises(ContractError,match="planned/actual"):
+        with execution_scope([[Q8_WORKSPACE,cap+1]]):q(x)
+    assert len(calls)==2
+    assert explicit_workspace_bytes(1,64,3)==4*3+8*3*64+4*3

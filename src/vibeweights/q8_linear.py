@@ -8,9 +8,23 @@ from torch import nn
 from torch.nn import functional as F
 from .abi import ContractError
 from .execution_device import resolve_device
+from .native_buffer_budget import require_bytes,Q8_WORKSPACE
 
 GROUP=64
 TILE=64
+
+def explicit_workspace_bytes(rows,in_features,out_features):
+    """Conservative payload bound for full FP32 output, two dequant tiles and result tile.
+
+    Excludes inputs, resident weights/bias, finite-check temporaries, backend GEMM
+    workspace/copies, other activations and allocator overhead. Not peak VRAM.
+    """
+    if (any(type(v) is not int for v in (rows,in_features,out_features)) or not 1<=rows<=512
+        or not GROUP<=in_features<=16384 or in_features%GROUP or not 1<=out_features<=16384):
+        raise ContractError("Q8 workspace dimensions")
+    tile=min(TILE,out_features)
+    return 4*rows*out_features+8*tile*in_features+4*rows*tile
+
 
 class Q8Linear(nn.Module):
     def __init__(self,packed,scales,bias=None,*,device="cpu"):
@@ -60,12 +74,14 @@ class Q8Linear(nn.Module):
         return (q*self.scales[start:stop].unsqueeze(-1)).reshape(stop-start,self.in_features)
 
     @torch.inference_mode()
-    def forward(self,x):
+    def forward(self,x,*,workspace_budget_bytes=None):
         if (not isinstance(x,torch.Tensor) or x.dtype!=torch.float32 or x.device!=self.device
             or x.ndim not in (2,3) or x.shape[-1]!=self.in_features or not 1<=x.numel()//self.in_features<=512
             or not torch.isfinite(x).all() or self.scales.device!=self.device
             or (self.bias is not None and self.bias.device!=self.device)):
             raise ContractError("Q8 linear input")
+        required=explicit_workspace_bytes(x.numel()//self.in_features,self.in_features,self.out_features)
+        require_bytes(Q8_WORKSPACE,required,workspace_budget_bytes)
         out=torch.empty((*x.shape[:-1],self.out_features),dtype=x.dtype,device=x.device)
         for start in range(0,self.out_features,TILE):
             stop=min(start+TILE,self.out_features)

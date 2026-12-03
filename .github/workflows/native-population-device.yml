@@ -5,6 +5,8 @@ on:
       - 'scripts/probe_native_population_device.py'
       - 'src/vibeweights/native_resources.py'
       - 'src/vibeweights/q8_population.py'
+      - 'src/vibeweights/q8_linear.py'
+      - 'src/vibeweights/native_buffer_budget.py'
       - 'src/vibeweights/q8_material.py'
       - 'src/vibeweights/blind_fragment.py'
       - 'experiments/fragment_tests/test_q8_population.py'
