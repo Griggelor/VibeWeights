@@ -313,7 +313,7 @@ class SocialPopulation:
             raise ContractError('social local probe policy')
         if type(empty_shots) is not int or not 0<=empty_shots<=32 or (empty_shots and shots):
             raise ContractError('social empty workspace shot budget')
-        if peer_credit_policy not in ('legacy-v1','counterfactual-shot-v1'):
+        if peer_credit_policy not in ('legacy-v1','counterfactual-shot-v1','verified-redundant-neutral-v1','verified-redundant-cost-v1'):
             raise ContractError('social peer credit policy')
         if peer_credit_policy!='legacy-v1' and self.credit_policy!='isolated-activation-v2':
             raise ContractError('counterfactual peer credit requires isolated activation credit')
@@ -558,8 +558,16 @@ class SocialPopulation:
                             and marginal[peer]<0 and marginal[owner]>0
                             and not (coordination is not None and coordination['conflicts'])):
                             negative=True
-                        if positive or negative:
-                            changes.append(self._update(session,episode,owner,peer,x,1. if positive else -1.,.2))
+                        # Invitation credit only: an exactly removable zero
+                        # contribution is not evidence of inferior competence.
+                        redundant=(peer_credit_policy in ('verified-redundant-neutral-v1','verified-redundant-cost-v1')
+                            and len(members)==2 and proposal_policy=='additive-v1'
+                            and not shot_ids and not exploration_members and full['verified']
+                            and without[peer]['verified'] and value(peer)==total
+                            and marginal[peer]==0. and marginal[owner]>0.)
+                        if positive or negative or redundant:
+                            reward=1. if positive else -1. if negative or peer_credit_policy=='verified-redundant-cost-v1' else 0.
+                            changes.append(self._update(session,episode,owner,peer,x,reward,.2))
                 if pair_record is not None and pair_record['credited']:
                     peer=pair_record['peer']
                     # Independently verified alternative from two actual
