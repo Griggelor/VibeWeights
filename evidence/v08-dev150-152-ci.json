@@ -358,10 +358,312 @@
   "dev152": {
     "head": "8cabd44c1ef13ae4de8a037e1113f21aeb549b38",
     "run": 47204306871,
-    "actual_result": null,
-    "planned_cases": 144,
+    "job": 144604144293,
+    "conclusion": "success",
+    "targeted_tests": 1,
+    "scientific_pass": true,
+    "gates": 14,
+    "cases": 144,
+    "prior_excluded": 2280,
     "bridge_parameters": 12,
     "anchor_count": 2,
-    "scope": "supplied scalar-state semantics, actual activation ingress, not general latent transfer"
+    "graph_training_examples": 0,
+    "per_source_correct_original_and_relabel": {
+      "paired": 144,
+      "swapped": 72,
+      "zero": 72,
+      "random": 72,
+      "one_step": 86,
+      "zero_source": 72,
+      "zero_receiver_loops": 72,
+      "oracle_tokens": 144
+    },
+    "exact_reference_logits": true,
+    "paired_workload": {
+      "receiver_block_calls": 57096,
+      "receiver_attention_pairs": 335808
+    },
+    "paired_material_sha256": "d3bef33ad70de3cb8eca1deeb5758ae0e8b3033f5ea769c77294713c0b7cfff0",
+    "dataset_sha256": "bf6815ab8d93649593009552e90e3a46901e14069cfbf334ead82619c6bf4413",
+    "prediction_sha256": "0529fda90beda3365edf838cbbfdc9b709d4d3e4611b8e6164d241d253815da2",
+    "artifact_id": 15772694664,
+    "artifact_zip_sha256": "ef849d18b1781587ac2bd275c7e37c189358ba6f4f66a998b5344b6a113b72e6",
+    "scope": "explicit supplied scalar state semantics, standalone actual serial activation composition, no generalized latent bridge or population admission"
+  },
+  "latest_gates": [
+    {
+      "dev": 149,
+      "head": "bbcb22efd359a320959bcacc8bc4c9fd8789b61f",
+      "workflows": [
+        {
+          "id": 47205094988,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 150,
+      "head": "92362f63b41ae5f0a6445166c1b6ec74b6003d3b",
+      "workflows": [
+        {
+          "id": 47203330789,
+          "name": "Graph verified redundant invitation feedback",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329916,
+          "name": "Real Qwen3 shot-rooted coalition recall",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203330593,
+          "name": "Real Qwen3 additive social population growth",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203330752,
+          "name": "Graph selective participation and abstention",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203330751,
+          "name": "Real Qwen3 historical conflict negotiation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203330880,
+          "name": "Real Qwen3 local nonlinear social heads",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329864,
+          "name": "Real Qwen3 experiential peer deference",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203330704,
+          "name": "Real Qwen3 verified shadow pair cooperation",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47203331068,
+          "name": "Qwen3 structural fragment A0",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203330705,
+          "name": "Experiential social-head reference",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203330553,
+          "name": "Real Qwen3 segment-aware consolidation",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47203329878,
+          "name": "Real Qwen3 experiential coalition consolidation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329471,
+          "name": "Real Qwen3 local proposal coordination",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329448,
+          "name": "Real Qwen3 exact composite negotiation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329608,
+          "name": "Real Qwen3 local shadow practice growth",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329710,
+          "name": "Real cooperative Q8 functional retention",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329309,
+          "name": "Real Qwen3 directional self credit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329675,
+          "name": "LoopedWSP social ABI admission",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329376,
+          "name": "Olmicro native social ABI admission",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329603,
+          "name": "Real Qwen3 bounded empty workspace exploration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329498,
+          "name": "Real Qwen3 causal peer credit and experience order",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329666,
+          "name": "Real Qwen3 shared native blocks",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329601,
+          "name": "Graph recurrent native integration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329366,
+          "name": "Real fragment isolated activation credit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329733,
+          "name": "Real Qwen3 fragment social reference",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329299,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47203329353,
+          "name": "Actual dev131 Q8 journal compatibility",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203329669,
+          "name": "Real Qwen3 bounded cold exposure",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47203329566,
+          "name": "Real Qwen3 same-proof consolidation calibration",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 151,
+      "head": "1ee40c21b021fdc9fb02569732098780f5344728",
+      "workflows": [
+        {
+          "id": 47203817159,
+          "name": "Graph complete weight reproduction and retention",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203817409,
+          "name": "Graph local full-material generation",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47203817076,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47203817262,
+          "name": "Q8 local evolutionary generation",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 152,
+      "head": "8cabd44c1ef13ae4de8a037e1113f21aeb549b38",
+      "workflows": [
+        {
+          "id": 47204307218,
+          "name": "LoopedWSP published parity reference",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47204307235,
+          "name": "TRAINED local rule recurrent reachability",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47204306587,
+          "name": "Graph recurrent native integration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47204306619,
+          "name": "DIRECT recurrent reachability weight construction",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47204306580,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47204306871,
+          "name": "Graph to WSP latent activation stitch",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "main_combined_test": {
+    "head": "d50bf3ad2c3547b6b9c2c66bd47a3403487d8983",
+    "run": 47203035830,
+    "conclusion": "success"
+  },
+  "docs_consolidation": {
+    "head": "bbcb22efd359a320959bcacc8bc4c9fd8789b61f",
+    "latest_pointer_commit": "bf2da3b72416adb9d0f4d1b5479a202f0117ba6c",
+    "historical_files_restored": 17
   }
 }
