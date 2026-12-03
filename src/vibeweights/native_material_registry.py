@@ -7,6 +7,7 @@ Shared kernel groups are preserved by instance, not deduplicated by path.
 import json
 from pathlib import Path
 from .abi import ContractError
+from .graph_native_core import GraphNativeCore
 from .environment import identifier
 from .coalition import Cooperation
 from .qwen3_fragments import FragmentStore,_hash,_hex
@@ -72,6 +73,9 @@ def _capture(app,root,checkpoint):
                 "config":json.loads(key._identity[1]),"device":str(key.device)}
             row.update(root=_relative(root,c.root),source_tokenizer=_relative(root,c._transport.source),
                 target_tokenizer=_relative(root,c._transport.target),source_sha256=c._transport.spec["source_sha256"])
+        elif type(c) is GraphNativeCore:
+            key=c;g={"kind":"graph-recurrent","device":"cpu","root":_relative(root,c.root),"material_sha256":c.material_sha256}
+            row["count"]=c.output_width
         else:raise ContractError("native registry unsupported core")
         if key not in seen:
             seen[key]=len(groups);groups.append(g)
@@ -139,7 +143,8 @@ def restore_registered_checkpoint(cooperation,session,registry_sha256,*,material
                "qwen-q8":{"kind","device","store","source_sha256","separator","max_tokens","materials"},
                "full-fp32":{"kind","device","root"},"full-q8":{"kind","device","root"},
                "wsp":{"kind","device","root","backend"},
-               "olmicro":{"kind","device","material","sha256","config"}}
+               "olmicro":{"kind","device","material","sha256","config"},
+               "graph-recurrent":{"kind","device","root","material_sha256"}}
         if k not in names or set(g)!=names[k]:raise ContractError("native registry group kind or schema")
         if k.startswith("qwen"):
             _path(root,g["store"]);_hex(g["source_sha256"])
@@ -155,12 +160,15 @@ def restore_registered_checkpoint(cooperation,session,registry_sha256,*,material
             _path(root,g["root"])
             if k=="wsp" and (g["backend"] not in ("numpy","torch") or g["backend"]=="numpy" and g["device"]!="cpu"):
                 raise ContractError("native registry WSP backend")
-            if k.startswith("full") and sum(r["group"]==i for r in rows)!=1:
+            if k=="graph-recurrent":
+                _hex(g["material_sha256"])
+                if g["device"]!="cpu":raise ContractError("native registry graph device")
+            if (k.startswith("full") or k=="graph-recurrent") and sum(r["group"]==i for r in rows)!=1:
                 raise ContractError("native registry private material sharing")
     for r in rows:
         k=groups[r["group"]]["kind"];base={"id","artifact_sha256","group"}
         extra=({"root"} if k.startswith("qwen") else {"count","alphabet","transport_sha256"} if k=="wsp" else
-            {"root","source_tokenizer","target_tokenizer","source_sha256"} if k=="olmicro" else set())
+            {"root","source_tokenizer","target_tokenizer","source_sha256"} if k=="olmicro" else {"count"} if k=="graph-recurrent" else set())
         if set(r)!=base|extra:raise ContractError("native registry core schema")
         for field in ("root","source_tokenizer","target_tokenizer"):
             if field in r:_path(root,r[field])
@@ -186,6 +194,7 @@ def restore_registered_checkpoint(cooperation,session,registry_sha256,*,material
         elif k=="olmicro":
             transport=ExactTokenTransport(_path(root,r["source_tokenizer"]),_path(root,r["target_tokenizer"]),source_sha256=r["source_sha256"])
             c=OlmicroPortCore(kernel,transport,_path(root,r["root"]))
+        elif k=="graph-recurrent":c=GraphNativeCore(_path(root,g["root"]),expected_sha256=g["material_sha256"],count=r["count"])
         else:
             cls=Q8FullExpertCore if k=="full-q8" else FullExpertCore
             c=cls(_path(root,g["root"]),evidence_store=cooperation,device=g["device"])

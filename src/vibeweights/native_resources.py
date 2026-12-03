@@ -9,6 +9,7 @@ import platform
 from time import perf_counter
 import torch
 from .abi import ContractError
+from .graph_native_core import GraphNativeCore
 from .blind_fragment import BlindFragmentCore,_plan
 from .looped_wsp_social import LoopedPortCore
 from .olmicro_social import OlmicroPortCore
@@ -38,6 +39,7 @@ def _groups(pop,session):
         if isinstance(core,BlindFragmentCore):family,key="qwen",core.pool
         elif isinstance(core,LoopedPortCore):family,key="looped-wsp",core._kernel
         elif isinstance(core,OlmicroPortCore):family,key="olmicro",core._kernel
+        elif isinstance(core,GraphNativeCore):family,key="graph-recurrent",core
         else:unmanaged.append(core.id);continue
         groups.setdefault((family,key),[]).append(core)
     return source,archived,groups,sorted(unmanaged)
@@ -60,6 +62,10 @@ def _plan_resources(pop,session):
                 kernel_required=4*sum(_bytes(entries["blocks"][i]["parameters"]) for i in blocks)
             if live:kernel_required+=4*_bytes(entries["embedding"]["parameters"])
             kernel_current=key.weight_bytes()
+        elif family=="graph-recurrent":
+            device=str(key.device)
+            kernel_required=key.required_weight_bytes if live else 0
+            kernel_current=key.resident_weight_bytes()
         elif family=="olmicro":
             device=str(key.device)
             kernel_required=key.parameter_bytes if live else 0
@@ -68,8 +74,8 @@ def _plan_resources(pop,session):
             device=str(key.device)
             kernel_required=key.required_weight_bytes if live else 0
             kernel_current=key.parameter_bytes()
-        adapter_required=sum(_adapter(c) for c in live) if family!="looped-wsp" else 0
-        adapter_current=sum(c.adapter_bytes() for c in owners) if family!="looped-wsp" else 0
+        adapter_required=sum(_adapter(c) for c in live) if family not in ("looped-wsp","graph-recurrent") else 0
+        adapter_current=sum(c.adapter_bytes() for c in owners) if family not in ("looped-wsp","graph-recurrent") else 0
         required=_bytes(kernel_required+adapter_required);current=_bytes(kernel_current+adapter_current)
         total=devices.setdefault(device,{"required_bytes":0,"resident_bytes":0})
         total["required_bytes"]=_bytes(total["required_bytes"]+required)
