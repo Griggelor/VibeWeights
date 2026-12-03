@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-03",
+  "main_integrated_dev": 145,
+  "main_sha": "bec8c9411abd08c9c00cee8c7cb41e1f06383a9b",
+  "dev145": {
+    "head": "e100ba729ba807829182fe5630ce1690252f52b8",
+    "exact_head_gates": 30,
+    "conclusion": "success"
+  },
+  "status": [
+    {
+      "dev": 145,
+      "head": "bec8c9411abd08c9c00cee8c7cb41e1f06383a9b",
+      "workflows": [
+        {
+          "id": 47188375319,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 146,
+      "head": "749d3b5272b57920f929a5f5f39a5cdf87d37895",
+      "workflows": [
+        {
+          "id": 47187416361,
+          "name": "Real graph and WSP cooperative reference restart",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47187416411,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 147,
+      "head": "cb119505e6981d2f7548973e0f8a9692bb4e32bf",
+      "workflows": [
+        {
+          "id": 47187488414,
+          "name": "Graph recurrent native integration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47187488425,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47187488516,
+          "name": "Real graph and WSP cooperative reference restart",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47187488396,
+          "name": "Graph complete weight reproduction and retention",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 148,
+      "head": "6d276591b6f0d023fbc412d3b3bd27cb65074090",
+      "workflows": [
+        {
+          "id": 47188270148,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47188270362,
+          "name": "Fresh graph and WSP local participation controls",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "dev146": {
+    "head": "749d3b5272b57920f929a5f5f39a5cdf87d37895",
+    "run": 47187416361,
+    "job": 144543161482,
+    "scientific_pass": false,
+    "natural_verified": [
+      0,
+      0
+    ],
+    "forced_verified": [
+      36,
+      36
+    ],
+    "recall": false,
+    "dataset_sha256": "5306e26510b754c3377ed3dc9ac5676c8d1ef7b87478a2ff84d1a1976b43be61",
+    "artifact_id": 15766467008,
+    "artifact_zip_sha256": "b3216ffb21d6c61dee128bb8ebd2b08c43a589efa7983e9f71c06c614e67afd1"
+  },
+  "dev147": {
+    "head": "cb119505e6981d2f7548973e0f8a9692bb4e32bf",
+    "run": 47187488396,
+    "job": 144543424035,
+    "tests": 3,
+    "cases": 144,
+    "pairs": 72,
+    "excluded_prior": 1632,
+    "parent_clone_each": 144,
+    "mutation_seeds": [
+      147001,
+      147002,
+      147003
+    ],
+    "rate": 0.05,
+    "direct": {
+      "changed_each": 26989,
+      "correct": [
+        73,
+        72,
+        72
+      ],
+      "relabel_correct": [
+        72,
+        72,
+        72
+      ],
+      "full_pairs": [
+        1,
+        0,
+        0
+      ]
+    },
+    "trained": {
+      "changed_each": 24805,
+      "correct": [
+        144,
+        144,
+        144
+      ],
+      "relabel_correct": [
+        144,
+        144,
+        144
+      ],
+      "full_pairs": [
+        72,
+        72,
+        72
+      ]
+    },
+    "dataset_sha256": "d8dc4079c9614dbd8129950fc2533578863cd6046cb94e8563b65cae5513fbc1",
+    "prediction_sha256": "322d134f738d7a0f29beb987dfc88c9c96c45f8600ac6fa856dcf421cf2610de",
+    "artifact_id": 15766537197,
+    "artifact_zip_sha256": "2bac1b4109c769c16315286b6c5229d3dcb40b07f3d994c6fdaa446c9572a4a3"
+  },
+  "dev148": {
+    "head": "6d276591b6f0d023fbc412d3b3bd27cb65074090",
+    "run": 47188270362,
+    "job": 144546265445,
+    "scientific_pass": true,
+    "hypotheses": 10,
+    "prior_excluded": 1776,
+    "new_graphs": 120,
+    "practice": 24,
+    "held": 36,
+    "both_architectures": {
+      "magnitude_off": 0,
+      "magnitude_on": 36,
+      "directional_off": 36,
+      "directional_on": 36,
+      "magnitude_recall_peer_joins": 36,
+      "graph_self_score": 0.6531781554222107,
+      "wsp_self_score": 0.32658907771110535,
+      "peer_score": 0.9952776432037354,
+      "directional_self_score": 0.9797673225402832
+    },
+    "thresholds": {
+      "self": 0.35,
+      "invite": 0.2,
+      "accept": -0.1
+    },
+    "dataset_sha256": "efe46207fde43e4a0901d84934883cfc86aa0cb862aa925aa1f97e821a3958e7",
+    "diagnostics_sha256": "2156f9207a6b4a276d59268a7cce65a96b751f6609824b33a082893fe3edf01f",
+    "artifact_id": 15765787021,
+    "artifact_zip_sha256": "e539b85afb926cee12445f4dfc9b3645a0d7b8d098e0904f38ee0eb979c0913a"
+  }
+}
