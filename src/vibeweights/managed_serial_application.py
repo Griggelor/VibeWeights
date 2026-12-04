@@ -97,10 +97,11 @@ def _resident(peer):
     return peer.receiver.parameter_bytes()+sum(t.numel()*t.element_size() for t in peer.bridge.t.values())
 
 
-def capture_material(root,cores):
+def capture_material(root,cores,*,receiver_count=2):
     """Measure and pin independently staged resident material; no new load."""
     root=_root(root);rows=[];cores=list(cores)
-    require(Counter(type(p) for p in cores)==Counter({ContextGraphPeer:1,ContextWspPeer:2}),"managed serial capture topology")
+    require(type(receiver_count) is int and receiver_count in (2,3) and
+        Counter(type(p) for p in cores)==Counter({ContextGraphPeer:1,ContextWspPeer:receiver_count}),"managed serial capture topology")
     for p in sorted(cores,key=lambda p:p.id):
         p.ready();require(_resident(p)==_size(p),"managed serial capture residency")
         row={"id":p.id,"artifact_sha256":p.artifact_sha256,"bytes":_size(p)}
@@ -112,13 +113,14 @@ def capture_material(root,cores):
             row.update(kind="receiver",root=_relative(root,p.receiver._root),bridge_root=_relative(root,p.bridge.root),
                 bridge_sha256=p.bridge.sha,receiver_provenance=p.receiver.provenance)
         rows.append(row)
-    validate_material(root,rows)
+    validate_material(root,rows,receiver_count=receiver_count)
     return rows
 
 
-def validate_material(root,rows):
-    require(type(rows) is list and len(rows)==3 and all(type(r) is dict for r in rows),"managed serial material schema")
-    require(Counter(r.get("kind") for r in rows)==Counter({"graph":1,"receiver":2}),"managed serial material topology")
+def validate_material(root,rows,*,receiver_count=2):
+    require(type(receiver_count) is int and receiver_count in (2,3) and type(rows) is list and
+        len(rows)==receiver_count+1 and all(type(r) is dict for r in rows),"managed serial material schema")
+    require(Counter(r.get("kind") for r in rows)==Counter({"graph":1,"receiver":receiver_count}),"managed serial material topology")
     require(all(type(r.get("id")) is str for r in rows) and [r["id"] for r in rows]==sorted({r["id"] for r in rows}),"managed serial owner order")
     for r in rows:
         identifier(r["id"]);_hex(r["artifact_sha256"])
