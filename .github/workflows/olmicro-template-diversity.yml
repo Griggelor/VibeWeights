@@ -1,0 +1,62 @@
+name: Real Olmicro equal-label template diversity
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/semantic_template_diversity.py'
+      - 'src/vibeweights/semantic_transfer_protocol.py'
+      - 'scripts/probe_olmicro_template_diversity.py'
+      - 'tests/test_semantic_template_diversity_v08.py'
+      - '.github/workflows/olmicro-template-diversity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]" pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_semantic_template_diversity_v08.py
+      - run: python scripts/acquire_olmicro_source.py --output olmicro-data --pins evidence/olmicro-275m-source-pins.json
+      - run: python scripts/probe_olmicro_template_diversity.py --output template-probe --olmicro-data olmicro-data --olmicro-pins evidence/olmicro-275m-source-pins.json
+      - name: Require actual complete transfer evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vibeweights.qwen3_fragments import _hash
+          from vibeweights.factory import digest
+          p=Path('template-probe')
+          r=json.loads((p/'report.json').read_text())
+          assert r['status']=='COMPLETED' and r['contract']=='olmicro-template-diversity-v1'
+          assert r['dataset_sha256']==_hash(json.loads((p/'fixtures.json').read_text()))
+          assert r['prediction_sha256']==_hash(json.loads((p/'predictions.json').read_text()))
+          assert r['feature_material_sha256']==digest(p/'features.safetensors')
+          assert r['head_material_sha256']==digest(p/'heads.safetensors')
+          assert len(r['results'])==6 and set(r['gates'])=={'single','mixed'}
+          assert r['practice_cases_per_arm']==48 and r['held_cases']==128
+          assert r['diversity_pass']==all(r['diversity_gates'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: olmicro-template-diversity-evidence
+          path: |
+            template-probe/fixtures.json
+            template-probe/predictions.json
+            template-probe/report.json
+            template-probe/features.safetensors
+            template-probe/heads.safetensors
+          if-no-files-found: warn
