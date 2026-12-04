@@ -1,0 +1,63 @@
+name: Real frozen receiver competence and pooling controls
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/semantic_anchor_bridge.py'
+      - 'src/vibeweights/semantic_transfer_protocol.py'
+      - 'scripts/probe_frozen_receiver_competence.py'
+      - 'tests/test_semantic_receiver_probe_v08.py'
+      - 'src/vibeweights/semantic_receiver_probe.py'
+      - '.github/workflows/frozen-receiver-competence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e ".[fragments]" pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_semantic_anchor_transfer_v08.py
+      - run: python scripts/acquire_olmicro_source.py --output olmicro-data --pins evidence/olmicro-275m-source-pins.json
+      - run: python scripts/probe_frozen_receiver_competence.py --output receiver-probe --olmicro-data olmicro-data --olmicro-pins evidence/olmicro-275m-source-pins.json
+      - name: Require actual complete transfer evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vibeweights.qwen3_fragments import _hash
+          from vibeweights.factory import digest
+          p=Path('receiver-probe')
+          r=json.loads((p/'report.json').read_text())
+          assert r['status']=='COMPLETED' and r['contract']=='frozen-receiver-competence-v1'
+          assert r['dataset_sha256']==_hash(json.loads((p/'fixtures.json').read_text()))
+          assert r['prediction_sha256']==_hash(json.loads((p/'predictions.json').read_text()))
+          assert r['feature_material_sha256']==digest(p/'features.safetensors')
+          assert r['head_material_sha256']==digest(p/'heads.safetensors')
+          assert len(r['results'])==12 and len(r['screens'])==6
+          assert r['practice_cases']==48 and r['held_cases']==96
+          assert all(x['passes']==all(all(y.values()) for y in x['splits'].values()) for x in r['screens'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frozen-receiver-competence-evidence
+          path: |
+            receiver-probe/fixtures.json
+            receiver-probe/predictions.json
+            receiver-probe/report.json
+            receiver-probe/features.safetensors
+            receiver-probe/heads.safetensors
+          if-no-files-found: warn
