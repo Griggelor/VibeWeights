@@ -22,6 +22,8 @@ from .reachability_learned_gates import LearnedReachability,SHAPES,WEIGHT_BYTES,
 from .reachability_weights import N,STEPS,MAX_BATCH
 
 CONTRACT="graph-acquired-majority-v1"
+NORMALIZED_CONTRACT="graph-acquired-majority-pooling-v2"
+POOLINGS=("fixed-sum-v1","active-mean-v1","active-mean-size-v1")
 SEEDS=(159001,159002,159003)
 MODES=("trained","initial","shuffled")
 ALL_SHAPES={**SHAPES,"majority.w":(1,2),"majority.b":(1,)}
@@ -33,6 +35,20 @@ def features(state,x):
         raise ContractError("graph competence features")
     # Fixed generic sum pooling, not a threshold or comparison of counts.
     return torch.stack((state.sum(1),x[:,-N:].sum(1)),dim=1)/N
+
+def pooled_features(state,x,*,pooling):
+    if pooling not in POOLINGS:
+        raise ContractError("graph competence pooling")
+    sums=features(state,x)
+    if pooling==POOLINGS[0]:return sums
+    # Mean over active positions is generic length normalization, not a
+    # compiled majority threshold. The original state and mask channels
+    # stay separate; the size-aware control retains the original size input.
+    count=sums[:,1]
+    if not torch.isfinite(count).all() or not (count>0).all() or not (count<=1).all():
+        raise ContractError("graph competence active count")
+    return torch.stack((sums[:,0]/count,torch.ones_like(count) if pooling==POOLINGS[1] else count),dim=1)
+
 
 def fit(x,y,*,seed,mode):
     if (seed not in SEEDS or mode not in MODES or x.shape!=(48,2)
@@ -66,13 +82,13 @@ def fit(x,y,*,seed,mode):
     return t,{"initial":initial,"closure_calls":calls,"examples":48,
         "teacher_correct":int(((F.linear(x,t["majority.w"],t["majority.b"]).flatten()>0).long()==labels.long()).sum())}
 
-def stage(root,parent,*,id,seed,mode,teacher_x,teacher_y,teacher_sha256):
+def stage(root,parent,*,id,seed,mode,teacher_x,teacher_y,teacher_sha256,pooling=POOLINGS[0]):
     identifier(id);_hex(teacher_sha256)
     if type(parent) is not LearnedReachability or parent.m["recipe"]["mode"]!="trained":
         raise ContractError("competence parent")
     parent.assert_live();root=Path(root).resolve()
     if root.exists():raise ContractError("competence output exists")
-    new,report=fit(features(parent.forward(teacher_x,return_state=True),teacher_x),teacher_y,seed=seed,mode=mode)
+    new,report=fit(pooled_features(parent.forward(teacher_x,return_state=True),teacher_x,pooling=pooling),teacher_y,seed=seed,mode=mode)
     t={**{k:v.clone() for k,v in parent.t.items()},**new}
     root.parent.mkdir(parents=True,exist_ok=True)
     tmp=Path(tempfile.mkdtemp(prefix=".graph-competence-",dir=root.parent))
@@ -83,6 +99,7 @@ def stage(root,parent,*,id,seed,mode,teacher_x,teacher_y,teacher_sha256):
             "teacher_sha256":teacher_sha256,"fit":report,"weights_sha256":digest(tmp/"weights.safetensors"),
             "file_bytes":(tmp/"weights.safetensors").stat().st_size,"weight_bytes":BYTES,
             "shapes":{k:list(v) for k,v in ALL_SHAPES.items()},"torch_version":str(torch.__version__)}
+        if pooling!=POOLINGS[0]:m.update(contract=NORMALIZED_CONTRACT,pooling=pooling)
         sha=_hash(m);_write(tmp/"manifest.json",{"manifest":m,"sha256":sha})
         check=AcquiredGraph(tmp,expected_sha256=sha)
         if any(not torch.equal(v,check.t[k]) for k,v in t.items()):raise ContractError("competence reload")
@@ -97,9 +114,12 @@ class AcquiredGraph:
             p=self.root/"manifest.json"
             if p.stat().st_size>32768:raise ContractError("competence manifest bound")
             raw=json.loads(p.read_text(encoding="utf-8"));m=raw["manifest"]
+            pooling=m.get("pooling",POOLINGS[0])
+            keys={"contract","id","parent_sha256","parent_weights_sha256","seed","mode","teacher_sha256","fit","weights_sha256","file_bytes","weight_bytes","shapes","torch_version"}
+            if pooling!=POOLINGS[0]:keys.add("pooling")
             if (set(raw)!={"manifest","sha256"} or raw["sha256"]!=expected_sha256 or _hash(m)!=expected_sha256
-                or set(m)!={"contract","id","parent_sha256","parent_weights_sha256","seed","mode","teacher_sha256","fit","weights_sha256","file_bytes","weight_bytes","shapes","torch_version"}
-                or m["contract"]!=CONTRACT or m["seed"] not in SEEDS or m["mode"] not in MODES
+                or set(m)!=keys or pooling not in POOLINGS
+                or m["contract"]!=(CONTRACT if pooling==POOLINGS[0] else NORMALIZED_CONTRACT) or m["seed"] not in SEEDS or m["mode"] not in MODES
                 or m["torch_version"]!=str(torch.__version__) or m["weight_bytes"]!=BYTES
                 or m["shapes"]!={k:list(v) for k,v in ALL_SHAPES.items()}):
                 raise ContractError("competence material identity")
@@ -113,10 +133,10 @@ class AcquiredGraph:
                 raise ContractError("competence tensor contract")
             if digest(p)!=m["weights_sha256"]:raise ContractError("competence material changed")
         except (OSError,ValueError,TypeError,KeyError) as e:raise ContractError("competence artifact") from e
-        self.t=t;self.m=m;self.artifact_sha256=expected_sha256
+        self.t=t;self.m=m;self.artifact_sha256=expected_sha256;self.pooling=pooling
         self._tensor_sha={k:_hash(v.tolist()) for k,v in t.items()}
     def assert_live(self):
-        if (digest(self.root/"weights.safetensors")!=self.m["weights_sha256"] or _hash(self.m)!=self.artifact_sha256
+        if (self.pooling!=self.m.get("pooling",POOLINGS[0]) or digest(self.root/"weights.safetensors")!=self.m["weights_sha256"] or _hash(self.m)!=self.artifact_sha256
             or any(_hash(v.tolist())!=self._tensor_sha[k] for k,v in self.t.items())):
             raise ContractError("competence live material")
     @torch.inference_mode()
@@ -124,6 +144,6 @@ class AcquiredGraph:
         if task=="reachability":return LearnedReachability.forward(self,x,steps=steps)
         if task!="majority":raise ContractError("competence task")
         r=LearnedReachability.forward(self,x,steps=steps,return_state=True)
-        return F.linear(features(r,x),self.t["majority.w"],self.t["majority.b"]).flatten()
+        return F.linear(pooled_features(r,x,pooling=self.pooling),self.t["majority.w"],self.t["majority.b"]).flatten()
     def predict(self,x,*,task="reachability",steps=STEPS):
         return [int(v>(.5 if task=="reachability" else 0.)) for v in self.forward(x,task=task,steps=steps).tolist()]
