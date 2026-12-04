@@ -51,7 +51,10 @@ def independent_truth(text):
     return int((a,b)==(x,y))
 
 def generate():
-    rng=random.Random(SEED);used=set();rows=[];anchors=[]
+    return generate_with(SEED,VOCAB,LEXICAL,ANCHOR_WORDS)
+
+def generate_with(seed,vocab,lexical,anchor_words):
+    rng=random.Random(seed);used=set();rows=[];anchors=[]
     def pairs(words,count,split):
         candidates=[(a,b) for i,a in enumerate(words) for b in words[i+1:] if frozenset((a,b)) not in used]
         rng.shuffle(candidates)
@@ -71,9 +74,9 @@ def generate():
                 if Counter(re.findall(r"[A-Za-z]+",two[0]["text"]))!=Counter(re.findall(r"[A-Za-z]+",two[1]["text"])):
                     raise ContractError("semantic pair lexical mismatch")
             yield from two
-    anchors=[r["text"] for r in pairs(ANCHOR_WORDS,32,"anchors")]
-    for sp,n in SPLITS.items():rows.extend(pairs(LEXICAL if sp=="lexical_ood" else VOCAB,n,sp))
+    anchors=[r["text"] for r in pairs(anchor_words,32,"anchors")]
+    for sp,n in SPLITS.items():rows.extend(pairs(lexical if sp=="lexical_ood" else vocab,n,sp))
     all_text=anchors+[r["text"] for r in rows]
     if len(anchors)!=64 or len(rows)!=144 or len(set(all_text))!=len(all_text):
         raise ContractError("semantic fixture coverage")
-    return {"contract":CONTRACT,"seed":SEED,"anchors":anchors,"rows":rows}
+    return {"contract":CONTRACT,"seed":seed,"anchors":anchors,"rows":rows}
