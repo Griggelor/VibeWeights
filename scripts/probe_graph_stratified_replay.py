@@ -1,5 +1,6 @@
 """Matched fresh invitation feedback controls with existing local policies."""
 import argparse
+from vibeweights.fixture_memo import memoized_fixture
 import json
 from pathlib import Path
 import torch
@@ -28,6 +29,7 @@ POLICIES=("directional-v1",)
 ORDERS=("interleaved","rare-first")
 PRACTICE={"both":6,"graph":78,"parity":6,"neither":6}
 
+@memoized_fixture
 def fresh_fixtures():
     old,_=fixtures()
     require(_hash(old)=="ef61f03da8eeda7736e4756c389474605f282f426d314530fb37ecf4984c5762","dev149 pin")

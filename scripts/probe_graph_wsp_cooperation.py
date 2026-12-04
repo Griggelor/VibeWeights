@@ -5,6 +5,7 @@ semantic translation. All-active evidence before local head practice, then
 frozen natural selection and separate-process cold restart. No Qwen claim.
 """
 import argparse
+from vibeweights.fixture_memo import memoized_fixture
 import json
 import random
 from pathlib import Path
@@ -38,6 +39,7 @@ SPLITS={"practice":24,"holdout":12,"length_ood":12,"structure_ood":12}
 
 def require(ok,why):
     if not ok:raise ContractError(why)
+@memoized_fixture
 def fixtures():
     seen={r["structure"] for f in (original_data,cf_data,direct_data,learning_data) for r in f()["rows"]}
     rng=random.Random(SEED);rows=[]

@@ -5,6 +5,7 @@ separate selection fixtures and final retention, matched zero-birth arm.
 This is a bounded lifecycle experiment, not automatic production evolution.
 """
 import argparse
+from vibeweights.fixture_memo import memoized_fixture
 import json
 import random
 from pathlib import Path
@@ -35,6 +36,7 @@ from probe_graph_local_participation import fixtures as participation
 SEEDS=(154001,154002)
 FAMILIES=("holdout","length_ood","structure_ood")
 VERIFIER=_hash({"contract":"graph-two-cycle-evolution-v1","oracle":"independent-bfs-warshall-signed-ports"})
+@memoized_fixture
 def fixtures():
     seen={r["structure"] for f in (original_data,cf_data,direct_data,learning_data) for r in f()["rows"]}
     seen.update(s for row in mixed() for s in row["structures"])

@@ -7,6 +7,7 @@ are exposed as model input. The original v1 fixtures are preserved.
 from collections import Counter
 from itertools import combinations
 import random
+from .fixture_memo import memoized_fixture
 from .abi import ContractError
 from .qwen3_fragments import _hash
 from .reachability_protocol import (generate as v1_generate,encode,decode,bfs_distances,
@@ -57,6 +58,7 @@ def _draw(rng,split):
             return pair
     return None
 
+@memoized_fixture
 def generate():
     prior={r["structure"] for r in v1_generate()["rows"]}
     seen=set(prior);rows=[]

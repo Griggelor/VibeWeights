@@ -1,5 +1,6 @@
 """Fresh bounded full-weight mutation retention; no posthoc selection."""
 import argparse
+from vibeweights.fixture_memo import memoized_fixture
 import json
 import random
 from pathlib import Path
@@ -24,6 +25,7 @@ SEEDS=(147001,147002,147003)
 SPLITS=("holdout","length_ood","structure_ood")
 def require(ok,why):
     if not ok:raise ContractError(why)
+@memoized_fixture
 def fixtures():
     seen={r["structure"] for f in (original,cf,direct,learned) for r in f()["rows"]}
     seen.update(s for r in mixed() for s in r["structures"]);prior=len(seen);rows=[]
