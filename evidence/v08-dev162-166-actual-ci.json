@@ -1,0 +1,414 @@
+{
+  "date": "2026-12-04",
+  "dev162": {
+    "pr": 151,
+    "head": "3d562f41cb80259c30d109bfaf36daa6944ab3d2",
+    "merged": "4f3292e1e3983815fd7d462cf63bf421b6ce74e4",
+    "exact_head": {
+      "success": 4,
+      "total": 4
+    },
+    "previous_combined_cpu": {
+      "run": 47348061510,
+      "conclusion": "success"
+    },
+    "combined_cpu": {
+      "run": 47350599118,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "dev163": {
+    "pr": 152,
+    "head": "eae28c5b07cf9ee058c20bbf914726e675e572c1",
+    "exact_head": {
+      "success": 33,
+      "total": 33
+    },
+    "actual": {
+      "run": 47348805992,
+      "job": 145095477708,
+      "conclusion": "success",
+      "unit_tests": 7,
+      "prior": 3618,
+      "new_graphs": 32,
+      "practice": 8,
+      "held": 24,
+      "results": {
+        "direct": {
+          "verified": 24,
+          "joint": 24,
+          "native_forwards": 96
+        },
+        "trained": {
+          "verified": 24,
+          "joint": 24,
+          "native_forwards": 96
+        }
+      },
+      "budget_rollback": true,
+      "oracle_rollback": true,
+      "cold_replay": true,
+      "frozen_heads": true,
+      "serial_social_pass": true,
+      "dataset_sha256": "1a54862cd0939328bc956b3a29443d2f53af6f78f62f75a9465622aaf7c24810",
+      "records_sha256": "449d87817f65c60a1ca68d3efac4ecaad1b9ce915befe850f6200ceeeb9b6426",
+      "artifact": 15848183640,
+      "zip_sha256": "ab0ede2a2a43c464d77fd2987af108b5b9d03a1c343c11d2fdb2d03e8ab28710"
+    },
+    "merged": "0910dff8a186ec5a8fae843d299e1e5a3d728926",
+    "combined_cpu": {
+      "run": 47387269573,
+      "status": "in_progress"
+    }
+  },
+  "dev164": {
+    "pr": 153,
+    "head": "9ed56f331d30d4637955a3a01a112703bda196d4",
+    "exact_head": {
+      "success": 4,
+      "total": 4
+    },
+    "actual": {
+      "run": 47350221624,
+      "job": 145100367651,
+      "conclusion": "success",
+      "unit_tests": 4,
+      "historical_exclusions": 3650,
+      "new_graphs": 384,
+      "histories": 2,
+      "teacher_per_history": 48,
+      "held_per_history": 144,
+      "seeds": 3,
+      "artifacts": 54,
+      "teacher_and_parent_files_absent": true,
+      "original_and_relabel_equal": true,
+      "results": {
+        "fixed-sum-v1": {
+          "trained": 132,
+          "initial": 72,
+          "reversed": 12,
+          "one_step": 72,
+          "old": 144,
+          "n12": 12
+        },
+        "active-mean-v1": {
+          "trained": 144,
+          "initial": 72,
+          "reversed": 0,
+          "one_step": 72,
+          "old": 144,
+          "n12": 24
+        },
+        "active-mean-size-v1": {
+          "trained": 144,
+          "initial": 72,
+          "reversed": 0,
+          "one_step": 72,
+          "old": 144,
+          "n12": 24
+        }
+      },
+      "n12_cases": 24,
+      "primary_pass": true,
+      "acquisition_pass_by_pooling": {
+        "fixed-sum-v1": false,
+        "active-mean-v1": true,
+        "active-mean-size-v1": true
+      },
+      "dataset_sha256": "66371ada93911b9f52a1587de4dcbea34e6007d1a82f44d2d9e865ac716a3d48",
+      "prediction_sha256": "d8415d8ff8094d6bd9c689113d1d841242605ab6b1375023f90f436127a4fdd2",
+      "artifact": 15850398017,
+      "zip_sha256": "435d30e5d9b670bbb91d3046c58a969ead50fdb6da8a206530124474feabab50"
+    }
+  },
+  "dev165": {
+    "pr": 154,
+    "head": "52001fe1fd501ba7952b79726414eadc1ad91cfa",
+    "base": "9ed56f331d30d4637955a3a01a112703bda196d4",
+    "planned_new_graphs": 672,
+    "planned_exclusions": 4034,
+    "planned_histories": 2,
+    "planned_new_teacher_labels": 48,
+    "planned_held_new": 144,
+    "planned_held_retention": 144,
+    "planned_artifacts": 18,
+    "workflow": 47351237008,
+    "actual_job": 145103911191,
+    "actual_result": {
+      "run": 47351237008,
+      "job": 145103911191,
+      "conclusion": "success",
+      "targeted_tests": 5,
+      "prior": 4034,
+      "new_graphs": 672,
+      "histories": 2,
+      "seeds": 3,
+      "first_teacher_per_history": 48,
+      "second_teacher_per_history": 48,
+      "held_second": 144,
+      "held_retention": 144,
+      "second_trained": 144,
+      "second_initial": 72,
+      "second_reversed": 0,
+      "second_one_step": 72,
+      "first_retained": 144,
+      "first_retained_new_cases": 144,
+      "reachability_retained": 288,
+      "original_and_relabel_exact": true,
+      "weight_bytes": 99244,
+      "parent_and_teacher_files_absent": true,
+      "two_cycle_pass": true,
+      "dataset_sha256": "3c45aa1e5a6c7c72e512acd589620358f612226ec8ec37702db33e00f03c6df2",
+      "prediction_sha256": "88d1790436562e0c05620ec96e9c16a613dd1eb07748e09fa7fe17d9fea23886",
+      "artifact": 15848344533,
+      "zip_sha256": "bf2be3e287f1294613b275e07257af2482c55e95f66b745141090c20b321c877"
+    },
+    "exact_head": {
+      "success": 3,
+      "total": 3
+    }
+  },
+  "scope": "snapshot of actual CI reports and staged candidate; no automatic admission, general task/partner selection, registry, GPU/UMA or Objective 1 acceptance",
+  "dev166": {
+    "pr": 155,
+    "initial_head": "79def3e8fd55684d1820973dca133b5f2593bebc",
+    "head": "459d6be1cc3744a6357d5b6cd7a636679dcc05e3",
+    "base": "0910dff8a186ec5a8fae843d299e1e5a3d728926",
+    "planned": {
+      "historical_exclusions": 4706,
+      "graph_structures": 192,
+      "practice": 160,
+      "held": 80,
+      "owners": 3,
+      "ports": 3,
+      "graph_payload_max": 48,
+      "families": [
+        "graph",
+        "serial",
+        "parity",
+        "mixed",
+        "neither"
+      ],
+      "control": "constant",
+      "primary": "generic normalized hashed leading-symbol histogram"
+    },
+    "actual_result": null,
+    "scope": "bounded supplied typed transport; no general multi-hop, alternate peer consent, managed residency or autonomous admission",
+    "exact_head_snapshot": {
+      "total": 35,
+      "runs": [
+        {
+          "name": "Qwen3 structural fragment A0",
+          "id": 47387964177,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 shot-rooted coalition recall",
+          "id": 47387963620,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Graph stratified local reward replay",
+          "id": 47387963947,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 shared native blocks",
+          "id": 47387963935,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 historical conflict negotiation",
+          "id": 47387964571,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "VibeWeights CPU CI",
+          "id": 47387963641,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real fragment isolated activation credit",
+          "id": 47387964128,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 experiential peer deference",
+          "id": 47387964062,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Social native causal serial execution",
+          "id": 47387963764,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Actual dev131 Q8 journal compatibility",
+          "id": 47387963852,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 experiential coalition consolidation",
+          "id": 47387963711,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real cooperative Q8 functional retention",
+          "id": 47387963573,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 bounded empty workspace exploration",
+          "id": 47387964016,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Graph verified redundant invitation feedback",
+          "id": 47387964235,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 local proposal coordination",
+          "id": 47387963885,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 additive social population growth",
+          "id": 47387963958,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Experiential social-head reference",
+          "id": 47387963936,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 causal peer credit and experience order",
+          "id": 47387963982,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 segment-aware consolidation",
+          "id": 47387963998,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 local shadow practice growth",
+          "id": 47387963837,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "LoopedWSP social ABI admission",
+          "id": 47387963581,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 local nonlinear social heads",
+          "id": 47387963938,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 directional self credit",
+          "id": 47387963792,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 bounded cold exposure",
+          "id": 47387963848,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 exact composite negotiation",
+          "id": 47387963571,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Olmicro native social ABI admission",
+          "id": 47387963952,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Managed graph WSP serial composition",
+          "id": 47387963870,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Independent native serial peer workspace",
+          "id": 47387964123,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Graph recurrent native integration",
+          "id": 47387963901,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 same-proof consolidation calibration",
+          "id": 47387963682,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 blind fragment evolution",
+          "id": 47387963993,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 verified shadow pair cooperation",
+          "id": 47387964613,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 fragment social reference",
+          "id": 47387963577,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Graph two-cycle local evolution and retention",
+          "id": 47387963820,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Graph majority matched size curriculum",
+          "id": 47387963944,
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    }
+  }
+}
