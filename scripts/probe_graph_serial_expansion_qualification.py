@@ -12,6 +12,7 @@ import torch
 from vibeweights.coalition import Cooperation
 from vibeweights.managed_serial_application import ManagedSerialApplication,qualify,IMPULSE,_boundary,_size,_release
 from vibeweights.serial_expansion_qualification import qualify_serial_expansion,read_serial_expansion
+from vibeweights.serial_expansion_staging import describe_expansion_candidate,prepare_expansion_candidate
 from vibeweights.social_serial import CONTEXT_POLICY,FOUR_POLICY,diagnostic_budget,METRICS
 from vibeweights.social_serial_context import ContextGraphPeer,ContextWspPeer
 from vibeweights.graph_native_core import GraphNativeCore
@@ -67,7 +68,19 @@ def main():
                 v.set(row);seed=int(_hash(["managed-serial-practice-v1",i])[:16],16)%2**63
                 app.run(f"practice-{i}",row["payload"],learn=True,seed=seed)
             parent_source=_boundary(db.db,order,app._spec);resources=app.resources()
-            candidate=receiver("b",mode,"candidate")
+            # Existing pinned reference material, independent allocation.
+            # No extra receiver construction before the projected cap.
+            template=next(r for r in app._materials if r["id"]==(p if mode=="paired" else q))
+            descriptor=describe_expansion_candidate(app,"b",receiver_root=template["root"],
+                bridge_root=template["bridge_root"],bridge_sha256=template["bridge_sha256"])
+            projected=descriptor["required_bytes"]
+            refuse(lambda:prepare_expansion_candidate(app,descriptor,weight_budget_bytes=projected-1),"projected weight cap")
+            require(_boundary(db.db,order,app._spec)==parent_source and app.resources()==resources,
+                "expansion staging cap refusal preserves parent")
+            candidate=prepare_expansion_candidate(app,descriptor,weight_budget_bytes=projected)
+            require(candidate.receiver is not app._pop.cores[template["id"]].receiver and
+                candidate.bridge is not app._pop.cores[template["id"]].bridge and
+                cap+_size(candidate)==projected,"expansion independent exact-cap staging")
             audit=Cooperation(root/f"audit-{order}.sqlite")
             try:
                 future=SimpleNamespace(cores={**app._pop.cores,"b":candidate},credit_policy=FOUR_POLICY)
@@ -106,7 +119,7 @@ def main():
                     "qualification_cases":len(cohort),"actual_receipts":len(record["receipt_pins"]),"required_bytes":newcap,
                     "planned":record["planned"]}
                 records[order]=record["receipt_pins"]
-                gates[order]={"preflight_refusals":True,"positive_actual_qualification":True,"original_competence_retained":True,
+                gates[order]={"cold_staging_cap_refusal":True,"independent_exact_cap_staging":True,"preflight_refusals":True,"positive_actual_qualification":True,"original_competence_retained":True,
                     "parent_unchanged":True,"corrupt_proof_refused":True,"stale_proof_refused":True}
             finally:audit.close();_release([candidate]);app.release()
     finally:db.close()
