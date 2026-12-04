@@ -35,3 +35,14 @@ def test_serial_budget_and_opt_in_boundary():
         r=pop.run("s","e",[1.],[1.],lambda v:(v==(1.,),float(v==(1.,))),oracle_id="o",all_active=True)
         assert r["verified"] and "serial_causal" not in r and "serial_budget" not in pop.spec
     finally:db.close()
+
+
+def test_serial_genesis_contract_and_no_additive_growth():
+    import json
+    from vibeweights.qwen3_fragments import _hash
+    from vibeweights.social_revisions import _decode,additive
+    spec={"contract":"social-episodes-v1","width":1,"output_width":1,"cores":{"g":"1"*64,"w":"2"*64},"credit_policy":"serial-causal-v1"}
+    assert _decode(json.dumps(spec),_hash(spec))==spec
+    grown={**spec,"cores":{**spec["cores"],"other":"3"*64}}
+    assert not additive(spec,grown)
+    with pytest.raises(ContractError):_decode(json.dumps(grown),_hash(grown))
