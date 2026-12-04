@@ -1,0 +1,63 @@
+name: Graph stratified local reward replay
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/social_head_replay.py'
+      - 'src/vibeweights/social_learning.py'
+      - 'tests/test_stratified_local_replay_v08.py'
+      - 'scripts/probe_graph_stratified_replay.py'
+      - '.github/workflows/graph-stratified-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_stratified_local_replay_v08.py
+      - name: Acquire pinned WSP material
+        run: |
+          set -euo pipefail
+          mkdir -p upstream/weights/networks
+          for name in LICENSE weights/networks/parity.json weights/networks/parity.npz; do
+            curl --fail --location --retry 3 "https://raw.githubusercontent.com/mbzuai-oryx/LoopedWSP/2752cd9f2d2e1e3e30e6686b3dbc23d8bcab875c/$name" -o "upstream/$name"
+          done
+      - run: python scripts/probe_graph_stratified_replay.py --output graph-stratified --wsp-source upstream
+      - name: Require actual mixed evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vibeweights.qwen3_fragments import _hash
+          p=Path('graph-stratified')
+          r=json.loads((p/'report.json').read_text())
+          assert r['status']=='COMPLETED'
+          assert r['dataset_sha256']==_hash(json.loads((p/'fixtures.json').read_text()))
+          assert r['contract']=='graph-stratified-local-replay-v1'
+          assert r['diagnostics_sha256']==_hash(json.loads((p/'diagnostics.json').read_text()))
+          assert len(r['results'])==12 and len(r['gates'])==36
+          assert r['practice']==r['held']==96 and r['new_graphs']==264
+          assert r['practice_counts']=={'both':6,'graph':78,'parity':6,'neither':6}
+          assert all(set(x['arms'])=={'off','on','forced'} for x in r['results'].values())
+          assert all(sum(v['cases'] for v in a.values())==96 for x in r['results'].values() for a in x['arms'].values())
+          assert all(v['no_unsupported_release'] for v in r['gates'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graph-stratified-replay-evidence
+          path: graph-stratified/
+          if-no-files-found: error
