@@ -327,7 +327,140 @@
     "run": 47312354169,
     "original_regression": 47312353894,
     "cpu": 47312353991,
-    "actual_result": null,
+    "actual_result": {
+      "head": "0e6998b6fd20c511dfe2c0206df9008ebb3197a5",
+      "run": 47312354169,
+      "job": 144970622180,
+      "conclusion": "success",
+      "scientific_full_screen": false,
+      "columns": [
+        "holdout_correct",
+        "lexical_ood_correct",
+        "template_ood_correct",
+        "holdout_pairs",
+        "lexical_ood_pairs",
+        "template_ood_pairs"
+      ],
+      "held_per_split": 32,
+      "pairs_per_split": 16,
+      "results": {
+        "qwen-mean": [
+          17,
+          18,
+          19,
+          5,
+          3,
+          3
+        ],
+        "qwen-last": [
+          16,
+          17,
+          16,
+          5,
+          1,
+          0
+        ],
+        "qwen-position": [
+          18,
+          16,
+          14,
+          4,
+          3,
+          1
+        ],
+        "qwen_embedding-mean": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "qwen_embedding-last": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "qwen_embedding-position": [
+          17,
+          16,
+          16,
+          1,
+          0,
+          1
+        ],
+        "olmicro-mean": [
+          30,
+          27,
+          17,
+          14,
+          11,
+          1
+        ],
+        "olmicro-last": [
+          27,
+          26,
+          17,
+          11,
+          10,
+          1
+        ],
+        "olmicro-position": [
+          29,
+          28,
+          18,
+          13,
+          12,
+          3
+        ],
+        "olmicro_embedding-mean": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "olmicro_embedding-last": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "olmicro_embedding-position": [
+          17,
+          16,
+          17,
+          1,
+          0,
+          2
+        ]
+      },
+      "dataset_sha256": "7426a99cf5d44b5540a775ce542258043d48b820d1314a6416cc34fa78273bad",
+      "prediction_sha256": "441edf5f139c9c49becd47acb3e5e160906fb0f3f59b6a0c2c670804725ce915",
+      "feature_material_sha256": "4151b1756749415e69a566ff8d85035df7b2bf24f7b642c6c32aae7003757bfe",
+      "head_material_sha256": "bb8963417216e8becd45fa9d1295a5138299efbe780adb0ab49acef580b77fc1",
+      "artifact_id": 15828574066,
+      "artifact_zip_sha256": "9df29387aa47b5345fe2a064b7b9078f62f025115cb9fc936c0f539587127cb8",
+      "work": {
+        "qwen": {
+          "tokens": 2128,
+          "block_token_visits": 8512,
+          "owned_weight_bytes": 874024960
+        },
+        "olmicro": {
+          "tokens": 2128,
+          "block_token_visits": 10640,
+          "owned_weight_bytes": 550987520
+        }
+      },
+      "scope": "Olmicro all three representations pass holdout and lexical OOD, none template OOD; Qwen none full; pooling alone not sufficient on tested task"
+    },
     "planned_practice": 48,
     "planned_held": 96,
     "planned_arms": 12,
@@ -365,6 +498,62 @@
         {
           "id": 47312354169,
           "name": "Real frozen receiver competence and pooling controls",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "latest_gates": [
+    {
+      "dev": 156,
+      "head": "c1469183297e55850cf55d938309af35f4df4b54",
+      "workflows": [
+        {
+          "id": 47312660160,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 157,
+      "head": "0e6998b6fd20c511dfe2c0206df9008ebb3197a5",
+      "workflows": [
+        {
+          "id": 47312353991,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47312353894,
+          "name": "Real Qwen Olmicro unlabeled anchor transfer",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47312354169,
+          "name": "Real frozen receiver competence and pooling controls",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 158,
+      "head": "7d495c901f64fcc77bbd72d9215bf4cf1b2c0336",
+      "workflows": [
+        {
+          "id": 47312935535,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47312935630,
+          "name": "Real Olmicro equal-label template diversity",
           "status": "completed",
           "conclusion": "success"
         }
