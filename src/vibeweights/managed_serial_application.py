@@ -197,6 +197,7 @@ def _episode(db,session,episode,spec):
         require(r["candidate"]==attempts[-1]["candidate"] and r["verified"] is attempts[-1]["assessment"]["verified"] and
             (not r["verified"] or r["released"]==r["candidate"]),"managed serial full intervention binding")
         return r,row[2]
+    except ContractError:raise
     except (ValueError,TypeError,KeyError,IndexError) as e:raise ContractError("managed serial episode schema") from e
 
 
