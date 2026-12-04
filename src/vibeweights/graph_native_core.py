@@ -43,6 +43,7 @@ class GraphNativeCore:
             self._cls=GraphDescendantKernel;self._shapes,self._required=architecture(m["architecture"])
             if m["count"]!=count:raise ContractError("graph descendant port binding")
         elif self.kind==CONTINUAL_KIND:
+            if count!=3:raise ContractError("continual native qualification port count")
             from .graph_continual_competence import ContinualGraph,SHAPES,WEIGHT_BYTES
             self._cls=ContinualGraph;self._required=WEIGHT_BYTES;self._shapes=SHAPES
         else:raise ContractError("graph native supported material only")

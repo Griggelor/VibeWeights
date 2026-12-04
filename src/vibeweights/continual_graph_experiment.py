@@ -37,7 +37,8 @@ def second_label(payload):
     return int(3*k>=2*n),majority,k
 
 
-def draw_second(excluded,*,seed,plan=PLAN):
+def draw_second(excluded,*,seed,plan=PLAN,max_payload=None):
+    require(max_payload is None or type(max_payload) is int and 4<=max_payload<=128,"second transport cap")
     seen=set(excluded);rows=[]
     for split,size,goal in plan:
         rng=random.Random(int(_hash(["second",seed,split,size])[:16],16))
@@ -46,7 +47,7 @@ def draw_second(excluded,*,seed,plan=PLAN):
         for _ in range(60000):
             if made==goal:break
             pair=_draw(rng,family)
-            if pair is None or pair[0][0][0]!=size:continue
+            if pair is None or pair[0][0][0]!=size or (max_payload is not None and any(len(p)>max_payload for p,_ in pair)):continue
             if {len(bfs_distances(*decode(p)[:3])) for p,_ in pair}!=boundary(size):continue
             sigs=[structural_signature(*decode(p)[:2]) for p,_ in pair]
             if len(set(sigs))!=2 or set(sigs)&seen:continue

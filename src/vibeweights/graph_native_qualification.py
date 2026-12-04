@@ -111,6 +111,12 @@ def qualify(cooperation,session,core,cases):
         db.execute("""CREATE TABLE IF NOT EXISTS graph_native_qualifications_v1(
             session TEXT NOT NULL, artifact TEXT NOT NULL, record TEXT NOT NULL, sha TEXT NOT NULL,
             PRIMARY KEY(session,artifact))""")
+        from .social_revisions import history
+        existing=db.execute("SELECT record,sha FROM graph_native_qualifications_v1 WHERE session=? AND artifact=?",
+            (session,core.artifact_sha256)).fetchone()
+        chain=history(db,session)
+        require(existing is not None or not any(core.artifact_sha256 in spec["cores"].values()
+            for spec,_ in chain),"qualification cannot be added retroactively")
         db.execute("INSERT OR IGNORE INTO graph_native_qualifications_v1 VALUES(?,?,?,?)",
             (session,core.artifact_sha256,raw,sha))
         require(db.execute("SELECT record,sha FROM graph_native_qualifications_v1 WHERE session=? AND artifact=?",

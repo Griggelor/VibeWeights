@@ -56,10 +56,8 @@ def fixtures():
         plan=(("holdout",8,n),("holdout",10,n),("structure_ood",9,n))
         majority=draw_rows(seen,plan,seed=seed,max_payload=48)
         seen.update(r["structure"] for r in majority)
-        second=draw_second(seen,seed=seed,plan=plan)
-        # Second generator has no transport cap; selected fixed n and
-        # graph density must fit individual port, checked before work.
-        require(all(len(r["payload"])<=62 for r in second),"managed second transport bound")
+        second=draw_second(seen,seed=seed,plan=plan,max_payload=48)
+        require(all(len(r["payload"])<=48 for r in second),"managed second transport bound")
         seen.update(r["structure"] for r in second)
         cohorts[phase]=[r["payload"] for r in majority+second]
     require(len(cohorts["qualification"])==48 and len(cohorts["held"])==96 and len(seen)==5298,
