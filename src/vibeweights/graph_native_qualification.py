@@ -173,3 +173,37 @@ def bind_qualified_population(pop,session,*,weight_budget_bytes):
         db.commit()
         return chain[0][1]
     except BaseException:db.rollback();raise
+
+
+def extend_qualified_population(pop,session,core,*,expected_sha256,weight_budget_bytes):
+    """Bounded additive admission of one qualified independent graph owner.
+
+    Existing population is a managed CPU experimental numeric population.
+    Check exact source and total owned payload before candidate allocation.
+    Candidate qualification is independent and already persisted; the
+    existing append-only transaction remains the only revision authority.
+    Exclusive trusted host, no automatic selection or physical peak claim.
+    """
+    from .social_learning import SocialPopulation
+    from .native_resources import plan_native_resources
+    identifier(session);_hex(expected_sha256);_identity(core)
+    require(type(pop) is SocialPopulation and not pop.db.in_transaction and
+        pop.reference_abi=="signed-binary-multiport-v1" and pop.experimental_policy=="blind-fragment-v1" and
+        pop.credit_policy=="isolated-activation-v2" and pop.output_width==3 and core.id not in pop.cores,
+        "qualification growth population")
+    require(type(weight_budget_bytes) is int and 0<=weight_budget_bytes<2**63,"qualification growth weight budget")
+    plan=plan_native_resources(pop,session)
+    require(plan["source"]["population_sha256"]==expected_sha256 and plan["source"]["residency"] is None and
+        not plan["unmanaged"] and set(plan["devices"])=={"cpu"},"qualification growth source/device")
+    old=plan["devices"]["cpu"]
+    require(core.resident_weight_bytes()==0 and old["resident_bytes"]==old["required_bytes"],
+        "qualification growth explicit cold candidate/prepared population")
+    require(old["required_bytes"]+core.required_weight_bytes<=weight_budget_bytes,
+        "qualification growth weight budget exceeded")
+    read_qualification(pop._cooperation,session,core)
+    try:
+        # extend rechecks the exact parent and candidate qualification in
+        # its BEGIN IMMEDIATE transaction, then appends one revision.
+        return pop.extend(session,[core],expected_sha=expected_sha256)
+    except BaseException:
+        core.release_weights();raise
