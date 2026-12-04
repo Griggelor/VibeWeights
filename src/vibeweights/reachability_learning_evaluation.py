@@ -5,6 +5,7 @@ all structures used in the original, counterfactual and DIRECT protocols.
 """
 from collections import Counter
 import random
+from .fixture_memo import memoized_fixture
 from .abi import ContractError
 from .qwen3_fragments import _hash
 from .reachability_protocol import (generate as v1_generate,decode,structural_signature,
@@ -18,6 +19,7 @@ SEEDS=(144101,144102,144103)
 def _prior():
     return {r["structure"] for data in (v1_generate(),v2_generate(),direct_generate()) for r in data["rows"]}
 
+@memoized_fixture
 def generate():
     prior=_prior();seen=set(prior);rows=[]
     for seed in SEEDS:

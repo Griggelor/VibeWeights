@@ -1,5 +1,6 @@
 """Fresh teacher-labeled acquisition and teacher-free retained competence."""
 import argparse
+from vibeweights.fixture_memo import memoized_fixture, fixture_cache
 import json
 import random
 from pathlib import Path
@@ -27,6 +28,7 @@ def label(p):
     require(k==alt,"independent majority oracle")
     return int(2*k>n),k
 
+@memoized_fixture
 def fixtures(*,seed=SEED,exclude_structures=(),pairs_per_split=24,packed=False):
     seen={r["structure"] for f in (original_data,cf_data,direct_data,learning_data) for r in f()["rows"]}
     seen.update(s for row in mixed() for s in row["structures"])
@@ -47,10 +49,13 @@ def fixtures(*,seed=SEED,exclude_structures=(),pairs_per_split=24,packed=False):
             if pair is None:continue
             if packed and (any(len(p)>62 for p,_ in pair) or sum(len(p)+2 for p,_ in pair)+8>128):continue
             n=decode(pair[0][0])[0]
-            y=[label(p) for p,_ in pair]
-            if {k for _,k in y}!={n//2,n//2+1}:continue
+            # Fast screening only; independently verify every admitted row.
+            counts=[len(bfs_distances(*decode(p)[:3])) for p,_ in pair]
+            if set(counts)!={n//2,n//2+1}:continue
             sig=[structural_signature(*decode(p)[:2]) for p,_ in pair]
             if len(set(sig))!=2 or set(sig)&seen:continue
+            y=[label(p) for p,_ in pair]
+            require([k for _,k in y]==counts,"majority screen/oracle agreement")
             key=_hash(sorted(_hash(p) for p,_ in pair));seen.update(sig)
             for (p,reach),s,(majority,k) in zip(pair,sig,y):
                 rows.append({"split":sp,"structure":s,"pair_id":key,"payload":list(p),"expected":majority,
@@ -65,7 +70,9 @@ def main():
     root=a.output.resolve();torch.set_num_threads(2)
     if a.phase=="train":
         root.mkdir(parents=True,exist_ok=False)
-        rows,prior=fixtures();practice=[r for r in rows if r["split"]=="practice"];held=[r for r in rows if r["split"]!="practice"]
+        with fixture_cache():
+            rows,prior=fixtures()
+        practice=[r for r in rows if r["split"]=="practice"];held=[r for r in rows if r["split"]!="practice"]
         teacher={"rows":practice};_write(root/"teacher.json",teacher);_write(root/"held.json",held)
         p=parent_stage(root/"parent",id="parent",seed=144001,mode="trained",examples=teacher_examples())
         parent=LearnedReachability(root/"parent",expected_sha256=p)

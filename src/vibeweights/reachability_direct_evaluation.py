@@ -5,6 +5,7 @@ No generated labels or task rows passed to the weight compiler.
 """
 from collections import Counter
 import random
+from .fixture_memo import memoized_fixture
 from .abi import ContractError
 from .qwen3_fragments import _hash
 from .reachability_protocol import (generate as v1_generate,decode,encode,structural_signature,
@@ -16,6 +17,7 @@ SEEDS=(143001,143002,143003)
 SPLITS=("holdout","length_ood","structure_ood")
 PAIRS_PER_SEED_SPLIT=24
 
+@memoized_fixture
 def generate():
     prior={r["structure"] for data in (v1_generate(),v2_generate()) for r in data["rows"]}
     seen=set(prior);rows=[]

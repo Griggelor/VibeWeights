@@ -5,6 +5,7 @@ All training is local social heads; graph and WSP materials are frozen.
 The prior dev146 negative gate is not reinterpreted as a successful run.
 """
 import argparse
+from vibeweights.fixture_memo import memoized_fixture
 import json
 import random
 from pathlib import Path
@@ -32,6 +33,7 @@ SEED=148001
 POLICIES=("magnitude-v1","directional-v1")
 def require(ok,why):
     if not ok:raise ContractError(why)
+@memoized_fixture
 def fixtures():
     seen={r["structure"] for f in (original_data,cf_data,direct_data,learning_data) for r in f()["rows"]}
     seen.update(s for row in old_mixed() for s in row["structures"])

@@ -1,5 +1,6 @@
 """Fresh formal composition: latent reachability -> published parity weights."""
 import argparse
+from vibeweights.fixture_memo import memoized_fixture
 import json
 import random
 from pathlib import Path
@@ -29,6 +30,7 @@ def label(payload):
     check=[int(i==s or closure_oracle(encode(n,e,s,i))) for i in range(n)]
     require(bits==check,"independent reachability state oracles")
     return bits,sum(bits)%2
+@memoized_fixture
 def fixtures():
     seen={r["structure"] for f in (original_data,cf_data,direct_data,learning_data) for r in f()["rows"]}
     seen.update(s for row in mixed() for s in row["structures"])

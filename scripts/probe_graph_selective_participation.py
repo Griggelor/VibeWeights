@@ -5,6 +5,7 @@ not a semantic encoder, expert ID, competence label, oracle or dispatcher.
 Constant impulse is a matched negative control. Native weights stay frozen.
 """
 import argparse
+from vibeweights.fixture_memo import memoized_fixture
 import json
 import random
 from pathlib import Path
@@ -46,6 +47,7 @@ def target(parts):
         elif all(v in (0,1) for v in p):out.append(2.*(sum(p)%2)-1.)
         else:out.append(0.)
     return tuple(out)
+@memoized_fixture
 def fixtures(*,seed=SEED,exclude_structures=(),exclude_parity=(),practice_counts=None):
     seen={r["structure"] for f in (original_data,cf_data,direct_data,learning_data) for r in f()["rows"]}
     seen.update(s for row in mixed() for s in row["structures"])

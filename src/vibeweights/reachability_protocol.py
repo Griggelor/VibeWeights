@@ -6,6 +6,7 @@ labels; model-facing numeric input has no task answer, path or trace.
 from collections import Counter,deque
 from itertools import product
 import random
+from .fixture_memo import memoized_fixture
 from .abi import ContractError
 from .qwen3_fragments import _hash
 
@@ -111,6 +112,7 @@ def _draw(rng,split):
     queries=[(s,rng.choice(pos),1),(s,rng.choice(neg),0)];rng.shuffle(queries)
     return n,e,queries
 
+@memoized_fixture
 def generate():
     """Fixed public benchmark development fixtures; not secret final holdout."""
     seen=set();rows=[]
