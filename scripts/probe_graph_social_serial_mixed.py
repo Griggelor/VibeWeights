@@ -18,7 +18,7 @@ from vibeweights.looped_wsp import LoopedParityCore
 from vibeweights.reachability_learned_gates import stage,teacher_examples
 from vibeweights.majority_curriculum import draw_rows
 from vibeweights.qwen3_fragments import _hash,_write
-from vibeweights.fixture_memo import fixture_cache
+from vibeweights.fixture_memo import fixture_cache,memoized_fixture
 from probe_graph_serial_peers import fixtures as previous
 from probe_graph_acquired_competence import fixtures as acquired,historical_structures
 
@@ -35,6 +35,7 @@ def require(ok,why):
     if not ok:raise ContractError(why)
 
 
+@memoized_fixture
 def prior_structures():
     with fixture_cache():
         seen=set(historical_structures())
@@ -59,6 +60,7 @@ def prior_structures():
     return seen
 
 
+@memoized_fixture
 def fixtures():
     seen=prior_structures()
     # 32 forced practice and 16 held per family. Four graph occurrences

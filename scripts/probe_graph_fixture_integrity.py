@@ -1,5 +1,6 @@
 """Reconstruct the actual pinned historical corpora without native inference."""
 import json
+import sys
 from vibeweights.abi import ContractError
 from vibeweights.fixture_memo import fixture_cache
 from vibeweights.qwen3_fragments import _hash
@@ -28,12 +29,15 @@ def main():
     for name in ("RETENTION_PLAN","PLAN","HELD_PLAN","draw_second","audit_second","histories"):
         require(getattr(legacy,name) is getattr(canonical,name),"noncanonical fixture "+name)
     report={}
-    with fixture_cache():
+    with fixture_cache(max_entries=128,share_nested=True):
         for key,(factory,prior,count,pin) in PINS.items():
+            print('audit start',key,file=sys.stderr,flush=True)
             rows,n=factory()
             actual=sum(len(v) for v in rows.values()) if type(rows) is dict else len(rows)
             require(n==prior and actual==count and _hash(rows)==pin,"historical corpus changed "+key)
             report[key]={"prior":n,"rows":actual,"sha256":pin}
+            print('audit verified',key,pin,file=sys.stderr,flush=True)
+        print('audit start dev169',file=sys.stderr,flush=True)
         q=qualified()
         require(len(q["qualification"])==48 and len(q["held"])==96 and _hash(q)==QUALIFIED_PIN,"qualified corpus changed")
         report["dev169"]={"prior":5154,"rows":144,"sha256":QUALIFIED_PIN}
