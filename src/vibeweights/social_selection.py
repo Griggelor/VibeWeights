@@ -141,7 +141,7 @@ def _protected_families(pop,session,owner):
     return sorted(protected)
 
 
-def _clone(pop,session,case,episode,intervention,proposal_policy,recall):
+def _clone(pop,session,case,episode,intervention,proposal_policy,recall,*,native_work_budget=None,native_buffer_budget=None):
     from .social_learning import SocialPopulation
     copy=Cooperation()
     try:
@@ -152,7 +152,8 @@ def _clone(pop,session,case,episode,intervention,proposal_policy,recall):
         before=_source(q,session)
         r=q.run(session,episode,case['impulse'],case['payload'],case['oracle'],
             oracle_id=case['oracle_id'],seed=case['seed'],learn=False,recall=recall,
-            proposal_policy=proposal_policy,selection_intervention=intervention)
+            proposal_policy=proposal_policy,selection_intervention=intervention,
+            native_work_budget=native_work_budget,native_buffer_budget=native_buffer_budget)
         after=_source(q,session)
         if r['historical'] or r['updates'] or before['heads_sha256']!=after['heads_sha256']:
             raise ContractError('selection frozen intervention')
@@ -160,7 +161,8 @@ def _clone(pop,session,case,episode,intervention,proposal_policy,recall):
         return {'receipt':r,'sha256':_hash(r),'source':before}
     finally:copy.close()
 
-def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_policy='learned-deference-v2',recall=True):
+def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_policy='learned-deference-v2',recall=True,
+                       native_work_budget=None,native_buffer_budget=None):
     """Compute recommendation from actual matched executions, persist only report.
 
     Cases are trusted, independently held task families with independent oracle.
@@ -175,6 +177,13 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
         or type(cases) not in (list,tuple) or not 8<=len(cases)<=128):
         raise ContractError('selection evaluation contract')
     identifier(session);identifier(owner)
+    if (native_work_budget is None)!=(native_buffer_budget is None):
+        raise ContractError('selection requires both native budgets')
+    if native_work_budget is not None:
+        from .native_work_budget import normalize as normalize_work
+        from .native_buffer_budget import normalize as normalize_buffers
+        native_work_budget=normalize_work(native_work_budget)
+        native_buffer_budget=normalize_buffers(native_buffer_budget)
     source=_source(pop,session);state=source['residency'] or {}
     old=ARCHIVED if owner in state.get('archived',[]) else IMPORTANT if owner in state.get('important',[]) else ACTIVE
     seen=set();families={}
@@ -193,8 +202,10 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
     for i,c in enumerate(cases):
         ep='select-'+_hash([source,owner,i,c['family'],list(c['payload'])])[:40]
         # Include/exclude the same owner regardless of current residency.
-        a=_clone(pop,session,c,ep,(owner,'include'),proposal_policy,recall)
-        b=_clone(pop,session,c,ep,(owner,'exclude'),proposal_policy,recall)
+        a=_clone(pop,session,c,ep,(owner,'include'),proposal_policy,recall,
+                 native_work_budget=native_work_budget,native_buffer_budget=native_buffer_budget)
+        b=_clone(pop,session,c,ep,(owner,'exclude'),proposal_policy,recall,
+                 native_work_budget=native_work_budget,native_buffer_budget=native_buffer_budget)
         if a['source']!=source or b['source']!=source:raise ContractError('selection source changed')
         pairs.append({'family':c['family'],'included':a,'excluded':b})
     stats={}
@@ -240,6 +251,7 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
         'retention_policy':{'protected_families':protected,'missing_protected_families':missing_protected,
                             'no_core_call_increase':cost_ok}}
     if workload is not None:report['logical_workload']=workload
+    if native_work_budget is not None:report['native_budgets']={'work':native_work_budget,'buffers':native_buffer_budget}
     key=_hash(report);db=pop.db;db.execute('BEGIN IMMEDIATE')
     try:
         if _source(pop,session)!=source:raise ContractError('selection source changed')
