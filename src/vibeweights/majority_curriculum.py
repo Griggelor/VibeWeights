@@ -38,11 +38,12 @@ def label(payload):
     return int(2*k > n), k
 
 
-def draw_rows(excluded, plan=PLAN):
+def draw_rows(excluded, plan=PLAN, *, seed=SEED):
+    require(type(seed) is int and 0<=seed<2**63,"curriculum fixture seed")
     seen = set(excluded)
     rows = []
     for split, size, goal in plan:
-        rng = random.Random(int(_hash([SEED, split, size])[:16], 16))
+        rng = random.Random(int(_hash([seed, split, size])[:16], 16))
         family = "structure_ood" if split == "structure_ood" else "length_ood" if size >= 10 else "holdout"
         made = 0
         for _ in range(60000):
