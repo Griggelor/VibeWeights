@@ -1,0 +1,160 @@
+{
+  "snapshot": "2026-12-04",
+  "dev160": {
+    "head": "159d1cf1a4ae27acb6c3002c85d6b9d8f4274106",
+    "pr": 149,
+    "merged": "986fc1976783de4c699bc5808dc2ee94199d9e04",
+    "technical": {
+      "success": 46,
+      "total": 46,
+      "combined_main_cpu": {
+        "run": 47335622053,
+        "status": "in_progress"
+      }
+    },
+    "actual": {
+      "run": 47332753067,
+      "job": 145040308176,
+      "verified": 24,
+      "necessary": 24,
+      "total": 24,
+      "bytes": 594184,
+      "serial_bytes": 297140,
+      "fixture_seconds": 4.381,
+      "dataset_sha256": "4fd40c6e5108a71f35f91892026af5ae85c2932da15de2e0d5536415782e7b24",
+      "held_sha256": "541cea8a2d16f445b4e2cd06119a57a7d98a38da6b5fb57767c8f62d55998fe6",
+      "artifact": 15840208925,
+      "zip_sha256": "0be5ab2475ca8ff342cfb561ee5f489fba11ee74a55b03bf8a024570f57bca5e"
+    },
+    "repeat": {
+      "run": 47333468274,
+      "job": 145042767055,
+      "fixture_seconds": 4.332,
+      "artifact": 15841192672,
+      "zip_sha256": "5f2f4caa8da9d5b35b1912d4f15077e6338384a8b23b2cf105f906a4c78cf228",
+      "same_dataset_and_held": true
+    }
+  },
+  "dev161": {
+    "head": "7662470e2338bfa7598e91513cb0ce2f471f5ef5",
+    "pr": 150,
+    "technical": {
+      "success": 4,
+      "total": 4
+    },
+    "actual": {
+      "run": 47333468361,
+      "job": 145042766829,
+      "held": 144,
+      "labels_per_arm": 48,
+      "shared_labels": 16,
+      "seeds": 3,
+      "narrow": {
+        "trained": 116,
+        "initial": 72,
+        "reversed": 28,
+        "one_step": 72,
+        "old": 144
+      },
+      "diverse": {
+        "trained": 132,
+        "initial": 72,
+        "reversed": 12,
+        "one_step": 72,
+        "old": 144
+      },
+      "all_original_and_relabel_equal": true,
+      "by_size": [
+        [
+          8,
+          40,
+          40,
+          40
+        ],
+        [
+          9,
+          48,
+          48,
+          48
+        ],
+        [
+          10,
+          16,
+          8,
+          16
+        ],
+        [
+          11,
+          16,
+          8,
+          16
+        ],
+        [
+          12,
+          24,
+          12,
+          12
+        ]
+      ],
+      "by_size_columns": [
+        "n",
+        "total",
+        "narrow",
+        "diverse"
+      ],
+      "acquisition_pass": false,
+      "curriculum_pass": false,
+      "superiority": true,
+      "dataset_sha256": "144b22681b3247bf6082d9c8eaa0031820d31950f6887785d34bd0591ada02a6",
+      "prediction_sha256": "8af10b22f08b287f18c41a2ae720d07197b20e69e550aa37884aa7845f983716",
+      "artifact": 15840693914,
+      "zip_sha256": "7d5fc82352b5608f6a595e5727cd71336f54fe33ab1b9a43a9bd4e6e079fd744"
+    },
+    "repeat": {
+      "run": 47335110023,
+      "job": 145048364967,
+      "artifact": 15841027530,
+      "zip_sha256": "2f9afbf3e488802e72e69c6153a2a0d31329c6e5c6d52bb18f6cfcbf24c6e861",
+      "same_dataset_and_prediction": true
+    }
+  },
+  "dev162": {
+    "head": "3d562f41cb80259c30d109bfaf36daa6944ab3d2",
+    "pr": 151,
+    "technical": {
+      "success": 3,
+      "total": 4,
+      "cpu": {
+        "run": 47335110119,
+        "status": "in_progress"
+      }
+    },
+    "actual": {
+      "run": 47335110301,
+      "job": 145048366144,
+      "held": 24,
+      "prior_exclusions": 3594,
+      "scope_records": 192,
+      "direct": {
+        "verified": 24,
+        "causally_joint": 24,
+        "graph_calls": 48,
+        "wsp_calls": 24,
+        "owned_bytes": 305876
+      },
+      "trained": {
+        "verified": 24,
+        "causally_joint": 24,
+        "graph_calls": 48,
+        "wsp_calls": 24,
+        "owned_bytes": 297140
+      },
+      "budget_minus_one_rejected_before_forward": true,
+      "exact_receipt_reload": true,
+      "dataset_sha256": "9cf5669fcb128454126c2659d2a8f11ff34efc8688ed69872d84d694502282a2",
+      "records_sha256": "73f2891c5039f4da5e3a81159037cf29daa07097d8873f7c2433f026f011c1b3",
+      "artifact": 15840994785,
+      "zip_sha256": "04607a6d689da05670478e3866e076caa4bd867cf79eff016358d0fca3acd54d"
+    }
+  }
+}
