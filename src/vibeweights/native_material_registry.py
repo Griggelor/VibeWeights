@@ -7,7 +7,7 @@ Shared kernel groups are preserved by instance, not deduplicated by path.
 import json
 from pathlib import Path
 from .abi import ContractError
-from .graph_native_core import GraphNativeCore
+from .graph_native_core import GraphNativeCore,CONTINUAL_KIND
 from .graph_wsp_serial import GraphWspSerialCore
 from .environment import identifier
 from .coalition import Cooperation
@@ -77,6 +77,9 @@ def _capture(app,root,checkpoint):
         elif type(c) is GraphNativeCore:
             key=c;g={"kind":"graph-recurrent","device":"cpu","root":_relative(root,c.root),"material_sha256":c.material_sha256}
             row["count"]=c.output_width
+            if c.kind==CONTINUAL_KIND:
+                from .graph_native_qualification import read_qualification
+                g["qualification_sha256"]=read_qualification(app.population._cooperation,app.session,c)["sha256"]
         elif type(c) is GraphWspSerialCore:
             key=c;g={"kind":"graph-wsp-serial","device":"cpu","root":_relative(root,c.graph.root),
                 "material_sha256":c.graph.material_sha256,"wsp_root":_relative(root,c.wsp._root),
@@ -152,7 +155,8 @@ def restore_registered_checkpoint(cooperation,session,registry_sha256,*,material
                "olmicro":{"kind","device","material","sha256","config"},
                "graph-recurrent":{"kind","device","root","material_sha256"},
                "graph-wsp-serial":{"kind","device","root","material_sha256","wsp_root","bridge_root","bridge_sha256"}}
-        if k not in names or set(g)!=names[k]:raise ContractError("native registry group kind or schema")
+        if k not in names or (set(g)!=names[k] and not (k=="graph-recurrent" and set(g)==names[k]|{"qualification_sha256"})):
+            raise ContractError("native registry group kind or schema")
         if k.startswith("qwen"):
             _path(root,g["store"]);_hex(g["source_sha256"])
             if k=="qwen-q8":
@@ -169,6 +173,7 @@ def restore_registered_checkpoint(cooperation,session,registry_sha256,*,material
                 raise ContractError("native registry WSP backend")
             if k=="graph-recurrent":
                 _hex(g["material_sha256"])
+                if "qualification_sha256" in g:_hex(g["qualification_sha256"])
                 if g["device"]!="cpu":raise ContractError("native registry graph device")
             if k=="graph-wsp-serial":
                 _hex(g["material_sha256"]);_hex(g["bridge_sha256"]);_path(root,g["wsp_root"]);_path(root,g["bridge_root"])
@@ -211,6 +216,12 @@ def restore_registered_checkpoint(cooperation,session,registry_sha256,*,material
             cls=Q8FullExpertCore if k=="full-q8" else FullExpertCore
             c=cls(_path(root,g["root"]),evidence_store=cooperation,device=g["device"])
         if c.id!=r["id"] or c.artifact_sha256!=r["artifact_sha256"]:raise ContractError("native registry reconstructed core identity")
+        if type(c) is GraphNativeCore:
+            if c.kind==CONTINUAL_KIND:
+                from .graph_native_qualification import read_qualification
+                if "qualification_sha256" not in g:raise ContractError("continual registry qualification missing")
+                read_qualification(cooperation,session,c,expected_sha256=g["qualification_sha256"])
+            elif "qualification_sha256" in g:raise ContractError("legacy graph qualification descriptor")
         cores.append(c)
     # Constructors may transiently load weights. Return a cold application,
     # never silently prepare active residency. Checkpoint validates topology.
