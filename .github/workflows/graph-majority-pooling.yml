@@ -1,0 +1,63 @@
+name: Graph majority matched pooling
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/graph_acquired_competence.py'
+      - 'src/vibeweights/majority_pooling_experiment.py'
+      - 'scripts/probe_graph_majority_pooling.py'
+      - 'tests/test_majority_pooling_v08.py'
+      - '.github/workflows/graph-majority-pooling.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_majority_pooling_v08.py tests/test_graph_acquired_competence_v08.py
+      - run: python scripts/probe_graph_majority_pooling.py --phase train --output pooling
+      - run: |
+          mkdir training-evidence
+          mv pooling/teacher pooling/parent training-evidence/
+          python scripts/probe_graph_majority_pooling.py --phase evaluate --output pooling
+      - name: Require completed scientific evidence, not scientific success
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vibeweights.qwen3_fragments import _hash
+          p=Path('pooling')
+          r=json.loads((p/'report.json').read_text())
+          assert r['status']=='COMPLETED' and r['contract']=='graph-majority-matched-pooling-v1'
+          assert r['historical_exclusions']==3650 and r['new_graphs']==384 and r['histories']==2
+          assert r['teacher_per_history']==48 and r['held_per_history']==144 and r['teacher_and_parent_files_absent']
+          assert len(r['results'])==54 and len(r['gates'])==18
+          assert r['dataset_sha256']==_hash(json.loads((p/'held.json').read_text()))
+          assert r['prediction_sha256']==_hash(json.loads((p/'predictions.json').read_text()))
+          primary=[g for k,g in r['gates'].items() if '-active-mean-v1-' in k]
+          assert len(primary)==6 and r['primary_pass']==all(all(g.values()) for g in primary)
+          for p,g in r['acquisition_pass_by_pooling'].items():
+              matches=[v for k,v in r['gates'].items() if f'-{p}-' in k]
+              assert len(matches)==6 and g==all(all(v for k,v in m.items() if k!='above_fixed_sum') for m in matches)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graph-majority-pooling-evidence
+          path: |
+            pooling/
+            training-evidence/
+          if-no-files-found: warn
