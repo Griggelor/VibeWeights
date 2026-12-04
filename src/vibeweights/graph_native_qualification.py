@@ -140,3 +140,36 @@ def read_qualification(cooperation,session,core,*,expected_sha256=None):
         require(_check_record(core,session,rec),"continual qualification rejected")
     except (ValueError,TypeError,KeyError) as e:raise ContractError("continual qualification schema") from e
     return {"record":rec,"sha256":row[1]}
+
+
+def bind_qualified_population(pop,session,*,weight_budget_bytes):
+    """Explicit trusted-host genesis binding before budgeted applications.
+
+    The general runtime requires an existing bound population before
+    enabling work/buffer guards. Bind the already qualified experimental
+    graph-only population without an episode, oracle call or native
+    forward. Check all owned CPU weight caps before any load; reject
+    attempts to extend or replace a prior population here.
+    """
+    from .social_learning import SocialPopulation
+    from .social_revisions import history
+    identifier(session)
+    require(type(pop) is SocialPopulation and not pop.db.in_transaction and
+        pop.reference_abi=="signed-binary-multiport-v1" and pop.experimental_policy=="blind-fragment-v1" and
+        pop.credit_policy=="isolated-activation-v2" and pop.output_width==3 and
+        all(type(c) is GraphNativeCore and c.kind==CONTINUAL_KIND for c in pop.cores.values()),
+        "qualification explicit genesis population")
+    require(type(weight_budget_bytes) is int and 0<=weight_budget_bytes<2**63 and
+        sum(c.required_weight_bytes for c in pop.cores.values())<=weight_budget_bytes,
+        "qualification genesis weight budget exceeded")
+    db=pop.db;db.execute("BEGIN IMMEDIATE")
+    try:
+        require(not history(db,session),"qualification genesis already bound")
+        for c in pop.cores.values():read_qualification(pop._cooperation,session,c)
+        chain=pop._bind(session)
+        require(len(chain)==1 and chain[0]==(pop.spec,_hash(pop.spec)),"qualification genesis binding")
+        require(sum(c.resident_weight_bytes() for c in pop.cores.values())==
+            sum(c.required_weight_bytes for c in pop.cores.values()),"qualification genesis residency")
+        db.commit()
+        return chain[0][1]
+    except BaseException:db.rollback();raise

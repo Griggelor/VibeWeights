@@ -8,7 +8,7 @@ from vibeweights.abi import ContractError
 from vibeweights.coalition import Cooperation
 from vibeweights.social_learning import SocialPopulation
 from vibeweights.graph_native_core import GraphNativeCore,TASK_TAGS,graph_part
-from vibeweights.graph_native_qualification import qualify,read_qualification,expected
+from vibeweights.graph_native_qualification import qualify,read_qualification,expected,bind_qualified_population
 from vibeweights.graph_continual_competence import WEIGHT_BYTES
 from vibeweights.majority_curriculum import draw_rows
 from vibeweights.continual_graph_experiment import draw_second
@@ -123,6 +123,19 @@ def main():
                 else:raise ContractError("control admission")
                 require(c.resident_weight_bytes()==0 and v.calls==before,"negative qualification no inference")
         cap=good.required_weight_bytes;require(cap==WEIGHT_BYTES==99244,"managed complete learned material")
+        # Existing work/buffer guards require a bound population. Bind
+        # only after the actual qualification, with an explicit weight cap
+        # and no episode, oracle invocation or native forward.
+        try:bind_qualified_population(pop,session,weight_budget_bytes=cap-1)
+        except ContractError as e:require("weight budget" in str(e),"unexpected genesis cap refusal")
+        else:raise ContractError("managed genesis cap refusal")
+        require(good.resident_weight_bytes()==0 and v.calls==before and
+            db.db.execute("SELECT 1 FROM social_population_v1 WHERE session=?",(session,)).fetchone() is None,
+            "managed genesis cap no allocation/history")
+        bound=bind_qualified_population(pop,session,weight_budget_bytes=cap)
+        require(bound==_hash(pop.spec) and v.calls==before and
+            db.db.execute("SELECT 1 FROM social_episodes_v1 WHERE session=?",(session,)).fetchone() is None,
+            "managed explicit no-episode genesis")
         wb,bb=budgets(pop,rows)
         genesis=pop.run(session,"genesis",[1.],payload,v,oracle_id="continual",all_active=True,learn=False,recall=False,
             native_work_budget=wb,native_buffer_budget=bb)
