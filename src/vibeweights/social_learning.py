@@ -26,7 +26,7 @@ SELF_THRESHOLD=.35
 INVITE_THRESHOLD=.2
 ACCEPT_THRESHOLD=-.1
 LOCAL_PROBE_REVISION_LIMIT=32
-CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2')
+CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1')
 
 
 def _activation_target(delta,policy):
@@ -143,6 +143,15 @@ class SocialPopulation:
         if any(isinstance(c,(BlindFragmentCore,LoopedPortCore,OlmicroPortCore,GraphNativeCore,GraphWspSerialCore)) for c in cores) and experimental_policy!='blind-fragment-v1':
             raise ContractError('blind fragment requires experimental population' if any(isinstance(c,BlindFragmentCore) for c in cores) else 'constructed core requires experimental population')
         self.experimental_policy=experimental_policy
+        from . import social_serial
+        serial=credit_policy==social_serial.POLICY
+        if serial:
+            if reference_abi is not None or experimental_policy is not None or head_policy!='online-sgd-v1':
+                raise ContractError('serial reference population policy')
+            social_serial.validate_population(self)
+            social_serial.install_journal(self.db)
+        elif any(isinstance(c,social_serial.SerialPeer) for c in cores):
+            raise ContractError('serial peer requires serial causal policy')
         self.identities={k:c.artifact_sha256 for k,c in sorted(self.cores.items())}
         self.db.executescript('''
         CREATE TABLE IF NOT EXISTS social_episodes_v1(
@@ -191,6 +200,8 @@ class SocialPopulation:
         Old runtime handles fail closed after the revision. No implicit
         removal or global routing, and no new expert inherits old heads.
         """
+        if self.credit_policy=='serial-causal-v1':
+            raise ContractError('serial population growth not yet supported')
         from .fragment_social_ports import FragmentPortCore
         from .inner_span_social import InnerSpanPortCore
         from .fragment_multiport import MultiPortFragmentCore
@@ -284,7 +295,7 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None,cold_shots=False,selection_exclusions=None,native_work_budget=None,native_buffer_budget=None):
+            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None,cold_shots=False,selection_exclusions=None,native_work_budget=None,native_buffer_budget=None,serial_budget=None):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
@@ -292,6 +303,16 @@ class SocialPopulation:
         participation is fixed. It cannot provide an ideal member assignment.
         """
         from . import native_buffer_budget as buffers
+        from . import social_serial
+        serial=self.credit_policy==social_serial.POLICY
+        if serial:
+            if (native_work_budget is not None or native_buffer_budget is not None or
+                proposal_policy!='additive-v1' or peer_credit_policy!='legacy-v1' or
+                local_probe or local_probe_pair or cold_shots):
+                raise ContractError('serial causal incompatible episode policy')
+            serial_budget=social_serial.normalize_budget(serial_budget)
+        elif serial_budget is not None:
+            raise ContractError('serial budget requires serial causal policy')
         if native_buffer_budget is not None:
             native_buffer_budget=buffers.normalize(native_buffer_budget)
         if native_work_budget is not None:
@@ -356,6 +377,7 @@ class SocialPopulation:
         if selection_exclusions is not None:spec['selection_exclusions']=list(selection_exclusions)
         if native_work_budget is not None:spec['native_work_budget']=native_work_budget
         if native_buffer_budget is not None:spec['native_buffer_budget']=native_buffer_budget
+        if serial:spec['serial_budget']=serial_budget
         self.db.execute('BEGIN IMMEDIATE')
         try:
             # Genesis may execute native admission checks. Those are not
@@ -373,6 +395,7 @@ class SocialPopulation:
                 if 'residency' in receipt:spec['residency']=receipt['residency']
                 if (prior[0]!=_hash({**spec,'population':old}) or receipt.get('spec_sha256')!=prior[0]):
                     raise ContractError('social episode identity/integrity')
+                if serial:social_serial.verify_history(self.db,receipt)
                 self.db.commit()
                 return {**receipt,'historical':True}
             if residency is not None:spec['residency']=residency
@@ -454,6 +477,13 @@ class SocialPopulation:
                     for k in sorted(eligible-members) if local_heads[k][1]<LOCAL_PROBE_REVISION_LIMIT]
                 if probe_requests and len(members)<member_budget:
                     probe_owner=random.Random(_hash(['local-shadow-v1',seed,session,episode])).choice(probe_requests)['owner']
+            if serial:
+                receipt=social_serial.execute(self,session,episode,x,z,payload,oracle,oracle_id,
+                    spec_sha,eligible,members,initial,scores,events,shot_ids,exploration_members,
+                    learn,serial_budget,residency,chain,selection_intervention,selection_exclusions,
+                    shot_recall,empty_shots,empty_trigger,attempted)
+                self.db.commit()
+                return {**receipt,'historical':False}
             work_guard=None
             if native_work_budget is not None:
                 # Participation is fixed by the existing local protocol. A
