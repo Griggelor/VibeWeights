@@ -26,6 +26,8 @@ from .native_buffer_budget import require_bytes
 from .serial_workspace import SerialWorkspace, WorkspaceLimits, install_journal, persist, read_receipt
 
 POLICY="serial-causal-v1"
+MIXED_POLICY="serial-multiport-causal-v1"
+POLICIES=(POLICY,MIXED_POLICY)
 BUDGET="serial-causal-logical-budget-v1"
 METRICS=("subsets","owner_steps","native_forwards","buffer_bytes","activation_bytes","events","oracle_calls")
 ZERO=dict.fromkeys(METRICS,0)
@@ -42,10 +44,10 @@ def normalize_budget(budget):
     return dict(budget)
 
 
-def subsets(members):
+def subsets(members,*,limit=2):
     """Deduplicate actual membership interventions, not output vectors."""
     group=tuple(sorted(members))
-    require(len(group)==len(set(group)) and len(group)<=2,"serial causal membership bound")
+    require(len(group)==len(set(group)) and limit in (2,3) and len(group)<=limit,"serial causal membership bound")
     return tuple(sorted({group,(),*((k,) for k in group),
         *(tuple(p for p in group if p!=k) for k in group)},key=lambda g:(len(g),g)))
 
@@ -141,14 +143,22 @@ class WspStatePeer(SerialPeer):
 
 
 def validate_population(pop):
+    if pop.credit_policy==MIXED_POLICY:
+        from . import social_serial_mixed
+        social_serial_mixed.validate_population(pop)
+        return
     require(pop.output_width==1 and Counter(type(c) for c in pop.cores.values())==
         Counter({GraphStatePeer:1,WspStatePeer:1}),"serial causal reference population")
 
 
 def plan(pop,payload,members):
-    decode(payload)
+    mixed=pop.credit_policy==MIXED_POLICY
+    if mixed:
+        from .social_serial_mixed import validate_payload
+        validate_payload(payload)
+    else:decode(payload)
     plans={}
-    for group in subsets(members):
+    for group in subsets(members,limit=3 if mixed else 2):
         cap={**ZERO,"subsets":1,"oracle_calls":1}
         for owner in group:
             for k,v in pop.cores[owner].cost(payload).items():cap[k]+=v
@@ -180,9 +190,9 @@ def credit(full,without,empty,solo):
     return marginal,participation,independent
 
 
-def verify_history(db,receipt):
+def verify_history(db,receipt,policy=POLICY):
     serial=receipt.get("serial_causal")
-    require(type(serial) is dict and serial.get("contract")==POLICY,"serial history contract")
+    require(type(serial) is dict and serial.get("contract")==policy,"serial history contract")
     for row in serial["attempts"]:
         old=read_receipt(db,row["scope"],expected_sha256=row["workspace_sha256"])
         require(old["spec"]["eligible"]==row["members"] and old["spec"]["session"]==receipt["session"]
@@ -200,12 +210,17 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     # Heads stay frozen across the interventions; learning occurs once after all.
     head_pin=_hash([[a,b,*pop._head(session,a,b)[1:]] for a in sorted(eligible)
         for b in ["",*sorted(eligible-{a})]])
+    mixed=pop.credit_policy==MIXED_POLICY
+    if mixed:
+        from .social_serial_mixed import limits
+        workspace_limits=limits(payload)
+    else:workspace_limits=WorkspaceLimits(offers=1,requests=1,events=4,width=decode(payload)[0],published_bytes=4*decode(payload)[0])
     attempts=[];results={};actual=dict(ZERO)
     for index,(group,cap) in enumerate(plans.items()):
         ws=SerialWorkspace(session=session,episode=episode,attempt=f"{index}-{_hash([spec_sha,head_pin,group])}",
             population_sha256=_hash(pop.spec),payload_sha256=_hash(list(payload)),
             owners=pop.identities,eligible=group,
-            limits=WorkspaceLimits(offers=1,requests=1,events=4,width=decode(payload)[0],published_bytes=4*decode(payload)[0]))
+            limits=workspace_limits)
         peers=[pop.cores[k] for k in group]
         requests={p.id:p.request(ws,payload) for p in peers}
         offers={p.id:p.publish(ws,payload) for p in peers}
@@ -213,18 +228,21 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         contributions={};forwards=0;buffers=0
         for p in peers:
             val,n,b=p.resolve(ws,requests[p.id],payload)
-            contributions[p.id]=[val];forwards+=n;buffers+=b
+            contributions[p.id]=list(val) if mixed else [val]
+            require(len(contributions[p.id])==pop.output_width and all(v in (-1.,0.,1.) for v in contributions[p.id]),"serial signed contribution")
+            forwards+=n;buffers+=b
         record=ws.finish()
         require(set(record["grants"])==set(record["consumed"]),"serial unconsumed grant")
         usage={"subsets":1,"owner_steps":len(peers),"native_forwards":forwards,"buffer_bytes":buffers,
             "activation_bytes":record["published_bytes"],"events":len(record["events"]),"oracle_calls":1}
         require(all(usage[k]<=cap[k] for k in METRICS),"serial actual budget mismatch")
         for k in METRICS:actual[k]+=usage[k]
-        total=[math.fsum(v[0] for v in contributions.values())]
+        total=[math.fsum(v[i] for v in contributions.values()) for i in range(pop.output_width)]
         ok,u=oracle(tuple(total))
         require(type(ok) is bool and type(u) in (float,int) and math.isfinite(u) and -1<=u<=1,"serial oracle contract")
         # In this signed-output ABI zero means abstention, never a release.
-        assessment={"verified":bool(ok and total[0] in (-1.,1.)),"utility":float(u)}
+        valid=all(v in (-1.,0.,1.) for v in total) and any(v!=0. for v in total)
+        assessment={"verified":bool(ok and valid),"utility":float(u)}
         sha=persist(pop.db,ws)
         row={"members":list(group),"scope":ws.scope,"workspace_sha256":sha,"assessment":assessment,
             "candidate":total,"contributions":contributions,"usage":usage}
@@ -240,7 +258,12 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         for owner in group:
             for peer in group:
                 if owner==peer:continue
-                if reward[owner]>0 and reward[peer]>0:
+                if mixed:
+                    # Neutral observations must also update local invitation
+                    # heads, unlike the scalar first reference.
+                    target=1. if reward[owner]>0 and reward[peer]>0 else (-1. if reward[peer]<0 else 0.)
+                    changes.append(pop._update(session,episode,owner,peer,x,target,.2))
+                elif reward[owner]>0 and reward[peer]>0:
                     changes.append(pop._update(session,episode,owner,peer,x,1.,.2))
                 elif reward[peer]<0 and not shot_ids:
                     changes.append(pop._update(session,episode,owner,peer,x,-1.,.2))
@@ -252,7 +275,7 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         "candidate":full["candidate"],"verified":verified,"released":full["candidate"] if verified else None,
         "utility":full["assessment"]["utility"],"without":without,"marginal":marginal,"updates":changes,
         "core_calls":actual["owner_steps"],"oracle_calls":actual["oracle_calls"],
-        "serial_causal":{"contract":POLICY,"initial_heads_sha256":head_pin,"attempts":attempts,
+        "serial_causal":{"contract":pop.credit_policy,"initial_heads_sha256":head_pin,"attempts":attempts,
             "budget":budget,"planned":aggregate,"actual":actual,"participation_credit":reward,
             "independent_competence":independent,"solo":solo,"empty":empty}}
     if residency is not None:receipt["residency"]=residency

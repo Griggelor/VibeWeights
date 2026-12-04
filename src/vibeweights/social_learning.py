@@ -26,7 +26,7 @@ SELF_THRESHOLD=.35
 INVITE_THRESHOLD=.2
 ACCEPT_THRESHOLD=-.1
 LOCAL_PROBE_REVISION_LIMIT=32
-CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1')
+CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1')
 
 
 def _activation_target(delta,policy):
@@ -144,7 +144,7 @@ class SocialPopulation:
             raise ContractError('blind fragment requires experimental population' if any(isinstance(c,BlindFragmentCore) for c in cores) else 'constructed core requires experimental population')
         self.experimental_policy=experimental_policy
         from . import social_serial
-        serial=credit_policy==social_serial.POLICY
+        serial=credit_policy in social_serial.POLICIES
         if serial:
             if reference_abi is not None or experimental_policy is not None or head_policy!='online-sgd-v1':
                 raise ContractError('serial reference population policy')
@@ -200,7 +200,7 @@ class SocialPopulation:
         Old runtime handles fail closed after the revision. No implicit
         removal or global routing, and no new expert inherits old heads.
         """
-        if self.credit_policy=='serial-causal-v1':
+        if self.credit_policy in ('serial-causal-v1','serial-multiport-causal-v1'):
             raise ContractError('serial population growth not yet supported')
         from .fragment_social_ports import FragmentPortCore
         from .inner_span_social import InnerSpanPortCore
@@ -304,7 +304,7 @@ class SocialPopulation:
         """
         from . import native_buffer_budget as buffers
         from . import social_serial
-        serial=self.credit_policy==social_serial.POLICY
+        serial=self.credit_policy in social_serial.POLICIES
         if serial:
             if (native_work_budget is not None or native_buffer_budget is not None or
                 proposal_policy!='additive-v1' or peer_credit_policy!='legacy-v1' or
@@ -395,7 +395,7 @@ class SocialPopulation:
                 if 'residency' in receipt:spec['residency']=receipt['residency']
                 if (prior[0]!=_hash({**spec,'population':old}) or receipt.get('spec_sha256')!=prior[0]):
                     raise ContractError('social episode identity/integrity')
-                if serial:social_serial.verify_history(self.db,receipt)
+                if serial:social_serial.verify_history(self.db,receipt,self.credit_policy)
                 self.db.commit()
                 return {**receipt,'historical':True}
             if residency is not None:spec['residency']=residency
