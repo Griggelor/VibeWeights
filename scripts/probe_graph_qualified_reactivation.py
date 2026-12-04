@@ -13,6 +13,7 @@ from pathlib import Path
 import torch
 
 from vibeweights.coalition import Cooperation
+from vibeweights.social_learning import SocialPopulation
 from vibeweights.native_material_registry import restore_registered_checkpoint,save_registered_checkpoint
 from vibeweights.native_selection_budget import evaluate_native_selection
 from vibeweights.native_selection_transition import authorize_native_transition
@@ -58,7 +59,7 @@ def fixtures():
     out={}
     for phase,num,seed,parity_count in (
         ("reversed",12,180101,16),("reversed_check",4,180111,8),
-        ("restored_check",4,180121,8),("held",8,180131,16)):
+        ("restored_check",4,180121,8),("held",8,180131,16),("relearn",8,180141,16)):
         rows=[]
         for j,t in enumerate(TASKS):
             plan=(("holdout",8,num//2),("structure_ood",9,num-num//2))
@@ -70,7 +71,7 @@ def fixtures():
                 rows.append({"family":t,"parts":[list(graph_part(p,task=t)),[99],[99]],
                     "expected":[y,0.,0.],"structure":r["structure"]})
         rows.extend(parity(parity_count));rng.shuffle(rows);out[phase]=rows
-    require(len(seen)==6906 and len(out["reversed"])==88 and len(out["held"])==64,"reactivation fresh allocation")
+    require(len(seen)==6954 and len(out["reversed"])==88 and len(out["held"])==64,"reactivation fresh allocation")
     return out
 
 
@@ -138,6 +139,40 @@ def main():
             and not families[t]["improvements"] for t in TASKS)
         gates["parity_preserved"]=families["parity"]["included_verified"]==families["parity"]["excluded_verified"]==8
         gates["diagnostic_frozen"]=head_rows(db,session)==frozen and _source(pop,session)==boundary and h.resident_weight_bytes()==0
+        # Matched post-reversal alternative: actual additional natural
+        # learning in an independent snapshot, without reactivation. The
+        # already fixed held set is never used for learning or selection.
+        # This is descriptive comparison, not a superiority gate.
+        print("reactivation separate relearning control",flush=True)
+        control=Cooperation(root/"relearning.sqlite")
+        try:
+            db.db.backup(control.db)
+            cp=SocialPopulation(control,pop.cores.values(),width=pop.width,credit_policy=pop.credit_policy,
+                self_credit_policy=pop.self_credit_policy,reference_abi=pop.reference_abi,
+                experimental_policy=pop.experimental_policy,impulse_source_sha256=pop.impulse_source_sha256)
+            require(cp.spec==pop.spec and _source(cp,session)==boundary,"reactivation matched control")
+            crecords=[];cost=0;learn_correct=0;counts={}
+            for phase in ("relearn","held"):
+                for i,row in enumerate(data[phase]):
+                    v.set(row);p=pack_ports(row["parts"]);ep=f"control-{phase}-{i}"
+                    rr=cp.run(session,ep,impulse(p),p,v,oracle_id="lifecycle",learn=phase=="relearn",
+                        recall=False,empty_shots=1 if phase=="relearn" else 0,
+                        seed=int(_hash(["reactivation-control-v1",phase,i])[:16],16)%2**63,
+                        proposal_policy=POLICY,native_work_budget=wb,native_buffer_budget=bb)
+                    require(h.id not in rr["scores"] and not rr["historical"],"reactivation control archived cold")
+                    correct=rr["verified"] and rr["released"]==row["expected"]
+                    crecords.append({"phase":phase,"episode":ep,"receipt_sha256":receipt(control,session,ep)[1]})
+                    if phase=="relearn":cost+=rr["core_calls"];learn_correct+=correct
+                    else:
+                        require(not rr["updates"] and not rr["shot_ids"],"reactivation control held frozen")
+                        s=counts.setdefault(row["family"],{"cases":0,"correct":0})
+                        s["cases"]+=1;s["correct"]+=correct
+            _write(root/"control-records.json",crecords)
+            results["relearning_control"]={"learning_cases":len(data["relearn"]),"learning_correct":learn_correct,
+                "learning_core_calls":cost,"held":counts,"records_sha256":_hash(crecords)}
+            require(_source(pop,session)==boundary and head_rows(db,session)==frozen and h.resident_weight_bytes()==0,
+                "reactivation control did not change production")
+        finally:control.close()
         if gates["actual_verified_gain"] and gates["parity_preserved"] and gates["no_benefit_under_reversed_objective"]:
             refuse(lambda:authorize_native_transition(pop,session,restored["id"],expected_revision=rev,weight_budget_bytes=cap-1),
                 "projected weight budget exceeded")
@@ -166,12 +201,13 @@ def main():
             final=restore_registered_checkpoint(db,session,registry,material_root=source,oracle=v,oracle_id="lifecycle",verifier_sha256="7"*64)
             final.prepare();last=data["held"][-1];v.set(last);before=v.calls
             old=final.run("react-held-63",impulse(pack_ports(last["parts"])),last["parts"],recall=False)
+            replay_ok=old["historical"] and old["receipt_sha256"]==records[-1]["receipt_sha256"] and v.calls==before
             fresh=final.run("react-fresh",impulse(pack_ports(last["parts"])),last["parts"],recall=False)
-            gates["registry_replay"]=old["historical"] and old["receipt_sha256"]==records[-1]["receipt_sha256"] and v.calls>before and fresh["verified"] and fresh["output"]==last["expected"]
+            gates["registry_replay"]=replay_ok and v.calls>before and fresh["verified"] and fresh["output"]==last["expected"]
             results["registry"]=registry
         else:
             for k in ("production_cap_refused","actual_residency_restored","natural_held","registry_replay"):gates[k]=False
-        report={"status":"COMPLETED","contract":CONTRACT,"prior":6738,"new_graphs":168,
+        report={"status":"COMPLETED","contract":CONTRACT,"prior":6738,"new_graphs":216,
             "dataset_sha256":_hash(data),"records_sha256":_hash(records),"results":results,"gates":gates,
             "reactivation_pass":all(gates.values()),
             "scope":"controlled temporary verifier reversal and restoration, actual experience-based reactivation, not superiority over retraining or new skill acquisition"}

@@ -89,7 +89,7 @@ def evaluate_cases(rows):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,required=True);parser.add_argument("--continual",type=Path,required=True)
-    parser.add_argument("--wsp-source",type=Path,required=True);args=parser.parse_args()
+    parser.add_argument("--wsp-source",type=Path,required=True);parser.add_argument("--reactivation-registry",action="store_true");args=parser.parse_args()
     root=args.output.resolve();root.mkdir(parents=True,exist_ok=False);source=args.continual.resolve();torch.set_num_threads(2)
     require(not (source/"parents").exists() and not (source/"teacher").exists(),"lifecycle parent/teacher absence")
     prior=json.loads((source/"report.json").read_text());stage=json.loads((source/"stage.json").read_text())
@@ -209,7 +209,8 @@ def main():
             gates["cold_registry_replay"]=fresh["verified"] and fresh["output"]==last["expected"]
             results["registry"]=reg
             # Extra continuation pin after the actual fresh validation.
-            (root/"reactivation-registry.txt").write_text(save_registered_checkpoint(restored,material_root=root,verifier_sha256="7"*64),encoding="ascii")
+            if args.reactivation_registry:
+                (root/"reactivation-registry.txt").write_text(save_registered_checkpoint(restored,material_root=root,verifier_sha256="7"*64),encoding="ascii")
         else:
             for k in ("archive_material_retained","rare_protected","no_unjustified_reactivation","temporary_release",
                 "retained_held_exact","cold_registry_replay"):gates[k]=False

@@ -41,7 +41,7 @@ jobs:
           mkdir training-evidence
           mv continual/teacher continual/parents training-evidence/
           python scripts/probe_graph_continual.py --phase evaluate --output continual
-      - run: python scripts/probe_graph_qualified_lifecycle.py --output lifecycle --continual continual --wsp-source upstream
+      - run: python scripts/probe_graph_qualified_lifecycle.py --output lifecycle --continual continual --wsp-source upstream --reactivation-registry
       - run: python scripts/probe_graph_qualified_reactivation.py --output reactivation --lifecycle lifecycle
       - name: Require completed reactivation evidence
         run: |
@@ -53,11 +53,14 @@ jobs:
           r=json.loads((p/'report.json').read_text())
           records=json.loads((p/'records.json').read_text())
           assert r['status']=='COMPLETED' and r['contract']=='qualified-native-experiential-reactivation-v1'
-          assert r['prior']==6738 and r['new_graphs']==168
+          assert r['prior']==6738 and r['new_graphs']==216
           assert r['dataset_sha256']==_hash(json.loads((p/'fixtures.json').read_text()))
           assert r['records_sha256']==_hash(records)
           assert r['reactivation_pass']==all(r['gates'].values())
           assert len(records)==(152 if 'held' in r['results'] else 88)
+          control=json.loads((p/'control-records.json').read_text())
+          assert len(control)==128 and r['results']['relearning_control']['records_sha256']==_hash(control)
+          assert sum(s['cases'] for s in r['results']['relearning_control']['held'].values())==64
           PY
       - uses: actions/upload-artifact@v4
         if: always()
