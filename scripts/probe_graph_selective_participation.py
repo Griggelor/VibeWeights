@@ -46,7 +46,7 @@ def target(parts):
         elif all(v in (0,1) for v in p):out.append(2.*(sum(p)%2)-1.)
         else:out.append(0.)
     return tuple(out)
-def fixtures(*,seed=SEED,exclude_structures=(),exclude_parity=()):
+def fixtures(*,seed=SEED,exclude_structures=(),exclude_parity=(),practice_counts=None):
     seen={r["structure"] for f in (original_data,cf_data,direct_data,learning_data) for r in f()["rows"]}
     seen.update(s for row in mixed() for s in row["structures"])
     seen.update(r["structure"] for r in reproduced()[0])
@@ -65,9 +65,10 @@ def fixtures(*,seed=SEED,exclude_structures=(),exclude_parity=()):
     for sp,count in SPLITS.items():
         local=[]
         for cat in CATEGORIES:
+            goal=practice_counts[cat] if sp=='practice' and practice_counts is not None else count
             made=0
             for _ in range(20000):
-                if made==count:break
+                if made==goal:break
                 sig=[]
                 if cat in ("both","graph"):
                     pair=_draw(rng,"holdout" if sp=="practice" else sp)
@@ -83,9 +84,9 @@ def fixtures(*,seed=SEED,exclude_structures=(),exclude_parity=()):
                 shift=made%3;parts=parts[shift:]+parts[:shift];pack_ports(parts)
                 seen.update(sig);local.append({"split":sp,"category":cat,"episode":f"{sp}-{cat}-{made:03d}",
                     "parts":parts,"expected":list(target(parts)),"structures":sig});made+=1
-            require(made==count,"selective fixtures")
+            require(made==goal,"selective fixtures")
         rng.shuffle(local);rows.extend(local)
-    require(len({s for row in rows for s in row["structures"]})==192,"graph uniqueness")
+    require(len({s for row in rows for s in row["structures"]})==sum(len(row["structures"]) for row in rows),"graph uniqueness")
     require(len({_hash(row["parts"]) for row in rows})==len(rows),"episode uniqueness")
     return rows,prior
 
