@@ -26,7 +26,7 @@ SELF_THRESHOLD=.35
 INVITE_THRESHOLD=.2
 ACCEPT_THRESHOLD=-.1
 LOCAL_PROBE_REVISION_LIMIT=32
-CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1')
+CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1')
 
 
 def _activation_target(delta,policy):
@@ -200,7 +200,7 @@ class SocialPopulation:
         Old runtime handles fail closed after the revision. No implicit
         removal or global routing, and no new expert inherits old heads.
         """
-        if self.credit_policy in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1'):
+        if self.credit_policy in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1'):
             raise ContractError('serial population growth not yet supported')
         from .fragment_social_ports import FragmentPortCore
         from .inner_span_social import InnerSpanPortCore
