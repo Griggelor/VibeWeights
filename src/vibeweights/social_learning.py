@@ -139,7 +139,8 @@ class SocialPopulation:
         from .looped_wsp_social import LoopedPortCore
         from .olmicro_social import OlmicroPortCore
         from .graph_native_core import GraphNativeCore
-        if any(isinstance(c,(BlindFragmentCore,LoopedPortCore,OlmicroPortCore,GraphNativeCore)) for c in cores) and experimental_policy!='blind-fragment-v1':
+        from .graph_wsp_serial import GraphWspSerialCore
+        if any(isinstance(c,(BlindFragmentCore,LoopedPortCore,OlmicroPortCore,GraphNativeCore,GraphWspSerialCore)) for c in cores) and experimental_policy!='blind-fragment-v1':
             raise ContractError('blind fragment requires experimental population' if any(isinstance(c,BlindFragmentCore) for c in cores) else 'constructed core requires experimental population')
         self.experimental_policy=experimental_policy
         self.identities={k:c.artifact_sha256 for k,c in sorted(self.cores.items())}
@@ -173,8 +174,9 @@ class SocialPopulation:
                 from .looped_wsp_social import LoopedPortCore
                 from .olmicro_social import OlmicroPortCore
                 from .graph_native_core import GraphNativeCore
+                from .graph_wsp_serial import GraphWspSerialCore
                 for core in self.cores.values():
-                    if isinstance(core,(BlindFragmentCore,LoopedPortCore,OlmicroPortCore,GraphNativeCore)):core.assert_admission(self._cooperation,session,self.output_width)
+                    if isinstance(core,(BlindFragmentCore,LoopedPortCore,OlmicroPortCore,GraphNativeCore,GraphWspSerialCore)):core.assert_admission(self._cooperation,session,self.output_width)
             self.db.execute('INSERT INTO social_population_v1 VALUES(?,?,?)',(session,spec,sha))
             return [(self.spec,sha)]
         if chain[-1]!=(self.spec,sha):raise ContractError('social session population changed')
@@ -196,6 +198,7 @@ class SocialPopulation:
         from .looped_wsp_social import LoopedPortCore
         from .olmicro_social import OlmicroPortCore
         from .graph_native_core import GraphNativeCore
+        from .graph_wsp_serial import GraphWspSerialCore
         identifier(session)
         if type(allow_reference) is not bool:raise ContractError('social growth reference flag')
         if self.db.in_transaction:raise ContractError('social growth requires idle store')
@@ -230,7 +233,7 @@ class SocialPopulation:
                 elif isinstance(core,BlindFragmentCore):
                     if self.experimental_policy!='blind-fragment-v1':raise ContractError('blind fragment requires experimental population')
                     core.assert_admission(self._cooperation,session,self.output_width)
-                elif isinstance(core,(LoopedPortCore,OlmicroPortCore,GraphNativeCore)):
+                elif isinstance(core,(LoopedPortCore,OlmicroPortCore,GraphNativeCore,GraphWspSerialCore)):
                     if self.experimental_policy!='blind-fragment-v1':raise ContractError('constructed core requires experimental population')
                     core.assert_admission(self._cooperation,session,self.output_width)
                 elif isinstance(core,InnerSpanPortCore):

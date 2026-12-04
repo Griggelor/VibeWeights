@@ -6,6 +6,7 @@ This is lazy rehydration, not a physical allocator or global budget manager.
 """
 from .abi import ContractError
 from .graph_native_core import GraphNativeCore
+from .graph_wsp_serial import GraphWspSerialCore
 from .blind_fragment import BlindFragmentCore
 from .blind_residency import trim_blind_residency
 from .looped_wsp_social import LoopedPortCore
@@ -27,6 +28,8 @@ def trim_heterogeneous_residency(pop,session):
         elif isinstance(core,OlmicroPortCore):family="olmicro"
         elif isinstance(core,GraphNativeCore):
             groups.setdefault(("graph-recurrent",core),[]).append(core);continue
+        elif isinstance(core,GraphWspSerialCore):
+            groups.setdefault(("graph-wsp-serial",core),[]).append(core);continue
         elif isinstance(core,BlindFragmentCore):continue
         else:
             unmanaged.append(core.id);continue

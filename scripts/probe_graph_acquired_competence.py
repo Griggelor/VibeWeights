@@ -27,7 +27,7 @@ def label(p):
     require(k==alt,"independent majority oracle")
     return int(2*k>n),k
 
-def fixtures():
+def fixtures(*,seed=SEED,exclude_structures=(),pairs_per_split=24,packed=False):
     seen={r["structure"] for f in (original_data,cf_data,direct_data,learning_data) for r in f()["rows"]}
     seen.update(s for row in mixed() for s in row["structures"])
     seen.update(r["structure"] for r in reproduced()[0])
@@ -36,15 +36,16 @@ def fixtures():
     new,_=selective(seed=150001,exclude_structures={s for r in old for s in r["structures"]},
         exclude_parity={tuple(p) for r in old for p in r["parts"] if all(v in (0,1) for v in p)})
     seen.update(s for rows in (old,new,rare()[0],evolution()[0],stratified()[0]) for row in rows for s in row["structures"])
-    seen.update(r["structure"] for r in stitch()[0]);prior=len(seen);rows=[]
+    seen.update(r["structure"] for r in stitch()[0]);seen.update(exclude_structures);prior=len(seen);rows=[]
     for sp in SPLITS:
-        rng=random.Random(int(_hash([SEED,sp])[:16],16));made=0
+        rng=random.Random(int(_hash([seed,sp])[:16],16));made=0
         # Balanced boundary pairs: below/at half vs immediately above half,
         # same graph size, source/target/degrees and exactly one edge swap.
         for _ in range(60000):
-            if made==24:break
+            if made==pairs_per_split:break
             pair=_draw(rng,"holdout" if sp=="practice" else sp)
             if pair is None:continue
+            if packed and (any(len(p)>62 for p,_ in pair) or sum(len(p)+2 for p,_ in pair)+8>128):continue
             n=decode(pair[0][0])[0]
             y=[label(p) for p,_ in pair]
             if {k for _,k in y}!={n//2,n//2+1}:continue
@@ -55,8 +56,8 @@ def fixtures():
                 rows.append({"split":sp,"structure":s,"pair_id":key,"payload":list(p),"expected":majority,
                     "reachability":reach,"reachable_count":k})
             made+=1
-        require(made==24,"majority boundary fixture exhaustion")
-    require(len(rows)==192,"majority case count");return rows,prior
+        require(made==pairs_per_split,"majority boundary fixture exhaustion")
+    require(len(rows)==8*pairs_per_split,"majority case count");return rows,prior
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--output",type=Path,required=True)
