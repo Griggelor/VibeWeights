@@ -6,6 +6,7 @@ on:
       - 'src/vibeweights/managed_serial_application.py'
       - 'src/vibeweights/social_serial*.py'
       - 'src/vibeweights/social_learning.py'
+      - 'tests/test_managed_serial_retention_v08.py'
       - 'scripts/probe_graph_serial_retention.py'
       - 'scripts/probe_graph_managed_serial.py'
       - '.github/workflows/graph-serial-retention.yml'
@@ -29,7 +30,7 @@ jobs:
           python -m pip install safetensors==0.7.0
           python -m pip install -e "." pytest==9.0.2
           python -m pip check
-      - run: python -m pytest -q tests/test_managed_serial_application_v08.py tests/test_serial_workspace_v08.py tests/test_social_serial_context_v08.py
+      - run: python -m pytest -q tests/test_managed_serial_application_v08.py tests/test_serial_workspace_v08.py tests/test_social_serial_context_v08.py tests/test_managed_serial_retention_v08.py
       - name: Acquire pinned WSP material
         run: |
           set -euo pipefail

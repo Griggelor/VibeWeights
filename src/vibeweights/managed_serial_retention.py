@@ -23,7 +23,6 @@ from .social_serial_context import native_payload,impulse
 from .reachability_protocol import decode,structural_signature
 
 CONTRACT="managed-serial-retention-diagnostic-v1"
-ARMS=("baseline",)
 
 
 def require(ok,why):
@@ -46,7 +45,9 @@ def _suite(app,cases):
     for c in cases:
         require(type(c) is dict and set(c)=={"family","payload","oracle"} and callable(c["oracle"]),
             "serial retention case schema")
-        identifier(c["family"]);p=list(c["payload"]);sig=_signature(p);key=_hash(p)
+        identifier(c["family"])
+        require(type(c["payload"]) in (tuple,list),"serial retention numeric payload")
+        p=list(c["payload"]);sig=_signature(p);key=_hash(p)
         require(key not in seen and (sig is None or sig not in structures),"serial retention historical or cohort overlap")
         seen.add(key)
         if sig is not None:structures.add(sig)
@@ -112,14 +113,14 @@ def evaluate_serial_retention(app,audit,cases,*,weight_budget_bytes,suite_budget
                 "serial retention frozen natural intervention")
             usage=rr["serial_causal"]["actual"]
             for k in METRICS:actual[k]+=usage[k]
-            arms["baseline" if excluded is None else excluded]={"episode":ep,"receipt_sha256":sha,
+            arms["baseline" if excluded is None else "exclude-"+excluded]={"episode":ep,"receipt_sha256":sha,
                 "members":rr["members"],"verified":rr["verified"],"released":rr["released"],
                 "utility":rr["utility"],"native_forwards":usage["native_forwards"]}
         a=arms["baseline"]
         f=families.setdefault(family,{"cases":0,"verified":0,"native_forwards":0})
         f["cases"]+=1;f["verified"]+=a["verified"];f["native_forwards"]+=a["native_forwards"]
         for owner in owners:
-            b=arms[owner];s=stats[owner].setdefault(family,{"cases":0,"baseline_verified":0,"excluded_verified":0,
+            b=arms["exclude-"+owner];s=stats[owner].setdefault(family,{"cases":0,"baseline_verified":0,"excluded_verified":0,
                 "regressions":0,"improvements":0,"utility_losses":0,"utility_gains":0})
             s["cases"]+=1;s["baseline_verified"]+=a["verified"];s["excluded_verified"]+=b["verified"]
             s["regressions"]+=a["verified"] and not b["verified"];s["improvements"]+=b["verified"] and not a["verified"]
