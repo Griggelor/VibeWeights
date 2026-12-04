@@ -22,8 +22,10 @@ def _decode(raw,sha):
             or set(s)-{'contract','width','output_width','cores','credit_policy','impulse_source_sha256','head_policy','reference_abi','self_credit_policy','experimental_policy'}
             or ('impulse_source_sha256' in s and (type(s['impulse_source_sha256']) is not str or not re.fullmatch('[0-9a-f]{64}',s['impulse_source_sha256'])))
             or s.get('head_policy','online-sgd-v1') not in ('online-sgd-v1','local-ridge-replay-v2','quadratic-online-sgd-v1','local-stratified-ridge-v1')
-            or s.get('credit_policy','leave-one-out-v1') not in ('leave-one-out-v1','isolated-activation-v2','serial-causal-v1')
+            or s.get('credit_policy','leave-one-out-v1') not in ('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1')
             or (s.get('credit_policy')=='serial-causal-v1' and (s['output_width']!=1 or len(s['cores'])!=2
+                or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy','head_policy'))))
+            or (s.get('credit_policy')=='serial-multiport-causal-v1' and (s['output_width']!=3 or len(s['cores'])!=3
                 or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy','head_policy'))))
             or ('self_credit_policy' in s and (s['self_credit_policy']!='directional-v1' or s.get('credit_policy')!='isolated-activation-v2'))
             or any(type(s[k]) is not int or not 1<=s[k]<=64 for k in ('width','output_width'))
@@ -40,7 +42,7 @@ def _decode(raw,sha):
 
 def additive(previous,current):
     """No mutation, deletion, ABI change, or replacement of any existing ID."""
-    return (previous.get('credit_policy')!='serial-causal-v1' and
+    return (previous.get('credit_policy') not in ('serial-causal-v1','serial-multiport-causal-v1') and
             {k:v for k,v in previous.items() if k!='cores'}==
             {k:v for k,v in current.items() if k!='cores'}
             and len(current['cores'])>len(previous['cores'])

@@ -168,7 +168,7 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
     exact database state and uses the same episode ID, seed and numeric input.
     Neither branch can train or affect live runtime history.
     """
-    if getattr(pop,'credit_policy',None)=='serial-causal-v1':raise ContractError('serial causal selection not yet supported')
+    if getattr(pop,'credit_policy',None) in ('serial-causal-v1','serial-multiport-causal-v1'):raise ContractError('serial causal selection not yet supported')
     from .social_learning import SocialPopulation
     if (not isinstance(pop,SocialPopulation) or pop.db.in_transaction or owner not in pop.cores
         or type(dependencies_clear) is not bool or type(recall) is not bool
@@ -253,7 +253,7 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
 
 def apply_selection(pop,session,report_id,*,expected_revision):
     """Separate authorized selection; no learning, replacement, or file deletion."""
-    if getattr(pop,'credit_policy',None)=='serial-causal-v1':raise ContractError('serial causal selection not yet supported')
+    if getattr(pop,'credit_policy',None) in ('serial-causal-v1','serial-multiport-causal-v1'):raise ContractError('serial causal selection not yet supported')
     identifier(session);identifier(report_id)
     db=pop.db
     if db.in_transaction or type(expected_revision) is not int or expected_revision<0 or not _exists(db,'social_selection_reports_v1'):
