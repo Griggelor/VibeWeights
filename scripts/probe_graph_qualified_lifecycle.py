@@ -39,7 +39,7 @@ GROWTH_PIN="53861fbffe7c7e6519584936275132471c36ec10daa213c72955ca9ebdfbc3dc"
 POLICY="exact-alternatives-v1"
 
 
-def fixtures():
+def fixtures(*,return_seen=False):
     with fixture_cache():
         growth,excluded=growth_fixtures(return_seen=True)
         require(_hash(growth)==GROWTH_PIN,"lifecycle exact dev174 corpus")
@@ -74,7 +74,7 @@ def fixtures():
                     "expected":[expected(p)[t],0.,0.],"structure":r["structure"]})
         rows.extend(parity(parity_count));rng.shuffle(rows);out[phase]=rows
     require(len(seen)==6674 and len(out["qualification"])==48,"lifecycle exact graph allocation")
-    return out
+    return (out,frozenset(seen)) if return_seen else out
 
 
 def evaluate_cases(rows):
@@ -208,6 +208,8 @@ def main():
             fresh=restored.run("fresh",impulse(pack_ports(last["parts"])),last["parts"],recall=False)
             gates["cold_registry_replay"]=fresh["verified"] and fresh["output"]==last["expected"]
             results["registry"]=reg
+            # Extra continuation pin after the actual fresh validation.
+            (root/"reactivation-registry.txt").write_text(save_registered_checkpoint(restored,material_root=root,verifier_sha256="7"*64),encoding="ascii")
         else:
             for k in ("archive_material_retained","rare_protected","no_unjustified_reactivation","temporary_release",
                 "retained_held_exact","cold_registry_replay"):gates[k]=False
