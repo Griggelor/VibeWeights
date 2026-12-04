@@ -443,7 +443,7 @@
   "dev169": {
     "pr": 158,
     "initial_head": "be8fa0e89c2613a935f1b730c92c2e0164ba8a01",
-    "head": "7b376e126557d94dbc579852539db0f91baf0b5f",
+    "head": "a7139bb55564f2ebea4c8258b104b28670cbea27",
     "base": "dcae103ea09e68da332786dee4f22fbec17c12f2",
     "planned": {
       "historical_exclusions": 5154,
@@ -471,68 +471,78 @@
       "registry_pin": true,
       "weight_work_buffer_refusal": true
     },
-    "run": 47419495923,
-    "job": 145343974112,
+    "run": 47420421943,
+    "job": 145347169118,
     "actual_result": null,
     "scope": "trusted-host independent qualification; explicit typed task inputs and managed CPU runtime, no automatic admission, arbitrary semantic routing or physical VRAM claim",
     "exact_head_snapshot": {
       "total": 9,
       "runs": [
         {
-          "name": "Graph recurrent native integration",
-          "id": 47419495853,
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Managed graph WSP serial composition",
-          "id": 47419495857,
-          "status": "completed",
-          "conclusion": "success"
+          "name": "Graph local full-material generation",
+          "id": 47420421737,
+          "status": "in_progress",
+          "conclusion": null
         },
         {
           "name": "Graph complete weight reproduction and retention",
-          "id": 47419495817,
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "VibeWeights CPU CI",
-          "id": 47419495905,
+          "id": 47420422129,
           "status": "in_progress",
           "conclusion": null
         },
         {
           "name": "Real mixed native material registry restart",
-          "id": 47419495846,
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Real graph and WSP cooperative reference restart",
-          "id": 47419495837,
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Graph local full-material generation",
-          "id": 47419495850,
-          "status": "completed",
-          "conclusion": "success"
+          "id": 47420422065,
+          "status": "in_progress",
+          "conclusion": null
         },
         {
           "name": "Independent native serial peer workspace",
-          "id": 47419495827,
-          "status": "completed",
-          "conclusion": "success"
+          "id": 47420422082,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Real graph and WSP cooperative reference restart",
+          "id": 47420421982,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Graph recurrent native integration",
+          "id": 47420421909,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Managed graph WSP serial composition",
+          "id": 47420421778,
+          "status": "in_progress",
+          "conclusion": null
         },
         {
           "name": "Graph majority matched size curriculum",
-          "id": 47419495923,
-          "status": "completed",
-          "conclusion": "failure"
+          "id": 47420421943,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "VibeWeights CPU CI",
+          "id": 47420421914,
+          "status": "queued",
+          "conclusion": null
         }
       ]
+    },
+    "previous_head": "7b376e126557d94dbc579852539db0f91baf0b5f",
+    "failed_attempt": {
+      "head": "7b376e126557d94dbc579852539db0f91baf0b5f",
+      "run": 47419495923,
+      "job": 145343974112,
+      "conclusion": "failure",
+      "cause": "native work budget requires bound population at first budgeted genesis after qualification and negative admission controls",
+      "correction": "explicit host-qualified graph-only genesis binding, weight cap before load, no episode or native forward, atomic binding prior to work/buffer-guarded run; no fixture/gate change",
+      "artifact_zip_sha256": "2a56bc452c36f3e8a060db603a07c0679923c74bfb6cec1850e4f13cd2965e8c"
     }
   },
   "dev170": {
@@ -562,6 +572,12 @@
       "total": 3,
       "runs": [
         {
+          "name": "Managed graph WSP serial composition",
+          "id": 47419937245,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
           "name": "VibeWeights CPU CI",
           "id": 47419937300,
           "status": "in_progress",
@@ -572,12 +588,6 @@
           "id": 47419937381,
           "status": "in_progress",
           "conclusion": null
-        },
-        {
-          "name": "Managed graph WSP serial composition",
-          "id": 47419937245,
-          "status": "completed",
-          "conclusion": "success"
         }
       ]
     }
