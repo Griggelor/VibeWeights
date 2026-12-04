@@ -123,14 +123,14 @@ def main():
                 refuse(lambda:ManagedSerialApplication(db,"negative",material_root=root,materials=badproof["materials"],
                     qualification_sha256=badproof["sha256"],oracle=v,oracle_id="managed",verifier_sha256="8"*64,
                     weight_budget_bytes=cap,serial_budget=budget),"qualification rejected")
-            # Release staged kernels before loading managed copies. Keep only
-            # the two 96-byte staging bridges for the counterbalanced run.
-            g.release_weights();wa.release_weights();wb.release_weights()
+                duplicate.t.clear()
+            # Release all staged weights and bridge tensors before loading
+            # managed copies. Test exactly one resident handle at a time.
+            g.release_weights();wa.release_weights();wb.release_weights();paired.t.clear();swapped.t.clear()
             managed=app();require(managed.resources()["resident_bytes"]==0,"managed cold construction")
             before=v.calls;row=data["practice"][0];v.set(row)
             refuse(lambda:managed.run("cold",row["payload"],learn=True),"explicit preparation")
             require(v.calls==before,"managed cold no oracle")
-            managed.prepare();require(managed.resources()["resident_bytes"]==cap,"managed weight accounting")
             # Work refusal before oracle or history. Use a separate cold
             # handle with zero subsets; no model allocation until prepare.
             small={**budget,"subsets":0}
@@ -138,7 +138,8 @@ def main():
             refuse(lambda:denied.run("cap",row["payload"],learn=True),"aggregate budget")
             require(v.calls==before and not db.db.execute("SELECT 1 FROM social_population_v1 WHERE session=?",(session,)).fetchone(),
                 "managed aggregate refusal rollback")
-            denied.release()
+            require(denied.release()["resident_bytes"]==0,"managed denied handle released")
+            managed.prepare();require(managed.resources()["resident_bytes"]==cap,"managed weight accounting")
             refuse(lambda:managed.run("overlap",data["qualification"][0]["payload"],learn=True),"qualification overlap")
             for i,row in enumerate(data["practice"]):
                 v.set(row);seed=int(_hash(["managed-serial-practice-v1",i])[:16],16)%2**63
@@ -185,7 +186,10 @@ def main():
                 "unsupported_zero_work":summary["unsupported"]["native_forwards"]==0}
             # Reconstruct only the original staging peers for the next ID
             # assignment. No learned application head is copied or reset.
-            g.assert_live();wa.assert_live();wb.assert_live()
+            if order=="paired-first":
+                g.assert_live();wa.assert_live();wb.assert_live()
+                paired=Stitch(root/"paired",expected_sha256=ap,receiver=wa)
+                swapped=Stitch(root/"swapped",expected_sha256=bp,receiver=wb)
     finally:db.close()
     report={"status":"COMPLETED","contract":CONTRACT,"prior":5778,"new_graphs":224,"qualification":32,
         "practice":112,"held":112,"dataset_sha256":_hash(data),"records_sha256":_hash(records),

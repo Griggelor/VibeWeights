@@ -99,7 +99,8 @@ def _resident(peer):
 
 def capture_material(root,cores):
     """Measure and pin independently staged resident material; no new load."""
-    root=_root(root);rows=[]
+    root=_root(root);rows=[];cores=list(cores)
+    require(Counter(type(p) for p in cores)==Counter({ContextGraphPeer:1,ContextWspPeer:2}),"managed serial capture topology")
     for p in sorted(cores,key=lambda p:p.id):
         p.ready();require(_resident(p)==_size(p),"managed serial capture residency")
         row={"id":p.id,"artifact_sha256":p.artifact_sha256,"bytes":_size(p)}
@@ -118,7 +119,7 @@ def capture_material(root,cores):
 def validate_material(root,rows):
     require(type(rows) is list and len(rows)==3 and all(type(r) is dict for r in rows),"managed serial material schema")
     require(Counter(r.get("kind") for r in rows)==Counter({"graph":1,"receiver":2}),"managed serial material topology")
-    require([r["id"] for r in rows]==sorted({r["id"] for r in rows}),"managed serial owner order")
+    require(all(type(r.get("id")) is str for r in rows) and [r["id"] for r in rows]==sorted({r["id"] for r in rows}),"managed serial owner order")
     for r in rows:
         identifier(r["id"]);_hex(r["artifact_sha256"])
         require(type(r["bytes"]) is int and 0<r["bytes"]<2**30,"managed serial material byte pin")
@@ -238,7 +239,7 @@ def _cases(cases):
     require(type(cases) is list and 32<=len(cases)<=64,"managed serial qualification cohort")
     seen=set();counts=Counter();out=[]
     for p in cases:
-        require(type(p) is list and p[0] in (21,22),"managed serial qualification context")
+        require(type(p) is list and 2<=len(p)<=128 and p[0] in (21,22),"managed serial qualification context")
         raw=native_payload(p);n,e,_,_=decode(raw);sig=structural_signature(n,e)
         require(n%2==1 and sig not in seen,"managed serial qualification distinct odd graphs");seen.add(sig)
         _,k=label(raw);y=float(2*((k if p[0]==21 else n-k)%2)-1)
@@ -262,7 +263,8 @@ def _qualification_check(cooperation,session,root,rows,sha):
     scores={t:{p:0 for p in receivers} for t in (21,22)};totals=Counter()
     for i,c in enumerate(cohort):
         r,_=_episode(db,qs,f"qual-{i}",spec)
-        require(r["payload"]==c["payload"] and not r["updates"] and r["members"]==sorted(spec["cores"]),
+        require(r["payload"]==c["payload"] and r["impulse"]==impulse(c["payload"],"histogram") and
+            r["oracle_id"]=="serial-qualification" and not r["updates"] and r["members"]==sorted(spec["cores"]),
             "managed serial qualification actual population")
         tag=c["payload"][0];totals[tag]+=1
         for p in receivers:
@@ -322,9 +324,9 @@ class ManagedSerialApplication:
         _idle(cooperation);identifier(session);identifier(oracle_id);_hex(verifier_sha256);_hex(qualification_sha256)
         require(callable(oracle) and type(empty_shots) is int and 0<=empty_shots<=2,"managed serial app options")
         self.cooperation=cooperation;self.session=session;self.root=_root(material_root)
-        self._materials=deepcopy(materials);self._spec=_spec(self._materials)
+        self._materials=deepcopy(materials)
         self._cap=_weight_cap(weight_budget_bytes);self._budget=normalize_budget(serial_budget)
-        self._required=validate_material(self.root,self._materials)
+        self._required=validate_material(self.root,self._materials);self._spec=_spec(self._materials)
         require(self._required<=self._cap,"managed serial weight budget exceeded")
         self._qualification=qualification_sha256;self._verifier=verifier_sha256;self._oracle=oracle
         self.oracle_id=oracle_id;self._empty=empty_shots;self._pop=None;self._boundary=None
@@ -368,6 +370,11 @@ class ManagedSerialApplication:
         require(self._pop is not None and self.resources()["resident_bytes"]==self._required,
             "managed serial explicit preparation required")
         require(type(learn) is bool,"managed serial learning flag")
+        require(type(payload) in (tuple,list) and 2<=len(payload)<=128,"managed serial payload bound")
+        db=self.cooperation.db
+        prior=db.execute("SELECT 1 FROM social_episodes_v1 WHERE session=? AND episode=?",(self.session,episode)).fetchone()
+        require(prior is not None or db.execute("SELECT COUNT(*) FROM social_episodes_v1 WHERE session=?",(self.session,)).fetchone()[0]<MAX_EPISODES,
+            "managed serial episode budget exhausted")
         p=list(payload);raw=native_payload(p)
         if raw is not None:
             n,e,_,_=decode(raw)

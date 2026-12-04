@@ -9,3 +9,4 @@ def test_serial_managed_caps_and_qualification_distinctness():
     with pytest.raises(ContractError):_weight_cap(True)
     p=[21,*encode(3,[(0,1),(1,2)],0,2)]
     with pytest.raises(ContractError):_cases([p]*32)
+    with pytest.raises(ContractError):_cases([[]]*32)
