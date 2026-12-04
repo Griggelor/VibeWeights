@@ -35,14 +35,9 @@ def require(ok,why):
     if not ok:raise ContractError(why)
 
 
-def reserved_managed_fixtures():
-    with fixture_cache():
-        seen=prior_exclusions();old,n=discovery_fixtures()
-        require(n==len(seen)==5298 and _hash(old)==DISCOVERY_PIN,"managed exact dev170")
-        seen.update(r["graph"]["structure"] for r in old if r["graph"] is not None)
-        groups,n=adaptation_fixtures()
-        require(n==len(seen)==5490 and _hash(groups)==ADAPT_PIN,"managed exact dev171")
-        seen.update(r["graph"]["structure"] for rows in groups.values() for r in rows if r["graph"] is not None)
+def reserved_managed_fixtures(seen):
+    """Use the already verified historical set, never reconstruct it again."""
+    seen=set(seen)
     require(len(seen)==5778,"managed historical exclusion")
     out={}
     for phase,seed,plan in (
@@ -82,7 +77,7 @@ def fixtures():
     require(n==len(seen)==5490 and _hash(groups)==ADAPT_PIN,"failure exploration exact dev171")
     seen.update(r["graph"]["structure"] for rows in groups.values() for r in rows if r["graph"] is not None)
     require(len(seen)==5778,"failure exploration dev171 boundary")
-    managed=reserved_managed_fixtures()
+    managed=reserved_managed_fixtures(seen)
     seen.update(r["graph"]["structure"] for rows in managed.values() for r in rows if r["graph"] is not None)
     require(len(seen)==6002,"failure exploration reserved dev172 boundary")
     # draw_rows only knows established split names. Generate each phase
@@ -148,7 +143,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--wsp-source",type=Path,required=True);a=parser.parse_args()
     root=a.output.resolve();root.mkdir(parents=True,exist_ok=False);torch.set_num_threads(2)
+    print("fixture reconstruction started",flush=True)
     groups,prior=fixtures();_write(root/"fixtures.json",groups)
+    print("fixture reconstruction completed",_hash(groups),flush=True)
     pin=stage(root/"graph",id="g",seed=144001,mode="trained",examples=teacher_examples())
     g=GraphNativeCore(root/"graph",expected_sha256=pin,count=3);g.assert_live()
     wa=LoopedParityCore(a.wsp_source,device="cpu");wb=LoopedParityCore(a.wsp_source,device="cpu")
@@ -161,6 +158,7 @@ def main():
             initial_pins=None
             for arm in ARMS:
                 session=f"{order}-{arm}"
+                print('starting',session,flush=True)
                 pop=SocialPopulation(db,cores,width=32,credit_policy=CONTEXT_POLICY,
                     impulse_source_sha256=_hash(["discovery-impulse-v1","histogram"]))
                 def run(row,ep,*,learn=False,shots=0,empty=0,seed=0,failure=0):

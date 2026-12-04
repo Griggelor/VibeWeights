@@ -6,3 +6,5 @@ Fresh 288 graph structures exclude6002 historical incl exact dev171 corpus and i
 
 
 Preflight before scientific results: preserve specific integrity errors, validate malformed empty-shot values, and explicitly replay one actual triggered historical learning request after later committed episodes, requiring identical receipt and no oracle/head changes. No fixture, seed, or performance gate change; added replay gate.
+
+Actual corrected-head run47428281910/job145374455388: 18 targeted tests passed; the job was cancelled at its 20-minute limit during the probe and no evidence files were uploaded. No scientific result. Source inspection found redundant historical-corpus reconstruction in reserved_managed_fixtures; reuse defensive copy of the already verified 5778-structure set instead of repeating all dev166–171 generation. Keep exact dev170/dev171 pins, identical dev172 reservation recipe, seeds, controls and gates. Add flushed fixture/arm progress markers and increase this one job's time cap to 40 minutes. Timing cause is a source-supported hypothesis, not a measured profile; actual complete rerun required.

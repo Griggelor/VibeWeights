@@ -314,7 +314,7 @@ jobs:
           if-no-files-found: warn
   failure-exploration-experiment:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       OMP_NUM_THREADS: '2'
       MKL_NUM_THREADS: '2'
