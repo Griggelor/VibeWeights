@@ -29,7 +29,7 @@ def label(p):
     return int(2*k>n),k
 
 @memoized_fixture
-def fixtures(*,seed=SEED,exclude_structures=(),pairs_per_split=24,packed=False):
+def historical_structures():
     seen={r["structure"] for f in (original_data,cf_data,direct_data,learning_data) for r in f()["rows"]}
     seen.update(s for row in mixed() for s in row["structures"])
     seen.update(r["structure"] for r in reproduced()[0])
@@ -38,7 +38,12 @@ def fixtures(*,seed=SEED,exclude_structures=(),pairs_per_split=24,packed=False):
     new,_=selective(seed=150001,exclude_structures={s for r in old for s in r["structures"]},
         exclude_parity={tuple(p) for r in old for p in r["parts"] if all(v in (0,1) for v in p)})
     seen.update(s for rows in (old,new,rare()[0],evolution()[0],stratified()[0]) for row in rows for s in row["structures"])
-    seen.update(r["structure"] for r in stitch()[0]);seen.update(exclude_structures);prior=len(seen);rows=[]
+    seen.update(r["structure"] for r in stitch()[0])
+    return frozenset(seen)
+
+@memoized_fixture
+def fixtures(*,seed=SEED,exclude_structures=(),pairs_per_split=24,packed=False):
+    seen=set(historical_structures());seen.update(exclude_structures);prior=len(seen);rows=[]
     for sp in SPLITS:
         rng=random.Random(int(_hash([seed,sp])[:16],16));made=0
         # Balanced boundary pairs: below/at half vs immediately above half,
