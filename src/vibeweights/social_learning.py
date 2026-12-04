@@ -395,7 +395,7 @@ class SocialPopulation:
                 if 'residency' in receipt:spec['residency']=receipt['residency']
                 if (prior[0]!=_hash({**spec,'population':old}) or receipt.get('spec_sha256')!=prior[0]):
                     raise ContractError('social episode identity/integrity')
-                if serial:social_serial.verify_history(self.db,receipt,self.credit_policy)
+                if serial:social_serial.verify_history(self.db,receipt,old.get('credit_policy',self.credit_policy),population_spec=old)
                 self.db.commit()
                 return {**receipt,'historical':True}
             if residency is not None:spec['residency']=residency

@@ -2,7 +2,7 @@
 from itertools import combinations
 import pytest
 from vibeweights.abi import ContractError
-from vibeweights.social_serial import subsets,FOUR_POLICY
+from vibeweights.social_serial import subsets,FOUR_POLICY,verify_history
 from vibeweights.social_serial_context import limits
 from vibeweights.social_revisions import additive,_decode
 from vibeweights.qwen3_fragments import _hash
@@ -29,3 +29,12 @@ def test_four_population_contract_not_generic_growth():
     with pytest.raises(ContractError):_decode(json.dumps(three),_hash(three))
     assert not additive(three,spec)
     assert not additive(spec,{**spec,"cores":{**spec["cores"],"c":"4"*64}})
+
+
+def test_four_history_requires_exact_population_and_complete_subsets():
+    spec={"credit_policy":FOUR_POLICY,"cores":{"a":"a"*64,"b":"b"*64,"g":"c"*64,"z":"d"*64}}
+    r={"members":["a","g"],"serial_causal":{"contract":FOUR_POLICY,"attempts":[]}}
+    with pytest.raises(ContractError,match="historical population"):
+        verify_history(None,r,FOUR_POLICY)
+    with pytest.raises(ContractError,match="complete interventions"):
+        verify_history(None,r,FOUR_POLICY,population_spec=spec)

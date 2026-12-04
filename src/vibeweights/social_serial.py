@@ -208,16 +208,23 @@ def credit(full,without,empty,solo):
     return marginal,participation,independent
 
 
-def verify_history(db,receipt,policy=POLICY):
+def verify_history(db,receipt,policy=POLICY,*,population_spec=None):
     serial=receipt.get("serial_causal")
     require(type(serial) is dict and serial.get("contract")==policy,"serial history contract")
     if policy==FOUR_POLICY:
+        require(type(population_spec) is dict and population_spec.get("credit_policy")==policy
+            and set(receipt["members"])<=set(population_spec["cores"]),"serial four historical population")
         require([tuple(a["members"]) for a in serial["attempts"]]==list(subsets(receipt["members"],limit=4)),
             "serial four complete interventions")
-    for row in serial["attempts"]:
+    for index,row in enumerate(serial["attempts"]):
         old=read_receipt(db,row["scope"],expected_sha256=row["workspace_sha256"])
         require(old["spec"]["eligible"]==row["members"] and old["spec"]["session"]==receipt["session"]
             and old["spec"]["episode"]==receipt["episode"],"serial historical workspace binding")
+        if policy==FOUR_POLICY:
+            spec=old["spec"]
+            require(spec["population_sha256"]==_hash(population_spec) and spec["owners"]==population_spec["cores"]
+                and spec["attempt"]==f"{index}-{_hash([receipt['spec_sha256'],serial['initial_heads_sha256'],tuple(row['members'])])}",
+                "serial four historical workspace population/attempt binding")
         if policy in (CONSENT_POLICY,CONTEXT_POLICY,FOUR_POLICY):
             from .social_serial_consent import verify_decisions
             require(old["spec"]["payload_sha256"]==_hash(receipt["payload"]),"consent historical payload")

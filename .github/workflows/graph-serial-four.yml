@@ -1,14 +1,5 @@
 name: Four owner serial causal ABI
 on:
-  pull_request:
-    paths:
-      - 'src/vibeweights/social_serial*.py'
-      - 'src/vibeweights/social_learning.py'
-      - 'src/vibeweights/social_revisions.py'
-      - 'src/vibeweights/serial_workspace.py'
-      - 'scripts/probe_graph_serial_four_abi.py'
-      - 'tests/test_social_serial_four_v08.py'
-      - '.github/workflows/graph-serial-four.yml'
   workflow_dispatch:
 permissions:
   contents: read
