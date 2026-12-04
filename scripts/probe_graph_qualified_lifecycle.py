@@ -41,14 +41,9 @@ POLICY="exact-alternatives-v1"
 
 def fixtures():
     with fixture_cache():
-        seen=prior_exclusions();old,n=discovery_fixtures()
-        require(n==len(seen)==5298 and _hash(old)==DISCOVERY_PIN,"lifecycle dev170 pin")
-        seen.update(r["graph"]["structure"] for r in old if r["graph"] is not None)
-        require(len(seen)==5490,"lifecycle dev170 boundary");reserve(seen)
-        growth=growth_fixtures()
+        growth,excluded=growth_fixtures(return_seen=True)
         require(_hash(growth)==GROWTH_PIN,"lifecycle exact dev174 corpus")
-        for p in growth["qualification"]:seen.add(structural_signature(*decode(p)[:2]))
-        seen.update(r["structure"] for phase in ("practice","held") for r in growth[phase] if "structure" in r)
+        seen=set(excluded)
     require(len(seen)==6458,"lifecycle historical boundary")
     plan=(("holdout",8,4),("holdout",10,4),("structure_ood",9,4))
     a=draw_rows(seen,plan,seed=177101,max_payload=48);seen.update(r["structure"] for r in a)
@@ -105,7 +100,9 @@ def main():
     wsp=root/"wsp"
     for name in ("LICENSE","weights/networks/parity.json","weights/networks/parity.npz"):
         dest=wsp/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(args.wsp_source/name,dest)
+    print("lifecycle fixture reconstruction started",flush=True)
     data=fixtures();_write(root/"fixtures.json",data)
+    print("lifecycle fixture reconstruction completed",_hash(data),flush=True)
     db=Cooperation(root/"population.sqlite");v=Verifier();session="lifecycle";records=[];results={};gates={}
     try:
         w=LoopedPortCore("w",LoopedParityCore(wsp,device="cpu"),count=3,alphabet=(0,1),transport_sha256=TRANSPORT)
@@ -122,6 +119,7 @@ def main():
         require(pop.run(session,"genesis",impulse(p),p,v,oracle_id="lifecycle",learn=False,recall=False,all_active=True)["verified"],
             "lifecycle genesis")
         def learn(phase,*,shots=0,policy="additive-v1"):
+            print("lifecycle learning",phase,flush=True)
             for i,row in enumerate(data[phase]):
                 ep=f"{phase}-{i}";p=pack_ports(row["parts"]);v.set(row)
                 rr=pop.run(session,ep,impulse(p),p,v,oracle_id="lifecycle",learn=True,recall=False,
@@ -144,6 +142,7 @@ def main():
             return NativeApplication(pop,session,oracle=v,oracle_id="lifecycle",weight_budgets={"cpu":limit},work_budget=wb,buffer_budget=bb)
         def resident():return plan_native_resources(pop,session)["devices"]["cpu"]["resident_bytes"]
         def select(owner,phase,limit):
+            print("lifecycle selection",phase,owner,flush=True)
             return evaluate_native_selection(pop,session,owner,evaluate_cases(data[phase]),dependencies_clear=True,
                 weight_budget_bytes=limit,work_budget=wb,buffer_budget=bb,proposal_policy=POLICY,recall=False)
         app(cap).prepare();require(resident()==cap,"lifecycle initial residency")

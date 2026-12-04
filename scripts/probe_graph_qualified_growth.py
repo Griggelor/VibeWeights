@@ -63,7 +63,7 @@ def impulse(payload):
     return x
 
 
-def fixtures():
+def fixtures(*,return_seen=False):
     with fixture_cache():
         seen=prior_exclusions();old,n=discovery_fixtures()
         require(n==len(seen)==5298 and _hash(old)==DISCOVERY_PIN,"growth exact dev170 corpus")
@@ -101,7 +101,7 @@ def fixtures():
     require(len(seen)==6458 and len(out["practice"])==80 and len(out["held"])==104,"growth exact fresh allocation")
     require(len({tuple(impulse(pack_ports([[t],[99],[99]]))) for t in (0,1,13,23,24,99)})==6,
         "growth generic impulse collision")
-    return out
+    return (out,frozenset(seen)) if return_seen else out
 
 
 class Verifier:
