@@ -65,8 +65,8 @@ def fixtures():
     # 32 forced practice and 16 held per family. Four graph occurrences
     # across graph/serial/mixed per cycle; independent structures globally.
     rows=draw_rows(seen,(("practice",8,32),("practice",10,32),
-                         ("holdout",8,16),("structure_ood",9,16)),seed=166101)
-    require(len(rows)==192,"mixed graph fixture count")
+                         ("holdout",8,16),("structure_ood",9,16)),seed=166101,max_payload=48)
+    require(len(rows)==192 and all(len(r["payload"])<=48 for r in rows),"mixed graph fixture count/transport")
     gtrain=iter(r for r in rows if r["split"]=="practice")
     gheld=iter(r for r in rows if r["split"]!="practice")
     rng=random.Random(166001);out=[];bits_seen=set()

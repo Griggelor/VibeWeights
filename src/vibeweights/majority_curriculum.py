@@ -38,7 +38,8 @@ def label(payload):
     return int(2*k > n), k
 
 
-def draw_rows(excluded, plan=PLAN, *, seed=SEED):
+def draw_rows(excluded, plan=PLAN, *, seed=SEED, max_payload=None):
+    require(max_payload is None or type(max_payload) is int and 4<=max_payload<=128,"curriculum transport cap")
     require(type(seed) is int and 0<=seed<2**63,"curriculum fixture seed")
     seen = set(excluded)
     rows = []
@@ -50,7 +51,7 @@ def draw_rows(excluded, plan=PLAN, *, seed=SEED):
             if made == goal:
                 break
             pair = _draw(rng, family)
-            if pair is None or pair[0][0][0] != size:
+            if pair is None or pair[0][0][0] != size or (max_payload is not None and any(len(p)>max_payload for p,_ in pair)):
                 continue
             counts = [len(bfs_distances(*decode(p)[:3])) for p, _ in pair]
             if set(counts) != {size//2, size//2+1}:
