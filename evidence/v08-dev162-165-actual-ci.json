@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-04",
+  "dev162": {
+    "pr": 151,
+    "head": "3d562f41cb80259c30d109bfaf36daa6944ab3d2",
+    "merged": "4f3292e1e3983815fd7d462cf63bf421b6ce74e4",
+    "exact_head": {
+      "success": 4,
+      "total": 4
+    },
+    "previous_combined_cpu": {
+      "run": 47348061510,
+      "conclusion": "success"
+    },
+    "combined_cpu": {
+      "run": 47350599118,
+      "status": "in_progress"
+    }
+  },
+  "dev163": {
+    "pr": 152,
+    "head": "eae28c5b07cf9ee058c20bbf914726e675e572c1",
+    "exact_head": {
+      "success": 26,
+      "total": 33,
+      "running": 4,
+      "queued": 3
+    },
+    "actual": {
+      "run": 47348805992,
+      "job": 145095477708,
+      "conclusion": "success",
+      "unit_tests": 7,
+      "prior": 3618,
+      "new_graphs": 32,
+      "practice": 8,
+      "held": 24,
+      "results": {
+        "direct": {
+          "verified": 24,
+          "joint": 24,
+          "native_forwards": 96
+        },
+        "trained": {
+          "verified": 24,
+          "joint": 24,
+          "native_forwards": 96
+        }
+      },
+      "budget_rollback": true,
+      "oracle_rollback": true,
+      "cold_replay": true,
+      "frozen_heads": true,
+      "serial_social_pass": true,
+      "dataset_sha256": "1a54862cd0939328bc956b3a29443d2f53af6f78f62f75a9465622aaf7c24810",
+      "records_sha256": "449d87817f65c60a1ca68d3efac4ecaad1b9ce915befe850f6200ceeeb9b6426",
+      "artifact": 15848183640,
+      "zip_sha256": "ab0ede2a2a43c464d77fd2987af108b5b9d03a1c343c11d2fdb2d03e8ab28710"
+    }
+  },
+  "dev164": {
+    "pr": 153,
+    "head": "9ed56f331d30d4637955a3a01a112703bda196d4",
+    "exact_head": {
+      "success": 3,
+      "total": 4,
+      "queued": 1
+    },
+    "actual": {
+      "run": 47350221624,
+      "job": 145100367651,
+      "conclusion": "success",
+      "unit_tests": 4,
+      "historical_exclusions": 3650,
+      "new_graphs": 384,
+      "histories": 2,
+      "teacher_per_history": 48,
+      "held_per_history": 144,
+      "seeds": 3,
+      "artifacts": 54,
+      "teacher_and_parent_files_absent": true,
+      "original_and_relabel_equal": true,
+      "results": {
+        "fixed-sum-v1": {
+          "trained": 132,
+          "initial": 72,
+          "reversed": 12,
+          "one_step": 72,
+          "old": 144,
+          "n12": 12
+        },
+        "active-mean-v1": {
+          "trained": 144,
+          "initial": 72,
+          "reversed": 0,
+          "one_step": 72,
+          "old": 144,
+          "n12": 24
+        },
+        "active-mean-size-v1": {
+          "trained": 144,
+          "initial": 72,
+          "reversed": 0,
+          "one_step": 72,
+          "old": 144,
+          "n12": 24
+        }
+      },
+      "n12_cases": 24,
+      "primary_pass": true,
+      "acquisition_pass_by_pooling": {
+        "fixed-sum-v1": false,
+        "active-mean-v1": true,
+        "active-mean-size-v1": true
+      },
+      "dataset_sha256": "66371ada93911b9f52a1587de4dcbea34e6007d1a82f44d2d9e865ac716a3d48",
+      "prediction_sha256": "d8415d8ff8094d6bd9c689113d1d841242605ab6b1375023f90f436127a4fdd2",
+      "artifact": 15850398017,
+      "zip_sha256": "435d30e5d9b670bbb91d3046c58a969ead50fdb6da8a206530124474feabab50"
+    }
+  },
+  "dev165": {
+    "pr": 154,
+    "head": "52001fe1fd501ba7952b79726414eadc1ad91cfa",
+    "base": "9ed56f331d30d4637955a3a01a112703bda196d4",
+    "planned_new_graphs": 672,
+    "planned_exclusions": 4034,
+    "planned_histories": 2,
+    "planned_new_teacher_labels": 48,
+    "planned_held_new": 144,
+    "planned_held_retention": 144,
+    "planned_artifacts": 18,
+    "workflow": 47351237008,
+    "actual_job": 145103911191,
+    "actual_result": null,
+    "exact_head": {
+      "success": 1,
+      "total": 3,
+      "queued": 2
+    }
+  },
+  "scope": "snapshot of actual CI reports and staged candidate; no automatic admission, general task/partner selection, registry, GPU/UMA or Objective 1 acceptance"
+}
