@@ -125,13 +125,331 @@
     "corrected_head": "f35ef5d2f5404ce3563ef73755ead48000682c7e",
     "corrected_target_run": 47287575618,
     "corrected_cpu_run": 47287575491,
-    "actual_result": null
+    "actual_result": {
+      "head": "f35ef5d2f5404ce3563ef73755ead48000682c7e",
+      "run": 47287575618,
+      "job": 144887867059,
+      "conclusion": "success",
+      "targeted_tests": 2,
+      "exact_head_gates": 30,
+      "prior_excluded": 2850,
+      "new_graphs": 264,
+      "practice_counts": {
+        "both": 6,
+        "graph": 78,
+        "parity": 6,
+        "neither": 6
+      },
+      "held": 96,
+      "columns": [
+        "correct",
+        "exact_members",
+        "calls",
+        "unnecessary",
+        "missing"
+      ],
+      "recall_on": {
+        "interleaved_online_legacy": [
+          96,
+          24,
+          192,
+          96,
+          0
+        ],
+        "interleaved_online_cost": [
+          64,
+          24,
+          112,
+          48,
+          32
+        ],
+        "interleaved_ridge_legacy": [
+          96,
+          48,
+          144,
+          48,
+          0
+        ],
+        "interleaved_ridge_cost": [
+          96,
+          96,
+          96,
+          0,
+          0
+        ],
+        "interleaved_stratified_legacy": [
+          96,
+          48,
+          144,
+          48,
+          0
+        ],
+        "interleaved_stratified_cost": [
+          96,
+          96,
+          96,
+          0,
+          0
+        ],
+        "rare_first_online_legacy": [
+          96,
+          24,
+          192,
+          96,
+          0
+        ],
+        "rare_first_online_cost": [
+          48,
+          24,
+          96,
+          48,
+          48
+        ],
+        "rare_first_ridge_legacy": [
+          96,
+          24,
+          192,
+          96,
+          0
+        ],
+        "rare_first_ridge_cost": [
+          48,
+          24,
+          96,
+          48,
+          48
+        ],
+        "rare_first_stratified_legacy": [
+          96,
+          48,
+          144,
+          48,
+          0
+        ],
+        "rare_first_stratified_cost": [
+          96,
+          96,
+          96,
+          0,
+          0
+        ]
+      },
+      "recall_off": {
+        "interleaved_online": [
+          64,
+          24,
+          112,
+          48,
+          32
+        ],
+        "interleaved_ridge": [
+          96,
+          96,
+          96,
+          0,
+          0
+        ],
+        "interleaved_stratified": [
+          96,
+          96,
+          96,
+          0,
+          0
+        ],
+        "rare_first_online": [
+          48,
+          24,
+          96,
+          48,
+          48
+        ],
+        "rare_first_ridge": [
+          48,
+          24,
+          96,
+          48,
+          48
+        ],
+        "rare_first_stratified": [
+          96,
+          96,
+          96,
+          0,
+          0
+        ]
+      },
+      "forced": [
+        96,
+        24,
+        192,
+        96,
+        0
+      ],
+      "unsupported_releases": 0,
+      "dataset_sha256": "0e7864f3b50c8aa560aff2d818ef8a2ae940c99ab28771bd3830915fdd9a4745",
+      "diagnostics_sha256": "ef16acf31f3b920e50dec090baa5a298ab7ebdc243485393145ea193ae1f194e",
+      "artifact_id": 15819186833,
+      "artifact_zip_sha256": "425dd8274017157a280d4620d3d1facc6cdbf46aed87e27b1271d0e6ec644f37",
+      "scope": "rare-first fixed 78 subsequent graph-only exposures; bounded 512 scan, not indefinite memory or default adoption"
+    }
   },
   "dev156": {
     "head": "90c24d702f9de16d47509f48c0e47653ae63edef",
     "run": 47288067160,
     "cpu": 47288066946,
-    "actual_result": null,
+    "actual_result": {
+      "head": "90c24d702f9de16d47509f48c0e47653ae63edef",
+      "run": 47288067160,
+      "job": 144889486396,
+      "conclusion": "success",
+      "targeted_tests": 2,
+      "exact_head_gates": 2,
+      "scientific_pass": false,
+      "receiver_gate_all_splits": false,
+      "columns": [
+        "holdout_correct",
+        "lexical_ood_correct",
+        "template_ood_correct",
+        "holdout_pairs",
+        "lexical_ood_pairs",
+        "template_ood_pairs"
+      ],
+      "held_per_split": 32,
+      "pairs_per_split": 16,
+      "results": {
+        "native-qwen": [
+          12,
+          16,
+          16,
+          1,
+          1,
+          0
+        ],
+        "native-qwen_embedding": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "native-olmicro": [
+          20,
+          23,
+          18,
+          5,
+          7,
+          2
+        ],
+        "native-olmicro_embedding": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "qwen-to-olmicro-ridge": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "qwen-to-olmicro-relative": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "qwen-to-olmicro-wrong-anchors": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "qwen-to-olmicro-random": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "qwen-to-olmicro-embedding": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ],
+        "olmicro-to-qwen-ridge": [
+          16,
+          20,
+          15,
+          4,
+          4,
+          4
+        ],
+        "olmicro-to-qwen-relative": [
+          13,
+          24,
+          16,
+          4,
+          8,
+          0
+        ],
+        "olmicro-to-qwen-wrong-anchors": [
+          17,
+          17,
+          17,
+          1,
+          1,
+          3
+        ],
+        "olmicro-to-qwen-random": [
+          16,
+          14,
+          16,
+          0,
+          0,
+          0
+        ],
+        "olmicro-to-qwen-embedding": [
+          16,
+          16,
+          16,
+          0,
+          0,
+          0
+        ]
+      },
+      "dataset_sha256": "3ec84b5973b3cb5b79ef62fb676fd49f14b3b1cf2beffae0dbc1f3cc1d846a49",
+      "prediction_sha256": "1db7c594c55779d69c508f7eedd029d6b9dd7edbb367e846feae79c7f41588bc",
+      "feature_material_sha256": "ba4c3561a7b5315b1e427222f1f77d7b93395c4370696b6e68638ff96ad084ab",
+      "bridge_material_sha256": "2cf0663ac5d8e8d04ad39a114b5ca693d534d2a1dc59f00bb782598f88f9891f",
+      "artifact_id": 15819870380,
+      "artifact_zip_sha256": "02a5949fb6c8f3db6366eb1190369f50c87f20821c1e5522373a682544131870",
+      "work": {
+        "qwen": {
+          "tokens": 3288,
+          "block_token_visits": 13152,
+          "owned_weight_bytes": 874024960
+        },
+        "olmicro": {
+          "tokens": 3288,
+          "block_token_visits": 16440,
+          "owned_weight_bytes": 550987520
+        }
+      },
+      "scope": "negative bounded pooled readout transfer; native receiver competence itself insufficient"
+    },
     "planned_anchors": 64,
     "planned_practice": 48,
     "planned_held": 96,
@@ -356,5 +674,29 @@
         }
       ]
     }
-  ]
+  ],
+  "final_integration": {
+    "main": "393afceb14191960fc26a001770f1f1e4f3a952b",
+    "dev": 156,
+    "merged": [
+      {
+        "pr": 144,
+        "sha": "21f6d3464e37dcf5c534507856c5b144eed6df1f"
+      },
+      {
+        "pr": 145,
+        "sha": "393afceb14191960fc26a001770f1f1e4f3a952b"
+      }
+    ],
+    "exact_head_gates": 32,
+    "prior_docs_main_cpu": "success",
+    "combined_main": [
+      {
+        "id": 47312165549,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
 }
