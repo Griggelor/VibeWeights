@@ -1,0 +1,5 @@
+# Historical fixture consolidation — dev175 maintenance
+
+Based on integrated dev171. The parallel dev166/170 development line copied dev165's fixture generator. Exact source comparison on the integrated base shows draw_second, audit_second and histories identical, and the copied retention plan equals the canonical dev164 HELD_PLAN. Replace the duplicated implementation with compatibility imports rather than removing the old module: pending dev172–174 candidates retain historical imports. No training recipe, data seeds, scientific threshold, inference or runtime changes.
+
+Dedicated fixture-only audit reconstructs the six previously measured historical corpora dev166–171, checks exact actual CI dataset hashes and row/prior counts, and verifies alias identity. It does not rerun native inference or claim new scientific evidence. Existing tests for discovery and continual graph regression included. If any pin differs, do not integrate. Once all pending branches are merged the old import name can be removed separately. Actual audit pending.
