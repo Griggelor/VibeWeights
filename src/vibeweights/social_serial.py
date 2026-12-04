@@ -27,7 +27,8 @@ from .serial_workspace import SerialWorkspace, WorkspaceLimits, install_journal,
 
 POLICY="serial-causal-v1"
 MIXED_POLICY="serial-multiport-causal-v1"
-POLICIES=(POLICY,MIXED_POLICY)
+CONSENT_POLICY="serial-consent-causal-v1"
+POLICIES=(POLICY,MIXED_POLICY,CONSENT_POLICY)
 BUDGET="serial-causal-logical-budget-v1"
 METRICS=("subsets","owner_steps","native_forwards","buffer_bytes","activation_bytes","events","oracle_calls")
 ZERO=dict.fromkeys(METRICS,0)
@@ -143,6 +144,10 @@ class WspStatePeer(SerialPeer):
 
 
 def validate_population(pop):
+    if pop.credit_policy==CONSENT_POLICY:
+        from . import social_serial_consent
+        social_serial_consent.validate_population(pop)
+        return
     if pop.credit_policy==MIXED_POLICY:
         from . import social_serial_mixed
         social_serial_mixed.validate_population(pop)
@@ -158,7 +163,7 @@ def plan(pop,payload,members):
         validate_payload(payload)
     else:decode(payload)
     plans={}
-    for group in subsets(members,limit=3 if mixed else 2):
+    for group in subsets(members,limit=3 if mixed or pop.credit_policy==CONSENT_POLICY else 2):
         cap={**ZERO,"subsets":1,"oracle_calls":1}
         for owner in group:
             for k,v in pop.cores[owner].cost(payload).items():cap[k]+=v
@@ -197,6 +202,10 @@ def verify_history(db,receipt,policy=POLICY):
         old=read_receipt(db,row["scope"],expected_sha256=row["workspace_sha256"])
         require(old["spec"]["eligible"]==row["members"] and old["spec"]["session"]==receipt["session"]
             and old["spec"]["episode"]==receipt["episode"],"serial historical workspace binding")
+        if policy==CONSENT_POLICY:
+            from .social_serial_consent import verify_decisions
+            require(old["spec"]["payload_sha256"]==_hash(receipt["payload"]),"consent historical payload")
+            verify_decisions(row["consent"],old)
 
 
 def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,members,initial,scores,events,
@@ -211,10 +220,11 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     head_pin=_hash([[a,b,*pop._head(session,a,b)[1:]] for a in sorted(eligible)
         for b in ["",*sorted(eligible-{a})]])
     mixed=pop.credit_policy==MIXED_POLICY
+    consent=pop.credit_policy==CONSENT_POLICY
     if mixed:
         from .social_serial_mixed import limits
         workspace_limits=limits(payload)
-    else:workspace_limits=WorkspaceLimits(offers=1,requests=1,events=4,width=decode(payload)[0],published_bytes=4*decode(payload)[0])
+    else:workspace_limits=WorkspaceLimits(offers=1,requests=2 if consent else 1,events=5 if consent else 4,width=decode(payload)[0],published_bytes=4*decode(payload)[0])
     attempts=[];results={};actual=dict(ZERO)
     for index,(group,cap) in enumerate(plans.items()):
         ws=SerialWorkspace(session=session,episode=episode,attempt=f"{index}-{_hash([spec_sha,head_pin,group])}",
@@ -224,7 +234,13 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         peers=[pop.cores[k] for k in group]
         requests={p.id:p.request(ws,payload) for p in peers}
         offers={p.id:p.publish(ws,payload) for p in peers}
-        for p in peers:p.consent(ws,offers[p.id])
+        decisions=[]
+        for p in peers:
+            if consent:
+                local={k:float(pop._head(session,p.id,k)[0]@x) for k in group if k!=p.id}
+                decision=p.choose_consent(ws,offers[p.id],local)
+                if decision is not None:decisions.append(decision)
+            else:p.consent(ws,offers[p.id])
         contributions={};forwards=0;buffers=0
         for p in peers:
             val,n,b=p.resolve(ws,requests[p.id],payload)
@@ -246,19 +262,27 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         sha=persist(pop.db,ws)
         row={"members":list(group),"scope":ws.scope,"workspace_sha256":sha,"assessment":assessment,
             "candidate":total,"contributions":contributions,"usage":usage}
+        if consent:row["consent"]=decisions
         results[group]=row;attempts.append(row)
     require(all(actual[k]<=aggregate[k] for k in METRICS),"serial aggregate actual mismatch")
     group=tuple(sorted(members));full=results[group];empty=results[()]["assessment"]
     solo={k:results[(k,)]["assessment"] for k in group}
     without={k:results[tuple(v for v in group if v!=k)]["assessment"] for k in group}
     marginal,reward,independent=credit(full["assessment"],without,empty,solo)
+    partner_credit={}
+    if consent:
+        from .social_serial_consent import pair_credit
+        partner_credit=pair_credit(pop,group,results,empty)
     changes=[]
     if learn:
         for k in group:changes.append(pop._update(session,episode,k,"",x,reward[k],.15))
         for owner in group:
             for peer in group:
                 if owner==peer:continue
-                if mixed:
+                if consent:
+                    if peer in partner_credit.get(owner,{}):
+                        changes.append(pop._update(session,episode,owner,peer,x,partner_credit[owner][peer],.2))
+                elif mixed:
                     # Neutral observations must also update local invitation
                     # heads, unlike the scalar first reference.
                     target=1. if reward[owner]>0 and reward[peer]>0 else (-1. if reward[peer]<0 else 0.)
@@ -278,6 +302,7 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         "serial_causal":{"contract":pop.credit_policy,"initial_heads_sha256":head_pin,"attempts":attempts,
             "budget":budget,"planned":aggregate,"actual":actual,"participation_credit":reward,
             "independent_competence":independent,"solo":solo,"empty":empty}}
+    if consent:receipt["serial_causal"]["partner_credit"]=partner_credit
     if residency is not None:receipt["residency"]=residency
     if len(chain)>1:receipt["population_sha256"]=chain[-1][1]
     if selection_intervention is not None:receipt["selection_intervention"]=list(selection_intervention)
