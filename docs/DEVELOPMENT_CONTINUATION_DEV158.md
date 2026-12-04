@@ -49,3 +49,8 @@ Latest workflow snapshot:
 - 7d495c901f64fcc77bbd72d9215bf4cf1b2c0336: 47312935535 VibeWeights CPU CI in_progress; 47312935630 Real Olmicro equal-label template diversity success
 
 Do not infer combined main pass from cancelled older main CPU47312165549. Latest docs-only main regression separately gated. Next bounded competence acquisition with independent teacher-free new tasks and separate retention of prior competence, rather than enlarging unqualified transfer map. Keep frozen native baseline and distinct syntactic/embedding controls; do not silently make a parser the solution. Also continue typed managed serial Graph/WSP workspace as separate concrete positive route. Preserve all prior evidence.
+
+
+## Final integration (04.12.2026)
+
+All dev157 exact-head3 and dev158 exact-head2 workflows SUCCESS. Merged PR146 at11fd6d39563b35332bf70e212da9a14ddafeaa1b and PR147 at5fa03ad0faf1e49fc3b0b47e3a18aa561944b3c6. Base comparison docs/evidence/README only. Previous negative scientific gates preserved. Latest combined main CPU47314499017 separately gated. See dev160 continuation for new bounded additive learning and managed serial experiments.

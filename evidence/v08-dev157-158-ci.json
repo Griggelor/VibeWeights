@@ -363,5 +363,28 @@
         }
       ]
     }
-  ]
+  ],
+  "final_integration": {
+    "main": "5fa03ad0faf1e49fc3b0b47e3a18aa561944b3c6",
+    "dev": 158,
+    "merged": [
+      {
+        "pr": 146,
+        "sha": "11fd6d39563b35332bf70e212da9a14ddafeaa1b"
+      },
+      {
+        "pr": 147,
+        "sha": "5fa03ad0faf1e49fc3b0b47e3a18aa561944b3c6"
+      }
+    ],
+    "exact_head_gates": 5,
+    "combined_main": [
+      {
+        "id": 47314499017,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
 }
