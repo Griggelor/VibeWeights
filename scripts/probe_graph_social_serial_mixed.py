@@ -51,9 +51,8 @@ def prior_structures():
     for seed in (164101,164102):
         rows=draw_rows(seen,FIRST_PLAN,seed=seed);seen.update(r["structure"] for r in rows)
     require(len(seen)==4034,"pooling prior")
-    # dev165 generator supplied separately, exact fixture algorithm and
-    # seeds preserved; no dependency on its learned material.
-    from vibeweights.serial_mixed_prior_fixtures import histories
+    # Canonical dev165 fixture generator now integrated; preserve exact corpus.
+    from vibeweights.continual_graph_experiment import histories
     for cohort in histories(seen).values():
         for rows in cohort.values():seen.update(r["structure"] for r in rows)
     require(len(seen)==4706,"continual prior")
