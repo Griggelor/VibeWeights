@@ -28,7 +28,8 @@ from .serial_workspace import SerialWorkspace, WorkspaceLimits, install_journal,
 POLICY="serial-causal-v1"
 MIXED_POLICY="serial-multiport-causal-v1"
 CONSENT_POLICY="serial-consent-causal-v1"
-POLICIES=(POLICY,MIXED_POLICY,CONSENT_POLICY)
+CONTEXT_POLICY="serial-context-causal-v1"
+POLICIES=(POLICY,MIXED_POLICY,CONSENT_POLICY,CONTEXT_POLICY)
 BUDGET="serial-causal-logical-budget-v1"
 METRICS=("subsets","owner_steps","native_forwards","buffer_bytes","activation_bytes","events","oracle_calls")
 ZERO=dict.fromkeys(METRICS,0)
@@ -144,6 +145,10 @@ class WspStatePeer(SerialPeer):
 
 
 def validate_population(pop):
+    if pop.credit_policy==CONTEXT_POLICY:
+        from . import social_serial_context
+        social_serial_context.validate_population(pop)
+        return
     if pop.credit_policy==CONSENT_POLICY:
         from . import social_serial_consent
         social_serial_consent.validate_population(pop)
@@ -161,9 +166,12 @@ def plan(pop,payload,members):
     if mixed:
         from .social_serial_mixed import validate_payload
         validate_payload(payload)
+    elif pop.credit_policy==CONTEXT_POLICY:
+        from .social_serial_context import native_payload
+        native_payload(payload)
     else:decode(payload)
     plans={}
-    for group in subsets(members,limit=3 if mixed or pop.credit_policy==CONSENT_POLICY else 2):
+    for group in subsets(members,limit=3 if mixed or pop.credit_policy in (CONSENT_POLICY,CONTEXT_POLICY) else 2):
         cap={**ZERO,"subsets":1,"oracle_calls":1}
         for owner in group:
             for k,v in pop.cores[owner].cost(payload).items():cap[k]+=v
@@ -202,7 +210,7 @@ def verify_history(db,receipt,policy=POLICY):
         old=read_receipt(db,row["scope"],expected_sha256=row["workspace_sha256"])
         require(old["spec"]["eligible"]==row["members"] and old["spec"]["session"]==receipt["session"]
             and old["spec"]["episode"]==receipt["episode"],"serial historical workspace binding")
-        if policy==CONSENT_POLICY:
+        if policy in (CONSENT_POLICY,CONTEXT_POLICY):
             from .social_serial_consent import verify_decisions
             require(old["spec"]["payload_sha256"]==_hash(receipt["payload"]),"consent historical payload")
             verify_decisions(row["consent"],old)
@@ -220,9 +228,13 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     head_pin=_hash([[a,b,*pop._head(session,a,b)[1:]] for a in sorted(eligible)
         for b in ["",*sorted(eligible-{a})]])
     mixed=pop.credit_policy==MIXED_POLICY
-    consent=pop.credit_policy==CONSENT_POLICY
+    context=pop.credit_policy==CONTEXT_POLICY
+    consent=pop.credit_policy in (CONSENT_POLICY,CONTEXT_POLICY)
     if mixed:
         from .social_serial_mixed import limits
+        workspace_limits=limits(payload)
+    elif context:
+        from .social_serial_context import limits
         workspace_limits=limits(payload)
     else:workspace_limits=WorkspaceLimits(offers=1,requests=2 if consent else 1,events=5 if consent else 4,width=decode(payload)[0],published_bytes=4*decode(payload)[0])
     attempts=[];results={};actual=dict(ZERO)
@@ -273,9 +285,13 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     if consent:
         from .social_serial_consent import pair_credit
         partner_credit=pair_credit(pop,group,results,empty)
+    activation_credit=reward
+    if context:
+        from .social_serial_context import activation_targets
+        activation_credit=activation_targets(group,partner_credit)
     changes=[]
     if learn:
-        for k in group:changes.append(pop._update(session,episode,k,"",x,reward[k],.15))
+        for k in group:changes.append(pop._update(session,episode,k,"",x,activation_credit[k],.15))
         for owner in group:
             for peer in group:
                 if owner==peer:continue
@@ -303,6 +319,7 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
             "budget":budget,"planned":aggregate,"actual":actual,"participation_credit":reward,
             "independent_competence":independent,"solo":solo,"empty":empty}}
     if consent:receipt["serial_causal"]["partner_credit"]=partner_credit
+    if context:receipt["serial_causal"]["activation_credit"]=activation_credit
     if residency is not None:receipt["residency"]=residency
     if len(chain)>1:receipt["population_sha256"]=chain[-1][1]
     if selection_intervention is not None:receipt["selection_intervention"]=list(selection_intervention)

@@ -1,0 +1,102 @@
+"""Contextual participation and producer consent from genuine pair evidence.
+
+Both graph transport symbols carry the same raw numerical graph ABI. Neither
+native kernel receives the context tag or desired answer. The tag is only
+perceptual input to local experiential heads. Unknown transport abstains.
+"""
+from collections import Counter
+
+from .social_serial import require,_cost
+from .social_serial_consent import ConsentGraphPeer,ConsentWspPeer
+from .serial_workspace import WorkspaceLimits
+from .reachability_protocol import decode
+from .qwen3_fragments import _hash
+
+TAGS=(21,22)
+INACTIVE=98
+
+
+def native_payload(payload):
+    require(type(payload) in (tuple,list) and 2<=len(payload)<=128 and
+        all(type(v) is int and 0<=v<=1000000 for v in payload),"context numeric transport")
+    if payload[0] in TAGS:
+        raw=tuple(payload[1:]);decode(raw);return raw
+    # No task interpretation or owner selection: both peers reject an
+    # unsupported transport identically. Its content is opaque.
+    return None
+
+
+def limits(payload):
+    raw=native_payload(payload);n=decode(raw)[0] if raw is not None else 1
+    return WorkspaceLimits(offers=1,requests=2,events=5,width=n,published_bytes=4*n)
+
+
+class ContextGraphPeer(ConsentGraphPeer):
+    def identity(self):
+        return _hash(["social-context-graph-v1",self.id,self.core.artifact_sha256,list(TAGS)])
+
+    def cost(self,payload):
+        raw=native_payload(payload)
+        return super().cost(raw) if raw is not None else _cost()
+
+    def publish(self,ws,payload):
+        raw=native_payload(payload)
+        return super().publish(ws,raw) if raw is not None else None
+
+    def resolve(self,ws,request,payload):
+        # GraphStatePeer.resolve calls self.cost, so account using the
+        # original tagged transport, not a second decode of raw graph data.
+        c=self.cost(payload);return 0.,c["native_forwards"],c["buffer_bytes"]
+
+
+class ContextWspPeer(ConsentWspPeer):
+    def identity(self):
+        return _hash(["social-context-wsp-v1",self.id,self.receiver.provenance,self.bridge.sha,list(TAGS)])
+
+    def cost(self,payload):
+        raw=native_payload(payload)
+        return super().cost(raw) if raw is not None else _cost()
+
+    def request(self,ws,payload):
+        raw=native_payload(payload)
+        return super().request(ws,raw) if raw is not None else None
+
+    def resolve(self,ws,request,payload):
+        raw=native_payload(payload)
+        return super().resolve(ws,request,raw) if raw is not None else (0.,0,0)
+
+
+def validate_population(pop):
+    require(pop.output_width==1 and Counter(type(c) for c in pop.cores.values())==
+        Counter({ContextGraphPeer:1,ContextWspPeer:2}),"context reference population")
+    receivers=[c for c in pop.cores.values() if type(c) is ContextWspPeer]
+    require(receivers[0].receiver is not receivers[1].receiver and
+        receivers[0].bridge is not receivers[1].bridge,"context independent receiver material")
+
+
+def activation_targets(group,partner_credit):
+    """Learn participation potential, not mere indispensability in one group.
+
+    A verified actual pair is positive evidence for each endpoint. Negative
+    evidence requires a better verified alternative; an endpoint with any
+    verified pair is not punished for other failed pairs. No evidence is
+    neutral. The original full-removal marginal remains separately recorded.
+    """
+    evidence={k:[] for k in group}
+    for owner,peers in partner_credit.items():
+        require(owner in evidence,"context credit owner")
+        for peer,credit in peers.items():
+            require(peer in evidence and peer!=owner and credit in (-1.,0.,1.),"context credit peer")
+            evidence[owner].append(credit);evidence[peer].append(credit)
+    return {k:(1. if 1. in v else -1. if -1. in v else 0.) for k,v in evidence.items()}
+
+
+def impulse(payload,mode):
+    native_payload(payload)
+    if mode=="constant":return [1.]
+    require(mode=="histogram","context impulse mode")
+    # Identical generic hash transform for all leading symbols, no owner ID
+    # or explicit tag-to-competence mapping.
+    bins=[0.]*32
+    bins[int(_hash(["leading-symbol-v1",payload[0]])[:8],16)%32]=1.
+    return bins
