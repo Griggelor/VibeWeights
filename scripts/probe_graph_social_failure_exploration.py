@@ -211,11 +211,26 @@ def main():
                         pin=_hash([[o,peer,rev,w] for _,o,peer,rev,ep,prev,w,sha in heads(db,session)])
                         if initial_pins is None:initial_pins=pin
                         # Any initial divergence is recorded as a scientific gate, never hidden.
+                request_replay=None
+                if arm=="adaptive":
+                    # Replay an old actual triggered learning episode after
+                    # later episodes have committed, not just frozen held.
+                    candidates=[item for item in records if item["session"]==session and
+                        item["receipt"].get("failure_exploration",{}).get("triggered")]
+                    request_replay=False
+                    if candidates:
+                        item=candidates[0];phase=item["phase"];idx=item["index"];row=groups[phase][idx]
+                        old_request=item["receipt"];before=v.calls;prior_heads=heads(db,session)
+                        rr=run(row,f"{phase}-{idx}",learn=True,empty=2,seed=seed_for(phase,idx),failure=1)
+                        require(rr["historical"] and v.calls==before and heads(db,session)==prior_heads and
+                            {k:v for k,v in rr.items() if k!="historical"}=={k:v for k,v in old_request.items() if k!="historical"},
+                            "actual exploration request historical replay")
+                        request_replay=True
                 old=records[-1]["receipt"];before=v.calls;row=groups["held"][-1]
                 replay=run(row,"held-111",seed=seed_for("held",111))
                 require(replay["historical"] and v.calls==before and {k:v for k,v in replay.items() if k!="historical"}==
                     {k:v for k,v in old.items() if k!="historical"},"adaptation historical replay")
-                results[session]={"phases":summaries,"initial_heads":pin,"historical_replay":True}
+                results[session]={"phases":summaries,"initial_heads":pin,"historical_replay":True,"request_replay":request_replay}
             primary=results[f"{order}-adaptive"]["phases"]
             empty=results[f"{order}-empty"]["phases"];fixed=results[f"{order}-inactive"]["phases"]
             def work(arm):return sum(v["native_forwards"] for v in arm["adapt"].values())
@@ -225,6 +240,7 @@ def main():
                 "initial_discovery":all(primary["practice"][k]["natural_joint"]>=1 for k in ("reachable","unreachable")),
                 "initial_reversal_failure":all(primary["before"][k]["joint"]==0 for k in ("reachable","unreachable")),
                 "actual_local_requests":all(primary["adapt"][k]["triggered_requests"]>=1 for k in ("reachable","unreachable")),
+                "actual_request_replay":results[f"{order}-adaptive"]["request_replay"] is True,
                 "exact_adapted_held":all(v["joint"]==v["cases"] for v in primary["held"].values()),
                 "improves_adaptation_over_empty":correct(primary)>correct(empty),
                 "less_work_than_fixed":work(primary)<work(fixed),

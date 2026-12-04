@@ -315,7 +315,8 @@ class SocialPopulation:
             raise ContractError('serial budget requires serial causal policy')
         if type(failure_shots) is not int or failure_shots not in (0,1) or (failure_shots and (
             self.credit_policy!=social_serial.CONTEXT_POLICY or learn is not True or all_active or shots
-            or empty_shots>2 or shot_recall or selection_intervention is not None or selection_exclusions is not None)):
+            or type(empty_shots) is not int or not 0<=empty_shots<=2 or shot_recall
+            or selection_intervention is not None or selection_exclusions is not None)):
             raise ContractError('serial local failure exploration policy')
         if native_buffer_budget is not None:
             native_buffer_budget=buffers.normalize(native_buffer_budget)

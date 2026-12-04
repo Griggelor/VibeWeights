@@ -50,6 +50,7 @@ def requests(db,session,impulse,owners,*,before=None):
                     out.append({"owner":owner,"episode":ep,"receipt_sha256":sha,
                         "activation_credit":local[owner],"revision":matches[0]["revision"]})
             if not pending:break
+        except ContractError:raise
         except (ValueError,TypeError,KeyError) as e:raise ContractError("failure exploration source schema") from e
     return sorted(out,key=lambda r:r["owner"])
 
