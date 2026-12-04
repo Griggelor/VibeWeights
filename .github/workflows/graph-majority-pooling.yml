@@ -1,12 +1,5 @@
 name: Graph majority matched pooling
 on:
-  pull_request:
-    paths:
-      - 'src/vibeweights/graph_acquired_competence.py'
-      - 'src/vibeweights/majority_pooling_experiment.py'
-      - 'scripts/probe_graph_majority_pooling.py'
-      - 'tests/test_majority_pooling_v08.py'
-      - '.github/workflows/graph-majority-pooling.yml'
   workflow_dispatch:
 permissions:
   contents: read
