@@ -33,7 +33,7 @@ def require(ok,why):
     if not ok:raise ContractError(why)
 
 
-def fixtures():
+def fixtures(*,return_seen=False):
     with fixture_cache():
         seen=prior_exclusions();old,n=discovery_fixtures()
         require(n==len(seen)==5298 and _hash(old)==DISCOVERY_PIN,"managed exact dev170")
@@ -66,7 +66,7 @@ def fixtures():
         random.Random(seed+1).shuffle(cohort);out[phase]=cohort
     require(len(seen)==6002 and len(out["qualification"])==32 and len(out["practice"])==len(out["held"])==112,
         "managed fixture allocation")
-    return out
+    return (out,frozenset(seen)) if return_seen else out
 
 
 def refuse(fn,fragment):
