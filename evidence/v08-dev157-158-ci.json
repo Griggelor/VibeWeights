@@ -139,7 +139,106 @@
     "head": "7d495c901f64fcc77bbd72d9215bf4cf1b2c0336",
     "run": 47312935630,
     "cpu": 47312935535,
-    "actual_result": null,
+    "actual_result": {
+      "head": "7d495c901f64fcc77bbd72d9215bf4cf1b2c0336",
+      "run": 47312935630,
+      "job": 144972611234,
+      "conclusion": "success",
+      "targeted_tests": 1,
+      "scientific_pass": false,
+      "practice_per_arm": 48,
+      "held": 128,
+      "unique_encoded_texts": 200,
+      "columns": [
+        "holdout_correct",
+        "lexical_ood_correct",
+        "second_template_correct",
+        "unseen_template_correct",
+        "holdout_pairs",
+        "lexical_ood_pairs",
+        "second_template_pairs",
+        "unseen_template_pairs"
+      ],
+      "results": {
+        "single-native": [
+          20,
+          20,
+          17,
+          16,
+          4,
+          4,
+          1,
+          0
+        ],
+        "single-embedding": [
+          16,
+          16,
+          16,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        "single-shuffled": [
+          13,
+          17,
+          18,
+          16,
+          1,
+          2,
+          2,
+          0
+        ],
+        "mixed-native": [
+          17,
+          17,
+          21,
+          17,
+          2,
+          3,
+          6,
+          1
+        ],
+        "mixed-embedding": [
+          16,
+          16,
+          16,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mixed-shuffled": [
+          16,
+          14,
+          15,
+          15,
+          1,
+          2,
+          0,
+          0
+        ]
+      },
+      "diversity_gates": {
+        "all_mixed_splits": false,
+        "unseen_template_gain": false,
+        "retention": false
+      },
+      "dataset_sha256": "f37153ec54d7383fa4b13a7552d3f9be0c7cda942a6b1ba43388bf7218abfbde",
+      "prediction_sha256": "8a0f089759a73d9e2fa3639d38e9f533ae0cd72aaa777f9c34663f0c521915e2",
+      "feature_material_sha256": "7ca0ebaafa24bbf13044a0904bba9d66e1afc2fe890f01c2df1627202f9ff121",
+      "head_material_sha256": "a1fff6a8120c9d0059d2886f2d9667893f74911dd5ba30eeb7133b93fe2e5726",
+      "artifact_id": 15828853930,
+      "artifact_zip_sha256": "86d4a0593ae7e88cd2bd26b37273d6a1fd96e4fc39247359d795c7d974570193",
+      "work": {
+        "tokens": 3164,
+        "block_token_visits": 15820,
+        "owned_weight_bytes": 550987520
+      },
+      "scope": "mixed second grammar improves seen second template only, fails unseen third gain and original/lexical retention; no full receiver competence"
+    },
     "planned_practice_per_arm": 48,
     "planned_held": 128,
     "planned_arms": 6,
@@ -184,6 +283,70 @@
     },
     {
       "dev": 158,
+      "head": "7d495c901f64fcc77bbd72d9215bf4cf1b2c0336",
+      "workflows": [
+        {
+          "id": 47312935535,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47312935630,
+          "name": "Real Olmicro equal-label template diversity",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "latest_gates": [
+    {
+      "head": "393afceb14191960fc26a001770f1f1e4f3a952b",
+      "workflows": [
+        {
+          "id": 47312165549,
+          "name": "VibeWeights CPU CI",
+          "status": "completed",
+          "conclusion": "cancelled"
+        }
+      ]
+    },
+    {
+      "head": "941308e9e141df431baaa69cf0e6d38feef35b73",
+      "workflows": [
+        {
+          "id": 47313141650,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "head": "0e6998b6fd20c511dfe2c0206df9008ebb3197a5",
+      "workflows": [
+        {
+          "id": 47312353991,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 47312353894,
+          "name": "Real Qwen Olmicro unlabeled anchor transfer",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 47312354169,
+          "name": "Real frozen receiver competence and pooling controls",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
       "head": "7d495c901f64fcc77bbd72d9215bf4cf1b2c0336",
       "workflows": [
         {

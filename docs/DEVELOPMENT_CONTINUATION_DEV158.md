@@ -28,3 +28,24 @@ dev158 7d495c901f64fcc77bbd72d9215bf4cf1b2c0336: 1/2 success; 47312935535 VibeWe
 Check exact heads dev157/158 all3+2 gates and combined main/doc regression. If successful technical gates, merge sequentially (docs-only base comparison, expected heads). Record actual dev158 scientific result independently of CI. If receiver still fails new grammar, don't scale bridge without prerequisite; choose bounded new competence acquisition experiment, distinguish supplied syntactic prior vs weight learning. If full pass, replicate before new cross-space bridge. Other work: typed managed serial Graph/WSP activation workspace (dev152 actual transfer positive only supplied scalar anchors), actual harmful third expert stress, real novel competence gain full-weight evolution, no generic competence or autonomous lifecycle claims. P3 open actual Windows HIP gfx1151 hardware & DXGI physical UMA (unavailable), durable authorized Olmicro reference retrieval before2027-03-01, full FP32 material registry coverage, automatic lifecycle orchestration. No Q4 or production/Objective1 acceptance.
 
 [Prior continuation](DEVELOPMENT_CONTINUATION_DEV157.md) · [Roadmap](ACTIVE_ROADMAP.md) · [Evidence](../evidence/v08-dev157-158-ci.json)
+
+
+## dev158 actual measured follow-up (04.12.2026)
+
+Real47312935630/job144972611234 SUCCESS for complete evidence,1 targeted test1.49s.200 unique encoded texts,48 labels per arm,128 held. All3 preregistered diversity gates FALSE. Per held split original/lexical/second/unseen third (32 each), complete pairs (16 each):
+- single-native: 20/20/17/16 cases; 4/4/1/0 complete pairs
+- single-embedding: 16/16/16/16 cases; 0/0/0/0 complete pairs
+- single-shuffled: 13/17/18/16 cases; 1/2/2/0 complete pairs
+- mixed-native: 17/17/21/17 cases; 2/3/6/1 complete pairs
+- mixed-embedding: 16/16/16/16 cases; 0/0/0/0 complete pairs
+- mixed-shuffled: 16/14/15/15 cases; 1/2/0/0 complete pairs
+
+Mixed native improves second (seen) grammar17→21, but unseen16→17 only, and original/lexical20→17 each. No competent native arm in any held split under strict gate. No generalization or retention pass; not proof all curricula fail. Single/mixed matched at fixed small label budget; split-varying baseline from prior dev157 is not a direct performance delta. Dataset f37153ec54d7383fa4b13a7552d3f9be0c7cda942a6b1ba43388bf7218abfbde; prediction 8a0f089759a73d9e2fa3639d38e9f533ae0cd72aaa777f9c34663f0c521915e2; features 7ca0ebaafa24bbf13044a0904bba9d66e1afc2fe890f01c2df1627202f9ff121; heads a1fff6a8120c9d0059d2886f2d9667893f74911dd5ba30eeb7133b93fe2e5726; artifact15828853930 ZIP 86d4a0593ae7e88cd2bd26b37273d6a1fd96e4fc39247359d795c7d974570193. Work3164 tokens,15820 block-token visits,550987520 owned bytes. 
+
+Latest workflow snapshot:
+- 393afceb14191960fc26a001770f1f1e4f3a952b: 47312165549 VibeWeights CPU CI cancelled
+- 941308e9e141df431baaa69cf0e6d38feef35b73: 47313141650 VibeWeights CPU CI in_progress
+- 0e6998b6fd20c511dfe2c0206df9008ebb3197a5: 47312353991 VibeWeights CPU CI in_progress; 47312353894 Real Qwen Olmicro unlabeled anchor transfer success; 47312354169 Real frozen receiver competence and pooling controls success
+- 7d495c901f64fcc77bbd72d9215bf4cf1b2c0336: 47312935535 VibeWeights CPU CI in_progress; 47312935630 Real Olmicro equal-label template diversity success
+
+Do not infer combined main pass from cancelled older main CPU47312165549. Latest docs-only main regression separately gated. Next bounded competence acquisition with independent teacher-free new tasks and separate retention of prior competence, rather than enlarging unqualified transfer map. Keep frozen native baseline and distinct syntactic/embedding controls; do not silently make a parser the solution. Also continue typed managed serial Graph/WSP workspace as separate concrete positive route. Preserve all prior evidence.
