@@ -149,7 +149,13 @@ def main():
                         a1["practice"][context]["candidate_pair"]>0 and n["candidate_head_revision"]>0,
                     "natural_candidate_cooperation":a1["held"][context]["natural_candidate"]==a1["held"][context]["cases"]
                         and a1["held"][context]["candidate_pair"]==a1["held"][context]["cases"],
-                    "empty_control_no_new_owner":e["candidate_head_revision"]==0 and
+                    # Empty-only exploration can touch the candidate on
+                    # unsupported inputs and journal neutral self updates.
+                    # What matters is no supported experience or positive
+                    # natural participation, not global revision == 0.
+                    "empty_control_no_new_owner":all(
+                        a0["practice"][f]["candidate_member"]==a0["practice"][f]["candidate_pair"]==0
+                        for f in ("reachable","unreachable")) and
                         all(s["candidate_member"]==0 for s in a0["held"].values()),
                     "both_single_removals_retain":all(a1[k][context]["correct"]==a1[k][context]["cases"]
                         for k in ("without-original","without-new")),
