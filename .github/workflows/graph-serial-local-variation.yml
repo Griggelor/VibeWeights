@@ -48,7 +48,8 @@ jobs:
           r=json.loads(Path('serial-variation/report.json').read_text())
           assert r['status']=='COMPLETED' and r['contract']=='serial-local-variation-probe-v1'
           assert r['sources']==4 and r['staged_mutations']==4 and r['clone_controls']==4 and r['new_native_episodes']==0
-          assert r['variation_pass'] and len(r['gates'])==4 and all(len(g)==14 and all(g.values()) for g in r['gates'].values())
+          expected={'deterministic_request','zero_birth_control','unchosen_refused','forged_request_refused','candidate_cap_refused','source_cap_refused','wrong_authority_refused','stale_checkpoint_refused','deterministic_material','exact_clone','actual_mutation','candidate_budget','parent_and_source_immutable','no_native_construction_or_admission','overwrite_refused'}
+          assert r['variation_pass'] and len(r['gates'])==4 and all(set(g)==expected and all(v is True for v in g.values()) for g in r['gates'].values())
           assert all(not v['report']['admitted'] and not v['report']['competence_claim'] for v in r['results'].values())
           PY
       - uses: actions/upload-artifact@v4
