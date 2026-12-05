@@ -399,8 +399,14 @@ class SocialPopulation:
                 if cold and cold!=set((residency or {}).get('archived',[])):
                     raise ContractError('serial archived descriptor requires exact archive state')
                 if residency is not None:
-                    from .serial_archive import require_archive_prepared
-                    require_archive_prepared(self,residency)
+                    if residency['revision']==1:
+                        from .serial_archive import require_archive_prepared
+                        require_archive_prepared(self,residency)
+                    else:
+                        from .serial_reactivation import require_reactivation_prepared
+                        authority=require_reactivation_prepared(self,session,residency)
+                        if oracle_id!=authority['oracle_id'] or serial_budget!=authority['episode_budget']:
+                            raise ContractError('serial reactivation verifier/budget binding')
             prior=self.db.execute('SELECT spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?',(session,episode)).fetchone()
             if prior:
                 receipt=json.loads(prior[1])

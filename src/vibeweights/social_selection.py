@@ -59,8 +59,12 @@ def residency_snapshot(db,session,chain):
             if report['owner']!=e['owner'] or report['proposed']!=e['target'] or report['source']['population_sha256']!=e['population_sha256']:
                 raise ContractError('selection report/event mismatch')
             if revisions[e['population_sha256']].get('credit_policy')=='serial-context-four-causal-v1':
-                from .serial_archive import validate_archive_event
-                validate_archive_event(db,session,e,report,states)
+                if e['revision']==1:
+                    from .serial_archive import validate_archive_event
+                    validate_archive_event(db,session,e,report,states)
+                else:
+                    from .serial_reactivation import validate_reactivation_event
+                    validate_reactivation_event(db,session,e,report,states)
             states[e['owner']]=e['target'];prior=sha
         except ContractError:raise
         except (KeyError,ValueError,TypeError) as exc:raise ContractError('selection journal integrity') from exc
