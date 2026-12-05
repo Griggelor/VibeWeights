@@ -1,0 +1,127 @@
+name: Actual serial variation competence acquisition
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/serial_variation_acquisition.py'
+      - 'tests/test_serial_variation_acquisition_v08.py'
+      - 'scripts/probe_graph_serial_variation_acquisition.py'
+      - '.github/workflows/graph-serial-variation-acquisition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_serial_variation_acquisition_v08.py tests/test_serial_variation_qualification_v08.py
+      - name: Acquire pinned upstream artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for item in "15935135664 81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc source" "15936896027 23ad23bd619c10aba4c68df439a2b91f8090ab0a05b9343119366fb990db313e selection" "15938511411 bd0fde03dc9ca1d87cd206da1675749462636fd8fb4241c756c3ae0973ad8014 archive" "15949060222 4d6194801c96f03df71f546cea097ba387c97633da39467eb5b16f15221708fe restored" "15949431618 5cbd7f89cacd207896daa4c49338a6c4db7765c57356e6c656e505884d2a24f9 reactivation" "15952116494 a27941950774834f9e1802cbfae8aadc65db1bc74f0950e575e3dace5139b01e activated" "15952482054 3a0c373cdc151291082b60ff5ec2b2b4b76b464e32454d2db117462738ee7bef reactivated" "15953243213 345ec23b51f1f7cef52d0058080a7da45c1710f61e190ff3b8bae5f6f6aa687a variation" "15953813463 b3c84ee0eef3dfcfeef95bc45882a5c5c9f4f5e18dd053170be9f3de4a9e2c85 qualification"; do
+            read -r id hash name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$hash  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - run: python scripts/probe_graph_serial_variation_acquisition.py prepare --source source --selection selection --archive archive --restored restored --reactivation reactivation --activated activated --reactivated reactivated --variation variation --qualification qualification --output cohorts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serial-acquisition-teacher
+          path: cohorts/teacher/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serial-acquisition-held
+          path: cohorts/held/
+  train:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - name: Acquire pinned upstream artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for item in "15935135664 81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc source" "15952482054 3a0c373cdc151291082b60ff5ec2b2b4b76b464e32454d2db117462738ee7bef reactivated" "15953243213 345ec23b51f1f7cef52d0058080a7da45c1710f61e190ff3b8bae5f6f6aa687a variation"; do
+            read -r id hash name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$hash  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: serial-acquisition-teacher
+          path: teacher
+      - run: python scripts/probe_graph_serial_variation_acquisition.py train --source source --reactivated reactivated --variation variation --teacher teacher --output models
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serial-acquisition-models
+          path: models/
+  evaluate:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - uses: actions/download-artifact@v4
+        with:
+          name: serial-acquisition-held
+          path: held
+      - uses: actions/download-artifact@v4
+        with:
+          name: serial-acquisition-models
+          path: models
+      - name: Teacher-off evaluation (no teacher or original graph material)
+        run: |
+          test ! -e teacher && test ! -e source && test ! -e variation
+          python scripts/probe_graph_serial_variation_acquisition.py evaluate --held held --models models --output acquisition
+      - name: Require completed measured result (including negative outcomes)
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vibeweights.qwen3_fragments import _hash
+          p=Path('acquisition');r=json.loads((p/'report.json').read_text());records=json.loads((p/'records.json').read_text())
+          assert r['contract']=='serial-variation-acquisition-probe-v1' and r['status']=='COMPLETED'
+          assert r['sources']==4 and r['models']==24 and r['teacher_cases']==48 and r['held_cases']==32 and r['prior']==7434
+          assert r['records_sha256']==_hash(records) and len(records)==4
+          assert all(len(v)==6 and all(len(x)==32 for x in v.values()) for v in records.values())
+          assert r['native_forwards']==3840 and r['reference_abi_gap'] and not r['admitted']
+          assert r['acquisition_pass']==all(all(g.values()) for g in r['gates'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: serial-acquisition-evidence
+          path: acquisition/
+          if-no-files-found: warn
