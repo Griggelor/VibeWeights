@@ -1,0 +1,96 @@
+name: Actual serial acquired competence assimilation
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/serial_assimilation.py'
+      - 'tests/test_serial_assimilation_v08.py'
+      - 'scripts/probe_graph_serial_assimilation.py'
+      - '.github/workflows/graph-serial-assimilation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_serial_assimilation_v08.py
+      - name: Acquire exact pinned upstream artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for item in "15935135664 81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc source" "15936896027 23ad23bd619c10aba4c68df439a2b91f8090ab0a05b9343119366fb990db313e selection" "15938511411 bd0fde03dc9ca1d87cd206da1675749462636fd8fb4241c756c3ae0973ad8014 archive" "15949060222 4d6194801c96f03df71f546cea097ba387c97633da39467eb5b16f15221708fe restored" "15949431618 5cbd7f89cacd207896daa4c49338a6c4db7765c57356e6c656e505884d2a24f9 reactivation" "15952116494 a27941950774834f9e1802cbfae8aadc65db1bc74f0950e575e3dace5139b01e activated" "15952482054 3a0c373cdc151291082b60ff5ec2b2b4b76b464e32454d2db117462738ee7bef reactivated" "15953813463 b3c84ee0eef3dfcfeef95bc45882a5c5c9f4f5e18dd053170be9f3de4a9e2c85 qualification" "15955796985 65b7652e764f3bb2d69cab5a982a5bac1d2210172e75e392451a88b379914f7a previous_teacher" "15955153317 5093c34f3fd02072511a1ab84d0bbf88382704cb2e90fe4789937d821e41f09b previous_held" "15955348893 f7f745c70246d98abc3ec326ea3b9c7af33ed50d1cdbd1e0a7f9cffd2106521d previous_acquisition" "15956133735 b735b5804c50d2c515a751f7438d5cacabf3d53433feb5a2f5fc3d61e3d1ffad opportunities" "15956134615 5a2c648b8f89ffa5e330e0bf9d5cbc8296727b9edb9a30e905e80679ca1c281e learning_requests" "15957161037 0a1bb9493bf9cccfe877a57cc518dd91e458d8a72b5f81e8e310b4bed8dfcfb0 request_teacher" "15956816758 553e9880826d5bf404e81267ad2a7a7cf6c2efc1d5adbb078b1f1f9b3876a9c0 request_held" "15957366942 9ec5815c3807d93adabb59848ca3ea5b27c74a1e6b8d25607a99a4e760828fd9 request_evidence"; do
+            read -r id hash name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$hash  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - run: python scripts/probe_graph_serial_assimilation.py prepare --source source --selection selection --archive archive --restored restored --reactivation reactivation --activated activated --reactivated reactivated --qualification qualification --previous_teacher previous_teacher --previous_held previous_held --previous_acquisition previous_acquisition --opportunities opportunities --learning_requests learning_requests --request_teacher request_teacher --request_held request_held --request_evidence request_evidence --output cohorts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serial-assimilation-cohorts
+          path: cohorts/
+  measure:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - name: Acquire exact pinned upstream artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for item in "15935135664 81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc source" "15956133735 b735b5804c50d2c515a751f7438d5cacabf3d53433feb5a2f5fc3d61e3d1ffad opportunities" "15957366942 9ec5815c3807d93adabb59848ca3ea5b27c74a1e6b8d25607a99a4e760828fd9 request_evidence" "15957395703 ab0530c8a96a75f610ccfe9f43ab0ef586451fffd798017be3a75dc875189fd1 models"; do
+            read -r id hash name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$hash  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: serial-assimilation-cohorts
+          path: cohorts
+      - name: Teacher-off population experiment
+        run: |
+          test ! -e request_teacher && test ! -e request_held && test ! -e previous_teacher
+          python scripts/probe_graph_serial_assimilation.py measure --source source --opportunities opportunities --request_evidence request_evidence --models models --cohorts cohorts --output assimilation
+      - name: Require actual completed measurement (including scientific negatives)
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from vibeweights.qwen3_fragments import _hash
+          p=Path('assimilation');r=json.loads((p/'report.json').read_text());records=json.loads((p/'records.json').read_text())
+          assert r['status']=='COMPLETED' and r['contract']=='serial-assimilation-probe-v1'
+          assert r['prior']==7626 and r['sources']==4 and r['arms']==7 and r['episodes']==5824
+          assert r['practice_cases']==152 and r['held_cases']==56 and r['records_sha256']==_hash(records)
+          assert len(records)==4 and all(len(v)==7 and all(len(x)==56 for x in v.values()) for v in records.values())
+          assert r['measurement_pass'] and not r['admitted']
+          assert r['assimilation_pass']==all(all(all(g.values()) for g in x['scientific'].values()) for x in r['results'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: serial-assimilation-evidence
+          path: assimilation/
+          if-no-files-found: warn
