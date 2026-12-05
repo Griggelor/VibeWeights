@@ -20,7 +20,7 @@ from .graph_native_core import GraphNativeCore
 from .graph_wsp_stitch import Stitch
 from .looped_wsp import LoopedParityCore
 from .social_learning import SocialPopulation
-from .social_serial import CONTEXT_POLICY,normalize_budget,verify_history,subsets,diagnostic_budget
+from .social_serial import CONTEXT_POLICY,FOUR_POLICY,normalize_budget,verify_history,subsets,diagnostic_budget
 from .social_serial_context import ContextGraphPeer,ContextWspPeer,impulse,native_payload
 from .social_revisions import history
 from .social_selection import residency_snapshot
@@ -186,9 +186,11 @@ def _episode(db,session,episode,spec):
             r["session"]==session and r["episode"]==episode and r["contract"]=="social-episodes-v1",
             "managed serial episode pin")
         require(r["verified"] is (r["released"] is not None),"managed serial release integrity")
-        verify_history(db,r,CONTEXT_POLICY)
+        policy=spec.get("credit_policy")
+        require(policy in (CONTEXT_POLICY,FOUR_POLICY),"managed serial episode policy")
+        verify_history(db,r,policy,population_spec=spec)
         serial=r["serial_causal"];attempts=serial["attempts"]
-        require([tuple(a["members"]) for a in attempts]==list(subsets(r["members"],limit=3)),
+        require([tuple(a["members"]) for a in attempts]==list(subsets(r["members"],limit=4 if policy==FOUR_POLICY else 3)),
             "managed serial complete interventions")
         for i,a in enumerate(attempts):
             w=read_receipt(db,a["scope"],expected_sha256=a["workspace_sha256"]);s=w["spec"]
