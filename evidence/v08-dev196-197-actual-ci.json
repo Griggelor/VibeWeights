@@ -1,0 +1,1493 @@
+{
+  "date": "2026-12-05",
+  "refs": {
+    "main": "3ee3398ddb3feab4b80f5bfd4a61d9816a1213a1",
+    "dev193": "e5e20cc40d2708d3138a59dcd3e4099ea7b42789",
+    "dev196": "b62217b97c3fd612559b6079e8e148d80e3ce1b9",
+    "dev197": "7d9d92a693ff569976f7a7d48159cd3514703d6e"
+  },
+  "dev196": {
+    "pr": 190,
+    "head": "b62217b97c3fd612559b6079e8e148d80e3ce1b9",
+    "ci": "3/3 success",
+    "run": 47575074717,
+    "prepare_job": 145846426013,
+    "train_job": 145847080351,
+    "evaluate_job": 145847869505,
+    "artifacts": {
+      "teacher": {
+        "id": 15955796985,
+        "sha256": "65b7652e764f3bb2d69cab5a982a5bac1d2210172e75e392451a88b379914f7a"
+      },
+      "held": {
+        "id": 15955153317,
+        "sha256": "5093c34f3fd02072511a1ab84d0bbf88382704cb2e90fe4789937d821e41f09b"
+      },
+      "models": {
+        "id": 15955414294,
+        "sha256": "5074ac7deaacd7e08313f1757e2d462825a3bc579d2ad605129c89721af576c6"
+      },
+      "evidence": {
+        "id": 15955348893,
+        "sha256": "f7f745c70246d98abc3ec326ea3b9c7af33ed50d1cdbd1e0a7f9cffd2106521d"
+      }
+    },
+    "report": {
+      "contract": "serial-variation-acquisition-probe-v1",
+      "status": "COMPLETED",
+      "sources": 4,
+      "models": 24,
+      "teacher_cases": 48,
+      "held_cases": 32,
+      "prior": 7434,
+      "teacher_sha256": "31abb73c5547c9c28ec421562721c549fbbb343f9eb073f9bcf4c2cce7d62ae5",
+      "held_sha256": "32a1cd19bb3fcb9df460f60a7286cbe132fe7918e329dc37095293e72a584152",
+      "records_sha256": "4b2317df9b0369afa7051ef80b7aaad36e09f2d50ab2d0b909837d99dd948d2f",
+      "results": {
+        "paired-redundant-archive-a": {
+          "clone-initial": {
+            "correct": 16,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2441220b58ab4ff78f73b6f7907d3038ba8fcda335e08e09334a67790c3c3cfe"
+          },
+          "clone-shuffled": {
+            "correct": 0,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "d6397890ece00fb8bcd9fab438148ea39b97068094cc0c62b7ce46fe0e9ef68d"
+          },
+          "clone-trained": {
+            "correct": 32,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2d6e4ef7065c89c0ba402090a805e3ac120b46db80ef04276bac1fbdac71dc82"
+          },
+          "mutation-initial": {
+            "correct": 16,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "0518f796448382d9e9de90340b726f7cb43398f37ca19457dde0a9a612967fc4"
+          },
+          "mutation-shuffled": {
+            "correct": 0,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "ba7e12f6b38422f35cbddf67b40c678ec90106400dc26d809e7705eb04dc52f1"
+          },
+          "mutation-trained": {
+            "correct": 32,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "d72645bb312a80993255c4bb527644758a4558930fe79fe47ee194386916adef"
+          }
+        },
+        "paired-redundant-archive-b": {
+          "clone-initial": {
+            "correct": 16,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2441220b58ab4ff78f73b6f7907d3038ba8fcda335e08e09334a67790c3c3cfe"
+          },
+          "clone-shuffled": {
+            "correct": 0,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "d6397890ece00fb8bcd9fab438148ea39b97068094cc0c62b7ce46fe0e9ef68d"
+          },
+          "clone-trained": {
+            "correct": 32,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2d6e4ef7065c89c0ba402090a805e3ac120b46db80ef04276bac1fbdac71dc82"
+          },
+          "mutation-initial": {
+            "correct": 16,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "0518f796448382d9e9de90340b726f7cb43398f37ca19457dde0a9a612967fc4"
+          },
+          "mutation-shuffled": {
+            "correct": 0,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "ba7e12f6b38422f35cbddf67b40c678ec90106400dc26d809e7705eb04dc52f1"
+          },
+          "mutation-trained": {
+            "correct": 32,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "d72645bb312a80993255c4bb527644758a4558930fe79fe47ee194386916adef"
+          }
+        },
+        "swapped-redundant-archive-a": {
+          "clone-initial": {
+            "correct": 16,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2441220b58ab4ff78f73b6f7907d3038ba8fcda335e08e09334a67790c3c3cfe"
+          },
+          "clone-shuffled": {
+            "correct": 0,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "d6397890ece00fb8bcd9fab438148ea39b97068094cc0c62b7ce46fe0e9ef68d"
+          },
+          "clone-trained": {
+            "correct": 32,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2d6e4ef7065c89c0ba402090a805e3ac120b46db80ef04276bac1fbdac71dc82"
+          },
+          "mutation-initial": {
+            "correct": 16,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "0518f796448382d9e9de90340b726f7cb43398f37ca19457dde0a9a612967fc4"
+          },
+          "mutation-shuffled": {
+            "correct": 0,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "ba7e12f6b38422f35cbddf67b40c678ec90106400dc26d809e7705eb04dc52f1"
+          },
+          "mutation-trained": {
+            "correct": 32,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "d72645bb312a80993255c4bb527644758a4558930fe79fe47ee194386916adef"
+          }
+        },
+        "swapped-redundant-archive-b": {
+          "clone-initial": {
+            "correct": 16,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2441220b58ab4ff78f73b6f7907d3038ba8fcda335e08e09334a67790c3c3cfe"
+          },
+          "clone-shuffled": {
+            "correct": 0,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "d6397890ece00fb8bcd9fab438148ea39b97068094cc0c62b7ce46fe0e9ef68d"
+          },
+          "clone-trained": {
+            "correct": 32,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2d6e4ef7065c89c0ba402090a805e3ac120b46db80ef04276bac1fbdac71dc82"
+          },
+          "mutation-initial": {
+            "correct": 16,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 4,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "0518f796448382d9e9de90340b726f7cb43398f37ca19457dde0a9a612967fc4"
+          },
+          "mutation-shuffled": {
+            "correct": 0,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 0,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "ba7e12f6b38422f35cbddf67b40c678ec90106400dc26d809e7705eb04dc52f1"
+          },
+          "mutation-trained": {
+            "correct": 32,
+            "old_correct": 32,
+            "families": {
+              "holdout-8": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "holdout-11": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              },
+              "structure_ood-9": {
+                "cases": 8,
+                "correct": 8,
+                "old_correct": 8
+              }
+            },
+            "abstains": true,
+            "native_forwards": 160,
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "d72645bb312a80993255c4bb527644758a4558930fe79fe47ee194386916adef"
+          }
+        }
+      },
+      "gates": {
+        "paired-redundant-archive-a": {
+          "all_abstain": true,
+          "retained_inherited": true,
+          "old_family_retention": true,
+          "trained_new_competence": true,
+          "trained_beats_controls": true
+        },
+        "paired-redundant-archive-b": {
+          "all_abstain": true,
+          "retained_inherited": true,
+          "old_family_retention": true,
+          "trained_new_competence": true,
+          "trained_beats_controls": true
+        },
+        "swapped-redundant-archive-a": {
+          "all_abstain": true,
+          "retained_inherited": true,
+          "old_family_retention": true,
+          "trained_new_competence": true,
+          "trained_beats_controls": true
+        },
+        "swapped-redundant-archive-b": {
+          "all_abstain": true,
+          "retained_inherited": true,
+          "old_family_retention": true,
+          "trained_new_competence": true,
+          "trained_beats_controls": true
+        }
+      },
+      "reference_abi_gap": true,
+      "native_forwards": 3840,
+      "acquisition_pass": true,
+      "admitted": false,
+      "scope": "teacher-assisted isolated new task relative to serial ABI; no autonomous curriculum, no production admission, no genetic diversity claim"
+    },
+    "training": {
+      "contract": "serial-variation-acquisition-training-v1",
+      "teacher_sha256": "31abb73c5547c9c28ec421562721c549fbbb343f9eb073f9bcf4c2cce7d62ae5",
+      "plans": {
+        "paired-redundant-archive-a": {
+          "candidate_pins": {
+            "clone": "f9fae034042ef9065e207fa01f05fa66c4c69b81bf55afc7ae2219e28f9ef980",
+            "mutation": "89116e470dc0783904a47d3524628c6c7cef89794a9c6a0231557c8b0ab99b64"
+          },
+          "checkpoint": "37f979aa3d9a1dc6b5fb3607bd385c2f490690d208f182d54cc1d68442795724",
+          "plan_sha256": "ba5b569b1ea97236a203617878f5b33dd252ffc60408137d2115cd4c2ded9487",
+          "session": "paired-redundant"
+        },
+        "paired-redundant-archive-b": {
+          "candidate_pins": {
+            "clone": "2b63eac734c93b90e66e0d07643d78d54913f3ada4f80031f969402f8b8bfc85",
+            "mutation": "8938651b74ec1f0f291ce603e1d264c4a622f4c392a807b474a003a4caea4ded"
+          },
+          "checkpoint": "26ecbffdabca3bf0acb9ca45fa5027e4bd52fbb2f3aba069261bf0b0ed36a5e3",
+          "plan_sha256": "1ebe4819835cd1731f079cad6acceba395675d952f7430d54bac1a6d4514cc45",
+          "session": "paired-redundant"
+        },
+        "swapped-redundant-archive-a": {
+          "candidate_pins": {
+            "clone": "454e7eaa10f3c84fd3485be2efcada32d6e8c3435ddbbbc0b27219d745829ef6",
+            "mutation": "a057c0ebb91ed52d80535584176a729b571f93c86cb5e1e1da64836b6f36de98"
+          },
+          "checkpoint": "488050a354f38fafe106860ea021da0e35e2b76f293f25d206e17af8c9a67aa2",
+          "plan_sha256": "25b71756e7b9e8cd488295aa4d6608c56eb346309e3ec6a270fa556b35e7b9db",
+          "session": "swapped-redundant"
+        },
+        "swapped-redundant-archive-b": {
+          "candidate_pins": {
+            "clone": "fbe76fe6ca8ffd461a09c443343bc7661db94a371e1d6fcfa19084defd6ac9df",
+            "mutation": "ac35a0b5197053b1d23840548d191ce51df865ac1f6c98715e2ee6689331fc27"
+          },
+          "checkpoint": "ff8f611a546a3777de1bf0a7ee563876cb16bc348f0728ce5943f0873bee8a38",
+          "plan_sha256": "d822e288f7091a5c7b5b56410029c3a0f87d3d31cea6a08ca6281e2e895c0a90",
+          "session": "swapped-redundant"
+        }
+      },
+      "sources": 4,
+      "models": 24,
+      "results": {
+        "paired-redundant-archive-a": {
+          "clone-initial": {
+            "sha256": "eb3478a8e1e29a0e9c2c9beb8d2aaa3db1aa5dc0a570f02ea75b5caea95b0e4d",
+            "fit": {
+              "closure_calls": 0,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 24
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2441220b58ab4ff78f73b6f7907d3038ba8fcda335e08e09334a67790c3c3cfe",
+            "bytes": 99232
+          },
+          "clone-shuffled": {
+            "sha256": "ae8aa4598c93a206e45deacc2d6674a89d21eb12fda33d0de996a75e968f4342",
+            "fit": {
+              "closure_calls": 19,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "d6397890ece00fb8bcd9fab438148ea39b97068094cc0c62b7ce46fe0e9ef68d",
+            "bytes": 99232
+          },
+          "clone-trained": {
+            "sha256": "4a8b8b79852467f5444e927cd576f2a0eed2267dc9b0c4b360564f6e8ce2bf65",
+            "fit": {
+              "closure_calls": 26,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2d6e4ef7065c89c0ba402090a805e3ac120b46db80ef04276bac1fbdac71dc82",
+            "bytes": 99232
+          },
+          "mutation-initial": {
+            "sha256": "8fee414a48831c37d9504abf3cb2e9d8b45703e83487812d99fa155fb92fb602",
+            "fit": {
+              "closure_calls": 0,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 24
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "0518f796448382d9e9de90340b726f7cb43398f37ca19457dde0a9a612967fc4",
+            "bytes": 99232
+          },
+          "mutation-shuffled": {
+            "sha256": "d01ad570787cbd9a9f5e6f434df3330f026c04f6fd1ffc09f58b1edeaefd1960",
+            "fit": {
+              "closure_calls": 19,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "ba7e12f6b38422f35cbddf67b40c678ec90106400dc26d809e7705eb04dc52f1",
+            "bytes": 99232
+          },
+          "mutation-trained": {
+            "sha256": "197ff54c4d9c2e91c30f679d3add267f06a6297bcadd38742e0d31dcd5fd3183",
+            "fit": {
+              "closure_calls": 26,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "d72645bb312a80993255c4bb527644758a4558930fe79fe47ee194386916adef",
+            "bytes": 99232
+          }
+        },
+        "paired-redundant-archive-b": {
+          "clone-initial": {
+            "sha256": "6556a88d4c5b8a2b35d25b386231d3e469913216ab1e3222f285163764b1cbf9",
+            "fit": {
+              "closure_calls": 0,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 24
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2441220b58ab4ff78f73b6f7907d3038ba8fcda335e08e09334a67790c3c3cfe",
+            "bytes": 99232
+          },
+          "clone-shuffled": {
+            "sha256": "5f45dca200d5e503c74c05ad9c08307cdea1d18c5b1eb3f4d8ed93dbfb5f11af",
+            "fit": {
+              "closure_calls": 19,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "d6397890ece00fb8bcd9fab438148ea39b97068094cc0c62b7ce46fe0e9ef68d",
+            "bytes": 99232
+          },
+          "clone-trained": {
+            "sha256": "ac9557c73b87ca654d1d44bcd09b4e420f5cc721c52425bacf480dac11406d8d",
+            "fit": {
+              "closure_calls": 26,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2d6e4ef7065c89c0ba402090a805e3ac120b46db80ef04276bac1fbdac71dc82",
+            "bytes": 99232
+          },
+          "mutation-initial": {
+            "sha256": "82867024af0f897d1539139eb1fbaf0ce40e8d129dfa37b81b5d2e7fbcd8a1c9",
+            "fit": {
+              "closure_calls": 0,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 24
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "0518f796448382d9e9de90340b726f7cb43398f37ca19457dde0a9a612967fc4",
+            "bytes": 99232
+          },
+          "mutation-shuffled": {
+            "sha256": "e27ed14406bc59dbf8f86623ea1b0d201d17c2f3f606129cdeb35349040eba9b",
+            "fit": {
+              "closure_calls": 19,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "ba7e12f6b38422f35cbddf67b40c678ec90106400dc26d809e7705eb04dc52f1",
+            "bytes": 99232
+          },
+          "mutation-trained": {
+            "sha256": "d43510f4fe06b4ca4e4dc684af3440e87e2fb5db0a626cdf7c9307f1a8bc2e2f",
+            "fit": {
+              "closure_calls": 26,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "d72645bb312a80993255c4bb527644758a4558930fe79fe47ee194386916adef",
+            "bytes": 99232
+          }
+        },
+        "swapped-redundant-archive-a": {
+          "clone-initial": {
+            "sha256": "9588d531f9392eb613ae6e60529a1e7193c67fb4d4300b924a589f0b4b1eddcd",
+            "fit": {
+              "closure_calls": 0,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 24
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2441220b58ab4ff78f73b6f7907d3038ba8fcda335e08e09334a67790c3c3cfe",
+            "bytes": 99232
+          },
+          "clone-shuffled": {
+            "sha256": "e6193283622ba9f2c575e37f317335f7cb69a8002498d48903daab6a6df14170",
+            "fit": {
+              "closure_calls": 19,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "d6397890ece00fb8bcd9fab438148ea39b97068094cc0c62b7ce46fe0e9ef68d",
+            "bytes": 99232
+          },
+          "clone-trained": {
+            "sha256": "98b1884ce590da352a74e796f5801bc3831e33dba070d7e638a4b71cf792eeaa",
+            "fit": {
+              "closure_calls": 26,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2d6e4ef7065c89c0ba402090a805e3ac120b46db80ef04276bac1fbdac71dc82",
+            "bytes": 99232
+          },
+          "mutation-initial": {
+            "sha256": "f757da576e4a57f8f79d928426afbc01204cf936a76880ce07222ca56038a1dd",
+            "fit": {
+              "closure_calls": 0,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 24
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "0518f796448382d9e9de90340b726f7cb43398f37ca19457dde0a9a612967fc4",
+            "bytes": 99232
+          },
+          "mutation-shuffled": {
+            "sha256": "f145a004e6107079cd81b438f94510781b693091c4c3df64792ba2f57af831c0",
+            "fit": {
+              "closure_calls": 19,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "ba7e12f6b38422f35cbddf67b40c678ec90106400dc26d809e7705eb04dc52f1",
+            "bytes": 99232
+          },
+          "mutation-trained": {
+            "sha256": "b03374f66805726b0c0afaac186794ff933a2bfae41419b99827568eca881e2e",
+            "fit": {
+              "closure_calls": 26,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "d72645bb312a80993255c4bb527644758a4558930fe79fe47ee194386916adef",
+            "bytes": 99232
+          }
+        },
+        "swapped-redundant-archive-b": {
+          "clone-initial": {
+            "sha256": "90e58b63eb2a872780f0e83690fdd65a937e9ef767dee0c1bc5bc6cba13ef547",
+            "fit": {
+              "closure_calls": 0,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 24
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2441220b58ab4ff78f73b6f7907d3038ba8fcda335e08e09334a67790c3c3cfe",
+            "bytes": 99232
+          },
+          "clone-shuffled": {
+            "sha256": "0044777e0839e68ec1118c34490c0772e7ca38f14022d0d7b3abab24011b030e",
+            "fit": {
+              "closure_calls": 19,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "d6397890ece00fb8bcd9fab438148ea39b97068094cc0c62b7ce46fe0e9ef68d",
+            "bytes": 99232
+          },
+          "clone-trained": {
+            "sha256": "171d5c5aa4faf258bdf1e0b40e70621d494b4623974a25a827f35701a97e4527",
+            "fit": {
+              "closure_calls": 26,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+            "weights_sha256": "2d6e4ef7065c89c0ba402090a805e3ac120b46db80ef04276bac1fbdac71dc82",
+            "bytes": 99232
+          },
+          "mutation-initial": {
+            "sha256": "8f3688c50354176bd5c5f34bdb63279a29c4cb6cfbbf92c4ffdaefc1c3f6c259",
+            "fit": {
+              "closure_calls": 0,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 24
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "0518f796448382d9e9de90340b726f7cb43398f37ca19457dde0a9a612967fc4",
+            "bytes": 99232
+          },
+          "mutation-shuffled": {
+            "sha256": "311577fb8e5fa7319d0f60eb3eb3b10cc7abf739f254b54f273b55dbf026874f",
+            "fit": {
+              "closure_calls": 19,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "ba7e12f6b38422f35cbddf67b40c678ec90106400dc26d809e7705eb04dc52f1",
+            "bytes": 99232
+          },
+          "mutation-trained": {
+            "sha256": "03b84d3e0004fc16c28326d4e1afef8f5c67f96369ce20043ecce80274f573f8",
+            "fit": {
+              "closure_calls": 26,
+              "examples": 48,
+              "initial": {
+                "b": [
+                  -0.18064190338099173
+                ],
+                "w": [
+                  [
+                    -0.07628860907548125,
+                    0.1688957367190483
+                  ]
+                ]
+              },
+              "teacher_correct": 48
+            },
+            "inherited_sha256": "0eae4f061b9505570a73ff71931100749131e2c85e945130235612a2ba0b3f55",
+            "weights_sha256": "d72645bb312a80993255c4bb527644758a4558930fe79fe47ee194386916adef",
+            "bytes": 99232
+          }
+        }
+      },
+      "admitted": false
+    }
+  },
+  "dev197": {
+    "pr": 191,
+    "head": "7d9d92a693ff569976f7a7d48159cd3514703d6e",
+    "base": "b62217b97c3fd612559b6079e8e148d80e3ce1b9",
+    "run": 47575970391,
+    "jobs": [
+      {
+        "id": 145849245873,
+        "name": "experiment",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "actual_result": null,
+    "planned": {
+      "prior": 7514,
+      "new_graphs": 32,
+      "sources": 4,
+      "episodes": 168,
+      "known_cases_per_source": 16,
+      "new_task_exposures_per_source": 16,
+      "duplicate_opaque_episodes": 8,
+      "rare_opaque_episodes": 2,
+      "learning_authorized": false,
+      "admission_authorized": false
+    }
+  },
+  "workflow_snapshots": {
+    "main": [
+      {
+        "id": 47575090600,
+        "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev193": [
+      {
+        "id": 47575122846,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47575122843,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47575122879,
+        "name": "Cold serial reactivated restore",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev196": [
+      {
+        "id": 47575074694,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47575074717,
+        "name": "Actual serial variation competence acquisition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47575074696,
+        "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev197": [
+      {
+        "id": 47575970391,
+        "name": "Actual serial experience opportunities",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47575970316,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47575970312,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
+}
