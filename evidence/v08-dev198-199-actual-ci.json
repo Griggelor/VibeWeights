@@ -1,0 +1,3649 @@
+{
+  "date": "2026-12-05",
+  "refs": {
+    "main": "7c81fddc23794ee715609e75776021c64c3834a3",
+    "dev195": "ece95659da506f91f703399d344c6d3cd4b83585",
+    "dev197": "7d9d92a693ff569976f7a7d48159cd3514703d6e",
+    "dev198": "5f2990c6c081b89561d535a844dfb5f1d5ff8c5d",
+    "dev199": "b780114a81b33587d895b4176f594cd29a2da36c"
+  },
+  "main": {
+    "head": "7c81fddc23794ee715609e75776021c64c3834a3",
+    "pr": 188,
+    "integrated_head": "ea14e17d94894761f3e037acaf9db65351d81e0d",
+    "exact_blob_count": 1170,
+    "exact_blob_delta": 0,
+    "ci": "3/3 success",
+    "combined_cpu": 47577568462,
+    "prior_combined_cpu": 47576509489,
+    "prior_combined_pass": true
+  },
+  "dev195": {
+    "pr": 189,
+    "reconciled_head": "ece95659da506f91f703399d344c6d3cd4b83585",
+    "original_actual_pass": true,
+    "delta": 5,
+    "portable_delta": 6,
+    "overlap": 0
+  },
+  "dev198": {
+    "pr": 192,
+    "head": "5f2990c6c081b89561d535a844dfb5f1d5ff8c5d",
+    "run": 47576785385,
+    "job": 145851817309,
+    "artifact": 15956134615,
+    "zip_sha256": "5a2c648b8f89ffa5e330e0bf9d5cbc8296727b9edb9a30e905e80679ca1c281e",
+    "report": {
+      "status": "COMPLETED",
+      "contract": "serial-learning-request-probe-v1",
+      "sources": 4,
+      "requests": 4,
+      "new_native_episodes": 0,
+      "source_records_sha256": "2704fd1dda838fdc22c47b82bda4d54eb8377aec2dfc2ca456faeba106900ed0",
+      "results": {
+        "paired-redundant-archive-a": {
+          "plan_sha256": "b9257029cc98140216141a0f005aff8800bb2c28620abd5e6edf7fe48cf7ab62",
+          "checkpoint": "5b2c7d95b226abeec7b1904e400eaf3f4407353f6a5390fa01a109b1e2010bd2",
+          "opportunity_sha256": "4d0806a921339badce5d2f64ab5694e3d7408d142c33a1afb15ec59a0422ebeb",
+          "bid": {
+            "kind": "experimental-learning-request",
+            "operator": "binary-active-mean-readout-v1",
+            "opportunity_id": "sopp-672b1f5e0ed919df0efaa11f79d76291e192fc9b",
+            "context": 23,
+            "parent": {
+              "artifact_sha256": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+              "bytes": 99220,
+              "count": 3,
+              "id": "g",
+              "kind": "graph",
+              "material_sha256": "7784d0e8ae90a4e81bca86ddac31498810d5b62a270e15783c4254c8fb14ecff",
+              "root": "graph"
+            },
+            "own_experience": [
+              {
+                "episode": "reactivated192-0",
+                "receipt_sha256": "136170950003afff2d00524819a5aa4826e1c606ddc389e142ea2c9046f1a735",
+                "structure": "462ec8060be9d433134cf3b37480410715cd76d91ae424a585c9b8c3b2bd6603",
+                "verified_pair_workspaces": [
+                  "9a67f8442e91bc52d24a8f840e9b53ad4ef5bd906ca515d22a8e0034f39055d9",
+                  "71274badbb86720ad1c36065d587f7a9945970f7cb1e3f20c6a224f7e66b8d98"
+                ]
+              },
+              {
+                "episode": "reactivated192-1",
+                "receipt_sha256": "1b61d867e5b3bbb2f19d2af7cdf220d8580a08ee05c55a4ed2001258e0b476f6",
+                "structure": "836068184279c8b8c1a732fb510cd952c75876f5b1846d525472a92b495e9f68",
+                "verified_pair_workspaces": [
+                  "815f3ded72ca077b6669659d716f6537e75612766cb6175423c14d061b729091",
+                  "f5f9bece3bb18fde9c4d8565910a286c5f378b874a6dfddf5eab52da915c761f"
+                ]
+              },
+              {
+                "episode": "reactivated192-2",
+                "receipt_sha256": "262288fed0e8f8b8630b252620c91309481cb7e12a9417188720290279dbaad8",
+                "structure": "67d760139ab23722e7e34b20017111ddde20dc4f8041ac536e4751c154294654",
+                "verified_pair_workspaces": [
+                  "719a2588123442095a14916819467c757c1fd60d13daca72843c88a2e052ef76",
+                  "a79677e44a19ea902a3ee0cecba25fa056bae898529867b58345642166b6bedb"
+                ]
+              },
+              {
+                "episode": "reactivated192-3",
+                "receipt_sha256": "df89bd03c885188a69590bb853f6530b6a00d62ebf75316d327d2b3d952f2bdd",
+                "structure": "e2d49df16c5e50f8e4708fc8bb51fc2d2c7d2f3364451962656b9c898a904c3a",
+                "verified_pair_workspaces": [
+                  "c20d68452091de7471299a6ca7279c0cdd1a4f9f90d27d15e0977e4359e6757e",
+                  "f8f83d8e947b1742b5f9e7d423b73b81cc76828507068def139421214a2a8dcc"
+                ]
+              },
+              {
+                "episode": "reactivated192-4",
+                "receipt_sha256": "7b3bc9da1f6791d45cd93ea0940b3f0f05626a8f8a969d6396b197f2300d7072",
+                "structure": "0aa8e2b2572528f9c2fb24d46f2cdde28c1b266d694a881cc5a3f7ef65868faf",
+                "verified_pair_workspaces": [
+                  "ad7890a9461ca54c2ea1af9b19bf7d745c788c735901e72185e61993de888d55",
+                  "1dbff682ae2bf6d1afc0a86d63d92674959e616c4f7dd2a58bfc7f120e9428f6"
+                ]
+              },
+              {
+                "episode": "reactivated192-5",
+                "receipt_sha256": "ef022ecca746399bbc91249359e6f087be120428dd46c81632519d0d9f8a10bb",
+                "structure": "c4ae27251ad48870e4522944a1495dd54576ba4a8199dfa1ec719492d1a2dcdd",
+                "verified_pair_workspaces": [
+                  "046e25409c1c32a0cf0cf998a90435ef7b00ba586d6c3c3db4f1e4373a5cc8cc",
+                  "e307cc96187a44873fcf1a719ed55daaee4b950d654e92946e6fddfd05e9df2b"
+                ]
+              },
+              {
+                "episode": "reactivated192-7",
+                "receipt_sha256": "28afd2a22950ac79693642aef77fa1d5343b391bb7ad38ea8bf87b23d9e2c769",
+                "structure": "7bad390b5ff0b2ade722982700e6b4a979e59504bec990e07a95d16191a3062e",
+                "verified_pair_workspaces": [
+                  "077ea28c129a901b4eb1b3cb9187971a9b581740b2dc761cc1b733dd7401a046",
+                  "7a33a67f3ee3093ed7796f4b6e4417d6a20c230927c65af1ee7be0dceee5b104"
+                ]
+              },
+              {
+                "episode": "reactivated192-10",
+                "receipt_sha256": "dfd51ccc5ccc30a75f8e911c35a438526f555ca8e6da1ff38f25e2155353f98c",
+                "structure": "feedd72fb5e0400f5c04d4be6f2342674c5030e05c27829bfa89107158aacff3",
+                "verified_pair_workspaces": [
+                  "bad22b1f3e7fca3c458aef1910f851a347553654395cb87c187d9b6e755f0fbe"
+                ]
+              },
+              {
+                "episode": "reactivated192-11",
+                "receipt_sha256": "479059d406618e2fdbd1bf028d20740d02541bdc370aa788dec701646b085bec",
+                "structure": "7c0a59e1dfab04d78ce6593b091c0cc1dd8d94e09b5ee7dc8197edaba8ac536e",
+                "verified_pair_workspaces": [
+                  "4b342d871c7e20911edcfa2671f375ed45af46a367f8c05393d2b471df04eec9"
+                ]
+              },
+              {
+                "episode": "reactivated192-12",
+                "receipt_sha256": "87a14bb9b285897258099ac6ba61f59beb7725c67b8e9c16da185743ca6f7ce4",
+                "structure": "e369ef7e599ad734ee836d60528cf6baf3a282a4cbe371cb1f91455f15f7be6d",
+                "verified_pair_workspaces": [
+                  "dbd9f44a4b82ada7a6d40c1e770ebaf5c71d2c066fe9af4361d49a80893e11cb"
+                ]
+              },
+              {
+                "episode": "reactivated192-13",
+                "receipt_sha256": "a17a9ba8e9ac1499beed856e986e7871250193224f99c91845acb52b48f2814f",
+                "structure": "11690ccd252f769074753f9d77578583946bc869abc1737f3752ef9a0f8fd5ae",
+                "verified_pair_workspaces": [
+                  "f6ccdb4a156f6f2648dedfd025419637a93e134a4164515605ddd9fbdc36e0c2",
+                  "4d7200e2f68a80c8015fdc63d563735e3b706f2e61ee6dc064534335d9fc5002"
+                ]
+              },
+              {
+                "episode": "reactivated192-14",
+                "receipt_sha256": "da7e70256e465d5cf7245d08a70e2d7d0284f9111dc8e4a048b7361ed6ae9a3c",
+                "structure": "fd51c983171244eedc0bcb4bd034689926b9546001577f47b132855116bbd7e7",
+                "verified_pair_workspaces": [
+                  "9807ea1f68e5410fad82ec0cf379ff5e0d477124d6ef3559196cf310c3ab84a7",
+                  "37754a568924f873e259411cba86aa6d82a3ab8843cd70cb942eb2682e037b4a"
+                ]
+              },
+              {
+                "episode": "reactivated192-16",
+                "receipt_sha256": "905777353133ed6373f0fb48c33901e9194e32359148542edbbbb5b88a649fbf",
+                "structure": "bc3ba8ca8cae9062474ab3136c8d924fd7fa73a5836abbf09c3b624079daac18",
+                "verified_pair_workspaces": [
+                  "d1ab4523b33b22b7118960222ddf831a4d592767fadf4a864a00650ce1093b1c"
+                ]
+              },
+              {
+                "episode": "reactivated192-17",
+                "receipt_sha256": "ee7a8059dfffe12dea9cc85594708fad1eb0337bbbb7ffa2d36cc7141c75472e",
+                "structure": "2088737fac8c8a5c414c51f6e8dfd108ad5740dcc6d1c310e3f494229a23371d",
+                "verified_pair_workspaces": [
+                  "093aeedd43510935b3e5dfa2a2515c4ad865101a15fdd08a4cce64d0c19e4f8e"
+                ]
+              },
+              {
+                "episode": "reactivated192-19",
+                "receipt_sha256": "f19a1e21a63528e87a8351c3850d9f076bb306e74bd4f50012c4080706a13b91",
+                "structure": "ec79b1d18d558167b8ce0ee1afbcec2cd80bb22ce4c613a174c776e7cb45c350",
+                "verified_pair_workspaces": [
+                  "85d23abe8e4a6b2f4667058e0df19c5fec2974f52540a7d52c910faec0ba46ee",
+                  "782456850cb0267d351d467382749c1624b1c26c12d1cc7203c9bd43f9a13e67"
+                ]
+              },
+              {
+                "episode": "reactivated192-20",
+                "receipt_sha256": "533bd9dae5fb64a9b17db9e1d650e6c0f59cb6347c7fdec2567442029f6a6c0a",
+                "structure": "d6be33c06455d5c873200901eea9a4264e25673adf4dee49e166b377fbd3d9d1",
+                "verified_pair_workspaces": [
+                  "777117dec6e63b764202b15229f344f8541f6225ca4d03acef2b34758ecf5158",
+                  "ab730d9cf75641a1e1ca22fb8cbceabb5caf671cd143fecf63380d126d7dc0c4"
+                ]
+              },
+              {
+                "episode": "reactivated192-22",
+                "receipt_sha256": "019092c3c63e6bede83f2f906872f99c6c6375221cdec161a8ff90b30668a073",
+                "structure": "3bdba4e54fc19fad9b9937733fb42d3057bf120d69be2f9e13aa2cce362b23b6",
+                "verified_pair_workspaces": [
+                  "f7b3ca7ea41d20393da203c61c7b3493c9de82f645c2e13a0f04cd8f5e06ff0a"
+                ]
+              },
+              {
+                "episode": "reactivated192-23",
+                "receipt_sha256": "816da273e275143d8ab723e8ca1e298486a0ee3c4d35cdfb78c43bebbe904c04",
+                "structure": "3e9d1b60f9a01f716f0dd3e6e3234278099181f224203a214d485e3797c3c8b5",
+                "verified_pair_workspaces": [
+                  "cd79da1c7e1b7f5c3798baff00f434d9f54dea5b691cad74131bb70c1e90775e"
+                ]
+              },
+              {
+                "episode": "reactivated192-24",
+                "receipt_sha256": "646b591b5a1452f84cf3f5b08e308275db0669e00b680dbc91155cb915e87c0c",
+                "structure": "4431e0ac76e1d9eaa7c9435e0ee2600e3bc1d04a5c92adff3e49dfd64b77ee23",
+                "verified_pair_workspaces": [
+                  "488ec671aebb701a059101cd7f54da50c88a8ede3b70d62bf44a4734b503f995"
+                ]
+              },
+              {
+                "episode": "reactivated192-25",
+                "receipt_sha256": "4529b04caef90a4eeb7285eb94ec647b4d27e5c386f8fad61beaaa0336895491",
+                "structure": "9177d0ef2bc394d6409cc99f7cb0f39b42bab24fe258773c819d65d9df7f9ba5",
+                "verified_pair_workspaces": [
+                  "c62dff0c61acff0e99f951efc82d1870bc6628fa45f65d764873f491ea75c09f"
+                ]
+              },
+              {
+                "episode": "reactivated192-26",
+                "receipt_sha256": "4f4e46ecb84e6643a1dae868f97fd79a56b2d36fdbc773731bb6b332d4150410",
+                "structure": "e2200157803f4729bf9921f3106a6981360d7315fff3e33078c241e212653bf6",
+                "verified_pair_workspaces": [
+                  "fe8e46f9924d7be2cbd00c3fc4741f3f142ff7ff68de25d4d501e6ebbce7ed7c"
+                ]
+              },
+              {
+                "episode": "reactivated192-27",
+                "receipt_sha256": "bc3040d55ad7fca111ae2118762e259915bd5f8b61ac437764be9ae458df970c",
+                "structure": "87acc4c5fe080b853273403178b18afb47ffb61e48d055c803418d05838691a9",
+                "verified_pair_workspaces": [
+                  "c732ab041d09c963cd91e55a60c3cfbb76e9e281b541677586370bcb476cdf6c"
+                ]
+              },
+              {
+                "episode": "reactivated192-28",
+                "receipt_sha256": "22c0903f20132393d856dab92703cb9108df4f3e5e9c48053a0352e80f90cf54",
+                "structure": "35b9c09a4ecf7e2794592ddc0413378fcacbe10d0be703e6ea8fcfb15d653dd8",
+                "verified_pair_workspaces": [
+                  "d441fe86340235fbfeaa546c131f9a00c86438d41b7eec6708ad8df96ec94e54",
+                  "83445f5a44640e158a52e395bc12c12611b04acd11fe9add10a4e9bd9ac61c61"
+                ]
+              },
+              {
+                "episode": "reactivated192-29",
+                "receipt_sha256": "b49aa6d8a16234587e4bca990db4a4a0e405be609275a47f42242053683ac3c5",
+                "structure": "2e641ba24c4f49ae312503e6a99376752d563df0044fb36d2e2311d6078c4ee8",
+                "verified_pair_workspaces": [
+                  "e879f25f0791e9f736d60dd1cee6a7b049050e08d47fe024d408cc96418a7c81",
+                  "30140429de8e0ca99e40b1c3ede8cd420b8f3813a5e19afa27386d814be4b1b7"
+                ]
+              },
+              {
+                "episode": "reactivated192-30",
+                "receipt_sha256": "aa54aa5f272556850f1660b41d6c9395e71ac13f2f880d5a8e2039a2a83a91ef",
+                "structure": "0c063c28317e13d1438502a03b3ab7dde33aaca05a22f52d8a347cc95b63b129",
+                "verified_pair_workspaces": [
+                  "cb17f2076536b668d94999b3901762538c6c6acfc824fba78ab1480dc24fa96b",
+                  "69204c2dc33268a82928863b8e5a5da9296fff44fe77fe33750997894cc81090"
+                ]
+              },
+              {
+                "episode": "reactivated192-31",
+                "receipt_sha256": "d3d7f3e8089c6bdf4762e6e4e3bca5cb09f944b3063f866bdcab3d095252d195",
+                "structure": "3ede80f7d4ec9bd2449af8791d8e02544d8f97bc9903ffe080c3104234d1e994",
+                "verified_pair_workspaces": [
+                  "12c5c0f52056bb150f249d1e2092f26e509dc14bd9db97fe40e8661a1eb5d35c"
+                ]
+              },
+              {
+                "episode": "reactivated192-32",
+                "receipt_sha256": "eb7e44a6d477a6b2c0983606350c92edfcfb324ef003caa9183521429e40c0ab",
+                "structure": "c0dfea4e597f4db56de0af47ce31b4791ec7b0328c0a46b6e0f77aee8d576b2c",
+                "verified_pair_workspaces": [
+                  "fb9e1d974af772921d92678738e983cf4cd1d830b6c26bf20ad1c4d201e0f021",
+                  "0cb12b757cce3f64d427ca1c3ee603b384c07cf64462977bfc199e70f9b6026c"
+                ]
+              },
+              {
+                "episode": "reactivated192-33",
+                "receipt_sha256": "856bf5acdbc21c7b9b4d88416431540e6b1555e5fdeaed78761f07f1f8395d65",
+                "structure": "022b01ec215eedde7bb7dd7171c3374c2eca5cef21cb0952f6c8be94af73203f",
+                "verified_pair_workspaces": [
+                  "e62b597ddebf7f6a02e68e411c5815e9c1a4e884faf67539d5561cc84dd2901e"
+                ]
+              },
+              {
+                "episode": "reactivated192-35",
+                "receipt_sha256": "0df1b4b05ec85cefcfd6e9a1a85882fa4e2238ddb8dee930c63c00aa6202c529",
+                "structure": "d941872b5171bbac94c5ff36c17862d8acacab6f995308856cd606729c97f734",
+                "verified_pair_workspaces": [
+                  "a17f7c3c1b004d904568ba394f0d2643331ccf4aa1740ee20c51078669904d99"
+                ]
+              },
+              {
+                "episode": "reactivated192-37",
+                "receipt_sha256": "63cea5a9c69c268c2fc01b9e5ceb3bfe4a5395070abcc5f535f0ef73094ba23d",
+                "structure": "252f1bf8bf070f2b5795c875d052115b16f3da980175034f389fda8729afdd2c",
+                "verified_pair_workspaces": [
+                  "694565097414c1467f6394df42665655d3c71580c0fc76493a51d4603fd2cff6"
+                ]
+              },
+              {
+                "episode": "reactivated192-38",
+                "receipt_sha256": "5e4067480bb093c0b0c9e1586419af610f19fc1220929876f8dcde2588bb79d6",
+                "structure": "4cba9e7ffd4816f2e3a4f13f6f4e62535198cb2bb6e2604974c68d8c25da73be",
+                "verified_pair_workspaces": [
+                  "41a71b18aef225b0539b59f4a4da1bc65dcd20ec09f3ffebd61a9868e72f7d10"
+                ]
+              },
+              {
+                "episode": "reactivated192-39",
+                "receipt_sha256": "67b3d4c19f38dcc73d08f05ad82241a55b205d42c7f4985077c62c2d2d6559d2",
+                "structure": "c15b61c8cfcf6afb67bb44d16b83882b5963aa81807a2d4c284d61bdbee89aab",
+                "verified_pair_workspaces": [
+                  "01e2165d0e9dff88688d34253486963632ad258d1ddc0ab677a2b20800b5831d",
+                  "1b72fe5b98d1c63fc57bb63fdc07549201e2e6e5dc9c2891a3967a0e06410178"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-1",
+                "receipt_sha256": "beb213dcbfb805d75178ec4ccd44fcd6d0e5e0f97324a5a9dfa1dfb9e27699f6",
+                "structure": "e4b8445d978475726a8ebbeecbae6d8662a5857b135a19f916fe5a1d22438088",
+                "verified_pair_workspaces": [
+                  "6643e0e76a07b13f8833ab6b3dc692575dcaacb8fa1e743e35bb2bf77dac7ded",
+                  "591dc1bd8714b755f9b71579e5be0cde1a3522a5cc915b8fea61200292f27226"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-2",
+                "receipt_sha256": "28cfed472f0b3dacf36ef99346a3565619c3808494456de3afda3a80a75dc7c1",
+                "structure": "e0478b4c5460b9d90a53fc079cfe9555d8a74793f779d4bc5f157a51ae33b4b1",
+                "verified_pair_workspaces": [
+                  "e5168083c5985f746fd2f13eaf46b55a1006220e64d216a6190b115ccb421bdf"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-3",
+                "receipt_sha256": "967997867a4485ba3569a66892ba81a838a7653bad7435f2b8a77b6ca5f70a0e",
+                "structure": "c58132b0e4d183d2acd49c730397593e6b3cc9c9854a1492ce9439d4607b2666",
+                "verified_pair_workspaces": [
+                  "2345f9d0ad81e5b0264a3814624e82271c48cc82f55314a05dc08f925dcf4ad0",
+                  "27df29fcf8caf48174bcf45192cc22ec6833b36301cba4465808c6d12ef1682c"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-4",
+                "receipt_sha256": "b27065a77d5e2b703eb8916a6809752024c8fe31f7178181c6e166ffde0eb3ec",
+                "structure": "97f9347c91df87ccc3621d71784ce6dc0d0d0060dd4790af7ee1201a4b8b6fbb",
+                "verified_pair_workspaces": [
+                  "82ad5f1ddd0f884155a51253e529480a16f963d867f28c0010fb020e2d18c8a7",
+                  "65d4a5884bfa4a89fcac2db600a34af8829c4fe85eff7139cab8637e158866c6"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-5",
+                "receipt_sha256": "337247511e44f5efc64663218e298d0c2ba9e238c2ca072c19241a6f5ca7d94c",
+                "structure": "82e6be2677feba32714f1cb00dff9c9de138d65f75984523b0bbccb1c9791819",
+                "verified_pair_workspaces": [
+                  "084b886b090de2cdfbac1d3bc93792e4f977f4c7d9a9cb717d33096e381bc819",
+                  "041f2c1deac20f26b55b9ac27d9b246fc76f22ed73d26a53df44afc1a8eca0f5"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-6",
+                "receipt_sha256": "db66433f831523646e0faaf5c966506dd9962f021f1050e9e27baf7611f574b3",
+                "structure": "5ac2a379a2a88938b2a66c0b9c8e2b2d1fcd4aa4813756f47411e10ac598d83a",
+                "verified_pair_workspaces": [
+                  "251b750c7609a46085b507a89034693e0dcb4cde10fbb3e92065992a8088597d",
+                  "70b5f644fc9368e6f1c406ddb7401003deaefe49eecf67446e8786e99607f327"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-7",
+                "receipt_sha256": "2944576fd8cb0b7cb49f4ebe809bf71a85d57287adfaef1281d4d3919c8c8c26",
+                "structure": "81e82c3a313864652ff4d665d0c3b01fcad62fd81d35247203cc48b6727bfceb",
+                "verified_pair_workspaces": [
+                  "645f622931a79e0b06029f732a20038cca243f4d6f4fe5c97d015c67421e571c",
+                  "3a012db5490c689055130aabe3b5ab070320138da50b4be1d35eea19f5a714c9"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-9",
+                "receipt_sha256": "dc9b413bc5f357bdcb4998143d6720678869fc192681c6bdf33e764c47aa6247",
+                "structure": "3d49fe4c4fc08283ccb047bfc23cc047678e579bfbb69b949ba98b54d3cf5527",
+                "verified_pair_workspaces": [
+                  "d7cfa050ed26ab6d2cf7ea378dd1bc2c43ae0ae430edea9d7bc83b5dbbae01e5"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-10",
+                "receipt_sha256": "c5c4b13ddb20be3074c671c6707eb60e9e5ee214405d41fcd943b91501186462",
+                "structure": "936e523eabd14d5eb504498bd228f8559b69cd6d423a28c52d2ef6e94eb5d084",
+                "verified_pair_workspaces": [
+                  "23178fc62a0c40c1efb347861bc1e7f1100792e28ce78adba194d457480f17a8",
+                  "1f8294195af05a34be1ef3a359fde362d59e0f335e13d1e93930b9504474c323"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-11",
+                "receipt_sha256": "c842d58bb1392572a4183f25896622b56aa949927fa2c9abd290140071de63cf",
+                "structure": "231050e85115bdd5865c8959172031016fcd3cbcf70af7c4e55f19ea841803ca",
+                "verified_pair_workspaces": [
+                  "1a291aa69080d76ee4e40153cbea7e868d26a5e5d65f79eafac8763b7eafb128"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-12",
+                "receipt_sha256": "bfce4b4a3eada47bfeae57017f289247a3d48aee462de983933bedfa745c577d",
+                "structure": "e9abfe14c40d880e59f487a34cd750559145262d6aaacc335f55dcce6d4d98c2",
+                "verified_pair_workspaces": [
+                  "525f2d0851b1abd299bd9bb537ef1dc71c4a35c807e155d762487e73816d3605",
+                  "4122e00b9ec7ca1476f0117c470b643d51ef4b767488d6acb289b82eece25f3e"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-14",
+                "receipt_sha256": "fa12e2cb997ccf56eb61f7e4b55761911577367100df84ddcb0950f48abfa0cc",
+                "structure": "fb87cd828218e537746d9ee73130720788d70c5a18f75bb75f9ae0b87970388c",
+                "verified_pair_workspaces": [
+                  "b125593386d9fa515bbe1e15bd5884ab1bf0ad33b8c4aa71796dea1201278684"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-15",
+                "receipt_sha256": "91528eaeebb589d654026fadf87b12d4d6d09f63dd6cb5a47023149f0252b2c5",
+                "structure": "7659c90f215794b11269ac7f13c9dc89c574b6608ae6de1fa8902d96346b72c1",
+                "verified_pair_workspaces": [
+                  "3bf89041ab01449507e07e7e7e6d219e7cd803c40261fa1c37225b3ce8b71b2a"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-16",
+                "receipt_sha256": "d368f6dcf644087f3de5f2c81a8d3bbab32ba9c6c54f7159002351db64c663c6",
+                "structure": "1b266579c4c0a1701f5dc3ecd1bfdad614cd941abfcb46b98e1e11b981913f9c",
+                "verified_pair_workspaces": [
+                  "86e6a2173a190a96efe9c4fce6220cccf7d2996b1eac8286f1842af498decea1"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-17",
+                "receipt_sha256": "0eeb84c266ab87c329669e16d9dc8d142aa73839ba1beb42c0c002a2ef65af90",
+                "structure": "1e1b933e9d98ad4df09b60c084e9256f6c1c015cdae8048c68227439ba47c55b",
+                "verified_pair_workspaces": [
+                  "fd85b4b590cfb60e5b20e07b78b7e247b6becb516fa8e53b847e6cd3863e83e0"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-18",
+                "receipt_sha256": "ee40d2cd107b7ad25d2804af00c71b4e7d07c0f8ca1329ea4221701237e4c50b",
+                "structure": "f3334befdf9016d6b720bd0bbfbb0aa55386f86500c2f516e4da0c9ea7df4886",
+                "verified_pair_workspaces": [
+                  "04d99978cb53ae3fef223f4bd116febcc28b491c76383a193cf5ae8a7fdc10ab"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-20",
+                "receipt_sha256": "c59d53f10a0c8f62eef24a0fb447a3dd463e500884faabd26ed7fec03effeffa",
+                "structure": "4f9181fc12287b4f7b3e8e9172b4e0bfbd80af400728f0dd017d3a23972ae1ec",
+                "verified_pair_workspaces": [
+                  "6c891e67ee4598e2be92fab70ecbee63dca8906c021ca47905bd14b07b05ac7a",
+                  "c7e8b0c7f54eeb227275112d0873b115b6e4e35a9c1a8faab76dbda20f4cf83c"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-22",
+                "receipt_sha256": "4393ead2c10bdf3daa463dd479e76be6732463245d238bdc54bfc805df24f2db",
+                "structure": "9b4f0eb10550de6ee4bd8a18102d4f1c1a643a0aa9f6103fecad577dd2a3a057",
+                "verified_pair_workspaces": [
+                  "c7a4d3a3c6caadf9ecc229144c899cbb768b1486fd122fd9d42d991b8b35914f",
+                  "e2e857c755bbf8970f321c5687c87dea409e37636b26f30b0685fd9d98059bc5"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-24",
+                "receipt_sha256": "8631a2965d7871fff874541b81a4e5674d52b26de0bb3a7635fdfb87a83a84cb",
+                "structure": "2747ad694f89dd19023262ae4181c62930899c1ccb538b87852c15909904247a",
+                "verified_pair_workspaces": [
+                  "93d4096f5f117e68a701178a38cf88143b346f409517e124663c590af9ef6f1c"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-26",
+                "receipt_sha256": "87a008d45340c8a2c06d3938f6609605740c0a54cf01f94e08fcc39d3cb97a5c",
+                "structure": "327a17468cbc0eb40184837e40bf642b7141795840cf0893376d6fb564114eec",
+                "verified_pair_workspaces": [
+                  "8bd9fc4277623f3456c3d4d607e74886dad7a0d22a264769655e7c3f2db0efcb"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-27",
+                "receipt_sha256": "fd5838ab641c5a594b46b8e22550aaa55b865456920adb5e84f341aface46c17",
+                "structure": "81d3c9cc09a714633eb03caca666658300028cbc474e9a872d157a90e277a3ec",
+                "verified_pair_workspaces": [
+                  "2ba0b7076f7c8a08a273fd0a213b50a3d047a685a16bca8c25d442dd0330b869",
+                  "04f6fb9a525418add6e93d8546eaa54a859e5f9ff1ed1ce17dfb202846280a6c"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-28",
+                "receipt_sha256": "93b74ece8df5d7e9efc645ae76cee2d1ad6864a911d83b2d39d95174ca69369d",
+                "structure": "adc8c3914e1482bf75ac73c30cba45bc6bf8a316a2cd44dfa000e59a77747d5e",
+                "verified_pair_workspaces": [
+                  "41922e4b80dbecd3e13ddea95e9dc5ae80436687acbeef353b9db0d5a33c09c6",
+                  "8d9d66b20df868c6afd7488eb0bc4fb30dfc27f780165eeb3f8dab0b7b4d5173"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-29",
+                "receipt_sha256": "6dd39b6966554748bba0407809130e93548c593b9a61674811e57638d091c095",
+                "structure": "43166e8dbbb53a67640fe1ff449d888c5cfe45166087e1590b9558b9e3e5561e",
+                "verified_pair_workspaces": [
+                  "8445cf64f271b3300e38744b98021c5c88336345faad4c2ea2972026627199d8"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-31",
+                "receipt_sha256": "77751c961608d654a14b9dd3c4a308b6be1b896dce8b9b1f5a68003dcc0f57a5",
+                "structure": "14d49be70cbd26d0e799711d7516c6f8fa2a128e93597d507dbe44627ca14d3b",
+                "verified_pair_workspaces": [
+                  "b802a5bfb653ef67b56d716d0e55ccc8c2ad28360ebee86f35ea1ddf5302a325"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-32",
+                "receipt_sha256": "bc2925fceb24a47c209591701ade8ae9bffa07b381fb9b165a6d517ed6a60a38",
+                "structure": "9fa7a3f28b0fc7a7edeaf7e297e881656e942f3b7e62f701008c25d5d08fe00f",
+                "verified_pair_workspaces": [
+                  "64cbdce5b1a67a84bd680b9a3e69169e7860a1b07ba826a4079b07788a71dd8a"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-33",
+                "receipt_sha256": "113d2bae23c927ca65bc1c2f58685b20804a45dd198a154a63e6ffb95033e16f",
+                "structure": "9f48cdba8e0bc45a5c9ddccdc6d01e0e3f2505f985dc78a6511d79346291cb6c",
+                "verified_pair_workspaces": [
+                  "c7e1ee69b7b4be67870aebc4dd83ed43cd95329a7507c4c41113111c3cee803c"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-34",
+                "receipt_sha256": "98c912787fe828d65de09b0f32971c044e56eaf83da476cefb0e126c0e913bba",
+                "structure": "f45432106affc1571683621ccb204397f54c6b9eede0ce7557c7dbdeb683edd9",
+                "verified_pair_workspaces": [
+                  "a21cac5c33fb2de079547c6e24bb8f6f15773f45e1428cabb404dc7c813b8ed2",
+                  "54673e5b2dc1657f1bb30924cfe8e0c35c26c118f2093c6a488b6459b26fec5b"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-35",
+                "receipt_sha256": "d4f518e16e4c17291341382024c8674d29fe47bc06b756d8a9f102feb4a3f4b5",
+                "structure": "f6f8c37e69bda031fc38c313ca9170bf3df62ba91753244abb5346fb17f3ba7a",
+                "verified_pair_workspaces": [
+                  "ac033223e6c9b02fc2835b056024b99a4d19a465662d3add0dfe1c5b3eafab38"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-36",
+                "receipt_sha256": "31905909628a151782256b355561dfc333bf2a1d745379689e3c47d9a0c3f119",
+                "structure": "8970346371fbf909ce876d4291af145a07d703b208c99665fd012463642b99c9",
+                "verified_pair_workspaces": [
+                  "b5bf3a84912c7b31eea02baefbd749d8b6c15916b41ae2bfc02e3c3159d50245"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-37",
+                "receipt_sha256": "c7416bd96a9f3fa6ff513eab0d8b8ed0292f48a0826b0ec855da16e53f727a58",
+                "structure": "62199aaf0a94354a03cb42e2789445164f187ba8441ebd61fb5ac7cb7f03f360",
+                "verified_pair_workspaces": [
+                  "45fd02a67fe2c033b9a5dd06f6bb2b55eeac03305af59aa21157e3aa83781663",
+                  "d580312849ae28b3150556566493b7ebf8110144d51882832bffbda3e5bb855d"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-38",
+                "receipt_sha256": "2e77a1d8d955c927d763ebab9c1452cab1faad5d9f3f528fbd6dc90bb87e921d",
+                "structure": "4193c4808d3e798c730518b4208e297f9731be6638294924631698bebcc16110",
+                "verified_pair_workspaces": [
+                  "6cfe4dbe7305b85e6578238f5462806cb876e684fdff1203d80ce6d92ad5e907",
+                  "56e4fd7351ced388c57db971575198f9493bf88f32403bad6118e067234b0f55"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-39",
+                "receipt_sha256": "f1bac9dfa689ee183d9089e4c55f916b433a940c34f4ead2adcca545395178e4",
+                "structure": "9be58f3cc307d85650c23bcaa6e157956081e3747e2796d50b59630c645b7dd3",
+                "verified_pair_workspaces": [
+                  "28cb72c7a7c7e58b77c9fb3455411bf882320d85f866d97b71e35258df671bab",
+                  "c4a70679417222ba5bc98bb80013f29cbd9a7a486da4b1ed3d56dee8af59a46c"
+                ]
+              },
+              {
+                "episode": "opportunity197-0",
+                "receipt_sha256": "544c40529346101835532d94885258cde670ef22543782b5bbe58b66b157a534",
+                "structure": "b4760437705f0e0c0ae5a888045b4882a6d915fb2d9105ef0d746904aa7e6523",
+                "verified_pair_workspaces": [
+                  "845fcfc1ed00a007ed80cd9dd7df35fb5b3e01acf21fcc4f5d27ef924601ef5e",
+                  "558f95fa8ce38bf60b6ea5c38811a78e0e6a8462105d602cb7fe5df3931600e8"
+                ]
+              },
+              {
+                "episode": "opportunity197-3",
+                "receipt_sha256": "02138825fe0c1eee714b0eb64298b0e0e818d231b770eec0fd18048d853098f1",
+                "structure": "7d7c37fbdd3e6bb758297937e26795f4e4fed9c490071007e7c0f2ba7b7e8ebb",
+                "verified_pair_workspaces": [
+                  "18acabe3c843645df0bb80699168c213689567e50b165bda4617d078926ebe98"
+                ]
+              },
+              {
+                "episode": "opportunity197-4",
+                "receipt_sha256": "57afd2cd7782e5f48ded30c7bbd172f77b2e9ad8100707704ea6ed831f694cab",
+                "structure": "13257ff141fe90ac740c93218d538a97b44ee857803abaa4797b083e2f4731ff",
+                "verified_pair_workspaces": [
+                  "5559662341e748b20c7a4dbdd033913ac9adea3e11a79854fa2c54222e4e9a4a"
+                ]
+              },
+              {
+                "episode": "opportunity197-7",
+                "receipt_sha256": "5bdf52c9110247bd1e6b37ee43126231c6f88c975a4aac8f5d74c9abd421cf7c",
+                "structure": "e4c76a6115eb68e4765c2eb5bd991e8be73c046964625939e5e0f0528629f9d8",
+                "verified_pair_workspaces": [
+                  "8e487dae2b691592013bfb96bdc3ce7f422e5e2bfef88fa220d885bd585c8e06"
+                ]
+              },
+              {
+                "episode": "opportunity197-12",
+                "receipt_sha256": "3341ce9c0891c996375b2c87a21abd1d697a2c205ca7e7151f8b036a16f36415",
+                "structure": "92bdb23df48890264775c0a7c14903e5e07469b87914bd4d96b9b51051f750e4",
+                "verified_pair_workspaces": [
+                  "301ed042d43509ebecea872db45663e0903f46fa3f28ebb953e802928c6f13a3"
+                ]
+              },
+              {
+                "episode": "opportunity197-17",
+                "receipt_sha256": "5ef6ede11cac360c558a9d4cffca2e0d0a26c119528e86763bdad5adae7ad508",
+                "structure": "81430d6bf102705a93e50e503b649079e08b12f46cd2d2ee7a622cef8ee7cbcc",
+                "verified_pair_workspaces": [
+                  "7dc9f24f3138c9401c22962c39d87cd4e642755463b2dd53279cce1155d25d91",
+                  "0de499f1d335a946a9a4ebe983b8b267860f68873b1d4790f3c9be48bba5f5a7"
+                ]
+              },
+              {
+                "episode": "opportunity197-19",
+                "receipt_sha256": "e142a4c61bae2ee3f525f7ba139ba9f0facc8d0e6e70cfc4fb4b2e2109dc3d58",
+                "structure": "35555da259cfcb5aff7904976e100afd0427f6091cc206103eb7697fb761f397",
+                "verified_pair_workspaces": [
+                  "68a7677802fd310f75eef7831ccb4d0b43c9e8410923ecf0602c8286dae08bef",
+                  "8264adfdc27e384aa1da378498b01c7d836218c00ecb6254162886bdaf9ed72d"
+                ]
+              },
+              {
+                "episode": "opportunity197-20",
+                "receipt_sha256": "dd68499eb391d3a6280991b7d0a43ae5a1e88240b22a15824da22d19c40b4467",
+                "structure": "abee0384afe4ea2312941b41a0d6bfb64ec759fe6816bd9530a529f44fdf0b23",
+                "verified_pair_workspaces": [
+                  "3c1e4b36941dcf370d857a0e1dfb11f38eca680d3bb2595a0e5ddf313747e49b",
+                  "b35fb6bedc8a030f3bde739fe5a0f9e4fba544915058dc77846d0e2921c3fb7d"
+                ]
+              },
+              {
+                "episode": "opportunity197-21",
+                "receipt_sha256": "829e518c4b6e21bf440afe47faff9a57e7678601a7ca564a932f75590162a8a9",
+                "structure": "529d54da3fd75c0baf0cd1175b4b8beebbfc6c154ba45deb0f82f5bfcef9234f",
+                "verified_pair_workspaces": [
+                  "4b66165bcde7036df8cbfebe3a3b16a93d751acb86c878025887c0c495e9654b",
+                  "b1bc2227c6a8e45ebaf5caa225205bf503b78616a4d841bbc0f8f58ae78604a2"
+                ]
+              },
+              {
+                "episode": "opportunity197-28",
+                "receipt_sha256": "389532739cc5a4fb094761c3f028393fa7d49a1b1d5237f93c2dd2497c2392bc",
+                "structure": "ace8354e29c9da2c55418d693b480831d002fe35a6802aef7ce64e01965050b2",
+                "verified_pair_workspaces": [
+                  "853952750125e4d95db5a5d9827fe4896a63e23dfbdf2af33d70e7ec152a6d1f"
+                ]
+              },
+              {
+                "episode": "opportunity197-32",
+                "receipt_sha256": "62f93bdea3bac9ff81798d796694d0820de29dcfa77abf408d785f413ce3db51",
+                "structure": "2932f1eed3f948fbaea66820513875af2ee9657f7903c45cf9ff30193a2f72b9",
+                "verified_pair_workspaces": [
+                  "a83b8b5db850a62c2bdd2e92e49f754b8a0359b1353d8e137924f92a5bba4c97",
+                  "eae06d3073fd05dde1d94fa303fb4ecbb071c712ac7f6f753ddb283425ddbff2"
+                ]
+              },
+              {
+                "episode": "opportunity197-33",
+                "receipt_sha256": "899b785565ba8b13840953baa7cb6866685ade69058e5650de6546a645c7dbc8",
+                "structure": "9eb6d9bd27dfa7272a84c217ee1459b95db0b541b2b600c8c07d3d9a383a46ce",
+                "verified_pair_workspaces": [
+                  "6e6d71a9e82cbb2783a402f0af122864cf7c194f31bc21aeaee10b5c28168532"
+                ]
+              },
+              {
+                "episode": "opportunity197-35",
+                "receipt_sha256": "3f89a1c8e5882b1a8a85afbd6f02390f1ec73040a421d9e99f77493b09397315",
+                "structure": "40b5fbee18c2b421df3ee1c7bc447286581e04d3fe520a25a8632ec3f570910f",
+                "verified_pair_workspaces": [
+                  "ac164ddcaa5166e5825e4284c1eaffa0af0cd450a0f37e69283a6cedf5b1954c",
+                  "285f1f69c336e5980d0d5b0b7a059375548ed195c271f6879dd88c705580d415"
+                ]
+              },
+              {
+                "episode": "opportunity197-36",
+                "receipt_sha256": "2a83472e367f9d778c7e4fdcbf16dc61597dd0b3eb6915b7119f3acce19d9846",
+                "structure": "83f565a17d884bab4cfb094232a9573a712ad0ce3adb9bb200b2cd6a032e5e9a",
+                "verified_pair_workspaces": [
+                  "e89f8d8a6230ab6ff0337ed572ef51c326f5750eeacbe5640b00db4ad0a88be5"
+                ]
+              },
+              {
+                "episode": "opportunity197-37",
+                "receipt_sha256": "5a408be65581fd2438c146a8d4f175d78a7959d732efbba03409acf561af8dfd",
+                "structure": "51e5beb6bdb9eb806b52def05484ff57247b9707afd15eb9696868b46370229a",
+                "verified_pair_workspaces": [
+                  "850d0f232b71d0ba37d2c3c7f01482ca24ff9696501ef65225a13e1af6b36c9d"
+                ]
+              },
+              {
+                "episode": "opportunity197-40",
+                "receipt_sha256": "d7fbb09d0476a1932137941f84ac8d9c6d280ee92bb2413eb3efe595b502f588",
+                "structure": "fb421b6de5c82583243e587716b4bc96f718aa146ef5955b24f1c341f415cd09",
+                "verified_pair_workspaces": [
+                  "105299cd68eff63f0ee47f2a72e2706b394fe77310fd98332ea66486a6b7a2cc",
+                  "e1e3bdc73f9a4abc72f56a90afd309bd6da3d74dd3cf4923e5ff1c9d14db159b"
+                ]
+              }
+            ],
+            "demonstrations_sha256": "002c3be5449a68f81a1031e8242e58c63afda9bc5f17e8982ea353cf3ffb5e00",
+            "teacher_id": "teacher198-bfs",
+            "teacher_sha256": "95d37a715cd72d35546909a75dd31a9ca32e3e58ee601a135aeed1765e415987",
+            "checker_id": "checker198-closure",
+            "checker_sha256": "d4a7c9eab907839dc07857bd44bc48c14b06f52d47a9bf285500847552051d36",
+            "requested_teacher_cases": 48,
+            "requested_held_cases": 32,
+            "required_child_bytes": 99232,
+            "learning_authorized": false,
+            "admission_authorized": false,
+            "id": "slearn-4b7c5ad7de47649b3afffe6f59764a0324b96311"
+          },
+          "chosen": [
+            "slearn-4b7c5ad7de47649b3afffe6f59764a0324b96311"
+          ],
+          "assessments": [
+            {
+              "opportunity_id": "sopp-672b1f5e0ed919df0efaa11f79d76291e192fc9b",
+              "context": 23,
+              "compatible_structures": 16,
+              "verified_demonstrations": 16,
+              "class_counts": {
+                "0": 8,
+                "1": 8
+              },
+              "demonstrations": [
+                {
+                  "episode": "opportunity197-2",
+                  "receipt_sha256": "0f88806e9ac16d375f8ec8a0b82ea4aed25944a172bd40992efb9af9c9a63e73",
+                  "structure": "96697e745426329fdbebf87789bd7a11fbdf269a25ffe3869f637998dbc0f9d4",
+                  "payload_sha256": "08ce198576329c6d2d0c50519723647cc452d1161c743e28ac96e968b35b0ebd",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-18",
+                  "receipt_sha256": "f31549fda95034898fe15a49c922b8ddaefc508458c92cbdab3bb3be0fffc004",
+                  "structure": "e7a5877573f48ce1193cbab76c78ac5379903d18b3f5f0864783a5346588419b",
+                  "payload_sha256": "33044b5c07c58735fc19e3f818f3578be95496d2d00e5dd54d1a2fc739a6f2b0",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-13",
+                  "receipt_sha256": "1db2d8b1730efa5617216a5e92b00730f4fafead12995345653d9bc9ef30da34",
+                  "structure": "0116abcf0c332bce80c228f505b0dd79c66594f3b3baa709a19cd9d4ca2dea0b",
+                  "payload_sha256": "3ce2a57997a67fd387865ab4216b10b87803273bb9535241c357d48999ff6a9c",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-14",
+                  "receipt_sha256": "17c6acfc0da0d467fea6455dd29aadd14e37e75becdd50955fefdf978d30eef2",
+                  "structure": "a68915cecf79f61afab485f54572b8233edd7539817c12c115e99f34873b90fc",
+                  "payload_sha256": "3d88e594194279148be65aabd2b015e7b1e34c7ea421a550ad31a6fdf6a1e100",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-1",
+                  "receipt_sha256": "eb7f199218c7c49f20600f562d8f28aa7a3a2c7564f5804b030f135c90f818a1",
+                  "structure": "1cfcc6d54ec17d71771ae39f36783ea1c26bda4a94d042078407e86d3b530847",
+                  "payload_sha256": "3eb496953fbbb1587065f8d6daa64b79b46c5b3877ae0203409c3f24be7c85d8",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-25",
+                  "receipt_sha256": "0d6988e670d299876f4c153bbf816650b431fd108e3ae5536cb94b63cf41c7a1",
+                  "structure": "4620493e91c2202d38bcc98cd37fbfed28396355baf2b189b8e78d36eb4a5a7a",
+                  "payload_sha256": "5de39032ec902466990bc5cfb5825a00383737c5778649868e80a717e65fb6a7",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-8",
+                  "receipt_sha256": "b41282679796bcadb36db01eb615a23e56de5574aede55f8b4acdba82179e28b",
+                  "structure": "6a2640dd92d3863bcb90ad95611d195e54ab8198cef261740bc5cd9678411acf",
+                  "payload_sha256": "5dedd9076abe8d34bc4d02d66b471c0eec4d4c87b40ddc1b8a394d07d98400bf",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-34",
+                  "receipt_sha256": "a91c107465d8f01fc1e94d887024e2939585e58b794c1c4ae65659e9f8a2ab00",
+                  "structure": "efad88ec804de74367d7ce5b31e89a341161bb8c922223ecd7cf0886a5cc20a7",
+                  "payload_sha256": "6c42bc09a989d45cae7b5fff38342b09214f75bb8b2c39a671eea6e002838e90",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-26",
+                  "receipt_sha256": "7a76dbb3ab5da2ae8178b627129eaa4a42dc522a75e29bb1f15bbcfb1973018a",
+                  "structure": "91704a1427e6f22ee1f082cfdcdafeb6adf2c09962c473d68941c6e9cc7525f9",
+                  "payload_sha256": "73e86174c94136a84ac845fa95732ff0471581844b36038d594882e73a433257",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-10",
+                  "receipt_sha256": "71f62083dca34f494d09e0835daf91d60a929def7c0ceb8fded5feec46976767",
+                  "structure": "e9f52651f255fc8adc0204692222721eacfdaea8da6d07d01f320da2ede7aa4e",
+                  "payload_sha256": "7730cf50e1bd23d43a5e6f095f3f77bfc4291d749635db7def4ec723b4a7b40e",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-6",
+                  "receipt_sha256": "f56fba29d1a715b03857d8daa2d2f194495be0f0284b91d928207461d09c913e",
+                  "structure": "b212723770e86f742f7fd0072e9f4bf73d0fe384d938bf5fcf1792a5393b9ca9",
+                  "payload_sha256": "8125b9cb3ba1516f540b6b2e0ce98f2e9a763798bbef934c25ec0fa58700fb6b",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-5",
+                  "receipt_sha256": "28d00e64043e80218edf0ff604ea4e63f6037027a978d692aee7b324f377e5ac",
+                  "structure": "26239bb8d9dfaed4a74077d011257649b114658ca6a158cd2faa5acb1cc5f4ef",
+                  "payload_sha256": "97e402ddf53a749da78a494f18dec9b11afeb79a83ad8bec6e72d35f025ae58f",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-9",
+                  "receipt_sha256": "07163f2eb8a0566ee6a2584541455f7c62a1371595a94e458a78a7885a214909",
+                  "structure": "5de6ac646ac1453a6ccd728a2e88c527b6aeb7f7eb224a5d11d1fc7c995ebda7",
+                  "payload_sha256": "bb9ecf1ed651861dc48034f4874a9dbbe5aee85239007133da341330ae563405",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-31",
+                  "receipt_sha256": "30a8f5259d3f347ed14989d7167d59453d829be3a14ea2b7e7cf66e437e96821",
+                  "structure": "b82cc91687ecc573f37367c1a968c393f470436c06f26d8abf1623a0597294a8",
+                  "payload_sha256": "dd95082ef6bda8195ae38d4adb0e7d51ef602a2b8c195440c479e5156f6d1f7f",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-23",
+                  "receipt_sha256": "c71924f6f3132b302674e218c2b81b10224bf58debbaddb718c470de57de80f3",
+                  "structure": "e466bdb6f30c3cb20d16c43d9dc71c912aadf4787c378f4bab16292ed9fa9a4d",
+                  "payload_sha256": "e2bb00e0920bfcea62ffacaac7157a79625f17e362f9c4cff8a82440382bb426",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-29",
+                  "receipt_sha256": "3078c309309a8511dda3a949cc05e78fef363458841807001b208be1c91d3386",
+                  "structure": "f02571d380f48ad03a9e51bd1d3b5fd462cbde6cdcbfdfaa2752decfb748c971",
+                  "payload_sha256": "e9bf6b85127ae9bd3e4a61cc635c120c390c9b4181011c59ca5aa235fdebb245",
+                  "label": 1
+                }
+              ],
+              "teaching_available": true
+            },
+            {
+              "opportunity_id": "sopp-8aa638d22d26b84575b45357b723cff33391e785",
+              "context": 98,
+              "compatible_structures": 0,
+              "verified_demonstrations": 0,
+              "class_counts": {
+                "0": 0,
+                "1": 0
+              },
+              "demonstrations": [],
+              "teaching_available": false
+            }
+          ]
+        },
+        "paired-redundant-archive-b": {
+          "plan_sha256": "e576de73c2bd8cc0912e3f5e85a754844b35fb85c3763723b1326ee4c4dccd8a",
+          "checkpoint": "899ae62295fe349a31ce6dcc3fe20a1cb8f75a98d56f29446bc8964724b7e892",
+          "opportunity_sha256": "c4c338b8ffa2f72add79666b93e291d8ee0383faef325bc1f21ab4924ba75cbd",
+          "bid": {
+            "kind": "experimental-learning-request",
+            "operator": "binary-active-mean-readout-v1",
+            "opportunity_id": "sopp-90ddbbd6e70ab75ba415d06f9e688d4ad026f9d7",
+            "context": 23,
+            "parent": {
+              "artifact_sha256": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+              "bytes": 99220,
+              "count": 3,
+              "id": "g",
+              "kind": "graph",
+              "material_sha256": "7784d0e8ae90a4e81bca86ddac31498810d5b62a270e15783c4254c8fb14ecff",
+              "root": "graph"
+            },
+            "own_experience": [
+              {
+                "episode": "reactivated192-0",
+                "receipt_sha256": "ea504ca8b9fa5685b5903b37dacd5111506811bd41739c6d1561503953988411",
+                "structure": "462ec8060be9d433134cf3b37480410715cd76d91ae424a585c9b8c3b2bd6603",
+                "verified_pair_workspaces": [
+                  "086ac00dba7e9917ae0b2f647aad6a8edcabd2660e47acceb26cc7fabc26bb60",
+                  "bb6dec328864dc5e5f7c7a1ecdb01b2f852ab9f88f67c5b11bae772f38e0d00d"
+                ]
+              },
+              {
+                "episode": "reactivated192-1",
+                "receipt_sha256": "44cf0bbdd309a226038c6f877eb92a4f8547558d7a0fe3196a1b8ff9ae4ecce6",
+                "structure": "836068184279c8b8c1a732fb510cd952c75876f5b1846d525472a92b495e9f68",
+                "verified_pair_workspaces": [
+                  "1092a4b40ea30dc84ad61f0e386f447f0b284d0956c86f3d63939133aa0632b2",
+                  "1c303b3d726bb05220e056e861143347832a37a0a9e8e47162615e75cb2e00d3"
+                ]
+              },
+              {
+                "episode": "reactivated192-2",
+                "receipt_sha256": "a0bc863eb4b8a06aa9a9d374317c83f25321e38e56fc9bd97c72beacbcb3fe1c",
+                "structure": "67d760139ab23722e7e34b20017111ddde20dc4f8041ac536e4751c154294654",
+                "verified_pair_workspaces": [
+                  "a2bf1a61a804ff416631ed4d922dd6c7decc98ba0877c79b6086cdad2ffbe04b",
+                  "12c1bc69b8b430f60ec4c90e7033849c68af61c1871241a03d1a22d086fadad7"
+                ]
+              },
+              {
+                "episode": "reactivated192-3",
+                "receipt_sha256": "3408190db5d8ca29eb1add6af5f9ff75a6cb09756187f78ac9126488b57cd0be",
+                "structure": "e2d49df16c5e50f8e4708fc8bb51fc2d2c7d2f3364451962656b9c898a904c3a",
+                "verified_pair_workspaces": [
+                  "6736690eeaece7ca4890806d1f1227bdea5dffce9f13165bd2030d2d3704c21d",
+                  "0884409d1f3d5eb3edfc672bcc17578a66d90122d7b425998069217860869c29"
+                ]
+              },
+              {
+                "episode": "reactivated192-4",
+                "receipt_sha256": "f80a48c49c29e5a5bf582bf044149958e82db947d5c6b5b5033e22e81bbe3d4f",
+                "structure": "0aa8e2b2572528f9c2fb24d46f2cdde28c1b266d694a881cc5a3f7ef65868faf",
+                "verified_pair_workspaces": [
+                  "016131b636f7f8fb05d466221d62ea77dc83e3e37468fe63e009c5ddb380082d",
+                  "6f5701081eb5a694b421e69f119f7884472c80a648226d4a5634cdd91d4ebc9d"
+                ]
+              },
+              {
+                "episode": "reactivated192-5",
+                "receipt_sha256": "86b0db24f43e8a4894c010d8a0f321fb0646031bb2353b4d463ecfdb5cc59552",
+                "structure": "c4ae27251ad48870e4522944a1495dd54576ba4a8199dfa1ec719492d1a2dcdd",
+                "verified_pair_workspaces": [
+                  "132f280600badca787bd629fd48c1038883d06779377e4cbd37a78bb5aaa787d",
+                  "9bb6dc951c2e1a8379db65d37ab0a7f4f69f3450ace1581d569399ad6f574d3d"
+                ]
+              },
+              {
+                "episode": "reactivated192-7",
+                "receipt_sha256": "6ee15a61f290f1cadbd21fbc59f2be33adf3ca74c3a58ce9214d46a7429c13b2",
+                "structure": "7bad390b5ff0b2ade722982700e6b4a979e59504bec990e07a95d16191a3062e",
+                "verified_pair_workspaces": [
+                  "9bb72c21494b80a49113024b1a6ca78861cb8fb328c001949ade030145ce8fb7",
+                  "81ba613811af8ce499e21de639384df8054faf288874320298bd876c769975df"
+                ]
+              },
+              {
+                "episode": "reactivated192-10",
+                "receipt_sha256": "5a1c75d413ff299c020fb6642a4d13073611ac68d69d101c3397a02f735ff01d",
+                "structure": "feedd72fb5e0400f5c04d4be6f2342674c5030e05c27829bfa89107158aacff3",
+                "verified_pair_workspaces": [
+                  "d83c0523d2202e23b7ce28fe29876701be91bb777f84400848b319869e203b35"
+                ]
+              },
+              {
+                "episode": "reactivated192-11",
+                "receipt_sha256": "feae13e841871e15ec81b050970801d8e6e745fd91b4640272f5d529f9ed877b",
+                "structure": "7c0a59e1dfab04d78ce6593b091c0cc1dd8d94e09b5ee7dc8197edaba8ac536e",
+                "verified_pair_workspaces": [
+                  "435274265fe0ce5a65cff0d540de6b7dfbd551f5f198cfb3f3909239fcc8cf44"
+                ]
+              },
+              {
+                "episode": "reactivated192-12",
+                "receipt_sha256": "d46800e8d63cd9af7cf7e3b32b3d2532ecc453d7b163362b39341997ec3d638d",
+                "structure": "e369ef7e599ad734ee836d60528cf6baf3a282a4cbe371cb1f91455f15f7be6d",
+                "verified_pair_workspaces": [
+                  "c3fa71abefa306e87398d428984c4f8d07e5dc90f97c026745353af0d96bba27"
+                ]
+              },
+              {
+                "episode": "reactivated192-13",
+                "receipt_sha256": "ef73a89414ebef472e8110746185f723f4dd1700e3cf0bad83f1063f1e418cb6",
+                "structure": "11690ccd252f769074753f9d77578583946bc869abc1737f3752ef9a0f8fd5ae",
+                "verified_pair_workspaces": [
+                  "a78a10bd265c462ebe30834bd63fefcb6eae7b80864963dfb4c7e8c240cca189",
+                  "efbe8bb3cbf63b2326bf7923aad4894d5c549c2398512596413a177a17fd1121"
+                ]
+              },
+              {
+                "episode": "reactivated192-14",
+                "receipt_sha256": "b3b360b748c221a649f3343d9e33361e3498a2940e29f8e8558d1cda4289a0db",
+                "structure": "fd51c983171244eedc0bcb4bd034689926b9546001577f47b132855116bbd7e7",
+                "verified_pair_workspaces": [
+                  "3fd1d9304fce3fcd2592d4e0acc07984e08efce285bc0ae8568984cbfbffba4e",
+                  "908f6731bb3bb753f6feb9039b094ee35ad862d8fc22d732508f2f4f707a9e49"
+                ]
+              },
+              {
+                "episode": "reactivated192-16",
+                "receipt_sha256": "99bf4136c7853ee7f7c81016c72964f4abaa12376cfa30baddd90955d765aa8c",
+                "structure": "bc3ba8ca8cae9062474ab3136c8d924fd7fa73a5836abbf09c3b624079daac18",
+                "verified_pair_workspaces": [
+                  "dead5622dcb870c92c0307bbf45bdd740c0fde713e9b3809bb8a505062978e24"
+                ]
+              },
+              {
+                "episode": "reactivated192-17",
+                "receipt_sha256": "04acfca7b8c76eb3b86436fd4a2fe97eae0d2d144f259939466d76ccf5e734b4",
+                "structure": "2088737fac8c8a5c414c51f6e8dfd108ad5740dcc6d1c310e3f494229a23371d",
+                "verified_pair_workspaces": [
+                  "fc369ebe0f8420044762c979ddc8767760fb98cde59048fba654ca7fa4d51b50"
+                ]
+              },
+              {
+                "episode": "reactivated192-19",
+                "receipt_sha256": "05a0adc84f3519d00dd603d772b46e1b261f1d2940b0c5c8d45eff02e27fa1d7",
+                "structure": "ec79b1d18d558167b8ce0ee1afbcec2cd80bb22ce4c613a174c776e7cb45c350",
+                "verified_pair_workspaces": [
+                  "7710f8cdc235d42f807e4985ca5f1caeed779a6978cc4ae3fd5a5eed5319cef3",
+                  "b207d15767c11b58ed6726edbd1bc38b6e83cb0ea396bef7c204351c7200702b"
+                ]
+              },
+              {
+                "episode": "reactivated192-20",
+                "receipt_sha256": "a7b8ec0f1f43f64c3f1b196661e9fcb6984fcb5b1741a38244a96a88bc82cde7",
+                "structure": "d6be33c06455d5c873200901eea9a4264e25673adf4dee49e166b377fbd3d9d1",
+                "verified_pair_workspaces": [
+                  "d4924501148427f3279c74ed1add4cad2d973eeb7155a55836c67ac3a485be53",
+                  "83a5be4dfd03a22c334abb8e8f9c5548dbd29ff3cae4280cd6df682b7fa19899"
+                ]
+              },
+              {
+                "episode": "reactivated192-22",
+                "receipt_sha256": "39809551cb27bece60f74545949a677941def53c6179dfd49954b15359dbd378",
+                "structure": "3bdba4e54fc19fad9b9937733fb42d3057bf120d69be2f9e13aa2cce362b23b6",
+                "verified_pair_workspaces": [
+                  "af917d4f5217c7ef50e2ea16cce54610312de8691e8e5e93778589f2fd5de325"
+                ]
+              },
+              {
+                "episode": "reactivated192-23",
+                "receipt_sha256": "f173f3d1038f243b0cac28ea89a57ac5e5a3f9857e36b7f3a57d886972757c68",
+                "structure": "3e9d1b60f9a01f716f0dd3e6e3234278099181f224203a214d485e3797c3c8b5",
+                "verified_pair_workspaces": [
+                  "d02d2f11499f836aaf56a7e5d289a82ed2cb511be353970292134f181f924f4d"
+                ]
+              },
+              {
+                "episode": "reactivated192-24",
+                "receipt_sha256": "1d2817950004dd32a40bd2ee00f18515de81219d47167a134322ddd43be34b50",
+                "structure": "4431e0ac76e1d9eaa7c9435e0ee2600e3bc1d04a5c92adff3e49dfd64b77ee23",
+                "verified_pair_workspaces": [
+                  "0e5f26fe0fb6aee1adf7f07b176f88640b6b37b26dc9277369fce308e3a5a20e"
+                ]
+              },
+              {
+                "episode": "reactivated192-25",
+                "receipt_sha256": "e2e7d8ab991dff71f10d836af55f6757a71bd89ebb22b6b60ce023c830b3e0b7",
+                "structure": "9177d0ef2bc394d6409cc99f7cb0f39b42bab24fe258773c819d65d9df7f9ba5",
+                "verified_pair_workspaces": [
+                  "7d14fe86e35ead8e908bfd94a1b0c1dd5dcdf0e2a039485e750f1e4d941c7bfa"
+                ]
+              },
+              {
+                "episode": "reactivated192-26",
+                "receipt_sha256": "ea8d6a120c38037d43b684817cc62a5167e903fbd6170549874d18c52291b9b3",
+                "structure": "e2200157803f4729bf9921f3106a6981360d7315fff3e33078c241e212653bf6",
+                "verified_pair_workspaces": [
+                  "226bfb81ed600afa73b8d821a8e7774acb0ce1587d81855d494d4a48a79f478a"
+                ]
+              },
+              {
+                "episode": "reactivated192-27",
+                "receipt_sha256": "ea14c53fa1c0d2aecf01c8e1117bbf7608bd91c36d7e33ff9b86166010e3ab68",
+                "structure": "87acc4c5fe080b853273403178b18afb47ffb61e48d055c803418d05838691a9",
+                "verified_pair_workspaces": [
+                  "0b77f3145f4c2d866a56c39d28b1cb65d4d54ed2393d8bbc621e36e11065f465"
+                ]
+              },
+              {
+                "episode": "reactivated192-28",
+                "receipt_sha256": "37837f6cc3e0a8689360dd090c1d595f7abee0f747c091bad6304b465fb1cdd0",
+                "structure": "35b9c09a4ecf7e2794592ddc0413378fcacbe10d0be703e6ea8fcfb15d653dd8",
+                "verified_pair_workspaces": [
+                  "29c429afb7a4721c76bbb07f6f99ed000c391c95291cd49dc14e6debfb2a96d1",
+                  "7883287a503b52a10c6acf06271c4a6d538447de33f175cdb3933bed6ac7901d"
+                ]
+              },
+              {
+                "episode": "reactivated192-29",
+                "receipt_sha256": "1eb984e6c05c51395f4ab91596b77789c516b040e814e6b9e0f354fcdf843631",
+                "structure": "2e641ba24c4f49ae312503e6a99376752d563df0044fb36d2e2311d6078c4ee8",
+                "verified_pair_workspaces": [
+                  "6a7dd20852cc430652ef791d386ce71b4d6f2989e1fa3abf41be2b32b6adadb1",
+                  "d284065cb977830c6d86459bd1884e280d1a61f5714e4a7dfdb170f3cd0384ac"
+                ]
+              },
+              {
+                "episode": "reactivated192-30",
+                "receipt_sha256": "457f60dc219509fa8b61289d2dfdb6f8b7762e11613a1a9f12f951971e11b026",
+                "structure": "0c063c28317e13d1438502a03b3ab7dde33aaca05a22f52d8a347cc95b63b129",
+                "verified_pair_workspaces": [
+                  "51895005295d8ad9122c4c39f60fb96875ee675719ed935a19b9432c31d76a1e",
+                  "b7d9675a5fe1f2c06132c26bed9c11b844093b2af290c6c667a9b26374a6a7ce"
+                ]
+              },
+              {
+                "episode": "reactivated192-31",
+                "receipt_sha256": "c7b6d1d8178065367ac9b395cb1f1335fcb55c93799e143a0857986b8c51fc25",
+                "structure": "3ede80f7d4ec9bd2449af8791d8e02544d8f97bc9903ffe080c3104234d1e994",
+                "verified_pair_workspaces": [
+                  "e423a07db6dcf179a01018582c2370e25b40cc5be645142a411c97593cae4f0a"
+                ]
+              },
+              {
+                "episode": "reactivated192-32",
+                "receipt_sha256": "e10ca95348e930b09e796df09aa762fa163ee3583c49925aa7ea444084c4e2e8",
+                "structure": "c0dfea4e597f4db56de0af47ce31b4791ec7b0328c0a46b6e0f77aee8d576b2c",
+                "verified_pair_workspaces": [
+                  "a35c8a0774daa7259f1559d4a91de18daa50dc3045e4cae3716e6c6e70f9b922",
+                  "4f2c22b1ecfe7990fd83af3532628739aa6900be8fbdfac2b48fd5bc35704c3a"
+                ]
+              },
+              {
+                "episode": "reactivated192-33",
+                "receipt_sha256": "7f23d6c2d5d3fb9f74a635492834f976ec6805c37a0069f91e13b0fa138bea4a",
+                "structure": "022b01ec215eedde7bb7dd7171c3374c2eca5cef21cb0952f6c8be94af73203f",
+                "verified_pair_workspaces": [
+                  "f1083d2138bb1ca39ff6faf6447b466579a6ea4058250609fed3a8536523e7a3"
+                ]
+              },
+              {
+                "episode": "reactivated192-35",
+                "receipt_sha256": "22ecba64b55e676b3e0f8551c6e5a10c3c31bfca0182ac34172844a9b9202be1",
+                "structure": "d941872b5171bbac94c5ff36c17862d8acacab6f995308856cd606729c97f734",
+                "verified_pair_workspaces": [
+                  "669274bac2ef0d79e7abc911fbd8ce33e0dcd82202c9d290d8c68bf3d4a72a07"
+                ]
+              },
+              {
+                "episode": "reactivated192-37",
+                "receipt_sha256": "cadb1f9308e2e19b40b378820e209a314b083a935eb2e2fc80fe9ef597724145",
+                "structure": "252f1bf8bf070f2b5795c875d052115b16f3da980175034f389fda8729afdd2c",
+                "verified_pair_workspaces": [
+                  "b08d11a8343c045a4a75d8c932bc252c17bc1199608e718ce0b5d395cc55d6d5"
+                ]
+              },
+              {
+                "episode": "reactivated192-38",
+                "receipt_sha256": "00cbf8630af4289b2a620ce30daa9240743f2035148c7a55dfc9774b1ae6cf0d",
+                "structure": "4cba9e7ffd4816f2e3a4f13f6f4e62535198cb2bb6e2604974c68d8c25da73be",
+                "verified_pair_workspaces": [
+                  "e2c70ff943d0ed0985f47710a8e1718a2e96a1ab56b5393bbc4fec922df09332"
+                ]
+              },
+              {
+                "episode": "reactivated192-39",
+                "receipt_sha256": "4374472b78fefa5be5357d3d3f8e8d3a8baaf6e8e30309df9b07d3f9928aa313",
+                "structure": "c15b61c8cfcf6afb67bb44d16b83882b5963aa81807a2d4c284d61bdbee89aab",
+                "verified_pair_workspaces": [
+                  "7f511d694044d211418c130847ff8d71808f35d7ed82a5971fd9cd1569029d97",
+                  "4b84d69c2602dba69545322000fdca4031976f28870e3085437beca46c49eb60"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-1",
+                "receipt_sha256": "23552db84eed1528741853f94de2bbfe513523fdd64c6fb8d2190a1ae3d11388",
+                "structure": "e4b8445d978475726a8ebbeecbae6d8662a5857b135a19f916fe5a1d22438088",
+                "verified_pair_workspaces": [
+                  "abae8573512181aac53be6bc59c2d6db9159dcdd7dab187310f33e792579e7e5",
+                  "570ac1c5afc7760e09cfdaa16a6400a6ee6c0b6ad7cc1d12f76ceb25ddeaf633"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-2",
+                "receipt_sha256": "0a7e5e00e5a99cb965ad2796da8f39c4e4127a1d0019828b6df1ec6dde92c00f",
+                "structure": "e0478b4c5460b9d90a53fc079cfe9555d8a74793f779d4bc5f157a51ae33b4b1",
+                "verified_pair_workspaces": [
+                  "33abc2f3bb7d7c876b7fd55058faa8683cd70f18ed12502840a058c4108835a1"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-3",
+                "receipt_sha256": "53d76b5c948ece938d9ed4bad090b23ff62a7e85848dfbce7ece197fa5eecb72",
+                "structure": "c58132b0e4d183d2acd49c730397593e6b3cc9c9854a1492ce9439d4607b2666",
+                "verified_pair_workspaces": [
+                  "d5c542574f055513845b67748f8b65ed6d4ac5a7f7208b599d6119d8c2c00af7",
+                  "cb834c73b224e64e2e7b0dfedc6449c939098360c43e8e9bc5310aaf4ef355c8"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-4",
+                "receipt_sha256": "c1016cd72b02de79ec0fbed897093339e8c4719ed8b11e7dc740218f592d44ee",
+                "structure": "97f9347c91df87ccc3621d71784ce6dc0d0d0060dd4790af7ee1201a4b8b6fbb",
+                "verified_pair_workspaces": [
+                  "1dbedc032d9ddb0bce0a103313ccbfde88072f9a2607b5fc1cacff0ec5d04d36",
+                  "d8fc078e39392b1b62ff5fa4e05b26e00a6e9668f42682e36496ad3c9809e1e2"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-5",
+                "receipt_sha256": "0f0b0709ee0c156fc8bf021fe877c0186443cc3610f173410001e374f1d7517d",
+                "structure": "82e6be2677feba32714f1cb00dff9c9de138d65f75984523b0bbccb1c9791819",
+                "verified_pair_workspaces": [
+                  "f0c8b326623d20d2743088fcd373dc1035451f020def85df30b39f965c9cd2d5",
+                  "93edbe20f84fc617648c0945bbcec9abc65a81f90c33f675d828832a9de5c3e1"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-6",
+                "receipt_sha256": "93d04043c3a5b8ac32de60b9dc31787bf7b191317a64ceb1e709bc512dc7de82",
+                "structure": "5ac2a379a2a88938b2a66c0b9c8e2b2d1fcd4aa4813756f47411e10ac598d83a",
+                "verified_pair_workspaces": [
+                  "9b7794883c00763fa6a1185c9255272feceffc8971f4e8e84fde5e96463339a1",
+                  "e220a26214798ce724343be70067f8c41aa3b5ca0268e50f9d3a60b515a01945"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-7",
+                "receipt_sha256": "12d8fa61aba593220a7fb75f9965168e1910d94f1a1a51141e8237822431eea5",
+                "structure": "81e82c3a313864652ff4d665d0c3b01fcad62fd81d35247203cc48b6727bfceb",
+                "verified_pair_workspaces": [
+                  "5978ccb400dc7cae818352d51f7aa90e4e2d9b539e11e75f66394e4742f312db",
+                  "c022a56a86e0be6efb191e3f34755372c4ff16ed1999d22a3a32b0f45049fcb3"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-9",
+                "receipt_sha256": "e6adf74f8a6334cd685acfc80a6a4b925f487cd33c501ca6a4a04c7a36ea0b91",
+                "structure": "3d49fe4c4fc08283ccb047bfc23cc047678e579bfbb69b949ba98b54d3cf5527",
+                "verified_pair_workspaces": [
+                  "eb944358588445da7009dbc8fe23ae55fd2023c52871df96fa513f4f1c9dc5c7"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-10",
+                "receipt_sha256": "3b0c856b095f5248168c79b8936624cfa47085fde59eacc2157f4e3e8059e69a",
+                "structure": "936e523eabd14d5eb504498bd228f8559b69cd6d423a28c52d2ef6e94eb5d084",
+                "verified_pair_workspaces": [
+                  "b3f63a61ae69a93a3bb3c3f0e90acbb97de53da958e87ebea8fb1d425a5c3911",
+                  "cd5d01cafa3d2141cdff78d881cdc5d65016ba7e202882937f46e7f113b56daf"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-11",
+                "receipt_sha256": "ad91f5f355fffbcc9d6a8b087ce083109f234c3b01a8759938bd064f3b94dc61",
+                "structure": "231050e85115bdd5865c8959172031016fcd3cbcf70af7c4e55f19ea841803ca",
+                "verified_pair_workspaces": [
+                  "27b746a81f84e01112521e90c7484e74a75c531a65eae01838af57ece0206f41"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-12",
+                "receipt_sha256": "c24a3d8c542c7fdcbfa279da8b5669f25af0ea8b9e007df7397a0f0799c81789",
+                "structure": "e9abfe14c40d880e59f487a34cd750559145262d6aaacc335f55dcce6d4d98c2",
+                "verified_pair_workspaces": [
+                  "ed55d22a918f5ae6ccd109efc16038c64198a2dc17e1a01f6b7f6a586e06ae0e",
+                  "96c58be1ec3c802784b92645464f791120fd513ef41584e53b3a303ca4e67c4f"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-14",
+                "receipt_sha256": "afecf24859e7f9ecd97c4a6ab17cf5b88014cc3123dd66ac09a7f999b959fafb",
+                "structure": "fb87cd828218e537746d9ee73130720788d70c5a18f75bb75f9ae0b87970388c",
+                "verified_pair_workspaces": [
+                  "c7db560d822421101064b2e19aeb9502f03864f46687cdef18646c8f0780c8f5"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-15",
+                "receipt_sha256": "2bbf959d89de04c1d7b4e14752dd1e9c4142499eec77bac54981f122d3908d07",
+                "structure": "7659c90f215794b11269ac7f13c9dc89c574b6608ae6de1fa8902d96346b72c1",
+                "verified_pair_workspaces": [
+                  "c1d4a1217a5e911f4d38ac0da2438c801bdb84cbe090b8d465c14e259b237fd1"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-16",
+                "receipt_sha256": "be5ffb30ddc4f38c5c983d839696533a8277461c4ce34f237dbc504cef3ba43f",
+                "structure": "1b266579c4c0a1701f5dc3ecd1bfdad614cd941abfcb46b98e1e11b981913f9c",
+                "verified_pair_workspaces": [
+                  "637c1123f937f99e239a3be997129c034c746d053bc431a83eae5ba17eedb8bd"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-17",
+                "receipt_sha256": "7e37f3f609031c53448b813d9dd6530c4b02b933ad36202e5a0d10aa75277355",
+                "structure": "1e1b933e9d98ad4df09b60c084e9256f6c1c015cdae8048c68227439ba47c55b",
+                "verified_pair_workspaces": [
+                  "56edecb7cc586b6e6ed6a6d45eea5c5e671c108ec9d42c965f5be731d4e50335"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-18",
+                "receipt_sha256": "400ec507ea68c1d3604ee4b1e6c25789ce19cf7fed78c979a22ae7559fb53220",
+                "structure": "f3334befdf9016d6b720bd0bbfbb0aa55386f86500c2f516e4da0c9ea7df4886",
+                "verified_pair_workspaces": [
+                  "0709625d2acf65f7b8df0612008d4bc7472e3cb5cc7d0395a1dbf9bb3e11a4db"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-20",
+                "receipt_sha256": "8c7e0591e7fe125896240b490ec3e5ddc57018f65f757757e659766695e5caaa",
+                "structure": "4f9181fc12287b4f7b3e8e9172b4e0bfbd80af400728f0dd017d3a23972ae1ec",
+                "verified_pair_workspaces": [
+                  "6a9833b724313ca17e0404f886b124793f2582e6a2114f4baade41ed094edddc",
+                  "0f5008fa518bc9594bfc766b6f58ac5df019caf984751f728a6eafa846b46d3c"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-22",
+                "receipt_sha256": "e9f34243f762338491becfcfe38d14dca9769a220e2f6b0f94887f95c230b53a",
+                "structure": "9b4f0eb10550de6ee4bd8a18102d4f1c1a643a0aa9f6103fecad577dd2a3a057",
+                "verified_pair_workspaces": [
+                  "f991ba4962db13d10514b0bec268106cc304a8a1cfe1607613b1f1e628b14a81",
+                  "b259ed6d37dcf210af0001a19092706850358be9054c41b2c1bd0a5d19f57b57"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-24",
+                "receipt_sha256": "2b4fe78105605efc9924b6137843bd48b7ff3e9abdd4c94cf3325c67470107bc",
+                "structure": "2747ad694f89dd19023262ae4181c62930899c1ccb538b87852c15909904247a",
+                "verified_pair_workspaces": [
+                  "f8ab4487a7b1ee3176355878a49ad0ec24227859cada079f46cc33c3edaaeaed"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-26",
+                "receipt_sha256": "e70b03fb58ecefa19a2f1fda0b8b28ba4893b96003b32ef490ad559e51f58d46",
+                "structure": "327a17468cbc0eb40184837e40bf642b7141795840cf0893376d6fb564114eec",
+                "verified_pair_workspaces": [
+                  "3e3146c1463220fc6309aeb1083f5660adc568eea89aacb291200289be1522fc"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-27",
+                "receipt_sha256": "92a53d3c97d38a3b93f756a5ce393f5736257ec34805a1950b6a2cfe16235743",
+                "structure": "81d3c9cc09a714633eb03caca666658300028cbc474e9a872d157a90e277a3ec",
+                "verified_pair_workspaces": [
+                  "e550f830917cc84c01d6cb2fcf427a09f93d81fee3a3776518e494ae67d1abea",
+                  "8a0e3518e246f7a2c46ebdf4e06ff2b600bea7a2edd3a02a03b5d813c2f2c03f"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-28",
+                "receipt_sha256": "fa49869bb7d6bdaaeb903b6c4887fc497d64decc8de9238d68d36f748d114fd5",
+                "structure": "adc8c3914e1482bf75ac73c30cba45bc6bf8a316a2cd44dfa000e59a77747d5e",
+                "verified_pair_workspaces": [
+                  "5ef64ab7d849b6e7d6b39a7267cf6473f43805cd1d9728015d19ce3ae265e86f",
+                  "4601ef11fca78dd448a6fca9f0fd05e393c3af10e9b1024f1c678c0a3cfeca87"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-29",
+                "receipt_sha256": "15dd96fd0fbc17b70b8f7b8a06d3dd1704f153fb5188d24c21041345cce1dbbc",
+                "structure": "43166e8dbbb53a67640fe1ff449d888c5cfe45166087e1590b9558b9e3e5561e",
+                "verified_pair_workspaces": [
+                  "fd32ff41aaf48815bbec980517c677d072860cdfbc66cf3eee0ce40994a81abc"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-31",
+                "receipt_sha256": "b6b13985620079c881400c4ab110f693266ce1fe0f57a61ae6cc1e7b10cceb19",
+                "structure": "14d49be70cbd26d0e799711d7516c6f8fa2a128e93597d507dbe44627ca14d3b",
+                "verified_pair_workspaces": [
+                  "d8ee10bd9fa60a7852a5bb24009d0fe25a4d63bad9a4c35040e91cc8967a646f"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-32",
+                "receipt_sha256": "fd76fcbe2dda85c5fb11732f6409917cba286c13c86d019633de30e83f3a0132",
+                "structure": "9fa7a3f28b0fc7a7edeaf7e297e881656e942f3b7e62f701008c25d5d08fe00f",
+                "verified_pair_workspaces": [
+                  "5fceb32ea993b61ecd5629697401fffe36f2f0ccf0b9358dc80220c9a5b750b4"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-33",
+                "receipt_sha256": "7b357e10fc88c098a3a45fcc451c7c15069854aa00282cae025142fad7ed0b6d",
+                "structure": "9f48cdba8e0bc45a5c9ddccdc6d01e0e3f2505f985dc78a6511d79346291cb6c",
+                "verified_pair_workspaces": [
+                  "8e11c63b96a2312f31ce232d54829b00ae75b504ce8ae92ca36b4dc265d82ab1"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-34",
+                "receipt_sha256": "725a4d57d58ad07dc56a42b457efbaa28a1f30a6f880f5293217b4f3aa85191b",
+                "structure": "f45432106affc1571683621ccb204397f54c6b9eede0ce7557c7dbdeb683edd9",
+                "verified_pair_workspaces": [
+                  "c9f07ba183837b3acebad25e9093489e56387865bf3b65ea02c51f85f5570a4e",
+                  "7dfd340807fc2f1715b5edb3ded98f8ac0a86bd3c883f9e6eb9c6e2096546ef1"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-35",
+                "receipt_sha256": "52f8fe4d97ea2217f7cb34b53a6e24b11656a72a043ccea5bf3f1422bc0b67e3",
+                "structure": "f6f8c37e69bda031fc38c313ca9170bf3df62ba91753244abb5346fb17f3ba7a",
+                "verified_pair_workspaces": [
+                  "9d7d1c76bf266036488051d4ae024cfdf39eec61805a2d4d859a8f636fa847e0"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-36",
+                "receipt_sha256": "028dbe52668f4d0488c363b19584ac1afc9d9256b87fba7fbdc2afd6342b43cb",
+                "structure": "8970346371fbf909ce876d4291af145a07d703b208c99665fd012463642b99c9",
+                "verified_pair_workspaces": [
+                  "d771b03c20321555ee6e4d40a717700d5a0478c848bc3d3a946bb23e4bab1706"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-37",
+                "receipt_sha256": "aae70f3318f2210488d69face5b8a1b347ba1495bbbec1f7f082a23a25a15cf0",
+                "structure": "62199aaf0a94354a03cb42e2789445164f187ba8441ebd61fb5ac7cb7f03f360",
+                "verified_pair_workspaces": [
+                  "7bcb8f02fc489735508b9f0ad4f0d5d78b44c150c311e90c2e78ceebfe45af8b",
+                  "cc57842f0a72a1c5a4adcbfe7af453a9f51ff7aff5e61c799d744a18811fd465"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-38",
+                "receipt_sha256": "c6c019448ff9754b6d2455cc730167736a5689a1bbe90ce76d7198374f17f805",
+                "structure": "4193c4808d3e798c730518b4208e297f9731be6638294924631698bebcc16110",
+                "verified_pair_workspaces": [
+                  "ebeb59d0e2bd68541b63e56bc01331cd4f31525a0b4317f9e83bef7384ded740",
+                  "41565ecdf91c8903191ee0becbb0f87447f57f05cb9a43afd1254763729f7f7f"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-39",
+                "receipt_sha256": "c3289e711dbcf57ac36938d5ac94211a69ae22a147aceee6b384f933f95ae74c",
+                "structure": "9be58f3cc307d85650c23bcaa6e157956081e3747e2796d50b59630c645b7dd3",
+                "verified_pair_workspaces": [
+                  "7ea2a3e55f6a7f204f4aa878ef6df0375ddf43984d41396af3d639c52d78b7e9",
+                  "2eb109a48ed728d288ce11369afb18dd418d8cacd463d25da3047fe33b91293a"
+                ]
+              },
+              {
+                "episode": "opportunity197-0",
+                "receipt_sha256": "77ed1dcf189f622047b46c22bde64eaa71fc1da4eca0fc875f1692d2c33387ba",
+                "structure": "b4760437705f0e0c0ae5a888045b4882a6d915fb2d9105ef0d746904aa7e6523",
+                "verified_pair_workspaces": [
+                  "2e35131bf0eca16a08b7a06261f61ddf0c26fa92738dd25bfb2e3439b6796b14",
+                  "16e3f45771ab9605652696ccc1b93be3093a68c93a0cdd8b9c567dec49b618f2"
+                ]
+              },
+              {
+                "episode": "opportunity197-3",
+                "receipt_sha256": "8e635cb931b6cfab42500b9985fac2f6a22da2afb51f3cf710f1e5dc73d951e4",
+                "structure": "7d7c37fbdd3e6bb758297937e26795f4e4fed9c490071007e7c0f2ba7b7e8ebb",
+                "verified_pair_workspaces": [
+                  "d1e3547dadf78bbf25def13aab05adbc6900baeb8463b5d4b67f116a7e6222a2"
+                ]
+              },
+              {
+                "episode": "opportunity197-4",
+                "receipt_sha256": "55dc5867140ab701f53ca24cfc20122aef676d831e4f415f7a8f598943bbdc8d",
+                "structure": "13257ff141fe90ac740c93218d538a97b44ee857803abaa4797b083e2f4731ff",
+                "verified_pair_workspaces": [
+                  "d7e4f214f894e81b6a68f765bdcd22537e881e76c103c309e0de231242bb5641"
+                ]
+              },
+              {
+                "episode": "opportunity197-7",
+                "receipt_sha256": "c190205d7587fbd1968650c34fce6636f94a5ab0a02a0a1c635b8b81fb1e8162",
+                "structure": "e4c76a6115eb68e4765c2eb5bd991e8be73c046964625939e5e0f0528629f9d8",
+                "verified_pair_workspaces": [
+                  "0e43c38e269c6ba2d75567b3ca3ebc1a83838a2e595ea3e09f39f8cc8d6d37e6"
+                ]
+              },
+              {
+                "episode": "opportunity197-12",
+                "receipt_sha256": "f73923742d81bc359f32b816669ce5444f745e9613ef05af95f52228d2ba6473",
+                "structure": "92bdb23df48890264775c0a7c14903e5e07469b87914bd4d96b9b51051f750e4",
+                "verified_pair_workspaces": [
+                  "5f26fad74ee61cb6d249f0a6e006f9aef5b2a66aa95b4726d9c137a3ff8a8b2d"
+                ]
+              },
+              {
+                "episode": "opportunity197-17",
+                "receipt_sha256": "6c64822aca02eaeff30c5984b7de84b797bc77359551fc80d70290343a4f1b33",
+                "structure": "81430d6bf102705a93e50e503b649079e08b12f46cd2d2ee7a622cef8ee7cbcc",
+                "verified_pair_workspaces": [
+                  "2f61b0f2d8336115c1b43c230f6338238e37893958b9453b7f3664239904ed79",
+                  "82cbd7771916fb0dc120a57e87c0a8918ff77b304ddb74ee30284d1f3fa46077"
+                ]
+              },
+              {
+                "episode": "opportunity197-19",
+                "receipt_sha256": "ccfe45ee7e52bdd6159df117ef2b53956e2e28a10a73abd7a12fb215c56ee793",
+                "structure": "35555da259cfcb5aff7904976e100afd0427f6091cc206103eb7697fb761f397",
+                "verified_pair_workspaces": [
+                  "14cf103e741b3a2ab23657fffbdb452bbf1a17c1edca268b4ec2feb4256cb118",
+                  "cae49fd1be6e17fd5989bd82d816b1978097c224d607153f9b51acb960623beb"
+                ]
+              },
+              {
+                "episode": "opportunity197-20",
+                "receipt_sha256": "c0a8027ee72f54f243395247e8acf6f4edb748c5361467f133ee24e9ae8cefb9",
+                "structure": "abee0384afe4ea2312941b41a0d6bfb64ec759fe6816bd9530a529f44fdf0b23",
+                "verified_pair_workspaces": [
+                  "e6722d1aab7695b8a5cdab59e2de8e28c86c2a5b4e76277b70734afab9ffc2c3",
+                  "7790fe323e88d67ad46a17dce123681e60e19481587a1cbb02818138a2d9e917"
+                ]
+              },
+              {
+                "episode": "opportunity197-21",
+                "receipt_sha256": "51890bf18be0825f32794cb1844159037e1a0670dc12bbf4a9ae69b89d7367a6",
+                "structure": "529d54da3fd75c0baf0cd1175b4b8beebbfc6c154ba45deb0f82f5bfcef9234f",
+                "verified_pair_workspaces": [
+                  "b3ebb40074538343c045bc1719004af57c43807b889eec049c81288faeef5572",
+                  "b9d6e08d895734d7c6e5a0fcd5712c90870b1ee77509cc273d1e5f7a3d3f90f4"
+                ]
+              },
+              {
+                "episode": "opportunity197-28",
+                "receipt_sha256": "cec951f3fc5836ab47718d3ad8dae5ceb6b48ffb650701339616d94aed3a87d7",
+                "structure": "ace8354e29c9da2c55418d693b480831d002fe35a6802aef7ce64e01965050b2",
+                "verified_pair_workspaces": [
+                  "a86a376be05b13eaa033e731f6adf2fdd76d3622c5dd6b3421d10fc75853acaa"
+                ]
+              },
+              {
+                "episode": "opportunity197-32",
+                "receipt_sha256": "c16d34e695dbef3b64ad506c14df754bdbca3da4ad176e342cc523333066b71d",
+                "structure": "2932f1eed3f948fbaea66820513875af2ee9657f7903c45cf9ff30193a2f72b9",
+                "verified_pair_workspaces": [
+                  "dedee5735f34779325bdac889a6f9d38e830098f1e440376cfa081f3f7981df4",
+                  "fdcf7282a8a580e58f19ae83fd05a600f7753ea4202e05861fa74bfc98f3423c"
+                ]
+              },
+              {
+                "episode": "opportunity197-33",
+                "receipt_sha256": "6b5ce5376d48677d84813b64e2d5f7f14b741f0b38de351e12cadeaee5455f3d",
+                "structure": "9eb6d9bd27dfa7272a84c217ee1459b95db0b541b2b600c8c07d3d9a383a46ce",
+                "verified_pair_workspaces": [
+                  "6c72f58df4ef75fd56dbc9a04699ef0b82639c6ce5c3c97182da09f4a94619f9"
+                ]
+              },
+              {
+                "episode": "opportunity197-35",
+                "receipt_sha256": "0aaf72176394a1855e9927cff85c422df8981ccd731f8ffab8dcba7ffad4185b",
+                "structure": "40b5fbee18c2b421df3ee1c7bc447286581e04d3fe520a25a8632ec3f570910f",
+                "verified_pair_workspaces": [
+                  "e4835b6aa911045d67bf22aec00258298216edcc777f85d2694c9e07cf430ba7",
+                  "fa8efb8e144eece364bfa824a8fd3958c51040f78bb4a10b2480168566e264f2"
+                ]
+              },
+              {
+                "episode": "opportunity197-36",
+                "receipt_sha256": "237a04b56d23b5118664951f04ab81ca61fbf0b38ef1d8f4f104128bacf1f835",
+                "structure": "83f565a17d884bab4cfb094232a9573a712ad0ce3adb9bb200b2cd6a032e5e9a",
+                "verified_pair_workspaces": [
+                  "799dee80156cd601dd9b50c1df0c3b932ecfdbbba7586218860b7cb10256d90e"
+                ]
+              },
+              {
+                "episode": "opportunity197-37",
+                "receipt_sha256": "715413f5a37bf29c6ffdda34129b9bc1700bc682175981205e5ba82118300b37",
+                "structure": "51e5beb6bdb9eb806b52def05484ff57247b9707afd15eb9696868b46370229a",
+                "verified_pair_workspaces": [
+                  "dfbd6d909652cdec8bc95e5ca8ab2b20cda765a9427c584c783e96187e2f241e"
+                ]
+              },
+              {
+                "episode": "opportunity197-40",
+                "receipt_sha256": "18502843fbae4288d52e431480d42e02894fbb6da710fb1092d250d1da37a32f",
+                "structure": "fb421b6de5c82583243e587716b4bc96f718aa146ef5955b24f1c341f415cd09",
+                "verified_pair_workspaces": [
+                  "e917878d4bf6c529281216f86521f19c37551fe3aef9abe8d0d909a309530513",
+                  "9fc45f9f833e76ec4d9c1b57c8cb049344e40513e94a9b953a1f0204ca5bc70f"
+                ]
+              }
+            ],
+            "demonstrations_sha256": "2737eb3b25691b5464467897a47154d7c56aecbb3c16621ccced9dce7e5ff1c6",
+            "teacher_id": "teacher198-bfs",
+            "teacher_sha256": "95d37a715cd72d35546909a75dd31a9ca32e3e58ee601a135aeed1765e415987",
+            "checker_id": "checker198-closure",
+            "checker_sha256": "d4a7c9eab907839dc07857bd44bc48c14b06f52d47a9bf285500847552051d36",
+            "requested_teacher_cases": 48,
+            "requested_held_cases": 32,
+            "required_child_bytes": 99232,
+            "learning_authorized": false,
+            "admission_authorized": false,
+            "id": "slearn-9c53f65d29e98645a9bfe165e4ecb6406fb45008"
+          },
+          "chosen": [
+            "slearn-9c53f65d29e98645a9bfe165e4ecb6406fb45008"
+          ],
+          "assessments": [
+            {
+              "opportunity_id": "sopp-90ddbbd6e70ab75ba415d06f9e688d4ad026f9d7",
+              "context": 23,
+              "compatible_structures": 16,
+              "verified_demonstrations": 16,
+              "class_counts": {
+                "0": 8,
+                "1": 8
+              },
+              "demonstrations": [
+                {
+                  "episode": "opportunity197-2",
+                  "receipt_sha256": "a834c951e078d1ef2a044b32724c9206972a0f8c1334bcf7c7446729ada985c9",
+                  "structure": "96697e745426329fdbebf87789bd7a11fbdf269a25ffe3869f637998dbc0f9d4",
+                  "payload_sha256": "08ce198576329c6d2d0c50519723647cc452d1161c743e28ac96e968b35b0ebd",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-18",
+                  "receipt_sha256": "78ed54a3d20ae2228ef8aeab90357df1070337f880ce29f246858ee60dcc4715",
+                  "structure": "e7a5877573f48ce1193cbab76c78ac5379903d18b3f5f0864783a5346588419b",
+                  "payload_sha256": "33044b5c07c58735fc19e3f818f3578be95496d2d00e5dd54d1a2fc739a6f2b0",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-13",
+                  "receipt_sha256": "5a505dc7408af9eb4e52663117ffe6f282721b3fed2ddfd35044e886dba24752",
+                  "structure": "0116abcf0c332bce80c228f505b0dd79c66594f3b3baa709a19cd9d4ca2dea0b",
+                  "payload_sha256": "3ce2a57997a67fd387865ab4216b10b87803273bb9535241c357d48999ff6a9c",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-14",
+                  "receipt_sha256": "1951a3af1f63c077389885d2ecd064005cfac930a7ea73c75f1e2d389e0c25ab",
+                  "structure": "a68915cecf79f61afab485f54572b8233edd7539817c12c115e99f34873b90fc",
+                  "payload_sha256": "3d88e594194279148be65aabd2b015e7b1e34c7ea421a550ad31a6fdf6a1e100",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-1",
+                  "receipt_sha256": "ec096584e7b84e444e5e0fd40d9d8d01b371460374bb19cc105e575939cc8e36",
+                  "structure": "1cfcc6d54ec17d71771ae39f36783ea1c26bda4a94d042078407e86d3b530847",
+                  "payload_sha256": "3eb496953fbbb1587065f8d6daa64b79b46c5b3877ae0203409c3f24be7c85d8",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-25",
+                  "receipt_sha256": "b24976f560da8820e2050023aa76d17d394bf4ed45737b53d88a57fcc66353d1",
+                  "structure": "4620493e91c2202d38bcc98cd37fbfed28396355baf2b189b8e78d36eb4a5a7a",
+                  "payload_sha256": "5de39032ec902466990bc5cfb5825a00383737c5778649868e80a717e65fb6a7",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-8",
+                  "receipt_sha256": "4de79c6805de980d74687123a96bf27547777eeabb2df0f5f8c1e263bb2bf142",
+                  "structure": "6a2640dd92d3863bcb90ad95611d195e54ab8198cef261740bc5cd9678411acf",
+                  "payload_sha256": "5dedd9076abe8d34bc4d02d66b471c0eec4d4c87b40ddc1b8a394d07d98400bf",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-34",
+                  "receipt_sha256": "8fe413fa6615b3f6482df27e252052ca2dfbab49d33a09adadc9161b8ef8164a",
+                  "structure": "efad88ec804de74367d7ce5b31e89a341161bb8c922223ecd7cf0886a5cc20a7",
+                  "payload_sha256": "6c42bc09a989d45cae7b5fff38342b09214f75bb8b2c39a671eea6e002838e90",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-26",
+                  "receipt_sha256": "38205646d394b5a3bbdc5d86a13051b5c00af8f09d5c2d8855e82b5fe956ceeb",
+                  "structure": "91704a1427e6f22ee1f082cfdcdafeb6adf2c09962c473d68941c6e9cc7525f9",
+                  "payload_sha256": "73e86174c94136a84ac845fa95732ff0471581844b36038d594882e73a433257",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-10",
+                  "receipt_sha256": "128816ced1344ad5c185bd6bf81fed0d785528d37293b229919e0469582da37b",
+                  "structure": "e9f52651f255fc8adc0204692222721eacfdaea8da6d07d01f320da2ede7aa4e",
+                  "payload_sha256": "7730cf50e1bd23d43a5e6f095f3f77bfc4291d749635db7def4ec723b4a7b40e",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-6",
+                  "receipt_sha256": "9dba86b13b546e7d36a2be0aa55a1a17208a5115495072877a9c1ebeb510853b",
+                  "structure": "b212723770e86f742f7fd0072e9f4bf73d0fe384d938bf5fcf1792a5393b9ca9",
+                  "payload_sha256": "8125b9cb3ba1516f540b6b2e0ce98f2e9a763798bbef934c25ec0fa58700fb6b",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-5",
+                  "receipt_sha256": "f8f5ccb436041ad855395e2a5fb38cc369a76005a4d77b1d995b10095379ef81",
+                  "structure": "26239bb8d9dfaed4a74077d011257649b114658ca6a158cd2faa5acb1cc5f4ef",
+                  "payload_sha256": "97e402ddf53a749da78a494f18dec9b11afeb79a83ad8bec6e72d35f025ae58f",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-9",
+                  "receipt_sha256": "61b2d8cd7aaf93773f14b855bcee4313c752da31db9c20733a669ecddaa032ee",
+                  "structure": "5de6ac646ac1453a6ccd728a2e88c527b6aeb7f7eb224a5d11d1fc7c995ebda7",
+                  "payload_sha256": "bb9ecf1ed651861dc48034f4874a9dbbe5aee85239007133da341330ae563405",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-31",
+                  "receipt_sha256": "6b90dfb952b2188d13434bb5374f9629398c2aec9be12bd1c59348ab2d43c3de",
+                  "structure": "b82cc91687ecc573f37367c1a968c393f470436c06f26d8abf1623a0597294a8",
+                  "payload_sha256": "dd95082ef6bda8195ae38d4adb0e7d51ef602a2b8c195440c479e5156f6d1f7f",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-23",
+                  "receipt_sha256": "1ddd15ed1f982ba18007d1cb7197e4b62a5c5a6e2c8a33bb7d0e1899c4d71fcb",
+                  "structure": "e466bdb6f30c3cb20d16c43d9dc71c912aadf4787c378f4bab16292ed9fa9a4d",
+                  "payload_sha256": "e2bb00e0920bfcea62ffacaac7157a79625f17e362f9c4cff8a82440382bb426",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-29",
+                  "receipt_sha256": "2931f498fce7c1fbfff489b39e9a2ef5f317a86c6bc916fa63ed4b7a0f179133",
+                  "structure": "f02571d380f48ad03a9e51bd1d3b5fd462cbde6cdcbfdfaa2752decfb748c971",
+                  "payload_sha256": "e9bf6b85127ae9bd3e4a61cc635c120c390c9b4181011c59ca5aa235fdebb245",
+                  "label": 1
+                }
+              ],
+              "teaching_available": true
+            },
+            {
+              "opportunity_id": "sopp-d6b31b98965ceaa041f8bf796142290009317430",
+              "context": 98,
+              "compatible_structures": 0,
+              "verified_demonstrations": 0,
+              "class_counts": {
+                "0": 0,
+                "1": 0
+              },
+              "demonstrations": [],
+              "teaching_available": false
+            }
+          ]
+        },
+        "swapped-redundant-archive-a": {
+          "plan_sha256": "29c398e643dd5499b16d3c458ebba089f38fc6c83d1ffd2206d52848e09284d2",
+          "checkpoint": "7b620660def4954c1da91e1922bdacbed14360c65bb194a0a62042fdfc9f3773",
+          "opportunity_sha256": "cc07c320251dfc5fc9e711fa7e621d8fd4d470aaf58ce66deacef9e51575ef71",
+          "bid": {
+            "kind": "experimental-learning-request",
+            "operator": "binary-active-mean-readout-v1",
+            "opportunity_id": "sopp-1594d7a383fe6fca8427e95ad4b0b99ea5d7609c",
+            "context": 23,
+            "parent": {
+              "artifact_sha256": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+              "bytes": 99220,
+              "count": 3,
+              "id": "g",
+              "kind": "graph",
+              "material_sha256": "7784d0e8ae90a4e81bca86ddac31498810d5b62a270e15783c4254c8fb14ecff",
+              "root": "graph"
+            },
+            "own_experience": [
+              {
+                "episode": "reactivated192-0",
+                "receipt_sha256": "b532565e66de85ae7671ad60c22154f4943e30ce23b035f0893af2999f740bef",
+                "structure": "462ec8060be9d433134cf3b37480410715cd76d91ae424a585c9b8c3b2bd6603",
+                "verified_pair_workspaces": [
+                  "ec4881a59d196909e6b5fee2f16aa95a9a42beb6e6927497b37295ce17c8c47e"
+                ]
+              },
+              {
+                "episode": "reactivated192-1",
+                "receipt_sha256": "6ce3edb5856f621bcc233af22967f712fa079c1f8debd5500c65650d1f579d23",
+                "structure": "836068184279c8b8c1a732fb510cd952c75876f5b1846d525472a92b495e9f68",
+                "verified_pair_workspaces": [
+                  "22a4224758efb832e5a9085ce1c9dc2d446772a8d1cda8d572d600e1e2f63109"
+                ]
+              },
+              {
+                "episode": "reactivated192-2",
+                "receipt_sha256": "9e4419921d265371d1656e01c3cdf697efa367117feaf829ce6e5b1de6a2961f",
+                "structure": "67d760139ab23722e7e34b20017111ddde20dc4f8041ac536e4751c154294654",
+                "verified_pair_workspaces": [
+                  "37b84a025849ccfed29453634c3ec4573489708f5e89e20a58c605c86a4bba9e"
+                ]
+              },
+              {
+                "episode": "reactivated192-3",
+                "receipt_sha256": "f91dc4beeae77d2635c5807576d132fdd78a32bc8a799be51bb79d76ce0b1ae3",
+                "structure": "e2d49df16c5e50f8e4708fc8bb51fc2d2c7d2f3364451962656b9c898a904c3a",
+                "verified_pair_workspaces": [
+                  "bb4c74c6ddb2bc31bb37c01a3844ce1ca82b91090b7b242c414e6ae7b2b618b1"
+                ]
+              },
+              {
+                "episode": "reactivated192-4",
+                "receipt_sha256": "1092baeb98d1f5d365b5116e73cc5b0c1e00a89d9742650e29afa60f04197fcf",
+                "structure": "0aa8e2b2572528f9c2fb24d46f2cdde28c1b266d694a881cc5a3f7ef65868faf",
+                "verified_pair_workspaces": [
+                  "faba3ff66a3eb380e10055929d6980ccbcd0712b7f01b30081a106fc6a38c94a"
+                ]
+              },
+              {
+                "episode": "reactivated192-5",
+                "receipt_sha256": "6dfd503ddcf6f8ff41464d17ceacff197403a4ba72ee16c5b82ed53676a5fb2f",
+                "structure": "c4ae27251ad48870e4522944a1495dd54576ba4a8199dfa1ec719492d1a2dcdd",
+                "verified_pair_workspaces": [
+                  "89bed2b76c9252b7b831eafa8d4d9a54018e761d715dd4a1ca14b0dcc23d8f00"
+                ]
+              },
+              {
+                "episode": "reactivated192-7",
+                "receipt_sha256": "6ebfde601aacbb3d69237f3fe14e98d868dd8f3b09d440b8e1d9202334aae35e",
+                "structure": "7bad390b5ff0b2ade722982700e6b4a979e59504bec990e07a95d16191a3062e",
+                "verified_pair_workspaces": [
+                  "33df6f7a43dc35aa69d721fe920572b62f3237fb627c43eeea84d2fc8ec11697"
+                ]
+              },
+              {
+                "episode": "reactivated192-10",
+                "receipt_sha256": "b2a43cba700731b46942491564b3df49db823ee145cc1c1c11e37b1e004711a3",
+                "structure": "feedd72fb5e0400f5c04d4be6f2342674c5030e05c27829bfa89107158aacff3",
+                "verified_pair_workspaces": [
+                  "6d0d857e2a3efc96a62ee872e1bed5c555960c79411fb4ab6231b4a774a6943e",
+                  "c1d00f3e65fcf8ebc2815c073120a6063f94dd4e9fe04bce293ca30047876440"
+                ]
+              },
+              {
+                "episode": "reactivated192-11",
+                "receipt_sha256": "bbd7d7af8144c74ae2be0105a7799d8c89bb4c7e687210584ae313aaad5636b4",
+                "structure": "7c0a59e1dfab04d78ce6593b091c0cc1dd8d94e09b5ee7dc8197edaba8ac536e",
+                "verified_pair_workspaces": [
+                  "99d33977c479df57fbbbfab0ee439f07bb1b5210684eaaefe412fd6fd802b6cc",
+                  "1e6397f2a0f3f0016109505bb2c8a67328dbcbaefde87bc643491e22eb66b1e0"
+                ]
+              },
+              {
+                "episode": "reactivated192-12",
+                "receipt_sha256": "0c4f119d685fbe1949d75f02cc38edfa5b1728a43456313e00ee9edc1961cc47",
+                "structure": "e369ef7e599ad734ee836d60528cf6baf3a282a4cbe371cb1f91455f15f7be6d",
+                "verified_pair_workspaces": [
+                  "1b2fcae8eb67134febf9723b6ce1fe992ce199078f349a23ec817a74f2a7aca9",
+                  "8c397e983681891309d8f80a7bdadebd4875c7d3c19490de96a2e173df1bc3fc"
+                ]
+              },
+              {
+                "episode": "reactivated192-13",
+                "receipt_sha256": "e38b24a32b10741826f1f710a61ea0310d5969864d5ca3d441f90421203a86b3",
+                "structure": "11690ccd252f769074753f9d77578583946bc869abc1737f3752ef9a0f8fd5ae",
+                "verified_pair_workspaces": [
+                  "0650090b4c5dba6d0184005556eed3f3ab3eb8feea54d1e2936f5aa3eeb72ea4"
+                ]
+              },
+              {
+                "episode": "reactivated192-14",
+                "receipt_sha256": "3b40c03a181487104647a11ac57727ec12e966d93171719c26a87691737323fe",
+                "structure": "fd51c983171244eedc0bcb4bd034689926b9546001577f47b132855116bbd7e7",
+                "verified_pair_workspaces": [
+                  "04bbd345e09f7c26008641418a4c1c88149f86d616f9b2683b592d0d08a50ff6"
+                ]
+              },
+              {
+                "episode": "reactivated192-16",
+                "receipt_sha256": "a9d2203f2f3db2d3759c44f9a9548774ddd63663f54101f3732046ce9ae826d9",
+                "structure": "bc3ba8ca8cae9062474ab3136c8d924fd7fa73a5836abbf09c3b624079daac18",
+                "verified_pair_workspaces": [
+                  "9d4bec344b7b237d4d1da7669aeb8237c8e4c6786292f617d92829e03ee31b84",
+                  "05b9f54a6d34fd898c762b74fd8d0a10f501368ccbe96c56f446e70d85bc6e21"
+                ]
+              },
+              {
+                "episode": "reactivated192-17",
+                "receipt_sha256": "4e691b3bc9fa219c7af0b9a1ae56ecc2b739be168acecc091d56089cebbdc8f0",
+                "structure": "2088737fac8c8a5c414c51f6e8dfd108ad5740dcc6d1c310e3f494229a23371d",
+                "verified_pair_workspaces": [
+                  "f49f48308da15fe40ea99f374ea580eb6d2e19724cf5b5993b695c66e7a6227b",
+                  "e48484d4d160b312b09f0f4be9427131d83305b5cfd50c3a9a3c40f1119586d2"
+                ]
+              },
+              {
+                "episode": "reactivated192-19",
+                "receipt_sha256": "f5a164a6d97395fed0ff40ecd97527210cdd1e163e5a46b4135f62200c6bb2e1",
+                "structure": "ec79b1d18d558167b8ce0ee1afbcec2cd80bb22ce4c613a174c776e7cb45c350",
+                "verified_pair_workspaces": [
+                  "683b91ae5a9bb1752a00248bff1289b4177e3d0547c62d187ac40649fc89a243"
+                ]
+              },
+              {
+                "episode": "reactivated192-20",
+                "receipt_sha256": "5fc02c7a0607a93d87c842ce16dd7142720e89032328da6f9d435200be26e293",
+                "structure": "d6be33c06455d5c873200901eea9a4264e25673adf4dee49e166b377fbd3d9d1",
+                "verified_pair_workspaces": [
+                  "e527e3826a6b48ea70eeac2ee744f36a964af052c35b0ac20ca8ad471564d7b7"
+                ]
+              },
+              {
+                "episode": "reactivated192-22",
+                "receipt_sha256": "d4275fe6b309ddfa0fd4f6112d05ce4af9f44b8b0b80051e11ce4916a011eb53",
+                "structure": "3bdba4e54fc19fad9b9937733fb42d3057bf120d69be2f9e13aa2cce362b23b6",
+                "verified_pair_workspaces": [
+                  "dd0807bc3d49e51277f083bac39137c54396d284ae166612009b4d7d2f664f8d",
+                  "4c1864010524a642509ffb15e3e4d4081ebda72c3fb64f133c98663dc7e428c3"
+                ]
+              },
+              {
+                "episode": "reactivated192-23",
+                "receipt_sha256": "a06b1ea59c0c3f41f4802e354145913dde92d724dc3fe236f1a7fc3e55b21d5c",
+                "structure": "3e9d1b60f9a01f716f0dd3e6e3234278099181f224203a214d485e3797c3c8b5",
+                "verified_pair_workspaces": [
+                  "887b64e11ce08b69ad79accc634e8951c0d3807276f1e797134a2e54afcd026b",
+                  "075cf2927ef9fbd54f99dc9bd59a1379f8b41a6a235060f2ff63c4f349ab21b3"
+                ]
+              },
+              {
+                "episode": "reactivated192-24",
+                "receipt_sha256": "827ef3d3219983303721fae21f950653300d8ec6ec60ff38082d1e5ff9173309",
+                "structure": "4431e0ac76e1d9eaa7c9435e0ee2600e3bc1d04a5c92adff3e49dfd64b77ee23",
+                "verified_pair_workspaces": [
+                  "c89cab2256f14cc388ed28f11b6b7c0b8135912370e9969bb391452f33524cdd",
+                  "24f7b4a0d1f46a619a6e97eba80292649386b8c037e29422ea8f000695ce4215"
+                ]
+              },
+              {
+                "episode": "reactivated192-25",
+                "receipt_sha256": "233015eaf4448cb1ee4f47e9ad980a6ca60edc3ce9a80113e01f911c180b53f7",
+                "structure": "9177d0ef2bc394d6409cc99f7cb0f39b42bab24fe258773c819d65d9df7f9ba5",
+                "verified_pair_workspaces": [
+                  "553f68e1006d1abd20a889df9b99e07456447308e8ab781a32470047394cb5d9",
+                  "97d2657b2475eb1378b4a77bd7cb8c10789e7d900066f7eab092edb9e80803ce"
+                ]
+              },
+              {
+                "episode": "reactivated192-26",
+                "receipt_sha256": "ad78c88792662706bd5d840cd5e54f80115ba5a60e26f53fdd3e46a294b04e99",
+                "structure": "e2200157803f4729bf9921f3106a6981360d7315fff3e33078c241e212653bf6",
+                "verified_pair_workspaces": [
+                  "d7335c9d65a9ca99ec353bcd6cfc9aff47ce1fc4d5bb0706f1a49da4ac07c734",
+                  "67f0cbb46073ca5db46be738dceeab3877cebc62b2bcf16ebc799d06ef1d4ac7"
+                ]
+              },
+              {
+                "episode": "reactivated192-27",
+                "receipt_sha256": "93aaaa051c23bfb90c268dc1b8011edb248b40f1dc6821af12248bb3f5f15966",
+                "structure": "87acc4c5fe080b853273403178b18afb47ffb61e48d055c803418d05838691a9",
+                "verified_pair_workspaces": [
+                  "4af291a4d2702b27bd053c5ddbb5407e16942ad8ee3da5d250ad81ceb1f881b3",
+                  "84e9fbabca69809c539203f11d6077754739bccb6a8f147c4b85ddc1b47f78a8"
+                ]
+              },
+              {
+                "episode": "reactivated192-28",
+                "receipt_sha256": "e9a54a03295e9c2d230d6f9ce687b82c1b810cf7e27a5bcbf682ca810a060011",
+                "structure": "35b9c09a4ecf7e2794592ddc0413378fcacbe10d0be703e6ea8fcfb15d653dd8",
+                "verified_pair_workspaces": [
+                  "5ede695dddcce923275cd1232603d5b0f108ae4b15b2ab0e76bf83546dc0fa99"
+                ]
+              },
+              {
+                "episode": "reactivated192-29",
+                "receipt_sha256": "b656641db0459701a085596ac8e8d86670a9cbb53a6372a128d14910758cb024",
+                "structure": "2e641ba24c4f49ae312503e6a99376752d563df0044fb36d2e2311d6078c4ee8",
+                "verified_pair_workspaces": [
+                  "699902861244c49759bd979b077f1f283d20a01c5469aafb27ee5e3bdaf0061b"
+                ]
+              },
+              {
+                "episode": "reactivated192-30",
+                "receipt_sha256": "5a2010dacdd302ecf13dfe930fb83271943077852441877cffe5271860870993",
+                "structure": "0c063c28317e13d1438502a03b3ab7dde33aaca05a22f52d8a347cc95b63b129",
+                "verified_pair_workspaces": [
+                  "5bc6c3f34d2ba86c32f7b1b36e98a5dd0b44ef4dd65893f5c7640feeaaa8bf07"
+                ]
+              },
+              {
+                "episode": "reactivated192-31",
+                "receipt_sha256": "35cf239acc6ab18ebea1f4fc4963493d1b5f6c15bcd07c6a850406fb3dd7f054",
+                "structure": "3ede80f7d4ec9bd2449af8791d8e02544d8f97bc9903ffe080c3104234d1e994",
+                "verified_pair_workspaces": [
+                  "66c586eda095f4ab6d1ea9f887484bb5497ad6abae9f42366a42a700e146d75c",
+                  "0a1ad9ccd08eccdd3a29b04d524a96436ae3f0c370fc7804d03b81a8aac02685"
+                ]
+              },
+              {
+                "episode": "reactivated192-32",
+                "receipt_sha256": "af5a277aa88e6ba620899f04366485fa0e5c33e8b03a6c31df3e0281517a2c8d",
+                "structure": "c0dfea4e597f4db56de0af47ce31b4791ec7b0328c0a46b6e0f77aee8d576b2c",
+                "verified_pair_workspaces": [
+                  "fbd2555e785d4f529fd4553aa06e705bd0b3da92d0a366006f70c130cc53ec65"
+                ]
+              },
+              {
+                "episode": "reactivated192-33",
+                "receipt_sha256": "dc9fe6ec232b2c37755d0c903a6f59deba653ff1c1d7798d398bfdcdcede0646",
+                "structure": "022b01ec215eedde7bb7dd7171c3374c2eca5cef21cb0952f6c8be94af73203f",
+                "verified_pair_workspaces": [
+                  "1fd82d836e139bb14c00b3adf58d8c3c8fefa541356ab2f91302622427c112e8",
+                  "ec765d2e86b62ff03e0436c7d4b08329dbcf78e26e8cd25b7cd38b200a020ca8"
+                ]
+              },
+              {
+                "episode": "reactivated192-35",
+                "receipt_sha256": "f236fb32bd383ef1f18412fb8b6facc613b1fd62e3ce56c93ece0f0baf55bca6",
+                "structure": "d941872b5171bbac94c5ff36c17862d8acacab6f995308856cd606729c97f734",
+                "verified_pair_workspaces": [
+                  "0e894915ef117b6b783daea7845b1fba31649057ec9dbb3a23f96e41b488bc5d",
+                  "2a18cf4dc31bec768b867f6b62eff5b176b25ac9b234bf5f130863144264dea3"
+                ]
+              },
+              {
+                "episode": "reactivated192-37",
+                "receipt_sha256": "0cd4da7053b1b9d23b42661b1decb6a9d2cf8953416de89ad93265ade9839ca7",
+                "structure": "252f1bf8bf070f2b5795c875d052115b16f3da980175034f389fda8729afdd2c",
+                "verified_pair_workspaces": [
+                  "d16ba4995f3ed85ddda409cfaa0eb4922909b2e4487bdd87606f0c5a24a7a0bd",
+                  "8edb78db7f92d002a7fae76a558bea25fd45b73f1cc41f0995590b6a9f7ff30a"
+                ]
+              },
+              {
+                "episode": "reactivated192-38",
+                "receipt_sha256": "fe1ca2684173d83633040d7092e9baadd12bd91e0c81bccfb938ff04f8bbbb5e",
+                "structure": "4cba9e7ffd4816f2e3a4f13f6f4e62535198cb2bb6e2604974c68d8c25da73be",
+                "verified_pair_workspaces": [
+                  "1b7c602df49ca572704cf13c799fece32975372665038f9c77d997ee123889b5",
+                  "ab27da14ffe5ee37588c036c49a8e70ab88b4625b9af8a3bb3ec639fec765cb2"
+                ]
+              },
+              {
+                "episode": "reactivated192-39",
+                "receipt_sha256": "556822a0289ff6c908defd61f8018dc7971f3458468026d463b53805e7d6901b",
+                "structure": "c15b61c8cfcf6afb67bb44d16b83882b5963aa81807a2d4c284d61bdbee89aab",
+                "verified_pair_workspaces": [
+                  "03ef3179cd6662023f706f96bb6d60a28a9bf720a6516751b0adfd731acdf845"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-1",
+                "receipt_sha256": "b081464cbf3606ba3ecf13ddcf36abfd18a7b68beaed70464d01634d71fac20c",
+                "structure": "e4b8445d978475726a8ebbeecbae6d8662a5857b135a19f916fe5a1d22438088",
+                "verified_pair_workspaces": [
+                  "4be349bff4dc82d9cc2fb16485529b6a0658ee02c96e1fa10e4004f57895dfc5"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-2",
+                "receipt_sha256": "2fbc2db6a60504d5551f2a7a863fcb6019c9b7db8cd3e7bdcb5561d68e4d71a0",
+                "structure": "e0478b4c5460b9d90a53fc079cfe9555d8a74793f779d4bc5f157a51ae33b4b1",
+                "verified_pair_workspaces": [
+                  "e0539d03d34942e306a6c655e50c3900ccf225bb104dc5b791112a9da9b1d99b",
+                  "58d1fcb1ce87c2b2d661634b07d98fc3d067c277ad58df362c007eb5984f71e1"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-3",
+                "receipt_sha256": "25bff3e8d04d53b8ef2052cfd33eaf4bf7d8994f668f472b09b9f70d1206463b",
+                "structure": "c58132b0e4d183d2acd49c730397593e6b3cc9c9854a1492ce9439d4607b2666",
+                "verified_pair_workspaces": [
+                  "60270038a991b07f6ef9fa896aad1853b8bf049e25f3fbd740323d0c3aad4857"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-4",
+                "receipt_sha256": "802a36e2b1b1a652b31ced50da9fbc3ba8a45db20d7b18ec674c069aa358ed76",
+                "structure": "97f9347c91df87ccc3621d71784ce6dc0d0d0060dd4790af7ee1201a4b8b6fbb",
+                "verified_pair_workspaces": [
+                  "15e8794f80b569774167ff5a9000363252bc8df4ba381d61787b034c832e6294"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-5",
+                "receipt_sha256": "97a80e7f446b6316d8aa2b6671db8de80a14cb331b917c7245efb48d02cd00cc",
+                "structure": "82e6be2677feba32714f1cb00dff9c9de138d65f75984523b0bbccb1c9791819",
+                "verified_pair_workspaces": [
+                  "c855a8e7a969e9c47fee825401fb5005e95d387623903a7ab2f90673ed7ab7ec"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-6",
+                "receipt_sha256": "e154e2776f4e56875b7707eac413fb4677f0b3a5bf6ea6bc4a1533cb2d95db68",
+                "structure": "5ac2a379a2a88938b2a66c0b9c8e2b2d1fcd4aa4813756f47411e10ac598d83a",
+                "verified_pair_workspaces": [
+                  "852777a83f3dfe70953a9c3610ccb57f20889ccd18474bd117bac616570c2347"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-7",
+                "receipt_sha256": "1862d798954919472ce2daadadab419e836f8ec2850e20cb37d9e0ed6ef56811",
+                "structure": "81e82c3a313864652ff4d665d0c3b01fcad62fd81d35247203cc48b6727bfceb",
+                "verified_pair_workspaces": [
+                  "c67993b9b4e37bc11abab8818e88e9f4f06a25670373cfe49ed6b5746f63a481"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-9",
+                "receipt_sha256": "2859c2332cb3ce0067595f1be59140e437308b20832becaf6f19fb6a2a0a1332",
+                "structure": "3d49fe4c4fc08283ccb047bfc23cc047678e579bfbb69b949ba98b54d3cf5527",
+                "verified_pair_workspaces": [
+                  "73402392c2710708186d0f77a673c11569215abcc9ee6fd5b3fc3f2da09157a3",
+                  "ad343214f80d66c886ef8890b1357bbe504c8ac6537a52c7cdebb66e72014beb"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-10",
+                "receipt_sha256": "848f25acb595aa35d8184188ed51106fbaf62b965f7db804d13a89b6eb01f1bf",
+                "structure": "936e523eabd14d5eb504498bd228f8559b69cd6d423a28c52d2ef6e94eb5d084",
+                "verified_pair_workspaces": [
+                  "5d73501947665ad52c39dee83075d0717bfb0e82493d80e41aee0b3d2ebbeb43"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-11",
+                "receipt_sha256": "e59f84cbe3f7718752955311689f6ce5ef33e9e0e2ec293c65589e0f70ae5555",
+                "structure": "231050e85115bdd5865c8959172031016fcd3cbcf70af7c4e55f19ea841803ca",
+                "verified_pair_workspaces": [
+                  "9a667486d2962e8647f66750e11cb72493f3d9e6bddcc5c2d0337215aa464c12",
+                  "41a16fa4954b971207962d20f9c8c1077b7e46d64c88247e6f7f67402d28801f"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-12",
+                "receipt_sha256": "317eb0f722392b9f44a86979908fdf9c4e18002e9a608d275b817229f7f74a57",
+                "structure": "e9abfe14c40d880e59f487a34cd750559145262d6aaacc335f55dcce6d4d98c2",
+                "verified_pair_workspaces": [
+                  "c0adc7e8f79b7db6ac4db42e13a15fd93a9381abeb5f9d162059617d80b903c5"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-14",
+                "receipt_sha256": "8f891fcafe4482bac1b760bde91f6d76c6543d8214765131a4997c1e57767c11",
+                "structure": "fb87cd828218e537746d9ee73130720788d70c5a18f75bb75f9ae0b87970388c",
+                "verified_pair_workspaces": [
+                  "6ae68b2f50585580024e746c25ec3941461f22abb51c69262bee7c31da59555c",
+                  "ed72091e3528bea6671238e26cde37ffe09674c77cd0b2862eaf85f1e5da7a08"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-15",
+                "receipt_sha256": "cedbfc9747d461a7bced16d071fe34eea005dd9927aff972235d3c487296e8b6",
+                "structure": "7659c90f215794b11269ac7f13c9dc89c574b6608ae6de1fa8902d96346b72c1",
+                "verified_pair_workspaces": [
+                  "8f838ae4da5399d450d97465f066553be8553ac9da60c426b94045fc9f9591d0",
+                  "a2a8e441c43f80289665c908064e485bca146317af8d10d522bc6be96ac2d3b6"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-16",
+                "receipt_sha256": "8686fcfc706c0c33e77b949ce8e9a19dcdc09eaeb7edecd231bc5d4abfb14a30",
+                "structure": "1b266579c4c0a1701f5dc3ecd1bfdad614cd941abfcb46b98e1e11b981913f9c",
+                "verified_pair_workspaces": [
+                  "5ebc8d44f9d093d49b7fda62205e525765faeda9658afda007923cc11305ab01",
+                  "a8908e3505cefc11835930f98e59e07fdfe5a927ec0685e435e848b67832f88d"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-17",
+                "receipt_sha256": "56627cae0579b855b8ec4de67bf301565738bce269b6c80953b65d38d9eb8777",
+                "structure": "1e1b933e9d98ad4df09b60c084e9256f6c1c015cdae8048c68227439ba47c55b",
+                "verified_pair_workspaces": [
+                  "c0259c734f112be21f072abbc72109c4a2c58d55127e1a9c3ad6f37c0f6530ce",
+                  "f4bb98d9c563e4bc5742d9016b4936f7bbe366baa3b1b8d336b99e60c27f9673"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-18",
+                "receipt_sha256": "e6f4bc65e2b0bd4e62d175bea6c8cd2b3d03dbee87b941dedd04ff5aaa2d19e8",
+                "structure": "f3334befdf9016d6b720bd0bbfbb0aa55386f86500c2f516e4da0c9ea7df4886",
+                "verified_pair_workspaces": [
+                  "bf894646d9b40a858d400e0c6801a8c4d5fd2d9e37a2e12894e70676753ccbae",
+                  "8acf51f5e7f0267f8b14ee5fb1d1ee9f20be3a265aaf28209405c06c37fd8978"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-20",
+                "receipt_sha256": "db88db6c87f8007cd65427533b790fc69030ac49a822326080d80da653cdfa66",
+                "structure": "4f9181fc12287b4f7b3e8e9172b4e0bfbd80af400728f0dd017d3a23972ae1ec",
+                "verified_pair_workspaces": [
+                  "ace7ee6e50a92a21060af7eba974804343e8851524aca16d81deaca72f75cc91"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-22",
+                "receipt_sha256": "28716fbec2dc71cc190c4f778941477a6d26d0a897d2278b9b09aa82ea268b63",
+                "structure": "9b4f0eb10550de6ee4bd8a18102d4f1c1a643a0aa9f6103fecad577dd2a3a057",
+                "verified_pair_workspaces": [
+                  "f27fb5e84ef1c25c7ea38e33203e074fe010f8784ce06fdb19ef37c7aa5f5759"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-24",
+                "receipt_sha256": "a4acb33ef8fe4050db396496835aa026a90190af62f4c669c71d130e7352dae3",
+                "structure": "2747ad694f89dd19023262ae4181c62930899c1ccb538b87852c15909904247a",
+                "verified_pair_workspaces": [
+                  "afbb5a95c47331e57867a39c5669f909a3d0c687af500d874b69cacb132a1854",
+                  "a87f5113298aa02b0844d80ccdac9c00e6ee560f0c7fec97995779a077f0dc2c"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-26",
+                "receipt_sha256": "7c0649e585c3f00941ed36238056ae3ab1a3042e7885aefb883024df06697204",
+                "structure": "327a17468cbc0eb40184837e40bf642b7141795840cf0893376d6fb564114eec",
+                "verified_pair_workspaces": [
+                  "ada0424c12cdb278549a59ae07d85f3618fb0e2f3e61fa8741b42f8607d4b101",
+                  "6690cc290c0014d66f6a7b17175b770b5d42bc2a6087c18265d9015ada6a513c"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-27",
+                "receipt_sha256": "eece7c3bee3bc1cc96441d20174a8c23e68bd4a90086e59f1416cedfd7541a87",
+                "structure": "81d3c9cc09a714633eb03caca666658300028cbc474e9a872d157a90e277a3ec",
+                "verified_pair_workspaces": [
+                  "89a1b2e886f573c9842d48e068b6330533266747dff5eb41cd735a4d9e4e07fa"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-28",
+                "receipt_sha256": "c34985581aafe03e970c9a0680203f82b76201e89eb9d90ac59c3e16f3ec11d2",
+                "structure": "adc8c3914e1482bf75ac73c30cba45bc6bf8a316a2cd44dfa000e59a77747d5e",
+                "verified_pair_workspaces": [
+                  "af28fa5de46b45ae26ba7f651b094ddc32908e9694738b010644e10513d7c570"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-29",
+                "receipt_sha256": "4241c610d4c8f526a39a7d5e37cb9e995316d059b302ebc604d98ce795831d91",
+                "structure": "43166e8dbbb53a67640fe1ff449d888c5cfe45166087e1590b9558b9e3e5561e",
+                "verified_pair_workspaces": [
+                  "4a39d2e5ee64a6647bcc28657c925a24a33a66a4ebaadf201df6fbfd201c0ba7",
+                  "993d88baa8fd6f35e1fc783bd4c0afad5d4a4760160c81cd25305e8559f42d48"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-31",
+                "receipt_sha256": "fbdb16e89fbc104e7217e78de0a10d30a921fa37e3f75462499b6b1ad677800f",
+                "structure": "14d49be70cbd26d0e799711d7516c6f8fa2a128e93597d507dbe44627ca14d3b",
+                "verified_pair_workspaces": [
+                  "292159d3b16a8abac7ecf50d2087efa0559894c3faa7edd6b877d6b1ad58c385",
+                  "89fa2d6975f7a514e8b7c69669d8bb2511afcea34630ab63390fb74dd72315aa"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-32",
+                "receipt_sha256": "91256e0abb611f6542edf718ff8e83ff641e71ca7947d9da96b9f35b0b90482c",
+                "structure": "9fa7a3f28b0fc7a7edeaf7e297e881656e942f3b7e62f701008c25d5d08fe00f",
+                "verified_pair_workspaces": [
+                  "a4f961e44a34f4e82653027f7a3741f8b9403c5b96c86821cf35568a2c5453c4",
+                  "4dc343832c9717cc06b34c71a6b778e3f5a65ac3aac43abdeb7bba6c66e6edae"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-33",
+                "receipt_sha256": "a8595c8224ecd8057d06b5057f202d4c993ac25563c28f89e24e8ddbb1dd8c60",
+                "structure": "9f48cdba8e0bc45a5c9ddccdc6d01e0e3f2505f985dc78a6511d79346291cb6c",
+                "verified_pair_workspaces": [
+                  "5ecd2f56c068e5fdfbb634cf44da4b85fde04e63e8d5efd544b377492dfd843e",
+                  "13d713d137d4b837fa3b1d6cbe156b4bbb84e58a21d8610d1c187a8619ee10f6"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-34",
+                "receipt_sha256": "8e58d04aa5ea9f0dbaf4f28c34f13ea92e7b828ab0d10e962f46c046cdeb4a3f",
+                "structure": "f45432106affc1571683621ccb204397f54c6b9eede0ce7557c7dbdeb683edd9",
+                "verified_pair_workspaces": [
+                  "df92e8d7f93389f511f5751eb89f366ea3de6deb5cbe5c341d9922de6b3cf2d3"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-35",
+                "receipt_sha256": "0a1521367c18d9c4b242fa725563190f3d83ed40a6a9f97f712bbe5c303a77d6",
+                "structure": "f6f8c37e69bda031fc38c313ca9170bf3df62ba91753244abb5346fb17f3ba7a",
+                "verified_pair_workspaces": [
+                  "079d01183e1eb14fe057fd0bfd43f0ae8dac68ad2c03bda940fa8588676eea04",
+                  "bc535968764676ad386270abf80835563e4e0391fbbf9d48be0e3dee0dd3d0dd"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-36",
+                "receipt_sha256": "5e991925033e3d31bc43bd4a864de5c7e0633a24dabed11e39904613b14756fc",
+                "structure": "8970346371fbf909ce876d4291af145a07d703b208c99665fd012463642b99c9",
+                "verified_pair_workspaces": [
+                  "f1fc2f3834c15da9e5b4dad1d1b4379aa3e48e2affdfa9a6c47de21e435577d0",
+                  "15c9e53b8af9e5744370c56d28de0f318eab778dfba4229275f6c15a6b95c135"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-37",
+                "receipt_sha256": "4dd4599c767e2cbc7bcb4742e9e7eca28ed6917ed9fa436094bab0a4d58c2b59",
+                "structure": "62199aaf0a94354a03cb42e2789445164f187ba8441ebd61fb5ac7cb7f03f360",
+                "verified_pair_workspaces": [
+                  "0e5f811f4306f1d3b6d7e5ef09ea009a9671a396e5c0cb537d3649bca2896811"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-38",
+                "receipt_sha256": "66e5729f9dd21f0bfb248b0deae760de8936627c1495e80058ef56deb8901d81",
+                "structure": "4193c4808d3e798c730518b4208e297f9731be6638294924631698bebcc16110",
+                "verified_pair_workspaces": [
+                  "eb0f67e6301bbec232d2f00970101e78c9499e6b6dc3e78547148997114d225d"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-39",
+                "receipt_sha256": "97804f586b7bd4d2df930d1f03b7cb384fab2ec31124a123935f80ab10d75193",
+                "structure": "9be58f3cc307d85650c23bcaa6e157956081e3747e2796d50b59630c645b7dd3",
+                "verified_pair_workspaces": [
+                  "09661a082711035e3a20d14f05daefd0174197d39d1112e21dbfceb48c6835e3"
+                ]
+              },
+              {
+                "episode": "opportunity197-0",
+                "receipt_sha256": "b9ca059b1c2a3dec1797231b4a031b0a4fbb2da99b8057e335c114e3ff4e97e3",
+                "structure": "b4760437705f0e0c0ae5a888045b4882a6d915fb2d9105ef0d746904aa7e6523",
+                "verified_pair_workspaces": [
+                  "f654239cf2b2cf916dcb94be9e0ba47d5bc1bcd486afd08cf5f81e9567fc83b6"
+                ]
+              },
+              {
+                "episode": "opportunity197-3",
+                "receipt_sha256": "008541c75e17cfb73b6ab9652bd7bf11dfecef7ccf67beb4481be6e561afe735",
+                "structure": "7d7c37fbdd3e6bb758297937e26795f4e4fed9c490071007e7c0f2ba7b7e8ebb",
+                "verified_pair_workspaces": [
+                  "ef28db2714b8af7b4cd2bbba8a316222dbee47a08525fd0a6fe6f315fe8868ba",
+                  "1dea48866842730f54966edc6646eac9cc5c14fac6c2d1492d97f1204c15af08"
+                ]
+              },
+              {
+                "episode": "opportunity197-4",
+                "receipt_sha256": "b06053a828b223f5271d4c4610739c78ccb94e87e81542f32190490810de2016",
+                "structure": "13257ff141fe90ac740c93218d538a97b44ee857803abaa4797b083e2f4731ff",
+                "verified_pair_workspaces": [
+                  "4050a34874408e45306eba83a55e3932a564c490d6f16e97a43cac5c0ea2e748",
+                  "ea85207e627bec27742a86f0bce06554f24690339da78e4e1f05eb319ab16ac1"
+                ]
+              },
+              {
+                "episode": "opportunity197-7",
+                "receipt_sha256": "e01e83e6f5704bbee64d879c761772ee3db5fc3ba895db0979bfc3fcd5a2678e",
+                "structure": "e4c76a6115eb68e4765c2eb5bd991e8be73c046964625939e5e0f0528629f9d8",
+                "verified_pair_workspaces": [
+                  "0fee64a1ce30dcc1a9cc0e99f1dc345f61b64fed038106bb3a71f6c7cd8ce1df",
+                  "ae782ad9cfae44d4e4263fd94b5b3c9b20befd8358a091751d4a1bcc511eedfd"
+                ]
+              },
+              {
+                "episode": "opportunity197-12",
+                "receipt_sha256": "71eb5a8bb97dabf87be2e007f5ee861bbdcf16f98db8eb6012910e1588d3aa5e",
+                "structure": "92bdb23df48890264775c0a7c14903e5e07469b87914bd4d96b9b51051f750e4",
+                "verified_pair_workspaces": [
+                  "ea3ade531a9017b52a27640dc3b1755593d43f806fa8e947f72501c5e62b71a9",
+                  "ab2faa65d6a7fd999ce30d73c30109dc372da4b5a7747a8fb65442f54685198a"
+                ]
+              },
+              {
+                "episode": "opportunity197-17",
+                "receipt_sha256": "2b4ff846489b6fec9a47cb81e1a4645d5f87fa2e8b9d72433abb3046006e0502",
+                "structure": "81430d6bf102705a93e50e503b649079e08b12f46cd2d2ee7a622cef8ee7cbcc",
+                "verified_pair_workspaces": [
+                  "05b8683dfd2693c937c2cb0a55877aa478639eb3b3a683601fa6abca1a88fa54"
+                ]
+              },
+              {
+                "episode": "opportunity197-19",
+                "receipt_sha256": "32413e7ff6d4e7bb22787938d41d4d87be22277e6e229ae58a8a1533ff3f0196",
+                "structure": "35555da259cfcb5aff7904976e100afd0427f6091cc206103eb7697fb761f397",
+                "verified_pair_workspaces": [
+                  "b4e946536527c61375088f1c93245764ec0cf22d6620fa0a767aa822e17f704d"
+                ]
+              },
+              {
+                "episode": "opportunity197-20",
+                "receipt_sha256": "3150c2bc1ef07c5a6bad074ac0a13f745d318efd85044abbd988dcc5ec5933e4",
+                "structure": "abee0384afe4ea2312941b41a0d6bfb64ec759fe6816bd9530a529f44fdf0b23",
+                "verified_pair_workspaces": [
+                  "05bb42974e53db79dbec463ec9aabe7d26e277097a124fd3bc263fa3438ed149"
+                ]
+              },
+              {
+                "episode": "opportunity197-21",
+                "receipt_sha256": "37180b4e496f75e7aafdc3536462e4e340dadfc7d054dbdc894c9a2050c3e0ff",
+                "structure": "529d54da3fd75c0baf0cd1175b4b8beebbfc6c154ba45deb0f82f5bfcef9234f",
+                "verified_pair_workspaces": [
+                  "752a29e1a7271bfbefe17aed82aadbbe8015df0176f7f8b46862a82493016c11"
+                ]
+              },
+              {
+                "episode": "opportunity197-28",
+                "receipt_sha256": "88720e68aca23ef6c93db2f2802da1c08156cfff95320756916a9e0759e49ad0",
+                "structure": "ace8354e29c9da2c55418d693b480831d002fe35a6802aef7ce64e01965050b2",
+                "verified_pair_workspaces": [
+                  "30fbd04f3a786caa4faa83a6e062f3f6d53c2bca6f35f4446e4f44f77a9d66f6",
+                  "ac3d9a496eb3b6705d709a55441148bc6f3e81f19e9a43b64632d9b629b55540"
+                ]
+              },
+              {
+                "episode": "opportunity197-32",
+                "receipt_sha256": "c057e4c5c1f0e7427d7d05bc031f61f5cca8966c459efc64ad8bd679f7a6f5a9",
+                "structure": "2932f1eed3f948fbaea66820513875af2ee9657f7903c45cf9ff30193a2f72b9",
+                "verified_pair_workspaces": [
+                  "13d2bcc23228855f7bfa9851882f153013222d2759c4cfd614d6d5ddadb79d84"
+                ]
+              },
+              {
+                "episode": "opportunity197-33",
+                "receipt_sha256": "60c840af85ca9948087dbfecf862f4bba091e79f9e659e23acf8e17b32d218b8",
+                "structure": "9eb6d9bd27dfa7272a84c217ee1459b95db0b541b2b600c8c07d3d9a383a46ce",
+                "verified_pair_workspaces": [
+                  "6809d72c8aebfd187a839220bb675f4e22e8e771aa8840df9561c0af6e6b483a",
+                  "dfd752434cb11f52fd195745ea24b3eaf5076250193247b8b6afa3b038ecd455"
+                ]
+              },
+              {
+                "episode": "opportunity197-35",
+                "receipt_sha256": "092a6be89432cbeb28fd8b36314ee4fe3a2a025cf18ba4cf2fff064d7484e950",
+                "structure": "40b5fbee18c2b421df3ee1c7bc447286581e04d3fe520a25a8632ec3f570910f",
+                "verified_pair_workspaces": [
+                  "faff564c6e690a0b2e130a350a7cf37ee7a4fabc8b726398e411e2f9bb5cccbc"
+                ]
+              },
+              {
+                "episode": "opportunity197-36",
+                "receipt_sha256": "841b9381567ed12f92325e6566692ee7f1d0d6f0c4cb6506845d576fb55befc3",
+                "structure": "83f565a17d884bab4cfb094232a9573a712ad0ce3adb9bb200b2cd6a032e5e9a",
+                "verified_pair_workspaces": [
+                  "70eeba2a9d37598133ec95538ee4a4b062b1b4139780eac126afe5e3c4c063fd",
+                  "cfa5abadfc70e73391b9ff3165152783e4c9b4555562d4efbe1f9173dd18b0cd"
+                ]
+              },
+              {
+                "episode": "opportunity197-37",
+                "receipt_sha256": "446f08ac15f920f9a0bffed9aacbb09d745c1c2964ee3d31595c54579b55e6c3",
+                "structure": "51e5beb6bdb9eb806b52def05484ff57247b9707afd15eb9696868b46370229a",
+                "verified_pair_workspaces": [
+                  "d6c4a2db2447076e69e8d113caaf8fc70f36ecdf34819ad458c48b34a4fd7e2d",
+                  "140d7a262d8b038622f01328f18631e403edd8bd11eb5c7307939fa5c61316a2"
+                ]
+              },
+              {
+                "episode": "opportunity197-40",
+                "receipt_sha256": "d65e225adc038b9a15ab2fcad63d9218dcb29c4f7eab750f1b6ea587e90c5742",
+                "structure": "fb421b6de5c82583243e587716b4bc96f718aa146ef5955b24f1c341f415cd09",
+                "verified_pair_workspaces": [
+                  "b74f99127c5b9565c10bd7e83778a0830e39d03d1b4d84ad1580cffc21fe2c08"
+                ]
+              }
+            ],
+            "demonstrations_sha256": "927dbb4a21fd9ba80e3a7a5cd4405003d04b40c3eaee590f0453c2afe4ee502c",
+            "teacher_id": "teacher198-bfs",
+            "teacher_sha256": "95d37a715cd72d35546909a75dd31a9ca32e3e58ee601a135aeed1765e415987",
+            "checker_id": "checker198-closure",
+            "checker_sha256": "d4a7c9eab907839dc07857bd44bc48c14b06f52d47a9bf285500847552051d36",
+            "requested_teacher_cases": 48,
+            "requested_held_cases": 32,
+            "required_child_bytes": 99232,
+            "learning_authorized": false,
+            "admission_authorized": false,
+            "id": "slearn-ecbc6d2f95ba7b729d37a3b020cb4b7f00edc4c7"
+          },
+          "chosen": [
+            "slearn-ecbc6d2f95ba7b729d37a3b020cb4b7f00edc4c7"
+          ],
+          "assessments": [
+            {
+              "opportunity_id": "sopp-1594d7a383fe6fca8427e95ad4b0b99ea5d7609c",
+              "context": 23,
+              "compatible_structures": 16,
+              "verified_demonstrations": 16,
+              "class_counts": {
+                "0": 8,
+                "1": 8
+              },
+              "demonstrations": [
+                {
+                  "episode": "opportunity197-2",
+                  "receipt_sha256": "1775fef2d2e81c32bd59bc8cd40f6b4b3a5021255a887266fbc643d87af296d8",
+                  "structure": "96697e745426329fdbebf87789bd7a11fbdf269a25ffe3869f637998dbc0f9d4",
+                  "payload_sha256": "08ce198576329c6d2d0c50519723647cc452d1161c743e28ac96e968b35b0ebd",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-18",
+                  "receipt_sha256": "8ee22f95cf0cd805aaf3a3e5eec45e2d62be3c33c79bce4710151117d353c2e2",
+                  "structure": "e7a5877573f48ce1193cbab76c78ac5379903d18b3f5f0864783a5346588419b",
+                  "payload_sha256": "33044b5c07c58735fc19e3f818f3578be95496d2d00e5dd54d1a2fc739a6f2b0",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-13",
+                  "receipt_sha256": "4e6de1b1faa3656e921efd3b6c6edcb1ed0ecdd51a1f866b02c5537b24bf8898",
+                  "structure": "0116abcf0c332bce80c228f505b0dd79c66594f3b3baa709a19cd9d4ca2dea0b",
+                  "payload_sha256": "3ce2a57997a67fd387865ab4216b10b87803273bb9535241c357d48999ff6a9c",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-14",
+                  "receipt_sha256": "ab76afe3c02497155110610ca79437fd292b31d78773e04130224aac464e4292",
+                  "structure": "a68915cecf79f61afab485f54572b8233edd7539817c12c115e99f34873b90fc",
+                  "payload_sha256": "3d88e594194279148be65aabd2b015e7b1e34c7ea421a550ad31a6fdf6a1e100",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-1",
+                  "receipt_sha256": "f63651c2c3646fac8998b586dbb5038ca34a1c2159a00bc0e5ef10c51079b2c5",
+                  "structure": "1cfcc6d54ec17d71771ae39f36783ea1c26bda4a94d042078407e86d3b530847",
+                  "payload_sha256": "3eb496953fbbb1587065f8d6daa64b79b46c5b3877ae0203409c3f24be7c85d8",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-25",
+                  "receipt_sha256": "330eb5e293e53b4f920d6aa6607424d4d33a81618238797ec5f864940bf016f0",
+                  "structure": "4620493e91c2202d38bcc98cd37fbfed28396355baf2b189b8e78d36eb4a5a7a",
+                  "payload_sha256": "5de39032ec902466990bc5cfb5825a00383737c5778649868e80a717e65fb6a7",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-8",
+                  "receipt_sha256": "dd25077a9b1ece21d2f331f6a151ec6ccb7bbb2642cc6067d0c5242a94355bbf",
+                  "structure": "6a2640dd92d3863bcb90ad95611d195e54ab8198cef261740bc5cd9678411acf",
+                  "payload_sha256": "5dedd9076abe8d34bc4d02d66b471c0eec4d4c87b40ddc1b8a394d07d98400bf",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-34",
+                  "receipt_sha256": "12d69741a9cc4c642335efbd188c8a21f387ac8399a486a12326f751a3d8c96b",
+                  "structure": "efad88ec804de74367d7ce5b31e89a341161bb8c922223ecd7cf0886a5cc20a7",
+                  "payload_sha256": "6c42bc09a989d45cae7b5fff38342b09214f75bb8b2c39a671eea6e002838e90",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-26",
+                  "receipt_sha256": "6eb026d1860652b4bb99205fde9536f4449bf49bd21fca48398fcac2b6c6dd9b",
+                  "structure": "91704a1427e6f22ee1f082cfdcdafeb6adf2c09962c473d68941c6e9cc7525f9",
+                  "payload_sha256": "73e86174c94136a84ac845fa95732ff0471581844b36038d594882e73a433257",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-10",
+                  "receipt_sha256": "151dc7fb1a6c0de8e6735e8aad01e1ea163fbdc672491f3e91473c3b2fc3ef38",
+                  "structure": "e9f52651f255fc8adc0204692222721eacfdaea8da6d07d01f320da2ede7aa4e",
+                  "payload_sha256": "7730cf50e1bd23d43a5e6f095f3f77bfc4291d749635db7def4ec723b4a7b40e",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-6",
+                  "receipt_sha256": "79ff66757f1788b7175175b2dd1ee37fba9ce1fa23388066c4f2dcfe98d772d5",
+                  "structure": "b212723770e86f742f7fd0072e9f4bf73d0fe384d938bf5fcf1792a5393b9ca9",
+                  "payload_sha256": "8125b9cb3ba1516f540b6b2e0ce98f2e9a763798bbef934c25ec0fa58700fb6b",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-5",
+                  "receipt_sha256": "25ff24e9d8660ef814f9e240f11bf57e95a25c8ca6fdcfd675a5681ee88b5821",
+                  "structure": "26239bb8d9dfaed4a74077d011257649b114658ca6a158cd2faa5acb1cc5f4ef",
+                  "payload_sha256": "97e402ddf53a749da78a494f18dec9b11afeb79a83ad8bec6e72d35f025ae58f",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-9",
+                  "receipt_sha256": "44c5f5737ddfba0150ba99a4cbd98ee01e69f3b31fe32e4b9645e8ff1b30a5a1",
+                  "structure": "5de6ac646ac1453a6ccd728a2e88c527b6aeb7f7eb224a5d11d1fc7c995ebda7",
+                  "payload_sha256": "bb9ecf1ed651861dc48034f4874a9dbbe5aee85239007133da341330ae563405",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-31",
+                  "receipt_sha256": "360d546c3003a677ff006c55c105c5cbf7cceac50f659233aa8a23af12c9bd14",
+                  "structure": "b82cc91687ecc573f37367c1a968c393f470436c06f26d8abf1623a0597294a8",
+                  "payload_sha256": "dd95082ef6bda8195ae38d4adb0e7d51ef602a2b8c195440c479e5156f6d1f7f",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-23",
+                  "receipt_sha256": "845285742216b772395e2f63135fb826e5d49ba6039710e3f269b2a6ef067b87",
+                  "structure": "e466bdb6f30c3cb20d16c43d9dc71c912aadf4787c378f4bab16292ed9fa9a4d",
+                  "payload_sha256": "e2bb00e0920bfcea62ffacaac7157a79625f17e362f9c4cff8a82440382bb426",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-29",
+                  "receipt_sha256": "c62380343a107958697697202e256854f784d51c342d7c1e89d2b26facddb11f",
+                  "structure": "f02571d380f48ad03a9e51bd1d3b5fd462cbde6cdcbfdfaa2752decfb748c971",
+                  "payload_sha256": "e9bf6b85127ae9bd3e4a61cc635c120c390c9b4181011c59ca5aa235fdebb245",
+                  "label": 1
+                }
+              ],
+              "teaching_available": true
+            },
+            {
+              "opportunity_id": "sopp-fcca02c344a9d4e905b0f9e72d3de4e14959f5af",
+              "context": 98,
+              "compatible_structures": 0,
+              "verified_demonstrations": 0,
+              "class_counts": {
+                "0": 0,
+                "1": 0
+              },
+              "demonstrations": [],
+              "teaching_available": false
+            }
+          ]
+        },
+        "swapped-redundant-archive-b": {
+          "plan_sha256": "126d6d387af6bd5cd61612c634701addd900ecae548b3c6225b73adce0968da0",
+          "checkpoint": "c277c7790e0fcba7db7b2b780ee193b589ce510b1e871c65379f86c5243c200e",
+          "opportunity_sha256": "76cb2524b7e67db88b981dced86fb2b88a29952e69c99aec89236ab56e6ecba4",
+          "bid": {
+            "kind": "experimental-learning-request",
+            "operator": "binary-active-mean-readout-v1",
+            "opportunity_id": "sopp-8734e6ee6eb96e5edfd683258e7eb60ee9fcd24e",
+            "context": 23,
+            "parent": {
+              "artifact_sha256": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+              "bytes": 99220,
+              "count": 3,
+              "id": "g",
+              "kind": "graph",
+              "material_sha256": "7784d0e8ae90a4e81bca86ddac31498810d5b62a270e15783c4254c8fb14ecff",
+              "root": "graph"
+            },
+            "own_experience": [
+              {
+                "episode": "reactivated192-0",
+                "receipt_sha256": "be68dd1cdbde17ef17ba82a463728d8ce9f30330e6b7941eb9682a3fdba7d2fe",
+                "structure": "462ec8060be9d433134cf3b37480410715cd76d91ae424a585c9b8c3b2bd6603",
+                "verified_pair_workspaces": [
+                  "24b8a16c3129e1d06b5e2f5dead507ecd04a1a18773a3c1d8f990ef2dd9889fd"
+                ]
+              },
+              {
+                "episode": "reactivated192-1",
+                "receipt_sha256": "76a4e7367062d8ccbb2983de827fd71e5ad439edf0842ee4de1ae859c2986b4b",
+                "structure": "836068184279c8b8c1a732fb510cd952c75876f5b1846d525472a92b495e9f68",
+                "verified_pair_workspaces": [
+                  "7259176d31a72224d73d9ab70941eec1862825e3aef37389d7e3c96b397ac398"
+                ]
+              },
+              {
+                "episode": "reactivated192-2",
+                "receipt_sha256": "d061e5d579c2e952be32c0ea137047137b1a56d36b69f688a5c53d6672cb0bbf",
+                "structure": "67d760139ab23722e7e34b20017111ddde20dc4f8041ac536e4751c154294654",
+                "verified_pair_workspaces": [
+                  "6a1f90126418bf63e7b072dede6086706016a51db5b6b4fbc7aa238b6dce528a"
+                ]
+              },
+              {
+                "episode": "reactivated192-3",
+                "receipt_sha256": "38a75a54503b992f91e5df513e897ca355d4e55a0d3d65d55f4ce3f969ac7fa9",
+                "structure": "e2d49df16c5e50f8e4708fc8bb51fc2d2c7d2f3364451962656b9c898a904c3a",
+                "verified_pair_workspaces": [
+                  "be83fa77cea09c57249bfa8d9f17633b67dd34cf2cc3fe122efb607de29e90f1"
+                ]
+              },
+              {
+                "episode": "reactivated192-4",
+                "receipt_sha256": "63896b476b199b9c792180fd95a1c4ade8e12055cee8e3e85882c736c443da23",
+                "structure": "0aa8e2b2572528f9c2fb24d46f2cdde28c1b266d694a881cc5a3f7ef65868faf",
+                "verified_pair_workspaces": [
+                  "c4154dffdae80d95b79ef885b55846daf712c380ec079b49073c0ed210e9f16d"
+                ]
+              },
+              {
+                "episode": "reactivated192-5",
+                "receipt_sha256": "404737abc830681f6da03d3961b6a7307eecca8801f3ab0ffabf26e3c9f621aa",
+                "structure": "c4ae27251ad48870e4522944a1495dd54576ba4a8199dfa1ec719492d1a2dcdd",
+                "verified_pair_workspaces": [
+                  "19e30727e1121f3a5cad94d12e54c8422357bbccffd6f6bc8c6786c4669e26c4"
+                ]
+              },
+              {
+                "episode": "reactivated192-7",
+                "receipt_sha256": "ab8f7859430d3bd5b107f13540ef7bde335252543f9b2183800d9d51ed7cf9e0",
+                "structure": "7bad390b5ff0b2ade722982700e6b4a979e59504bec990e07a95d16191a3062e",
+                "verified_pair_workspaces": [
+                  "94326554a27093e5f8f26214e1dbd4a4f4d469a940eccaef0b2327232329f8ff"
+                ]
+              },
+              {
+                "episode": "reactivated192-10",
+                "receipt_sha256": "6e56acf53bb27bf7359cec039a473cf839e72f85754f6c4acc036d096f9c1303",
+                "structure": "feedd72fb5e0400f5c04d4be6f2342674c5030e05c27829bfa89107158aacff3",
+                "verified_pair_workspaces": [
+                  "ae40c1b260aecb20a2c04e0c08bd04a66268c1f8acb02b40c6ae94948bb6a632",
+                  "66e736dc7e853095e3503e451c23844065a5e7f3567800744226e49e9488145d"
+                ]
+              },
+              {
+                "episode": "reactivated192-11",
+                "receipt_sha256": "45d500ea2a9b34c755d3a19aeb623b0d04f938528e1d88d4dcf922b6f2593dff",
+                "structure": "7c0a59e1dfab04d78ce6593b091c0cc1dd8d94e09b5ee7dc8197edaba8ac536e",
+                "verified_pair_workspaces": [
+                  "3a2a8b8d2eaf96daa95bf794eeb8deaeca344d18f0212c7ebe16d428a401fb15",
+                  "0aefef3574703694aa354f7fa24aac611d29f9ff6933e7d5f57289f9cc29b0d2"
+                ]
+              },
+              {
+                "episode": "reactivated192-12",
+                "receipt_sha256": "5c1e87b7621f1e3a033435c6a854b216f1cdff2878fccac3650355d76c9e31b8",
+                "structure": "e369ef7e599ad734ee836d60528cf6baf3a282a4cbe371cb1f91455f15f7be6d",
+                "verified_pair_workspaces": [
+                  "be3032a391cf452b7e5b167907e062575d41e2e09e2c6e73b46ba94690aed2aa",
+                  "6d98ae4fed829e818e202fb64b29d2975e5e5e142a6027f1f503b0fb92969ff3"
+                ]
+              },
+              {
+                "episode": "reactivated192-13",
+                "receipt_sha256": "6d868f59234c883d2524137bf41b1e72826c6677ef0c255e0c7ed29d1ea2890a",
+                "structure": "11690ccd252f769074753f9d77578583946bc869abc1737f3752ef9a0f8fd5ae",
+                "verified_pair_workspaces": [
+                  "507447666dd5d247ffb1c531a97307b33619c9f36479469fe5426957c62f7f13"
+                ]
+              },
+              {
+                "episode": "reactivated192-14",
+                "receipt_sha256": "96ae732c1eebcc8cc395099adc207337b504fe192e2c8d1f6f2950a00a457ad2",
+                "structure": "fd51c983171244eedc0bcb4bd034689926b9546001577f47b132855116bbd7e7",
+                "verified_pair_workspaces": [
+                  "1468ec7d9af977dedb85a39b7a5b3673b5f3abe872cd10fefeb76cd45d9a283b"
+                ]
+              },
+              {
+                "episode": "reactivated192-16",
+                "receipt_sha256": "8c3258582fb34ee41d250aef11dc11cdb1ac0e28f096fb02f5fb40542bfc1c96",
+                "structure": "bc3ba8ca8cae9062474ab3136c8d924fd7fa73a5836abbf09c3b624079daac18",
+                "verified_pair_workspaces": [
+                  "2447f3e87a49364a3a002695a74383d190eedbda512f31e55c2d17822d99b847",
+                  "72e954e66489a3e42017b6804eda8fdf71d3b0a907cd20c9f8bacabe548b034c"
+                ]
+              },
+              {
+                "episode": "reactivated192-17",
+                "receipt_sha256": "ed09c46e658a60040ad1830307eb5f60db3fe7eda6e4f5f433ed4260104872e6",
+                "structure": "2088737fac8c8a5c414c51f6e8dfd108ad5740dcc6d1c310e3f494229a23371d",
+                "verified_pair_workspaces": [
+                  "f14d92561f2beaa57da83a856752c2e56b96719b947d696ea63f9173da431c5f",
+                  "73714798a9d7d0f88d0bd1495ff42bd69c929276f470322573071acc7683d5fd"
+                ]
+              },
+              {
+                "episode": "reactivated192-19",
+                "receipt_sha256": "cabcf1689ecece057b326668af899cb4ecde6e12b166adf35c8ab011c90d214f",
+                "structure": "ec79b1d18d558167b8ce0ee1afbcec2cd80bb22ce4c613a174c776e7cb45c350",
+                "verified_pair_workspaces": [
+                  "a7c34888fa87c48d8d4efb3348f91ee8e3fd9b3fadcb2cd4a1ca84da2575b5e5"
+                ]
+              },
+              {
+                "episode": "reactivated192-20",
+                "receipt_sha256": "70c20aa23a63cb62bd06bfc38aee78d3d4b6f60dea9b091513f26d64346ff8c2",
+                "structure": "d6be33c06455d5c873200901eea9a4264e25673adf4dee49e166b377fbd3d9d1",
+                "verified_pair_workspaces": [
+                  "b7c117ea5182bcc6099e3cb62a87b63dbb9f0edfe2010aaf59974bcd246c0d50"
+                ]
+              },
+              {
+                "episode": "reactivated192-22",
+                "receipt_sha256": "6acf86a605b7603e2bd65f6e2a0018049721f22125c166213394a3828b8c2609",
+                "structure": "3bdba4e54fc19fad9b9937733fb42d3057bf120d69be2f9e13aa2cce362b23b6",
+                "verified_pair_workspaces": [
+                  "a20e5dcf09b1baadd8a3c5f0b9fa714541dc0e5059b42cc60055e3ec4ef26817",
+                  "4761e80e300f238c87c8a9d540f699423127f0ac159b63be4c17d5b9ed0c4931"
+                ]
+              },
+              {
+                "episode": "reactivated192-23",
+                "receipt_sha256": "b120747592a5cc2b3c642679a3192c39e84f2a89f3482a3c7d5fc12fab41e967",
+                "structure": "3e9d1b60f9a01f716f0dd3e6e3234278099181f224203a214d485e3797c3c8b5",
+                "verified_pair_workspaces": [
+                  "b3397b2ad780329ff3786e6ecb96188fd9e3d2d252ba27a92483e9b0de3e0061",
+                  "d3412d5ac2480d1bc24feb166190b7bdcdb88a2257becf04aa294c014ab26fe9"
+                ]
+              },
+              {
+                "episode": "reactivated192-24",
+                "receipt_sha256": "716ede52d9a7b6cd8fb61574466ea672e53a61d6077291c5667ca0e1bc635cb4",
+                "structure": "4431e0ac76e1d9eaa7c9435e0ee2600e3bc1d04a5c92adff3e49dfd64b77ee23",
+                "verified_pair_workspaces": [
+                  "12e7ac8d3dd564fc1b2281a853fa56561bb3ebf7fddae7ef90765ef6b9bd315e",
+                  "fb12835aabf14480dc9d4c094a1ad95451c5b7cb4de0b42c0f726e8d8aa63f3f"
+                ]
+              },
+              {
+                "episode": "reactivated192-25",
+                "receipt_sha256": "81b4636b9102dc00b1a7da12d3ca420e1ed5b7482352b7996b49c85e6ee373a5",
+                "structure": "9177d0ef2bc394d6409cc99f7cb0f39b42bab24fe258773c819d65d9df7f9ba5",
+                "verified_pair_workspaces": [
+                  "e7c98332a95fbe635a8f1524e4ade3818a0137e977e5220d35593c0150229b05",
+                  "0fa5b979597d65165bfada207f310638fd0bad39427e5bf607d9157ebc591823"
+                ]
+              },
+              {
+                "episode": "reactivated192-26",
+                "receipt_sha256": "14fb0697dfd35e419af44f5984146c3b600f1e71f3d7652777c3400844ea405b",
+                "structure": "e2200157803f4729bf9921f3106a6981360d7315fff3e33078c241e212653bf6",
+                "verified_pair_workspaces": [
+                  "5f313fc24c0a955fffef0e8e9d61aa1ec4cf01fce0083f481b40de5fe3b17504",
+                  "78f87aad3fa79d3d07ff8c681fe9948280937a3f2b4300eb34402fadd381bd61"
+                ]
+              },
+              {
+                "episode": "reactivated192-27",
+                "receipt_sha256": "4666ad35826f7b3a03328157f85fd0121bdf41b4488e240fa3eb8dbb97973692",
+                "structure": "87acc4c5fe080b853273403178b18afb47ffb61e48d055c803418d05838691a9",
+                "verified_pair_workspaces": [
+                  "01289338db183befbc52377bb670eb731dad6703c5a92deefbf8ee6ba42e7635",
+                  "0805c3afe8d41e740709589310a7bebf606b83d635d11d6aa9daf7c96ea497b1"
+                ]
+              },
+              {
+                "episode": "reactivated192-28",
+                "receipt_sha256": "7402ccc8cc8e057dc4a335e93e0d0609d53e44fe458322a367f250865700298d",
+                "structure": "35b9c09a4ecf7e2794592ddc0413378fcacbe10d0be703e6ea8fcfb15d653dd8",
+                "verified_pair_workspaces": [
+                  "b10743692593e75c06497f3bf72721511f97fd3b39741897518e22bb89ecbde2"
+                ]
+              },
+              {
+                "episode": "reactivated192-29",
+                "receipt_sha256": "f7d7e34d6d113dd247b46185cc8155c9d8c3854851df8ad3e04bfc0022bc1672",
+                "structure": "2e641ba24c4f49ae312503e6a99376752d563df0044fb36d2e2311d6078c4ee8",
+                "verified_pair_workspaces": [
+                  "dabc2bbb0c84f0f75a500b1c65b3c4eac05536625c3ddc0cca407d000f4aa9e1"
+                ]
+              },
+              {
+                "episode": "reactivated192-30",
+                "receipt_sha256": "4770493c26d558cd5c8f0235758d8a7dd9153a808486589fef911b55cfedb1d5",
+                "structure": "0c063c28317e13d1438502a03b3ab7dde33aaca05a22f52d8a347cc95b63b129",
+                "verified_pair_workspaces": [
+                  "c14b06b226726abda57722f5f4b0ec9496a514d2174239b2f0bc66a614821916"
+                ]
+              },
+              {
+                "episode": "reactivated192-31",
+                "receipt_sha256": "8e986363c2d6475ecb98351243d5ac2fc42effb7474700ebac0f36974bfc764e",
+                "structure": "3ede80f7d4ec9bd2449af8791d8e02544d8f97bc9903ffe080c3104234d1e994",
+                "verified_pair_workspaces": [
+                  "bbce1159774a22160646e6dffc2c15403446f30e49179d17815bef1a0c88ee2a",
+                  "a34e5b83c6ee5362b8e5dbe35bb25cdce72cfc02cc4452a5d87666ed56623864"
+                ]
+              },
+              {
+                "episode": "reactivated192-32",
+                "receipt_sha256": "b08ce7a4d45533fe9b071772fde5cd969903a4353b89e28e2560cad906e7d34e",
+                "structure": "c0dfea4e597f4db56de0af47ce31b4791ec7b0328c0a46b6e0f77aee8d576b2c",
+                "verified_pair_workspaces": [
+                  "3cb15e8db269c67dbc98ffbcc77bfff0d19f69afb4c47208e68ca4f4dbf80a72"
+                ]
+              },
+              {
+                "episode": "reactivated192-33",
+                "receipt_sha256": "7d3ab23c4d4e72b616394902fd43a489f0268c81d536b1573184a736e8c88188",
+                "structure": "022b01ec215eedde7bb7dd7171c3374c2eca5cef21cb0952f6c8be94af73203f",
+                "verified_pair_workspaces": [
+                  "bed71d070f2616c86b6f2075a578dd6fd80f66a9b176e8af589178c89d302f90",
+                  "c5cd5ea9d4e305c01f11ea1ffa3bb397304b529fe0530963578d2e92489810b2"
+                ]
+              },
+              {
+                "episode": "reactivated192-35",
+                "receipt_sha256": "e0933658b4f1747d0bd33a581a07414fc4ff94c027a09be1fbf723d4466e3591",
+                "structure": "d941872b5171bbac94c5ff36c17862d8acacab6f995308856cd606729c97f734",
+                "verified_pair_workspaces": [
+                  "eaf8cbea78e5786f1d23f1d75a03bb67aa248152068c8146cc32b6dc4dc01cf4",
+                  "d8c95520fa32575cd35c41462ece71dfa13c36091d6f16e7fcfb20495d0ed168"
+                ]
+              },
+              {
+                "episode": "reactivated192-37",
+                "receipt_sha256": "771dd2b3049767d7e65a1cbc79aba8114a3c85e5b014771fa8686282c7aa555b",
+                "structure": "252f1bf8bf070f2b5795c875d052115b16f3da980175034f389fda8729afdd2c",
+                "verified_pair_workspaces": [
+                  "22ebb4f1912604f89fd8a43bcde6224f2bf8631c8cbf5ef083c6966add9d545c",
+                  "3a227516fe4be5d3de3297c161a8369dd99eab0aa8af090f3197638e9112cc29"
+                ]
+              },
+              {
+                "episode": "reactivated192-38",
+                "receipt_sha256": "d26633a4a7103b395dd9bdddc7d443979bcaf362e3c69ecb28549e8e023b44b9",
+                "structure": "4cba9e7ffd4816f2e3a4f13f6f4e62535198cb2bb6e2604974c68d8c25da73be",
+                "verified_pair_workspaces": [
+                  "c2eddc66f3f8d6f34884ddf5bdfed99169cc1adee4cef33b7ba0a9d03539bd6c",
+                  "a0f4a00ffce174841f521d1b77e303453296668333a1b1c823c6c59f77df8486"
+                ]
+              },
+              {
+                "episode": "reactivated192-39",
+                "receipt_sha256": "e795fa7084377b38e67126d2134397d434da14b9d22cbc0781f34bd99cdfbda1",
+                "structure": "c15b61c8cfcf6afb67bb44d16b83882b5963aa81807a2d4c284d61bdbee89aab",
+                "verified_pair_workspaces": [
+                  "79cdb617cd75754932dcf64edf29575a73ed2643a07cce4d6e1b51bee8974c8a"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-1",
+                "receipt_sha256": "b9017059ecb2a05144be58414cff1dcdaa15a632d09b18fcfa13a21303f727d1",
+                "structure": "e4b8445d978475726a8ebbeecbae6d8662a5857b135a19f916fe5a1d22438088",
+                "verified_pair_workspaces": [
+                  "a1da57f47852cad3a08e65b2e6be39ba134352244a5e9fa53ac02e50b461c284"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-2",
+                "receipt_sha256": "c1a5145ef3daea4c8ae016c9689da1ead881d8d9e17c7342224c1420a1c2232b",
+                "structure": "e0478b4c5460b9d90a53fc079cfe9555d8a74793f779d4bc5f157a51ae33b4b1",
+                "verified_pair_workspaces": [
+                  "3ae564f609cbd8b7ce7fe35528d9f0a0ca975c00280f6ce74a26f847f875b059",
+                  "830e8a92f7e4df845b22a6ff07909a7b090518a704e22fe31c1a0ec766ce21fa"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-3",
+                "receipt_sha256": "891a0a0edad08b3c0e3f62f7bb5f5526c59a70b0003dfa4e2f4874382b11f2f8",
+                "structure": "c58132b0e4d183d2acd49c730397593e6b3cc9c9854a1492ce9439d4607b2666",
+                "verified_pair_workspaces": [
+                  "5a3f69843ae4404d2078ad10a5ddf485d527e892658aee5de9b2488328c52cae"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-4",
+                "receipt_sha256": "e2e8611a1189835d4e30b04824658b5767542c94e3c4547fe7e872a132b35a4e",
+                "structure": "97f9347c91df87ccc3621d71784ce6dc0d0d0060dd4790af7ee1201a4b8b6fbb",
+                "verified_pair_workspaces": [
+                  "24f6dee0b65b7f484f2d16ef331653bd77bf02fda49901cc43e3629a6aaf5761"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-5",
+                "receipt_sha256": "50e1a7b8bea0d3f10a89682d3ec67c7f035ec3d68f66b5964962f8d909aa30b5",
+                "structure": "82e6be2677feba32714f1cb00dff9c9de138d65f75984523b0bbccb1c9791819",
+                "verified_pair_workspaces": [
+                  "5cbf8e2374c5b0b9ff5b19437fbe956e11271c2ed78f6da8c97a8d98c3802c9e"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-6",
+                "receipt_sha256": "e4a65dfa9a366bd8187d77eac3da15087b3e103c5f16db0fb7675d5bd0442aac",
+                "structure": "5ac2a379a2a88938b2a66c0b9c8e2b2d1fcd4aa4813756f47411e10ac598d83a",
+                "verified_pair_workspaces": [
+                  "2a21d0d6b28297037972a1e159330eabe4c1a3cbb0eacb1ec47662eb9fda1b77"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-7",
+                "receipt_sha256": "8fc703689a4410a226ed96ec78e42e882db4bc8b92bd087bdfb48f33a17c021d",
+                "structure": "81e82c3a313864652ff4d665d0c3b01fcad62fd81d35247203cc48b6727bfceb",
+                "verified_pair_workspaces": [
+                  "5c51c53f4678753987659926297396799816d12ec79b6929e365377a6ad867d7"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-9",
+                "receipt_sha256": "fc20f827b8f9a043d3f2aaf33e774d2ab299e569c457779e9d1e879cddb919e1",
+                "structure": "3d49fe4c4fc08283ccb047bfc23cc047678e579bfbb69b949ba98b54d3cf5527",
+                "verified_pair_workspaces": [
+                  "879a631e2f8d0d36f888bc9266970c96fba9443dd4d47e807d1d6e4cc6b4b7ef",
+                  "2406d5f40c4c5922a9a18820f50dcaa2560bd89c99f578483fdf1289bb7299f0"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-10",
+                "receipt_sha256": "da4ec4ce5c98ff111356db0109b430f12b916edadfe1f11eaa9a6a354c40a27c",
+                "structure": "936e523eabd14d5eb504498bd228f8559b69cd6d423a28c52d2ef6e94eb5d084",
+                "verified_pair_workspaces": [
+                  "354de350b1c0d48e86b99bdfdf4cee26bfeb049413fdd4b7f1b10b2ae5f2de3e"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-11",
+                "receipt_sha256": "62dd7d4ce126d2add42753322544b0b2290d75a9c47fad151d059bddb2b884e1",
+                "structure": "231050e85115bdd5865c8959172031016fcd3cbcf70af7c4e55f19ea841803ca",
+                "verified_pair_workspaces": [
+                  "62cd5c548136bc0cb3cf1eb28821ba5e1e01aa619ddcb218bf6c1e43e4cfd39b",
+                  "9a0d578180a57a949edc9a2bd092c89cdc141ea30e5eb517992ccaa024df1be1"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-12",
+                "receipt_sha256": "32c3c6e52d82ea322eb904fd253ccd369b588b8597bf444e3a8a23051346e29d",
+                "structure": "e9abfe14c40d880e59f487a34cd750559145262d6aaacc335f55dcce6d4d98c2",
+                "verified_pair_workspaces": [
+                  "d73249133e505936a0dc89765b26b2859aa240ac3ec1fce4c9fa2427ffc3cc1a"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-14",
+                "receipt_sha256": "dd78f68344446c1b54bae899a01a20684ca6670ff27bfcecf56c0fa1f6cd0b93",
+                "structure": "fb87cd828218e537746d9ee73130720788d70c5a18f75bb75f9ae0b87970388c",
+                "verified_pair_workspaces": [
+                  "f2e03194466e8d4df07da82d010e684fabfd94bd078b4a987e7ad320be41d94c",
+                  "a55216c5693bb73d8ad6b52cca8ee64a1d7db68c928dd615becd1fa247b216f3"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-15",
+                "receipt_sha256": "2797b62a66a0c5cf6f81a841242d02b5b3f31fdce01f0e8ccc0eb7aa50d3ed61",
+                "structure": "7659c90f215794b11269ac7f13c9dc89c574b6608ae6de1fa8902d96346b72c1",
+                "verified_pair_workspaces": [
+                  "8ccde50cb1fca84f7026487aa9231dc99eba29053ad725ff210ebe15edda0105",
+                  "1bc9b29e08b02d4f0fb71864541ca56c51ced5fd9c223c680eaedec9bfd7d83c"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-16",
+                "receipt_sha256": "390ecbc6bfc47a8b251684bbf74257eed943b4575bf099f7420161942a0e8aa7",
+                "structure": "1b266579c4c0a1701f5dc3ecd1bfdad614cd941abfcb46b98e1e11b981913f9c",
+                "verified_pair_workspaces": [
+                  "f11b387c16f3d6e15f10d9b32abe28817e8a7d0f8c0cbf283932745ac55d7bdf",
+                  "d53b8d1ad0b5c8d443e7258da8d341f5f439f4be06c12a56f3c8d389b2f6ef69"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-17",
+                "receipt_sha256": "7f8befb4cc319adc2402e04af9e200845e60293eb01c9a562b6c40b5fb473e91",
+                "structure": "1e1b933e9d98ad4df09b60c084e9256f6c1c015cdae8048c68227439ba47c55b",
+                "verified_pair_workspaces": [
+                  "482db5645087916fae54e4f2cbd9cffba418b88adbc3b1c157bcea4d8bc5d4f4",
+                  "723c7deba5a0bf3554b1222a881a3276087f3b46bd6c85bb82071f871db0f4f9"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-18",
+                "receipt_sha256": "c7d95c70c7fa6237349057a657e78e3161f9585840b4000bbdc374377362107b",
+                "structure": "f3334befdf9016d6b720bd0bbfbb0aa55386f86500c2f516e4da0c9ea7df4886",
+                "verified_pair_workspaces": [
+                  "a5fae35aa1716280de6074cf831fe0bd72921e98549085e3bd5b07d19a7d6dbc",
+                  "37b9a64b30e6b364ccb08373a37c691882ec9ea27e20895bc79fd6c3a53a86b3"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-20",
+                "receipt_sha256": "35482ddf013b0fb87a8203f4cf833201284ea320af98171cd5bcc9e9285265e3",
+                "structure": "4f9181fc12287b4f7b3e8e9172b4e0bfbd80af400728f0dd017d3a23972ae1ec",
+                "verified_pair_workspaces": [
+                  "ceea34f4d2280f1312a571232fc4cd59d192d27632b7ab65d15215ce3379fc6a"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-22",
+                "receipt_sha256": "bdb85792b17283f609c14b54db82efcbdecd6a59576162ba7562f686ae14b0f2",
+                "structure": "9b4f0eb10550de6ee4bd8a18102d4f1c1a643a0aa9f6103fecad577dd2a3a057",
+                "verified_pair_workspaces": [
+                  "ec136b8a160060838045ae2826574e958754dbde07330c49d48b039d150716df"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-24",
+                "receipt_sha256": "f3e3283abc17b665b16769776415013ea6b445f5950547cd3537a9babe5f0ff1",
+                "structure": "2747ad694f89dd19023262ae4181c62930899c1ccb538b87852c15909904247a",
+                "verified_pair_workspaces": [
+                  "e017eb5fd97bf3e0a1a36154b6a0479e7d9c1a5510fc2485fdedcce3b8ca0848",
+                  "9c29528c74c742f0eb5073c783d48b294be4ecb4e61b8c52d7b8c5a2a795c26e"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-26",
+                "receipt_sha256": "3417e140532fca78085a5eff8abaf2d41d2ea969509435c77f0acacc2fa37352",
+                "structure": "327a17468cbc0eb40184837e40bf642b7141795840cf0893376d6fb564114eec",
+                "verified_pair_workspaces": [
+                  "82e5475360935028fe4fb1c7a5f43305f77505a5918bce51b34a8af7b69e9e25",
+                  "199246585f3ac65e9f91847e7b6e13df94495772b37ec763e65b159d9b9b9591"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-27",
+                "receipt_sha256": "568ccf8e62bbe525d05c2354c3222957b56f09d55096e138a37f21a0b2626636",
+                "structure": "81d3c9cc09a714633eb03caca666658300028cbc474e9a872d157a90e277a3ec",
+                "verified_pair_workspaces": [
+                  "979d1e2673ec27f5e7989e69927ea3adec802c0cd66a49893ac23c891696f919"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-28",
+                "receipt_sha256": "42e585794c4967b7e38336ea40b1c388832bca7f8857806ffff9d7878149455e",
+                "structure": "adc8c3914e1482bf75ac73c30cba45bc6bf8a316a2cd44dfa000e59a77747d5e",
+                "verified_pair_workspaces": [
+                  "804bb506547b2e3271f221f954a17eb6e8c7d77c998fa57ffb39bac6fa03a1fe"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-29",
+                "receipt_sha256": "ee153414503ee7df4fabdac1cdc990d14eb1692541fd9bf879f20fa495446fda",
+                "structure": "43166e8dbbb53a67640fe1ff449d888c5cfe45166087e1590b9558b9e3e5561e",
+                "verified_pair_workspaces": [
+                  "f287020065341879a8ec26d88b08a6fdb8b74e73d80574ebea3a377b5a3d2842",
+                  "418b7a914c31e2df2ce528e9231d2d17bc720b0c2bb2d0eead7477d8704fa4ec"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-31",
+                "receipt_sha256": "cf026a1d685f99bf8766ae2945f9765d8c446d44079877715e6f65ffbc42d63f",
+                "structure": "14d49be70cbd26d0e799711d7516c6f8fa2a128e93597d507dbe44627ca14d3b",
+                "verified_pair_workspaces": [
+                  "97adb4e53685f5b237dd06fb875d9be07290862296e0f7e91f713dd21e1bd195",
+                  "4ab5fd622c5bdbedaed88a55742bb2b447fc44e619295c3ef33c9932c6ef8cff"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-32",
+                "receipt_sha256": "fecf43741fdc653aa72265f051e16d946e478345b1d1a4d616122d2327db05f0",
+                "structure": "9fa7a3f28b0fc7a7edeaf7e297e881656e942f3b7e62f701008c25d5d08fe00f",
+                "verified_pair_workspaces": [
+                  "abe41d46f2fac9cf360acc1125b1e684f705bbc4de5b276f2d4abb8261de397c",
+                  "3a42b71fb2e8231af163faeb929195e5c3c3711d20f8ca4d8b4498e236fcc01c"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-33",
+                "receipt_sha256": "5b06f2dea384e0d2024ac7b079058e2034cbe16895bb952dfdacde368f4678cb",
+                "structure": "9f48cdba8e0bc45a5c9ddccdc6d01e0e3f2505f985dc78a6511d79346291cb6c",
+                "verified_pair_workspaces": [
+                  "329f8f338faac441cffde6fbc01948a3a5868e67e93b8858e0236c24c2b4f58c",
+                  "4056d6a7c275f3846227078d04600a67ecb9d45e7e39084351b4d281b07fd3fd"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-34",
+                "receipt_sha256": "05668221d6831410e1b0f1da058ab34a900a474fd9babf564875931ecadd47c6",
+                "structure": "f45432106affc1571683621ccb204397f54c6b9eede0ce7557c7dbdeb683edd9",
+                "verified_pair_workspaces": [
+                  "a72528e97565a1b9b0c853b7c30e5ac76420f95c660db336641e131c12857feb"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-35",
+                "receipt_sha256": "be48e666df129840dbeca77d8db6e26d48fb2eb8d9826cc5182354fbfb5c1fe2",
+                "structure": "f6f8c37e69bda031fc38c313ca9170bf3df62ba91753244abb5346fb17f3ba7a",
+                "verified_pair_workspaces": [
+                  "be16177ca9c3100470740a9f49038dc6c672232f6bc33015f554a6f9182f1abd",
+                  "4ea7b4ecc29f338b66eeee80c4d6abe33c5923f1f1a6624dd8865a7428f290ec"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-36",
+                "receipt_sha256": "07b95d0e6dd2c293e691aee871cdf421b362fce21c655eff0422168b0f0752bf",
+                "structure": "8970346371fbf909ce876d4291af145a07d703b208c99665fd012463642b99c9",
+                "verified_pair_workspaces": [
+                  "a77165a3b5ee1a3dcc27a67f88256c848b2c3a3d66d542ae30dd32f07f7bb30c",
+                  "3ebcbc3d227e4e4ab36d2c3e6118d82c98f4f2472fff7660a004132041f7c98c"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-37",
+                "receipt_sha256": "f39511d1941850f1f22810b82f3e48aca66e5efdf3bc9c7c54ba7715ac307ecc",
+                "structure": "62199aaf0a94354a03cb42e2789445164f187ba8441ebd61fb5ac7cb7f03f360",
+                "verified_pair_workspaces": [
+                  "d6a1430c03ef3b0341d2cf4a69b26401f7959efe1c2884c064043d23a2f15102"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-38",
+                "receipt_sha256": "96ba807737679641b2e58edfafd134ca7fc3baaccd1214ef1fbc25fe7ae15603",
+                "structure": "4193c4808d3e798c730518b4208e297f9731be6638294924631698bebcc16110",
+                "verified_pair_workspaces": [
+                  "d4b614e65490d14a31c28af42ead3c72c2d14f25d3ec91bd2e967d326a3bb081"
+                ]
+              },
+              {
+                "episode": "reactivated-restore193-39",
+                "receipt_sha256": "773bf5c2c909798b2c1595089be75fcb2780bd3eb2d0eac3135d301c557f995d",
+                "structure": "9be58f3cc307d85650c23bcaa6e157956081e3747e2796d50b59630c645b7dd3",
+                "verified_pair_workspaces": [
+                  "d947be5f3184015f64fc82d2530d6665cf8803eb01c08e6fa6f47af64d3e5d11"
+                ]
+              },
+              {
+                "episode": "opportunity197-0",
+                "receipt_sha256": "72f38fbd7ad3c3587a46555a2ed293b31620cbf7f72878da2443cec3b1827dd4",
+                "structure": "b4760437705f0e0c0ae5a888045b4882a6d915fb2d9105ef0d746904aa7e6523",
+                "verified_pair_workspaces": [
+                  "26c356d632e63d937d16ee2c8dd33e367ef027eb76981cb9b6e253dfa7e0541c"
+                ]
+              },
+              {
+                "episode": "opportunity197-3",
+                "receipt_sha256": "9d6b27e6578297584d7a2571ccf09815ee7942dd4f8fa7d54db87d7b533e3c9b",
+                "structure": "7d7c37fbdd3e6bb758297937e26795f4e4fed9c490071007e7c0f2ba7b7e8ebb",
+                "verified_pair_workspaces": [
+                  "b428a9dcc1bdb4b0b7f4e96bb2027bb5076fb6b941d4a36b7471a115d755e457",
+                  "1fc2303d28eab10b90a959ca3406768aaed302afa94c6ecf7b3fc85cb31cd451"
+                ]
+              },
+              {
+                "episode": "opportunity197-4",
+                "receipt_sha256": "a1d376ef6d39553cf83be68440409c75fe83a17bccd43cfac5da428654377bda",
+                "structure": "13257ff141fe90ac740c93218d538a97b44ee857803abaa4797b083e2f4731ff",
+                "verified_pair_workspaces": [
+                  "7b3c4e9bac28aae5c143738a710aac8fd029aba67bdc2d29eff70b3020bd709e",
+                  "71ed17f2ce0b696b8c34fe3b0683e5e421bbc5c5fcb5fdf47d56ff12e73cc35b"
+                ]
+              },
+              {
+                "episode": "opportunity197-7",
+                "receipt_sha256": "74df1ef096180bf10c59605cb7171ef99e354b6b6fb40443cae7c03fec1dabf3",
+                "structure": "e4c76a6115eb68e4765c2eb5bd991e8be73c046964625939e5e0f0528629f9d8",
+                "verified_pair_workspaces": [
+                  "ab435e20bce4a1abbc203f0b802a0e72d02a1d0c15e136a39f9c02c5947472be",
+                  "415c772694aab331b6788fcb952ae500ca7df3d806ba494f9300b54749c3efc1"
+                ]
+              },
+              {
+                "episode": "opportunity197-12",
+                "receipt_sha256": "3b39da1cf68cd603e4e82634ee49c2677dfc64d9d0e8911244801ea6e08e1a9e",
+                "structure": "92bdb23df48890264775c0a7c14903e5e07469b87914bd4d96b9b51051f750e4",
+                "verified_pair_workspaces": [
+                  "62adad3ebd2353878b2e675536d95060e14a96ef41a21ecbca526856b6df6158",
+                  "0b278882f443174979edca0ac7641722cd205b369cbc5e275913bbc35c0aa2fa"
+                ]
+              },
+              {
+                "episode": "opportunity197-17",
+                "receipt_sha256": "6b26f3eeeacd262ca81732c65080f80409021314825a2a6d74bc47905e9478cb",
+                "structure": "81430d6bf102705a93e50e503b649079e08b12f46cd2d2ee7a622cef8ee7cbcc",
+                "verified_pair_workspaces": [
+                  "9f9eb558dc56c565065bae6a76eb34e1c0571467bb9625ca364cdc0f7fc796ba"
+                ]
+              },
+              {
+                "episode": "opportunity197-19",
+                "receipt_sha256": "b7e3c2ea9828d529637d7074d5847067cde094769a8355d94306c7c75ba337a4",
+                "structure": "35555da259cfcb5aff7904976e100afd0427f6091cc206103eb7697fb761f397",
+                "verified_pair_workspaces": [
+                  "77c083f5909295b5f0c81d85205096268f6a7d988b22820670b22eb64f09e9b2"
+                ]
+              },
+              {
+                "episode": "opportunity197-20",
+                "receipt_sha256": "cd23eb124f69fc93eb93e3e54367e34ec0f35ab619c17b700e8ee9712e23dd3d",
+                "structure": "abee0384afe4ea2312941b41a0d6bfb64ec759fe6816bd9530a529f44fdf0b23",
+                "verified_pair_workspaces": [
+                  "64f0d5fffd6b45261ef13b0c2f58b3104d645573ad5e28a3387f1547f8848da3"
+                ]
+              },
+              {
+                "episode": "opportunity197-21",
+                "receipt_sha256": "ae9c22ae3185fcd830702ebfb5cd3f43c2eb8aa9131774a9c7cc9205f9d6b15a",
+                "structure": "529d54da3fd75c0baf0cd1175b4b8beebbfc6c154ba45deb0f82f5bfcef9234f",
+                "verified_pair_workspaces": [
+                  "bc725ecb53b6fb7cdca12cf23714377b5af3a0c04d0e47332c4464b88864e10b"
+                ]
+              },
+              {
+                "episode": "opportunity197-28",
+                "receipt_sha256": "81fd662a37c248c72f5547c2c3e9ab6d6880405ede6e445f7a2148203f214b86",
+                "structure": "ace8354e29c9da2c55418d693b480831d002fe35a6802aef7ce64e01965050b2",
+                "verified_pair_workspaces": [
+                  "087ecb010ca5cd9b67bee750256afe059b3f06fecae9b444dea334536f6e457d",
+                  "8984cd666d48c7f2c22c9c8f5be93960f910535dc394b6ca56f35cc51bd7b8b5"
+                ]
+              },
+              {
+                "episode": "opportunity197-32",
+                "receipt_sha256": "100a5b5de70132e09bbffc6d122ffd10e37d93b624b8a3d50b5b49a6bd73f220",
+                "structure": "2932f1eed3f948fbaea66820513875af2ee9657f7903c45cf9ff30193a2f72b9",
+                "verified_pair_workspaces": [
+                  "cf905ab7f41f270fa633a3fd4ce96d5c9107d52729fc49533c384a3ab19581bf"
+                ]
+              },
+              {
+                "episode": "opportunity197-33",
+                "receipt_sha256": "ac1bd84922264d0cd4d9ac5395b7ce7c1b2bd8ff9cd1705bd0f6705f2033e9f4",
+                "structure": "9eb6d9bd27dfa7272a84c217ee1459b95db0b541b2b600c8c07d3d9a383a46ce",
+                "verified_pair_workspaces": [
+                  "d87dec99e0cc61aa920fde3319a5bc36302168b0dc3cca028b06b146fdceb160",
+                  "2b1c143066d737d9c02ceea875a1864b6c3f84f1d8afdacae09092994d546dce"
+                ]
+              },
+              {
+                "episode": "opportunity197-35",
+                "receipt_sha256": "a15b0722004b7d1bbc4b092b251c4b3140e03952f29c9823c2b8a6c14ecf45a1",
+                "structure": "40b5fbee18c2b421df3ee1c7bc447286581e04d3fe520a25a8632ec3f570910f",
+                "verified_pair_workspaces": [
+                  "82795ffde86c5c39ee8efb2abdd9a63ab6d48d1229aaca2e1c447d208eee9545"
+                ]
+              },
+              {
+                "episode": "opportunity197-36",
+                "receipt_sha256": "e7d3ba55cff4f549a0d6c23e59c88a72e0c482a096d6e19bcb5597b62f37950e",
+                "structure": "83f565a17d884bab4cfb094232a9573a712ad0ce3adb9bb200b2cd6a032e5e9a",
+                "verified_pair_workspaces": [
+                  "00afa58c2d63b2297576f4f0b86f7edbe6dc3f287519083f0c5b53d7b87e0737",
+                  "7916f94d94a194010d3327847aa9794f1803fe6a5f7dcc055f9225db5e875639"
+                ]
+              },
+              {
+                "episode": "opportunity197-37",
+                "receipt_sha256": "b9c864a049e4fa51e2496e143d028b845586e3db66add8c84af801771beef23d",
+                "structure": "51e5beb6bdb9eb806b52def05484ff57247b9707afd15eb9696868b46370229a",
+                "verified_pair_workspaces": [
+                  "f7c006bd7907f24161ea8d6ac9e8ca95900eb3aa54b8dd365d7c8d189c5dca1e",
+                  "64c5df76c3f1b2753e9458cc97193a95f6ab69d48f7abb9ee83536d31c2da701"
+                ]
+              },
+              {
+                "episode": "opportunity197-40",
+                "receipt_sha256": "a8f280e3f0ec8e2fa491b2a896af88d76ae43ead26cc48ea724c61dfadba54c7",
+                "structure": "fb421b6de5c82583243e587716b4bc96f718aa146ef5955b24f1c341f415cd09",
+                "verified_pair_workspaces": [
+                  "7321626f72fd069739f5fc2ad7823fe770e02eab5441e2b5148609454540353b"
+                ]
+              }
+            ],
+            "demonstrations_sha256": "dc4f4729cdfaee805a56478bd6ac9f129dcf2d065514a1f3816d450a010b9914",
+            "teacher_id": "teacher198-bfs",
+            "teacher_sha256": "95d37a715cd72d35546909a75dd31a9ca32e3e58ee601a135aeed1765e415987",
+            "checker_id": "checker198-closure",
+            "checker_sha256": "d4a7c9eab907839dc07857bd44bc48c14b06f52d47a9bf285500847552051d36",
+            "requested_teacher_cases": 48,
+            "requested_held_cases": 32,
+            "required_child_bytes": 99232,
+            "learning_authorized": false,
+            "admission_authorized": false,
+            "id": "slearn-a6a780fe86b58fbb0e753002ae597488be1cdb5c"
+          },
+          "chosen": [
+            "slearn-a6a780fe86b58fbb0e753002ae597488be1cdb5c"
+          ],
+          "assessments": [
+            {
+              "opportunity_id": "sopp-8734e6ee6eb96e5edfd683258e7eb60ee9fcd24e",
+              "context": 23,
+              "compatible_structures": 16,
+              "verified_demonstrations": 16,
+              "class_counts": {
+                "0": 8,
+                "1": 8
+              },
+              "demonstrations": [
+                {
+                  "episode": "opportunity197-2",
+                  "receipt_sha256": "018d91ac048f5d6a007818dd219f3d56b569f88de4801689e0053bf8d294e978",
+                  "structure": "96697e745426329fdbebf87789bd7a11fbdf269a25ffe3869f637998dbc0f9d4",
+                  "payload_sha256": "08ce198576329c6d2d0c50519723647cc452d1161c743e28ac96e968b35b0ebd",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-18",
+                  "receipt_sha256": "329e35ece3abd5a1642fd15035feeb4e09b644fecea85f4acb35a530a0b79377",
+                  "structure": "e7a5877573f48ce1193cbab76c78ac5379903d18b3f5f0864783a5346588419b",
+                  "payload_sha256": "33044b5c07c58735fc19e3f818f3578be95496d2d00e5dd54d1a2fc739a6f2b0",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-13",
+                  "receipt_sha256": "becf9c0102b1851a2dd3e07c06cd1b8fc96106aa3855285541baa897a02330c4",
+                  "structure": "0116abcf0c332bce80c228f505b0dd79c66594f3b3baa709a19cd9d4ca2dea0b",
+                  "payload_sha256": "3ce2a57997a67fd387865ab4216b10b87803273bb9535241c357d48999ff6a9c",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-14",
+                  "receipt_sha256": "6d086348f1c933d2701798182d9250797feef91c9fede357308563a3cf3982d8",
+                  "structure": "a68915cecf79f61afab485f54572b8233edd7539817c12c115e99f34873b90fc",
+                  "payload_sha256": "3d88e594194279148be65aabd2b015e7b1e34c7ea421a550ad31a6fdf6a1e100",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-1",
+                  "receipt_sha256": "e9d68541db29de6f2d70dbfb5c15bd3db78286bfdf70cb4927f8e8a89c3b59d4",
+                  "structure": "1cfcc6d54ec17d71771ae39f36783ea1c26bda4a94d042078407e86d3b530847",
+                  "payload_sha256": "3eb496953fbbb1587065f8d6daa64b79b46c5b3877ae0203409c3f24be7c85d8",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-25",
+                  "receipt_sha256": "b3fecc9f0b7906234b8fc8459b72e469d581c003c1a7ec4d1c61bd284981cb72",
+                  "structure": "4620493e91c2202d38bcc98cd37fbfed28396355baf2b189b8e78d36eb4a5a7a",
+                  "payload_sha256": "5de39032ec902466990bc5cfb5825a00383737c5778649868e80a717e65fb6a7",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-8",
+                  "receipt_sha256": "68cf90b33bd83e36407ee11a82973ee794a954b26c6b326c3b736c3bab0049a0",
+                  "structure": "6a2640dd92d3863bcb90ad95611d195e54ab8198cef261740bc5cd9678411acf",
+                  "payload_sha256": "5dedd9076abe8d34bc4d02d66b471c0eec4d4c87b40ddc1b8a394d07d98400bf",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-34",
+                  "receipt_sha256": "f0c8efe485a8305fdef45b4e65ceb163bf05512f32ca85bef37b40b966467402",
+                  "structure": "efad88ec804de74367d7ce5b31e89a341161bb8c922223ecd7cf0886a5cc20a7",
+                  "payload_sha256": "6c42bc09a989d45cae7b5fff38342b09214f75bb8b2c39a671eea6e002838e90",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-26",
+                  "receipt_sha256": "16dcd4ca26e4b0c3e06be3780d7d6f48242ba64bdf74ee59c3401093acf41fcb",
+                  "structure": "91704a1427e6f22ee1f082cfdcdafeb6adf2c09962c473d68941c6e9cc7525f9",
+                  "payload_sha256": "73e86174c94136a84ac845fa95732ff0471581844b36038d594882e73a433257",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-10",
+                  "receipt_sha256": "aac4822db6efad5ae382f3dcf837198008197dd3a4f8bf2db3f92bd96a2efe60",
+                  "structure": "e9f52651f255fc8adc0204692222721eacfdaea8da6d07d01f320da2ede7aa4e",
+                  "payload_sha256": "7730cf50e1bd23d43a5e6f095f3f77bfc4291d749635db7def4ec723b4a7b40e",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-6",
+                  "receipt_sha256": "3e5c7c3e630b65a4520fe477435561825de8fc058efc97e3e3b2a69e37e3d100",
+                  "structure": "b212723770e86f742f7fd0072e9f4bf73d0fe384d938bf5fcf1792a5393b9ca9",
+                  "payload_sha256": "8125b9cb3ba1516f540b6b2e0ce98f2e9a763798bbef934c25ec0fa58700fb6b",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-5",
+                  "receipt_sha256": "88edf6e1cd875668a80731be5a611007569ad630a4ae0fdf20e40e25addffb7b",
+                  "structure": "26239bb8d9dfaed4a74077d011257649b114658ca6a158cd2faa5acb1cc5f4ef",
+                  "payload_sha256": "97e402ddf53a749da78a494f18dec9b11afeb79a83ad8bec6e72d35f025ae58f",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-9",
+                  "receipt_sha256": "842a525db3c59a9e5e434a9d8a81d1696ae43831f6d65e65ab1c3b0289b97036",
+                  "structure": "5de6ac646ac1453a6ccd728a2e88c527b6aeb7f7eb224a5d11d1fc7c995ebda7",
+                  "payload_sha256": "bb9ecf1ed651861dc48034f4874a9dbbe5aee85239007133da341330ae563405",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-31",
+                  "receipt_sha256": "be1fcb48ba0f62794abb9239cc133b2309610cc1e29d8ac6a83ff0ad5a41fefd",
+                  "structure": "b82cc91687ecc573f37367c1a968c393f470436c06f26d8abf1623a0597294a8",
+                  "payload_sha256": "dd95082ef6bda8195ae38d4adb0e7d51ef602a2b8c195440c479e5156f6d1f7f",
+                  "label": 0
+                },
+                {
+                  "episode": "opportunity197-23",
+                  "receipt_sha256": "0ad1890fa6c9b2e0a3e80b9618e9c082ba0c708f00278f6da6e38b1050186012",
+                  "structure": "e466bdb6f30c3cb20d16c43d9dc71c912aadf4787c378f4bab16292ed9fa9a4d",
+                  "payload_sha256": "e2bb00e0920bfcea62ffacaac7157a79625f17e362f9c4cff8a82440382bb426",
+                  "label": 1
+                },
+                {
+                  "episode": "opportunity197-29",
+                  "receipt_sha256": "3e1890d50dd0f3741170a6e16f7c920d8f9f0f62dd5a10df82e51f390084dd4c",
+                  "structure": "f02571d380f48ad03a9e51bd1d3b5fd462cbde6cdcbfdfaa2752decfb748c971",
+                  "payload_sha256": "e9bf6b85127ae9bd3e4a61cc635c120c390c9b4181011c59ca5aa235fdebb245",
+                  "label": 1
+                }
+              ],
+              "teaching_available": true
+            },
+            {
+              "opportunity_id": "sopp-cce0c9fc5f97f750205a6677fd53561e02dc7a04",
+              "context": 98,
+              "compatible_structures": 0,
+              "verified_demonstrations": 0,
+              "class_counts": {
+                "0": 0,
+                "1": 0
+              },
+              "demonstrations": [],
+              "teaching_available": false
+            }
+          ]
+        }
+      },
+      "gates": {
+        "paired-redundant-archive-a": {
+          "current_exact_determinism": true,
+          "opaque_never_sent": true,
+          "verified_balanced_teaching": true,
+          "own_experience": true,
+          "local_request": true,
+          "capacity_refused": true,
+          "no_teaching_no_bid": true,
+          "disagreement_refused": true,
+          "forged_pin_refused": true,
+          "repinned_forgery_refused": true,
+          "stale_refused": true,
+          "no_authority": true,
+          "source_immutable": true
+        },
+        "paired-redundant-archive-b": {
+          "current_exact_determinism": true,
+          "opaque_never_sent": true,
+          "verified_balanced_teaching": true,
+          "own_experience": true,
+          "local_request": true,
+          "capacity_refused": true,
+          "no_teaching_no_bid": true,
+          "disagreement_refused": true,
+          "forged_pin_refused": true,
+          "repinned_forgery_refused": true,
+          "stale_refused": true,
+          "no_authority": true,
+          "source_immutable": true
+        },
+        "swapped-redundant-archive-a": {
+          "current_exact_determinism": true,
+          "opaque_never_sent": true,
+          "verified_balanced_teaching": true,
+          "own_experience": true,
+          "local_request": true,
+          "capacity_refused": true,
+          "no_teaching_no_bid": true,
+          "disagreement_refused": true,
+          "forged_pin_refused": true,
+          "repinned_forgery_refused": true,
+          "stale_refused": true,
+          "no_authority": true,
+          "source_immutable": true
+        },
+        "swapped-redundant-archive-b": {
+          "current_exact_determinism": true,
+          "opaque_never_sent": true,
+          "verified_balanced_teaching": true,
+          "own_experience": true,
+          "local_request": true,
+          "capacity_refused": true,
+          "no_teaching_no_bid": true,
+          "disagreement_refused": true,
+          "forged_pin_refused": true,
+          "repinned_forgery_refused": true,
+          "stale_refused": true,
+          "no_authority": true,
+          "source_immutable": true
+        }
+      },
+      "learning_request_pass": true,
+      "scope": "service-assisted local experimental bids, no training or production admission"
+    }
+  },
+  "dev199": {
+    "pr": 193,
+    "head": "b780114a81b33587d895b4176f594cd29a2da36c",
+    "base": "5f2990c6c081b89561d535a844dfb5f1d5ff8c5d",
+    "run": 47577551896,
+    "jobs": [
+      {
+        "id": 145854238210,
+        "name": "prepare",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "actual_result": null,
+    "planned": {
+      "prior": 7546,
+      "sources": 4,
+      "requests": 4,
+      "models": 24,
+      "teacher_cases": 48,
+      "held_cases": 32,
+      "child_bytes": 99232,
+      "staged_bytes_per_request": 595392,
+      "native_forwards": 3840,
+      "admission": false,
+      "autonomous_curriculum": false
+    }
+  },
+  "workflow_snapshots": {
+    "main": [
+      {
+        "id": 47577568462,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "dev195": [
+      {
+        "id": 47577598804,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47577598846,
+        "name": "Actual native serial variation qualification",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47577598865,
+        "name": "Managed graph WSP serial composition",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "dev197": [
+      {
+        "id": 47575970391,
+        "name": "Actual serial experience opportunities",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47575970316,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47575970312,
+        "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev198": [
+      {
+        "id": 47576785384,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47576785383,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47576785385,
+        "name": "Actual serial local learning requests",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev199": [
+      {
+        "id": 47577551864,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47577551831,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47577551896,
+        "name": "Actual serial requested competence acquisition",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
+}
