@@ -1,0 +1,213 @@
+{
+  "contract": "vibeweights-offline-artifact-backup-v1",
+  "repo": "Griggelor/VibeWeights",
+  "package": {
+    "filename": "VibeWeights_Originalartefakte_dev186-dev200.zip",
+    "bytes": 189172215,
+    "sha256": "0a599e409f3cee4a2ce7c1c7480786e5f665ebe075dc29654df0e935eb7a6470",
+    "location": "conversation download; durable user copy not yet confirmed"
+  },
+  "artifacts": [
+    {
+      "artifact_id": 15935135664,
+      "filename": "dev186-source.zip",
+      "bytes": 9068893,
+      "sha256": "81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc"
+    },
+    {
+      "artifact_id": 15936896027,
+      "filename": "dev187-selection.zip",
+      "bytes": 8902615,
+      "sha256": "23ad23bd619c10aba4c68df439a2b91f8090ab0a05b9343119366fb990db313e"
+    },
+    {
+      "artifact_id": 15936407588,
+      "filename": "dev188-readback.zip",
+      "bytes": 8800303,
+      "sha256": "db4b610fbd64cf9d8cbbcf727b13738553df22ca574ae464f617ff658fd350e9"
+    },
+    {
+      "artifact_id": 15938511411,
+      "filename": "dev189-archive.zip",
+      "bytes": 16328588,
+      "sha256": "bd0fde03dc9ca1d87cd206da1675749462636fd8fb4241c756c3ae0973ad8014"
+    },
+    {
+      "artifact_id": 15949060222,
+      "filename": "dev190-restore.zip",
+      "bytes": 9032041,
+      "sha256": "4d6194801c96f03df71f546cea097ba387c97633da39467eb5b16f15221708fe"
+    },
+    {
+      "artifact_id": 15949216960,
+      "filename": "dev190-portable-native.zip",
+      "bytes": 28022138,
+      "sha256": "4e14e07066fd98ee8fcc2a971e968a786d9ef109360b470cfa02a1a32e6d6aaf"
+    },
+    {
+      "artifact_id": 15949845213,
+      "filename": "dev190-portable-stage.zip",
+      "bytes": 28572782,
+      "sha256": "611a16f61f4eaacb50ff023716b0a96341cbaeab67d5a61638c4049e2ec501f7"
+    },
+    {
+      "artifact_id": 15948315961,
+      "filename": "dev190-portable-initial.zip",
+      "bytes": 28572782,
+      "sha256": "6ae45fb080a9bf0fefc5258552a29fc16985655285e86ad1a3c606c60c002dd4"
+    },
+    {
+      "artifact_id": 15949431618,
+      "filename": "dev191-utility.zip",
+      "bytes": 18597497,
+      "sha256": "5cbd7f89cacd207896daa4c49338a6c4db7765c57356e6c656e505884d2a24f9"
+    },
+    {
+      "artifact_id": 15951109260,
+      "filename": "dev191-readback.zip",
+      "bytes": 2490,
+      "sha256": "f9eadd08a662f81559c05ecbdc834f21888e5bb0622afab3fa54725327483b32"
+    },
+    {
+      "artifact_id": 15952116494,
+      "filename": "dev192-reactivation.zip",
+      "bytes": 9378662,
+      "sha256": "a27941950774834f9e1802cbfae8aadc65db1bc74f0950e575e3dace5139b01e"
+    },
+    {
+      "artifact_id": 15952482054,
+      "filename": "dev193-restore.zip",
+      "bytes": 9725051,
+      "sha256": "3a0c373cdc151291082b60ff5ec2b2b4b76b464e32454d2db117462738ee7bef"
+    },
+    {
+      "artifact_id": 15952389722,
+      "filename": "dev194-initial-gate-count-failure.zip",
+      "bytes": 423191,
+      "sha256": "73b6144471d5e59c25f65060a75f3d160a23a3ed7f130f475df03c5887cadb52"
+    },
+    {
+      "artifact_id": 15953243213,
+      "filename": "dev194-variation.zip",
+      "bytes": 423191,
+      "sha256": "345ec23b51f1f7cef52d0058080a7da45c1710f61e190ff3b8bae5f6f6aa687a"
+    },
+    {
+      "artifact_id": 15953540894,
+      "filename": "dev195-inference-mode-failure.zip",
+      "bytes": 1129,
+      "sha256": "a65b0ce39d36c81e6be351260426b227d66c6939ba11be35344819ef7350d2e9"
+    },
+    {
+      "artifact_id": 15953813463,
+      "filename": "dev195-qualification.zip",
+      "bytes": 14489,
+      "sha256": "b3c84ee0eef3dfcfeef95bc45882a5c5c9f4f5e18dd053170be9f3de4a9e2c85"
+    },
+    {
+      "artifact_id": 15955796985,
+      "filename": "dev196-teacher.zip",
+      "bytes": 270539,
+      "sha256": "65b7652e764f3bb2d69cab5a982a5bac1d2210172e75e392451a88b379914f7a"
+    },
+    {
+      "artifact_id": 15955153317,
+      "filename": "dev196-held.zip",
+      "bytes": 35579,
+      "sha256": "5093c34f3fd02072511a1ab84d0bbf88382704cb2e90fe4789937d821e41f09b"
+    },
+    {
+      "artifact_id": 15955414294,
+      "filename": "dev196-models.zip",
+      "bytes": 1158252,
+      "sha256": "5074ac7deaacd7e08313f1757e2d462825a3bc579d2ad605129c89721af576c6"
+    },
+    {
+      "artifact_id": 15955348893,
+      "filename": "dev196-evidence.zip",
+      "bytes": 13112,
+      "sha256": "f7f745c70246d98abc3ec326ea3b9c7af33ed50d1cdbd1e0a7f9cffd2106521d"
+    },
+    {
+      "artifact_id": 15956133735,
+      "filename": "dev197-opportunities.zip",
+      "bytes": 10181875,
+      "sha256": "b735b5804c50d2c515a751f7438d5cacabf3d53433feb5a2f5fc3d61e3d1ffad"
+    },
+    {
+      "artifact_id": 15956134615,
+      "filename": "dev198-requests.zip",
+      "bytes": 116503,
+      "sha256": "5a2c648b8f89ffa5e330e0bf9d5cbc8296727b9edb9a30e905e80679ca1c281e"
+    },
+    {
+      "artifact_id": 15957161037,
+      "filename": "dev199-teacher.zip",
+      "bytes": 275473,
+      "sha256": "0a1bb9493bf9cccfe877a57cc518dd91e458d8a72b5f81e8e310b4bed8dfcfb0"
+    },
+    {
+      "artifact_id": 15956816758,
+      "filename": "dev199-held.zip",
+      "bytes": 36643,
+      "sha256": "553e9880826d5bf404e81267ad2a7a7cf6c2efc1d5adbb078b1f1f9b3876a9c0"
+    },
+    {
+      "artifact_id": 15957395703,
+      "filename": "dev199-models.zip",
+      "bytes": 1165376,
+      "sha256": "ab0530c8a96a75f610ccfe9f43ab0ef586451fffd798017be3a75dc875189fd1"
+    },
+    {
+      "artifact_id": 15957366942,
+      "filename": "dev199-evidence.zip",
+      "bytes": 14052,
+      "sha256": "9ec5815c3807d93adabb59848ca3ea5b27c74a1e6b8d25607a99a4e760828fd9"
+    },
+    {
+      "artifact_id": 15958550150,
+      "filename": "dev200-assimilation-cohorts.zip",
+      "bytes": 12885,
+      "sha256": "81f8f19fdee166c676a922be503b6399202647c344ffe20efc023618492e81c9"
+    }
+  ],
+  "local_audit": {
+    "status": "PASS",
+    "archive_count": 27,
+    "original_zip_bytes": 189146131,
+    "verified_model_tensors": 24,
+    "recomputed_archived_readout_predictions": 768,
+    "checked_archived_receiver_outputs": 2304,
+    "dev200_prior_graph_structures": 7626,
+    "dev200_new_graph_structures": 192,
+    "practice": {
+      "21": 48,
+      "22": 48,
+      "23": 48,
+      "opaque": 8
+    },
+    "held": {
+      "21": 16,
+      "22": 16,
+      "23": 16,
+      "opaque": 8
+    },
+    "scope": "Offline byte integrity and readback from recorded state; not a new native execution or dev200 assimilation outcome."
+  },
+  "main": {
+    "head": "107af2dde42bbfc9fb57ea1d714bf813f2298fad",
+    "combined_cpu": 47578947054,
+    "pass": true
+  },
+  "dev200": {
+    "head": "7178e44e37ca81bb01a7fa1716bcf6dc6138709f",
+    "run": 47579120580,
+    "prepare_job": 145859257027,
+    "prepare_pass": true,
+    "measure_job": 145862045207,
+    "measure_status": "in_progress",
+    "practice_sha256": "f82a6121caf22081168626e89b836677bbd713b170e38757ce4521ae145de44c",
+    "held_sha256": "9de70151a4051fa8d2f3fcb2c61b10f47f5e1f65d083dd3a94ffaa300e9eb4c5",
+    "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71"
+  }
+}
