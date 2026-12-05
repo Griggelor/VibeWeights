@@ -1,0 +1,568 @@
+{
+  "date": "2026-12-05",
+  "refs": {
+    "main": "efb33dad1a448634cc80f692be5436e4c9c34a3b",
+    "dev194": "ea14e17d94894761f3e037acaf9db65351d81e0d",
+    "dev197": "7d9d92a693ff569976f7a7d48159cd3514703d6e",
+    "dev198": "5f2990c6c081b89561d535a844dfb5f1d5ff8c5d"
+  },
+  "main": {
+    "head": "efb33dad1a448634cc80f692be5436e4c9c34a3b",
+    "pr": 187,
+    "integrated_head": "e5e20cc40d2708d3138a59dcd3e4099ea7b42789",
+    "exact_blob_count": 1165,
+    "exact_blob_delta": 0,
+    "ci": "3/3 success",
+    "combined_cpu": 47576509489,
+    "prior_combined_cpu": 47575090600,
+    "prior_combined_pass": true
+  },
+  "dev194": {
+    "pr": 188,
+    "reconciled_head": "ea14e17d94894761f3e037acaf9db65351d81e0d",
+    "original_actual_pass": true,
+    "delta": 5,
+    "portable_delta": 6,
+    "overlap": 0
+  },
+  "dev197": {
+    "pr": 191,
+    "head": "7d9d92a693ff569976f7a7d48159cd3514703d6e",
+    "run": 47575970391,
+    "job": 145849245873,
+    "artifact": 15956133735,
+    "zip_sha256": "b735b5804c50d2c515a751f7438d5cacabf3d53433feb5a2f5fc3d61e3d1ffad",
+    "report": {
+      "status": "COMPLETED",
+      "contract": "serial-experience-opportunity-probe-v1",
+      "prior": 7514,
+      "new_graphs": 32,
+      "sources": 4,
+      "episodes": 168,
+      "dataset_sha256": "0b79153df72609617c002d1269e3e2c4e7406334f720295895392ac0b25105f4",
+      "records_sha256": "2704fd1dda838fdc22c47b82bda4d54eb8377aec2dfc2ca456faeba106900ed0",
+      "results": {
+        "paired-redundant-archive-a": {
+          "checkpoint": "5b2c7d95b226abeec7b1904e400eaf3f4407353f6a5390fa01a109b1e2010bd2",
+          "prior_checkpoint": "37f979aa3d9a1dc6b5fb3607bd385c2f490690d208f182d54cc1d68442795724",
+          "plan_sha256": "4d0806a921339badce5d2f64ab5694e3d7408d142c33a1afb15ec59a0422ebeb",
+          "observations": 122,
+          "contexts": [
+            {
+              "context": 21,
+              "distinct_payloads": 40,
+              "resolved": 40,
+              "unresolved": 0,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 0,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 22,
+              "distinct_payloads": 40,
+              "resolved": 40,
+              "unresolved": 0,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 0,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 23,
+              "distinct_payloads": 16,
+              "resolved": 0,
+              "unresolved": 16,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 16,
+              "candidate_for_exploration": true
+            },
+            {
+              "context": 77,
+              "distinct_payloads": 2,
+              "resolved": 0,
+              "unresolved": 2,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 2,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 98,
+              "distinct_payloads": 16,
+              "resolved": 0,
+              "unresolved": 16,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 16,
+              "candidate_for_exploration": true
+            },
+            {
+              "context": 99,
+              "distinct_payloads": 1,
+              "resolved": 0,
+              "unresolved": 1,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 1,
+              "candidate_for_exploration": false
+            }
+          ],
+          "requests": [
+            {
+              "context": 23,
+              "kind": "exploration-only",
+              "reason": "unresolved-without-native-work",
+              "distinct_unresolved": 16,
+              "evidence_sha256": "d49530e1ee70be11bc2677b963a5d6d7638df7733d835e3c5584108ad4b46aa5",
+              "owner": null,
+              "learning_authorized": false,
+              "admission_authorized": false,
+              "id": "sopp-672b1f5e0ed919df0efaa11f79d76291e192fc9b"
+            },
+            {
+              "context": 98,
+              "kind": "exploration-only",
+              "reason": "unresolved-without-native-work",
+              "distinct_unresolved": 16,
+              "evidence_sha256": "5d87998ec368b6b0dd65c347c02cb8b63bbe35a0638baf374acc0c80d4b42a34",
+              "owner": null,
+              "learning_authorized": false,
+              "admission_authorized": false,
+              "id": "sopp-8aa638d22d26b84575b45357b723cff33391e785"
+            }
+          ],
+          "chosen": [
+            "sopp-8aa638d22d26b84575b45357b723cff33391e785",
+            "sopp-672b1f5e0ed919df0efaa11f79d76291e192fc9b"
+          ]
+        },
+        "paired-redundant-archive-b": {
+          "checkpoint": "899ae62295fe349a31ce6dcc3fe20a1cb8f75a98d56f29446bc8964724b7e892",
+          "prior_checkpoint": "26ecbffdabca3bf0acb9ca45fa5027e4bd52fbb2f3aba069261bf0b0ed36a5e3",
+          "plan_sha256": "c4c338b8ffa2f72add79666b93e291d8ee0383faef325bc1f21ab4924ba75cbd",
+          "observations": 122,
+          "contexts": [
+            {
+              "context": 21,
+              "distinct_payloads": 40,
+              "resolved": 40,
+              "unresolved": 0,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 0,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 22,
+              "distinct_payloads": 40,
+              "resolved": 40,
+              "unresolved": 0,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 0,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 23,
+              "distinct_payloads": 16,
+              "resolved": 0,
+              "unresolved": 16,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 16,
+              "candidate_for_exploration": true
+            },
+            {
+              "context": 77,
+              "distinct_payloads": 2,
+              "resolved": 0,
+              "unresolved": 2,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 2,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 98,
+              "distinct_payloads": 16,
+              "resolved": 0,
+              "unresolved": 16,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 16,
+              "candidate_for_exploration": true
+            },
+            {
+              "context": 99,
+              "distinct_payloads": 1,
+              "resolved": 0,
+              "unresolved": 1,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 1,
+              "candidate_for_exploration": false
+            }
+          ],
+          "requests": [
+            {
+              "context": 23,
+              "kind": "exploration-only",
+              "reason": "unresolved-without-native-work",
+              "distinct_unresolved": 16,
+              "evidence_sha256": "dad2616d3f3a7524986b92b6d7741c60bc2404309d41a02f0074ddf0e8524014",
+              "owner": null,
+              "learning_authorized": false,
+              "admission_authorized": false,
+              "id": "sopp-90ddbbd6e70ab75ba415d06f9e688d4ad026f9d7"
+            },
+            {
+              "context": 98,
+              "kind": "exploration-only",
+              "reason": "unresolved-without-native-work",
+              "distinct_unresolved": 16,
+              "evidence_sha256": "b36226d9ae5c39b5fe4ea4213ecb1a2aef527dd8573632db35ae26a796e1b519",
+              "owner": null,
+              "learning_authorized": false,
+              "admission_authorized": false,
+              "id": "sopp-d6b31b98965ceaa041f8bf796142290009317430"
+            }
+          ],
+          "chosen": [
+            "sopp-d6b31b98965ceaa041f8bf796142290009317430",
+            "sopp-90ddbbd6e70ab75ba415d06f9e688d4ad026f9d7"
+          ]
+        },
+        "swapped-redundant-archive-a": {
+          "checkpoint": "7b620660def4954c1da91e1922bdacbed14360c65bb194a0a62042fdfc9f3773",
+          "prior_checkpoint": "488050a354f38fafe106860ea021da0e35e2b76f293f25d206e17af8c9a67aa2",
+          "plan_sha256": "cc07c320251dfc5fc9e711fa7e621d8fd4d470aaf58ce66deacef9e51575ef71",
+          "observations": 122,
+          "contexts": [
+            {
+              "context": 21,
+              "distinct_payloads": 40,
+              "resolved": 40,
+              "unresolved": 0,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 0,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 22,
+              "distinct_payloads": 40,
+              "resolved": 40,
+              "unresolved": 0,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 0,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 23,
+              "distinct_payloads": 16,
+              "resolved": 0,
+              "unresolved": 16,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 16,
+              "candidate_for_exploration": true
+            },
+            {
+              "context": 77,
+              "distinct_payloads": 2,
+              "resolved": 0,
+              "unresolved": 2,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 2,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 98,
+              "distinct_payloads": 16,
+              "resolved": 0,
+              "unresolved": 16,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 16,
+              "candidate_for_exploration": true
+            },
+            {
+              "context": 99,
+              "distinct_payloads": 1,
+              "resolved": 0,
+              "unresolved": 1,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 1,
+              "candidate_for_exploration": false
+            }
+          ],
+          "requests": [
+            {
+              "context": 23,
+              "kind": "exploration-only",
+              "reason": "unresolved-without-native-work",
+              "distinct_unresolved": 16,
+              "evidence_sha256": "0690c19fa1997aac9ee2d27565d9bfaea87806c0cedc8f0fde6333850e4a5b82",
+              "owner": null,
+              "learning_authorized": false,
+              "admission_authorized": false,
+              "id": "sopp-1594d7a383fe6fca8427e95ad4b0b99ea5d7609c"
+            },
+            {
+              "context": 98,
+              "kind": "exploration-only",
+              "reason": "unresolved-without-native-work",
+              "distinct_unresolved": 16,
+              "evidence_sha256": "1a8f5ddbb7949bfe756197a73748aea69b8833e142379e64906197e818db86b5",
+              "owner": null,
+              "learning_authorized": false,
+              "admission_authorized": false,
+              "id": "sopp-fcca02c344a9d4e905b0f9e72d3de4e14959f5af"
+            }
+          ],
+          "chosen": [
+            "sopp-fcca02c344a9d4e905b0f9e72d3de4e14959f5af",
+            "sopp-1594d7a383fe6fca8427e95ad4b0b99ea5d7609c"
+          ]
+        },
+        "swapped-redundant-archive-b": {
+          "checkpoint": "c277c7790e0fcba7db7b2b780ee193b589ce510b1e871c65379f86c5243c200e",
+          "prior_checkpoint": "ff8f611a546a3777de1bf0a7ee563876cb16bc348f0728ce5943f0873bee8a38",
+          "plan_sha256": "76cb2524b7e67db88b981dced86fb2b88a29952e69c99aec89236ab56e6ecba4",
+          "observations": 122,
+          "contexts": [
+            {
+              "context": 21,
+              "distinct_payloads": 40,
+              "resolved": 40,
+              "unresolved": 0,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 0,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 22,
+              "distinct_payloads": 40,
+              "resolved": 40,
+              "unresolved": 0,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 0,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 23,
+              "distinct_payloads": 16,
+              "resolved": 0,
+              "unresolved": 16,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 16,
+              "candidate_for_exploration": true
+            },
+            {
+              "context": 77,
+              "distinct_payloads": 2,
+              "resolved": 0,
+              "unresolved": 2,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 2,
+              "candidate_for_exploration": false
+            },
+            {
+              "context": 98,
+              "distinct_payloads": 16,
+              "resolved": 0,
+              "unresolved": 16,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 16,
+              "candidate_for_exploration": true
+            },
+            {
+              "context": 99,
+              "distinct_payloads": 1,
+              "resolved": 0,
+              "unresolved": 1,
+              "attempted_unresolved": 0,
+              "no_native_work_unresolved": 1,
+              "candidate_for_exploration": false
+            }
+          ],
+          "requests": [
+            {
+              "context": 23,
+              "kind": "exploration-only",
+              "reason": "unresolved-without-native-work",
+              "distinct_unresolved": 16,
+              "evidence_sha256": "91bcfbb62218fbeb430598c5f6c7cfb09dc656a1e73d235c06afdba793acd01e",
+              "owner": null,
+              "learning_authorized": false,
+              "admission_authorized": false,
+              "id": "sopp-8734e6ee6eb96e5edfd683258e7eb60ee9fcd24e"
+            },
+            {
+              "context": 98,
+              "kind": "exploration-only",
+              "reason": "unresolved-without-native-work",
+              "distinct_unresolved": 16,
+              "evidence_sha256": "b82ac825486bf56de8bceb6aaa42cdcb561a51df6beb4b250ee61a51791efc09",
+              "owner": null,
+              "learning_authorized": false,
+              "admission_authorized": false,
+              "id": "sopp-cce0c9fc5f97f750205a6677fd53561e02dc7a04"
+            }
+          ],
+          "chosen": [
+            "sopp-cce0c9fc5f97f750205a6677fd53561e02dc7a04",
+            "sopp-8734e6ee6eb96e5edfd683258e7eb60ee9fcd24e"
+          ]
+        }
+      },
+      "gates": {
+        "paired-redundant-archive-a": {
+          "exact_current_readback": true,
+          "stale_refused": true,
+          "known_solved": true,
+          "new_task_unresolved": true,
+          "distinct_new_context": true,
+          "duplicate_not_inflated": true,
+          "rare_not_requested": true,
+          "only_repeated_unresolved": true,
+          "bounded_capacity": true,
+          "no_attribution_or_learning": true,
+          "read_only": true,
+          "release": true,
+          "upstream_immutable": true
+        },
+        "paired-redundant-archive-b": {
+          "exact_current_readback": true,
+          "stale_refused": true,
+          "known_solved": true,
+          "new_task_unresolved": true,
+          "distinct_new_context": true,
+          "duplicate_not_inflated": true,
+          "rare_not_requested": true,
+          "only_repeated_unresolved": true,
+          "bounded_capacity": true,
+          "no_attribution_or_learning": true,
+          "read_only": true,
+          "release": true,
+          "upstream_immutable": true
+        },
+        "swapped-redundant-archive-a": {
+          "exact_current_readback": true,
+          "stale_refused": true,
+          "known_solved": true,
+          "new_task_unresolved": true,
+          "distinct_new_context": true,
+          "duplicate_not_inflated": true,
+          "rare_not_requested": true,
+          "only_repeated_unresolved": true,
+          "bounded_capacity": true,
+          "no_attribution_or_learning": true,
+          "read_only": true,
+          "release": true,
+          "upstream_immutable": true
+        },
+        "swapped-redundant-archive-b": {
+          "exact_current_readback": true,
+          "stale_refused": true,
+          "known_solved": true,
+          "new_task_unresolved": true,
+          "distinct_new_context": true,
+          "duplicate_not_inflated": true,
+          "rare_not_requested": true,
+          "only_repeated_unresolved": true,
+          "bounded_capacity": true,
+          "no_attribution_or_learning": true,
+          "read_only": true,
+          "release": true,
+          "upstream_immutable": true
+        }
+      },
+      "opportunity_pass": true,
+      "scope": "host supplied exposure stream, autonomous receipt-based exploration requests, no semantic gap/learning authority or admission"
+    }
+  },
+  "dev198": {
+    "pr": 192,
+    "head": "5f2990c6c081b89561d535a844dfb5f1d5ff8c5d",
+    "base": "7d9d92a693ff569976f7a7d48159cd3514703d6e",
+    "run": 47576785385,
+    "jobs": [
+      {
+        "id": 145851817309,
+        "name": "experiment",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "actual_result": null,
+    "planned": {
+      "sources": 4,
+      "requests": 4,
+      "demonstrations_per_source": 16,
+      "new_native_episodes": 0,
+      "requested_teacher_cases": 48,
+      "requested_held_cases": 32,
+      "child_bytes": 99232,
+      "learning_authorized": false,
+      "admission_authorized": false
+    }
+  },
+  "workflow_snapshots": {
+    "main": [
+      {
+        "id": 47576509489,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "dev194": [
+      {
+        "id": 47576543085,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47576543000,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47576543080,
+        "name": "Actual local serial variation",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev197": [
+      {
+        "id": 47575970391,
+        "name": "Actual serial experience opportunities",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47575970312,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47575970316,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev198": [
+      {
+        "id": 47576785383,
+        "name": "Managed graph WSP serial composition",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47576785385,
+        "name": "Actual serial local learning requests",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47576785384,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
+}
