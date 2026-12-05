@@ -318,8 +318,15 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         activation_credit=independent_activation(activation_credit,independent,results)
     changes=[]
     if learn:
-        for k in group:changes.append(pop._update(session,episode,k,"",x,activation_credit[k],.15))
+        locked=frozenset()
+        if pop.credit_policy==ASSIMILATION_POLICY:
+            from .serial_inherited_assimilation import InheritedPopulation
+            if type(pop) is InheritedPopulation:
+                locked=pop.inherited_owners
+        for k in group:
+            if k not in locked:changes.append(pop._update(session,episode,k,"",x,activation_credit[k],.15))
         for owner in group:
+            if owner in locked:continue
             for peer in group:
                 if owner==peer:continue
                 if consent:
