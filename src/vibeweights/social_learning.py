@@ -393,9 +393,14 @@ class SocialPopulation:
             chain=self._bind(session)
             from .social_selection import residency_snapshot
             residency=residency_snapshot(self.db,session,chain)
-            if self.credit_policy==social_serial.FOUR_POLICY and residency is not None:
-                from .serial_archive import require_archive_prepared
-                require_archive_prepared(self,residency)
+            if self.credit_policy==social_serial.FOUR_POLICY:
+                from .social_serial_context import ArchivedContextWspPeer
+                cold={k for k,p in self.cores.items() if type(p) is ArchivedContextWspPeer}
+                if cold and cold!=set((residency or {}).get('archived',[])):
+                    raise ContractError('serial archived descriptor requires exact archive state')
+                if residency is not None:
+                    from .serial_archive import require_archive_prepared
+                    require_archive_prepared(self,residency)
             prior=self.db.execute('SELECT spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?',(session,episode)).fetchone()
             if prior:
                 receipt=json.loads(prior[1])

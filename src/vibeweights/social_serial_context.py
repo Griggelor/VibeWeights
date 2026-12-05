@@ -5,8 +5,11 @@ native kernel receives the context tag or desired answer. The tag is only
 perceptual input to local experiential heads. Unknown transport abstains.
 """
 from collections import Counter
+from dataclasses import dataclass
+from .environment import identifier
+from .abi import ContractError
 
-from .social_serial import require,_cost
+from .social_serial import require,_cost,SerialPeer
 from .social_serial_consent import ConsentGraphPeer,ConsentWspPeer
 from .serial_workspace import WorkspaceLimits
 from .reachability_protocol import decode
@@ -67,9 +70,32 @@ class ContextWspPeer(ConsentWspPeer):
         return super().resolve(ws,request,raw) if raw is not None else (0.,0,0)
 
 
+@dataclass(frozen=True)
+class ArchivedContextWspPeer(SerialPeer):
+    """Identity only: no kernel, receiver, bridge, or implicit load path."""
+    id: str
+    artifact_sha256: str
+    required_bytes: int
+
+    def __post_init__(self):
+        identifier(self.id)
+        require(type(self.artifact_sha256) is str and len(self.artifact_sha256)==64 and
+            all(c in "0123456789abcdef" for c in self.artifact_sha256) and
+            type(self.required_bytes) is int and 0<self.required_bytes<2**30,
+            "context archived descriptor")
+
+    def _blocked(self,*args,**kwargs):
+        raise ContractError("context archived peer has no executable material")
+
+    ready=cost=request=publish=resolve=consent=choose_consent=contribute=_blocked
+
+
 def validate_population(pop,*,receivers=2):
-    require(receivers in (2,3) and pop.output_width==1 and Counter(type(c) for c in pop.cores.values())==
-        Counter({ContextGraphPeer:1,ContextWspPeer:receivers}),"context reference population")
+    kinds=Counter(type(c) for c in pop.cores.values())
+    ordinary=Counter({ContextGraphPeer:1,ContextWspPeer:receivers})
+    archived=Counter({ContextGraphPeer:1,ContextWspPeer:2,ArchivedContextWspPeer:1})
+    require(receivers in (2,3) and pop.output_width==1 and
+        (kinds==ordinary or (receivers==3 and kinds==archived)),"context reference population")
     peers=[c for c in pop.cores.values() if type(c) is ContextWspPeer]
     require(len({id(c.receiver) for c in peers})==len(peers) and
         len({id(c.bridge) for c in peers})==len(peers),"context independent receiver material")
