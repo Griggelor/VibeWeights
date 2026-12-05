@@ -1,0 +1,54 @@
+{
+  "contract": "dev200-budget-retry-v1",
+  "original_head": "7178e44e37ca81bb01a7fa1716bcf6dc6138709f",
+  "original_run": 47579120580,
+  "prepare_job": 145859257027,
+  "measure_job": 145862045207,
+  "failed_artifact": 15958181343,
+  "failed_zip_sha256": "e2f9e60ebda611d76ee91adbf0cfaa0464031c272556848e1654ccc0f9afeff0",
+  "partial_actual": {
+    "source": "paired-redundant-archive-a",
+    "baseline_episodes": 208,
+    "held_correct": {
+      "21": 16,
+      "22": 0,
+      "23": 0,
+      "opaque_abstain": 8
+    },
+    "clone_initial_committed_practice": 19,
+    "failed_episode": "practice-19",
+    "tag": 21,
+    "graph_size": 10,
+    "initial": [
+      "g"
+    ],
+    "recalled": [
+      "b",
+      "z"
+    ],
+    "shots": [
+      "learned",
+      "a"
+    ],
+    "members": [
+      "a",
+      "b",
+      "g",
+      "learned",
+      "z"
+    ],
+    "subsets": 32,
+    "owner_steps": 80,
+    "planned_native_forwards": 112,
+    "old_planning_cap": 80
+  },
+  "corrected_head": "c99f88866e56815d73adfe45c9ff23e19b56a4e8",
+  "retry_run": 47581015638,
+  "cpu": 47581015340,
+  "corrected_planning_cap": 112,
+  "actual_measurement_cap": 80,
+  "practice_sha256": "f82a6121caf22081168626e89b836677bbd713b170e38757ce4521ae145de44c",
+  "held_sha256": "9de70151a4051fa8d2f3fcb2c61b10f47f5e1f65d083dd3a94ffaa300e9eb4c5",
+  "scientific_gates_changed": false,
+  "actual_complete_result": null
+}
