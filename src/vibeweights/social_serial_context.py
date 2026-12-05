@@ -26,9 +26,10 @@ def native_payload(payload):
     return None
 
 
-def limits(payload):
+def limits(payload,*,receivers=2):
     raw=native_payload(payload);n=decode(raw)[0] if raw is not None else 1
-    return WorkspaceLimits(offers=1,requests=2,events=5,width=n,published_bytes=4*n)
+    require(receivers in (2,3),"context receiver limit")
+    return WorkspaceLimits(offers=1,requests=receivers,events=receivers+3,width=n,published_bytes=4*n)
 
 
 class ContextGraphPeer(ConsentGraphPeer):
@@ -66,12 +67,12 @@ class ContextWspPeer(ConsentWspPeer):
         return super().resolve(ws,request,raw) if raw is not None else (0.,0,0)
 
 
-def validate_population(pop):
-    require(pop.output_width==1 and Counter(type(c) for c in pop.cores.values())==
-        Counter({ContextGraphPeer:1,ContextWspPeer:2}),"context reference population")
-    receivers=[c for c in pop.cores.values() if type(c) is ContextWspPeer]
-    require(receivers[0].receiver is not receivers[1].receiver and
-        receivers[0].bridge is not receivers[1].bridge,"context independent receiver material")
+def validate_population(pop,*,receivers=2):
+    require(receivers in (2,3) and pop.output_width==1 and Counter(type(c) for c in pop.cores.values())==
+        Counter({ContextGraphPeer:1,ContextWspPeer:receivers}),"context reference population")
+    peers=[c for c in pop.cores.values() if type(c) is ContextWspPeer]
+    require(len({id(c.receiver) for c in peers})==len(peers) and
+        len({id(c.bridge) for c in peers})==len(peers),"context independent receiver material")
 
 
 def activation_targets(group,partner_credit):
