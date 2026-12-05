@@ -35,7 +35,7 @@ LIFECYCLE_PIN="51516c993117c4d7ea322c84d06a48eb7f3ae1fa883115cb4550b4b626b4fe5f"
 RECORDS_PIN="42e70860063fb3762536032254e115c602470347b6a080da614e5be173b30734"
 
 
-def fixtures():
+def fixtures(*,return_seen=False):
     with fixture_cache():
         old,prior=lifecycle_fixtures(return_seen=True)
         require(_hash(old)==LIFECYCLE_PIN and len(prior)==6674,"reactivation exact dev177 corpus")
@@ -72,7 +72,7 @@ def fixtures():
                     "expected":[y,0.,0.],"structure":r["structure"]})
         rows.extend(parity(parity_count));rng.shuffle(rows);out[phase]=rows
     require(len(seen)==6954 and len(out["reversed"])==88 and len(out["held"])==64,"reactivation fresh allocation")
-    return out
+    return (out,frozenset(seen)) if return_seen else out
 
 
 def main():
