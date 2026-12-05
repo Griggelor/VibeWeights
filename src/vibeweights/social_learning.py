@@ -295,7 +295,7 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None,cold_shots=False,selection_exclusions=None,native_work_budget=None,native_buffer_budget=None,serial_budget=None):
+            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None,cold_shots=False,selection_exclusions=None,native_work_budget=None,native_buffer_budget=None,serial_budget=None,failure_shots=0):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
@@ -313,6 +313,11 @@ class SocialPopulation:
             serial_budget=social_serial.normalize_budget(serial_budget)
         elif serial_budget is not None:
             raise ContractError('serial budget requires serial causal policy')
+        if type(failure_shots) is not int or failure_shots not in (0,1) or (failure_shots and (
+            self.credit_policy!=social_serial.CONTEXT_POLICY or learn is not True or all_active or shots
+            or type(empty_shots) is not int or not 0<=empty_shots<=2 or shot_recall
+            or selection_intervention is not None or selection_exclusions is not None)):
+            raise ContractError('serial local failure exploration policy')
         if native_buffer_budget is not None:
             native_buffer_budget=buffers.normalize(native_buffer_budget)
         if native_work_budget is not None:
@@ -378,6 +383,7 @@ class SocialPopulation:
         if native_work_budget is not None:spec['native_work_budget']=native_work_budget
         if native_buffer_budget is not None:spec['native_buffer_budget']=native_buffer_budget
         if serial:spec['serial_budget']=serial_budget
+        if failure_shots:spec['failure_shots']='local-failed-pair-request-v1'
         self.db.execute('BEGIN IMMEDIATE')
         try:
             # Genesis may execute native admission checks. Those are not
@@ -460,6 +466,14 @@ class SocialPopulation:
             empty_trigger=bool(empty_shots and not members)
             shot_count=empty_shots if empty_trigger else shots
             available=sorted(eligible-members)
+            failure_record=None
+            if failure_shots:
+                from .social_failure_exploration import requests
+                local=requests(self.db,session,list(z),initial)
+                triggered=bool(members and available and local and len(members)<member_budget)
+                if triggered:shot_count=1
+                failure_record={'contract':'local-failed-pair-request-v1','requests':local,'triggered':triggered,
+                    'available':available,'seed':seed,'member_budget':member_budget}
             n=min(shot_count,len(available),member_budget-len(members))
             cold_record=None
             if cold_shots:
@@ -469,6 +483,7 @@ class SocialPopulation:
             if selected is None:shot_ids=random.Random(seed).sample(available,n)
             else:
                 shot_ids=[selected]+random.Random(seed).sample([k for k in available if k!=selected],n-1)
+            if failure_record is not None:failure_record['selected']=shot_ids if failure_record['triggered'] else []
             for peer in shot_ids:
                 emit(Op.SHOT,peer);members.add(peer)
             exploration_members=set(shot_ids)
@@ -490,7 +505,7 @@ class SocialPopulation:
                 receipt=social_serial.execute(self,session,episode,x,z,payload,oracle,oracle_id,
                     spec_sha,eligible,members,initial,scores,events,shot_ids,exploration_members,
                     learn,serial_budget,residency,chain,selection_intervention,selection_exclusions,
-                    shot_recall,empty_shots,empty_trigger,attempted)
+                    shot_recall,empty_shots,empty_trigger,attempted,failure_record=failure_record)
                 self.db.commit()
                 return {**receipt,'historical':False}
             work_guard=None

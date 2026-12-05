@@ -23,7 +23,7 @@ from vibeweights.reachability_learned_gates import stage,teacher_examples
 from vibeweights.majority_curriculum import draw_rows,audit_rows
 from vibeweights.serial_mixed_prior_fixtures import draw_second
 from vibeweights.qwen3_fragments import _hash,_write
-from vibeweights.fixture_memo import fixture_cache
+from vibeweights.fixture_memo import fixture_cache,memoized_fixture
 from probe_graph_social_serial_mixed import fixtures as mixed_fixtures,prior_structures
 from probe_graph_social_serial_consent import fixtures as consent_fixtures
 from probe_graph_social_serial_context import fixtures as context_fixtures,Verifier,metrics
@@ -41,6 +41,7 @@ def require(ok,why):
     if not ok:raise ContractError(why)
 
 
+@memoized_fixture
 def prior_exclusions():
     with fixture_cache():
         seen=prior_structures()
@@ -67,6 +68,7 @@ def prior_exclusions():
     return seen
 
 
+@memoized_fixture
 def fixtures():
     seen=prior_exclusions()
     rows=draw_rows(seen,PLAN,seed=170101,max_payload=126);audit_rows(rows,seen,PLAN)

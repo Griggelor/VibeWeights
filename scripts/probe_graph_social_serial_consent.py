@@ -6,6 +6,7 @@ from pathlib import Path
 import torch
 
 from vibeweights.abi import ContractError
+from vibeweights.fixture_memo import memoized_fixture
 from vibeweights.coalition import Cooperation
 from vibeweights.social_learning import SocialPopulation
 from vibeweights.social_serial import CONSENT_POLICY,diagnostic_budget
@@ -28,6 +29,7 @@ def require(ok,why):
     if not ok:raise ContractError(why)
 
 
+@memoized_fixture
 def fixtures():
     seen=prior_structures();old,n=mixed_fixtures()
     require(n==len(seen)==4706 and _hash(old)==MIXED_PIN,"consent dev166 exact corpus")

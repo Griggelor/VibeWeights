@@ -229,11 +229,15 @@ def verify_history(db,receipt,policy=POLICY,*,population_spec=None):
             from .social_serial_consent import verify_decisions
             require(old["spec"]["payload_sha256"]==_hash(receipt["payload"]),"consent historical payload")
             verify_decisions(row["consent"],old)
+    if 'failure_exploration' in receipt:
+        require(policy==CONTEXT_POLICY,'serial failure exploration context')
+        from .social_failure_exploration import verify_requests
+        verify_requests(db,receipt)
 
 
 def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,members,initial,scores,events,
             shot_ids,exploration_members,learn,budget,residency,chain,selection_intervention,selection_exclusions,
-            shot_recall,empty_shots,empty_trigger,attempted):
+            shot_recall,empty_shots,empty_trigger,attempted,*,failure_record=None):
     require(pop.db.in_transaction,"serial caller transaction")
     validate_population(pop)
     plans,aggregate=plan(pop,payload,members)
@@ -335,6 +339,7 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
             "independent_competence":independent,"solo":solo,"empty":empty}}
     if consent:receipt["serial_causal"]["partner_credit"]=partner_credit
     if context:receipt["serial_causal"]["activation_credit"]=activation_credit
+    if failure_record is not None:receipt['failure_exploration']=failure_record
     if residency is not None:receipt["residency"]=residency
     if len(chain)>1:receipt["population_sha256"]=chain[-1][1]
     if selection_intervention is not None:receipt["selection_intervention"]=list(selection_intervention)

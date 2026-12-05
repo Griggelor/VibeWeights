@@ -30,10 +30,18 @@ def _freeze(value):
 
 
 @contextmanager
-def fixture_cache(max_entries=64):
+def fixture_cache(max_entries=64,*,share_nested=False):
     if type(max_entries) is not int or not 1 <= max_entries <= 128:
         raise ValueError("fixture cache entry bound")
-    token = _scope.set((OrderedDict(), max_entries))
+    if type(share_nested) is not bool:
+        raise ValueError("fixture cache nested sharing flag")
+    current=_scope.get()
+    # Opt-in outer audit shares one bounded LRU across nested fixture
+    # scopes. Default behavior (isolated nested scope) is unchanged.
+    if current is not None and current[2]:
+        yield
+        return
+    token = _scope.set((OrderedDict(), max_entries, share_nested))
     try:
         yield
     finally:
@@ -48,7 +56,7 @@ def memoized_fixture(fn):
         scope = _scope.get()
         if scope is None:
             return fn(*args, **kwargs)
-        store, limit = scope
+        store, limit, _ = scope
         bound = sig.bind(*args, **kwargs)
         bound.apply_defaults()
         key = (fn, _freeze(dict(bound.arguments)))
