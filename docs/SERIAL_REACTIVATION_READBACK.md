@@ -1,3 +1,7 @@
 # Cold reactivation utility readback — technical prerequisite
 
 No residency transition or new model training. Read the actual dev191 audit receipts from both separate audit databases, require external trusted report/current-checkpoint/cohort pins, revalidate the original selection evidence and archive authorization, exact history prefixes, all workspace receipts, eligibility and head pins, frozen local heads and the independently supplied oracle for each attempt. Recompute case-level causal recovery and normal cost/weight metrics, require exact report and record pins. Positive evidence is still not authority: the host must separately justify availability risk and the additional resource budget. Negative dev191 evidence is preserved, not repaired by changing the reader. Actual end-to-end cold readback and adversarial tests must be run on the dev191 result, not inferred from primitive tests. No model constructors or writes in readback.
+
+## Actual acceptance probe prepared
+
+The probe requires the actual dev191 artifact plus exact independent dataset and record pins (to be fixed by the trusted workflow after completion). All four sources and 640 actual receipts, independent recomputation including negative outcomes, wrong source/checkpoint/cohort/oracle, archive and full audit receipt corruption, no native construction, source immutability and no authority. The workflow will pin the actual artifact ZIP and input hashes once available. No scientific result assumed.
