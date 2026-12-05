@@ -1,0 +1,1608 @@
+{
+  "date": "2026-12-05",
+  "refs": {
+    "main": "ad6579fe5ad39bfa7c4c32a1d6a7bb0ecdb60076",
+    "dev192": "1529bff347db670c41115aed3c7af1599032b68b",
+    "dev195": "65848d732ee9760d104d4a08c935a86169d21581",
+    "dev196": "88fa8f871906af115995dfca836b98c28e80933c"
+  },
+  "main": {
+    "head": "ad6579fe5ad39bfa7c4c32a1d6a7bb0ecdb60076",
+    "readback_pr": 185,
+    "exact_blob_count": 1155,
+    "exact_blob_delta": 0,
+    "combined_cpu": 47572096974
+  },
+  "dev192": {
+    "pr": 186,
+    "head": "1529bff347db670c41115aed3c7af1599032b68b",
+    "base": "ad6579fe5ad39bfa7c4c32a1d6a7bb0ecdb60076",
+    "delta": 7,
+    "portable_delta": 6,
+    "overlap": 0,
+    "original_actual_pass": true
+  },
+  "dev195": {
+    "pr": 189,
+    "failed_head": "5bb58455cd1c00cf0d099b187778636b8c4e86b4",
+    "failed_run": 47569308108,
+    "failed_job": 145828214127,
+    "failed_artifact": 15953540894,
+    "failed_zip_sha256": "a65b0ce39d36c81e6be351260426b227d66c6939ba11be35344819ef7350d2e9",
+    "failure": "outer inference_mode prevents tensor version counter during WSP construction",
+    "head": "65848d732ee9760d104d4a08c935a86169d21581",
+    "retry_run": 47572084352,
+    "retry_job": 145836981483,
+    "artifact": 15953813463,
+    "zip_sha256": "b3c84ee0eef3dfcfeef95bc45882a5c5c9f4f5e18dd053170be9f3de4a9e2c85",
+    "report": {
+      "status": "COMPLETED",
+      "contract": "serial-variation-qualification-probe-v1",
+      "prior": 7402,
+      "new_graphs": 32,
+      "sources": 4,
+      "cases": 40,
+      "arms": 3,
+      "case_arm_evaluations": 480,
+      "native_forwards": 1536,
+      "dataset_sha256": "ca76279ae688df4ec6dc75b756bcb7dfc32e810a1681fc089275ee04044edcd8",
+      "records_sha256": "1d150a274ead839e2202433e272ab6824dd7ed3ae024734b590208f5fa6e6436",
+      "results": {
+        "paired-redundant-archive-a": {
+          "contract": "serial-variation-native-qualification-v1",
+          "checkpoint": "37f979aa3d9a1dc6b5fb3607bd385c2f490690d208f182d54cc1d68442795724",
+          "plan_sha256": "ba5b569b1ea97236a203617878f5b33dd252ffc60408137d2115cd4c2ded9487",
+          "candidate_pins": {
+            "clone": "f9fae034042ef9065e207fa01f05fa66c4c69b81bf55afc7ae2219e28f9ef980",
+            "mutation": "89116e470dc0783904a47d3524628c6c7cef89794a9c6a0231557c8b0ab99b64"
+          },
+          "dataset_sha256": "531ddba3174fbe628350ee2b409238c9c1ec0c613f5418779907f0885768e55a",
+          "records_sha256": "315ad3ae8e5f4aa103fbffd58633bf5dab6e9f2d6d511f970082e385e1dfe420",
+          "resident_cap": 792200,
+          "forward_budget": 384,
+          "arms": {
+            "parent": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            },
+            "clone": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            },
+            "mutation": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            }
+          },
+          "clone_reproduced": true,
+          "mutation_retains_all_families": true,
+          "cases_with_receiver_gain": 0,
+          "new_competence_claim": false,
+          "admitted": false,
+          "disposition": "RETAIN_EXPERIMENTAL"
+        },
+        "paired-redundant-archive-b": {
+          "contract": "serial-variation-native-qualification-v1",
+          "checkpoint": "26ecbffdabca3bf0acb9ca45fa5027e4bd52fbb2f3aba069261bf0b0ed36a5e3",
+          "plan_sha256": "1ebe4819835cd1731f079cad6acceba395675d952f7430d54bac1a6d4514cc45",
+          "candidate_pins": {
+            "clone": "2b63eac734c93b90e66e0d07643d78d54913f3ada4f80031f969402f8b8bfc85",
+            "mutation": "8938651b74ec1f0f291ce603e1d264c4a622f4c392a807b474a003a4caea4ded"
+          },
+          "dataset_sha256": "531ddba3174fbe628350ee2b409238c9c1ec0c613f5418779907f0885768e55a",
+          "records_sha256": "315ad3ae8e5f4aa103fbffd58633bf5dab6e9f2d6d511f970082e385e1dfe420",
+          "resident_cap": 792200,
+          "forward_budget": 384,
+          "arms": {
+            "parent": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            },
+            "clone": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            },
+            "mutation": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            }
+          },
+          "clone_reproduced": true,
+          "mutation_retains_all_families": true,
+          "cases_with_receiver_gain": 0,
+          "new_competence_claim": false,
+          "admitted": false,
+          "disposition": "RETAIN_EXPERIMENTAL"
+        },
+        "swapped-redundant-archive-a": {
+          "contract": "serial-variation-native-qualification-v1",
+          "checkpoint": "488050a354f38fafe106860ea021da0e35e2b76f293f25d206e17af8c9a67aa2",
+          "plan_sha256": "25b71756e7b9e8cd488295aa4d6608c56eb346309e3ec6a270fa556b35e7b9db",
+          "candidate_pins": {
+            "clone": "454e7eaa10f3c84fd3485be2efcada32d6e8c3435ddbbbc0b27219d745829ef6",
+            "mutation": "a057c0ebb91ed52d80535584176a729b571f93c86cb5e1e1da64836b6f36de98"
+          },
+          "dataset_sha256": "531ddba3174fbe628350ee2b409238c9c1ec0c613f5418779907f0885768e55a",
+          "records_sha256": "22142829a1fc5d8dd4306e896e6a002079b46ce8b17ff5764fb63df6c0f74b2d",
+          "resident_cap": 792200,
+          "forward_budget": 384,
+          "arms": {
+            "parent": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            },
+            "clone": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            },
+            "mutation": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            }
+          },
+          "clone_reproduced": true,
+          "mutation_retains_all_families": true,
+          "cases_with_receiver_gain": 0,
+          "new_competence_claim": false,
+          "admitted": false,
+          "disposition": "RETAIN_EXPERIMENTAL"
+        },
+        "swapped-redundant-archive-b": {
+          "contract": "serial-variation-native-qualification-v1",
+          "checkpoint": "ff8f611a546a3777de1bf0a7ee563876cb16bc348f0728ce5943f0873bee8a38",
+          "plan_sha256": "d822e288f7091a5c7b5b56410029c3a0f87d3d31cea6a08ca6281e2e895c0a90",
+          "candidate_pins": {
+            "clone": "fbe76fe6ca8ffd461a09c443343bc7661db94a371e1d6fcfa19084defd6ac9df",
+            "mutation": "ac35a0b5197053b1d23840548d191ce51df865ac1f6c98715e2ee6689331fc27"
+          },
+          "dataset_sha256": "531ddba3174fbe628350ee2b409238c9c1ec0c613f5418779907f0885768e55a",
+          "records_sha256": "22142829a1fc5d8dd4306e896e6a002079b46ce8b17ff5764fb63df6c0f74b2d",
+          "resident_cap": 792200,
+          "forward_budget": 384,
+          "arms": {
+            "parent": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            },
+            "clone": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            },
+            "mutation": {
+              "supported": 32,
+              "unsupported": 8,
+              "exact_state": 32,
+              "receiver_correct": {
+                "a": 32,
+                "b": 32,
+                "z": 32
+              },
+              "native_forwards": 128,
+              "bridge_calls": 96,
+              "families": {
+                "reachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-8": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-holdout-11": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unsupported": {
+                  "supported": 0,
+                  "exact_state": 0,
+                  "receiver_correct": {
+                    "a": 0,
+                    "b": 0,
+                    "z": 0
+                  }
+                },
+                "unreachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "reachable-holdout-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                },
+                "unreachable-structure_ood-9": {
+                  "supported": 4,
+                  "exact_state": 4,
+                  "receiver_correct": {
+                    "a": 4,
+                    "b": 4,
+                    "z": 4
+                  }
+                }
+              }
+            }
+          },
+          "clone_reproduced": true,
+          "mutation_retains_all_families": true,
+          "cases_with_receiver_gain": 0,
+          "new_competence_claim": false,
+          "admitted": false,
+          "disposition": "RETAIN_EXPERIMENTAL"
+        }
+      },
+      "gates": {
+        "paired-redundant-archive-a": {
+          "clone_exact": true,
+          "source_immutable": true,
+          "no_admission": true,
+          "actual_native_work": true,
+          "unsupported_abstention": true
+        },
+        "paired-redundant-archive-b": {
+          "clone_exact": true,
+          "source_immutable": true,
+          "no_admission": true,
+          "actual_native_work": true,
+          "unsupported_abstention": true
+        },
+        "swapped-redundant-archive-a": {
+          "clone_exact": true,
+          "source_immutable": true,
+          "no_admission": true,
+          "actual_native_work": true,
+          "unsupported_abstention": true
+        },
+        "swapped-redundant-archive-b": {
+          "clone_exact": true,
+          "source_immutable": true,
+          "no_admission": true,
+          "actual_native_work": true,
+          "unsupported_abstention": true
+        }
+      },
+      "measurement_pass": true,
+      "mutation_retention_pass": true,
+      "scope": "frozen exhaustive native diagnostic; identical mutation weights across four source-bound requests; not new competence or live admission"
+    }
+  },
+  "dev196": {
+    "pr": 190,
+    "head": "88fa8f871906af115995dfca836b98c28e80933c",
+    "base": "65848d732ee9760d104d4a08c935a86169d21581",
+    "run": 47572544044,
+    "actual_result": null,
+    "planned": {
+      "prior": 7434,
+      "teacher_cases": 48,
+      "held_cases": 32,
+      "sources": 4,
+      "models": 24,
+      "held_native_forwards": 3840,
+      "admitted": false,
+      "autonomous_curriculum": false
+    }
+  },
+  "workflow_snapshots": {
+    "main": [
+      {
+        "id": 47572096974,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "dev192": [
+      {
+        "id": 47572132369,
+        "name": "Real Qwen3 bounded cold exposure",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132473,
+        "name": "Real Qwen3 local proposal coordination",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132389,
+        "name": "Actual productive serial reactivation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132397,
+        "name": "Graph two-cycle local evolution and retention",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132381,
+        "name": "Real Qwen3 verified shadow pair cooperation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132437,
+        "name": "Real Qwen3 same-proof consolidation calibration",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132489,
+        "name": "Qualified native archive lifecycle",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132480,
+        "name": "LoopedWSP social ABI admission",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132400,
+        "name": "Real Qwen3 local shadow practice growth",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132483,
+        "name": "Real Qwen3 shot-rooted coalition recall",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132474,
+        "name": "Social native causal serial execution",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572132464,
+        "name": "Graph stratified local reward replay",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47572132384,
+        "name": "Real Qwen3 fragment social reference",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47572132392,
+        "name": "Experiential social-head reference",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572132434,
+        "name": "Real cooperative Q8 functional retention",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47572132447,
+        "name": "Actual dev131 Q8 journal compatibility",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47572132413,
+        "name": "Graph recurrent native integration",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47572132324,
+        "name": "Real Qwen3 causal peer credit and experience order",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132005,
+        "name": "Managed contextual serial native application",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132124,
+        "name": "Real Qwen3 segment-aware consolidation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132219,
+        "name": "Real Qwen3 historical conflict negotiation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572132153,
+        "name": "Qwen3 structural fragment A0",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572131989,
+        "name": "Olmicro native social ABI admission",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572132076,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572132053,
+        "name": "Real Qwen3 shared native blocks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572132162,
+        "name": "Real Qwen3 blind fragment evolution",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572131935,
+        "name": "Real fragment isolated activation credit",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47572132364,
+        "name": "Managed serial causal retention diagnostics",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572131993,
+        "name": "Real Qwen3 experiential peer deference",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572132142,
+        "name": "Real Qwen3 local nonlinear social heads",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572132254,
+        "name": "Graph verified redundant invitation feedback",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572132002,
+        "name": "Real Qwen3 exact composite negotiation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572131944,
+        "name": "Actual single serial archive",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572132093,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47572132342,
+        "name": "Real Qwen3 directional self credit",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47572131997,
+        "name": "Qualified native experiential reactivation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572132166,
+        "name": "Real Qwen3 bounded empty workspace exploration",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47572132072,
+        "name": "Real Qwen3 additive social population growth",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "dev195": [
+      {
+        "id": 47572084326,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47572084344,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47572084352,
+        "name": "Actual native serial variation qualification",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev196": [
+      {
+        "id": 47572543868,
+        "name": "Managed graph WSP serial composition",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572543568,
+        "name": "VibeWeights CPU CI",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47572544044,
+        "name": "Actual serial variation competence acquisition",
+        "status": "queued",
+        "conclusion": null
+      }
+    ]
+  }
+}
