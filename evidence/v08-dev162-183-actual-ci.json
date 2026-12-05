@@ -1,0 +1,3384 @@
+{
+  "date": "2026-12-04",
+  "dev162": {
+    "pr": 151,
+    "head": "3d562f41cb80259c30d109bfaf36daa6944ab3d2",
+    "merged": "4f3292e1e3983815fd7d462cf63bf421b6ce74e4",
+    "exact_head": {
+      "success": 4,
+      "total": 4
+    },
+    "previous_combined_cpu": {
+      "run": 47348061510,
+      "conclusion": "success"
+    },
+    "combined_cpu": {
+      "run": 47350599118,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "dev163": {
+    "pr": 152,
+    "head": "eae28c5b07cf9ee058c20bbf914726e675e572c1",
+    "exact_head": {
+      "success": 33,
+      "total": 33
+    },
+    "actual": {
+      "run": 47348805992,
+      "job": 145095477708,
+      "conclusion": "success",
+      "unit_tests": 7,
+      "prior": 3618,
+      "new_graphs": 32,
+      "practice": 8,
+      "held": 24,
+      "results": {
+        "direct": {
+          "verified": 24,
+          "joint": 24,
+          "native_forwards": 96
+        },
+        "trained": {
+          "verified": 24,
+          "joint": 24,
+          "native_forwards": 96
+        }
+      },
+      "budget_rollback": true,
+      "oracle_rollback": true,
+      "cold_replay": true,
+      "frozen_heads": true,
+      "serial_social_pass": true,
+      "dataset_sha256": "1a54862cd0939328bc956b3a29443d2f53af6f78f62f75a9465622aaf7c24810",
+      "records_sha256": "449d87817f65c60a1ca68d3efac4ecaad1b9ce915befe850f6200ceeeb9b6426",
+      "artifact": 15848183640,
+      "zip_sha256": "ab0ede2a2a43c464d77fd2987af108b5b9d03a1c343c11d2fdb2d03e8ab28710"
+    },
+    "merged": "0910dff8a186ec5a8fae843d299e1e5a3d728926",
+    "combined_cpu": {
+      "run": 47387269573,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "dev164": {
+    "pr": 153,
+    "head": "9ed56f331d30d4637955a3a01a112703bda196d4",
+    "exact_head": {
+      "success": 4,
+      "total": 4
+    },
+    "actual": {
+      "run": 47350221624,
+      "job": 145100367651,
+      "conclusion": "success",
+      "unit_tests": 4,
+      "historical_exclusions": 3650,
+      "new_graphs": 384,
+      "histories": 2,
+      "teacher_per_history": 48,
+      "held_per_history": 144,
+      "seeds": 3,
+      "artifacts": 54,
+      "teacher_and_parent_files_absent": true,
+      "original_and_relabel_equal": true,
+      "results": {
+        "fixed-sum-v1": {
+          "trained": 132,
+          "initial": 72,
+          "reversed": 12,
+          "one_step": 72,
+          "old": 144,
+          "n12": 12
+        },
+        "active-mean-v1": {
+          "trained": 144,
+          "initial": 72,
+          "reversed": 0,
+          "one_step": 72,
+          "old": 144,
+          "n12": 24
+        },
+        "active-mean-size-v1": {
+          "trained": 144,
+          "initial": 72,
+          "reversed": 0,
+          "one_step": 72,
+          "old": 144,
+          "n12": 24
+        }
+      },
+      "n12_cases": 24,
+      "primary_pass": true,
+      "acquisition_pass_by_pooling": {
+        "fixed-sum-v1": false,
+        "active-mean-v1": true,
+        "active-mean-size-v1": true
+      },
+      "dataset_sha256": "66371ada93911b9f52a1587de4dcbea34e6007d1a82f44d2d9e865ac716a3d48",
+      "prediction_sha256": "d8415d8ff8094d6bd9c689113d1d841242605ab6b1375023f90f436127a4fdd2",
+      "artifact": 15850398017,
+      "zip_sha256": "435d30e5d9b670bbb91d3046c58a969ead50fdb6da8a206530124474feabab50"
+    },
+    "merged": "67c0db55325381e940a397ed048e1de1b52be98c",
+    "combined_cpu": {
+      "run": 47398708843,
+      "status": "completed",
+      "linux": "success",
+      "windows": "in_progress",
+      "conclusion": "success"
+    }
+  },
+  "dev165": {
+    "pr": 154,
+    "head": "52001fe1fd501ba7952b79726414eadc1ad91cfa",
+    "base": "9ed56f331d30d4637955a3a01a112703bda196d4",
+    "planned_new_graphs": 672,
+    "planned_exclusions": 4034,
+    "planned_histories": 2,
+    "planned_new_teacher_labels": 48,
+    "planned_held_new": 144,
+    "planned_held_retention": 144,
+    "planned_artifacts": 18,
+    "workflow": 47351237008,
+    "actual_job": 145103911191,
+    "actual_result": {
+      "run": 47351237008,
+      "job": 145103911191,
+      "conclusion": "success",
+      "targeted_tests": 5,
+      "prior": 4034,
+      "new_graphs": 672,
+      "histories": 2,
+      "seeds": 3,
+      "first_teacher_per_history": 48,
+      "second_teacher_per_history": 48,
+      "held_second": 144,
+      "held_retention": 144,
+      "second_trained": 144,
+      "second_initial": 72,
+      "second_reversed": 0,
+      "second_one_step": 72,
+      "first_retained": 144,
+      "first_retained_new_cases": 144,
+      "reachability_retained": 288,
+      "original_and_relabel_exact": true,
+      "weight_bytes": 99244,
+      "parent_and_teacher_files_absent": true,
+      "two_cycle_pass": true,
+      "dataset_sha256": "3c45aa1e5a6c7c72e512acd589620358f612226ec8ec37702db33e00f03c6df2",
+      "prediction_sha256": "88d1790436562e0c05620ec96e9c16a613dd1eb07748e09fa7fe17d9fea23886",
+      "artifact": 15848344533,
+      "zip_sha256": "bf2be3e287f1294613b275e07257af2482c55e95f66b745141090c20b321c877"
+    },
+    "exact_head": {
+      "success": 3,
+      "total": 3
+    },
+    "merged": "771eeb8d86c16e21d9a8c9076eedc68cd1d176e6",
+    "combined_cpu": {
+      "run": 47416999484,
+      "status": "completed",
+      "linux": "success",
+      "windows": "in_progress",
+      "conclusion": "success"
+    }
+  },
+  "scope": "snapshot of actual CI reports and staged candidate; no automatic admission, general task/partner selection, registry, GPU/UMA or Objective 1 acceptance",
+  "dev166": {
+    "pr": 155,
+    "initial_head": "79def3e8fd55684d1820973dca133b5f2593bebc",
+    "head": "459d6be1cc3744a6357d5b6cd7a636679dcc05e3",
+    "base": "0910dff8a186ec5a8fae843d299e1e5a3d728926",
+    "planned": {
+      "historical_exclusions": 4706,
+      "graph_structures": 192,
+      "practice": 160,
+      "held": 80,
+      "owners": 3,
+      "ports": 3,
+      "graph_payload_max": 48,
+      "families": [
+        "graph",
+        "serial",
+        "parity",
+        "mixed",
+        "neither"
+      ],
+      "control": "constant",
+      "primary": "generic normalized hashed leading-symbol histogram"
+    },
+    "actual_result": {
+      "run": 47387964123,
+      "job": 145233295619,
+      "conclusion": "success",
+      "targeted_tests": 10,
+      "prior": 4706,
+      "new_graphs": 192,
+      "practice": 160,
+      "held": 80,
+      "results": {
+        "histogram": {
+          "graph": {
+            "joint": 16,
+            "native_forwards": 16,
+            "owner_steps": 16
+          },
+          "serial": {
+            "joint": 16,
+            "native_forwards": 64,
+            "owner_steps": 64
+          },
+          "parity": {
+            "joint": 16,
+            "native_forwards": 16,
+            "owner_steps": 16
+          },
+          "mixed": {
+            "joint": 16,
+            "native_forwards": 256,
+            "owner_steps": 192
+          },
+          "neither": {
+            "joint": 16,
+            "native_forwards": 0,
+            "owner_steps": 0
+          },
+          "total": {
+            "joint": 80,
+            "correct_release": 80,
+            "native_forwards": 352,
+            "owner_steps": 288
+          }
+        },
+        "constant": {
+          "total": {
+            "joint": 16,
+            "correct_release": 80,
+            "native_forwards": 512,
+            "owner_steps": 960
+          }
+        },
+        "all_active": {
+          "native_forwards": 512,
+          "owner_steps": 960
+        }
+      },
+      "mixed_social_pass": true,
+      "dataset_sha256": "2519f96fceff4d80478531edb2281eaf4f0757a227f8213421c1bc42a4da0d2b",
+      "records_sha256": "cfb827fc4c1fa8ebd65774397ceef913877cdc3ba682c7dacb909d6bfd16e613",
+      "artifact": 15869595259,
+      "zip_sha256": "a33c71aa58f7e5298be0e23ea0677f97575ca0b7ce2158477458327cbf1fd4e8"
+    },
+    "scope": "bounded supplied typed transport; no general multi-hop, alternate peer consent, managed residency or autonomous admission",
+    "exact_head_snapshot": {
+      "success": 35,
+      "total": 35,
+      "retry": {
+        "run": 47387963848,
+        "original_failed_job": 145233295943,
+        "cause": "HTTP429 downloading pinned Qwen LICENSE from Hugging Face before native execution",
+        "retry_job": 145270933050,
+        "conclusion": "success",
+        "code_changed": false
+      }
+    },
+    "merged": "dcae103ea09e68da332786dee4f22fbec17c12f2",
+    "combined_cpu": {
+      "run": 47418771021,
+      "status": "completed",
+      "linux": "success",
+      "windows": "in_progress",
+      "conclusion": "success"
+    }
+  },
+  "dev167": {
+    "pr": 156,
+    "head": "0a63ae523c94d3d4a23da57f57b78de955662394",
+    "base": "459d6be1cc3744a6357d5b6cd7a636679dcc05e3",
+    "planned": {
+      "historical_exclusions": 4898,
+      "graphs": 96,
+      "practice": 32,
+      "held": 64,
+      "held_even": 32,
+      "held_odd": 32,
+      "owners": 3,
+      "compatible_receivers": 2,
+      "assignments": 2,
+      "controls": [
+        "trained",
+        "untrained"
+      ],
+      "forced_membership": true,
+      "impulse": "constant",
+      "real_subset_count": 8
+    },
+    "actual_result": {
+      "run": 47399311686,
+      "job": 145273119068,
+      "conclusion": "success",
+      "targeted_tests": 12,
+      "prior": 4898,
+      "new_graphs": 96,
+      "practice": 32,
+      "held": 64,
+      "results": {
+        "good-first-trained": {
+          "correct": 64,
+          "preferred": 64,
+          "odd_correct": 32,
+          "even_correct": 32
+        },
+        "good-first-untrained": {
+          "correct": 64,
+          "preferred": 64,
+          "odd_correct": 32,
+          "even_correct": 32
+        },
+        "bad-first-trained": {
+          "correct": 64,
+          "preferred": 64,
+          "odd_correct": 32,
+          "even_correct": 32
+        },
+        "bad-first-untrained": {
+          "correct": 32,
+          "preferred": 0,
+          "odd_correct": 0,
+          "even_correct": 32
+        }
+      },
+      "trained_total": 128,
+      "untrained_total": 96,
+      "pair_controls": true,
+      "pair_credit": true,
+      "frozen_heads": true,
+      "budget_rollback": true,
+      "historical_replay": true,
+      "consent_pass": true,
+      "dataset_sha256": "4a0d64a0ec2e62e7cc44e4dc29369a75e35b8acde4d818cbcea7ff243509dc2e",
+      "records_sha256": "042bf4b1941ce8a2558352818dbc0ad18cb6ea3f47c00e906ccc481cf3f54c80",
+      "artifact": 15876383008,
+      "zip_sha256": "93ce4fb3fb7528195037185790b25e9cf9d9115df78fa83c356f30b652e9a919"
+    },
+    "scope": "local learned grant preference among compatible actual paired/swapped bridge receivers; not full activation selection, contextual specialization, registry, arbitrary semantics or general multi-hop",
+    "exact_head_snapshot": {
+      "success": 34,
+      "total": 34
+    },
+    "merged": "8f38d4f9c4d715caebb6b7ee7ed7f434254c7945",
+    "combined_cpu": {
+      "run": 47422064527,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "dev168": {
+    "pr": 157,
+    "head": "7f4c6b032125f930339f7831c6ded7378056cbaf",
+    "base": "0a63ae523c94d3d4a23da57f57b78de955662394",
+    "planned": {
+      "historical_exclusions": 4994,
+      "new_graphs": 160,
+      "practice": 80,
+      "held": 112,
+      "practice_graphs": 64,
+      "held_graphs": 96,
+      "unsupported_per_phase": 16,
+      "contexts": [
+        "reachable",
+        "unreachable"
+      ],
+      "receiver_id_assignments": 2,
+      "controls": [
+        "histogram",
+        "constant"
+      ],
+      "forced_practice": true,
+      "natural_held": true,
+      "forced_held_reference": true
+    },
+    "actual_result": {
+      "run": 47417467469,
+      "job": 145336900187,
+      "conclusion": "success",
+      "targeted_tests": 14,
+      "prior": 4994,
+      "new_graphs": 160,
+      "practice": 80,
+      "held": 112,
+      "receiver_assignments": 2,
+      "results": {
+        "histogram_per_assignment": {
+          "joint": 112,
+          "correct": 112,
+          "forced_correct": 112,
+          "forced_preferred": 112,
+          "native_forwards": 384,
+          "forced_native_forwards": 960,
+          "owner_steps": 384,
+          "forced_owner_steps": 1344,
+          "unsupported_abstained": 16
+        },
+        "constant_per_assignment": {
+          "joint": 0,
+          "correct": 16,
+          "native_forwards": 96,
+          "owner_steps": 112,
+          "forced_correct": 88,
+          "forced_preferred": 64
+        }
+      },
+      "joint_total": 224,
+      "context_pass": true,
+      "dataset_sha256": "7bffb548b7ac5a30ab1dd0084914771bd26a593a5a3877044ac27e53cd542907",
+      "records_sha256": "a02f1e1bd77df00caca02915f44ad3c4a98cb2b4b7c124845e78f68f1e5d6418",
+      "artifact": 15885726320,
+      "zip_sha256": "a9af9ced1ca110d444765b2389b5761d41a34cf40a17cf9d366ee0444ec0f92c"
+    },
+    "scope": "supplied two graph transport context symbols, same native graph input; contextual local activation and producer consent, not arbitrary task discovery or managed admission",
+    "run": 47417467469,
+    "job": 145336900187,
+    "exact_head_snapshot": {
+      "success": 34,
+      "total": 34
+    },
+    "merged": "e0d36b24182d08590e371f55bdc737e1fde73fd8",
+    "combined_cpu": {
+      "run": 47424250223,
+      "status": "completed",
+      "linux": "success",
+      "windows": "in_progress",
+      "conclusion": "success"
+    }
+  },
+  "dev169": {
+    "pr": 158,
+    "initial_head": "be8fa0e89c2613a935f1b730c92c2e0164ba8a01",
+    "head": "a7139bb55564f2ebea4c8258b104b28670cbea27",
+    "base": "dcae103ea09e68da332786dee4f22fbec17c12f2",
+    "planned": {
+      "historical_exclusions": 5154,
+      "graph_structures": 144,
+      "qualification_graphs": 48,
+      "held_graphs": 96,
+      "held_native_episodes": 576,
+      "weights_bytes": 99244,
+      "tasks": [
+        "reachability",
+        "majority",
+        "second"
+      ],
+      "task_tags": [
+        13,
+        23,
+        24
+      ],
+      "graph_payload_max": 48,
+      "controls": [
+        "trained",
+        "initial",
+        "shuffled"
+      ],
+      "registry_pin": true,
+      "weight_work_buffer_refusal": true
+    },
+    "run": 47420421943,
+    "job": 145347169118,
+    "actual_result": {
+      "run": 47420421943,
+      "job": 145347169118,
+      "conclusion": "success",
+      "targeted_tests": 4,
+      "prior": 5154,
+      "new_graphs": 144,
+      "qualification_cases": 48,
+      "held_graphs": 96,
+      "held_native_episodes": 576,
+      "qualification": {
+        "trained": {
+          "qualified": true,
+          "reachability": 48,
+          "majority": 48,
+          "second": 48,
+          "sha256": "c51dc7c6033638f4323d49b95b4237f482c07175203fab8a4c943beee3773a6e"
+        },
+        "initial": {
+          "qualified": false,
+          "reachability": 48,
+          "majority": 48,
+          "second": 36,
+          "sha256": "35c0d910fb25c20ffe3ab6af0a4b3c8fd954e68975844efd578e0bf1e1ab3a59"
+        },
+        "shuffled": {
+          "qualified": false,
+          "reachability": 48,
+          "majority": 48,
+          "second": 0,
+          "sha256": "1ef7aa6839ecda01464ca3c2569b6e4d05221acf1fb63bae46423e878d9ab311"
+        }
+      },
+      "original_and_relabel_same": true,
+      "counts": {
+        "reachability": {
+          "original": 96,
+          "relabel": 96
+        },
+        "majority": {
+          "original": 96,
+          "relabel": 96
+        },
+        "second": {
+          "original": 96,
+          "relabel": 96
+        }
+      },
+      "weight_bytes": 99244,
+      "registry": "d787a0d37c4c6b818e23f3b8e7ca556d202648608e025382d1106ee0fc8dcdcf",
+      "missing_and_negative_refused": true,
+      "weight_work_buffer_refused": true,
+      "frozen_heads": true,
+      "cold_registry": true,
+      "historical_replay": true,
+      "fresh_restart": true,
+      "corrupt_qualification_refused": true,
+      "managed_pass": true,
+      "dataset_sha256": "846c373d302a4c96f745387f33b3ccbb8e53822e6eb8b63b6a2e035b6633e140",
+      "records_sha256": "5eb3230c39ef107fa3fea52ed9a23a3366ac41207a9a2646d52d44471c9f8b6f",
+      "artifact": 15888105941,
+      "zip_sha256": "40ce0633cee2df5ec77317bd6ffaacba1cecb19b4fe7bc3b8c1b6645861e811b"
+    },
+    "scope": "trusted-host independent qualification; explicit typed task inputs and managed CPU runtime, no automatic admission, arbitrary semantic routing or physical VRAM claim",
+    "exact_head_snapshot": {
+      "success": 9,
+      "total": 9
+    },
+    "previous_head": "7b376e126557d94dbc579852539db0f91baf0b5f",
+    "failed_attempt": {
+      "head": "7b376e126557d94dbc579852539db0f91baf0b5f",
+      "run": 47419495923,
+      "job": 145343974112,
+      "conclusion": "failure",
+      "cause": "native work budget requires bound population at first budgeted genesis after qualification and negative admission controls",
+      "correction": "explicit host-qualified graph-only genesis binding, weight cap before load, no episode or native forward, atomic binding prior to work/buffer-guarded run; no fixture/gate change",
+      "artifact_zip_sha256": "2a56bc452c36f3e8a060db603a07c0679923c74bfb6cec1850e4f13cd2965e8c"
+    },
+    "merged": "14a2c4479fc59bf3b926fabd4aa353b0c7605294",
+    "combined_cpu": {
+      "run": 47427609730,
+      "status": "completed",
+      "linux": "success",
+      "windows": "in_progress",
+      "conclusion": "success"
+    }
+  },
+  "dev170": {
+    "pr": 159,
+    "head": "d7f676d96b07f83194fc49496bbc8f4a8d7c3483",
+    "base": "7f4c6b032125f930339f7831c6ded7378056cbaf",
+    "planned": {
+      "historical_exclusions": 5298,
+      "graph_structures": 192,
+      "practice": 112,
+      "held": 112,
+      "receiver_assignments": 2,
+      "empty_shot_budgets": [
+        0,
+        1,
+        2
+      ],
+      "forced_participation": false,
+      "held_shots": 0,
+      "unsupported_per_phase": 16
+    },
+    "run": 47419937381,
+    "job": 145345496633,
+    "actual_result": {
+      "run": 47419937381,
+      "job": 145345496633,
+      "conclusion": "success",
+      "targeted_tests": 16,
+      "prior": 5298,
+      "new_graphs": 192,
+      "practice": 112,
+      "held": 112,
+      "held_joint_total": {
+        "shots0": 32,
+        "shots1": 32,
+        "shots2": 224
+      },
+      "primary_practice": {
+        "paired-first": {
+          "reachable": {
+            "exploratory_episodes": 8,
+            "verified_exploration": 3,
+            "natural_joint": 40
+          },
+          "unreachable": {
+            "exploratory_episodes": 4,
+            "verified_exploration": 3,
+            "natural_joint": 44
+          }
+        },
+        "swapped-first": {
+          "reachable": {
+            "exploratory_episodes": 19,
+            "verified_exploration": 4,
+            "natural_joint": 29
+          },
+          "unreachable": {
+            "exploratory_episodes": 17,
+            "verified_exploration": 4,
+            "natural_joint": 31
+          }
+        }
+      },
+      "frozen_heads": true,
+      "historical_replay": true,
+      "discovery_pass": true,
+      "dataset_sha256": "c5a4c7fd6a85b73d6c1fc1bc9eb29395dbd2580e660749eb4e510ba8560c5c98",
+      "records_sha256": "00d279d4efc731bd7a99e872980538f566e7aba133bb5d7348f0fd2db8deeb8a",
+      "artifact": 15887696303,
+      "zip_sha256": "8c8c00fd421deda5899fbfc756bf6ee1d67e1c495c1bd2dc9919698effcefdf2"
+    },
+    "scope": "host-supplied contexts and bounded random empty-only exploration, no forced membership or named owner supervision, not autonomous goal/task discovery",
+    "exact_head_snapshot": {
+      "success": 3,
+      "total": 3
+    },
+    "merged": "e31f54b68f5fb95def75c0d98884abbcf57dff0b",
+    "combined_cpu": {
+      "run": 47429801969,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "dev171": {
+    "pr": 160,
+    "head": "ec52fd124f5c9d3fda707a6b5ab668e6e4f26310",
+    "base": "d7f676d96b07f83194fc49496bbc8f4a8d7c3483",
+    "planned": {
+      "historical_exclusions": 5490,
+      "new_graphs": 288,
+      "practice": 112,
+      "adapt": 112,
+      "held": 112,
+      "frozen_pre_post_same_held": true,
+      "receiver_assignments": 2,
+      "arms": [
+        "none",
+        "empty",
+        "inactive"
+      ],
+      "forced_participation": false,
+      "held_shots": 0,
+      "objective_reversal_same_transport": true
+    },
+    "run": 47422384139,
+    "actual_result": {
+      "run": 47422384139,
+      "job": 145353997715,
+      "conclusion": "success",
+      "targeted_tests": 16,
+      "prior": 5490,
+      "new_graphs": 288,
+      "practice": 112,
+      "adapt": 112,
+      "held": 112,
+      "initial_reversal_exact_joint_supported": 0,
+      "held_joint_total": {
+        "none": 32,
+        "empty": 224,
+        "inactive": 224
+      },
+      "adaptation_supported_correct": {
+        "none": 0,
+        "empty": 159,
+        "inactive": 184
+      },
+      "adaptation_work": {
+        "none": {
+          "native_forwards": 112,
+          "owner_steps": 112
+        },
+        "empty": {
+          "native_forwards": 776,
+          "owner_steps": 912
+        },
+        "inactive": {
+          "native_forwards": 1920,
+          "owner_steps": 2336
+        }
+      },
+      "verified_active_shots_per_context_per_assignment": 45,
+      "gates": {
+        "initial_discovery": true,
+        "initial_reversal_failure": true,
+        "verified_active_exploration": true,
+        "exact_adapted_held": true,
+        "above_no_shots": true,
+        "above_empty_only": false
+      },
+      "adaptation_pass": false,
+      "dataset_sha256": "67018bfd43735776eb50d5364cd37b1d807ec145e8fe92640e004ba50faf92b0",
+      "records_sha256": "2350d8ed0285ac5002165e494ddd60f9c01b0a82f402ef994c2b8fbda9a6821d",
+      "artifact": 15887853759,
+      "zip_sha256": "bee1d1b86098206bc00ed3565120a76c45222cc3f04384bde0f9fdd6a7766eed"
+    },
+    "scope": "externally changed verified objective, unchanged supplied context, bounded inactive-peer random practice; not autonomous change detection or scheduling",
+    "exact_head_snapshot": {
+      "success": 3,
+      "total": 3
+    },
+    "job": 145353997715,
+    "merged": "7fec5589359867c66947365cd8b7c77494f111cd",
+    "combined_cpu": {
+      "run": 47431250424,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "dev172": {
+    "pr": 161,
+    "initial_head": "ed2611380468687d6afe020078087e1959398cc4",
+    "head": "e3b7e0489435bafc42ac94f1eb64631fe4fdc103",
+    "base": "ec52fd124f5c9d3fda707a6b5ab668e6e4f26310",
+    "planned": {
+      "historical_exclusions": 5778,
+      "new_graphs": 224,
+      "qualification": 32,
+      "practice": 112,
+      "held": 112,
+      "receiver_assignments": 2,
+      "forced_qualification_only": true,
+      "forced_runtime_practice": false,
+      "empty_shots": 2,
+      "held_shots": 0,
+      "distinct_owner_material": true,
+      "cold_descriptor_only": true,
+      "all_bounded_episode_and_head_history_pin": true,
+      "negative_duplicate_receiver_qualification": true
+    },
+    "actual_result": {
+      "run": 47428163867,
+      "job": 145374037991,
+      "conclusion": "success",
+      "targeted_tests": 7,
+      "prior": 5778,
+      "new_graphs": 224,
+      "qualification": 32,
+      "practice": 112,
+      "held": 112,
+      "held_joint_total": 224,
+      "owned_weight_bytes": 495060,
+      "results": {
+        "paired-first": {
+          "joint": 112,
+          "supported": 96,
+          "unsupported": 16,
+          "native_forwards": 384,
+          "qualification": "b812478865cdaee0c2d5761229ebfbda8c821f06aaf2d4f4b41b09f693fb4482",
+          "checkpoint": "224fd93da28351094f111691583940e00b3170ec67afa9c24e058b5a5da736ab"
+        },
+        "swapped-first": {
+          "joint": 112,
+          "supported": 96,
+          "unsupported": 16,
+          "native_forwards": 384,
+          "qualification": "886d5b8864366972dce3307eb26ae7313f2e85f69687d7789b46fae572955a8d",
+          "checkpoint": "e3b28dec6fe8512d472c0b3f62f9e461f41993fd41764be13824f49f69b8e085"
+        }
+      },
+      "negative_qualification_refused": true,
+      "cold_restore": true,
+      "history_replay": true,
+      "fresh_restart": true,
+      "corrupt_workspace_refused": true,
+      "stale_checkpoint_refused": true,
+      "budget_rollback": true,
+      "managed_serial_pass": true,
+      "dataset_sha256": "a7b01b0de34475f1bf12bb40be7b86cc58dcdabce7490377d3c71db449c5ca2e",
+      "records_sha256": "4822f1bfa61f32a5b55d76eaf37aa3de90e6b9f087456bf5b8ced4cd636e41ca",
+      "artifact": 15893394539,
+      "zip_sha256": "1294c9aa85f2f6cb3b1de17a88f596815cd5d1c2d8c613b5d5adabbde6b7b53f"
+    },
+    "scope": "managed contextual three-owner CPU reference, trusted host independent actual pair qualification and explicit budgets, not general native admission, automatic scheduling or physical VRAM acceptance",
+    "exact_head_snapshot": {
+      "success": 3,
+      "total": 3
+    },
+    "run": 47428163867,
+    "job": 145374037991,
+    "previous_head": "e5edd252579ef38486925cd6078cc0fc855794cf",
+    "failed_attempt": {
+      "head": "e5edd252579ef38486925cd6078cc0fc855794cf",
+      "run": 47425071303,
+      "job": 145363263991,
+      "cause": "correct early workspace corruption refusal was wrapped by generic managed serial episode schema because ContractError subclasses ValueError; strict diagnostic test expected serial receipt missing/pin",
+      "correction": "preserve ContractError before schema wrapping, add regression test; no scientific gates or fixtures changed",
+      "artifact": 15892945255,
+      "zip_sha256": "a11921a0bcd576200afdc5c399b3e70e0109cc075488fc3088d1df1656cc729e"
+    },
+    "merged": "873700f3e289381177d4f3dd11dfc21eccae6e9b",
+    "combined_cpu": {
+      "run": 47433956480,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "dev173": {
+    "pr": 162,
+    "initial_head": "4709cbf465946d7f4dbb92b04ed0a9e9ffcb01c0",
+    "head": "30535d12ba743dc33654308df617885767935d8b",
+    "base": "ec52fd124f5c9d3fda707a6b5ab668e6e4f26310",
+    "planned": {
+      "historical_exclusions": 6002,
+      "new_graphs": 288,
+      "practice": 112,
+      "adapt": 112,
+      "held": 112,
+      "receiver_assignments": 2,
+      "arms": [
+        "empty",
+        "inactive",
+        "adaptive"
+      ],
+      "local_prior_scan": 64,
+      "max_extra_inactive_shots": 1,
+      "frozen_evaluation_ignored": true,
+      "policy_from_initial_practice": true,
+      "actual_triggered_replay": true
+    },
+    "actual_result": {
+      "status": "COMPLETED",
+      "contract": "social-local-failure-exploration-v1",
+      "prior": 6002,
+      "new_graphs": 288,
+      "practice": 112,
+      "adapt": 112,
+      "held": 112,
+      "dataset_sha256": "8462d4bb22de748714806b9fc470bc8a48633307057f49230898fe832ed15f01",
+      "records_sha256": "375331b453ecc750d0d7ac4be7d57674a08e4389238df4af3b2dfdce636edb8a",
+      "results": {
+        "paired-first-empty": {
+          "phases": {
+            "practice": {
+              "reachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 3,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 45,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 44,
+                "joint": 44,
+                "native_forwards": 184,
+                "owner_steps": 192,
+                "shot_episodes": 7,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 41,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 64,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "before": {
+              "reachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "adapt": {
+              "reachable": {
+                "cases": 48,
+                "correct": 39,
+                "joint": 39,
+                "native_forwards": 188,
+                "owner_steps": 192,
+                "shot_episodes": 3,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 38,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 40,
+                "joint": 40,
+                "native_forwards": 198,
+                "owner_steps": 200,
+                "shot_episodes": 1,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 39,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 64,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "held": {
+              "reachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            }
+          },
+          "initial_heads": "133e42b0d4c4d9351e75e90428a71cea7c6fd2ccc39139423b941f5b49a129f0",
+          "historical_replay": true,
+          "request_replay": null
+        },
+        "paired-first-inactive": {
+          "phases": {
+            "practice": {
+              "reachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 3,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 45,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 44,
+                "joint": 44,
+                "native_forwards": 184,
+                "owner_steps": 192,
+                "shot_episodes": 7,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 41,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 64,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "before": {
+              "reachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "adapt": {
+              "reachable": {
+                "cases": 48,
+                "correct": 46,
+                "joint": 0,
+                "native_forwards": 480,
+                "owner_steps": 576,
+                "shot_episodes": 46,
+                "active_shot_episodes": 46,
+                "verified_active_shots": 45,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 46,
+                "joint": 0,
+                "native_forwards": 480,
+                "owner_steps": 576,
+                "shot_episodes": 46,
+                "active_shot_episodes": 46,
+                "verified_active_shots": 45,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 16,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "held": {
+              "reachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            }
+          },
+          "initial_heads": "133e42b0d4c4d9351e75e90428a71cea7c6fd2ccc39139423b941f5b49a129f0",
+          "historical_replay": true,
+          "request_replay": null
+        },
+        "paired-first-adaptive": {
+          "phases": {
+            "practice": {
+              "reachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 3,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 45,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 44,
+                "joint": 44,
+                "native_forwards": 184,
+                "owner_steps": 192,
+                "shot_episodes": 7,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 41,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 64,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "before": {
+              "reachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "adapt": {
+              "reachable": {
+                "cases": 48,
+                "correct": 45,
+                "joint": 45,
+                "native_forwards": 204,
+                "owner_steps": 208,
+                "shot_episodes": 1,
+                "active_shot_episodes": 1,
+                "verified_active_shots": 0,
+                "natural_joint": 45,
+                "failure_requests": 3,
+                "triggered_requests": 1
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 45,
+                "joint": 45,
+                "native_forwards": 204,
+                "owner_steps": 208,
+                "shot_episodes": 1,
+                "active_shot_episodes": 1,
+                "verified_active_shots": 0,
+                "natural_joint": 45,
+                "failure_requests": 3,
+                "triggered_requests": 1
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 64,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "held": {
+              "reachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            }
+          },
+          "initial_heads": "133e42b0d4c4d9351e75e90428a71cea7c6fd2ccc39139423b941f5b49a129f0",
+          "historical_replay": true,
+          "request_replay": true
+        },
+        "swapped-first-empty": {
+          "phases": {
+            "practice": {
+              "reachable": {
+                "cases": 48,
+                "correct": 38,
+                "joint": 38,
+                "native_forwards": 176,
+                "owner_steps": 192,
+                "shot_episodes": 13,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 35,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 34,
+                "joint": 34,
+                "native_forwards": 164,
+                "owner_steps": 192,
+                "shot_episodes": 19,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 29,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 64,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "before": {
+              "reachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "adapt": {
+              "reachable": {
+                "cases": 48,
+                "correct": 40,
+                "joint": 40,
+                "native_forwards": 198,
+                "owner_steps": 200,
+                "shot_episodes": 1,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 39,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 40,
+                "joint": 40,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 2,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 39,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 64,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "held": {
+              "reachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            }
+          },
+          "initial_heads": "b621ec37eb7569fb9f05469a4e9436678b453b93995da937197231bbb8a0cdbe",
+          "historical_replay": true,
+          "request_replay": null
+        },
+        "swapped-first-inactive": {
+          "phases": {
+            "practice": {
+              "reachable": {
+                "cases": 48,
+                "correct": 38,
+                "joint": 38,
+                "native_forwards": 176,
+                "owner_steps": 192,
+                "shot_episodes": 13,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 35,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 34,
+                "joint": 34,
+                "native_forwards": 164,
+                "owner_steps": 192,
+                "shot_episodes": 19,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 29,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 64,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "before": {
+              "reachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "adapt": {
+              "reachable": {
+                "cases": 48,
+                "correct": 46,
+                "joint": 0,
+                "native_forwards": 480,
+                "owner_steps": 576,
+                "shot_episodes": 46,
+                "active_shot_episodes": 46,
+                "verified_active_shots": 45,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 46,
+                "joint": 0,
+                "native_forwards": 480,
+                "owner_steps": 576,
+                "shot_episodes": 46,
+                "active_shot_episodes": 46,
+                "verified_active_shots": 45,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 16,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "held": {
+              "reachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            }
+          },
+          "initial_heads": "b621ec37eb7569fb9f05469a4e9436678b453b93995da937197231bbb8a0cdbe",
+          "historical_replay": true,
+          "request_replay": null
+        },
+        "swapped-first-adaptive": {
+          "phases": {
+            "practice": {
+              "reachable": {
+                "cases": 48,
+                "correct": 38,
+                "joint": 38,
+                "native_forwards": 176,
+                "owner_steps": 192,
+                "shot_episodes": 13,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 35,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 34,
+                "joint": 34,
+                "native_forwards": 164,
+                "owner_steps": 192,
+                "shot_episodes": 19,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 29,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 64,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "before": {
+              "reachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 24,
+                "joint": 0,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "adapt": {
+              "reachable": {
+                "cases": 48,
+                "correct": 45,
+                "joint": 45,
+                "native_forwards": 204,
+                "owner_steps": 208,
+                "shot_episodes": 1,
+                "active_shot_episodes": 1,
+                "verified_active_shots": 0,
+                "natural_joint": 45,
+                "failure_requests": 3,
+                "triggered_requests": 1
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 45,
+                "joint": 45,
+                "native_forwards": 204,
+                "owner_steps": 208,
+                "shot_episodes": 1,
+                "active_shot_episodes": 1,
+                "verified_active_shots": 0,
+                "natural_joint": 45,
+                "failure_requests": 3,
+                "triggered_requests": 1
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 0,
+                "native_forwards": 0,
+                "owner_steps": 64,
+                "shot_episodes": 16,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 0,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            },
+            "held": {
+              "reachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unreachable": {
+                "cases": 48,
+                "correct": 48,
+                "joint": 48,
+                "native_forwards": 192,
+                "owner_steps": 192,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 48,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              },
+              "unsupported": {
+                "cases": 16,
+                "correct": 16,
+                "joint": 16,
+                "native_forwards": 0,
+                "owner_steps": 0,
+                "shot_episodes": 0,
+                "active_shot_episodes": 0,
+                "verified_active_shots": 0,
+                "natural_joint": 16,
+                "failure_requests": 0,
+                "triggered_requests": 0
+              }
+            }
+          },
+          "initial_heads": "b621ec37eb7569fb9f05469a4e9436678b453b93995da937197231bbb8a0cdbe",
+          "historical_replay": true,
+          "request_replay": true
+        }
+      },
+      "gates": {
+        "paired-first": {
+          "matched_initial": true,
+          "no_initial_active_requests": true,
+          "initial_discovery": true,
+          "initial_reversal_failure": true,
+          "actual_local_requests": true,
+          "actual_request_replay": true,
+          "exact_adapted_held": true,
+          "improves_adaptation_over_empty": true,
+          "less_work_than_fixed": true,
+          "no_unsupported_native_work": true
+        },
+        "swapped-first": {
+          "matched_initial": true,
+          "no_initial_active_requests": true,
+          "initial_discovery": true,
+          "initial_reversal_failure": true,
+          "actual_local_requests": true,
+          "actual_request_replay": true,
+          "exact_adapted_held": true,
+          "improves_adaptation_over_empty": true,
+          "less_work_than_fixed": true,
+          "no_unsupported_native_work": true
+        }
+      },
+      "failure_exploration_pass": true,
+      "scope": "local prior failed-pair request, unchanged supplied contexts, bounded uniform inactive shot and existing empty shots; no autonomous objective discovery",
+      "run": 47434197384,
+      "job": 145395031267,
+      "conclusion": "success",
+      "targeted_tests": 18,
+      "artifact": 15898465919,
+      "zip_sha256": "cc202497eb7617c75e560d4f71cfda84484b69143ce805a203b5253fe14f2cd6",
+      "adaptation_comparison": {
+        "empty": {
+          "correct": 159,
+          "native_forwards": 776,
+          "owner_steps": 912,
+          "held_joint": 224
+        },
+        "inactive": {
+          "correct": 184,
+          "native_forwards": 1920,
+          "owner_steps": 2336,
+          "held_joint": 224
+        },
+        "adaptive": {
+          "correct": 180,
+          "native_forwards": 816,
+          "owner_steps": 960,
+          "held_joint": 224
+        }
+      }
+    },
+    "scope": "optional local prior nonpositive activation target exploration request, technical random arbiter; no current verifier/ideal membership or autonomous goal discovery",
+    "exact_head_snapshot": {
+      "success": 33,
+      "total": 33
+    },
+    "run": 47434197384,
+    "job": 145395031267,
+    "previous_head": "43d6d3d6a6d894a3842478f4b03399c2b1081d6b",
+    "failed_attempt": {
+      "head": "43d6d3d6a6d894a3842478f4b03399c2b1081d6b",
+      "run": 47428281910,
+      "job": 145374455388,
+      "conclusion": "cancelled",
+      "targeted_tests": 18,
+      "artifact": null,
+      "cause": "20-minute job limit, no complete scientific report or uploaded files; redundant historical reconstruction found by source inspection, not profiled",
+      "correction": "reuse defensive copy of verified 5778-structure exclusion set for same dev172 reservation; flushed progress markers; only failure exploration job time cap 40 minutes; unchanged fixtures/seed/gates"
+    }
+  },
+  "dev174": {
+    "pr": 163,
+    "head": "224a813b84620326c8d595ab881161bf2cd9a1b6",
+    "base": "e31f54b68f5fb95def75c0d98884abbcf57dff0b",
+    "planned": {
+      "historical_graph_exclusions": 6290,
+      "new_graphs": 168,
+      "qualification": 48,
+      "initial_parity_practice": 32,
+      "old_held": 16,
+      "practice": 80,
+      "held": 104,
+      "old_owner": "WSP parity",
+      "candidate": "continual graph",
+      "forced_practice": false,
+      "empty_shots": 1,
+      "held_shots": 0,
+      "new_candidate_heads_zero": true,
+      "weight_cap_before_admission": true,
+      "old_history_replay": true
+    },
+    "actual_result": {
+      "run": 47430388768,
+      "job": 145381810976,
+      "conclusion": "success",
+      "targeted_tests": 3,
+      "prior": 6290,
+      "new_graphs": 168,
+      "qualification": 48,
+      "practice": 80,
+      "held": 104,
+      "old_held": 16,
+      "old_weight_bytes": 197824,
+      "grown_weight_bytes": 297068,
+      "counts": {
+        "reachability": {
+          "cases": 24,
+          "correct": 24,
+          "exact_members": 24,
+          "joint": 24,
+          "core_calls": 24
+        },
+        "majority": {
+          "cases": 24,
+          "correct": 24,
+          "exact_members": 24,
+          "joint": 24,
+          "core_calls": 24
+        },
+        "second": {
+          "cases": 24,
+          "correct": 24,
+          "exact_members": 24,
+          "joint": 24,
+          "core_calls": 24
+        },
+        "parity": {
+          "cases": 16,
+          "correct": 16,
+          "exact_members": 16,
+          "joint": 16,
+          "core_calls": 16
+        },
+        "unsupported": {
+          "cases": 16,
+          "correct": 16,
+          "exact_members": 16,
+          "joint": 16,
+          "core_calls": 0
+        }
+      },
+      "revision_count": 2,
+      "registry": "1327b1809abf813589673e272cae267038ff625ad9aa909958c01676cb4292eb",
+      "qualified": "08e730c998073dea88c956570a4846d832e1801ab2328623dae24dbede23b5be",
+      "negative_qualification_refused": true,
+      "missing_qualification_refused": true,
+      "weight_cap_refused": true,
+      "history_preserved": true,
+      "new_heads_zero": true,
+      "stale_handle_refused": true,
+      "historical_old_revision_replay": true,
+      "restored_old_revision_replay": true,
+      "fresh_restart": true,
+      "growth_pass": true,
+      "dataset_sha256": "53861fbffe7c7e6519584936275132471c36ec10daa213c72955ca9ebdfbc3dc",
+      "records_sha256": "6f24634c0136553d4f61de5a07370188dbd54e4b127c99bc2ad9a7dc8fcfbf9d",
+      "artifact": 15891593982,
+      "zip_sha256": "9b8f2bacbc59d061044d609cf6821b1ea860a4d0a6c35c746a41070065f6f120"
+    },
+    "scope": "explicit trusted qualification and additive CPU admission, supplied primary-port numeric contexts, no autonomous creation/selection or physical VRAM acceptance",
+    "exact_head_snapshot": {
+      "success": 4,
+      "total": 4
+    },
+    "run": 47430388768,
+    "job": 145381810976,
+    "merged": "e560a5c06680aa828de08fd287ca1e208e4dbd15",
+    "combined_cpu": {
+      "run": 47438506146,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "documentation_sync": {
+    "pr": 164,
+    "head": "b8fa334d49cda38d357f7aff15da586d31cc2616",
+    "base": "873700f3e289381177d4f3dd11dfc21eccae6e9b",
+    "files": 30,
+    "only_docs_and_evidence": true,
+    "merged": true,
+    "exact_head_cpu": {
+      "run": 47431593336,
+      "conclusion": "success"
+    },
+    "merge_sha": "e8a2bdee39d4600ad508053bf4112913930f68c1",
+    "combined_cpu": {
+      "run": 47435507867,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "dev175": {
+    "pr": 165,
+    "head": "1b839974bd16c2b54b2c8be31bcc1e9ab4b4af64",
+    "base": "7fec5589359867c66947365cd8b7c77494f111cd",
+    "planned": {
+      "scope": "maintenance only; canonical historical fixture alias and exact corpus reconstruction",
+      "actual_corpora": [
+        "dev166",
+        "dev167",
+        "dev168",
+        "dev169",
+        "dev170",
+        "dev171"
+      ],
+      "native_inference": false,
+      "recipe_changed": false
+    },
+    "actual_result": {
+      "run": 47435435881,
+      "job": 145399273653,
+      "conclusion": "success",
+      "targeted_tests": 5,
+      "native_inference": false,
+      "corpora": {
+        "dev166": {
+          "prior": 4706,
+          "rows": 240,
+          "sha256": "2519f96fceff4d80478531edb2281eaf4f0757a227f8213421c1bc42a4da0d2b"
+        },
+        "dev167": {
+          "prior": 4898,
+          "rows": 96,
+          "sha256": "4a0d64a0ec2e62e7cc44e4dc29369a75e35b8acde4d818cbcea7ff243509dc2e"
+        },
+        "dev168": {
+          "prior": 4994,
+          "rows": 192,
+          "sha256": "7bffb548b7ac5a30ab1dd0084914771bd26a593a5a3877044ac27e53cd542907"
+        },
+        "dev169": {
+          "prior": 5154,
+          "rows": 144,
+          "sha256": "846c373d302a4c96f745387f33b3ccbb8e53822e6eb8b63b6a2e035b6633e140"
+        },
+        "dev170": {
+          "prior": 5298,
+          "rows": 224,
+          "sha256": "c5a4c7fd6a85b73d6c1fc1bc9eb29395dbd2580e660749eb4e510ba8560c5c98"
+        },
+        "dev171": {
+          "prior": 5490,
+          "rows": 336,
+          "sha256": "67018bfd43735776eb50d5364cd37b1d807ec145e8fe92640e004ba50faf92b0"
+        }
+      },
+      "all_exact": true,
+      "elapsed_seconds_approx_49_from_tests_to_upload": true,
+      "artifact": 15895474470,
+      "zip_sha256": "ca966b099db779ef5faca02b3907711464719bb23a4c9d6a521343e852de8d93"
+    },
+    "run": 47435435881,
+    "exact_head_snapshot": {
+      "success": 5,
+      "total": 5
+    },
+    "job": 145399273653,
+    "previous_head": "09073b515cdf2545ffa9269a22b483dd97005ed4",
+    "failed_attempt": {
+      "head": "09073b515cdf2545ffa9269a22b483dd97005ed4",
+      "run": 47431803941,
+      "job": 145386718305,
+      "conclusion": "cancelled",
+      "targeted_tests": 4,
+      "cause": "20-minute timeout; nested cache reset and repeated historical DAG reconstruction source-supported hypothesis, not measured profile",
+      "correction": "opt-in bounded shared nested LRU; memoized pure historical fixture factories, exact pins unchanged, default isolated nested cache unchanged; add nested regression, progress to stderr,40-minute cap"
+    }
+  },
+  "dev176": {
+    "pr": 166,
+    "head": "0edc57243d8b5e70a9245fb70b4b541823175824",
+    "base": "7fec5589359867c66947365cd8b7c77494f111cd",
+    "planned": {
+      "scope": "technical prerequisite only, bounded additive independent CPU GraphNativeCore/LoopedPortCore selection diagnostics",
+      "paired_work_buffer_limits": true,
+      "conservative_suite_preflight": true,
+      "weight_cap_before_diagnostic_load": true,
+      "temporary_archived_target_release": true,
+      "real_graph_regression": true,
+      "selection_rules_changed": false
+    },
+    "actual_result": {
+      "technical_gate": "success",
+      "all_workflows": 10,
+      "cpu_run": 47432691814,
+      "scope": "technical regression, not beneficial reactivation science"
+    },
+    "exact_head_snapshot": {
+      "success": 10,
+      "total": 10
+    },
+    "run": 47432691814,
+    "merged": "3c380823e75b334e0ca197dcdc241012e42e7f9e",
+    "combined_cpu": {
+      "run": 47441729665,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "dev177": {
+    "pr": 167,
+    "initial_head": "a56582b041268543bcb000ac614b8d1762157125",
+    "head": "238d37cf1d77a5e832f4b758dd74fba17d1e1911",
+    "base": "224a813b84620326c8d595ab881161bf2cd9a1b6",
+    "dependency": "0edc57243d8b5e70a9245fb70b4b541823175824",
+    "planned": {
+      "historical_exclusions": 6458,
+      "new_graphs": 216,
+      "qualification": 48,
+      "initial_parity": 32,
+      "first_graph_practice": 24,
+      "redundancy_graph_practice": 48,
+      "common_parity": 320,
+      "independent_suites": 4,
+      "cases_per_suite": 32,
+      "owners": 3,
+      "forced_learning": false,
+      "expected_freed_bytes": 99244,
+      "archive_preserves_material": true,
+      "rare_protection": true,
+      "temporary_diagnostic_reload": true,
+      "beneficial_reactivation_tested": false
+    },
+    "actual_result": {
+      "run": 47434342168,
+      "job": 145395533324,
+      "conclusion": "success",
+      "targeted_tests": 4,
+      "prior": 6458,
+      "new_graphs": 216,
+      "qualification": 48,
+      "qualification_pins": {
+        "165101-trained-159001": "193ef98ce0dba35eafa91c8c78fb08f3f1d723048abfcf3819694c4f4887f7e2",
+        "165102-trained-159002": "4265bdccfe0fd9c2714281ba13461d19e2cb2e9e0060b3de5a54251481db7f69"
+      },
+      "redundant": {
+        "report": "9008396b79b6d37258ba251cbee941fd07bf976661c28d99285d6bf6fe3ce20b",
+        "proposed": "ARCHIVED",
+        "opportunities": 368,
+        "evaluations": 36,
+        "distinct_evaluated_inputs": 36,
+        "included_verified": 32,
+        "excluded_verified": 32
+      },
+      "necessary": {
+        "report": "f47ae34eab2f0833b617ec5074085a9013100d7f2ee2a97a4493e0675c868066",
+        "proposed": "LOW_ACTIVE_IMPORTANT",
+        "opportunities": 392,
+        "evaluations": 59,
+        "distinct_evaluated_inputs": 59,
+        "included_verified": 32,
+        "excluded_verified": 8,
+        "regressions": 24
+      },
+      "archived_diagnostic": {
+        "report": "b7dbb8acd996ef3376e22bbb60e56c964b7b6be076f1065fdc504b1520ac18a1",
+        "proposed": "ARCHIVED",
+        "included_verified": 32,
+        "excluded_verified": 32
+      },
+      "owned_bytes": {
+        "before": 396312,
+        "archived": 297068,
+        "freed": 99244
+      },
+      "held_joint": 32,
+      "held_cases": 32,
+      "registry": "c32f4cf66c61d5ff8e747d48ed1d85b7449f6f6e4ba05c8dd090d67d98630b0c",
+      "gates": {
+        "redundant_archive": true,
+        "all_families_covered": true,
+        "selection_frozen": true,
+        "archive_material_retained": true,
+        "rare_protected": true,
+        "no_unjustified_reactivation": true,
+        "temporary_release": true,
+        "retained_held_exact": true,
+        "cold_registry_replay": true
+      },
+      "lifecycle_pass": true,
+      "dataset_sha256": "51516c993117c4d7ea322c84d06a48eb7f3ae1fa883115cb4550b4b626b4fe5f",
+      "records_sha256": "42e70860063fb3762536032254e115c602470347b6a080da614e5be173b30734",
+      "artifact": 15895412734,
+      "zip_sha256": "5a6c5fdbb22d6e5e95cb641a2e4e8f2c6ac7d271dff2a50695d42206f5ccc7fe"
+    },
+    "scope": "explicit host authorized qualified additive lifecycle, no autonomous selection, beneficial reactivation or physical GPU/UMA acceptance",
+    "exact_head_snapshot": {
+      "success": 13,
+      "total": 13
+    },
+    "run": 47434342168,
+    "job": 145395533324,
+    "merged": "f8879faa12c45a27a4a5d3cb07ce67a3269518fe",
+    "combined_cpu": {
+      "run": 47446215238,
+      "status": "in_progress"
+    }
+  },
+  "dev178": {
+    "pr": 168,
+    "head": "0c81fe6e6c4d0c7f55324ae0b09072f89332d59e",
+    "base": "0edc57243d8b5e70a9245fb70b4b541823175824",
+    "planned": {
+      "scope": "opt-in production weight authorization before existing logical selection",
+      "exact_guarded_report": true,
+      "projected_cap_before_event": true,
+      "continual_qualification_revalidation": true,
+      "explicit_physical_preparation": true,
+      "real_direct_archive_test": true,
+      "beneficial_reactivation_tested": false
+    },
+    "actual_result": {
+      "technical_gate": "success",
+      "all_workflows": 2,
+      "cpu_run": 47435753383,
+      "scope": "actual independent DIRECT archive regression with projected cap refusal, explicit release, cold diagnostic reload and no unsupported reactivation; not beneficial reactivation science"
+    },
+    "exact_head_snapshot": {
+      "success": 2,
+      "total": 2
+    },
+    "run": 47435753383,
+    "merged": "a21af6ae69f6c1c6182a38ee3da9c276e0c51e91",
+    "combined_cpu": {
+      "run": 47443221173,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  },
+  "dev179": {
+    "pr": 169,
+    "initial_head": "56fb3073f744db7afab4c73b4e94972633c69ca2",
+    "head": "dff0daeef15861700477cac0f586c54d4b0e322c",
+    "base": "e8a2bdee39d4600ad508053bf4112913930f68c1",
+    "planned": {
+      "historical_exclusions": 6674,
+      "new_graphs": 64,
+      "held": 72,
+      "assignments": 2,
+      "arms_per_case": 4,
+      "diagnostic_episodes": 576,
+      "qualification_and_practice_exact_dev172": true,
+      "actual_natural_membership": true,
+      "whole_suite_budget": true,
+      "distinct_audit_db": true,
+      "live_source_preserved": true,
+      "archive_authorized": false
+    },
+    "actual_result": {
+      "status": "COMPLETED",
+      "contract": "managed-serial-retention-evidence-v1",
+      "prior": 6674,
+      "new_graphs": 64,
+      "held": 72,
+      "dataset_sha256": "9637c7459632d54c30effb20684960dee230e48d4a447115824eff9f01b46af4",
+      "records_sha256": "6a200e064747dc5984ed819b998010493fb3046f5fc900688c6ac54dc8bf016c",
+      "results": {
+        "paired-first": {
+          "sha256": "d17b6f31b3773cd795db81c39347f96797721a97e936c99e2d498028a1fb3762",
+          "contract": "managed-serial-retention-diagnostic-v1",
+          "session": "paired-first",
+          "verifier_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+          "qualification_sha256": "b812478865cdaee0c2d5761229ebfbda8c821f06aaf2d4f4b41b09f693fb4482",
+          "source": {
+            "population_sha256": "bdfb8583beed375cf4f6e246c914c9052d68e78c524715246596649eb30b41e8",
+            "episodes": 112,
+            "episode_chain_sha256": "695d53cb6936a0cdbb3ff22eeec6365db31c430b927f236fb561a8ce448956b4",
+            "head_revisions": 318,
+            "head_chain_sha256": "9f36e58ad040f677b1d54b74e13ae957da25f1e8c4a4ccb87c563988b93577c6"
+          },
+          "audit_boundary": {
+            "population_sha256": "bdfb8583beed375cf4f6e246c914c9052d68e78c524715246596649eb30b41e8",
+            "episodes": 400,
+            "episode_chain_sha256": "5697d44a86d1e82a70c0fcc48494c8ae02a7c189f8ab37043cde36118193c6fa",
+            "head_revisions": 318,
+            "head_chain_sha256": "9f36e58ad040f677b1d54b74e13ae957da25f1e8c4a4ccb87c563988b93577c6"
+          },
+          "dataset_sha256": "5519fe9fe328fea6f510f140156528e2e8d95365ebe149c273a40193c6513c02",
+          "records_sha256": "b27c302b1ccafb70ef35801114ee0cc97f3121ce08ecf0a5ac99913a68f9b5fe",
+          "families": {
+            "reachable": {
+              "cases": 32,
+              "verified": 32,
+              "native_forwards": 128
+            },
+            "unreachable": {
+              "cases": 32,
+              "verified": 32,
+              "native_forwards": 128
+            },
+            "unsupported": {
+              "cases": 8,
+              "verified": 0,
+              "native_forwards": 0
+            }
+          },
+          "owners": {
+            "a": {
+              "recommendation": "PROTECT_MEASURED_CONTRIBUTION",
+              "families": {
+                "reachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 0,
+                  "regressions": 32,
+                  "improvements": 0,
+                  "utility_losses": 32,
+                  "utility_gains": 0
+                },
+                "unreachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 32,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0
+                },
+                "unsupported": {
+                  "cases": 8,
+                  "baseline_verified": 0,
+                  "excluded_verified": 0,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0
+                }
+              }
+            },
+            "g": {
+              "recommendation": "PROTECT_MEASURED_CONTRIBUTION",
+              "families": {
+                "reachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 0,
+                  "regressions": 32,
+                  "improvements": 0,
+                  "utility_losses": 32,
+                  "utility_gains": 0
+                },
+                "unreachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 0,
+                  "regressions": 32,
+                  "improvements": 0,
+                  "utility_losses": 32,
+                  "utility_gains": 0
+                },
+                "unsupported": {
+                  "cases": 8,
+                  "baseline_verified": 0,
+                  "excluded_verified": 0,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0
+                }
+              }
+            },
+            "z": {
+              "recommendation": "PROTECT_MEASURED_CONTRIBUTION",
+              "families": {
+                "reachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 32,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0
+                },
+                "unreachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 0,
+                  "regressions": 32,
+                  "improvements": 0,
+                  "utility_losses": 32,
+                  "utility_gains": 0
+                },
+                "unsupported": {
+                  "cases": 8,
+                  "baseline_verified": 0,
+                  "excluded_verified": 0,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0
+                }
+              }
+            }
+          },
+          "weight_budget_bytes": 495060,
+          "required_bytes": 495060,
+          "suite_budget": {
+            "contract": "serial-causal-logical-budget-v1",
+            "subsets": 2304,
+            "owner_steps": 3456,
+            "native_forwards": 5760,
+            "buffer_bytes": 48499200,
+            "activation_bytes": 55296,
+            "events": 6912,
+            "oracle_calls": 2304
+          },
+          "planned": {
+            "subsets": 1440,
+            "owner_steps": 1728,
+            "native_forwards": 2560,
+            "buffer_bytes": 19263488,
+            "activation_bytes": 18944,
+            "events": 3072,
+            "oracle_calls": 1440
+          },
+          "actual": {
+            "subsets": 800,
+            "owner_steps": 640,
+            "native_forwards": 576,
+            "buffer_bytes": 9990656,
+            "activation_bytes": 11840,
+            "events": 896,
+            "oracle_calls": 800
+          },
+          "selection_authorized": false
+        },
+        "swapped-first": {
+          "sha256": "ed82c60ca1c3c91987639ada08b514cf474513e6629e65947558ca8ffd42aff9",
+          "contract": "managed-serial-retention-diagnostic-v1",
+          "session": "swapped-first",
+          "verifier_sha256": "8888888888888888888888888888888888888888888888888888888888888888",
+          "qualification_sha256": "886d5b8864366972dce3307eb26ae7313f2e85f69687d7789b46fae572955a8d",
+          "source": {
+            "population_sha256": "0afa96a7b0b2d04ce40872463a6b948e2c86320c01bdf86d5f2e409b215b7f0f",
+            "episodes": 112,
+            "episode_chain_sha256": "d11b54a33e77a9de35d40e01dcbb50d07025852e29606803892c27d6de9e9e87",
+            "head_revisions": 310,
+            "head_chain_sha256": "7620c345df16d187c1abceb9153b6f4385eaa713a373513c8b96fe39249e04dc"
+          },
+          "audit_boundary": {
+            "population_sha256": "0afa96a7b0b2d04ce40872463a6b948e2c86320c01bdf86d5f2e409b215b7f0f",
+            "episodes": 400,
+            "episode_chain_sha256": "3aa0276369cb6a3a2f2d7174ac8988a4c26052fdd21f99e80908237f86bc9db9",
+            "head_revisions": 310,
+            "head_chain_sha256": "7620c345df16d187c1abceb9153b6f4385eaa713a373513c8b96fe39249e04dc"
+          },
+          "dataset_sha256": "5519fe9fe328fea6f510f140156528e2e8d95365ebe149c273a40193c6513c02",
+          "records_sha256": "6ddf66193482ce7f8bf85db249c443d490eb2841111e27092f771e2c3b540e37",
+          "families": {
+            "reachable": {
+              "cases": 32,
+              "verified": 32,
+              "native_forwards": 128
+            },
+            "unreachable": {
+              "cases": 32,
+              "verified": 32,
+              "native_forwards": 128
+            },
+            "unsupported": {
+              "cases": 8,
+              "verified": 0,
+              "native_forwards": 0
+            }
+          },
+          "owners": {
+            "a": {
+              "recommendation": "PROTECT_MEASURED_CONTRIBUTION",
+              "families": {
+                "reachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 32,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0
+                },
+                "unreachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 0,
+                  "regressions": 32,
+                  "improvements": 0,
+                  "utility_losses": 32,
+                  "utility_gains": 0
+                },
+                "unsupported": {
+                  "cases": 8,
+                  "baseline_verified": 0,
+                  "excluded_verified": 0,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0
+                }
+              }
+            },
+            "g": {
+              "recommendation": "PROTECT_MEASURED_CONTRIBUTION",
+              "families": {
+                "reachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 0,
+                  "regressions": 32,
+                  "improvements": 0,
+                  "utility_losses": 32,
+                  "utility_gains": 0
+                },
+                "unreachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 0,
+                  "regressions": 32,
+                  "improvements": 0,
+                  "utility_losses": 32,
+                  "utility_gains": 0
+                },
+                "unsupported": {
+                  "cases": 8,
+                  "baseline_verified": 0,
+                  "excluded_verified": 0,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0
+                }
+              }
+            },
+            "z": {
+              "recommendation": "PROTECT_MEASURED_CONTRIBUTION",
+              "families": {
+                "reachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 0,
+                  "regressions": 32,
+                  "improvements": 0,
+                  "utility_losses": 32,
+                  "utility_gains": 0
+                },
+                "unreachable": {
+                  "cases": 32,
+                  "baseline_verified": 32,
+                  "excluded_verified": 32,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0
+                },
+                "unsupported": {
+                  "cases": 8,
+                  "baseline_verified": 0,
+                  "excluded_verified": 0,
+                  "regressions": 0,
+                  "improvements": 0,
+                  "utility_losses": 0,
+                  "utility_gains": 0
+                }
+              }
+            }
+          },
+          "weight_budget_bytes": 495060,
+          "required_bytes": 495060,
+          "suite_budget": {
+            "contract": "serial-causal-logical-budget-v1",
+            "subsets": 2304,
+            "owner_steps": 3456,
+            "native_forwards": 5760,
+            "buffer_bytes": 48499200,
+            "activation_bytes": 55296,
+            "events": 6912,
+            "oracle_calls": 2304
+          },
+          "planned": {
+            "subsets": 1440,
+            "owner_steps": 1728,
+            "native_forwards": 2560,
+            "buffer_bytes": 19263488,
+            "activation_bytes": 18944,
+            "events": 3072,
+            "oracle_calls": 1440
+          },
+          "actual": {
+            "subsets": 800,
+            "owner_steps": 640,
+            "native_forwards": 576,
+            "buffer_bytes": 9990656,
+            "activation_bytes": 11840,
+            "events": 896,
+            "oracle_calls": 800
+          },
+          "selection_authorized": false
+        }
+      },
+      "gates": {
+        "paired-first": {
+          "exact_natural_baseline": true,
+          "producer_protected": true,
+          "context_receiver_protected": true,
+          "other_context_unaffected": true,
+          "all_three_protected": true,
+          "unsupported_no_native_work": true,
+          "live_unchanged": true,
+          "budget_refusal": true
+        },
+        "swapped-first": {
+          "exact_natural_baseline": true,
+          "producer_protected": true,
+          "context_receiver_protected": true,
+          "other_context_unaffected": true,
+          "all_three_protected": true,
+          "unsupported_no_native_work": true,
+          "live_unchanged": true,
+          "budget_refusal": true
+        }
+      },
+      "retention_pass": true,
+      "scope": "frozen serial owner exclusion and protection only, no archive authorization or new topology",
+      "run": 47438461179,
+      "job": 145409627640,
+      "conclusion": "success",
+      "targeted_tests": 8,
+      "artifact": 15898790336,
+      "zip_sha256": "585cf497f323a9de4c0ee7d8a16c1db1206113ec25cbf22b7424e3fbf20c8b5a"
+    },
+    "scope": "fixed managed contextual serial 3-owner retention diagnostics, not archive authorization or new topology",
+    "exact_head_snapshot": {
+      "success": 4,
+      "total": 4
+    },
+    "run": 47438461179,
+    "job": 145409627640
+  },
+  "dev180": {
+    "pr": 170,
+    "initial_head": "2f4f36292ad4e7170b802514e3b2bef15f95fa06",
+    "head": "3658b2425b290b6fd945d9174202013411fff138",
+    "base": "238d37cf1d77a5e832f4b758dd74fba17d1e1911",
+    "dependency": "0c81fe6e6c4d0c7f55324ae0b09072f89332d59e",
+    "planned": {
+      "historical_exclusions": 6738,
+      "new_graphs": 216,
+      "original_reversal_and_diagnostic_held_graphs": 168,
+      "additional_relearning_graphs": 48,
+      "reversed_practice": 88,
+      "reversed_diagnostic": 32,
+      "restored_diagnostic": 32,
+      "held": 64,
+      "relearning_practice": 64,
+      "relearning_held": 64,
+      "exact_prior_lifecycle_dataset_and_records": true,
+      "archived_heads_unchanged": true,
+      "manual_head_edits": false,
+      "forced_membership": false,
+      "negative_reversed_control": true,
+      "production_cap_before_event": true,
+      "actual_frozen_reactivation": true,
+      "comparison_is_descriptive": true
+    },
+    "actual_result": {
+      "status": "COMPLETED",
+      "contract": "qualified-native-experiential-reactivation-v1",
+      "prior": 6738,
+      "new_graphs": 216,
+      "dataset_sha256": "974be7f8b1c451cf2a9fc6ed265d107a98c2a207a64015c3041364930c854cb8",
+      "records_sha256": "5d1869ba1a37fd914ef3330a41789142ffc5b9abf9181f7b8d955bed4c0cc451",
+      "results": {
+        "reversed": {
+          "id": "84d8556019e93365a406dbbf9b280dd576cbb42e5ca8fe32e9216fbd1962865b",
+          "proposed": "ARCHIVED",
+          "reason": "RETAIN",
+          "families": {
+            "second": {
+              "cases": 8,
+              "included_verified": 0,
+              "excluded_verified": 0,
+              "regressions": 0,
+              "improvements": 0,
+              "utility_losses": 0,
+              "utility_gains": 8,
+              "included_core_calls": 8,
+              "excluded_core_calls": 0,
+              "included_owner_evaluations": 8
+            },
+            "majority": {
+              "cases": 8,
+              "included_verified": 0,
+              "excluded_verified": 0,
+              "regressions": 0,
+              "improvements": 0,
+              "utility_losses": 0,
+              "utility_gains": 8,
+              "included_core_calls": 8,
+              "excluded_core_calls": 0,
+              "included_owner_evaluations": 8
+            },
+            "parity": {
+              "cases": 8,
+              "included_verified": 8,
+              "excluded_verified": 8,
+              "regressions": 0,
+              "improvements": 0,
+              "utility_losses": 0,
+              "utility_gains": 0,
+              "included_core_calls": 8,
+              "excluded_core_calls": 8,
+              "included_owner_evaluations": 0
+            },
+            "reachability": {
+              "cases": 8,
+              "included_verified": 0,
+              "excluded_verified": 0,
+              "regressions": 0,
+              "improvements": 0,
+              "utility_losses": 0,
+              "utility_gains": 8,
+              "included_core_calls": 8,
+              "excluded_core_calls": 0,
+              "included_owner_evaluations": 8
+            }
+          }
+        },
+        "restored": {
+          "id": "7a75cec9bcf29ea48496fd6b796873bf1f936bb24f2157b6c06c8041f1be9e47",
+          "proposed": "LOW_ACTIVE_IMPORTANT",
+          "reason": "REACTIVATE_VERIFIED_BENEFIT",
+          "families": {
+            "majority": {
+              "cases": 8,
+              "included_verified": 8,
+              "excluded_verified": 0,
+              "regressions": 8,
+              "improvements": 0,
+              "utility_losses": 8,
+              "utility_gains": 0,
+              "included_core_calls": 8,
+              "excluded_core_calls": 0,
+              "included_owner_evaluations": 8
+            },
+            "second": {
+              "cases": 8,
+              "included_verified": 8,
+              "excluded_verified": 0,
+              "regressions": 8,
+              "improvements": 0,
+              "utility_losses": 8,
+              "utility_gains": 0,
+              "included_core_calls": 8,
+              "excluded_core_calls": 0,
+              "included_owner_evaluations": 8
+            },
+            "reachability": {
+              "cases": 8,
+              "included_verified": 8,
+              "excluded_verified": 0,
+              "regressions": 8,
+              "improvements": 0,
+              "utility_losses": 8,
+              "utility_gains": 0,
+              "included_core_calls": 8,
+              "excluded_core_calls": 0,
+              "included_owner_evaluations": 8
+            },
+            "parity": {
+              "cases": 8,
+              "included_verified": 8,
+              "excluded_verified": 8,
+              "regressions": 0,
+              "improvements": 0,
+              "utility_losses": 0,
+              "utility_gains": 0,
+              "included_core_calls": 8,
+              "excluded_core_calls": 8,
+              "included_owner_evaluations": 0
+            }
+          }
+        },
+        "relearning_control": {
+          "learning_cases": 64,
+          "learning_correct": 59,
+          "learning_core_calls": 64,
+          "held": {
+            "parity": {
+              "cases": 16,
+              "correct": 16
+            },
+            "second": {
+              "cases": 16,
+              "correct": 16
+            },
+            "majority": {
+              "cases": 16,
+              "correct": 16
+            },
+            "reachability": {
+              "cases": 16,
+              "correct": 16
+            }
+          },
+          "records_sha256": "252335339922695a40ed16c061f4e288fcf84dd5f064525d857c6ef1be8da8ce"
+        },
+        "transition": {
+          "contract": "bounded-native-selection-transition-v1",
+          "report_id": "7a75cec9bcf29ea48496fd6b796873bf1f936bb24f2157b6c06c8041f1be9e47",
+          "state": {
+            "revision": 3,
+            "sha256": "7225619c4a6d93d62a3049f6e33e5cd6f9433a7e540493e01d7074228b9f9702",
+            "archived": [],
+            "important": [
+              "165101-trained-159001",
+              "165102-trained-159002"
+            ]
+          },
+          "weight_budget_bytes": 396312,
+          "projected_required_bytes": 396312,
+          "resident_before_bytes": 297068,
+          "requires_prepare": true,
+          "scope": "logical authorization only; explicit physical preparation still required"
+        },
+        "held": {
+          "parity": {
+            "cases": 16,
+            "joint": 16
+          },
+          "second": {
+            "cases": 16,
+            "joint": 16
+          },
+          "majority": {
+            "cases": 16,
+            "joint": 16
+          },
+          "reachability": {
+            "cases": 16,
+            "joint": 16
+          }
+        },
+        "registry": "66b68c2d2d84a1e9dc8a9dcd881179666a0299b02cc03aa6b0684458155ad8a1"
+      },
+      "gates": {
+        "actual_experience_changes": true,
+        "archived_experience_unchanged": true,
+        "no_benefit_under_reversed_objective": true,
+        "actual_verified_gain": true,
+        "parity_preserved": true,
+        "diagnostic_frozen": true,
+        "production_cap_refused": true,
+        "actual_residency_restored": true,
+        "natural_held": true,
+        "registry_replay": true
+      },
+      "reactivation_pass": true,
+      "scope": "controlled temporary verifier reversal and restoration, actual experience-based reactivation, not superiority over retraining or new skill acquisition",
+      "run": 47440149982,
+      "job": 145415473332,
+      "conclusion": "success",
+      "targeted_tests": 5,
+      "artifact": 15897573186,
+      "zip_sha256": "10d3312633076a5a3409745b246aff1565e941fb840f854a7acf8d716aa5ce05"
+    },
+    "scope": "controlled external verifier objective reversal and restoration, actual experience-based reactivation, not superiority over retraining, new skill acquisition, autonomous selection or physical hardware acceptance",
+    "exact_head_snapshot": {
+      "success": 5,
+      "total": 5
+    },
+    "run": 47440149982,
+    "job": 145415473332
+  },
+  "dev181": {
+    "pr": 171,
+    "head": "152061679c83346c8e86b1adfefcc1be851ed303",
+    "base": "3c380823e75b334e0ca197dcdc241012e42e7f9e",
+    "planned": {
+      "scope": "opt-in fixed four-owner technical ABI",
+      "policy": "serial-context-four-causal-v1",
+      "owners": 4,
+      "subsets": 16,
+      "pair_subsets": 6,
+      "requests": 3,
+      "events": 6,
+      "historical_qualification_cases": 32,
+      "unsupported_cases": 8,
+      "assignments": 2,
+      "frozen_diagnostics": 80,
+      "new_graphs": 0,
+      "additive_growth": false,
+      "managed_admission": false,
+      "legacy_contract_unchanged": true
+    },
+    "actual_result": null,
+    "exact_head_snapshot": {
+      "total": 36,
+      "runs": [
+        {
+          "name": "Managed graph WSP serial composition",
+          "id": 47443436379,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Qualified native additive growth",
+          "id": 47443432276,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Olmicro native social ABI admission",
+          "id": 47443432360,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Graph recurrent native integration",
+          "id": 47443432347,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Graph two-cycle local evolution and retention",
+          "id": 47443432293,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 verified shadow pair cooperation",
+          "id": 47443432373,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 causal peer credit and experience order",
+          "id": 47443432271,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 local shadow practice growth",
+          "id": 47443432255,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 segment-aware consolidation",
+          "id": 47443432282,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Managed contextual serial native application",
+          "id": 47443432072,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 historical conflict negotiation",
+          "id": 47443432040,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Social native causal serial execution",
+          "id": 47443432104,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 blind fragment evolution",
+          "id": 47443432092,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Qwen3 structural fragment A0",
+          "id": 47443432008,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 fragment social reference",
+          "id": 47443431946,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Experiential social-head reference",
+          "id": 47443432023,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 bounded empty workspace exploration",
+          "id": 47443432066,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Actual dev131 Q8 journal compatibility",
+          "id": 47443431939,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 local nonlinear social heads",
+          "id": 47443432033,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real cooperative Q8 functional retention",
+          "id": 47443432079,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 shot-rooted coalition recall",
+          "id": 47443432021,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "VibeWeights CPU CI",
+          "id": 47443431978,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 additive social population growth",
+          "id": 47443431963,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "LoopedWSP social ABI admission",
+          "id": 47443431941,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real fragment isolated activation credit",
+          "id": 47443431919,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 shared native blocks",
+          "id": 47443432049,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Graph stratified local reward replay",
+          "id": 47443431968,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 local proposal coordination",
+          "id": 47443432030,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Graph verified redundant invitation feedback",
+          "id": 47443431985,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 directional self credit",
+          "id": 47443431958,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Independent native serial peer workspace",
+          "id": 47443432189,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Real Qwen3 same-proof consolidation calibration",
+          "id": 47443432121,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 experiential peer deference",
+          "id": 47443431959,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 experiential coalition consolidation",
+          "id": 47443432149,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 exact composite negotiation",
+          "id": 47443432095,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 bounded cold exposure",
+          "id": 47443431982,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "previous_head": "bb190002b682c915cedeff1b9be8001bf979004c",
+    "preflight_correction": {
+      "workflow": "registered four-owner-experiment in existing serial workflow; standalone manual dispatch only",
+      "historical_binding": "require historical population spec and exact workspace owner/population/attempt digest; old policy passed from exact historical spec; legacy receipts unchanged",
+      "science_changed": false
+    },
+    "run": 47443432189,
+    "job": 145426751868,
+    "job_snapshot": [
+      {
+        "name": "experiment",
+        "id": 145426751697,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "four-owner-experiment",
+        "id": 145426751868,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "mixed-experiment",
+        "id": 145426751877,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "adaptation-experiment",
+        "id": 145426751998,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "consent-experiment",
+        "id": 145426752051,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "discovery-experiment",
+        "id": 145426752204,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "context-experiment",
+        "id": 145426752279,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "dev182": {
+    "pr": 172,
+    "initial_head": "910f87c81fe83eaf368941f96a71616ead2a51df",
+    "head": "fbedc0756552cfddbb23c464caf5c17fb487afff",
+    "base": "152061679c83346c8e86b1adfefcc1be851ed303",
+    "planned": {
+      "scope": "prospective fourth-owner technical qualification proof; no production admission",
+      "prepared_candidate": true,
+      "diagnostic_weight_cap": true,
+      "episode_and_suite_caps": true,
+      "independent_audit": true,
+      "original_competence_retained": true,
+      "candidate_one_complete_context": true,
+      "cohort_disjoint_from_parent_history": true,
+      "technical_historical_cohort": 48,
+      "assignments": 2,
+      "four_subset_episodes": 96,
+      "new_graphs": 0,
+      "cap_overlap_shared_kernel_refusals": true,
+      "corrupt_stale_proof_refusals": true,
+      "live_revision_mutation": false,
+      "preconstruction_cap": false
+    },
+    "actual_result": null,
+    "exact_head_snapshot": {
+      "total": 3,
+      "runs": [
+        {
+          "name": "Managed contextual serial native application",
+          "id": 47444007921,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "Managed graph WSP serial composition",
+          "id": 47444007889,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "VibeWeights CPU CI",
+          "id": 47444007894,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "run": 47444007921,
+    "job": 145428702580,
+    "job_snapshot": [
+      {
+        "name": "experiment",
+        "id": 145428702321,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "expansion-qualification-experiment",
+        "id": 145428702580,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "dev183": {
+    "pr": 173,
+    "head": "666843aa62ee0f5d2e89aafce7c02ae1ee4ccf7b",
+    "base": "fbedc0756552cfddbb23c464caf5c17fb487afff",
+    "planned": {
+      "scope": "cold descriptor and exact projected persistent owned CPU weight cap before fourth receiver construction",
+      "no_constructor_on_cap_refusal": true,
+      "exact_parent_source": true,
+      "exact_pinned_receiver_family": true,
+      "independent_execution_tensors": true,
+      "partial_cleanup": true,
+      "qualification_still_required": true,
+      "physical_peak_bounded": false,
+      "new_graphs": 0,
+      "production_admission": false
+    },
+    "actual_result": null,
+    "exact_head_snapshot": {
+      "total": 3,
+      "runs": [
+        {
+          "name": "Managed contextual serial native application",
+          "id": 47446433556,
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "VibeWeights CPU CI",
+          "id": 47446433614,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "name": "Managed graph WSP serial composition",
+          "id": 47446433516,
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    "run": 47446433556,
+    "job": 145436967337,
+    "job_snapshot": [
+      {
+        "name": "expansion-qualification-experiment",
+        "id": 145436967337,
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "experiment",
+        "id": 145436967846,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
+}
