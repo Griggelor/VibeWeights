@@ -1,0 +1,2134 @@
+{
+  "date": "2026-12-05",
+  "refs": {
+    "main": "1c784b2f1dc2eb8b4e99284567c2a96f8efaa9c0",
+    "portable": "4106f0d898e807c1b31b9d64d0b5a85ecfbe4f7d",
+    "dev191": "1e641168531b3f569d59b5ba8cd57987955bf471",
+    "readback": "9f095be679cdb6d1fb4d7a111d5e46926ce632c6",
+    "dev192": "c9152f72905d4a96d982b3acdea368e508b3e3d8"
+  },
+  "dev190": {
+    "pr": 182,
+    "head": "48f50aa2137fec7d03375a2f99fbff3bbb8fe78f",
+    "merge": "1c784b2f1dc2eb8b4e99284567c2a96f8efaa9c0",
+    "ci": "36/36 success",
+    "exact_blob_count": 1139,
+    "exact_blob_delta": 0,
+    "combined_cpu": 47563707453
+  },
+  "portable": {
+    "pr": 183,
+    "actual_pass": true,
+    "head": "4106f0d898e807c1b31b9d64d0b5a85ecfbe4f7d",
+    "exact_native": true,
+    "base": "1c784b2f1dc2eb8b4e99284567c2a96f8efaa9c0"
+  },
+  "dev191": {
+    "pr": 184,
+    "run": 47558651977,
+    "job": 145794593622,
+    "artifact": 15949431618,
+    "zip_sha256": "5cbd7f89cacd207896daa4c49338a6c4db7765c57356e6c656e505884d2a24f9",
+    "ci": "3/3 success",
+    "report": {
+      "status": "COMPLETED",
+      "contract": "serial-reactivation-utility-probe-v1",
+      "prior": 7306,
+      "new_graphs": 32,
+      "cases": 40,
+      "sources": 4,
+      "arms": 4,
+      "episodes": 640,
+      "dataset_sha256": "773075429b5036ad09c768fd6aa044d19b5dcf534fa3a29fccefe9427a178c2f",
+      "records_sha256": "ff0931846eeabe696c86614cc173437504818070b7ae9598887a6dac6b713f0c",
+      "results": {
+        "paired-redundant-archive-a": {
+          "report": {
+            "contract": "serial-reactivation-utility-evidence-v1",
+            "session": "paired-redundant",
+            "checkpoint_sha256": "a87b0c56f5375bf301fb8974d39ce7e9422b97b0324c1839d77e309d9f41c330",
+            "archive_authorization_sha256": "013bd2dd251b71789c57a26fbdfeac7d9304c94512249f5ae459c3f8a48d1533",
+            "source": {
+              "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+              "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+              "episodes": 768,
+              "episode_chain_sha256": "d707ffd2cd8d153d28b5a4bac26ffe554c85e7fcd7e5027382174175de215a7e",
+              "head_revisions": 908,
+              "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b",
+              "residency": {
+                "revision": 1,
+                "sha256": "7a09deb3fb55427de2d922dda9012f94e2eca05569c0e952c0b7170d5cac34f1",
+                "archived": [
+                  "a"
+                ],
+                "important": []
+              }
+            },
+            "prearchive_source": {
+              "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+              "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+              "episodes": 688,
+              "episode_chain_sha256": "51263332cb4784798fc01a16c3f6b3a628111d6f1c3efbe1c26560c01a82a10b",
+              "head_revisions": 908,
+              "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b"
+            },
+            "archive_audit_boundary": {
+              "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+              "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+              "episodes": 808,
+              "episode_chain_sha256": "b0c36c01aafb6e13ba2421db95aa32776e30b7316e3459a9166d60836e3a5f7b",
+              "head_revisions": 908,
+              "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b",
+              "residency": {
+                "revision": 1,
+                "sha256": "7a09deb3fb55427de2d922dda9012f94e2eca05569c0e952c0b7170d5cac34f1",
+                "archived": [
+                  "a"
+                ],
+                "important": []
+              }
+            },
+            "full_audit_boundary": {
+              "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+              "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+              "episodes": 808,
+              "episode_chain_sha256": "60a7c2d3b9b0330eba9fa526c7a31afd89a603c76073e7d1dbcac2a0f9b3f685",
+              "head_revisions": 908,
+              "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b"
+            },
+            "selection_audit_boundary": {
+              "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+              "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+              "episodes": 1008,
+              "episode_chain_sha256": "f4607f597d332bd5421b1e2f7d54d0e7ca1ea6802b3814c9347601760ce48c0b",
+              "head_revisions": 908,
+              "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b"
+            },
+            "owner": "a",
+            "unavailable": "b",
+            "arms": {
+              "archived": [
+                "a"
+              ],
+              "restored-normal": [],
+              "archived-unavailable": [
+                "a",
+                "b"
+              ],
+              "restored-unavailable": [
+                "b"
+              ]
+            },
+            "dataset_sha256": "5979d33a27b1113a6e18011a839f2dfb2012bb57d170e9d8f8bbb3a7b60b95b7",
+            "records_sha256": "52d1fa5d0058ebd38dd3e0f1ca6bbd77a04183e36f0485e8400a4187b9e9b6a9",
+            "weight_budget_bytes": 692980,
+            "retained_bytes": 495060,
+            "full_bytes": 692980,
+            "additional_owned_bytes": 197920,
+            "planned": {
+              "subsets": 1440,
+              "owner_steps": 2400,
+              "native_forwards": 3264,
+              "buffer_bytes": 22482816,
+              "activation_bytes": 21312,
+              "events": 3840,
+              "oracle_calls": 1440
+            },
+            "actual": {
+              "subsets": 576,
+              "owner_steps": 592,
+              "native_forwards": 560,
+              "buffer_bytes": 8637536,
+              "activation_bytes": 10064,
+              "events": 880,
+              "oracle_calls": 576
+            },
+            "suite_budget": {
+              "contract": "serial-causal-logical-budget-v1",
+              "subsets": 2560,
+              "owner_steps": 5120,
+              "native_forwards": 8960,
+              "buffer_bytes": 58526720,
+              "activation_bytes": 56320,
+              "events": 10240,
+              "oracle_calls": 2560
+            },
+            "episode_budget": {
+              "activation_bytes": 352,
+              "buffer_bytes": 365792,
+              "contract": "serial-causal-logical-budget-v1",
+              "events": 64,
+              "native_forwards": 56,
+              "oracle_calls": 16,
+              "owner_steps": 32,
+              "subsets": 16
+            },
+            "oracle_id": "reactivation191",
+            "archive_oracle_id": "archive189",
+            "families": {
+              "reachable-holdout-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "reachable-holdout-8": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "unreachable-holdout-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "reachable-structure_ood-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "reachable-holdout-11": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "unreachable-holdout-8": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unsupported": {
+                "cases": 8,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unreachable-structure_ood-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unreachable-holdout-11": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              }
+            },
+            "total": {
+              "cases": 40,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 16,
+              "causal_recoveries": 16,
+              "normal_extra_forwards": 96,
+              "normal_extra_steps": 128
+            },
+            "gates": {
+              "family_coverage": true,
+              "archived_baseline_correct": true,
+              "normal_retention": true,
+              "restored_stress_retention": true,
+              "no_stress_regression": true,
+              "causal_gain": true
+            },
+            "conditional_resilience_pass": true,
+            "reactivation_authorized": false,
+            "scope": "conditional availability resilience in isolated matched audits; no live reactivation"
+          },
+          "sha256": "3f9047acec54a1f5bc61a8f7b5d0847ffa7e1751698c701d5e71612019d330b0"
+        },
+        "paired-redundant-archive-b": {
+          "report": {
+            "contract": "serial-reactivation-utility-evidence-v1",
+            "session": "paired-redundant",
+            "checkpoint_sha256": "e6b5952daeca50a11602cd189aa56482c3bbd3e62abb72d9e13544168ab2fe40",
+            "archive_authorization_sha256": "26f35479f98e3f9f75774a90fd208b132839167f2e8a6dcc4b57683e8c97173b",
+            "source": {
+              "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+              "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+              "episodes": 768,
+              "episode_chain_sha256": "1afaddc6de310c5d5ed406bae8e3f26c78f28ed0da3b9cd9ca2a6e0a2e230545",
+              "head_revisions": 908,
+              "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b",
+              "residency": {
+                "revision": 1,
+                "sha256": "c7bdd76c4f41872bcc13f5244055497d71cf36e63a7cd70efb85f22a2d2e74a6",
+                "archived": [
+                  "b"
+                ],
+                "important": []
+              }
+            },
+            "prearchive_source": {
+              "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+              "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+              "episodes": 688,
+              "episode_chain_sha256": "51263332cb4784798fc01a16c3f6b3a628111d6f1c3efbe1c26560c01a82a10b",
+              "head_revisions": 908,
+              "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b"
+            },
+            "archive_audit_boundary": {
+              "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+              "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+              "episodes": 808,
+              "episode_chain_sha256": "e2f67022635c187769c63d1a9d7deddd2efb42040ec409e51df335c3d1bd6b62",
+              "head_revisions": 908,
+              "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b",
+              "residency": {
+                "revision": 1,
+                "sha256": "c7bdd76c4f41872bcc13f5244055497d71cf36e63a7cd70efb85f22a2d2e74a6",
+                "archived": [
+                  "b"
+                ],
+                "important": []
+              }
+            },
+            "full_audit_boundary": {
+              "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+              "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+              "episodes": 808,
+              "episode_chain_sha256": "94997a41fba6147a31af853b17e0985abb11c528e895666bf6c026140cb9a421",
+              "head_revisions": 908,
+              "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b"
+            },
+            "selection_audit_boundary": {
+              "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+              "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+              "episodes": 1008,
+              "episode_chain_sha256": "f4607f597d332bd5421b1e2f7d54d0e7ca1ea6802b3814c9347601760ce48c0b",
+              "head_revisions": 908,
+              "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b"
+            },
+            "owner": "b",
+            "unavailable": "a",
+            "arms": {
+              "archived": [
+                "b"
+              ],
+              "restored-normal": [],
+              "archived-unavailable": [
+                "a",
+                "b"
+              ],
+              "restored-unavailable": [
+                "a"
+              ]
+            },
+            "dataset_sha256": "5979d33a27b1113a6e18011a839f2dfb2012bb57d170e9d8f8bbb3a7b60b95b7",
+            "records_sha256": "012ea6111a6e59dc1a16cc45cf897a795fec6f7069ada530bb48691e903622a7",
+            "weight_budget_bytes": 692980,
+            "retained_bytes": 495060,
+            "full_bytes": 692980,
+            "additional_owned_bytes": 197920,
+            "planned": {
+              "subsets": 1440,
+              "owner_steps": 2400,
+              "native_forwards": 3264,
+              "buffer_bytes": 22482816,
+              "activation_bytes": 21312,
+              "events": 3840,
+              "oracle_calls": 1440
+            },
+            "actual": {
+              "subsets": 576,
+              "owner_steps": 592,
+              "native_forwards": 560,
+              "buffer_bytes": 8637536,
+              "activation_bytes": 10064,
+              "events": 880,
+              "oracle_calls": 576
+            },
+            "suite_budget": {
+              "contract": "serial-causal-logical-budget-v1",
+              "subsets": 2560,
+              "owner_steps": 5120,
+              "native_forwards": 8960,
+              "buffer_bytes": 58526720,
+              "activation_bytes": 56320,
+              "events": 10240,
+              "oracle_calls": 2560
+            },
+            "episode_budget": {
+              "activation_bytes": 352,
+              "buffer_bytes": 365792,
+              "contract": "serial-causal-logical-budget-v1",
+              "events": 64,
+              "native_forwards": 56,
+              "oracle_calls": 16,
+              "owner_steps": 32,
+              "subsets": 16
+            },
+            "oracle_id": "reactivation191",
+            "archive_oracle_id": "archive189",
+            "families": {
+              "reachable-holdout-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "reachable-holdout-8": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "unreachable-holdout-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "reachable-structure_ood-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "reachable-holdout-11": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "unreachable-holdout-8": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unsupported": {
+                "cases": 8,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unreachable-structure_ood-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unreachable-holdout-11": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              }
+            },
+            "total": {
+              "cases": 40,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 16,
+              "causal_recoveries": 16,
+              "normal_extra_forwards": 96,
+              "normal_extra_steps": 128
+            },
+            "gates": {
+              "family_coverage": true,
+              "archived_baseline_correct": true,
+              "normal_retention": true,
+              "restored_stress_retention": true,
+              "no_stress_regression": true,
+              "causal_gain": true
+            },
+            "conditional_resilience_pass": true,
+            "reactivation_authorized": false,
+            "scope": "conditional availability resilience in isolated matched audits; no live reactivation"
+          },
+          "sha256": "4d4f462514f08cffadc85c8d3e84a7ebff29ac400fbc0de6e77c30e7ba992e1c"
+        },
+        "swapped-redundant-archive-a": {
+          "report": {
+            "contract": "serial-reactivation-utility-evidence-v1",
+            "session": "swapped-redundant",
+            "checkpoint_sha256": "3272d698dbdad6817ebc73daee78119deb53df75c6ace2d0ea3fd90beb097603",
+            "archive_authorization_sha256": "3eb6791d891179c26b3bf5d686e545b4ae5e253be37e7989a54b4f84c4f51129",
+            "source": {
+              "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+              "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+              "episodes": 768,
+              "episode_chain_sha256": "c38ec86451586560fbce3e57802f39e74be8bb529f544dcb6a4af6fb5425de3e",
+              "head_revisions": 900,
+              "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682",
+              "residency": {
+                "revision": 1,
+                "sha256": "7cfc7a2e48eb9899c41a86b45b13c609c270bd2b3f1560a192c05554b4557926",
+                "archived": [
+                  "a"
+                ],
+                "important": []
+              }
+            },
+            "prearchive_source": {
+              "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+              "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+              "episodes": 688,
+              "episode_chain_sha256": "76143fbc9c1a1c88e9516b74fb811f70906311ddb3dcb26d8c5b030ae4536aca",
+              "head_revisions": 900,
+              "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682"
+            },
+            "archive_audit_boundary": {
+              "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+              "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+              "episodes": 808,
+              "episode_chain_sha256": "0ac5f24f3338221eb2fc1b0e3eef195ad45b856ab0ff351478becda2731b1d36",
+              "head_revisions": 900,
+              "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682",
+              "residency": {
+                "revision": 1,
+                "sha256": "7cfc7a2e48eb9899c41a86b45b13c609c270bd2b3f1560a192c05554b4557926",
+                "archived": [
+                  "a"
+                ],
+                "important": []
+              }
+            },
+            "full_audit_boundary": {
+              "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+              "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+              "episodes": 808,
+              "episode_chain_sha256": "52dbf1615bcf92610045e0e539763ba15a209c8284975547f31752f80fe50262",
+              "head_revisions": 900,
+              "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682"
+            },
+            "selection_audit_boundary": {
+              "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+              "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+              "episodes": 1008,
+              "episode_chain_sha256": "eb0575892827d9e3a55ddbb74d14abf9fb7a5bdd19e3bb1e3161a455f7a88724",
+              "head_revisions": 900,
+              "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682"
+            },
+            "owner": "a",
+            "unavailable": "b",
+            "arms": {
+              "archived": [
+                "a"
+              ],
+              "restored-normal": [],
+              "archived-unavailable": [
+                "a",
+                "b"
+              ],
+              "restored-unavailable": [
+                "b"
+              ]
+            },
+            "dataset_sha256": "5979d33a27b1113a6e18011a839f2dfb2012bb57d170e9d8f8bbb3a7b60b95b7",
+            "records_sha256": "c7d76a01bb4d6b1fb2d1c81e5e71119020f44a9cc8277a96d9201319b7e51565",
+            "weight_budget_bytes": 692980,
+            "retained_bytes": 495060,
+            "full_bytes": 692980,
+            "additional_owned_bytes": 197920,
+            "planned": {
+              "subsets": 1440,
+              "owner_steps": 2400,
+              "native_forwards": 3264,
+              "buffer_bytes": 22482816,
+              "activation_bytes": 21312,
+              "events": 3840,
+              "oracle_calls": 1440
+            },
+            "actual": {
+              "subsets": 576,
+              "owner_steps": 592,
+              "native_forwards": 560,
+              "buffer_bytes": 8637536,
+              "activation_bytes": 10064,
+              "events": 880,
+              "oracle_calls": 576
+            },
+            "suite_budget": {
+              "contract": "serial-causal-logical-budget-v1",
+              "subsets": 2560,
+              "owner_steps": 5120,
+              "native_forwards": 8960,
+              "buffer_bytes": 58526720,
+              "activation_bytes": 56320,
+              "events": 10240,
+              "oracle_calls": 2560
+            },
+            "episode_budget": {
+              "activation_bytes": 352,
+              "buffer_bytes": 365792,
+              "contract": "serial-causal-logical-budget-v1",
+              "events": 64,
+              "native_forwards": 56,
+              "oracle_calls": 16,
+              "owner_steps": 32,
+              "subsets": 16
+            },
+            "oracle_id": "reactivation191",
+            "archive_oracle_id": "archive189",
+            "families": {
+              "reachable-holdout-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "reachable-holdout-8": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unreachable-holdout-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "reachable-structure_ood-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "reachable-holdout-11": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unreachable-holdout-8": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "unsupported": {
+                "cases": 8,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unreachable-structure_ood-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "unreachable-holdout-11": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              }
+            },
+            "total": {
+              "cases": 40,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 16,
+              "causal_recoveries": 16,
+              "normal_extra_forwards": 96,
+              "normal_extra_steps": 128
+            },
+            "gates": {
+              "family_coverage": true,
+              "archived_baseline_correct": true,
+              "normal_retention": true,
+              "restored_stress_retention": true,
+              "no_stress_regression": true,
+              "causal_gain": true
+            },
+            "conditional_resilience_pass": true,
+            "reactivation_authorized": false,
+            "scope": "conditional availability resilience in isolated matched audits; no live reactivation"
+          },
+          "sha256": "d399f74201fd771feab502a4f0b86cee52a1a9e9c625a003a6de1ffc8f5f57b6"
+        },
+        "swapped-redundant-archive-b": {
+          "report": {
+            "contract": "serial-reactivation-utility-evidence-v1",
+            "session": "swapped-redundant",
+            "checkpoint_sha256": "3035797cdd703be0fddac982cce9486851b5fece54ed6f2c1899060f76e825c7",
+            "archive_authorization_sha256": "9b8a6f0b31bf0c49fd85eec9c36b58db63050164a5e55f2040e444e4043c9972",
+            "source": {
+              "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+              "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+              "episodes": 768,
+              "episode_chain_sha256": "848fb9c3fc0aa089d7ee0cb57a010b3a01ba212052e6b04c3c9b61a9e87fc8ed",
+              "head_revisions": 900,
+              "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682",
+              "residency": {
+                "revision": 1,
+                "sha256": "abc9a7369f1bb852fe59b0dc6bb0f1b83430722563736245993dabcfe0346bc3",
+                "archived": [
+                  "b"
+                ],
+                "important": []
+              }
+            },
+            "prearchive_source": {
+              "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+              "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+              "episodes": 688,
+              "episode_chain_sha256": "76143fbc9c1a1c88e9516b74fb811f70906311ddb3dcb26d8c5b030ae4536aca",
+              "head_revisions": 900,
+              "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682"
+            },
+            "archive_audit_boundary": {
+              "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+              "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+              "episodes": 808,
+              "episode_chain_sha256": "4fc48aa99833bcd7acf04991f2507fc669e279233f9bbcc18d11ba1ad0cb0133",
+              "head_revisions": 900,
+              "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682",
+              "residency": {
+                "revision": 1,
+                "sha256": "abc9a7369f1bb852fe59b0dc6bb0f1b83430722563736245993dabcfe0346bc3",
+                "archived": [
+                  "b"
+                ],
+                "important": []
+              }
+            },
+            "full_audit_boundary": {
+              "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+              "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+              "episodes": 808,
+              "episode_chain_sha256": "3857aa7ab02fd4cd3f2012e9bb64027f71385f7715415b3a222dc4faa4d5ec97",
+              "head_revisions": 900,
+              "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682"
+            },
+            "selection_audit_boundary": {
+              "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+              "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+              "episodes": 1008,
+              "episode_chain_sha256": "eb0575892827d9e3a55ddbb74d14abf9fb7a5bdd19e3bb1e3161a455f7a88724",
+              "head_revisions": 900,
+              "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682"
+            },
+            "owner": "b",
+            "unavailable": "a",
+            "arms": {
+              "archived": [
+                "b"
+              ],
+              "restored-normal": [],
+              "archived-unavailable": [
+                "a",
+                "b"
+              ],
+              "restored-unavailable": [
+                "a"
+              ]
+            },
+            "dataset_sha256": "5979d33a27b1113a6e18011a839f2dfb2012bb57d170e9d8f8bbb3a7b60b95b7",
+            "records_sha256": "e1e7c70e7c06ab32142607734ca30be3ecb46bc6e97e39346c970feab219d4ac",
+            "weight_budget_bytes": 692980,
+            "retained_bytes": 495060,
+            "full_bytes": 692980,
+            "additional_owned_bytes": 197920,
+            "planned": {
+              "subsets": 1440,
+              "owner_steps": 2400,
+              "native_forwards": 3264,
+              "buffer_bytes": 22482816,
+              "activation_bytes": 21312,
+              "events": 3840,
+              "oracle_calls": 1440
+            },
+            "actual": {
+              "subsets": 576,
+              "owner_steps": 592,
+              "native_forwards": 560,
+              "buffer_bytes": 8637536,
+              "activation_bytes": 10064,
+              "events": 880,
+              "oracle_calls": 576
+            },
+            "suite_budget": {
+              "contract": "serial-causal-logical-budget-v1",
+              "subsets": 2560,
+              "owner_steps": 5120,
+              "native_forwards": 8960,
+              "buffer_bytes": 58526720,
+              "activation_bytes": 56320,
+              "events": 10240,
+              "oracle_calls": 2560
+            },
+            "episode_budget": {
+              "activation_bytes": 352,
+              "buffer_bytes": 365792,
+              "contract": "serial-causal-logical-budget-v1",
+              "events": 64,
+              "native_forwards": 56,
+              "oracle_calls": 16,
+              "owner_steps": 32,
+              "subsets": 16
+            },
+            "oracle_id": "reactivation191",
+            "archive_oracle_id": "archive189",
+            "families": {
+              "reachable-holdout-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "reachable-holdout-8": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unreachable-holdout-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "reachable-structure_ood-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "reachable-holdout-11": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unreachable-holdout-8": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "unsupported": {
+                "cases": 8,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 0,
+                "causal_recoveries": 0,
+                "normal_extra_forwards": 0,
+                "normal_extra_steps": 0
+              },
+              "unreachable-structure_ood-9": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              },
+              "unreachable-holdout-11": {
+                "cases": 4,
+                "baseline_failures": 0,
+                "normal_losses": 0,
+                "restored_stress_failures": 0,
+                "stress_losses": 0,
+                "recoveries": 4,
+                "causal_recoveries": 4,
+                "normal_extra_forwards": 24,
+                "normal_extra_steps": 32
+              }
+            },
+            "total": {
+              "cases": 40,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 16,
+              "causal_recoveries": 16,
+              "normal_extra_forwards": 96,
+              "normal_extra_steps": 128
+            },
+            "gates": {
+              "family_coverage": true,
+              "archived_baseline_correct": true,
+              "normal_retention": true,
+              "restored_stress_retention": true,
+              "no_stress_regression": true,
+              "causal_gain": true
+            },
+            "conditional_resilience_pass": true,
+            "reactivation_authorized": false,
+            "scope": "conditional availability resilience in isolated matched audits; no live reactivation"
+          },
+          "sha256": "ed2640be1728a5d5f740053e0302b44363c741a02018920ef82fb19016e57d2e"
+        }
+      },
+      "gates": {
+        "paired-redundant-archive-a": {
+          "cap_refused": true,
+          "stale_checkpoint_refused": true,
+          "unmeasured_partner_refused": true,
+          "cohort_overlap_refused": true,
+          "family_coverage": true,
+          "archived_baseline_correct": true,
+          "normal_retention": true,
+          "restored_stress_retention": true,
+          "no_stress_regression": true,
+          "causal_gain": true,
+          "no_authority": true,
+          "sources_immutable": true,
+          "cost_disclosed": true
+        },
+        "paired-redundant-archive-b": {
+          "cap_refused": true,
+          "stale_checkpoint_refused": true,
+          "unmeasured_partner_refused": true,
+          "cohort_overlap_refused": true,
+          "family_coverage": true,
+          "archived_baseline_correct": true,
+          "normal_retention": true,
+          "restored_stress_retention": true,
+          "no_stress_regression": true,
+          "causal_gain": true,
+          "no_authority": true,
+          "sources_immutable": true,
+          "cost_disclosed": true
+        },
+        "swapped-redundant-archive-a": {
+          "cap_refused": true,
+          "stale_checkpoint_refused": true,
+          "unmeasured_partner_refused": true,
+          "cohort_overlap_refused": true,
+          "family_coverage": true,
+          "archived_baseline_correct": true,
+          "normal_retention": true,
+          "restored_stress_retention": true,
+          "no_stress_regression": true,
+          "causal_gain": true,
+          "no_authority": true,
+          "sources_immutable": true,
+          "cost_disclosed": true
+        },
+        "swapped-redundant-archive-b": {
+          "cap_refused": true,
+          "stale_checkpoint_refused": true,
+          "unmeasured_partner_refused": true,
+          "cohort_overlap_refused": true,
+          "family_coverage": true,
+          "archived_baseline_correct": true,
+          "normal_retention": true,
+          "restored_stress_retention": true,
+          "no_stress_regression": true,
+          "causal_gain": true,
+          "no_authority": true,
+          "sources_immutable": true,
+          "cost_disclosed": true
+        }
+      },
+      "reactivation_utility_pass": true,
+      "scope": "conditional resilience under diagnostic availability loss, no actual live reactivation or universal utility claim"
+    }
+  },
+  "readback": {
+    "pr": 185,
+    "run": 47563759121,
+    "job": 145810759465,
+    "artifact": 15951109260,
+    "zip_sha256": "f9eadd08a662f81559c05ecbdc834f21888e5bb0622afab3fa54725327483b32",
+    "canonical_report_sha256": "baf51ec0c9c0b43c3c004e8e364b9a6bbbddd48f652ec9691c005679eed4fb6f",
+    "report": {
+      "status": "COMPLETED",
+      "contract": "serial-reactivation-readback-probe-v1",
+      "sources": 4,
+      "revalidated_episodes": 640,
+      "new_native_episodes": 0,
+      "dataset_sha256": "5979d33a27b1113a6e18011a839f2dfb2012bb57d170e9d8f8bbb3a7b60b95b7",
+      "source_records_sha256": "ff0931846eeabe696c86614cc173437504818070b7ae9598887a6dac6b713f0c",
+      "results": {
+        "paired-redundant-archive-a": {
+          "contract": "serial-reactivation-utility-readback-v1",
+          "report_sha256": "3f9047acec54a1f5bc61a8f7b5d0847ffa7e1751698c701d5e71612019d330b0",
+          "checkpoint_sha256": "a87b0c56f5375bf301fb8974d39ce7e9422b97b0324c1839d77e309d9f41c330",
+          "dataset_sha256": "5979d33a27b1113a6e18011a839f2dfb2012bb57d170e9d8f8bbb3a7b60b95b7",
+          "records_sha256": "52d1fa5d0058ebd38dd3e0f1ca6bbd77a04183e36f0485e8400a4187b9e9b6a9",
+          "owner": "a",
+          "unavailable": "b",
+          "source": {
+            "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+            "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+            "episodes": 768,
+            "episode_chain_sha256": "d707ffd2cd8d153d28b5a4bac26ffe554c85e7fcd7e5027382174175de215a7e",
+            "head_revisions": 908,
+            "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b",
+            "residency": {
+              "revision": 1,
+              "sha256": "7a09deb3fb55427de2d922dda9012f94e2eca05569c0e952c0b7170d5cac34f1",
+              "archived": [
+                "a"
+              ],
+              "important": []
+            }
+          },
+          "additional_owned_bytes": 197920,
+          "actual": {
+            "subsets": 576,
+            "owner_steps": 592,
+            "native_forwards": 560,
+            "buffer_bytes": 8637536,
+            "activation_bytes": 10064,
+            "events": 880,
+            "oracle_calls": 576
+          },
+          "families": {
+            "reachable-holdout-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "reachable-holdout-8": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "unreachable-holdout-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "reachable-structure_ood-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "reachable-holdout-11": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "unreachable-holdout-8": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unsupported": {
+              "cases": 8,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unreachable-structure_ood-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unreachable-holdout-11": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            }
+          },
+          "total": {
+            "cases": 40,
+            "baseline_failures": 0,
+            "normal_losses": 0,
+            "restored_stress_failures": 0,
+            "stress_losses": 0,
+            "recoveries": 16,
+            "causal_recoveries": 16,
+            "normal_extra_forwards": 96,
+            "normal_extra_steps": 128
+          },
+          "gates": {
+            "family_coverage": true,
+            "archived_baseline_correct": true,
+            "normal_retention": true,
+            "restored_stress_retention": true,
+            "no_stress_regression": true,
+            "causal_gain": true
+          },
+          "conditional_resilience_pass": true,
+          "reactivation_authorized": false
+        },
+        "paired-redundant-archive-b": {
+          "contract": "serial-reactivation-utility-readback-v1",
+          "report_sha256": "4d4f462514f08cffadc85c8d3e84a7ebff29ac400fbc0de6e77c30e7ba992e1c",
+          "checkpoint_sha256": "e6b5952daeca50a11602cd189aa56482c3bbd3e62abb72d9e13544168ab2fe40",
+          "dataset_sha256": "5979d33a27b1113a6e18011a839f2dfb2012bb57d170e9d8f8bbb3a7b60b95b7",
+          "records_sha256": "012ea6111a6e59dc1a16cc45cf897a795fec6f7069ada530bb48691e903622a7",
+          "owner": "b",
+          "unavailable": "a",
+          "source": {
+            "population_sha256": "78d415c7b0f7b67d9c7a1e216bbc73be67047da2b85a85d147ec235a68b14b3d",
+            "expansion_sha256": "f33205fb8ab3360fdb78d97446f3dd7059e819cd18655975189985c2bf828aaa",
+            "episodes": 768,
+            "episode_chain_sha256": "1afaddc6de310c5d5ed406bae8e3f26c78f28ed0da3b9cd9ca2a6e0a2e230545",
+            "head_revisions": 908,
+            "head_chain_sha256": "faa9abb3e3d1b91f886504a4603e1d0a83a2c9b5b30b3db761bf16688eef9b6b",
+            "residency": {
+              "revision": 1,
+              "sha256": "c7bdd76c4f41872bcc13f5244055497d71cf36e63a7cd70efb85f22a2d2e74a6",
+              "archived": [
+                "b"
+              ],
+              "important": []
+            }
+          },
+          "additional_owned_bytes": 197920,
+          "actual": {
+            "subsets": 576,
+            "owner_steps": 592,
+            "native_forwards": 560,
+            "buffer_bytes": 8637536,
+            "activation_bytes": 10064,
+            "events": 880,
+            "oracle_calls": 576
+          },
+          "families": {
+            "reachable-holdout-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "reachable-holdout-8": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "unreachable-holdout-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "reachable-structure_ood-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "reachable-holdout-11": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "unreachable-holdout-8": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unsupported": {
+              "cases": 8,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unreachable-structure_ood-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unreachable-holdout-11": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            }
+          },
+          "total": {
+            "cases": 40,
+            "baseline_failures": 0,
+            "normal_losses": 0,
+            "restored_stress_failures": 0,
+            "stress_losses": 0,
+            "recoveries": 16,
+            "causal_recoveries": 16,
+            "normal_extra_forwards": 96,
+            "normal_extra_steps": 128
+          },
+          "gates": {
+            "family_coverage": true,
+            "archived_baseline_correct": true,
+            "normal_retention": true,
+            "restored_stress_retention": true,
+            "no_stress_regression": true,
+            "causal_gain": true
+          },
+          "conditional_resilience_pass": true,
+          "reactivation_authorized": false
+        },
+        "swapped-redundant-archive-a": {
+          "contract": "serial-reactivation-utility-readback-v1",
+          "report_sha256": "d399f74201fd771feab502a4f0b86cee52a1a9e9c625a003a6de1ffc8f5f57b6",
+          "checkpoint_sha256": "3272d698dbdad6817ebc73daee78119deb53df75c6ace2d0ea3fd90beb097603",
+          "dataset_sha256": "5979d33a27b1113a6e18011a839f2dfb2012bb57d170e9d8f8bbb3a7b60b95b7",
+          "records_sha256": "c7d76a01bb4d6b1fb2d1c81e5e71119020f44a9cc8277a96d9201319b7e51565",
+          "owner": "a",
+          "unavailable": "b",
+          "source": {
+            "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+            "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+            "episodes": 768,
+            "episode_chain_sha256": "c38ec86451586560fbce3e57802f39e74be8bb529f544dcb6a4af6fb5425de3e",
+            "head_revisions": 900,
+            "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682",
+            "residency": {
+              "revision": 1,
+              "sha256": "7cfc7a2e48eb9899c41a86b45b13c609c270bd2b3f1560a192c05554b4557926",
+              "archived": [
+                "a"
+              ],
+              "important": []
+            }
+          },
+          "additional_owned_bytes": 197920,
+          "actual": {
+            "subsets": 576,
+            "owner_steps": 592,
+            "native_forwards": 560,
+            "buffer_bytes": 8637536,
+            "activation_bytes": 10064,
+            "events": 880,
+            "oracle_calls": 576
+          },
+          "families": {
+            "reachable-holdout-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "reachable-holdout-8": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unreachable-holdout-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "reachable-structure_ood-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "reachable-holdout-11": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unreachable-holdout-8": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "unsupported": {
+              "cases": 8,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unreachable-structure_ood-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "unreachable-holdout-11": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            }
+          },
+          "total": {
+            "cases": 40,
+            "baseline_failures": 0,
+            "normal_losses": 0,
+            "restored_stress_failures": 0,
+            "stress_losses": 0,
+            "recoveries": 16,
+            "causal_recoveries": 16,
+            "normal_extra_forwards": 96,
+            "normal_extra_steps": 128
+          },
+          "gates": {
+            "family_coverage": true,
+            "archived_baseline_correct": true,
+            "normal_retention": true,
+            "restored_stress_retention": true,
+            "no_stress_regression": true,
+            "causal_gain": true
+          },
+          "conditional_resilience_pass": true,
+          "reactivation_authorized": false
+        },
+        "swapped-redundant-archive-b": {
+          "contract": "serial-reactivation-utility-readback-v1",
+          "report_sha256": "ed2640be1728a5d5f740053e0302b44363c741a02018920ef82fb19016e57d2e",
+          "checkpoint_sha256": "3035797cdd703be0fddac982cce9486851b5fece54ed6f2c1899060f76e825c7",
+          "dataset_sha256": "5979d33a27b1113a6e18011a839f2dfb2012bb57d170e9d8f8bbb3a7b60b95b7",
+          "records_sha256": "e1e7c70e7c06ab32142607734ca30be3ecb46bc6e97e39346c970feab219d4ac",
+          "owner": "b",
+          "unavailable": "a",
+          "source": {
+            "population_sha256": "58a357f8f099651819940dd3e5fe46b571110191a928afd27bea9983020e2837",
+            "expansion_sha256": "cd6c55119f391196f4a966660bde24c8c8bb4421ba5aefa84edace8a8b89af7c",
+            "episodes": 768,
+            "episode_chain_sha256": "848fb9c3fc0aa089d7ee0cb57a010b3a01ba212052e6b04c3c9b61a9e87fc8ed",
+            "head_revisions": 900,
+            "head_chain_sha256": "6ebd8fa198839c58a086db56459b47c8dd597cb22bcd2aef9e7cb63dd5316682",
+            "residency": {
+              "revision": 1,
+              "sha256": "abc9a7369f1bb852fe59b0dc6bb0f1b83430722563736245993dabcfe0346bc3",
+              "archived": [
+                "b"
+              ],
+              "important": []
+            }
+          },
+          "additional_owned_bytes": 197920,
+          "actual": {
+            "subsets": 576,
+            "owner_steps": 592,
+            "native_forwards": 560,
+            "buffer_bytes": 8637536,
+            "activation_bytes": 10064,
+            "events": 880,
+            "oracle_calls": 576
+          },
+          "families": {
+            "reachable-holdout-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "reachable-holdout-8": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unreachable-holdout-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "reachable-structure_ood-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "reachable-holdout-11": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unreachable-holdout-8": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "unsupported": {
+              "cases": 8,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 0,
+              "causal_recoveries": 0,
+              "normal_extra_forwards": 0,
+              "normal_extra_steps": 0
+            },
+            "unreachable-structure_ood-9": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            },
+            "unreachable-holdout-11": {
+              "cases": 4,
+              "baseline_failures": 0,
+              "normal_losses": 0,
+              "restored_stress_failures": 0,
+              "stress_losses": 0,
+              "recoveries": 4,
+              "causal_recoveries": 4,
+              "normal_extra_forwards": 24,
+              "normal_extra_steps": 32
+            }
+          },
+          "total": {
+            "cases": 40,
+            "baseline_failures": 0,
+            "normal_losses": 0,
+            "restored_stress_failures": 0,
+            "stress_losses": 0,
+            "recoveries": 16,
+            "causal_recoveries": 16,
+            "normal_extra_forwards": 96,
+            "normal_extra_steps": 128
+          },
+          "gates": {
+            "family_coverage": true,
+            "archived_baseline_correct": true,
+            "normal_retention": true,
+            "restored_stress_retention": true,
+            "no_stress_regression": true,
+            "causal_gain": true
+          },
+          "conditional_resilience_pass": true,
+          "reactivation_authorized": false
+        }
+      },
+      "gates": {
+        "paired-redundant-archive-a": {
+          "exact_decision": true,
+          "no_authority": true,
+          "wrong_checkpoint_refused": true,
+          "wrong_cohort_pin_refused": true,
+          "reordered_cohort_refused": true,
+          "wrong_source_refused": true,
+          "wrong_oracle_refused": true,
+          "archived_tamper_refused": true,
+          "restored-normal_tamper_refused": true,
+          "sources_immutable": true,
+          "no_native_construction": true
+        },
+        "paired-redundant-archive-b": {
+          "exact_decision": true,
+          "no_authority": true,
+          "wrong_checkpoint_refused": true,
+          "wrong_cohort_pin_refused": true,
+          "reordered_cohort_refused": true,
+          "wrong_source_refused": true,
+          "wrong_oracle_refused": true,
+          "archived_tamper_refused": true,
+          "restored-normal_tamper_refused": true,
+          "sources_immutable": true,
+          "no_native_construction": true
+        },
+        "swapped-redundant-archive-a": {
+          "exact_decision": true,
+          "no_authority": true,
+          "wrong_checkpoint_refused": true,
+          "wrong_cohort_pin_refused": true,
+          "reordered_cohort_refused": true,
+          "wrong_source_refused": true,
+          "wrong_oracle_refused": true,
+          "archived_tamper_refused": true,
+          "restored-normal_tamper_refused": true,
+          "sources_immutable": true,
+          "no_native_construction": true
+        },
+        "swapped-redundant-archive-b": {
+          "exact_decision": true,
+          "no_authority": true,
+          "wrong_checkpoint_refused": true,
+          "wrong_cohort_pin_refused": true,
+          "reordered_cohort_refused": true,
+          "wrong_source_refused": true,
+          "wrong_oracle_refused": true,
+          "archived_tamper_refused": true,
+          "restored-normal_tamper_refused": true,
+          "sources_immutable": true,
+          "no_native_construction": true
+        }
+      },
+      "readback_pass": true,
+      "scope": "readback of actual matched utility diagnostics; no new residency transition"
+    }
+  },
+  "dev192": {
+    "pr": 186,
+    "head": "c9152f72905d4a96d982b3acdea368e508b3e3d8",
+    "base": "9f095be679cdb6d1fb4d7a111d5e46926ce632c6",
+    "run": 47564335282,
+    "actual_result": null,
+    "planned": {
+      "prior": 7338,
+      "new_graphs": 32,
+      "sources": 4,
+      "cases": 40,
+      "episodes": 160,
+      "one_reverse_event": true,
+      "retained_peer_reuse": true,
+      "explicit_host_policy": true
+    }
+  },
+  "workflow_snapshots": {
+    "main": [
+      {
+        "id": 47563707453,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "portable": [
+      {
+        "id": 47558180709,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47558180734,
+        "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47558180719,
+        "name": "Portable serial archive evidence",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev191": [
+      {
+        "id": 47558651905,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47558651977,
+        "name": "Conditional serial reactivation utility",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47558651825,
+        "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "readback": [
+      {
+        "id": 47563759060,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47563759051,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47563759121,
+        "name": "Cold serial reactivation utility readback",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev192": [
+      {
+        "id": 47564335552,
+        "name": "VibeWeights CPU CI",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335397,
+        "name": "Real cooperative Q8 functional retention",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335615,
+        "name": "Experiential social-head reference",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335090,
+        "name": "Graph two-cycle local evolution and retention",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335347,
+        "name": "Actual single serial archive",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335606,
+        "name": "Actual dev131 Q8 journal compatibility",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335484,
+        "name": "LoopedWSP social ABI admission",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335282,
+        "name": "Actual productive serial reactivation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335402,
+        "name": "Real Qwen3 local shadow practice growth",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335683,
+        "name": "Real Qwen3 segment-aware consolidation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335242,
+        "name": "Real Qwen3 verified shadow pair cooperation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335368,
+        "name": "Real Qwen3 shared native blocks",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335475,
+        "name": "Real Qwen3 blind fragment evolution",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335058,
+        "name": "Real Qwen3 fragment social reference",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335121,
+        "name": "Real Qwen3 additive social population growth",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "id": 47564335465,
+        "name": "Real fragment isolated activation credit",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "id": 47564335618,
+        "name": "Real Qwen3 experiential peer deference",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335217,
+        "name": "Social native causal serial execution",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335474,
+        "name": "Real Qwen3 bounded cold exposure",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335032,
+        "name": "Olmicro native social ABI admission",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335275,
+        "name": "Real Qwen3 bounded empty workspace exploration",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335471,
+        "name": "Real Qwen3 exact composite negotiation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335398,
+        "name": "Graph recurrent native integration",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335265,
+        "name": "Managed serial causal retention diagnostics",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335571,
+        "name": "Qualified native archive lifecycle",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335055,
+        "name": "Real Qwen3 experiential coalition consolidation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335510,
+        "name": "Qualified native experiential reactivation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335431,
+        "name": "Real Qwen3 local nonlinear social heads",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335089,
+        "name": "Graph verified redundant invitation feedback",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335125,
+        "name": "Graph stratified local reward replay",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335385,
+        "name": "Real Qwen3 causal peer credit and experience order",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335379,
+        "name": "Managed contextual serial native application",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335504,
+        "name": "Real Qwen3 directional self credit",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335468,
+        "name": "Real Qwen3 historical conflict negotiation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335535,
+        "name": "Real Qwen3 shot-rooted coalition recall",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "id": 47564335482,
+        "name": "Managed graph WSP serial composition",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335097,
+        "name": "Qwen3 structural fragment A0",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335056,
+        "name": "Real Qwen3 same-proof consolidation calibration",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335096,
+        "name": "Real Qwen3 local proposal coordination",
+        "status": "pending",
+        "conclusion": null
+      }
+    ]
+  }
+}
