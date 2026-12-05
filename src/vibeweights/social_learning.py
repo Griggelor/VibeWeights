@@ -26,7 +26,7 @@ SELF_THRESHOLD=.35
 INVITE_THRESHOLD=.2
 ACCEPT_THRESHOLD=-.1
 LOCAL_PROBE_REVISION_LIMIT=32
-CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1')
+CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1')
 
 
 def _activation_target(delta,policy):
@@ -200,7 +200,7 @@ class SocialPopulation:
         Old runtime handles fail closed after the revision. No implicit
         removal or global routing, and no new expert inherits old heads.
         """
-        if self.credit_policy in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1'):
+        if self.credit_policy in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1'):
             raise ContractError('serial population growth not yet supported')
         from .fragment_social_ports import FragmentPortCore
         from .inner_span_social import InnerSpanPortCore
@@ -401,7 +401,16 @@ class SocialPopulation:
                 if 'residency' in receipt:spec['residency']=receipt['residency']
                 if (prior[0]!=_hash({**spec,'population':old}) or receipt.get('spec_sha256')!=prior[0]):
                     raise ContractError('social episode identity/integrity')
-                if serial:social_serial.verify_history(self.db,receipt,self.credit_policy)
+                if serial:
+                    old_policy=old.get('credit_policy',self.credit_policy)
+                    if old_policy!=self.credit_policy:
+                        # Only the proof-bound managed three-to-four revision
+                        # is legal. Verify old complete workspace provenance.
+                        if not social_revisions.serial_expansion_shape(old,self.spec):
+                            raise ContractError('serial historical policy transition')
+                        from .managed_serial_application import _episode
+                        _episode(self.db,session,episode,old)
+                    social_serial.verify_history(self.db,receipt,old_policy,population_spec=old)
                 self.db.commit()
                 return {**receipt,'historical':True}
             if residency is not None:spec['residency']=residency
