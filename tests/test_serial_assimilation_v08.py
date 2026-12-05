@@ -38,3 +38,25 @@ def test_practice_cannot_resume_after_frozen_evaluation():
     x.grant={"closed":False,"running":False,"frozen":True}
     with pytest.raises(ContractError,match="cannot resume practice"):
         x.run("episode",[98,1],lambda v:(False,0.),practice=True)
+
+
+def test_full_five_peer_planner_reserves_receiver_work_in_all_subsets():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+    try:
+        from probe_graph_serial_assimilation import PER,preflight_full_group,check_actual_native
+        from vibeweights.social_serial import _cost,plan
+        from vibeweights.reachability_protocol import encode
+        p=[21,*encode(4,[(0,1)],0,3)]
+        peers={k:SimpleNamespace(cost=lambda p,n=n:_cost(native=n))
+            for k,n in {"g":1,"a":2,"b":2,"z":2,"learned":0}.items()}
+        pop=SimpleNamespace(credit_policy=ASSIMILATION_POLICY,cores=peers)
+        _,aggregate=plan(pop,p,list(peers))
+        assert aggregate["subsets"]==32 and aggregate["owner_steps"]==80 and aggregate["native_forwards"]==112
+        assert PER["native_forwards"]==112
+        assert preflight_full_group(pop,[{"payload":p}])==aggregate
+        check_actual_native({"native_forwards":80})
+        with pytest.raises(ContractError,match="original actual native work cap"):
+            check_actual_native({"native_forwards":81})
+    finally:sys.path.pop(0)

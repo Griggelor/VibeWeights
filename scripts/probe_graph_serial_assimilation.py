@@ -70,7 +70,7 @@ def copy_receiver_material(material,target,row,copied):
 
 
 from vibeweights.serial_assimilation import prepare_experiment,ARMS
-from vibeweights.social_serial import ASSIMILATION_POLICY,BUDGET,METRICS,verify_history
+from vibeweights.social_serial import ASSIMILATION_POLICY,BUDGET,METRICS,verify_history,plan
 from vibeweights.serial_workspace import read_receipt
 from probe_graph_serial_selection_readback import oracle_for
 from probe_graph_serial_opportunity import verifier
@@ -82,7 +82,11 @@ REQUEST_HELD="ba69bbce9d8b2a6a610ba968ad667fa09d2eef0f83f9889ec0c3aa3476abdc89"
 REQUEST_RECORDS="dc6a6b3d76a46e53d4b6e3ed4ba10276ddf7d25bab82b89b19226d08897d62cb"
 PRACTICE=(("practice",8,24),("practice",9,24),("practice",10,24))
 FINAL=(("holdout",8,6),("holdout",9,6),("holdout",11,6),("structure_ood",9,6))
-PER={"contract":BUDGET,"subsets":32,"owner_steps":80,"native_forwards":80,"buffer_bytes":2**24,
+# Each of five owners occurs in 16 of the 32 complete subsets.
+# Old transport: graph 1 + three WSP receivers each 2 + readout 0.
+PLANNED_NATIVE_LIMIT=16*(1+3*2)
+ACTUAL_NATIVE_LIMIT=80
+PER={"contract":BUDGET,"subsets":32,"owner_steps":80,"native_forwards":PLANNED_NATIVE_LIMIT,"buffer_bytes":2**24,
     "activation_bytes":4096,"events":256,"oracle_calls":32}
 FULL_CAP=792212
 
@@ -147,10 +151,29 @@ def prepare(a):
     heldout.extend({"payload":[98,200100+i],"expected":None,"family":"opaque","structure":None} for i in range(8))
     random.Random(200105).shuffle(practice);random.Random(200106).shuffle(heldout)
     require(len(practice)==152 and len(heldout)==56,"assimilation exact episode plan")
+    require(_hash(practice)=="f82a6121caf22081168626e89b836677bbd713b170e38757ce4521ae145de44c"
+        and _hash(heldout)=="9de70151a4051fa8d2f3fcb2c61b10f47f5e1f65d083dd3a94ffaa300e9eb4c5",
+        "assimilation unchanged preregistered cohorts")
     _write(root/"practice.json",practice);_write(root/"held.json",heldout)
     _write(root/"pins.json",{"prior":7626,"practice_sha256":_hash(practice),"held_sha256":_hash(heldout),
         "evaluation_sha256":_hash(evaluation),"request_records_sha256":REQUEST_RECORDS})
     print("assimilation cohorts",_hash(practice),_hash(heldout),flush=True)
+
+
+def preflight_full_group(pop,cohort):
+    """Cost-only check of every permissible complete subset, not selection."""
+    maximum=dict.fromkeys(METRICS,0)
+    members=sorted(pop.cores)
+    for row in cohort:
+        _,aggregate=plan(pop,row["payload"],members)
+        require(all(aggregate[k]<=PER[k] for k in METRICS),"assimilation full-group plan exceeds registered cap")
+        for k in METRICS:maximum[k]=max(maximum[k],aggregate[k])
+    return maximum
+
+
+def check_actual_native(usage):
+    require(type(usage["native_forwards"]) is int and 0<=usage["native_forwards"]<=ACTUAL_NATIVE_LIMIT,
+        "assimilation original actual native work cap")
 
 
 def check_receipt(host,app,rr,oracle):
@@ -166,6 +189,7 @@ def check_receipt(host,app,rr,oracle):
         for k in METRICS:totals[k]+=row["usage"][k]
     require(totals==serial["actual"] and all(totals[k]<=serial["planned"][k]<=PER[k] for k in METRICS),
         "assimilation actual accounting")
+    check_actual_native(totals)
     return totals
 
 
@@ -173,7 +197,8 @@ def measure(a):
     root=a.output.resolve();root.mkdir(parents=True,exist_ok=False);torch.set_num_threads(2)
     practice=load(a.cohorts,"practice.json");held=load(a.cohorts,"held.json");pins=load(a.cohorts,"pins.json")
     evaluation=load(a.request_evidence,"report.json");train=load(a.models,"report.json")
-    require(pins["prior"]==7626 and pins["practice_sha256"]==_hash(practice) and pins["held_sha256"]==_hash(held)
+    require(pins["prior"]==7626 and pins["practice_sha256"]==_hash(practice)=="f82a6121caf22081168626e89b836677bbd713b170e38757ce4521ae145de44c"
+        and pins["held_sha256"]==_hash(held)=="9de70151a4051fa8d2f3fcb2c61b10f47f5e1f65d083dd3a94ffaa300e9eb4c5"
         and pins["evaluation_sha256"]==_hash(evaluation) and evaluation["records_sha256"]==REQUEST_RECORDS
         and evaluation["acquisition_pass"] and train["executions"]==evaluation["executions"],
         "assimilation exact cohort and acquisition pins")
@@ -205,15 +230,18 @@ def measure(a):
                     require(refusal(lambda:app.pop.run("assimilation200","unsafe",[1.]*32,[98,1],lambda v:(False,0.),
                         oracle_id="assimilation200",serial_budget=PER,learn=False,all_active=True),
                         "prepared experiment"),"assimilation raw execution refused")
-                    work=dict.fromkeys(METRICS,0);rec=[]
+                    max_plan=preflight_full_group(app.pop,practice+held)
+                    work=dict.fromkeys(METRICS,0);rec=[];max_actual=0
                     for i,row in enumerate(practice):
                         rr=app.run(f"practice-{i}",row["payload"],verifier(row),seed=200200+i,practice=True,shots=2)
-                        for k in METRICS:work[k]+=rr["serial_causal"]["actual"][k]
+                        actual=rr["serial_causal"]["actual"];check_actual_native(actual)
+                        max_actual=max(max_actual,actual["native_forwards"])
+                        for k in METRICS:work[k]+=actual[k]
                     heads=host.db.execute("SELECT owner,peer,revision,sha FROM social_heads_v1 ORDER BY owner,peer,revision").fetchall()
                     headpin=_hash(heads);heldwork=dict.fromkeys(METRICS,0);families={}
                     for i,row in enumerate(held):
                         rr=app.run(f"held-{i}",row["payload"],verifier(row),seed=200500+i)
-                        actual=check_receipt(host,app,rr,verifier(row))
+                        actual=check_receipt(host,app,rr,verifier(row));max_actual=max(max_actual,actual["native_forwards"])
                         for k in METRICS:heldwork[k]+=actual[k]
                         serial=rr["serial_causal"];f=families.setdefault(row["family"],{"cases":0,"correct":0,"abstentions":0,
                             "learned_natural":0,"learned_causal":0,"native_forwards":0})
@@ -233,7 +261,8 @@ def measure(a):
                     technical[arm]={"frozen":frozen,"resume_refused":resumed,"release":released,"source_immutable":dbpin(source)==srcpin,
                         "held_count":len(rec)==56}
                     per[arm]={"families":families,"practice_work":work,"held_work":heldwork,"owned_weight_bytes":cap,
-                        "head_sha256":headpin,"report":app.report}
+                        "head_sha256":headpin,"report":app.report,"max_full_group_plan":max_plan,
+                        "max_actual_native_forwards":max_actual}
                     all_records[arm]=rec
                 finally:
                     if app is not None:app.release()
@@ -255,7 +284,7 @@ def measure(a):
         "held_sha256":pins["held_sha256"],"records_sha256":_hash(records),"results":results,"technical":gates,
         "measurement_pass":all(all(all(g.values()) for g in arms.values()) for arms in gates.values()),
         "assimilation_pass":all(all(all(g.values()) for g in x["scientific"].values()) for x in results.values()),
-        "admitted":False}
+        "admitted":False,"planned_native_limit":PLANNED_NATIVE_LIMIT,"actual_native_limit":ACTUAL_NATIVE_LIMIT}
     _write(root/"records.json",records);_write(root/"report.json",out);print(json.dumps(out,indent=2))
 
 
