@@ -5,3 +5,6 @@ The actual dev186 learning/causal redundancy, dev187 selection and dev188 cold p
 ## Native acceptance candidate
 
 Pinned actual dev186/187/188 ZIPs. Exclude all7242 prior structures, new32 graphs+8 unsupported, two counterbalanced assignments and independent natural baseline/archive-a/archive-b clones (240 new episodes). Explicit archive refusal of under-cap, essential, underexposed, second owner, learning and forced inclusion. Exact old/new replay, all retained outputs, actual saved forwards and steps, owned tensor release, checkpoint, source immutability. No cold restart yet. Positive or negative actual report retained unchanged. 
+
+## Technical retry
+Original run47530195889/job145705422138: all 37 other workflows passed; the fresh cohort was generated (378113fb9a6f4448f2fcef5dac8e17094c542bee0b7b82468ff26acc010de4aa), then the first control reconstruction failed before archive or native acceptance episodes. Artifact15937725739 ZIP ddc221352bc1bf9230a9dfed73e6a47d8d5b414940fef317583b2086a7cb8240. Root cause: a relative CLI source root passed to _construct; _path compares the resolved absolute child against its unnormalized root, correctly refusing it. Normalize once at the construction boundary with existing _root, preserve containment/symlink checks and cap-before-allocation, add regression. No experiment/cohort/gate changes. No scientific result yet.

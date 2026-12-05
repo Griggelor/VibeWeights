@@ -47,3 +47,20 @@ def test_construct_explicit_four_owner_preflight(monkeypatch, tmp_path):
     with pytest.raises(ContractError, match="weight budget exceeded"):
         m._construct(tmp_path, rows, 39)
     assert calls==[3,2]
+
+
+def test_construct_normalizes_relative_material_root_before_validation(monkeypatch,tmp_path):
+    from pathlib import Path
+    from vibeweights import managed_serial_application as m
+    (tmp_path/"material").mkdir()
+    monkeypatch.chdir(tmp_path)
+    seen=[]
+    def validate(root,rows,*,receiver_count):
+        seen.append((root,receiver_count))
+        assert root==tmp_path/"material"
+        assert root.is_absolute()
+        return 40
+    monkeypatch.setattr(m,"validate_material",validate)
+    with pytest.raises(ContractError,match="weight budget exceeded"):
+        m._construct(Path("material"),[],39,receiver_count=3)
+    assert seen==[(tmp_path/"material",3)]
