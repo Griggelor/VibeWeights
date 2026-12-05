@@ -20,7 +20,188 @@
     "original_pass": true,
     "native_run": 47558180719,
     "native_job": 145793117300,
-    "actual_native_result": null
+    "actual_native_result": {
+      "pass": true,
+      "gates": 36,
+      "episodes": 160,
+      "exact_dataset_records_and_results": true,
+      "artifact": 15949216960,
+      "zip_sha256": "4e14e07066fd98ee8fcc2a971e968a786d9ef109360b470cfa02a1a32e6d6aaf",
+      "repeated_seal_stage_artifact": 15949845213,
+      "repeated_seal_stage_zip_sha256": "611a16f61f4eaacb50ff023716b0a96341cbaeab67d5a61638c4049e2ec501f7",
+      "ci": "3/3 success",
+      "report": {
+        "status": "COMPLETED",
+        "contract": "serial-portable-native-probe-v1",
+        "sources": 4,
+        "cases": 40,
+        "episodes": 160,
+        "dataset_sha256": "3613bf5fe0fe2cebaa6a86c756bc902e7e1980c7c634f009d4bb708964696f1e",
+        "records_sha256": "67ec8405198bb67ebdf8636a40a201aa8fbf9b5ed22290cb5483f0645c841336",
+        "results": {
+          "paired-redundant-archive-a": {
+            "checkpoint": "a87b0c56f5375bf301fb8974d39ce7e9422b97b0324c1839d77e309d9f41c330",
+            "prior_checkpoint": "415debb759b8b465ea2bf2099261cd907515785b9ac31acbe1ab621b7d6fe152",
+            "resources": {
+              "device": "cpu",
+              "before_bytes": 692980,
+              "required_bytes": 495060,
+              "resident_bytes": 495060,
+              "owners": {
+                "b": 197920,
+                "g": 99220,
+                "z": 197920,
+                "a": 0
+              },
+              "archived": [
+                "a"
+              ],
+              "scope": "owned CPU weights/indices/bridges, not allocator or physical peak"
+            },
+            "correct": 40,
+            "native_forwards": 128,
+            "owner_steps": 128,
+            "constructed": {
+              "graph": 1,
+              "receiver": 2,
+              "bridge": 2
+            }
+          },
+          "paired-redundant-archive-b": {
+            "checkpoint": "e6b5952daeca50a11602cd189aa56482c3bbd3e62abb72d9e13544168ab2fe40",
+            "prior_checkpoint": "483b504a2a581514989b79634ada71f1681851a3e0a87974ce474d529c1f2139",
+            "resources": {
+              "device": "cpu",
+              "before_bytes": 692980,
+              "required_bytes": 495060,
+              "resident_bytes": 495060,
+              "owners": {
+                "a": 197920,
+                "g": 99220,
+                "z": 197920,
+                "b": 0
+              },
+              "archived": [
+                "b"
+              ],
+              "scope": "owned CPU weights/indices/bridges, not allocator or physical peak"
+            },
+            "correct": 40,
+            "native_forwards": 128,
+            "owner_steps": 128,
+            "constructed": {
+              "graph": 1,
+              "receiver": 2,
+              "bridge": 2
+            }
+          },
+          "swapped-redundant-archive-a": {
+            "checkpoint": "3272d698dbdad6817ebc73daee78119deb53df75c6ace2d0ea3fd90beb097603",
+            "prior_checkpoint": "2df53a78f2e9aeb43eec741cbaa0a18c05006e8a0a8d094815d19c30f6a2d9e5",
+            "resources": {
+              "device": "cpu",
+              "before_bytes": 692980,
+              "required_bytes": 495060,
+              "resident_bytes": 495060,
+              "owners": {
+                "b": 197920,
+                "g": 99220,
+                "z": 197920,
+                "a": 0
+              },
+              "archived": [
+                "a"
+              ],
+              "scope": "owned CPU weights/indices/bridges, not allocator or physical peak"
+            },
+            "correct": 40,
+            "native_forwards": 128,
+            "owner_steps": 128,
+            "constructed": {
+              "graph": 1,
+              "receiver": 2,
+              "bridge": 2
+            }
+          },
+          "swapped-redundant-archive-b": {
+            "checkpoint": "3035797cdd703be0fddac982cce9486851b5fece54ed6f2c1899060f76e825c7",
+            "prior_checkpoint": "1a0245234be059b51f4e3989dbe6c75e723a62c0ac768ed5707ff9544921433c",
+            "resources": {
+              "device": "cpu",
+              "before_bytes": 692980,
+              "required_bytes": 495060,
+              "resident_bytes": 495060,
+              "owners": {
+                "a": 197920,
+                "g": 99220,
+                "z": 197920,
+                "b": 0
+              },
+              "archived": [
+                "b"
+              ],
+              "scope": "owned CPU weights/indices/bridges, not allocator or physical peak"
+            },
+            "correct": 40,
+            "native_forwards": 128,
+            "owner_steps": 128,
+            "constructed": {
+              "graph": 1,
+              "receiver": 2,
+              "bridge": 2
+            }
+          }
+        },
+        "gates": {
+          "paired-redundant-archive-a": {
+            "retained_only": true,
+            "original_checkpoint": true,
+            "historical_replay": true,
+            "fresh_retention": true,
+            "fresh_work": true,
+            "advanced_checkpoint": true,
+            "release": true,
+            "evidence_immutable": true,
+            "bundle_immutable": true
+          },
+          "paired-redundant-archive-b": {
+            "retained_only": true,
+            "original_checkpoint": true,
+            "historical_replay": true,
+            "fresh_retention": true,
+            "fresh_work": true,
+            "advanced_checkpoint": true,
+            "release": true,
+            "evidence_immutable": true,
+            "bundle_immutable": true
+          },
+          "swapped-redundant-archive-a": {
+            "retained_only": true,
+            "original_checkpoint": true,
+            "historical_replay": true,
+            "fresh_retention": true,
+            "fresh_work": true,
+            "advanced_checkpoint": true,
+            "release": true,
+            "evidence_immutable": true,
+            "bundle_immutable": true
+          },
+          "swapped-redundant-archive-b": {
+            "retained_only": true,
+            "original_checkpoint": true,
+            "historical_replay": true,
+            "fresh_retention": true,
+            "fresh_work": true,
+            "advanced_checkpoint": true,
+            "release": true,
+            "evidence_immutable": true,
+            "bundle_immutable": true
+          }
+        },
+        "portable_native_pass": true,
+        "scope": "exact dev190 cohort reproduction from actual sealed bundles, not fresh independent structures or new selection authority"
+      }
+    }
   },
   "dev191": {
     "pr": 184,
@@ -272,12 +453,6 @@
     ],
     "portable": [
       {
-        "id": 47558180719,
-        "name": "Portable serial archive evidence",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
         "id": 47558180709,
         "name": "Managed graph WSP serial composition",
         "status": "completed",
@@ -286,6 +461,12 @@
       {
         "id": 47558180734,
         "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47558180719,
+        "name": "Portable serial archive evidence",
         "status": "completed",
         "conclusion": "success"
       }
