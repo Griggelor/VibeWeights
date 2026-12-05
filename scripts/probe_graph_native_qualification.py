@@ -5,6 +5,7 @@ from pathlib import Path
 import torch
 
 from vibeweights.abi import ContractError
+from vibeweights.fixture_memo import memoized_fixture
 from vibeweights.coalition import Cooperation
 from vibeweights.social_learning import SocialPopulation
 from vibeweights.graph_native_core import GraphNativeCore,TASK_TAGS,graph_part
@@ -41,6 +42,7 @@ def require(ok,why):
     if not ok:raise ContractError(why)
 
 
+@memoized_fixture
 def fixtures():
     import random
     seen=prior_structures();mixed,n=mixed_fixtures()
