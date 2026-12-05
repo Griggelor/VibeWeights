@@ -1,0 +1,56 @@
+name: Actual serial perception migration readback
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/serial_perception_migration.py'
+      - 'tests/test_serial_perception_migration_v08.py'
+      - 'scripts/probe_graph_serial_perception_migration.py'
+      - '.github/workflows/graph-serial-perception-migration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_serial_perception_migration_v08.py tests/test_serial_inherited_assimilation_v08.py
+      - name: Acquire pinned actual source and cold-start measurement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for item in "15956133735 b735b5804c50d2c515a751f7438d5cacabf3d53433feb5a2f5fc3d61e3d1ffad opportunities" "15959135786 87c2dc78f5dd66d6289882ab1d9926cc5c48d68a9a003d698558acca881220a1 assimilation"; do
+            read -r id hash name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$hash  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - run: python scripts/probe_graph_serial_perception_migration.py --opportunities opportunities --assimilation assimilation --output migration
+      - name: Require exact actual migration plan readback
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('migration/report.json').read_text())
+          assert r['contract']=='serial-perception-migration-probe-v1' and r['status']=='COMPLETED'
+          assert r['sources']==4 and r['readback_episodes']==5824 and r['new_native_episodes']==0
+          assert r['migration_plan_pass'] and not r['runtime_changed'] and not r['admission_authorized']
+          assert len(r['gates'])==4 and all(len(g)==11 and all(v is True for v in g.values()) for g in r['gates'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: serial-perception-migration-evidence
+          path: migration/
+          if-no-files-found: warn
