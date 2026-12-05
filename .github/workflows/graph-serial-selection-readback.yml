@@ -1,0 +1,59 @@
+name: Cold serial selection proof readback
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/serial_selection_readback.py'
+      - 'tests/test_serial_selection_readback_v08.py'
+      - 'scripts/probe_graph_serial_selection_readback.py'
+      - '.github/workflows/graph-serial-selection-readback.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_serial_selection_readback_v08.py tests/test_serial_selection_evidence_v08.py
+      - name: Acquire exact measured dev186 and dev187 artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15935135664/zip" -o source.zip
+          echo "81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc  source.zip" | sha256sum -c -
+          unzip -q source.zip -d source
+          curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/15936896027/zip" -o selection.zip
+          echo "23ad23bd619c10aba4c68df439a2b91f8090ab0a05b9343119366fb990db313e  selection.zip" | sha256sum -c -
+          unzip -q selection.zip -d selection
+      - run: python scripts/probe_graph_serial_selection_readback.py --source source --selection selection --output readback
+      - name: Require completed readback evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('readback/report.json').read_text())
+          assert r['status']=='COMPLETED' and r['contract']=='serial-selection-readback-probe-v1'
+          assert r['revalidated_episodes']==1280 and r['sources']==4 and len(r['results'])==len(r['gates'])==4
+          assert r['readback_pass'] and all(len(g)==8 and all(g.values()) for g in r['gates'].values())
+          assert all(not x['selection_authorized'] for x in r['results'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: serial-selection-readback-evidence
+          path: readback/
+          if-no-files-found: warn
