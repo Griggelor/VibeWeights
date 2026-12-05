@@ -31,7 +31,8 @@ MIXED_POLICY="serial-multiport-causal-v1"
 CONSENT_POLICY="serial-consent-causal-v1"
 CONTEXT_POLICY="serial-context-causal-v1"
 FOUR_POLICY="serial-context-four-causal-v1"
-POLICIES=(POLICY,MIXED_POLICY,CONSENT_POLICY,CONTEXT_POLICY,FOUR_POLICY)
+ASSIMILATION_POLICY="serial-context-acquired-experiment-v1"
+POLICIES=(POLICY,MIXED_POLICY,CONSENT_POLICY,CONTEXT_POLICY,FOUR_POLICY,ASSIMILATION_POLICY)
 BUDGET="serial-causal-logical-budget-v1"
 METRICS=("subsets","owner_steps","native_forwards","buffer_bytes","activation_bytes","events","oracle_calls")
 ZERO=dict.fromkeys(METRICS,0)
@@ -51,8 +52,8 @@ def normalize_budget(budget):
 def subsets(members,*,limit=2):
     """Deduplicate actual membership interventions, not output vectors."""
     group=tuple(sorted(members))
-    require(len(group)==len(set(group)) and limit in (2,3,4) and len(group)<=limit,"serial causal membership bound")
-    if limit==4:
+    require(len(group)==len(set(group)) and limit in (2,3,4,5) and len(group)<=limit,"serial causal membership bound")
+    if limit in (4,5):
         return tuple(g for size in range(len(group)+1) for g in combinations(group,size))
     return tuple(sorted({group,(),*((k,) for k in group),
         *(tuple(p for p in group if p!=k) for k in group)},key=lambda g:(len(g),g)))
@@ -149,6 +150,10 @@ class WspStatePeer(SerialPeer):
 
 
 def validate_population(pop):
+    if pop.credit_policy==ASSIMILATION_POLICY:
+        from .serial_assimilation import validate_population
+        validate_population(pop)
+        return
     if pop.credit_policy in (CONTEXT_POLICY,FOUR_POLICY):
         from . import social_serial_context
         social_serial_context.validate_population(pop,receivers=3 if pop.credit_policy==FOUR_POLICY else 2)
@@ -170,12 +175,12 @@ def plan(pop,payload,members):
     if mixed:
         from .social_serial_mixed import validate_payload
         validate_payload(payload)
-    elif pop.credit_policy in (CONTEXT_POLICY,FOUR_POLICY):
+    elif pop.credit_policy in (CONTEXT_POLICY,FOUR_POLICY,ASSIMILATION_POLICY):
         from .social_serial_context import native_payload
         native_payload(payload)
     else:decode(payload)
     plans={}
-    limit=4 if pop.credit_policy==FOUR_POLICY else 3 if mixed or pop.credit_policy in (CONSENT_POLICY,CONTEXT_POLICY) else 2
+    limit=5 if pop.credit_policy==ASSIMILATION_POLICY else 4 if pop.credit_policy==FOUR_POLICY else 3 if mixed or pop.credit_policy in (CONSENT_POLICY,CONTEXT_POLICY) else 2
     for group in subsets(members,limit=limit):
         cap={**ZERO,"subsets":1,"oracle_calls":1}
         for owner in group:
@@ -211,21 +216,21 @@ def credit(full,without,empty,solo):
 def verify_history(db,receipt,policy=POLICY,*,population_spec=None):
     serial=receipt.get("serial_causal")
     require(type(serial) is dict and serial.get("contract")==policy,"serial history contract")
-    if policy==FOUR_POLICY:
+    if policy in (FOUR_POLICY,ASSIMILATION_POLICY):
         require(type(population_spec) is dict and population_spec.get("credit_policy")==policy
             and set(receipt["members"])<=set(population_spec["cores"]),"serial four historical population")
-        require([tuple(a["members"]) for a in serial["attempts"]]==list(subsets(receipt["members"],limit=4)),
+        require([tuple(a["members"]) for a in serial["attempts"]]==list(subsets(receipt["members"],limit=5 if policy==ASSIMILATION_POLICY else 4)),
             "serial four complete interventions")
     for index,row in enumerate(serial["attempts"]):
         old=read_receipt(db,row["scope"],expected_sha256=row["workspace_sha256"])
         require(old["spec"]["eligible"]==row["members"] and old["spec"]["session"]==receipt["session"]
             and old["spec"]["episode"]==receipt["episode"],"serial historical workspace binding")
-        if policy==FOUR_POLICY:
+        if policy in (FOUR_POLICY,ASSIMILATION_POLICY):
             spec=old["spec"]
             require(spec["population_sha256"]==_hash(population_spec) and spec["owners"]==population_spec["cores"]
                 and spec["attempt"]==f"{index}-{_hash([receipt['spec_sha256'],serial['initial_heads_sha256'],tuple(row['members'])])}",
                 "serial four historical workspace population/attempt binding")
-        if policy in (CONSENT_POLICY,CONTEXT_POLICY,FOUR_POLICY):
+        if policy in (CONSENT_POLICY,CONTEXT_POLICY,FOUR_POLICY,ASSIMILATION_POLICY):
             from .social_serial_consent import verify_decisions
             require(old["spec"]["payload_sha256"]==_hash(receipt["payload"]),"consent historical payload")
             verify_decisions(row["consent"],old)
@@ -247,14 +252,14 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     head_pin=_hash([[a,b,*pop._head(session,a,b)[1:]] for a in sorted(eligible)
         for b in ["",*sorted(eligible-{a})]])
     mixed=pop.credit_policy==MIXED_POLICY
-    context=pop.credit_policy in (CONTEXT_POLICY,FOUR_POLICY)
-    consent=pop.credit_policy in (CONSENT_POLICY,CONTEXT_POLICY,FOUR_POLICY)
+    context=pop.credit_policy in (CONTEXT_POLICY,FOUR_POLICY,ASSIMILATION_POLICY)
+    consent=pop.credit_policy in (CONSENT_POLICY,CONTEXT_POLICY,FOUR_POLICY,ASSIMILATION_POLICY)
     if mixed:
         from .social_serial_mixed import limits
         workspace_limits=limits(payload)
     elif context:
         from .social_serial_context import limits
-        workspace_limits=limits(payload,receivers=3 if pop.credit_policy==FOUR_POLICY else 2)
+        workspace_limits=limits(payload,receivers=3 if pop.credit_policy in (FOUR_POLICY,ASSIMILATION_POLICY) else 2)
     else:workspace_limits=WorkspaceLimits(offers=1,requests=2 if consent else 1,events=5 if consent else 4,width=decode(payload)[0],published_bytes=4*decode(payload)[0])
     attempts=[];results={};actual=dict(ZERO)
     for index,(group,cap) in enumerate(plans.items()):
@@ -308,6 +313,9 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     if context:
         from .social_serial_context import activation_targets
         activation_credit=activation_targets(group,partner_credit)
+    if pop.credit_policy==ASSIMILATION_POLICY:
+        from .serial_assimilation import independent_activation
+        activation_credit=independent_activation(activation_credit,independent,results)
     changes=[]
     if learn:
         for k in group:changes.append(pop._update(session,episode,k,"",x,activation_credit[k],.15))
