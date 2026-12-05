@@ -53,6 +53,52 @@ def additive(previous,current):
             and all(current['cores'].get(k)==v for k,v in previous['cores'].items()))
 
 
+SERIAL_EXPANSION="serial-three-to-four-revision-v1"
+SERIAL_TABLE="social_serial_expansion_v1"
+
+
+def serial_expansion_shape(previous,current):
+    """Only the exact managed contextual three -> four ABI upgrade."""
+    return (previous.get('credit_policy')=='serial-context-causal-v1'
+        and current.get('credit_policy')=='serial-context-four-causal-v1'
+        and previous.get('width')==32 and previous.get('output_width')==1
+        and 'impulse_source_sha256' in previous
+        and {k:v for k,v in previous.items() if k not in ('cores','credit_policy')}==
+            {k:v for k,v in current.items() if k not in ('cores','credit_policy')}
+        and len(previous['cores'])==3 and len(current['cores'])==4
+        and all(current['cores'].get(k)==v for k,v in previous['cores'].items()))
+
+
+def _serial_event(db,session,previous,current):
+    if not serial_expansion_shape(previous,current):return False
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(SERIAL_TABLE,)).fetchone() is None:return False
+    row=db.execute("SELECT event,sha FROM social_serial_expansion_v1 WHERE session=?",(session,)).fetchone()
+    if row is None:return False
+    try:
+        event=json.loads(row[0]);new=set(current['cores'])-set(previous['cores'])
+        if (_hash(event)!=row[1] or set(event)!={'contract','session','previous','current','owner','proof','parent_source','weight_budget_bytes','serial_budget'}
+            or event['contract']!=SERIAL_EXPANSION or event['session']!=session
+            or event['previous']!=_hash(previous) or event['current']!=_hash(current) or new!={event['owner']}
+            or event['parent_source']['population_sha256']!=event['previous']
+            or type(event['weight_budget_bytes']) is not int or not 0<=event['weight_budget_bytes']<2**63):
+            raise ContractError('serial expansion revision event integrity')
+        from .social_serial import normalize_budget
+        normalize_budget(event['serial_budget'])
+        proof_row=db.execute('SELECT record FROM managed_serial_records_v1 WHERE session=? AND sha=?',
+            (session,event['proof'])).fetchone()
+        if proof_row is None:raise ContractError('serial expansion revision proof missing')
+        proof=json.loads(proof_row[0])
+        if (_hash(proof)!=event['proof'] or proof['contract']!='serial-four-prospective-qualification-v1'
+            or proof['session']!=session or proof['qualified'] is not True or proof['candidate']!=event['owner']
+            or proof['parent_source']!=event['parent_source'] or proof['prospective_spec']!=current
+            or sum(r['bytes'] for r in proof['materials'])>event['weight_budget_bytes']):
+            raise ContractError('serial expansion revision proof integrity')
+        return True
+    except ContractError:raise
+    except (ValueError,TypeError,KeyError,IndexError) as e:
+        raise ContractError('serial expansion revision event schema') from e
+
+
 def history(db,session):
     """Genesis plus fully validated chain, at most 31 additive transitions."""
     identifier(session)
@@ -67,13 +113,18 @@ def history(db,session):
     if len(rows)>31:raise ContractError('social population revision bound')
     for n,(rev,parent,raw,sha) in enumerate(rows,1):
         spec=_decode(raw,sha)
-        if rev!=n or parent!=result[-1][1] or not additive(result[-1][0],spec):
+        allowed=additive(result[-1][0],spec) or (n==1 and _serial_event(db,session,result[-1][0],spec))
+        if rev!=n or parent!=result[-1][1] or not allowed:
             raise ContractError('social population revision ancestry')
         result.append((spec,sha))
     # A missing/truncated tail must not silently resurrect an old population.
     head=db.execute('SELECT revision,spec_sha FROM social_population_revision_heads_v1 WHERE session=?',(session,)).fetchone()
     if (len(result)>1 and head!=(len(result)-1,result[-1][1])) or (len(result)==1 and head is not None):
         raise ContractError('social population revision head integrity')
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(SERIAL_TABLE,)).fetchone():
+        exists=db.execute("SELECT 1 FROM social_serial_expansion_v1 WHERE session=?",(session,)).fetchone() is not None
+        if exists != (len(result)==2 and serial_expansion_shape(result[0][0],result[1][0])):
+            raise ContractError('serial expansion orphan revision event')
     return result
 
 
