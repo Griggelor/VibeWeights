@@ -16,6 +16,7 @@ from .abi import ContractError
 from .coalition import Cooperation
 from .environment import identifier
 from .qwen3_fragments import _hash
+from .factory import digest
 from .evolution_checkpoint import write_checkpoint,read_checkpoint,MAX_BYTES
 from .native_material_registry import _root,_path
 from .managed_serial_application import _idle,_get,validate_material
@@ -70,7 +71,18 @@ def _metadata(pop,source,audit,session,checkpoint_sha256,cases,oracle_id,root):
     proof=_get(pop,session,expansion["proof"]);materials=proof["materials"]
     require(_hash(materials)==report["material_sha256"]==cp["material_sha256"],"serial portable materials")
     validate_material(root,materials,receiver_count=3)
-    archived_descriptor(root,next(r for r in materials if r["id"]==owner))
+    for material in materials:
+        if material["kind"]=="receiver":
+            archived_descriptor(root,material)
+        else:
+            g=_path(root,material["root"]);manifest=_path(g,"manifest.json");weights=_path(g,"weights.safetensors")
+            require(manifest.is_file() and manifest.stat().st_size<=32768 and weights.is_file()
+                and weights.stat().st_size<=MAX_BYTES,"serial portable graph file bounds")
+            raw=json.loads(manifest.read_text(encoding="utf-8"));m=raw["manifest"]
+            require(set(raw)=={"manifest","sha256"} and raw["sha256"]==material["material_sha256"]==_hash(m)
+                and m["contract"] in ("direct-recurrent-reachability-v1","trained-recurrent-local-gates-v1")
+                and weights.stat().st_size==m["file_bytes"] and digest(weights)==m["weights_sha256"],
+                "serial portable graph material pin")
     evidence=read_serial_selection_evidence(source,audit,session,report["evidence_sha256"],cases,
         dataset_sha256=report["dataset_sha256"],oracle_id=oracle_id)
     require(history(source.db,session)==chain and _get(source,session,expansion["proof"])==proof
@@ -102,8 +114,9 @@ def seal_archive_bundle(pop,session,checkpoint_sha256,output,*,source,audit,case
         require(all(p.is_file() for p in files.values()) and sizes+sum(p.stat().st_size for p in files.values())<=MAX_BYTES,
             "serial portable member bound")
         # Validate the actual backed-up copies, not just the original live stores.
-        copies=[Cooperation(temp/n) for n in DBS]
+        copies=[]
         try:
+            for n in DBS:copies.append(Cooperation(temp/n))
             require(_metadata(*copies,session,checkpoint_sha256,cases,evidence_oracle_id,root)==meta,
                 "serial portable copied proof")
         finally:
@@ -146,8 +159,9 @@ def stage_archive_bundle(path,expected_sha256,output,*,oracle_factory):
             for name,raw in files.items():
                 dest=stage/name;dest.parent.mkdir(parents=True,exist_ok=True)
                 with dest.open("xb") as f:f.write(raw)
-            hosts=[Cooperation(stage/n) for n in DBS]
+            hosts=[]
             try:
+                for n in DBS:hosts.append(Cooperation(stage/n))
                 require(_metadata(*hosts,m["session"],m["checkpoint_sha256"],cases,m["evidence_oracle_id"],
                     (stage/"material").resolve())==m,"serial portable staged proof mismatch")
             finally:
