@@ -1,0 +1,3327 @@
+{
+  "date": "2026-12-06",
+  "refs": {
+    "main": "24f78b6f1d058f858c791779d8407b68826c4e2a",
+    "dev197": "c755724c894aa729dd60ef593f0b2cb54f54871c",
+    "dev200": "c99f88866e56815d73adfe45c9ff23e19b56a4e8",
+    "dev201": "e29a72ace1bd454b6a4173528c40fc8dc6f9503d",
+    "dev202": "65c93a75ebb1fde227223e50e270886942c0ad8a"
+  },
+  "main": {
+    "head": "24f78b6f1d058f858c791779d8407b68826c4e2a",
+    "pr": 190,
+    "integrated_head": "5c3b1b2edc6a7e9a7fab04c034fc9825215e4e9c",
+    "exact_blobs": 1180,
+    "diff": 0,
+    "ci": "5 successful runs, one superseded cancelled CPU; latest each 3/3 success",
+    "combined_cpu": 47582339684,
+    "prior_cpu": 47578947054,
+    "prior_pass": true
+  },
+  "dev197": {
+    "pr": 191,
+    "head": "c755724c894aa729dd60ef593f0b2cb54f54871c",
+    "delta": 5,
+    "portable_delta": 6,
+    "overlap": 0
+  },
+  "dev200": {
+    "pr": 194,
+    "head": "c99f88866e56815d73adfe45c9ff23e19b56a4e8",
+    "run": 47581015638,
+    "prepare_job": 145865219883,
+    "measure_job": 145866264367,
+    "artifact": 15959135786,
+    "zip_sha256": "87c2dc78f5dd66d6289882ab1d9926cc5c48d68a9a003d698558acca881220a1",
+    "report": {
+      "status": "COMPLETED",
+      "contract": "serial-assimilation-probe-v1",
+      "prior": 7626,
+      "sources": 4,
+      "arms": 7,
+      "practice_cases": 152,
+      "held_cases": 56,
+      "episodes": 5824,
+      "practice_sha256": "f82a6121caf22081168626e89b836677bbd713b170e38757ce4521ae145de44c",
+      "held_sha256": "9de70151a4051fa8d2f3fcb2c61b10f47f5e1f65d083dd3a94ffaa300e9eb4c5",
+      "records_sha256": "1e9c2c51274f84f9abb4a3551cf820588b62cdb20bbeebd2e63edeaa7bea2ee8",
+      "results": {
+        "paired-redundant-archive-a": {
+          "arms": {
+            "none": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 1712,
+                "owner_steps": 3184,
+                "native_forwards": 1608,
+                "buffer_bytes": 19567416,
+                "activation_bytes": 21552,
+                "events": 3358,
+                "oracle_calls": 1712
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 692980,
+              "head_sha256": "3512541e93f274672cc2fb9c0c06df6a265d7ca307a3bd2042a17ad8996002d9",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "5b2c7d95b226abeec7b1904e400eaf3f4407353f6a5390fa01a109b1e2010bd2",
+                "source_key": "paired-redundant-archive-a",
+                "arm": "none",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "40ff65798d4add9932f94c986f4d65687ef752e03569e00acac8c2d7d742b602",
+                "bid_id": "slearn-4b7c5ad7de47649b3afffe6f59764a0324b96311",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 692980,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 16,
+                "owner_steps": 32,
+                "native_forwards": 56,
+                "buffer_bytes": 365792,
+                "activation_bytes": 352,
+                "events": 64,
+                "oracle_calls": 16
+              },
+              "max_actual_native_forwards": 22
+            },
+            "clone-initial": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3020,
+                "owner_steps": 7060,
+                "native_forwards": 3228,
+                "buffer_bytes": 46440592,
+                "activation_bytes": 37864,
+                "events": 5868,
+                "oracle_calls": 3020
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "7be03e2e45e27e2adf36378820416546691557e316f9f9e94edc65b575b9c2d7",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "5b2c7d95b226abeec7b1904e400eaf3f4407353f6a5390fa01a109b1e2010bd2",
+                "source_key": "paired-redundant-archive-a",
+                "arm": "clone-initial",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "40ff65798d4add9932f94c986f4d65687ef752e03569e00acac8c2d7d742b602",
+                "bid_id": "slearn-4b7c5ad7de47649b3afffe6f59764a0324b96311",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "1a76bf483bd715ab11054d8d982a94050a010ed1ff7a9e1f3fe9ea1f4697df73",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "clone-shuffled": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2712,
+                "owner_steps": 6232,
+                "native_forwards": 3000,
+                "buffer_bytes": 41519600,
+                "activation_bytes": 36496,
+                "events": 5658,
+                "oracle_calls": 2712
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "23b5f48d64090757cff68d8ff3fb48c8dda084a5ca3e0d43bfa28b558fc627de",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "5b2c7d95b226abeec7b1904e400eaf3f4407353f6a5390fa01a109b1e2010bd2",
+                "source_key": "paired-redundant-archive-a",
+                "arm": "clone-shuffled",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "40ff65798d4add9932f94c986f4d65687ef752e03569e00acac8c2d7d742b602",
+                "bid_id": "slearn-4b7c5ad7de47649b3afffe6f59764a0324b96311",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "ddbdf7d4d76b0ccc3e3d1ce37ef1d1140b9b771d50a477e152e1b51207b26f1b",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "clone-trained": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 16,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 16,
+                  "learned_causal": 16,
+                  "native_forwards": 16
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3192,
+                "owner_steps": 7464,
+                "native_forwards": 3426,
+                "buffer_bytes": 49386936,
+                "activation_bytes": 40256,
+                "events": 6260,
+                "oracle_calls": 3192
+              },
+              "held_work": {
+                "subsets": 328,
+                "owner_steps": 544,
+                "native_forwards": 368,
+                "buffer_bytes": 4725280,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 328
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "e8bf382c025fece527ab89e335346427652f2eafcfece8813a35f8f63756fbda",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "5b2c7d95b226abeec7b1904e400eaf3f4407353f6a5390fa01a109b1e2010bd2",
+                "source_key": "paired-redundant-archive-a",
+                "arm": "clone-trained",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "40ff65798d4add9932f94c986f4d65687ef752e03569e00acac8c2d7d742b602",
+                "bid_id": "slearn-4b7c5ad7de47649b3afffe6f59764a0324b96311",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "62feded77b2306832a7830c8f4aac0f284053af0eb55330a0d7a6806e17fee8d",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-initial": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3020,
+                "owner_steps": 7060,
+                "native_forwards": 3228,
+                "buffer_bytes": 46440592,
+                "activation_bytes": 37864,
+                "events": 5868,
+                "oracle_calls": 3020
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "7be03e2e45e27e2adf36378820416546691557e316f9f9e94edc65b575b9c2d7",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "5b2c7d95b226abeec7b1904e400eaf3f4407353f6a5390fa01a109b1e2010bd2",
+                "source_key": "paired-redundant-archive-a",
+                "arm": "mutation-initial",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "40ff65798d4add9932f94c986f4d65687ef752e03569e00acac8c2d7d742b602",
+                "bid_id": "slearn-4b7c5ad7de47649b3afffe6f59764a0324b96311",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "a4551d2acfcbbb366f288b5ec5f223af48c2a9fa4b0cf8069a3c8606c1b73f23",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-shuffled": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2712,
+                "owner_steps": 6232,
+                "native_forwards": 3000,
+                "buffer_bytes": 41519600,
+                "activation_bytes": 36496,
+                "events": 5658,
+                "oracle_calls": 2712
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "23b5f48d64090757cff68d8ff3fb48c8dda084a5ca3e0d43bfa28b558fc627de",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "5b2c7d95b226abeec7b1904e400eaf3f4407353f6a5390fa01a109b1e2010bd2",
+                "source_key": "paired-redundant-archive-a",
+                "arm": "mutation-shuffled",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "40ff65798d4add9932f94c986f4d65687ef752e03569e00acac8c2d7d742b602",
+                "bid_id": "slearn-4b7c5ad7de47649b3afffe6f59764a0324b96311",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "ec8eaffeb1e06b2d72e902c0addba7dc25a24a1d3870b73549faee6f29564b3a",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-trained": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 16,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 16,
+                  "learned_causal": 16,
+                  "native_forwards": 16
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3192,
+                "owner_steps": 7464,
+                "native_forwards": 3426,
+                "buffer_bytes": 49386936,
+                "activation_bytes": 40256,
+                "events": 6260,
+                "oracle_calls": 3192
+              },
+              "held_work": {
+                "subsets": 328,
+                "owner_steps": 544,
+                "native_forwards": 368,
+                "buffer_bytes": 4725280,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 328
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "e8bf382c025fece527ab89e335346427652f2eafcfece8813a35f8f63756fbda",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "5b2c7d95b226abeec7b1904e400eaf3f4407353f6a5390fa01a109b1e2010bd2",
+                "source_key": "paired-redundant-archive-a",
+                "arm": "mutation-trained",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "40ff65798d4add9932f94c986f4d65687ef752e03569e00acac8c2d7d742b602",
+                "bid_id": "slearn-4b7c5ad7de47649b3afffe6f59764a0324b96311",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "4fa9105f9bf5ad3eb6acc3f0072a6996d0c2ffc250d060e25d799a553859b208",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            }
+          },
+          "scientific": {
+            "clone-trained": {
+              "old_retention": false,
+              "novel_correct": true,
+              "beats_controls": true,
+              "natural_and_causal": true,
+              "opaque_abstention": true
+            },
+            "mutation-trained": {
+              "old_retention": false,
+              "novel_correct": true,
+              "beats_controls": true,
+              "natural_and_causal": true,
+              "opaque_abstention": true
+            }
+          }
+        },
+        "paired-redundant-archive-b": {
+          "arms": {
+            "none": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 1712,
+                "owner_steps": 3184,
+                "native_forwards": 1608,
+                "buffer_bytes": 19567416,
+                "activation_bytes": 21552,
+                "events": 3358,
+                "oracle_calls": 1712
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 692980,
+              "head_sha256": "3512541e93f274672cc2fb9c0c06df6a265d7ca307a3bd2042a17ad8996002d9",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "899ae62295fe349a31ce6dcc3fe20a1cb8f75a98d56f29446bc8964724b7e892",
+                "source_key": "paired-redundant-archive-b",
+                "arm": "none",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "74fca108defbf68d9f024aa97e122a3d774b3301e84e16b53e30a2a24c5dd787",
+                "bid_id": "slearn-9c53f65d29e98645a9bfe165e4ecb6406fb45008",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 692980,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 16,
+                "owner_steps": 32,
+                "native_forwards": 56,
+                "buffer_bytes": 365792,
+                "activation_bytes": 352,
+                "events": 64,
+                "oracle_calls": 16
+              },
+              "max_actual_native_forwards": 22
+            },
+            "clone-initial": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3020,
+                "owner_steps": 7060,
+                "native_forwards": 3228,
+                "buffer_bytes": 46440592,
+                "activation_bytes": 37864,
+                "events": 5868,
+                "oracle_calls": 3020
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "7be03e2e45e27e2adf36378820416546691557e316f9f9e94edc65b575b9c2d7",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "899ae62295fe349a31ce6dcc3fe20a1cb8f75a98d56f29446bc8964724b7e892",
+                "source_key": "paired-redundant-archive-b",
+                "arm": "clone-initial",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "74fca108defbf68d9f024aa97e122a3d774b3301e84e16b53e30a2a24c5dd787",
+                "bid_id": "slearn-9c53f65d29e98645a9bfe165e4ecb6406fb45008",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "d7219333e3222af1fc1e7d04ffc2de316ba8f0f4e7329c531a187b818afa311e",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "clone-shuffled": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2712,
+                "owner_steps": 6232,
+                "native_forwards": 3000,
+                "buffer_bytes": 41519600,
+                "activation_bytes": 36496,
+                "events": 5658,
+                "oracle_calls": 2712
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "23b5f48d64090757cff68d8ff3fb48c8dda084a5ca3e0d43bfa28b558fc627de",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "899ae62295fe349a31ce6dcc3fe20a1cb8f75a98d56f29446bc8964724b7e892",
+                "source_key": "paired-redundant-archive-b",
+                "arm": "clone-shuffled",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "74fca108defbf68d9f024aa97e122a3d774b3301e84e16b53e30a2a24c5dd787",
+                "bid_id": "slearn-9c53f65d29e98645a9bfe165e4ecb6406fb45008",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "30e331ff921f82948018b4cc4b60c65d03d8c2e4a3132b4500321f719b38e345",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "clone-trained": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 16,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 16,
+                  "learned_causal": 16,
+                  "native_forwards": 16
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3192,
+                "owner_steps": 7464,
+                "native_forwards": 3426,
+                "buffer_bytes": 49386936,
+                "activation_bytes": 40256,
+                "events": 6260,
+                "oracle_calls": 3192
+              },
+              "held_work": {
+                "subsets": 328,
+                "owner_steps": 544,
+                "native_forwards": 368,
+                "buffer_bytes": 4725280,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 328
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "e8bf382c025fece527ab89e335346427652f2eafcfece8813a35f8f63756fbda",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "899ae62295fe349a31ce6dcc3fe20a1cb8f75a98d56f29446bc8964724b7e892",
+                "source_key": "paired-redundant-archive-b",
+                "arm": "clone-trained",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "74fca108defbf68d9f024aa97e122a3d774b3301e84e16b53e30a2a24c5dd787",
+                "bid_id": "slearn-9c53f65d29e98645a9bfe165e4ecb6406fb45008",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "b42eb62d433248636bb2ad6ab82899541c25c75714854b9ced6cf9a8c979729c",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-initial": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3020,
+                "owner_steps": 7060,
+                "native_forwards": 3228,
+                "buffer_bytes": 46440592,
+                "activation_bytes": 37864,
+                "events": 5868,
+                "oracle_calls": 3020
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "7be03e2e45e27e2adf36378820416546691557e316f9f9e94edc65b575b9c2d7",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "899ae62295fe349a31ce6dcc3fe20a1cb8f75a98d56f29446bc8964724b7e892",
+                "source_key": "paired-redundant-archive-b",
+                "arm": "mutation-initial",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "74fca108defbf68d9f024aa97e122a3d774b3301e84e16b53e30a2a24c5dd787",
+                "bid_id": "slearn-9c53f65d29e98645a9bfe165e4ecb6406fb45008",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "238c12fc1309cc851f157827ad68ca54e2b27188ed51e57ee811a90e2ca0a85f",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-shuffled": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2712,
+                "owner_steps": 6232,
+                "native_forwards": 3000,
+                "buffer_bytes": 41519600,
+                "activation_bytes": 36496,
+                "events": 5658,
+                "oracle_calls": 2712
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "23b5f48d64090757cff68d8ff3fb48c8dda084a5ca3e0d43bfa28b558fc627de",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "899ae62295fe349a31ce6dcc3fe20a1cb8f75a98d56f29446bc8964724b7e892",
+                "source_key": "paired-redundant-archive-b",
+                "arm": "mutation-shuffled",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "74fca108defbf68d9f024aa97e122a3d774b3301e84e16b53e30a2a24c5dd787",
+                "bid_id": "slearn-9c53f65d29e98645a9bfe165e4ecb6406fb45008",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "145a9953e839ff424ef1d653915f0b7607d111435ba5957fff831ba555a66f51",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-trained": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 16,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 16,
+                  "learned_causal": 16,
+                  "native_forwards": 16
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3192,
+                "owner_steps": 7464,
+                "native_forwards": 3426,
+                "buffer_bytes": 49386936,
+                "activation_bytes": 40256,
+                "events": 6260,
+                "oracle_calls": 3192
+              },
+              "held_work": {
+                "subsets": 328,
+                "owner_steps": 544,
+                "native_forwards": 368,
+                "buffer_bytes": 4725280,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 328
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "e8bf382c025fece527ab89e335346427652f2eafcfece8813a35f8f63756fbda",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "899ae62295fe349a31ce6dcc3fe20a1cb8f75a98d56f29446bc8964724b7e892",
+                "source_key": "paired-redundant-archive-b",
+                "arm": "mutation-trained",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "74fca108defbf68d9f024aa97e122a3d774b3301e84e16b53e30a2a24c5dd787",
+                "bid_id": "slearn-9c53f65d29e98645a9bfe165e4ecb6406fb45008",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+                    "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "2533fb8538eed9218cdf399bdf5678cef0b88b49ae7965834f378c8109b00214",
+                    "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            }
+          },
+          "scientific": {
+            "clone-trained": {
+              "old_retention": false,
+              "novel_correct": true,
+              "beats_controls": true,
+              "natural_and_causal": true,
+              "opaque_abstention": true
+            },
+            "mutation-trained": {
+              "old_retention": false,
+              "novel_correct": true,
+              "beats_controls": true,
+              "natural_and_causal": true,
+              "opaque_abstention": true
+            }
+          }
+        },
+        "swapped-redundant-archive-a": {
+          "arms": {
+            "none": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 1928,
+                "owner_steps": 3688,
+                "native_forwards": 1772,
+                "buffer_bytes": 21470392,
+                "activation_bytes": 23528,
+                "events": 3688,
+                "oracle_calls": 1928
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 692980,
+              "head_sha256": "5198b951ff854a44b8af21bd9c0845aa00340859396af95cb95a541ecd6acc89",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "7b620660def4954c1da91e1922bdacbed14360c65bb194a0a62042fdfc9f3773",
+                "source_key": "swapped-redundant-archive-a",
+                "arm": "none",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "6dcfe87f0b4627ce9b9452e4d596031e02176ed6d6b714b7bbd394fd85ab422c",
+                "bid_id": "slearn-ecbc6d2f95ba7b729d37a3b020cb4b7f00edc4c7",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 692980,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 16,
+                "owner_steps": 32,
+                "native_forwards": 56,
+                "buffer_bytes": 365792,
+                "activation_bytes": 352,
+                "events": 64,
+                "oracle_calls": 16
+              },
+              "max_actual_native_forwards": 22
+            },
+            "clone-initial": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2788,
+                "owner_steps": 6428,
+                "native_forwards": 2950,
+                "buffer_bytes": 42755912,
+                "activation_bytes": 34960,
+                "events": 5308,
+                "oracle_calls": 2788
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "d300ce6af0480056671d026e9cfa31a5ea90f8d0435ece2e86c79902277a7a80",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "7b620660def4954c1da91e1922bdacbed14360c65bb194a0a62042fdfc9f3773",
+                "source_key": "swapped-redundant-archive-a",
+                "arm": "clone-initial",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "6dcfe87f0b4627ce9b9452e4d596031e02176ed6d6b714b7bbd394fd85ab422c",
+                "bid_id": "slearn-ecbc6d2f95ba7b729d37a3b020cb4b7f00edc4c7",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "5859268f25e180c53fc932676c595219458321e19191b992b2c3bd4900fe41d4",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "clone-shuffled": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2696,
+                "owner_steps": 6184,
+                "native_forwards": 2864,
+                "buffer_bytes": 41088848,
+                "activation_bytes": 34320,
+                "events": 5210,
+                "oracle_calls": 2696
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "fd6b0c673ee7a411170b8ce4f3c8bd6e9eca96711164bbf50d19a4452176cd96",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "7b620660def4954c1da91e1922bdacbed14360c65bb194a0a62042fdfc9f3773",
+                "source_key": "swapped-redundant-archive-a",
+                "arm": "clone-shuffled",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "6dcfe87f0b4627ce9b9452e4d596031e02176ed6d6b714b7bbd394fd85ab422c",
+                "bid_id": "slearn-ecbc6d2f95ba7b729d37a3b020cb4b7f00edc4c7",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "1f22cb0e3ec632d8fc4ffafd28411cd4f757da93923d95d9a01b27d2b348a4ac",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "clone-trained": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 16,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 16,
+                  "learned_causal": 16,
+                  "native_forwards": 16
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3440,
+                "owner_steps": 8132,
+                "native_forwards": 3572,
+                "buffer_bytes": 53714976,
+                "activation_bytes": 40464,
+                "events": 6190,
+                "oracle_calls": 3440
+              },
+              "held_work": {
+                "subsets": 328,
+                "owner_steps": 544,
+                "native_forwards": 368,
+                "buffer_bytes": 4725280,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 328
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "e0209c9eb34d383633d2572cd91d850d8791eeb27a53aefec9fe6cc7ba52aa76",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "7b620660def4954c1da91e1922bdacbed14360c65bb194a0a62042fdfc9f3773",
+                "source_key": "swapped-redundant-archive-a",
+                "arm": "clone-trained",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "6dcfe87f0b4627ce9b9452e4d596031e02176ed6d6b714b7bbd394fd85ab422c",
+                "bid_id": "slearn-ecbc6d2f95ba7b729d37a3b020cb4b7f00edc4c7",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "1a21f4a5138566986a37bdf2dc1a719374c1e7685938855067c331fde8e4ae88",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-initial": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2788,
+                "owner_steps": 6428,
+                "native_forwards": 2950,
+                "buffer_bytes": 42755912,
+                "activation_bytes": 34960,
+                "events": 5308,
+                "oracle_calls": 2788
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "d300ce6af0480056671d026e9cfa31a5ea90f8d0435ece2e86c79902277a7a80",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "7b620660def4954c1da91e1922bdacbed14360c65bb194a0a62042fdfc9f3773",
+                "source_key": "swapped-redundant-archive-a",
+                "arm": "mutation-initial",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "6dcfe87f0b4627ce9b9452e4d596031e02176ed6d6b714b7bbd394fd85ab422c",
+                "bid_id": "slearn-ecbc6d2f95ba7b729d37a3b020cb4b7f00edc4c7",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "49063515168a7e114b22dc83a37326ef5a908d1c431916d66502495ae34acee5",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-shuffled": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2696,
+                "owner_steps": 6184,
+                "native_forwards": 2864,
+                "buffer_bytes": 41088848,
+                "activation_bytes": 34320,
+                "events": 5210,
+                "oracle_calls": 2696
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "fd6b0c673ee7a411170b8ce4f3c8bd6e9eca96711164bbf50d19a4452176cd96",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "7b620660def4954c1da91e1922bdacbed14360c65bb194a0a62042fdfc9f3773",
+                "source_key": "swapped-redundant-archive-a",
+                "arm": "mutation-shuffled",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "6dcfe87f0b4627ce9b9452e4d596031e02176ed6d6b714b7bbd394fd85ab422c",
+                "bid_id": "slearn-ecbc6d2f95ba7b729d37a3b020cb4b7f00edc4c7",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "95c902ec8d87fad4978507677ecb49c94118997ebb207306d23b9dfc70a698ae",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-trained": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 16,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 16,
+                  "learned_causal": 16,
+                  "native_forwards": 16
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3440,
+                "owner_steps": 8132,
+                "native_forwards": 3572,
+                "buffer_bytes": 53714976,
+                "activation_bytes": 40464,
+                "events": 6190,
+                "oracle_calls": 3440
+              },
+              "held_work": {
+                "subsets": 328,
+                "owner_steps": 544,
+                "native_forwards": 368,
+                "buffer_bytes": 4725280,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 328
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "e0209c9eb34d383633d2572cd91d850d8791eeb27a53aefec9fe6cc7ba52aa76",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "7b620660def4954c1da91e1922bdacbed14360c65bb194a0a62042fdfc9f3773",
+                "source_key": "swapped-redundant-archive-a",
+                "arm": "mutation-trained",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "6dcfe87f0b4627ce9b9452e4d596031e02176ed6d6b714b7bbd394fd85ab422c",
+                "bid_id": "slearn-ecbc6d2f95ba7b729d37a3b020cb4b7f00edc4c7",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "7668d829aadc5848bbbff5fe3e72fcb71b9916ca67c581f386ea3a1dabcad4f8",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            }
+          },
+          "scientific": {
+            "clone-trained": {
+              "old_retention": false,
+              "novel_correct": true,
+              "beats_controls": true,
+              "natural_and_causal": true,
+              "opaque_abstention": true
+            },
+            "mutation-trained": {
+              "old_retention": false,
+              "novel_correct": true,
+              "beats_controls": true,
+              "natural_and_causal": true,
+              "opaque_abstention": true
+            }
+          }
+        },
+        "swapped-redundant-archive-b": {
+          "arms": {
+            "none": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 1928,
+                "owner_steps": 3688,
+                "native_forwards": 1772,
+                "buffer_bytes": 21470392,
+                "activation_bytes": 23528,
+                "events": 3688,
+                "oracle_calls": 1928
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 692980,
+              "head_sha256": "5198b951ff854a44b8af21bd9c0845aa00340859396af95cb95a541ecd6acc89",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "c277c7790e0fcba7db7b2b780ee193b589ce510b1e871c65379f86c5243c200e",
+                "source_key": "swapped-redundant-archive-b",
+                "arm": "none",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "5dc2154f32d1cab6cb475a485607d217c65ce09e7c6c3bb68121ed23b3e5e49f",
+                "bid_id": "slearn-a6a780fe86b58fbb0e753002ae597488be1cdb5c",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 692980,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 16,
+                "owner_steps": 32,
+                "native_forwards": 56,
+                "buffer_bytes": 365792,
+                "activation_bytes": 352,
+                "events": 64,
+                "oracle_calls": 16
+              },
+              "max_actual_native_forwards": 22
+            },
+            "clone-initial": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2788,
+                "owner_steps": 6428,
+                "native_forwards": 2950,
+                "buffer_bytes": 42755912,
+                "activation_bytes": 34960,
+                "events": 5308,
+                "oracle_calls": 2788
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "d300ce6af0480056671d026e9cfa31a5ea90f8d0435ece2e86c79902277a7a80",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "c277c7790e0fcba7db7b2b780ee193b589ce510b1e871c65379f86c5243c200e",
+                "source_key": "swapped-redundant-archive-b",
+                "arm": "clone-initial",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "5dc2154f32d1cab6cb475a485607d217c65ce09e7c6c3bb68121ed23b3e5e49f",
+                "bid_id": "slearn-a6a780fe86b58fbb0e753002ae597488be1cdb5c",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "f54722ea3d1265f1fbf246dd22bfe89c0670d45a211a4e2f2eebb866e584eef7",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "clone-shuffled": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2696,
+                "owner_steps": 6184,
+                "native_forwards": 2864,
+                "buffer_bytes": 41088848,
+                "activation_bytes": 34320,
+                "events": 5210,
+                "oracle_calls": 2696
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "fd6b0c673ee7a411170b8ce4f3c8bd6e9eca96711164bbf50d19a4452176cd96",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "c277c7790e0fcba7db7b2b780ee193b589ce510b1e871c65379f86c5243c200e",
+                "source_key": "swapped-redundant-archive-b",
+                "arm": "clone-shuffled",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "5dc2154f32d1cab6cb475a485607d217c65ce09e7c6c3bb68121ed23b3e5e49f",
+                "bid_id": "slearn-a6a780fe86b58fbb0e753002ae597488be1cdb5c",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "aa9f2122ac3c9abccd06de9c4a18e65cdd1f8fd4edf1c13cbaec9dfb95b9357d",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "clone-trained": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 16,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 16,
+                  "learned_causal": 16,
+                  "native_forwards": 16
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3440,
+                "owner_steps": 8132,
+                "native_forwards": 3572,
+                "buffer_bytes": 53714976,
+                "activation_bytes": 40464,
+                "events": 6190,
+                "oracle_calls": 3440
+              },
+              "held_work": {
+                "subsets": 328,
+                "owner_steps": 544,
+                "native_forwards": 368,
+                "buffer_bytes": 4725280,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 328
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "e0209c9eb34d383633d2572cd91d850d8791eeb27a53aefec9fe6cc7ba52aa76",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "c277c7790e0fcba7db7b2b780ee193b589ce510b1e871c65379f86c5243c200e",
+                "source_key": "swapped-redundant-archive-b",
+                "arm": "clone-trained",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "5dc2154f32d1cab6cb475a485607d217c65ce09e7c6c3bb68121ed23b3e5e49f",
+                "bid_id": "slearn-a6a780fe86b58fbb0e753002ae597488be1cdb5c",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "75d451e516ed8c90f7f766e9ade0cbfdefb6b5e78ed8bb10150f928e9c92894c",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-initial": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2788,
+                "owner_steps": 6428,
+                "native_forwards": 2950,
+                "buffer_bytes": 42755912,
+                "activation_bytes": 34960,
+                "events": 5308,
+                "oracle_calls": 2788
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "d300ce6af0480056671d026e9cfa31a5ea90f8d0435ece2e86c79902277a7a80",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "c277c7790e0fcba7db7b2b780ee193b589ce510b1e871c65379f86c5243c200e",
+                "source_key": "swapped-redundant-archive-b",
+                "arm": "mutation-initial",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "5dc2154f32d1cab6cb475a485607d217c65ce09e7c6c3bb68121ed23b3e5e49f",
+                "bid_id": "slearn-a6a780fe86b58fbb0e753002ae597488be1cdb5c",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "baf1af51c03f8695f4a0644832a93ac545928053ef1b8d476c10973a60ba8dd3",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-shuffled": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 2696,
+                "owner_steps": 6184,
+                "native_forwards": 2864,
+                "buffer_bytes": 41088848,
+                "activation_bytes": 34320,
+                "events": 5210,
+                "oracle_calls": 2696
+              },
+              "held_work": {
+                "subsets": 296,
+                "owner_steps": 512,
+                "native_forwards": 352,
+                "buffer_bytes": 4243168,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 296
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "fd6b0c673ee7a411170b8ce4f3c8bd6e9eca96711164bbf50d19a4452176cd96",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "c277c7790e0fcba7db7b2b780ee193b589ce510b1e871c65379f86c5243c200e",
+                "source_key": "swapped-redundant-archive-b",
+                "arm": "mutation-shuffled",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "5dc2154f32d1cab6cb475a485607d217c65ce09e7c6c3bb68121ed23b3e5e49f",
+                "bid_id": "slearn-a6a780fe86b58fbb0e753002ae597488be1cdb5c",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "ec3a40bd9588281321c85e989a9e8d3e551d9b308c4f0a115b04502f8b86423e",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            },
+            "mutation-trained": {
+              "families": {
+                "21": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 352
+                },
+                "22": {
+                  "cases": 16,
+                  "correct": 0,
+                  "abstentions": 16,
+                  "learned_natural": 16,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                },
+                "23": {
+                  "cases": 16,
+                  "correct": 16,
+                  "abstentions": 0,
+                  "learned_natural": 16,
+                  "learned_causal": 16,
+                  "native_forwards": 16
+                },
+                "opaque": {
+                  "cases": 8,
+                  "correct": 8,
+                  "abstentions": 8,
+                  "learned_natural": 0,
+                  "learned_causal": 0,
+                  "native_forwards": 0
+                }
+              },
+              "practice_work": {
+                "subsets": 3440,
+                "owner_steps": 8132,
+                "native_forwards": 3572,
+                "buffer_bytes": 53714976,
+                "activation_bytes": 40464,
+                "events": 6190,
+                "oracle_calls": 3440
+              },
+              "held_work": {
+                "subsets": 328,
+                "owner_steps": 544,
+                "native_forwards": 368,
+                "buffer_bytes": 4725280,
+                "activation_bytes": 4736,
+                "events": 736,
+                "oracle_calls": 328
+              },
+              "owned_weight_bytes": 792212,
+              "head_sha256": "e0209c9eb34d383633d2572cd91d850d8791eeb27a53aefec9fe6cc7ba52aa76",
+              "report": {
+                "contract": "serial-assimilation-experiment-v1",
+                "source_checkpoint": "c277c7790e0fcba7db7b2b780ee193b589ce510b1e871c65379f86c5243c200e",
+                "source_key": "swapped-redundant-archive-b",
+                "arm": "mutation-trained",
+                "evaluation_sha256": "3dc0443d24f2d6d2ba6a62fce35469de7113bcfea48236976a3d56342a529c71",
+                "execution_sha256": "5dc2154f32d1cab6cb475a485607d217c65ce09e7c6c3bb68121ed23b3e5e49f",
+                "bid_id": "slearn-a6a780fe86b58fbb0e753002ae597488be1cdb5c",
+                "population": {
+                  "contract": "social-episodes-v1",
+                  "width": 32,
+                  "output_width": 1,
+                  "cores": {
+                    "a": "620e569f0fd6fe0d4f53d7b96217dc621c9ebfe5bce2fae9a6ddd167fa675ef9",
+                    "b": "e2f098be3cbec202782a1eeed26999ee42c279b236ae5cf6e67420848522f542",
+                    "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+                    "learned": "182d0c1fa8d60876810195e26073c083640773aec2dc827138075c27126b6691",
+                    "z": "6ac58c8ba80fc7cdd4338652b1603a855774facd4b9241cbc38523e4b5a2725b"
+                  },
+                  "credit_policy": "serial-context-acquired-experiment-v1",
+                  "impulse_source_sha256": "aba80e36d1d0b0a849ff24426af6bc8a733b1cdad64c0798ec9725ffc41af888"
+                },
+                "owned_weight_bytes": 792212,
+                "admitted": false
+              },
+              "max_full_group_plan": {
+                "subsets": 32,
+                "owner_steps": 80,
+                "native_forwards": 112,
+                "buffer_bytes": 731584,
+                "activation_bytes": 704,
+                "events": 128,
+                "oracle_calls": 32
+              },
+              "max_actual_native_forwards": 44
+            }
+          },
+          "scientific": {
+            "clone-trained": {
+              "old_retention": false,
+              "novel_correct": true,
+              "beats_controls": true,
+              "natural_and_causal": true,
+              "opaque_abstention": true
+            },
+            "mutation-trained": {
+              "old_retention": false,
+              "novel_correct": true,
+              "beats_controls": true,
+              "natural_and_causal": true,
+              "opaque_abstention": true
+            }
+          }
+        }
+      },
+      "technical": {
+        "paired-redundant-archive-a": {
+          "none": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-initial": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-shuffled": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-trained": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-initial": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-shuffled": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-trained": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          }
+        },
+        "paired-redundant-archive-b": {
+          "none": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-initial": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-shuffled": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-trained": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-initial": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-shuffled": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-trained": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          }
+        },
+        "swapped-redundant-archive-a": {
+          "none": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-initial": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-shuffled": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-trained": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-initial": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-shuffled": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-trained": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          }
+        },
+        "swapped-redundant-archive-b": {
+          "none": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-initial": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-shuffled": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "clone-trained": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-initial": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-shuffled": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          },
+          "mutation-trained": {
+            "frozen": true,
+            "resume_refused": true,
+            "release": true,
+            "source_immutable": true,
+            "held_count": true
+          }
+        }
+      },
+      "measurement_pass": true,
+      "assimilation_pass": false,
+      "admitted": false,
+      "planned_native_limit": 112,
+      "actual_native_limit": 80
+    },
+    "scientific_result": "NEGATIVE: old context22 not retained in any arm; new competence and natural/causal participation successful in all trained arms",
+    "offline_collision_readback": {
+      "source": "paired-redundant-archive-a",
+      "old_slots": {
+        "21": 28,
+        "22": 10,
+        "23": 10,
+        "98": 29,
+        "99": 28
+      },
+      "none_22_scores": {
+        "a": 0.0466306209564209,
+        "b": 0.0946415513753891,
+        "g": 0.24718251824378967,
+        "z": 0.23914368450641632
+      },
+      "threshold": 0.35,
+      "clone_trained_learned_22_23_score": 0.6121888756752014,
+      "old22_native_forwards": 0,
+      "new23_native_forwards": 16
+    }
+  },
+  "dev201": {
+    "pr": 195,
+    "head": "e29a72ace1bd454b6a4173528c40fc8dc6f9503d",
+    "run": 47582752296,
+    "jobs": [
+      {
+        "id": 145870773764,
+        "name": "prepare",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 145871714691,
+        "name": "measure",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15959666079,
+        "name": "serial-inherited-assimilation-cohorts",
+        "digest": "sha256:4c7dba9db8ce5d2eca8157afa5d8a629efa37b71da8c4c444899d4c84cfd28b8",
+        "bytes": 13256
+      }
+    ],
+    "source_snapshots": {
+      "paired-redundant-archive-a": "bada49a8b2da5e6ad91993bd6007cca996deb2528a11aa0b54447166d16732e2",
+      "paired-redundant-archive-b": "1d96ce4086277921703f641f110db0e7049384d001f77604aaae0c46586a4f5d",
+      "swapped-redundant-archive-a": "696b0b5df09097e6fa05cfe37f0c4e364037d5e7ce9bfa3ce7af432f36481ad8",
+      "swapped-redundant-archive-b": "8dea69099ab4ccae27167f621b47fdc77da22fb149448a373309f7578ba4235c"
+    },
+    "planned": {
+      "prior": 7818,
+      "episodes": 5824,
+      "new_graphs": 192,
+      "head_slots": 16,
+      "source_head_revisions": [
+        908,
+        908,
+        900,
+        900
+      ],
+      "live_revision": false
+    },
+    "actual_complete_result": null
+  },
+  "dev202": {
+    "pr": 196,
+    "head": "65c93a75ebb1fde227223e50e270886942c0ad8a",
+    "run": 47583171963,
+    "planned_readback_episodes": 5824,
+    "new_native_episodes": 0,
+    "independent_offline_plans": {
+      "paired-redundant-archive-a": "e8f0e174eec15d43d6f9a6e720b3247bb5334bc28a80e1cab43e0309a92bfe48",
+      "paired-redundant-archive-b": "ff57c01ffb63a745913d477c78df8d05c7dcb7abdd571469b616647ca13c6cc5",
+      "swapped-redundant-archive-a": "8fabfcfa2465c1591101251f18ebf1784c94c93f00118e5515dd67ad7084fa5e",
+      "swapped-redundant-archive-b": "3b586d1dcb7c7f464a388e440588916a08627266ba29613c0bb58c7a59f7506e"
+    },
+    "registry": {
+      "21": 28,
+      "22": 10,
+      "23": 11,
+      "77": 1,
+      "98": 29,
+      "99": 30
+    },
+    "new_impulse_sha256": "8a86aeff003daabc0cbae76fda0255c18fc45beac907b7119b678af029d329dc",
+    "actual_ci_result": null,
+    "runtime_changed": false
+  },
+  "workflow_snapshots": {
+    "main": [
+      {
+        "id": 47582339684,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "dev197": [
+      {
+        "id": 47582373090,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47582373067,
+        "name": "Actual serial experience opportunities",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47582373084,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "dev200": [
+      {
+        "id": 47581015579,
+        "name": "Graph recurrent native integration",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015695,
+        "name": "Experiential social-head reference",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015636,
+        "name": "Olmicro native social ABI admission",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015774,
+        "name": "Real Qwen3 bounded empty workspace exploration",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015461,
+        "name": "Graph stratified local reward replay",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47581015641,
+        "name": "Qwen3 structural fragment A0",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015451,
+        "name": "Real fragment isolated activation credit",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015675,
+        "name": "Actual single serial archive",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015753,
+        "name": "Qualified native additive growth",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015378,
+        "name": "Qualified native archive lifecycle",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015376,
+        "name": "Social native causal serial execution",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015728,
+        "name": "Real Qwen3 causal peer credit and experience order",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015697,
+        "name": "Graph verified redundant invitation feedback",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015590,
+        "name": "Graph two-cycle local evolution and retention",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015366,
+        "name": "Real cooperative Q8 functional retention",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015558,
+        "name": "Managed serial causal retention diagnostics",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015682,
+        "name": "Real Qwen3 shot-rooted coalition recall",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015664,
+        "name": "Real Qwen3 experiential peer deference",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015705,
+        "name": "Real Qwen3 local proposal coordination",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015432,
+        "name": "Real Qwen3 experiential coalition consolidation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015638,
+        "name": "Actual serial acquired competence assimilation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015710,
+        "name": "LoopedWSP social ABI admission",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015725,
+        "name": "Real Qwen3 fragment social reference",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015469,
+        "name": "Real Qwen3 local nonlinear social heads",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015323,
+        "name": "Real Qwen3 shared native blocks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015637,
+        "name": "Real Qwen3 historical conflict negotiation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015733,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015781,
+        "name": "Real Qwen3 directional self credit",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015596,
+        "name": "Real Qwen3 blind fragment evolution",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015338,
+        "name": "Actual productive serial reactivation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015683,
+        "name": "Real Qwen3 additive social population growth",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015820,
+        "name": "Qualified native experiential reactivation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015355,
+        "name": "Actual dev131 Q8 journal compatibility",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015823,
+        "name": "Real Qwen3 verified shadow pair cooperation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015466,
+        "name": "Real Qwen3 exact composite negotiation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015727,
+        "name": "Real Qwen3 same-proof consolidation calibration",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015340,
+        "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015418,
+        "name": "Real Qwen3 segment-aware consolidation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015759,
+        "name": "Real Qwen3 local shadow practice growth",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015445,
+        "name": "Real Qwen3 bounded cold exposure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015739,
+        "name": "Managed contextual serial native application",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47581015587,
+        "name": "Independent native serial peer workspace",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "dev201": [
+      {
+        "id": 47582752258,
+        "name": "Independent native serial peer workspace",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47582752142,
+        "name": "Managed contextual serial native application",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47582752057,
+        "name": "VibeWeights CPU CI",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47582752083,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47582752196,
+        "name": "Social native causal serial execution",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47582752169,
+        "name": "Managed serial causal retention diagnostics",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47582752296,
+        "name": "Actual serial inherited-head competence assimilation",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "dev202": [
+      {
+        "id": 47583171963,
+        "name": "Actual serial perception migration readback",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47583171824,
+        "name": "VibeWeights CPU CI",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47583171837,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+}
