@@ -144,6 +144,7 @@ def _spec(rows):
 
 
 def _construct(root,rows,cap,*,receiver_count=2):
+    root=_root(root)
     require(validate_material(root,rows,receiver_count=receiver_count)<=_weight_cap(cap),"managed serial weight budget exceeded")
     peers=[]
     try:

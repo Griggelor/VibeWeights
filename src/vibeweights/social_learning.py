@@ -393,6 +393,9 @@ class SocialPopulation:
             chain=self._bind(session)
             from .social_selection import residency_snapshot
             residency=residency_snapshot(self.db,session,chain)
+            if self.credit_policy==social_serial.FOUR_POLICY and residency is not None:
+                from .serial_archive import require_archive_prepared
+                require_archive_prepared(self,residency)
             prior=self.db.execute('SELECT spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? AND episode=?',(session,episode)).fetchone()
             if prior:
                 receipt=json.loads(prior[1])
@@ -413,6 +416,9 @@ class SocialPopulation:
                     social_serial.verify_history(self.db,receipt,old_policy,population_spec=old)
                 self.db.commit()
                 return {**receipt,'historical':True}
+            if self.credit_policy==social_serial.FOUR_POLICY and residency is not None:
+                if learn or shots or empty_shots or all_active or selection_intervention is not None or selection_exclusions is not None or failure_shots:
+                    raise ContractError('serial archived population frozen natural execution only')
             if residency is not None:spec['residency']=residency
             spec_sha=_hash(spec)
             eligible=set(self.cores)-set((residency or {}).get('archived',[]))
