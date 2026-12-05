@@ -395,7 +395,16 @@ class SocialPopulation:
                 if 'residency' in receipt:spec['residency']=receipt['residency']
                 if (prior[0]!=_hash({**spec,'population':old}) or receipt.get('spec_sha256')!=prior[0]):
                     raise ContractError('social episode identity/integrity')
-                if serial:social_serial.verify_history(self.db,receipt,old.get('credit_policy',self.credit_policy),population_spec=old)
+                if serial:
+                    old_policy=old.get('credit_policy',self.credit_policy)
+                    if old_policy!=self.credit_policy:
+                        # Only the proof-bound managed three-to-four revision
+                        # is legal. Verify old complete workspace provenance.
+                        if not social_revisions.serial_expansion_shape(old,self.spec):
+                            raise ContractError('serial historical policy transition')
+                        from .managed_serial_application import _episode
+                        _episode(self.db,session,episode,old)
+                    social_serial.verify_history(self.db,receipt,old_policy,population_spec=old)
                 self.db.commit()
                 return {**receipt,'historical':True}
             if residency is not None:spec['residency']=residency
