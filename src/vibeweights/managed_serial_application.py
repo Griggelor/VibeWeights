@@ -143,8 +143,8 @@ def _spec(rows):
         "cores":{r["id"]:r["artifact_sha256"] for r in rows},"credit_policy":CONTEXT_POLICY,"impulse_source_sha256":IMPULSE}
 
 
-def _construct(root,rows,cap):
-    require(validate_material(root,rows)<=_weight_cap(cap),"managed serial weight budget exceeded")
+def _construct(root,rows,cap,*,receiver_count=2):
+    require(validate_material(root,rows,receiver_count=receiver_count)<=_weight_cap(cap),"managed serial weight budget exceeded")
     peers=[]
     try:
         for r in rows:
