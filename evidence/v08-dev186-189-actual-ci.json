@@ -1,7 +1,7 @@
 {
   "date": "2026-12-05",
   "refs": {
-    "main": "e62a53a1358aac639c23744003da059dd324175c",
+    "main": "de841c3d70990169867ebcf3eb3495a5866c328d",
     "dev186": "664007fb2cc303f4a78c8e988aef721327a5827f",
     "dev187": "d48b38b8cb984b3e4c7695cb274d20f84538b1fc",
     "dev188": "3cf4b4a240454ae2359e0156ffb850daf524fc97",
@@ -342,7 +342,16 @@
       "exact_blob_count": 1117,
       "native_job": 145682615442,
       "artifact": 15934267063,
-      "combined_cpu": 47529445527
+      "combined_cpu": 47529445527,
+      "combined_conclusion": "success"
+    },
+    "dev186": {
+      "pr": 178,
+      "head": "664007fb2cc303f4a78c8e988aef721327a5827f",
+      "merge": "de841c3d70990169867ebcf3eb3495a5866c328d",
+      "exact_blob_count": 1119,
+      "combined_cpu": 47530416247,
+      "combined_conclusion": null
     }
   },
   "dev186": {
@@ -425,7 +434,9 @@
     },
     "artifact": 15936896027,
     "zip_sha256": "23ad23bd619c10aba4c68df439a2b91f8090ab0a05b9343119366fb990db313e",
-    "selection_authorized": false
+    "selection_authorized": false,
+    "current_base": "de841c3d70990169867ebcf3eb3495a5866c328d",
+    "retargeted_to_main": true
   },
   "dev188": {
     "pr": 180,
@@ -438,7 +449,8 @@
     "new_native_episodes": 0,
     "artifact": 15936407588,
     "zip_sha256": "db4b610fbd64cf9d8cbbcf727b13738553df22ca574ae464f617ff658fd350e9",
-    "selection_authorized": false
+    "selection_authorized": false,
+    "exact_ci": "3/3 success"
   },
   "dev189": {
     "pr": 181,
@@ -457,6 +469,7 @@
       "cold_restore": false,
       "reactivation": false,
       "physical_peak": false
-    }
+    },
+    "actual_status": "queued"
   }
 }
