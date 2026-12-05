@@ -2166,6 +2166,11 @@
       "targeted_tests": 4,
       "cause": "20-minute timeout; nested cache reset and repeated historical DAG reconstruction source-supported hypothesis, not measured profile",
       "correction": "opt-in bounded shared nested LRU; memoized pure historical fixture factories, exact pins unchanged, default isolated nested cache unchanged; add nested regression, progress to stderr,40-minute cap"
+    },
+    "merged": "e42a79fa8cef6fb39c78d50fabb37e1f104d2638",
+    "combined_cpu": {
+      "run": 47513803176,
+      "status": "queued"
     }
   },
   "dev176": {
@@ -3631,7 +3636,8 @@
     "merged": "5868b82abaa1b113670fee1d28cf92ef46c7bd6b",
     "combined_cpu": {
       "run": 47512926524,
-      "status": "in_progress"
+      "status": "completed",
+      "conclusion": "success"
     },
     "scope": "docs and evidence only"
   },
@@ -3703,12 +3709,6 @@
         {
           "name": "Real Qwen3 bounded cold exposure",
           "id": 47513195367,
-          "status": "queued",
-          "conclusion": null
-        },
-        {
-          "name": "Experiential social-head reference",
-          "id": 47513195383,
           "status": "queued",
           "conclusion": null
         },
@@ -3839,12 +3839,6 @@
           "conclusion": "success"
         },
         {
-          "name": "Real Qwen3 causal peer credit and experience order",
-          "id": 47513195266,
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
           "name": "Real Qwen3 additive social population growth",
           "id": 47513195449,
           "status": "completed",
@@ -3863,10 +3857,10 @@
           "conclusion": "success"
         },
         {
-          "name": "Graph verified redundant invitation feedback",
-          "id": 47513195265,
-          "status": "in_progress",
-          "conclusion": null
+          "name": "Graph two-cycle local evolution and retention",
+          "id": 47513195280,
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "name": "Real Qwen3 shared native blocks",
@@ -3875,10 +3869,22 @@
           "conclusion": "success"
         },
         {
-          "name": "Graph two-cycle local evolution and retention",
-          "id": 47513195280,
+          "name": "Graph verified redundant invitation feedback",
+          "id": 47513195265,
           "status": "completed",
           "conclusion": "success"
+        },
+        {
+          "name": "Real Qwen3 causal peer credit and experience order",
+          "id": 47513195266,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Experiential social-head reference",
+          "id": 47513195383,
+          "status": "in_progress",
+          "conclusion": null
         }
       ]
     },
@@ -3903,7 +3909,11 @@
         "conclusion": null
       }
     ],
-    "job": 145652887587
+    "job": 145652887587,
+    "delta_verified": {
+      "paths": 24,
+      "checked_against": "5868b82abaa1b113670fee1d28cf92ef46c7bd6b"
+    }
   },
   "dev186": {
     "pr": 178,

@@ -19,3 +19,6 @@ PR178 branch dev186-serial-new-owner-learning initial head3c362d25862b6b4049fa94
 4. Full autonomous candidate generation and selection, cross-family acquisition, target Windows HIP/gfx1151 physical UMA and Objective1 acceptance still open.
 
 [Actual evidence](../evidence/v08-dev162-186-actual-ci.json) · [Previous continuation](DEVELOPMENT_CONTINUATION_DEV185.md)
+
+## Final update this round
+Docs main CPU47512926524 SUCCESS. dev175 PR165 exact head1b839974bd16c2b54b2c8be31bcc1e9ab4b4af64 all5/5, exact12-path delta, merged main e42a79fa8cef6fb39c78d50fabb37e1f104d2638. Combined main CPU47513803176 queued. dev179 retargeted latest main, recheck mergeability after gate. PR177 delta verified24 paths against original base5868b82; dev175 touched no paths in that delta, but fixture cache/recipes used by experiments must be checked with integrated source. Do not silently promote old-base CI as full latest-main integration proof. Preserve current in-flight PR177 and dev186 results, then reconcile/retarget onto new main with exact combined evidence; consider opt-in shared nested fixture cache only if exact hashes unchanged. dev185 corrected CPU and managed composition green (2/3 workflows), native four managed jobs running. dev186 actual job registered, queued. No new scientific outcomes beyond dev184.
