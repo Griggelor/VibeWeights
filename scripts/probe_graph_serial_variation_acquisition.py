@@ -12,7 +12,9 @@ from vibeweights.majority_curriculum import draw_rows,audit_rows,label
 from vibeweights.reachability_protocol import decode,structural_signature
 from vibeweights.social_serial_context import native_payload
 from vibeweights.serial_local_variation import _context
-from vibeweights.looped_wsp import LoopedParityCore,PINS as WSP_PINS
+from vibeweights.looped_wsp import LoopedParityCore,pinned_file
+from vibeweights.serial_archive_restore import archived_descriptor
+from vibeweights.factory import digest
 from vibeweights.graph_wsp_stitch import Stitch
 from probe_graph_qualified_reactivation import fixtures as previous_fixtures
 from probe_graph_serial_selection_readback import SOURCE_DATA,SOURCE_RECORDS,DATA,RECORDS,dbpin,require
@@ -34,6 +36,24 @@ CAP=99232
 
 
 def load(root,name):return json.loads((root/name).read_text())
+
+
+# Match the actual LoopedParityCore runtime dependency set; the published
+# reference program weights/run.py is not executed and was not in dev186's
+# immutable native material archive.
+WSP_RUNTIME_FILES=("weights/networks/parity.json","weights/networks/parity.npz","LICENSE")
+
+
+def copy_receiver_material(material,target,row,copied):
+    archived_descriptor(material,row)
+    for name in WSP_RUNTIME_FILES:pinned_file(_path(material,row["root"]),name)
+    for rel in [row["root"]+"/"+n for n in WSP_RUNTIME_FILES]+[row["bridge_root"]+"/"+n for n in ("manifest.json","weights.safetensors")]:
+        src=_path(material,rel);dst=target/rel
+        if rel not in copied:
+            dst.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(src,dst);copied.add(rel)
+        require(digest(src)==digest(dst),"acquisition receiver copy pin")
+    archived_descriptor(target.resolve(),row)
 
 
 def prepare(a):
@@ -79,10 +99,7 @@ def prepare(a):
             finally:host.close()
             receivers[key]=[r for r in materials if r["kind"]=="receiver"]
             for r in receivers[key]:
-                for rel in [r["root"]+"/"+n for n in WSP_PINS]+[r["bridge_root"]+"/"+n for n in ("manifest.json","weights.safetensors")]:
-                    if rel in copied:continue
-                    src=_path(material,rel);dst=held_dir/"receiver-material"/rel;dst.parent.mkdir(parents=True,exist_ok=True)
-                    shutil.copyfile(src,dst);copied.add(rel)
+                copy_receiver_material(material,held_dir/"receiver-material",r,copied)
     common={"prior":7434,"teacher_sha256":_hash(teacher),"teacher_structures":sorted(ts),
         "held_sha256":_hash(held),"plans":plans,"qualification_records_sha256":QUAL_RECORDS}
     _write(teacher_dir/"inputs.json",common);_write(teacher_dir/"teacher.json",teacher);_write(teacher_dir/"excluded.json",sorted(seen))
