@@ -5,6 +5,7 @@ on:
       - 'src/vibeweights/serial_expansion_admission.py'
       - 'src/vibeweights/social_revisions.py'
       - 'scripts/probe_graph_serial_expansion_admission.py'
+      - 'tests/test_serial_expansion_revision_v08.py'
       - 'src/vibeweights/serial_expansion_staging.py'
       - 'tests/test_serial_expansion_staging_v08.py'
       - 'src/vibeweights/serial_expansion_qualification.py'
@@ -136,7 +137,7 @@ jobs:
           python -m pip install safetensors==0.7.0
           python -m pip install -e "." pytest==9.0.2
           python -m pip check
-      - run: python -m pytest -q tests/test_managed_serial_application_v08.py tests/test_serial_workspace_v08.py tests/test_social_serial_context_v08.py tests/test_serial_expansion_qualification_v08.py tests/test_serial_expansion_staging_v08.py
+      - run: python -m pytest -q tests/test_managed_serial_application_v08.py tests/test_serial_workspace_v08.py tests/test_social_serial_context_v08.py tests/test_serial_expansion_qualification_v08.py tests/test_serial_expansion_staging_v08.py tests/test_serial_expansion_revision_v08.py
       - name: Acquire pinned WSP material
         run: |
           set -euo pipefail

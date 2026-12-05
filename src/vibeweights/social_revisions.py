@@ -84,8 +84,10 @@ def _serial_event(db,session,previous,current):
             raise ContractError('serial expansion revision event integrity')
         from .social_serial import normalize_budget
         normalize_budget(event['serial_budget'])
-        proof_row=db.execute('SELECT record FROM managed_serial_records_v1 WHERE session=? AND sha=?',
-            (session,event['proof'])).fetchone()
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='managed_serial_records_v1'").fetchone() is None:
+            raise ContractError('serial expansion revision proof missing')
+        proof_row=db.execute('SELECT record FROM managed_serial_records_v1 WHERE session=? AND sha=? AND length(record)<=?',
+            (session,event['proof'],256*1024)).fetchone()
         if proof_row is None:raise ContractError('serial expansion revision proof missing')
         proof=json.loads(proof_row[0])
         if (_hash(proof)!=event['proof'] or proof['contract']!='serial-four-prospective-qualification-v1'
@@ -107,6 +109,9 @@ def history(db,session):
     first=_decode(*row);result=[(first,row[1])]
     # Legacy databases need no migration of their immutable genesis.
     if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='social_population_revisions_v1'").fetchone() is None:
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(SERIAL_TABLE,)).fetchone() and db.execute(
+            "SELECT 1 FROM social_serial_expansion_v1 WHERE session=?",(session,)).fetchone():
+            raise ContractError('serial expansion orphan revision event')
         return result
     rows=db.execute('SELECT revision,previous_sha,spec,spec_sha FROM social_population_revisions_v1 '
                     'WHERE session=? ORDER BY revision LIMIT 32',(session,)).fetchall()
