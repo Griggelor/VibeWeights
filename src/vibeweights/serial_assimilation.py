@@ -125,12 +125,12 @@ def _evidence(evaluation,execution,request,*,evaluation_sha256,execution_sha256,
 def require_prepared(pop,session,oracle_id,budget,learn,shots,empty_shots,all_active,intervention,exclusions):
     grant=getattr(pop,"_assimilation_grant",None)
     require(grant is not None and grant["marker"] is _MARKER and not grant["closed"]
-        and grant["session"]==session and grant["oracle_id"]==oracle_id and grant["budget"]==budget
+        and grant["running"] and grant["session"]==session and grant["oracle_id"]==oracle_id and grant["budget"]==budget
         and not all_active and intervention is None and exclusions is None,
         "assimilation prepared experiment and natural participation only")
     count=pop.db.execute("SELECT COUNT(*) FROM social_episodes_v1 WHERE session=?",(session,)).fetchone()[0]
-    prior=pop.db.execute("SELECT COUNT(*) FROM social_episodes_v1 WHERE session=? AND json_array_length(json_extract(receipt,'$.updates'))>0",(session,)).fetchone()[0]
-    require(count<MAX_EPISODES and (not learn or prior<MAX_PRACTICE)
+    prior=grant["practice_calls"]
+    require(count<MAX_EPISODES and (not learn or (not grant["frozen"] and prior<MAX_PRACTICE))
         and (learn or (not shots and not empty_shots)) and 0<=shots<=2 and 0<=empty_shots<=2,
         "assimilation bounded practice/frozen evaluation")
 
@@ -141,18 +141,26 @@ class AssimilationExperiment:
         pop._assimilation_grant=grant
 
     def run(self,episode,payload,oracle,*,seed=0,practice=False,shots=0,empty_shots=0):
-        require(not self.grant["closed"],"assimilation closed handle")
-        result=self.pop.run(self.grant["session"],episode,impulse(payload,"histogram"),payload,oracle,
-            oracle_id=self.grant["oracle_id"],seed=seed,learn=practice,shots=shots,empty_shots=empty_shots,
-            member_budget=5,recall=True,serial_budget=self.grant["budget"])
-        if practice and not result["historical"]:self.grant["practice_calls"]+=1
-        return result
+        require(not self.grant["closed"] and not self.grant["running"],"assimilation closed or busy handle")
+        require(type(practice) is bool and (not practice or not self.grant["frozen"]),
+            "assimilation frozen evaluation cannot resume practice")
+        self.grant["running"]=True
+        try:
+            result=self.pop.run(self.grant["session"],episode,impulse(payload,"histogram"),payload,oracle,
+                oracle_id=self.grant["oracle_id"],seed=seed,learn=practice,shots=shots,empty_shots=empty_shots,
+                member_budget=5,recall=True,serial_budget=self.grant["budget"])
+            if practice and not result["historical"]:self.grant["practice_calls"]+=1
+            if not practice:self.grant["frozen"]=True
+            return result
+        finally:self.grant["running"]=False
 
     def release(self):
         if not self.grant["closed"]:
+            require(not self.grant["running"],"assimilation busy release")
             self.grant["closed"]=True;_release(self.peers)
             if self.child is not None:self.child.t.clear()
-        return {"resident_bytes":0}
+        return {"resident_bytes":sum(_resident(p) for p in self.peers)+(
+            sum(v.numel()*v.element_size() for v in self.child.t.values()) if self.child is not None else 0)}
 
 
 def prepare_experiment(host,source,source_session,checkpoint,*,authorization_sha256,source_key,session,arm,
@@ -162,7 +170,8 @@ def prepare_experiment(host,source,source_session,checkpoint,*,authorization_sha
     from .social_learning import SocialPopulation
     from .social_revisions import history
     _idle(host);_idle(source);identifier(session);identifier(oracle_id)
-    require(host is not source and host.db is not source.db and not history(host.db,session),
+    exists=host.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='social_population_v1'").fetchone()
+    require(host is not source and host.db is not source.db and (not exists or not history(host.db,session)),
         "assimilation distinct fresh experiment session")
     a=host.db.execute("PRAGMA database_list").fetchone()[2];b=source.db.execute("PRAGMA database_list").fetchone()[2]
     require(not a or not b or Path(a).resolve()!=Path(b).resolve(),
@@ -199,7 +208,7 @@ def prepare_experiment(host,source,source_session,checkpoint,*,authorization_sha
         report={"contract":CONTRACT,"source_checkpoint":checkpoint,"source_key":source_key,"arm":arm,
             "evaluation_sha256":evaluation_sha256,"execution_sha256":execution_sha256,
             "bid_id":execution["bid_id"],"population":pop.spec,"owned_weight_bytes":total,"admitted":False}
-        grant={"marker":_MARKER,"session":session,"oracle_id":oracle_id,"budget":budget,"closed":False,"practice_calls":0}
+        grant={"marker":_MARKER,"session":session,"oracle_id":oracle_id,"budget":budget,"closed":False,"practice_calls":0,"running":False,"frozen":False}
         return AssimilationExperiment(pop,grant,peers,child,report)
     except BaseException:
         _release(peers)

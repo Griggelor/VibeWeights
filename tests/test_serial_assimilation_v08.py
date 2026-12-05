@@ -30,3 +30,11 @@ def test_experimental_revision_is_not_generic_growth_or_unprepared_run():
     assert not additive(spec,grown)
     with pytest.raises(ContractError,match="prepared experiment"):
         require_prepared(SimpleNamespace(),"s","o",{},False,0,0,False,None,None)
+
+
+def test_practice_cannot_resume_after_frozen_evaluation():
+    from vibeweights.serial_assimilation import AssimilationExperiment
+    x=AssimilationExperiment.__new__(AssimilationExperiment)
+    x.grant={"closed":False,"running":False,"frozen":True}
+    with pytest.raises(ContractError,match="cannot resume practice"):
+        x.run("episode",[98,1],lambda v:(False,0.),practice=True)
