@@ -1,0 +1,342 @@
+{
+  "date": "2026-12-05",
+  "refs": {
+    "main": "da37d0f1d132567ebf5dcfaec1b0bc1d5c76aa07",
+    "readback": "6a9b5ba50c3768d03046c0e6dbc879a732851e05",
+    "dev194": "b374e44419eb795e3394404d24ecc1b6030e8598",
+    "dev195": "5bb58455cd1c00cf0d099b187778636b8c4e86b4"
+  },
+  "main": {
+    "head": "da37d0f1d132567ebf5dcfaec1b0bc1d5c76aa07",
+    "combined_cpu": 47568416170,
+    "pass": true
+  },
+  "readback": {
+    "pr": 185,
+    "head": "6a9b5ba50c3768d03046c0e6dbc879a732851e05",
+    "actual_pass": true,
+    "combined_ci_pending": true
+  },
+  "dev194": {
+    "pr": 188,
+    "initial_head": "d480415a9e6791f50fa138e5bca15f68f1ddfaf1",
+    "initial_run": 47568672553,
+    "initial_job": 145826218546,
+    "initial_artifact": 15952389722,
+    "initial_zip_sha256": "73b6144471d5e59c25f65060a75f3d160a23a3ed7f130f475df03c5887cadb52",
+    "failure": "terminal CI assertion expected14 instead of15 named gates; actual report60/60 PASS",
+    "correction": "exact named 15 gate set",
+    "head": "b374e44419eb795e3394404d24ecc1b6030e8598",
+    "retry_run": 47569071264,
+    "retry_job": 145827466583,
+    "retry_artifact": 15953243213,
+    "retry_zip_sha256": "345ec23b51f1f7cef52d0058080a7da45c1710f61e190ff3b8bae5f6f6aa687a",
+    "exact_report_reproduction": true,
+    "report": {
+      "status": "COMPLETED",
+      "contract": "serial-local-variation-probe-v1",
+      "sources": 4,
+      "staged_mutations": 4,
+      "clone_controls": 4,
+      "new_native_episodes": 0,
+      "results": {
+        "paired-redundant-archive-a": {
+          "request_id": "svar-17005734428352c2392f6144f24a1058ba601721",
+          "plan_sha256": "ba5b569b1ea97236a203617878f5b33dd252ffc60408137d2115cd4c2ded9487",
+          "experience_count": 52,
+          "parent_material_sha256": "7784d0e8ae90a4e81bca86ddac31498810d5b62a270e15783c4254c8fb14ecff",
+          "report": {
+            "contract": "serial-local-variation-request-v1",
+            "request_id": "svar-17005734428352c2392f6144f24a1058ba601721",
+            "plan_sha256": "ba5b569b1ea97236a203617878f5b33dd252ffc60408137d2115cd4c2ded9487",
+            "parent": "g",
+            "material": {
+              "clone": {
+                "manifest_sha256": "f9fae034042ef9065e207fa01f05fa66c4c69b81bf55afc7ae2219e28f9ef980",
+                "weights_sha256": "24eb654f2e08112104cc14a71a6112de9715230f712abef06ec9505a0f87bdcf",
+                "weight_bytes": 99220,
+                "changed_elements": 0
+              },
+              "mutation": {
+                "manifest_sha256": "89116e470dc0783904a47d3524628c6c7cef89794a9c6a0231557c8b0ab99b64",
+                "weights_sha256": "41f02c21709b9c439526c047c1433f5433410b3bf9cdff7060b91041164fcf76",
+                "weight_bytes": 99220,
+                "changed_elements": 24805
+              }
+            },
+            "candidate_owned_bytes": 198440,
+            "admitted": false,
+            "competence_claim": false
+          }
+        },
+        "paired-redundant-archive-b": {
+          "request_id": "svar-f38d143bcad949911645ff5be693a90495a3dc62",
+          "plan_sha256": "1ebe4819835cd1731f079cad6acceba395675d952f7430d54bac1a6d4514cc45",
+          "experience_count": 52,
+          "parent_material_sha256": "7784d0e8ae90a4e81bca86ddac31498810d5b62a270e15783c4254c8fb14ecff",
+          "report": {
+            "contract": "serial-local-variation-request-v1",
+            "request_id": "svar-f38d143bcad949911645ff5be693a90495a3dc62",
+            "plan_sha256": "1ebe4819835cd1731f079cad6acceba395675d952f7430d54bac1a6d4514cc45",
+            "parent": "g",
+            "material": {
+              "clone": {
+                "manifest_sha256": "2b63eac734c93b90e66e0d07643d78d54913f3ada4f80031f969402f8b8bfc85",
+                "weights_sha256": "24eb654f2e08112104cc14a71a6112de9715230f712abef06ec9505a0f87bdcf",
+                "weight_bytes": 99220,
+                "changed_elements": 0
+              },
+              "mutation": {
+                "manifest_sha256": "8938651b74ec1f0f291ce603e1d264c4a622f4c392a807b474a003a4caea4ded",
+                "weights_sha256": "41f02c21709b9c439526c047c1433f5433410b3bf9cdff7060b91041164fcf76",
+                "weight_bytes": 99220,
+                "changed_elements": 24805
+              }
+            },
+            "candidate_owned_bytes": 198440,
+            "admitted": false,
+            "competence_claim": false
+          }
+        },
+        "swapped-redundant-archive-a": {
+          "request_id": "svar-f6cecb279ea0aa399b78a5756176f2a0afb2161c",
+          "plan_sha256": "25b71756e7b9e8cd488295aa4d6608c56eb346309e3ec6a270fa556b35e7b9db",
+          "experience_count": 52,
+          "parent_material_sha256": "7784d0e8ae90a4e81bca86ddac31498810d5b62a270e15783c4254c8fb14ecff",
+          "report": {
+            "contract": "serial-local-variation-request-v1",
+            "request_id": "svar-f6cecb279ea0aa399b78a5756176f2a0afb2161c",
+            "plan_sha256": "25b71756e7b9e8cd488295aa4d6608c56eb346309e3ec6a270fa556b35e7b9db",
+            "parent": "g",
+            "material": {
+              "clone": {
+                "manifest_sha256": "454e7eaa10f3c84fd3485be2efcada32d6e8c3435ddbbbc0b27219d745829ef6",
+                "weights_sha256": "24eb654f2e08112104cc14a71a6112de9715230f712abef06ec9505a0f87bdcf",
+                "weight_bytes": 99220,
+                "changed_elements": 0
+              },
+              "mutation": {
+                "manifest_sha256": "a057c0ebb91ed52d80535584176a729b571f93c86cb5e1e1da64836b6f36de98",
+                "weights_sha256": "41f02c21709b9c439526c047c1433f5433410b3bf9cdff7060b91041164fcf76",
+                "weight_bytes": 99220,
+                "changed_elements": 24805
+              }
+            },
+            "candidate_owned_bytes": 198440,
+            "admitted": false,
+            "competence_claim": false
+          }
+        },
+        "swapped-redundant-archive-b": {
+          "request_id": "svar-7df66876fdf88a74b61dbe72883595710f91202b",
+          "plan_sha256": "d822e288f7091a5c7b5b56410029c3a0f87d3d31cea6a08ca6281e2e895c0a90",
+          "experience_count": 52,
+          "parent_material_sha256": "7784d0e8ae90a4e81bca86ddac31498810d5b62a270e15783c4254c8fb14ecff",
+          "report": {
+            "contract": "serial-local-variation-request-v1",
+            "request_id": "svar-7df66876fdf88a74b61dbe72883595710f91202b",
+            "plan_sha256": "d822e288f7091a5c7b5b56410029c3a0f87d3d31cea6a08ca6281e2e895c0a90",
+            "parent": "g",
+            "material": {
+              "clone": {
+                "manifest_sha256": "fbe76fe6ca8ffd461a09c443343bc7661db94a371e1d6fcfa19084defd6ac9df",
+                "weights_sha256": "24eb654f2e08112104cc14a71a6112de9715230f712abef06ec9505a0f87bdcf",
+                "weight_bytes": 99220,
+                "changed_elements": 0
+              },
+              "mutation": {
+                "manifest_sha256": "ac35a0b5197053b1d23840548d191ce51df865ac1f6c98715e2ee6689331fc27",
+                "weights_sha256": "41f02c21709b9c439526c047c1433f5433410b3bf9cdff7060b91041164fcf76",
+                "weight_bytes": 99220,
+                "changed_elements": 24805
+              }
+            },
+            "candidate_owned_bytes": 198440,
+            "admitted": false,
+            "competence_claim": false
+          }
+        }
+      },
+      "gates": {
+        "paired-redundant-archive-a": {
+          "deterministic_request": true,
+          "zero_birth_control": true,
+          "unchosen_refused": true,
+          "forged_request_refused": true,
+          "candidate_cap_refused": true,
+          "source_cap_refused": true,
+          "wrong_authority_refused": true,
+          "stale_checkpoint_refused": true,
+          "deterministic_material": true,
+          "exact_clone": true,
+          "actual_mutation": true,
+          "candidate_budget": true,
+          "parent_and_source_immutable": true,
+          "no_native_construction_or_admission": true,
+          "overwrite_refused": true
+        },
+        "paired-redundant-archive-b": {
+          "deterministic_request": true,
+          "zero_birth_control": true,
+          "unchosen_refused": true,
+          "forged_request_refused": true,
+          "candidate_cap_refused": true,
+          "source_cap_refused": true,
+          "wrong_authority_refused": true,
+          "stale_checkpoint_refused": true,
+          "deterministic_material": true,
+          "exact_clone": true,
+          "actual_mutation": true,
+          "candidate_budget": true,
+          "parent_and_source_immutable": true,
+          "no_native_construction_or_admission": true,
+          "overwrite_refused": true
+        },
+        "swapped-redundant-archive-a": {
+          "deterministic_request": true,
+          "zero_birth_control": true,
+          "unchosen_refused": true,
+          "forged_request_refused": true,
+          "candidate_cap_refused": true,
+          "source_cap_refused": true,
+          "wrong_authority_refused": true,
+          "stale_checkpoint_refused": true,
+          "deterministic_material": true,
+          "exact_clone": true,
+          "actual_mutation": true,
+          "candidate_budget": true,
+          "parent_and_source_immutable": true,
+          "no_native_construction_or_admission": true,
+          "overwrite_refused": true
+        },
+        "swapped-redundant-archive-b": {
+          "deterministic_request": true,
+          "zero_birth_control": true,
+          "unchosen_refused": true,
+          "forged_request_refused": true,
+          "candidate_cap_refused": true,
+          "source_cap_refused": true,
+          "wrong_authority_refused": true,
+          "stale_checkpoint_refused": true,
+          "deterministic_material": true,
+          "exact_clone": true,
+          "actual_mutation": true,
+          "candidate_budget": true,
+          "parent_and_source_immutable": true,
+          "no_native_construction_or_admission": true,
+          "overwrite_refused": true
+        }
+      },
+      "variation_pass": true,
+      "scope": "local actual historical experience and independent material variation only, no acquired competence or live admission"
+    }
+  },
+  "dev195": {
+    "pr": 189,
+    "head": "5bb58455cd1c00cf0d099b187778636b8c4e86b4",
+    "base": "b374e44419eb795e3394404d24ecc1b6030e8598",
+    "run": 47569308108,
+    "job": 145828214127,
+    "actual_result": null,
+    "planned": {
+      "prior": 7402,
+      "new_graphs": 32,
+      "sources": 4,
+      "cases": 40,
+      "arms": 3,
+      "case_arm_evaluations": 480,
+      "native_forwards": 1536,
+      "bridge_calls": 1152,
+      "admission": false,
+      "new_competence_claim": false
+    }
+  },
+  "workflow_snapshots": {
+    "main": [
+      {
+        "id": 47568416170,
+        "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "readback": [
+      {
+        "id": 47568446184,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47568445830,
+        "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 47568445710,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47568446245,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47568445743,
+        "name": "Cold serial reactivation utility readback",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47568446174,
+        "name": "Cold serial reactivation utility readback",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev194": [
+      {
+        "id": 47569071271,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47569071273,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47569071264,
+        "name": "Actual local serial variation",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev195": [
+      {
+        "id": 47569308108,
+        "name": "Actual native serial variation qualification",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47569308010,
+        "name": "VibeWeights CPU CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47569308075,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+}
