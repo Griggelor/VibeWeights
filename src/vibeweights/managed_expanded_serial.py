@@ -43,13 +43,13 @@ def _event(db,session,chain):
     return e,sha
 
 
-def _boundary(db,session,chain,event):
+def _boundary(db,session,chain,event,*,expected_residency=None):
     """Validate all bounded actual workspaces and head revisions.
 
     Reconstruct the old prefix by row order and by the episode each
     head revision belongs to. No native objects are needed.
     """
-    require(history(db,session)==chain and residency_snapshot(db,session,chain) is None,
+    require(history(db,session)==chain and residency_snapshot(db,session,chain)==expected_residency,
         "expanded serial population/no selection transitions")
     source=event["parent_source"];old,oldsha=chain[0];new,newsha=chain[1]
     eps=db.execute("SELECT episode FROM social_episodes_v1 WHERE session=? ORDER BY rowid LIMIT ?",
@@ -209,6 +209,7 @@ class ExpandedSerialApplication:
             "expanded serial episode schema")
         db=self.cooperation.db
         require(history(db,self.session)==self._chain,"expanded serial stale revision")
+        require(residency_snapshot(db,self.session,self._chain) is None,"expanded serial selection not supported")
         p=list(payload);raw=native_payload(p)
         if raw is not None:require(structural_signature(*decode(raw)[:2]) not in self._qualified_structures,
             "expanded serial qualification overlap")
