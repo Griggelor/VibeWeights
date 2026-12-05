@@ -23,7 +23,7 @@ from vibeweights.looped_wsp import LoopedParityCore
 from vibeweights.reachability_learned_gates import stage,teacher_examples
 from vibeweights.majority_curriculum import draw_rows,audit_rows
 from vibeweights.qwen3_fragments import _hash,_write
-from vibeweights.fixture_memo import fixture_cache
+from vibeweights.fixture_memo import fixture_cache,memoized_fixture
 from probe_graph_social_serial_discovery import fixtures as discovery_fixtures,prior_exclusions
 from probe_graph_social_serial_context import Verifier,metrics
 
@@ -38,6 +38,7 @@ def require(ok,why):
     if not ok:raise ContractError(why)
 
 
+@memoized_fixture
 def fixtures():
     with fixture_cache():
         seen=prior_exclusions();old,n=discovery_fixtures()
