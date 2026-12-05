@@ -1,0 +1,671 @@
+{
+  "date": "2026-12-05",
+  "refs": {
+    "main": "3c5590f9999cdb11da00ade85b2797e21dc1a675",
+    "dev191": "20e4b55545cb5f012a9b0dda8033c666fd850fde",
+    "readback": "9f095be679cdb6d1fb4d7a111d5e46926ce632c6",
+    "dev192": "c9152f72905d4a96d982b3acdea368e508b3e3d8",
+    "dev193": "930ac6305c1eb5695d1b361d6e5da29f07f4f032"
+  },
+  "main": {
+    "portable_merge": "3c5590f9999cdb11da00ade85b2797e21dc1a675",
+    "portable_head": "4106f0d898e807c1b31b9d64d0b5a85ecfbe4f7d",
+    "exact_blob_count": 1145,
+    "exact_blob_delta": 0,
+    "combined_cpu": 47566094392,
+    "prior_main_cpu": 47563707453,
+    "prior_main_cpu_pass": true
+  },
+  "dev191": {
+    "pr": 184,
+    "original_head": "1e641168531b3f569d59b5ba8cd57987955bf471",
+    "original_actual_pass": true,
+    "original_ci": "3/3 success",
+    "reconciled_head": "20e4b55545cb5f012a9b0dda8033c666fd850fde",
+    "delta": 5,
+    "portable_delta": 6,
+    "overlap": 0
+  },
+  "readback": {
+    "pr": 185,
+    "head": "9f095be679cdb6d1fb4d7a111d5e46926ce632c6",
+    "actual_pass": true,
+    "ci": "3/3 success"
+  },
+  "dev192": {
+    "pr": 186,
+    "head": "c9152f72905d4a96d982b3acdea368e508b3e3d8",
+    "run": 47564335282,
+    "job": 145812554464,
+    "artifact": 15952116494,
+    "zip_sha256": "a27941950774834f9e1802cbfae8aadc65db1bc74f0950e575e3dace5139b01e",
+    "report": {
+      "status": "COMPLETED",
+      "contract": "serial-productive-reactivation-probe-v1",
+      "prior": 7338,
+      "new_graphs": 32,
+      "sources": 4,
+      "cases": 40,
+      "episodes": 160,
+      "dataset_sha256": "a497c89b2d54517c639c02ad7d99696e7830346a0f0212202c694f080d556dc6",
+      "records_sha256": "9904bae8bdc6bc14e26073eda5e64242fbc8de235c15d5670226d60a7be15050",
+      "results": {
+        "paired-redundant-archive-a": {
+          "checkpoint": "47319259a1a90261e49d7d9727d0da52c70ac64bd506b7e51448207765d74468",
+          "prior_checkpoint": "a87b0c56f5375bf301fb8974d39ce7e9422b97b0324c1839d77e309d9f41c330",
+          "state": {
+            "revision": 2,
+            "sha256": "098e05ff35ddd1f135b8085e59dd08f8340f9f49716115505adc19d93c596e53",
+            "archived": [],
+            "important": []
+          },
+          "resources": {
+            "device": "cpu",
+            "before_bytes": 495060,
+            "required_bytes": 692980,
+            "resident_bytes": 692980,
+            "owners": {
+              "b": 197920,
+              "g": 99220,
+              "z": 197920,
+              "a": 197920
+            },
+            "archived": [],
+            "scope": "owned CPU weights/indices/bridges, not allocator or physical peak"
+          },
+          "authorization_sha256": "bad5061c11d20b22f935038d6a65bd1f796e2e9ce731dc7023318ea381734c28",
+          "host_policy": {
+            "contract": "reference-availability-reserve-experiment-v1",
+            "owner": "a",
+            "unavailable_owner": "b",
+            "checkpoint": "a87b0c56f5375bf301fb8974d39ce7e9422b97b0324c1839d77e309d9f41c330",
+            "readback": "b5f1955991790814bc3a9ef755669e69ecb8671c508217853bdf2982330defe3",
+            "scope": "authorized CPU reference reserve, no real-world outage assertion"
+          },
+          "policy": {
+            "contract": "serial-availability-reserve-policy-v1",
+            "owner": "a",
+            "unavailable_owner": "b",
+            "reason": "reserve-for-partner-unavailability",
+            "max_additional_owned_bytes": 197920,
+            "max_normal_extra_forwards": 96,
+            "max_normal_extra_steps": 128,
+            "host_policy_sha256": "3371e4a33718760bf50b39bb09beefcb7c55b3dbba7d27e0edd9c44404794843"
+          },
+          "readback_sha256": "b5f1955991790814bc3a9ef755669e69ecb8671c508217853bdf2982330defe3",
+          "correct": 40,
+          "owner_pairs": 16,
+          "native_forwards": 224,
+          "owner_steps": 256
+        },
+        "paired-redundant-archive-b": {
+          "checkpoint": "64f7add7a684cc04eca2a61a1c77540ec3ddd0ffe738313fd6c24c279cc97d3d",
+          "prior_checkpoint": "e6b5952daeca50a11602cd189aa56482c3bbd3e62abb72d9e13544168ab2fe40",
+          "state": {
+            "revision": 2,
+            "sha256": "93e1cb3154f3f8acecd90f3a468d1603127d6395045e26ee1efa1879fd377a97",
+            "archived": [],
+            "important": []
+          },
+          "resources": {
+            "device": "cpu",
+            "before_bytes": 495060,
+            "required_bytes": 692980,
+            "resident_bytes": 692980,
+            "owners": {
+              "a": 197920,
+              "g": 99220,
+              "z": 197920,
+              "b": 197920
+            },
+            "archived": [],
+            "scope": "owned CPU weights/indices/bridges, not allocator or physical peak"
+          },
+          "authorization_sha256": "49b6f4a76ec7336fe7dd1cceb03faacdc3be1871f2d60bbe1fbfb34e46b538d4",
+          "host_policy": {
+            "contract": "reference-availability-reserve-experiment-v1",
+            "owner": "b",
+            "unavailable_owner": "a",
+            "checkpoint": "e6b5952daeca50a11602cd189aa56482c3bbd3e62abb72d9e13544168ab2fe40",
+            "readback": "88138ebb6801733eea0670edbb72d9adc135c24917b9232a2af3ac40e8d824b2",
+            "scope": "authorized CPU reference reserve, no real-world outage assertion"
+          },
+          "policy": {
+            "contract": "serial-availability-reserve-policy-v1",
+            "owner": "b",
+            "unavailable_owner": "a",
+            "reason": "reserve-for-partner-unavailability",
+            "max_additional_owned_bytes": 197920,
+            "max_normal_extra_forwards": 96,
+            "max_normal_extra_steps": 128,
+            "host_policy_sha256": "e03459d51b6efd8f283e91711f2f8b031bbc820305aa1ef898f6a7f73ce13eac"
+          },
+          "readback_sha256": "88138ebb6801733eea0670edbb72d9adc135c24917b9232a2af3ac40e8d824b2",
+          "correct": 40,
+          "owner_pairs": 16,
+          "native_forwards": 224,
+          "owner_steps": 256
+        },
+        "swapped-redundant-archive-a": {
+          "checkpoint": "93ab48a351e9c5259ff104fa456f9e4d74b92cd57008ba90643406590bae9908",
+          "prior_checkpoint": "3272d698dbdad6817ebc73daee78119deb53df75c6ace2d0ea3fd90beb097603",
+          "state": {
+            "revision": 2,
+            "sha256": "2a64da689960552327ffa15fb4719608ba84b31df9f6d8e87120ff12b8018f3c",
+            "archived": [],
+            "important": []
+          },
+          "resources": {
+            "device": "cpu",
+            "before_bytes": 495060,
+            "required_bytes": 692980,
+            "resident_bytes": 692980,
+            "owners": {
+              "b": 197920,
+              "g": 99220,
+              "z": 197920,
+              "a": 197920
+            },
+            "archived": [],
+            "scope": "owned CPU weights/indices/bridges, not allocator or physical peak"
+          },
+          "authorization_sha256": "94a08b5295abbf599bf6ba9c8a8413db34152b4504cb08113c826b913d3cc74e",
+          "host_policy": {
+            "contract": "reference-availability-reserve-experiment-v1",
+            "owner": "a",
+            "unavailable_owner": "b",
+            "checkpoint": "3272d698dbdad6817ebc73daee78119deb53df75c6ace2d0ea3fd90beb097603",
+            "readback": "6caeb38c619dc8e8b56aa5507ca90b95b81bca88a6300a936ca9094c34f76ec8",
+            "scope": "authorized CPU reference reserve, no real-world outage assertion"
+          },
+          "policy": {
+            "contract": "serial-availability-reserve-policy-v1",
+            "owner": "a",
+            "unavailable_owner": "b",
+            "reason": "reserve-for-partner-unavailability",
+            "max_additional_owned_bytes": 197920,
+            "max_normal_extra_forwards": 96,
+            "max_normal_extra_steps": 128,
+            "host_policy_sha256": "c66758ea76ebde3d39def638d9363c8e67910b5106d70244e4bbf464b0b45cb7"
+          },
+          "readback_sha256": "6caeb38c619dc8e8b56aa5507ca90b95b81bca88a6300a936ca9094c34f76ec8",
+          "correct": 40,
+          "owner_pairs": 16,
+          "native_forwards": 224,
+          "owner_steps": 256
+        },
+        "swapped-redundant-archive-b": {
+          "checkpoint": "0d353dd32e2f73b6f57b5e0dcc81b7778e5513c14785c995da4cb8830ce3a243",
+          "prior_checkpoint": "3035797cdd703be0fddac982cce9486851b5fece54ed6f2c1899060f76e825c7",
+          "state": {
+            "revision": 2,
+            "sha256": "050b0113a9d5067ae747f37d6aeea157636d8590536f10e3e12016af62ead018",
+            "archived": [],
+            "important": []
+          },
+          "resources": {
+            "device": "cpu",
+            "before_bytes": 495060,
+            "required_bytes": 692980,
+            "resident_bytes": 692980,
+            "owners": {
+              "a": 197920,
+              "g": 99220,
+              "z": 197920,
+              "b": 197920
+            },
+            "archived": [],
+            "scope": "owned CPU weights/indices/bridges, not allocator or physical peak"
+          },
+          "authorization_sha256": "935bde8fcec04d79e6f107e55e4d6cf937705eb5cd8381978735ade7e00991d5",
+          "host_policy": {
+            "contract": "reference-availability-reserve-experiment-v1",
+            "owner": "b",
+            "unavailable_owner": "a",
+            "checkpoint": "3035797cdd703be0fddac982cce9486851b5fece54ed6f2c1899060f76e825c7",
+            "readback": "264261176ba197828ea4c61ebfe98563be8bd147b6c3c6ec34dfea00fad05fa0",
+            "scope": "authorized CPU reference reserve, no real-world outage assertion"
+          },
+          "policy": {
+            "contract": "serial-availability-reserve-policy-v1",
+            "owner": "b",
+            "unavailable_owner": "a",
+            "reason": "reserve-for-partner-unavailability",
+            "max_additional_owned_bytes": 197920,
+            "max_normal_extra_forwards": 96,
+            "max_normal_extra_steps": 128,
+            "host_policy_sha256": "6cec1efbc45c81816fffdfa834a1047902d30d8ff12f8b710182130c1e3ed824"
+          },
+          "readback_sha256": "264261176ba197828ea4c61ebfe98563be8bd147b6c3c6ec34dfea00fad05fa0",
+          "correct": 40,
+          "owner_pairs": 16,
+          "native_forwards": 224,
+          "owner_steps": 256
+        }
+      },
+      "gates": {
+        "paired-redundant-archive-a": {
+          "cap_refused": true,
+          "stale_checkpoint_refused": true,
+          "wrong_policy_pin_refused": true,
+          "wrong_readback_refused": true,
+          "cost_policy_refused": true,
+          "precommit_failure_refused": true,
+          "one_new_receiver_only": true,
+          "actual_full_residency": true,
+          "single_reverse_event": true,
+          "old_handle_closed": true,
+          "old_replay_exact": true,
+          "learning_refused": true,
+          "forced_selection_refused": true,
+          "wrong_runtime_verifier_refused": true,
+          "second_activation_refused": true,
+          "fresh_retention": true,
+          "natural_owner_pair": true,
+          "normal_cost_disclosed": true,
+          "new_checkpoint": true,
+          "new_replay_exact": true,
+          "release": true,
+          "source_immutable": true
+        },
+        "paired-redundant-archive-b": {
+          "cap_refused": true,
+          "stale_checkpoint_refused": true,
+          "wrong_policy_pin_refused": true,
+          "wrong_readback_refused": true,
+          "cost_policy_refused": true,
+          "precommit_failure_refused": true,
+          "one_new_receiver_only": true,
+          "actual_full_residency": true,
+          "single_reverse_event": true,
+          "old_handle_closed": true,
+          "old_replay_exact": true,
+          "learning_refused": true,
+          "forced_selection_refused": true,
+          "wrong_runtime_verifier_refused": true,
+          "second_activation_refused": true,
+          "fresh_retention": true,
+          "natural_owner_pair": true,
+          "normal_cost_disclosed": true,
+          "new_checkpoint": true,
+          "new_replay_exact": true,
+          "release": true,
+          "source_immutable": true
+        },
+        "swapped-redundant-archive-a": {
+          "cap_refused": true,
+          "stale_checkpoint_refused": true,
+          "wrong_policy_pin_refused": true,
+          "wrong_readback_refused": true,
+          "cost_policy_refused": true,
+          "precommit_failure_refused": true,
+          "one_new_receiver_only": true,
+          "actual_full_residency": true,
+          "single_reverse_event": true,
+          "old_handle_closed": true,
+          "old_replay_exact": true,
+          "learning_refused": true,
+          "forced_selection_refused": true,
+          "wrong_runtime_verifier_refused": true,
+          "second_activation_refused": true,
+          "fresh_retention": true,
+          "natural_owner_pair": true,
+          "normal_cost_disclosed": true,
+          "new_checkpoint": true,
+          "new_replay_exact": true,
+          "release": true,
+          "source_immutable": true
+        },
+        "swapped-redundant-archive-b": {
+          "cap_refused": true,
+          "stale_checkpoint_refused": true,
+          "wrong_policy_pin_refused": true,
+          "wrong_readback_refused": true,
+          "cost_policy_refused": true,
+          "precommit_failure_refused": true,
+          "one_new_receiver_only": true,
+          "actual_full_residency": true,
+          "single_reverse_event": true,
+          "old_handle_closed": true,
+          "old_replay_exact": true,
+          "learning_refused": true,
+          "forced_selection_refused": true,
+          "wrong_runtime_verifier_refused": true,
+          "second_activation_refused": true,
+          "fresh_retention": true,
+          "natural_owner_pair": true,
+          "normal_cost_disclosed": true,
+          "new_checkpoint": true,
+          "new_replay_exact": true,
+          "release": true,
+          "source_immutable": true
+        }
+      },
+      "productive_reactivation_pass": true,
+      "scope": "actual explicit CPU reference reserve policy and archive-to-active transition, no physical outage or new competence weights"
+    }
+  },
+  "dev193": {
+    "pr": 187,
+    "head": "930ac6305c1eb5695d1b361d6e5da29f07f4f032",
+    "base": "c9152f72905d4a96d982b3acdea368e508b3e3d8",
+    "run": 47566367963,
+    "job": 145818921764,
+    "actual_result": null,
+    "planned": {
+      "prior": 7370,
+      "new_graphs": 32,
+      "sources": 4,
+      "cases": 40,
+      "episodes": 160,
+      "second_restart": true,
+      "new_transition": false
+    }
+  },
+  "workflow_snapshots": {
+    "main": [
+      {
+        "id": 47566094392,
+        "name": "VibeWeights CPU CI",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "dev191": [
+      {
+        "id": 47566140191,
+        "name": "Conditional serial reactivation utility",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47566140178,
+        "name": "Managed graph WSP serial composition",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47566140193,
+        "name": "VibeWeights CPU CI",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "readback": [
+      {
+        "id": 47563759051,
+        "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47563759060,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47563759121,
+        "name": "Cold serial reactivation utility readback",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "dev192": [
+      {
+        "id": 47564335032,
+        "name": "Olmicro native social ABI admission",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335615,
+        "name": "Experiential social-head reference",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335402,
+        "name": "Real Qwen3 local shadow practice growth",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335683,
+        "name": "Real Qwen3 segment-aware consolidation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335618,
+        "name": "Real Qwen3 experiential peer deference",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335474,
+        "name": "Real Qwen3 bounded cold exposure",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335471,
+        "name": "Real Qwen3 exact composite negotiation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335055,
+        "name": "Real Qwen3 experiential coalition consolidation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335379,
+        "name": "Managed contextual serial native application",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335056,
+        "name": "Real Qwen3 same-proof consolidation calibration",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47564335347,
+        "name": "Actual single serial archive",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335368,
+        "name": "Real Qwen3 shared native blocks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335275,
+        "name": "Real Qwen3 bounded empty workspace exploration",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335571,
+        "name": "Qualified native archive lifecycle",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335535,
+        "name": "Real Qwen3 shot-rooted coalition recall",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335282,
+        "name": "Actual productive serial reactivation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335385,
+        "name": "Real Qwen3 causal peer credit and experience order",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335398,
+        "name": "Graph recurrent native integration",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335431,
+        "name": "Real Qwen3 local nonlinear social heads",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335058,
+        "name": "Real Qwen3 fragment social reference",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335468,
+        "name": "Real Qwen3 historical conflict negotiation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335606,
+        "name": "Actual dev131 Q8 journal compatibility",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335089,
+        "name": "Graph verified redundant invitation feedback",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335096,
+        "name": "Real Qwen3 local proposal coordination",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335217,
+        "name": "Social native causal serial execution",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335475,
+        "name": "Real Qwen3 blind fragment evolution",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335125,
+        "name": "Graph stratified local reward replay",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47564335121,
+        "name": "Real Qwen3 additive social population growth",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335504,
+        "name": "Real Qwen3 directional self credit",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335552,
+        "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335265,
+        "name": "Managed serial causal retention diagnostics",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335510,
+        "name": "Qualified native experiential reactivation",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47564335465,
+        "name": "Real fragment isolated activation credit",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335242,
+        "name": "Real Qwen3 verified shadow pair cooperation",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47564335482,
+        "name": "Managed graph WSP serial composition",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47564335397,
+        "name": "Real cooperative Q8 functional retention",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335484,
+        "name": "LoopedWSP social ABI admission",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335090,
+        "name": "Graph two-cycle local evolution and retention",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47564335097,
+        "name": "Qwen3 structural fragment A0",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "dev193": [
+      {
+        "id": 47566367863,
+        "name": "VibeWeights CPU CI",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "id": 47566367963,
+        "name": "Cold serial reactivated restore",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47566367874,
+        "name": "Managed graph WSP serial composition",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  }
+}
