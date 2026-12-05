@@ -105,7 +105,8 @@ def summarize(records,receiver_ids):
         "disposition":"RETAIN_EXPERIMENTAL" if retained else "REJECT_RETENTION_LOSS"}
 
 
-@torch.inference_mode()
+@torch.inference_mode(False)
+@torch.no_grad()
 def qualify_variation(host,plan,material_root,candidate_root,pins,cases,*,weight_budget_bytes,forward_budget):
     actual=plan_variation(host,plan["session"],plan["checkpoint"],authorization_sha256=plan["authorization_sha256"],
         seed=plan["seed"],max_births=plan["max_births"])

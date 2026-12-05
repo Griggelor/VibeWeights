@@ -58,6 +58,7 @@ def main():
         data=load(directory,"fixtures.json");require(_hash(data)==dataset and _hash(load(directory,"records.json"))==records,"qualification exact prior cohort")
         cohorts.append(data)
     data=fixture(old,*cohorts);cases=[{"family":r["family"],"payload":r["payload"]} for r in data]
+    require(_hash(data)=="ca76279ae688df4ec6dc75b756bcb7dfc32e810a1681fc089275ee04044edcd8","qualification unchanged preregistered cohort")
     _write(root/"fixtures.json",data);print("variation qualification fresh cohort",_hash(data),flush=True)
     vr=load(a.variation,"report.json");require(vr["variation_pass"] and vr["sources"]==4,"qualification actual staging")
     rr=load(a.reactivated,"report.json");require(rr["reactivated_restore_pass"],"qualification actual source")
