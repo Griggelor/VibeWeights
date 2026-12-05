@@ -28,3 +28,22 @@ def test_episode_integrity_failure_preserves_specific_cause(monkeypatch,policy):
     with pytest.raises(ContractError,match="serial receipt missing/pin"):
         m._episode(db,"s","e",{"credit_policy":policy})
     db.close()
+
+
+def test_construct_explicit_four_owner_preflight(monkeypatch, tmp_path):
+    from vibeweights import managed_serial_application as m
+    calls=[]
+    def validate(root, rows, *, receiver_count=2):
+        calls.append(receiver_count)
+        return 40
+    def forbidden(*args, **kwargs):
+        pytest.fail("construction must not precede budget validation")
+    monkeypatch.setattr(m, "validate_material", validate)
+    monkeypatch.setattr(m, "GraphNativeCore", forbidden)
+    monkeypatch.setattr(m, "LoopedParityCore", forbidden)
+    rows=[{"kind":"graph"}]+[{"kind":"receiver"}]*3
+    with pytest.raises(ContractError, match="weight budget exceeded"):
+        m._construct(tmp_path, rows, 39, receiver_count=3)
+    with pytest.raises(ContractError, match="weight budget exceeded"):
+        m._construct(tmp_path, rows, 39)
+    assert calls==[3,2]
