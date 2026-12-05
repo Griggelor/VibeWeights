@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-05",
+  "refs": {
+    "main": "fc44c02ec0714e2a277c83c2f0f497e1a937c38b",
+    "dev190": "73814ac8075b8ef7e89467629505e852f37a78d5",
+    "portable": "c8f6aa67e116e08108e763e5c3ca74daa9df1849"
+  },
+  "main": {
+    "dev189_merge": "fc44c02ec0714e2a277c83c2f0f497e1a937c38b",
+    "prior_main": "0522193e707527e3f149e5cf7e5ceaac1e69006f",
+    "prior_cpu": 47553798054,
+    "prior_cpu_pass": true,
+    "exact_blob_count": 1134,
+    "exact_blob_delta": 0,
+    "combined_cpu": 47555027466
+  },
+  "dev190": {
+    "pr": 182,
+    "head": "73814ac8075b8ef7e89467629505e852f37a78d5",
+    "base": "fc44c02ec0714e2a277c83c2f0f497e1a937c38b",
+    "delta": 9,
+    "native_run": 47554013846,
+    "native_job": 145779953932,
+    "native_result": null
+  },
+  "portable": {
+    "pr": 183,
+    "head": "c8f6aa67e116e08108e763e5c3ca74daa9df1849",
+    "base": "73814ac8075b8ef7e89467629505e852f37a78d5",
+    "run": 47555408523,
+    "job": 145784401011,
+    "actual_result": null,
+    "planned": {
+      "sources": 4,
+      "gates_per_source": 9,
+      "new_native_episodes": 0,
+      "zip_limit_bytes": 134217728,
+      "external_oracle": true
+    }
+  },
+  "workflow_snapshots": {
+    "main": [
+      {
+        "id": 47555027466,
+        "name": "VibeWeights CPU CI",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "dev190": [
+      {
+        "id": 47554014425,
+        "name": "Real cooperative Q8 functional retention",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013603,
+        "name": "Real Qwen3 verified shadow pair cooperation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47554013532,
+        "name": "Real Qwen3 bounded cold exposure",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47554013846,
+        "name": "Cold serial archive restore",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47554013623,
+        "name": "Real Qwen3 experiential coalition consolidation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47554013688,
+        "name": "Independent native serial peer workspace",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47554013498,
+        "name": "Real Qwen3 segment-aware consolidation",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47554013569,
+        "name": "Real Qwen3 shot-rooted coalition recall",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47554013680,
+        "name": "Graph recurrent native integration",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013689,
+        "name": "Real Qwen3 historical conflict negotiation",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013808,
+        "name": "Managed graph WSP serial composition",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013579,
+        "name": "Real Qwen3 bounded empty workspace exploration",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013551,
+        "name": "Real Qwen3 directional self credit",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013684,
+        "name": "Real fragment isolated activation credit",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013757,
+        "name": "Real Qwen3 shared native blocks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013528,
+        "name": "Graph verified redundant invitation feedback",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013732,
+        "name": "Actual single serial archive",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013599,
+        "name": "Social native causal serial execution",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013639,
+        "name": "LoopedWSP social ABI admission",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013564,
+        "name": "Qwen3 structural fragment A0",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013700,
+        "name": "Real Qwen3 causal peer credit and experience order",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013613,
+        "name": "Graph stratified local reward replay",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47554013630,
+        "name": "Actual dev131 Q8 journal compatibility",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013698,
+        "name": "Experiential social-head reference",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013577,
+        "name": "Real Qwen3 fragment social reference",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013590,
+        "name": "Managed contextual serial native application",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013736,
+        "name": "Real Qwen3 additive social population growth",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013704,
+        "name": "Real Qwen3 local nonlinear social heads",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013640,
+        "name": "Managed serial causal retention diagnostics",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013557,
+        "name": "Real Qwen3 same-proof consolidation calibration",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47554013645,
+        "name": "Real Qwen3 local shadow practice growth",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47554013664,
+        "name": "Olmicro native social ABI admission",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013662,
+        "name": "Real Qwen3 local proposal coordination",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47554013575,
+        "name": "Real Qwen3 exact composite negotiation",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 47554013695,
+        "name": "VibeWeights CPU CI",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 47554013628,
+        "name": "Real Qwen3 experiential peer deference",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "portable": [
+      {
+        "id": 47555408476,
+        "name": "Managed graph WSP serial composition",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47555408523,
+        "name": "Portable serial archive evidence",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "id": 47555408537,
+        "name": "VibeWeights CPU CI",
+        "status": "queued",
+        "conclusion": null
+      }
+    ]
+  }
+}
