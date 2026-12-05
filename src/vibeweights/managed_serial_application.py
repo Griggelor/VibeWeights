@@ -21,7 +21,7 @@ from .graph_wsp_stitch import Stitch
 from .looped_wsp import LoopedParityCore
 from .social_learning import SocialPopulation
 from .social_serial import CONTEXT_POLICY,FOUR_POLICY,normalize_budget,verify_history,subsets,diagnostic_budget
-from .social_serial_context import ContextGraphPeer,ContextWspPeer,impulse,native_payload
+from .social_serial_context import ContextGraphPeer,ContextWspPeer,ArchivedContextWspPeer,impulse,native_payload
 from .social_revisions import history
 from .social_selection import residency_snapshot
 from .serial_workspace import read_receipt
@@ -87,12 +87,14 @@ def _weight_cap(value):
 
 
 def _size(peer):
+    if type(peer) is ArchivedContextWspPeer:return peer.required_bytes
     if type(peer) is ContextGraphPeer:return peer.core.required_weight_bytes
     require(type(peer) is ContextWspPeer,"managed serial peer kind")
     return peer.receiver.required_weight_bytes+96
 
 
 def _resident(peer):
+    if type(peer) is ArchivedContextWspPeer:return 0
     if type(peer) is ContextGraphPeer:return peer.core.resident_weight_bytes()
     return peer.receiver.parameter_bytes()+sum(t.numel()*t.element_size() for t in peer.bridge.t.values())
 
@@ -170,6 +172,7 @@ def _construct(root,rows,cap,*,receiver_count=2):
 
 def _release(peers):
     for p in peers:
+        if type(p) is ArchivedContextWspPeer:continue
         if type(p) is ContextGraphPeer:p.core.release_weights()
         else:
             p.receiver.release_weights()

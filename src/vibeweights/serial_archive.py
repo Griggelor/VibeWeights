@@ -18,7 +18,7 @@ from .social_learning import SocialPopulation
 from .social_revisions import history,historical
 from .social_selection import _schema,residency_snapshot,CONTRACT as SELECTION,ACTIVE,ARCHIVED
 from .social_serial import FOUR_POLICY,normalize_budget
-from .social_serial_context import ContextWspPeer,impulse
+from .social_serial_context import ContextWspPeer,ArchivedContextWspPeer,impulse
 from .serial_selection_evidence import ELIGIBLE
 from .serial_selection_readback import read_serial_selection_evidence
 
@@ -65,7 +65,8 @@ def require_archive_prepared(pop,state):
     require(pop.credit_policy==FOUR_POLICY and state["revision"]==1 and not state["important"] and
         len(state["archived"])==1 and state["archived"][0] in pop.cores,"serial archive residency policy")
     owner=state["archived"][0]
-    require(type(pop.cores[owner]) is ContextWspPeer and
+    require(type(pop.cores[owner]) in (ContextWspPeer,ArchivedContextWspPeer) and
+        all(type(p) is not ArchivedContextWspPeer or k==owner for k,p in pop.cores.items()) and
         all(_resident(p)==(0 if k==owner else _size(p)) for k,p in pop.cores.items()),
         "serial archive explicit retained preparation")
 
