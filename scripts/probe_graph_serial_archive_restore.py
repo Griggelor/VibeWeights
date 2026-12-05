@@ -53,6 +53,15 @@ def fixture(old,sel,arc):
     return data
 
 
+def retained_constructor_match(root,retained,archived,receivers,bridges,owners):
+    rows=[r for r in retained if r["kind"]=="receiver"]
+    return (len(receivers)==len(bridges)==len(owners)==len(rows)==2
+        and [k for k,_,_ in owners]==[r["id"] for r in rows] and archived not in [k for k,_,_ in owners]
+        and len({id(w) for _,w in receivers})==len({id(b) for _,b in bridges})==2
+        and all(w is rw and b is rb and wp==(root/r["root"]).resolve() and bp==(root/r["bridge_root"]).resolve()
+            for r,(wp,rw),(bp,rb),(_,w,b) in zip(rows,receivers,bridges,owners)))
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--source",type=Path,required=True)
     p.add_argument("--selection",type=Path,required=True);p.add_argument("--archive",type=Path,required=True)
@@ -103,18 +112,25 @@ def main():
                             cg["archived_file_refused"]=refusal(lambda:run(material_root=corrupt),"archived bridge pin")
                         finally:shutil.rmtree(corrupt)
                     require(dbpin(db)==before,"restore preflight no writes")
-                    # Count exact constructors and assert the archived owner's bridge path never appears.
-                    graph_paths=[];receiver_paths=[];bridge_paths=[]
+                    # Redundant peers may share immutable file paths, but never tensor instances.
+                    # Count exact constructors AND receiver peer identities; path absence alone is invalid.
+                    graph_paths=[];receiver_paths=[];bridge_paths=[];receiver_owners=[]
                     G,W,B=managed.GraphNativeCore,managed.LoopedParityCore,managed.Stitch
+                    P=managed.ContextWspPeer.__init__
                     def graph(path,*args,**kw):graph_paths.append(Path(path).resolve());return G(path,*args,**kw)
-                    def receiver(path,*args,**kw):receiver_paths.append(Path(path).resolve());return W(path,*args,**kw)
-                    def bridge(path,*args,**kw):bridge_paths.append(Path(path).resolve());return B(path,*args,**kw)
-                    with patch.object(managed,"GraphNativeCore",graph),patch.object(managed,"LoopedParityCore",receiver),patch.object(managed,"Stitch",bridge):
+                    def receiver(path,*args,**kw):
+                        result=W(path,*args,**kw);receiver_paths.append((Path(path).resolve(),result));return result
+                    def bridge(path,*args,**kw):
+                        result=B(path,*args,**kw);bridge_paths.append((Path(path).resolve(),result));return result
+                    def peer(self,id,receiver,bridge):
+                        P(self,id,receiver,bridge);receiver_owners.append((id,receiver,bridge))
+                    with patch.object(managed,"GraphNativeCore",graph),patch.object(managed,"LoopedParityCore",receiver),patch.object(managed,"Stitch",bridge),patch.object(managed.ContextWspPeer,"__init__",peer):
                         app=run()
                     require(graph_paths==[(admission/r["root"]).resolve() for r in retained if r["kind"]=="graph"]
-                        and receiver_paths==[(admission/r["root"]).resolve() for r in retained if r["kind"]=="receiver"]
-                        and bridge_paths==[(admission/r["bridge_root"]).resolve() for r in retained if r["kind"]=="receiver"]
-                        and (admission/chosen["bridge_root"]).resolve() not in bridge_paths,"restore retained-only constructors")
+                        and retained_constructor_match(admission,retained,owner,receiver_paths,bridge_paths,receiver_owners),
+                        "restore retained-only constructors")
+                    require(all(app.pop.cores[k].receiver is w and app.pop.cores[k].bridge is b for k,w,b in receiver_owners),
+                        "restore constructed instance binding")
                     resource=app.resources()
                     require(type(app.pop.cores[owner]) is ArchivedContextWspPeer and resource["resident_bytes"]==cap
                         and resource["owners"][owner]==0 and app.checkpoint()==pin and dbpin(db)==before,"restore exact read-only restart")
