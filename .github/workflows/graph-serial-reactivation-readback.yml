@@ -1,0 +1,58 @@
+name: Cold serial reactivation utility readback
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/serial_reactivation_readback.py'
+      - 'tests/test_serial_reactivation_readback_v08.py'
+      - 'scripts/probe_graph_serial_reactivation_readback.py'
+      - '.github/workflows/graph-serial-reactivation-readback.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_serial_reactivation_readback_v08.py tests/test_serial_reactivation_evidence_v08.py tests/test_serial_selection_readback_v08.py
+      - name: Acquire exact measured upstream artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for item in "15935135664 81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc source" "15936896027 23ad23bd619c10aba4c68df439a2b91f8090ab0a05b9343119366fb990db313e selection" "15949060222 4d6194801c96f03df71f546cea097ba387c97633da39467eb5b16f15221708fe restored" "15949431618 5cbd7f89cacd207896daa4c49338a6c4db7765c57356e6c656e505884d2a24f9 reactivation"; do
+            read -r id hash name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$hash  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - run: python scripts/probe_graph_serial_reactivation_readback.py --source source --selection selection --restored restored --reactivation reactivation --expected-dataset 773075429b5036ad09c768fd6aa044d19b5dcf534fa3a29fccefe9427a178c2f --expected-records ff0931846eeabe696c86614cc173437504818070b7ae9598887a6dac6b713f0c --output reactivation-readback
+      - name: Require independent actual readback
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('reactivation-readback/report.json').read_text())
+          assert r['status']=='COMPLETED' and r['contract']=='serial-reactivation-readback-probe-v1'
+          assert r['sources']==4 and r['revalidated_episodes']==640 and r['new_native_episodes']==0
+          assert r['source_records_sha256']=='ff0931846eeabe696c86614cc173437504818070b7ae9598887a6dac6b713f0c'
+          assert r['dataset_sha256']=='5979d33a27b1113a6e18011a839f2dfb2012bb57d170e9d8f8bbb3a7b60b95b7'
+          assert r['readback_pass'] and len(r['gates'])==4 and all(len(g)==11 and all(g.values()) for g in r['gates'].values())
+          assert all(x['conditional_resilience_pass'] and not x['reactivation_authorized'] and x['total']['causal_recoveries']==16 for x in r['results'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: serial-reactivation-readback-evidence
+          path: reactivation-readback/
+          if-no-files-found: warn

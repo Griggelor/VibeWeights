@@ -5,3 +5,7 @@ No residency transition or new model training. Read the actual dev191 audit rece
 ## Actual acceptance probe prepared
 
 The probe requires the actual dev191 artifact plus exact independent dataset and record pins (to be fixed by the trusted workflow after completion). All four sources and 640 actual receipts, independent recomputation including negative outcomes, wrong source/checkpoint/cohort/oracle, archive and full audit receipt corruption, no native construction, source immutability and no authority. The workflow will pin the actual artifact ZIP and input hashes once available. No scientific result assumed.
+
+## Actual input pinned
+
+Dev191 actual run47558651977/job145794593622 PASS52/52, four snapshots each16 causal recoveries, no normal or stress regression, normal96 additional forwards/128 owner steps and197920 additional owned bytes. Artifact15949431618 ZIP5cbd7f89cacd207896daa4c49338a6c4db7765c57356e6c656e505884d2a24f9. Dataset773075429b5036ad09c768fd6aa044d19b5dcf534fa3a29fccefe9427a178c2f, recordsff0931846eeabe696c86614cc173437504818070b7ae9598887a6dac6b713f0c, ordered family/payload cohort5979d33a27b1113a6e18011a839f2dfb2012bb57d170e9d8f8bbb3a7b60b95b7. Dedicated workflow pins all four source ZIPs and independently validates640 actual receipts; readback evidence is not authority. Positive conditional resilience does not imply normal-case net improvement.
