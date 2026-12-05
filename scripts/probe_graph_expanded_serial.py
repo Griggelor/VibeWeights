@@ -80,7 +80,7 @@ def main():
             require(candidate.receiver is not app._pop.cores[template["id"]].receiver and
                 candidate.bridge is not app._pop.cores[template["id"]].bridge and
                 cap+_size(candidate)==projected,"expansion independent exact-cap staging")
-            audit=Cooperation(root/f"audit-{order}.sqlite");grown=None;expanded=None
+            audit=Cooperation(root/f"audit-{order}.sqlite");grown=None;expanded=None;admitted=False
             try:
                 future=SimpleNamespace(cores={**app._pop.cores,"b":candidate},credit_policy=FOUR_POLICY)
                 newcap=cap+_size(candidate);newbudget=caps(future,data["held"])
@@ -123,7 +123,7 @@ def main():
                     **{**opts2,"weight_budget_bytes":newcap-1}),"production weight cap")
                 require(_boundary(db.db,order,app._spec)==parent_source and heads()==old_heads and episodes()==old_episodes,
                     "serial admission cap rollback")
-                result=admit_serial_expansion(app,audit,candidate,proof["sha256"],**opts2);grown=result["population"]
+                result=admit_serial_expansion(app,audit,candidate,proof["sha256"],**opts2);grown=result["population"];admitted=True
                 chain=history(db.db,order)
                 require(len(chain)==2 and chain[0]==(app._spec,_hash(app._spec)) and chain[1][0]==grown.spec
                     and heads()==old_heads and episodes()==old_episodes and grown._head(order,"b","")[1:]==(0,""),
@@ -212,7 +212,7 @@ def main():
                 if expanded is not None:
                     if expanded._pop is not None:expanded.release()
                 elif grown is not None:_release(grown.cores.values())
-                else:_release([candidate]);app.release()
+                elif not admitted:_release([candidate]);app.release()
                 audit.close()
     finally:db.close()
     report={"status":"COMPLETED","contract":CONTRACT,"new_graphs":0,"cases":48,"assignments":2,
