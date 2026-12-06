@@ -247,8 +247,10 @@ class PersistentSerialApplication:
                 "persistent runtime independent actual preflight")
         self._bases = _base_rows(self._plan)
         self._boundary = self._read_boundary()
-        require(_restore_pin is _MARKER or self._boundary["new_episodes"]==0,
-                "persistent runtime existing episodes require checkpoint restore")
+        has_checkpoint = live.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(TABLE,)).fetchone()
+        existing = has_checkpoint and live.db.execute("SELECT 1 FROM serial_persistent_runtime_checkpoints_v1 WHERE session=? LIMIT 1",(session,)).fetchone()
+        require(_restore_pin is _MARKER or (self._boundary["new_episodes"]==0 and not existing),
+                "persistent runtime existing journal requires checkpoint restore")
 
     def _read_boundary(self):
         return _boundary(self.live.db, self.original.db, self.session, self._chain,
