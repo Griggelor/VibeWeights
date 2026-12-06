@@ -333,8 +333,11 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         activation_credit=independent_activation(activation_credit,independent,results)
     changes=[]
     if learn:
-        require(pop.credit_policy!=SIX_PERSISTENT_POLICY,"six persistent runtime frozen")
-        locked=frozenset()
+        if pop.credit_policy==SIX_PERSISTENT_POLICY:
+            from .serial_six_plasticity import locked_owners
+            persistent_locked=locked_owners(pop)
+        else:persistent_locked=frozenset()
+        locked=persistent_locked
         if pop.credit_policy==SIX_POLICY:
             from .serial_six_experiment import locked_owners
             locked=locked_owners(pop)
