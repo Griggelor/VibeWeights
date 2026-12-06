@@ -91,7 +91,7 @@ def _report(proof,expected):
             and proof["actual_population_episodes"]==208 and proof["actual_new_head_updates"]>0
             and proof["admission_authorized"] is False,"six admission actual positive assimilation required")
     require(all(proof["held"][k]["cases"]==proof["held"][k]["correct"]==n
-                for k,n in (("21",16),("22",16),("23",16),("24",48),("opaque",8))
+                for k,n in (("21",16),("22",16),("23",16),("24",48),("opaque",8)))
             and all(proof["held"]["24"][k]==48 for k in ("new_membership","new_natural","new_independent","new_causal"))
             and proof["held"]["24"]["old_membership"]==0 and proof["held"]["opaque"]["native_forwards"]==0
             and all(proof["held"][k]["new_membership"]==0 for k in ("21","22","23","opaque")),
