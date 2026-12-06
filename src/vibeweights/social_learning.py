@@ -535,6 +535,9 @@ class SocialPopulation:
                     spec_sha,eligible,members,initial,scores,events,shot_ids,exploration_members,
                     learn,serial_budget,residency,chain,selection_intervention,selection_exclusions,
                     shot_recall,empty_shots,empty_trigger,attempted,failure_record=failure_record)
+                if self.credit_policy==social_serial.PERSISTENT_POLICY and self._runtime.get("continuation") is not None:
+                    from .serial_persistent_continuation import before_commit
+                    before_commit(self,receipt)
                 self.db.commit()
                 return {**receipt,'historical':False}
             work_guard=None
