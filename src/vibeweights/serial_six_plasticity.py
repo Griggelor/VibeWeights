@@ -28,10 +28,10 @@ JOURNAL="serial_six_plasticity_checkpoints_v1"
 HEAD="serial_six_plasticity_head_v1"
 STEPS="serial_six_plasticity_steps_v1"
 SCHEMA={
-EVENT:"CREATE TABLE "+event_table+"(session TEXT PRIMARY KEY,record TEXT NOT NULL,sha TEXT NOT NULL)",
-JOURNAL:"CREATE TABLE "+journal_table+"(session TEXT NOT NULL,sequence INTEGER NOT NULL,record TEXT NOT NULL,sha TEXT NOT NULL,PRIMARY KEY(session,sequence))",
-HEAD:"CREATE TABLE "+head_table+"(session TEXT PRIMARY KEY,sequence INTEGER NOT NULL,sha TEXT NOT NULL)",
-STEPS:"CREATE TABLE "+steps_table+"(session TEXT NOT NULL,owner TEXT NOT NULL,peer TEXT NOT NULL,revision INTEGER NOT NULL,episode TEXT NOT NULL,record TEXT NOT NULL,sha TEXT NOT NULL,PRIMARY KEY(session,owner,peer,revision))"}
+EVENT:"CREATE TABLE "+EVENT+"(session TEXT PRIMARY KEY,record TEXT NOT NULL,sha TEXT NOT NULL)",
+JOURNAL:"CREATE TABLE "+JOURNAL+"(session TEXT NOT NULL,sequence INTEGER NOT NULL,record TEXT NOT NULL,sha TEXT NOT NULL,PRIMARY KEY(session,sequence))",
+HEAD:"CREATE TABLE "+HEAD+"(session TEXT PRIMARY KEY,sequence INTEGER NOT NULL,sha TEXT NOT NULL)",
+STEPS:"CREATE TABLE "+STEPS+"(session TEXT NOT NULL,owner TEXT NOT NULL,peer TEXT NOT NULL,revision INTEGER NOT NULL,episode TEXT NOT NULL,record TEXT NOT NULL,sha TEXT NOT NULL,PRIMARY KEY(session,owner,peer,revision))"}
 MUTABLE=("learned","learned-second")
 MAX_SEGMENT=208
 MAX_STEPS=104*12

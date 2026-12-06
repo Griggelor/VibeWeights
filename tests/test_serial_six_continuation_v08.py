@@ -45,3 +45,13 @@ def test_second_segment_step_uses_evolved_not_admission_basis():
     assert final[1]==78 and r["previous_sha256"]==r["base_sha256"]==u["sha256"]
     assert r["base_origin"]==STEP and r["base_weights_sha256"]==_hash(list(evolved[0]))
     assert final[0][0]>evolved[0][0]>original[0][0] and final[2]==u2["sha256"]
+
+def test_original_schema_constants_are_exact_and_executable():
+    from vibeweights.serial_six_plasticity import EVENT,JOURNAL,HEAD,STEPS
+    assert tuple(SCHEMA)==(EVENT,JOURNAL,HEAD,STEPS)
+    db=sqlite3.connect(":memory:")
+    for name,sql in SCHEMA.items():
+        assert sql.startswith("CREATE TABLE "+name+"(")
+        db.execute(sql)
+        assert db.execute("SELECT sql FROM sqlite_master WHERE name=?",(name,)).fetchone()==(sql,)
+    db.close()
