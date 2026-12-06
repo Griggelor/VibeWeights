@@ -1,0 +1,67 @@
+{
+  "dev210": {
+    "head": "f04ae52a9a56af1a7ca76d1a40002c4f1ca14a7a",
+    "run_id": 47685267124,
+    "job_id": 146200230262,
+    "artifact_id": 16002419996,
+    "artifact_sha256": "51da98394de8c85af63a76251b3cc16f3b02e09cce38dd8c88073e80ab1949db",
+    "summary": {
+      "contract": "persistent-fresh-plasticity-probe-v1",
+      "status": "COMPLETED",
+      "sources": 4,
+      "lineages": 2,
+      "arms": 16,
+      "excluded_structures": 8298,
+      "new_structures": 96,
+      "new_native_episodes": 1792,
+      "actual_head_updates": 128,
+      "cohort_sha256": "1ceefa9a1cba9eba1f7ae7d98415b2cb3699e604a3df743f32dc02307f913b6d",
+      "measurement_pass": true,
+      "retention_pass": true,
+      "superiority_claimed": false,
+      "new_skill_claimed": false
+    }
+  },
+  "dev211": {
+    "head": "6476dcd7ee8defba1b089c9bcaec0756142edbbe",
+    "run_id": 47685753839,
+    "job_id": 146196772441,
+    "artifact_id": 16002574125,
+    "artifact_sha256": "c39356bcc23a43f847738c20e06969a3b6bb30b2680f6988badfa974c6823d48",
+    "summary": {
+      "contract": "persistent-ingress-preflight-v1",
+      "status": "COMPLETED",
+      "source": "paired-redundant-archive-a",
+      "arm": "clone-trained",
+      "ingress_pass": true,
+      "gates": {
+        "actual_learned_checkpoint": true,
+        "exact_8394_excluded": true,
+        "novel_16": true,
+        "unknown_refused": true,
+        "duplicate_not_inflated": true,
+        "opaque_not_eligible": true,
+        "known_not_novel": true,
+        "neutral_new_slot": true,
+        "old_slots_exact": true,
+        "capacity_refused": true,
+        "wrong_checkpoint_refused": true,
+        "wrong_input_refused": true,
+        "actual_encoder_unchanged": true,
+        "exact_current_heads": true,
+        "zero_native": true,
+        "all_stores_unchanged": true,
+        "no_authority": true
+      },
+      "plan_sha256": "3d3bf04ce00ade2e053359e0b13c7b07db0705cb6eb4bf161d5e86003dbb704d",
+      "fixture_sha256": "672355e96be21df8d9fdc56a5d77c45729672601108553ae2d514892f36975a6",
+      "excluded_sha256": "dca669442a0e1a6cf46d84ab41d37e15ba7206edc2c95a7bdcafa62e97d5b599",
+      "excluded_structures": 8394,
+      "new_structures": 16,
+      "native_episodes": 0,
+      "native_allocations": 0,
+      "learning_authorized": false
+    }
+  },
+  "extraction": "actual decoded aggregate job logs; complete per-arm records and plans in pinned artifacts"
+}
