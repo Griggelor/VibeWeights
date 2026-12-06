@@ -1,0 +1,121 @@
+name: Actual persistent continuation and atomic recovery
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/serial_persistent_continuation.py'
+      - 'src/vibeweights/social_learning.py'
+      - 'src/vibeweights/serial_persistent_revision.py'
+      - 'scripts/probe_graph_serial_persistent_continuation.py'
+      - 'tests/test_serial_persistent_continuation_v08.py'
+      - '.github/workflows/graph-serial-persistent-continuation.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: paired-redundant-archive-a
+            arm: clone-trained
+            artifact: '15991608464'
+            digest: 228ec50affd6d13a2895daa8ed9d7c94f87fe6713565dfe3ef07cb03b464302b
+          - key: paired-redundant-archive-a
+            arm: mutation-trained
+            artifact: '15991887634'
+            digest: ee96527c1dcffd9df7bf342f790534acc4d77940e289ed155b5ba02fbf3b79d3
+          - key: paired-redundant-archive-b
+            arm: clone-trained
+            artifact: '15991882695'
+            digest: af2a6a86579ffc2474b19423db1d537e48aa82416b6d1ff09e8ac6b43d7b0fa8
+          - key: paired-redundant-archive-b
+            arm: mutation-trained
+            artifact: '15991907617'
+            digest: cf7286cf86a41a069be914a9b75c705b91b94b7e0bb94564cf70b1fafe9bb74f
+          - key: swapped-redundant-archive-a
+            arm: clone-trained
+            artifact: '15991099816'
+            digest: 0de66c10ef71f03fae712c276ae227fb54ab1a0488195111f628a59bbb3001ee
+          - key: swapped-redundant-archive-a
+            arm: mutation-trained
+            artifact: '15991647359'
+            digest: 0973cd59f3b4308548c9ac11599351e4b406909b2cbf49f3764509043d3d1363
+          - key: swapped-redundant-archive-b
+            arm: clone-trained
+            artifact: '15991398145'
+            digest: a5118fdc396eb52683f019a7009dfeb441e36a2914f0201f36a9a6eec3d2bc06
+          - key: swapped-redundant-archive-b
+            arm: mutation-trained
+            artifact: '15991907355'
+            digest: 6a2a89275afaa21d5992d29dab766e5f77ff7c45f48a7336f6ffbbd8bba9cd66
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_serial_persistent_continuation_v08.py tests/test_serial_persistent_runtime_v08.py tests/test_serial_persistent_revision_v08.py
+      - name: Acquire exact measured upstream artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for item in "15935135664 81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc source" "15956133735 b735b5804c50d2c515a751f7438d5cacabf3d53433feb5a2f5fc3d61e3d1ffad opportunities" "15957366942 9ec5815c3807d93adabb59848ca3ea5b27c74a1e6b8d25607a99a4e760828fd9 request_evidence" "15957395703 ab0530c8a96a75f610ccfe9f43ab0ef586451fffd798017be3a75dc875189fd1 models" "15978238248 a90c72f562187acbd86e4827b37b6af2dff76531d064830a633b9c07d0bc0346 cohorts" "15979128356 cf1cfdf2538bbe3a6ffbfadb662a8e633a1154ba81f10bf2bae6765bc38ea17e migrated" "15978669241 6c6028f5f2b7ebf6734e2e806742cc10e4159f5d358a6b0dea75f601fe1c4d18 comparison" "15983576078 5e58de00ad8817dd58d5008b75c8d7fc395694d95f70e62b20be577d23b608a6 revision" "15991996141 0ec97ebbacfd338cdf9b46d635d7c4562111cf1c027d15fdb6fb3a6b272fc42f fresh" "15991772674 6773ad0c1bc4f74b3486b28d89f0885a88b2a368f98986444b38a002df9a0c1e retention" "${{ matrix.artifact }} ${{ matrix.digest }} measured"; do
+            read -r id sha name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$sha  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - run: python scripts/probe_graph_serial_persistent_continuation.py --source source --opportunities opportunities --request_evidence request_evidence --models models --cohorts cohorts --migrated migrated --comparison comparison --revision revision --fresh fresh --retention retention --measured measured --key ${{ matrix.key }} --arm ${{ matrix.arm }} --output continuation
+      - name: Require actual atomic continuation evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('continuation/report.json').read_text())
+          assert r['status']=='COMPLETED' and r['continuation_pass'] and not r['learning_authorized']
+          assert r['committed_native_episodes']==2 and r['aborted_native_attempts']==1 and r['prior_episodes']==112
+          assert len(r['gates'])==19 and all(v is True for v in r['gates'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continuation-${{ matrix.key }}-${{ matrix.arm }}
+          path: continuation/
+          if-no-files-found: warn
+  compare:
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: continuation-*
+          path: results
+      - run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          reports=[json.loads(p.read_text()) for p in Path('results').glob('*/report.json')]
+          assert len(reports)==8 and len({(r['source'],r['arm']) for r in reports})==8
+          assert all(r['continuation_pass'] and len(r['gates'])==19 and all(r['gates'].values()) for r in reports)
+          result={'contract':'persistent-continuation-probe-v1','status':'COMPLETED','continuation_pass':True,'arms':8,
+                  'gates_passed':152,'committed_native_episodes':16,'aborted_native_attempts':8,
+                  'prior_replayed':896,'learning_authorized':False,'results':reports}
+          Path('report.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps({k:v for k,v in result.items() if k!='results'},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: persistent-continuation-evidence
+          path: report.json
