@@ -1,0 +1,325 @@
+name: Actual persistent fresh plasticity matched control
+on:
+  pull_request:
+    paths:
+      - 'evidence/dev210-measurement-inputs.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      learning_artifact: ${{ steps.pins.outputs.learning_artifact }}
+      learning_digest: ${{ steps.pins.outputs.learning_digest }}
+      fresh_artifact: ${{ steps.pins.outputs.fresh_artifact }}
+      fresh_digest: ${{ steps.pins.outputs.fresh_digest }}
+      cohort_sha256: ${{ steps.pins.outputs.cohort_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - name: Validate explicit evidence manifest and exact upstream run provenance
+        id: pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,re,urllib.request
+          from pathlib import Path
+          m=json.loads(Path('evidence/dev210-measurement-inputs.json').read_text())
+          assert set(m)=={'contract','learning','fresh','cohort_sha256'}
+          assert m['contract']=='dev210-actual-measurement-inputs-v1'
+          assert re.fullmatch('[0-9a-f]{64}',m['cohort_sha256'])
+          api='https://api.github.com/repos/Griggelor/VibeWeights/actions/'
+          def get(path):
+              req=urllib.request.Request(api+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=60) as response:return json.load(response)
+          expected={'learning':(47677869180,'d0e15b0901839bef9043f3ebc22c2c88f57ce823','persistent-online-learning-evidence'),
+                    'fresh':(47678297679,'740e2f68560b06c15f6be70d694b833cab4fb54b','persistent-fresh-plasticity-cohort')}
+          outputs={'cohort_sha256':m['cohort_sha256']}
+          for k,(run_id,head,name) in expected.items():
+              p=m[k]
+              assert set(p)=={'run_id','head_sha','artifact_id','artifact_sha256'}
+              assert p['run_id']==run_id and p['head_sha']==head and type(p['artifact_id']) is int and p['artifact_id']>0
+              assert re.fullmatch('[0-9a-f]{64}',p['artifact_sha256'])
+              r=get('runs/'+str(run_id));a=get('artifacts/'+str(p['artifact_id']))
+              assert r['id']==run_id and r['head_sha']==head and r['status']=='completed' and r['conclusion']=='success'
+              assert a['id']==p['artifact_id'] and a['name']==name and a['expired'] is False
+              assert a['workflow_run']['id']==run_id and a['workflow_run']['head_sha']==head
+              assert a['digest']=='sha256:'+p['artifact_sha256']
+              outputs[k+'_artifact']=str(p['artifact_id']);outputs[k+'_digest']=p['artifact_sha256']
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              for k,v in outputs.items():f.write(k+'='+v+'\n')
+          PY
+      - name: Independently read actual aggregate and cohort before measurement
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEARNING_ARTIFACT: ${{ steps.pins.outputs.learning_artifact }}
+          LEARNING_DIGEST: ${{ steps.pins.outputs.learning_digest }}
+          FRESH_ARTIFACT: ${{ steps.pins.outputs.fresh_artifact }}
+          FRESH_DIGEST: ${{ steps.pins.outputs.fresh_digest }}
+          COHORT_PIN: ${{ steps.pins.outputs.cohort_sha256 }}
+        run: |
+          set -euo pipefail
+          for item in "15991996141 0ec97ebbacfd338cdf9b46d635d7c4562111cf1c027d15fdb6fb3a6b272fc42f prior" "$LEARNING_ARTIFACT $LEARNING_DIGEST learning_summary" "$FRESH_ARTIFACT $FRESH_DIGEST fresh"; do
+            read -r id sha name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$sha  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+          PYTHONPATH=scripts python - <<'PY'
+          import json,os
+          from pathlib import Path
+          from probe_graph_serial_persistent_plasticity import read_plan,schedule_rows
+          from vibeweights.serial_persistent_learning import schedule_for,_schedule
+          d,p=read_plan(Path('fresh'),Path('prior'))
+          assert p['data_sha256']==os.environ['COHORT_PIN'] and p['excluded_count']==8298 and p['new_structures']==96
+          a=schedule_rows(d,'plastic');b=schedule_rows(d,'frozen')
+          assert len(a)==len(b)==112 and _schedule(schedule_for(a))==56 and _schedule(schedule_for(b))==0
+          assert [{**r,'learn':False} for r in a]==b
+          r=json.loads(Path('learning_summary/report.json').read_text())
+          assert r['contract']=='persistent-online-learning-probe-v1' and r['status']=='COMPLETED'
+          assert r['learning_pass'] and r['arms']==8 and r['gates_passed']==184 and r['committed_native_episodes']==48
+          assert r['learning_episodes']==16 and r['aborted_native_attempts']==8 and r['actual_head_updates']>0
+          assert len(r['results'])==8 and len({(x['source'],x['arm']) for x in r['results']})==8
+          assert all(x['learning_pass'] and len(x['gates'])==23 and all(x['gates'].values()) and x['head_updates']>0 for x in r['results'])
+          PY
+      - run: |
+          python -m py_compile scripts/probe_graph_serial_persistent_plasticity_measure.py
+          python -m pytest -q tests/test_serial_persistent_plasticity_v08.py tests/test_serial_persistent_learning_v08.py
+  measure:
+    needs: inputs
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - key: paired-redundant-archive-a
+            arm: clone-trained
+            mode: plastic
+            artifact: '15993685961'
+            digest: 72b5c98bb9c62032a867de8752f73e5319a11cf53d39cdadfe5958ff5e3600c1
+            continuation_pin: 6ce1a625c68be6a442bfe6e15eace9e7360c35696efe72f60e4afeae45474abd
+            checkpoint_pin: 257c942024e404ec9e6e482edf60e3d20840ad29346b4cf97abb5ff80569ec3e
+          - key: paired-redundant-archive-a
+            arm: clone-trained
+            mode: frozen
+            artifact: '15993685961'
+            digest: 72b5c98bb9c62032a867de8752f73e5319a11cf53d39cdadfe5958ff5e3600c1
+            continuation_pin: 6ce1a625c68be6a442bfe6e15eace9e7360c35696efe72f60e4afeae45474abd
+            checkpoint_pin: 257c942024e404ec9e6e482edf60e3d20840ad29346b4cf97abb5ff80569ec3e
+          - key: paired-redundant-archive-a
+            arm: mutation-trained
+            mode: plastic
+            artifact: '15993272048'
+            digest: 587711ecf102864c1026226341268a76e7ae9c9e64474e0f61464fce98a5072d
+            continuation_pin: c63fadcc09855e03ff2c7d5df4e71442628a41424762b6731b36a8ad6456de89
+            checkpoint_pin: 0d4cd7afbfc5466d2022b8702ca04af8e6001cb6c37ce80115067ccac36c189d
+          - key: paired-redundant-archive-a
+            arm: mutation-trained
+            mode: frozen
+            artifact: '15993272048'
+            digest: 587711ecf102864c1026226341268a76e7ae9c9e64474e0f61464fce98a5072d
+            continuation_pin: c63fadcc09855e03ff2c7d5df4e71442628a41424762b6731b36a8ad6456de89
+            checkpoint_pin: 0d4cd7afbfc5466d2022b8702ca04af8e6001cb6c37ce80115067ccac36c189d
+          - key: paired-redundant-archive-b
+            arm: clone-trained
+            mode: plastic
+            artifact: '15992844252'
+            digest: 29a6674f451e5caf1e5a15aede3989ff2e529ac3e6306e2fe45490cfbbfbe33b
+            continuation_pin: ca71dfbdf935665199f758ab6ce9a52fc30429c558caedf1cd531624bc1834e1
+            checkpoint_pin: 471122090bce27c2a636c0236c6e14e9aca7840f9ae19ce5945b1fa3d6ec7ab2
+          - key: paired-redundant-archive-b
+            arm: clone-trained
+            mode: frozen
+            artifact: '15992844252'
+            digest: 29a6674f451e5caf1e5a15aede3989ff2e529ac3e6306e2fe45490cfbbfbe33b
+            continuation_pin: ca71dfbdf935665199f758ab6ce9a52fc30429c558caedf1cd531624bc1834e1
+            checkpoint_pin: 471122090bce27c2a636c0236c6e14e9aca7840f9ae19ce5945b1fa3d6ec7ab2
+          - key: paired-redundant-archive-b
+            arm: mutation-trained
+            mode: plastic
+            artifact: '15993257644'
+            digest: 341d2b6f67cf03893fcc526a1324125714a5e4b3d9ea26ae2b3eaefccb78c015
+            continuation_pin: 4793d90bc5091599ddaf5b45feacd0d4533dfbe3c36e6ca3c6a560a09fe00a26
+            checkpoint_pin: 1489bc0f41af14c0c427e631b5b5720a6ecb19aeb99de40dd8139e7d83afaadb
+          - key: paired-redundant-archive-b
+            arm: mutation-trained
+            mode: frozen
+            artifact: '15993257644'
+            digest: 341d2b6f67cf03893fcc526a1324125714a5e4b3d9ea26ae2b3eaefccb78c015
+            continuation_pin: 4793d90bc5091599ddaf5b45feacd0d4533dfbe3c36e6ca3c6a560a09fe00a26
+            checkpoint_pin: 1489bc0f41af14c0c427e631b5b5720a6ecb19aeb99de40dd8139e7d83afaadb
+          - key: swapped-redundant-archive-a
+            arm: clone-trained
+            mode: plastic
+            artifact: '15993228577'
+            digest: 161a7b678b5bb46cacdeea8f0201946a416ed61345f2b64c39fec780e91144b1
+            continuation_pin: 1d775d5520eb266c08f68db2de5c3669b07638e3af58acd4e5fc1068543ec939
+            checkpoint_pin: 735e7d0b7c812ab7a06fea14e29671a8196b5bd6f25e88e1f125a92637341c94
+          - key: swapped-redundant-archive-a
+            arm: clone-trained
+            mode: frozen
+            artifact: '15993228577'
+            digest: 161a7b678b5bb46cacdeea8f0201946a416ed61345f2b64c39fec780e91144b1
+            continuation_pin: 1d775d5520eb266c08f68db2de5c3669b07638e3af58acd4e5fc1068543ec939
+            checkpoint_pin: 735e7d0b7c812ab7a06fea14e29671a8196b5bd6f25e88e1f125a92637341c94
+          - key: swapped-redundant-archive-a
+            arm: mutation-trained
+            mode: plastic
+            artifact: '15992853174'
+            digest: ae323060d6aed36082a021f2e940da8477f644beb3821448ae6dd9f2d389c2a5
+            continuation_pin: 44941a8ad5f6b6034e0fe92cf8b95236ce361d369c8fad40155c46a715b83b25
+            checkpoint_pin: 2c97c7318844e2b70555af39ffcafb80ad969859dbc381fa8958ca75da76dc4f
+          - key: swapped-redundant-archive-a
+            arm: mutation-trained
+            mode: frozen
+            artifact: '15992853174'
+            digest: ae323060d6aed36082a021f2e940da8477f644beb3821448ae6dd9f2d389c2a5
+            continuation_pin: 44941a8ad5f6b6034e0fe92cf8b95236ce361d369c8fad40155c46a715b83b25
+            checkpoint_pin: 2c97c7318844e2b70555af39ffcafb80ad969859dbc381fa8958ca75da76dc4f
+          - key: swapped-redundant-archive-b
+            arm: clone-trained
+            mode: plastic
+            artifact: '15993052247'
+            digest: bc3427d1393ed750c6c8c9b457515eff0095887e9d72e4294574301e0342bed3
+            continuation_pin: ebf0c7975f5cc28a51d283ac69c923c3d7b67a7d84896cd564e3adcd666c6a0e
+            checkpoint_pin: 8d6cff38fae89b59095a654853c25a6ef35125d891b1af383ac903ec264aac6f
+          - key: swapped-redundant-archive-b
+            arm: clone-trained
+            mode: frozen
+            artifact: '15993052247'
+            digest: bc3427d1393ed750c6c8c9b457515eff0095887e9d72e4294574301e0342bed3
+            continuation_pin: ebf0c7975f5cc28a51d283ac69c923c3d7b67a7d84896cd564e3adcd666c6a0e
+            checkpoint_pin: 8d6cff38fae89b59095a654853c25a6ef35125d891b1af383ac903ec264aac6f
+          - key: swapped-redundant-archive-b
+            arm: mutation-trained
+            mode: plastic
+            artifact: '15992802516'
+            digest: 92b29d0b6c94590cdcd1d68e84827b1e4d8365f1ccf596e1eeef7323c1b06a68
+            continuation_pin: 5f75ca7f35542a26353da8d3d244f3489cfa2f2009e364dd4e6630cbf0b23ae3
+            checkpoint_pin: f982be89c87a575796e15792357abb6641a4db84bc2c1ac71f1539c9ea631f99
+          - key: swapped-redundant-archive-b
+            arm: mutation-trained
+            mode: frozen
+            artifact: '15992802516'
+            digest: 92b29d0b6c94590cdcd1d68e84827b1e4d8365f1ccf596e1eeef7323c1b06a68
+            continuation_pin: 5f75ca7f35542a26353da8d3d244f3489cfa2f2009e364dd4e6630cbf0b23ae3
+            checkpoint_pin: f982be89c87a575796e15792357abb6641a4db84bc2c1ac71f1539c9ea631f99
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - name: Acquire exact measured upstream artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEARNING_ARTIFACT: ${{ needs.inputs.outputs.learning_artifact }}
+          LEARNING_DIGEST: ${{ needs.inputs.outputs.learning_digest }}
+          FRESH_ARTIFACT: ${{ needs.inputs.outputs.fresh_artifact }}
+          FRESH_DIGEST: ${{ needs.inputs.outputs.fresh_digest }}
+          COHORT_PIN: ${{ needs.inputs.outputs.cohort_sha256 }}
+        run: |
+          set -euo pipefail
+          for item in "15935135664 81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc source" "15956133735 b735b5804c50d2c515a751f7438d5cacabf3d53433feb5a2f5fc3d61e3d1ffad opportunities" "15957366942 9ec5815c3807d93adabb59848ca3ea5b27c74a1e6b8d25607a99a4e760828fd9 request_evidence" "15957395703 ab0530c8a96a75f610ccfe9f43ab0ef586451fffd798017be3a75dc875189fd1 models" "15978238248 a90c72f562187acbd86e4827b37b6af2dff76531d064830a633b9c07d0bc0346 cohorts" "15979128356 cf1cfdf2538bbe3a6ffbfadb662a8e633a1154ba81f10bf2bae6765bc38ea17e migrated" "15978669241 6c6028f5f2b7ebf6734e2e806742cc10e4159f5d358a6b0dea75f601fe1c4d18 comparison" "15983576078 5e58de00ad8817dd58d5008b75c8d7fc395694d95f70e62b20be577d23b608a6 revision" "15991996141 0ec97ebbacfd338cdf9b46d635d7c4562111cf1c027d15fdb6fb3a6b272fc42f prior" "15991772674 6773ad0c1bc4f74b3486b28d89f0885a88b2a368f98986444b38a002df9a0c1e retention" "15993789604 69d099bec0da7701cc94a94a02baef717f686c2c09e6f0aeecb1d0be41293a83 continuation_summary" "${{ matrix.artifact }} ${{ matrix.digest }} continuation" "$LEARNING_ARTIFACT $LEARNING_DIGEST learning_summary" "$FRESH_ARTIFACT $FRESH_DIGEST fresh"; do
+            read -r id sha name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$sha  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - name: Actual matched native measurement
+        env:
+          COHORT_PIN: ${{ needs.inputs.outputs.cohort_sha256 }}
+        run: |
+          test ! -e request_teacher && test ! -e previous_teacher && test ! -e request_held
+          python scripts/probe_graph_serial_persistent_plasticity_measure.py measure --source source --opportunities opportunities --request_evidence request_evidence --models models --cohorts cohorts --migrated migrated --comparison comparison --revision revision --prior prior --fresh fresh --retention retention --continuation continuation --continuation_summary continuation_summary --learning_summary learning_summary --key ${{ matrix.key }} --arm ${{ matrix.arm }} --mode ${{ matrix.mode }} --continuation-pin ${{ matrix.continuation_pin }} --checkpoint-pin ${{ matrix.checkpoint_pin }} --expected-cohort-sha256 "$COHORT_PIN" --output measured
+      - name: Require actual technical completion, preserve scientific negatives
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('measured/report.json').read_text())
+          assert r['contract']=='persistent-fresh-plasticity-arm-v1' and r['status']=='COMPLETED'
+          assert r['measurement_pass'] and all(r['technical'].values()) and r['boundary']['new_episodes']==112
+          assert r['retention_pass']==all(r['scientific'].values()) and not r['material_training_authorized']
+          assert r['learning']['authorize_learning']==(r['mode']=='plastic')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plasticity-${{ matrix.key }}-${{ matrix.arm }}-${{ matrix.mode }}
+          path: measured/
+          if-no-files-found: warn
+  compare:
+    needs: [inputs, measure]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - name: Acquire exact reference cohorts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEARNING_ARTIFACT: ${{ needs.inputs.outputs.learning_artifact }}
+          LEARNING_DIGEST: ${{ needs.inputs.outputs.learning_digest }}
+          FRESH_ARTIFACT: ${{ needs.inputs.outputs.fresh_artifact }}
+          FRESH_DIGEST: ${{ needs.inputs.outputs.fresh_digest }}
+          COHORT_PIN: ${{ needs.inputs.outputs.cohort_sha256 }}
+        run: |
+          set -euo pipefail
+          for item in "15991996141 0ec97ebbacfd338cdf9b46d635d7c4562111cf1c027d15fdb6fb3a6b272fc42f prior" "$FRESH_ARTIFACT $FRESH_DIGEST fresh"; do
+            read -r id sha name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$sha  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: plasticity-*
+          path: measurements
+      - name: Independent paired comparison
+        env:
+          COHORT_PIN: ${{ needs.inputs.outputs.cohort_sha256 }}
+        run: |
+          python scripts/probe_graph_serial_persistent_plasticity_measure.py compare --prior prior --fresh fresh --measurements measurements --expected-cohort-sha256 "$COHORT_PIN" --output comparison
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('comparison/report.json').read_text())
+          assert r['contract']=='persistent-fresh-plasticity-probe-v1' and r['status']=='COMPLETED'
+          assert r['measurement_pass'] and r['new_native_episodes']==1792 and r['arms']==16
+          assert r['excluded_structures']==8298 and r['new_structures']==96
+          assert not r['superiority_claimed'] and not r['new_skill_claimed']
+          assert r['retention_pass']==all(x['retention_pass'] for arms in r['results'].values() for x in arms.values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: persistent-fresh-plasticity-evidence
+          path: comparison/
+          if-no-files-found: warn
