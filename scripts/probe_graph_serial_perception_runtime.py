@@ -104,8 +104,7 @@ def transport(rows,seed):
     return data
 
 
-def prepare(a):
-    root=a.output.resolve();root.mkdir(parents=True,exist_ok=False)
+def historical_exclusion(a):
     prior_data,prior=previous_fixtures(return_seen=True)
     require(_hash(prior_data)==PRIOR and len(prior)==6954,"acquisition historical exclusion")
     seen=set(prior);learning=a.source/"serial-new-owner";material=(a.source/"serial-admission").resolve()
@@ -165,6 +164,12 @@ def prepare(a):
         require(sig==row["structure"] and sig not in seen,"perception runtime prior overlap")
         seen.add(sig)
     require(len(seen)==8010,"perception runtime exact prior count")
+    return seen,evaluation
+
+
+def prepare(a):
+    root=a.output.resolve();root.mkdir(parents=True,exist_ok=False)
+    seen,evaluation=historical_exclusion(a)
     rows=draw_rows(seen,PRACTICE,seed=203101,max_payload=126);audit_rows(rows,seen,PRACTICE)
     practiced={r["structure"] for r in rows};held_rows=draw_rows(seen|practiced,FINAL,seed=203102,max_payload=126)
     audit_rows(held_rows,seen|practiced,FINAL)
