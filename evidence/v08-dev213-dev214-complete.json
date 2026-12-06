@@ -1312,5 +1312,89 @@
       "scope": "single canonical source, independent native child material, no population admission"
     }
   },
-  "extraction": "actual decoded job logs"
+  "extraction": "actual decoded job logs",
+  "dev215": {
+    "head": "26753cbedcf215e4bef1c88b4d0e3f27802d0ead",
+    "run_id": 47698125677,
+    "job_id": 146235706767,
+    "artifact_id": 16007229902,
+    "artifact_sha256": "83e857455e7f723f25d8d606e6821eeb3f0506670e314b24d99b9543f457c0df",
+    "report": {
+      "contract": "six-owner-qualified-staging-probe-v1",
+      "status": "COMPLETED",
+      "staging_pass": true,
+      "gates": {
+        "actual_positive_qualification": true,
+        "wrong_pin_refused": true,
+        "negative_refused": true,
+        "actual_six_materials": true,
+        "exact_25_old_heads": true,
+        "exact_11_neutral_heads": true,
+        "complete_64_subsets": true,
+        "weight_cap_refused": true,
+        "episode_cap_refused": true,
+        "actual_peer_48_correct": true,
+        "new_peer_old_abstains": true,
+        "actual_1116_history": true,
+        "all_stores_unchanged": true,
+        "no_population_authority": true,
+        "cold_release": true
+      },
+      "plan": {
+        "contract": "serial-six-owner-qualified-staging-v1",
+        "session": "paired-redundant",
+        "prior_population_sha256": "ff81e8864e6ad8f208ad0ce9ef477e76c462c7163997bfb67c703eb214fcd62a",
+        "perception_revision_sha256": "44f1fd103227c0c473afc28e7bd3066df2baf137f354aed387bdf7976fbbfa1c",
+        "prior_checkpoint_sha256": "a9b7bc317573678116a32ff18b26bedd82b05294051442214b57ccc7edd87c33",
+        "qualification_sha256": "27d25bced959a1304ea651762d7ddbc2bc9e24d9fdfdc9c577d072b637a1b85f",
+        "candidate_sha256": "122e02a9a1fb4e1a09dd65ddb77ef06f571a33addc292fafd29563b61420e8b8",
+        "owners": {
+          "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+          "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+          "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+          "learned": "62feded77b2306832a7830c8f4aac0f284053af0eb55330a0d7a6806e17fee8d",
+          "learned-second": "14194fcfb278d4907ad4ff44a23230882331e25084e6c0568a5d13e083f8fd52",
+          "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+        },
+        "old_heads_sha256": "4df7bc8d2d9f09b434321ff4cf7abc24a340ec5336568ade188fc145cfd4cea5",
+        "projected_heads_sha256": "e761816250a4e43dcc3680fc218a70712478cc60a1d96d5661d732cd8f74c770",
+        "old_heads": 25,
+        "new_neutral_heads": 11,
+        "projected_heads": 36,
+        "projected_owned_bytes": 891496,
+        "weight_budget_bytes": 1048576,
+        "full_subset_max": {
+          "subsets": 64,
+          "owner_steps": 192,
+          "native_forwards": 224,
+          "buffer_bytes": 1463168,
+          "activation_bytes": 1408,
+          "events": 256,
+          "oracle_calls": 64
+        },
+        "episode_budget": {
+          "subsets": 64,
+          "owner_steps": 192,
+          "native_forwards": 224,
+          "buffer_bytes": 33554432,
+          "activation_bytes": 8192,
+          "events": 512,
+          "oracle_calls": 64
+        },
+        "payloads_sha256": "4c940fa027b5288c50b1050353bf2b3530e05443bbb3ab12235456fd36d2407b",
+        "native_episodes": 0,
+        "runtime_changed": false,
+        "admission_authorized": false,
+        "learning_authorized": false
+      },
+      "plan_sha256": "8c2dd023943b0486644b2c26c0dbbd8a86a3b6067de038f2d7fb239b555edcee",
+      "qualification_sha256": "27d25bced959a1304ea651762d7ddbc2bc9e24d9fdfdc9c577d072b637a1b85f",
+      "seal_sha256": "45bcb02beb8727ab056e97727cac38de0179729dd7a3b3ac54e88d99add87f9d",
+      "candidate_sha256": "122e02a9a1fb4e1a09dd65ddb77ef06f571a33addc292fafd29563b61420e8b8",
+      "native_peer_diagnostics": 48,
+      "native_population_episodes": 0,
+      "diagnostic_sha256": "669f5c5ae26d68c7a4bb69b3ce2623f4aa0d0ad48c99b6644179d07e01c07b27",
+      "admission_authorized": false
+    }
+  }
 }
