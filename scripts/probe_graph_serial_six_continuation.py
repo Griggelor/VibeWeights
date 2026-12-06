@@ -58,7 +58,7 @@ def bind_episode_verifier(mapping, oracle, message):
         return oracle(row)
     return score
 
-def main():
+def main(*,readback=None):
     p=argparse.ArgumentParser(description=__doc__)
     for n in ("source","opportunities","request_evidence","models","cohorts","migrated","comparison","revision",
               "prior","fresh","retention","continuation","continuation_summary","learning_summary","learned","plasticity","ingress",
@@ -66,6 +66,10 @@ def main():
     for n in ("key","arm","continuation-pin","checkpoint-pin","expected-cohort-sha256"):p.add_argument("--"+n,required=True)
     p.add_argument('--expected-paired-sha256',required=True)
     p.add_argument('--fresh-pin',required=True)
+    if readback is not None:
+        p.add_argument('--actual-continuation',type=Path,required=True)
+        p.add_argument('--actual-report-pin',required=True)
+        p.add_argument('--shortest-cohort',type=Path,required=True)
     a=p.parse_args();a.mode='plastic';torch.set_num_threads(2)
     require((a.key,a.arm)==("paired-redundant-archive-a","clone-trained"),"six runtime canonical actual source")
     key,arm=a.key,a.arm;session=key.rsplit("-archive-",1)[0];checkpoint,_=CURRENT_PINS[key]
@@ -256,7 +260,7 @@ def main():
     executed_store=Cooperation(a.executed/'live.sqlite')
     plastic_store=Cooperation(a.plastic_arm/'live.sqlite')
     stores=(original,audit,baseline,source_store,revision_store,fork,admitted_store,executed_store,plastic_store)
-    path=a.output/"segment-2.sqlite";live=Cooperation(path);app=None;child=None;runtime=None;finished=[]
+    path=a.output/"segment-2.sqlite";live=Cooperation(path) if readback is None else None;app=None;child=None;runtime=None;finished=[]
     try:
         frozen=tuple(map(dbpin,stores))
         prior=ContinuationApplication.restore(baseline,original,audit,session,checkpoint,**opts)
@@ -304,6 +308,10 @@ def main():
         held.append(next(r for r in data219["held"] if r["family"]=="24" and r["expected"]!=held[3]["expected"]))
         practice=[held[2],held[3]]
         diagnostics=practice+held;reports=[];parent=learned219
+        if readback is not None:
+            readback(a,learned219,diagnostics)
+            require(tuple(map(dbpin,stores))==frozen,"shortest ingress all upstream source stores unchanged")
+            return
         import sqlite3
         for ordinal in (2,3):
             if ordinal==3:
@@ -421,7 +429,7 @@ def main():
         if runtime is not None:runtime._release()
         elif app is not None:app._release_material()
         if child is not None:child.t.clear()
-        live.close()
+        if live is not None:live.close()
         for h in finished:h.close()
         for h in stores:h.close()
 
