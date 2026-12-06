@@ -538,6 +538,9 @@ class SocialPopulation:
                 if self.credit_policy==social_serial.PERSISTENT_POLICY and self._runtime.get("continuation") is not None:
                     from .serial_persistent_continuation import before_commit
                     before_commit(self,receipt)
+                if self.credit_policy==social_serial.PERSISTENT_POLICY and self._runtime.get("learning") is not None:
+                    from .serial_persistent_learning import before_commit
+                    before_commit(self,receipt)
                 self.db.commit()
                 return {**receipt,'historical':False}
             work_guard=None

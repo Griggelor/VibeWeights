@@ -94,10 +94,16 @@ def require_prepared(pop, session, episode, impulse, payload, oracle_id, budget,
                      shots, empty_shots, all_active, intervention, exclusions, member_budget,
                      recall, shot_recall, failure_shots):
     g = getattr(pop, "_runtime", None)
+    if g is not None and g.get("learning") is not None:
+        from .serial_persistent_learning import require_learning
+        require_learning(pop,session,episode,learn)
+        permitted = g["learn"] is learn
+    else:
+        permitted = learn is False
     require(type(pop) is PersistentPopulation and g is not None and g["marker"] is _MARKER
             and g["running"] and not g["closed"] and session == pop._session
             and episode == g["episode"] and oracle_id == g["oracle_id"] and budget == g["budget"]
-            and learn is False and not shots and not empty_shots and not all_active and not failure_shots
+            and permitted and not shots and not empty_shots and not all_active and not failure_shots
             and intervention is None and exclusions is None and member_budget == 5
             and recall is True and shot_recall is False, "persistent runtime explicit frozen execution")
     require(list(impulse) == encode(pop._registry, payload), "persistent runtime exact canonical impulse")
@@ -132,10 +138,13 @@ class PersistentPopulation(SocialPopulation):
     def _head(self, session, owner, peer):
         require(session == self._session and (owner, peer) in self._bases,
                 "persistent runtime exact head slot")
-        w, rev, sha, _ = self._bases[owner, peer]
+        w, rev, sha, _ = getattr(self,"_learning_heads",self._bases)[owner, peer]
         return torch.tensor(w, dtype=torch.float32), rev, sha
 
     def _update(self, *args, **kwargs):
+        if self._runtime is not None and self._runtime.get("learning") is not None:
+            from .serial_persistent_learning import stage_update
+            return stage_update(self,*args,**kwargs)
         raise ContractError("persistent runtime frozen heads")
 
 
