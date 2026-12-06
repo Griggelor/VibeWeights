@@ -95,7 +95,7 @@ def _quote(name):
     return '"' + name.replace('"', '""') + '"'
 
 
-def _source_guard(db, session, *, prefix_limits=None):
+def _source_guard(db, session, *, prefix_limits=None, continuation_tables=()):
     """Digest every existing table and row except the three transition writes.
 
     Existing revision rows and all other sessions remain protected. The
@@ -115,7 +115,7 @@ def _source_guard(db, session, *, prefix_limits=None):
 
     for name, schema in db.execute("SELECT name,sql FROM sqlite_master WHERE type='table' "
                                    "AND name NOT LIKE 'sqlite_%' ORDER BY name").fetchall():
-        if name == PERSISTENT_TABLE or (prefix_limits is not None and name == "serial_persistent_runtime_checkpoints_v1"):
+        if name == PERSISTENT_TABLE or (prefix_limits is not None and name in ("serial_persistent_runtime_checkpoints_v1", *continuation_tables)):
             continue
         add([name, schema])
         rowid = "WITHOUT ROWID" not in schema.upper()
