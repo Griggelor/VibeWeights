@@ -24,7 +24,7 @@ COHORT="e6e13bc4fedf55bfe497f37024e634210e0cf3278f5baddef0f05b7831df91aa"
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ("source","opportunities","request_evidence","models","cohorts","migrated","comparison","revision",
-              "fresh","retention","continuation","output"):
+              "fresh","retention","continuation","continuation_summary","output"):
         p.add_argument("--"+n,type=Path,required=True)
     for n in ("key","arm","continuation-pin","checkpoint-pin"):p.add_argument("--"+n,required=True)
     a=p.parse_args();torch.set_num_threads(2)
@@ -41,6 +41,15 @@ def main():
             and prior_report["boundary"]["new_episodes"]==114 and prior_report["prior_episodes"]==112
             and prior_report["continuation"]["prior_checkpoint_sha256"]==retention["results"][key][arm]["checkpoints"]["after"],
             "learning exact actual dev208 proof")
+    aggregate=load(a.continuation_summary,"report.json")
+    require(aggregate["contract"]=="persistent-continuation-probe-v1" and aggregate["status"]=="COMPLETED"
+            and aggregate["continuation_pass"] and aggregate["arms"]==8 and aggregate["gates_passed"]==152
+            and aggregate["committed_native_episodes"]==16 and aggregate["aborted_native_attempts"]==8
+            and aggregate["prior_replayed"]==896 and not aggregate["learning_authorized"]
+            and len(aggregate["results"])==8 and len({(r["source"],r["arm"]) for r in aggregate["results"]})==8
+            and all(r["continuation_pass"] and len(r["gates"])==19 and all(r["gates"].values()) for r in aggregate["results"])
+            and [r for r in aggregate["results"] if (r["source"],r["arm"])==(key,arm)]==[prior_report],
+            "learning exact completed eight-arm continuation evidence")
     revision=load(a.revision,"report.json");source=revision["results"][key][arm]
     require(source["event_sha256"]==EVENTS[key][arm]==prior_report["boundary"]["event_sha256"]
             and source["plan_sha256"]==PINS[key][arm],"learning original event pin")
