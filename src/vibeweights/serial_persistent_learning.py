@@ -39,6 +39,7 @@ TABLES=(EVENT,STEPS,JOURNAL,HEAD)
 MAX_SEGMENT=128
 MAX_TOTAL=256
 MAX_STEPS=MAX_SEGMENT*5
+_RECOVER=object()
 
 
 def _files(hosts):
@@ -306,9 +307,10 @@ def _scan(app,*,pending=False):
 class LearningApplication(PersistentSerialApplication):
     """Managed actual native learning with independently pinned prior state."""
     def __init__(self,live,prior,*,expected_learning_sha256,expected_checkpoint_sha256,
-                 verifier_sha256,verifier):
+                 verifier_sha256,verifier,_recovery=None):
         _idle(live);_files((live,prior.live,prior.original,prior.audit))
-        _hex(expected_learning_sha256);_hex(expected_checkpoint_sha256)
+        _hex(expected_learning_sha256)
+        if _recovery is not _RECOVER:_hex(expected_checkpoint_sha256)
         row=live.db.execute("SELECT event,sha FROM "+EVENT+" WHERE session=? AND length(event)<=?",
                             (prior.session,MAX_PROOF)).fetchone()
         require(row is not None and row[1]==expected_learning_sha256,"learning stored event pin")
@@ -324,7 +326,7 @@ class LearningApplication(PersistentSerialApplication):
         self._learning=e;self._learning_pin=expected_learning_sha256;self._verifier=verifier
         self._pop,self._peers,self._child=None,[],None
         self._boundary,self._current,pins,_=_scan(self)
-        require(pins[-1]==expected_checkpoint_sha256,"learning stale checkpoint")
+        require(_recovery is _RECOVER or pins[-1]==expected_checkpoint_sha256,"learning stale checkpoint")
         self._current_pin=pins[-1]
 
     def _read_boundary(self):return _scan(self)[0]
@@ -417,3 +419,16 @@ def before_commit(pop,receipt):
                        (n,digest,app.session,n-1,pins[-1]))
     require(changed.rowcount==1 and _scan(app)[2][-1]==digest,"learning atomic head CAS")
     g["committed_checkpoint"]=digest
+
+
+def recover_one(live,prior,*,expected_previous_checkpoint_sha256,intended_episode,intended_payload_sha256,
+                **opts):
+    """Recover exactly one committed learning/held episode, never re-execute."""
+    _hex(expected_previous_checkpoint_sha256);_hex(intended_payload_sha256);identifier(intended_episode)
+    app=LearningApplication(live,prior,expected_checkpoint_sha256=None,_recovery=_RECOVER,**opts)
+    _,_,pins,cp=_scan(app)
+    require(len(pins)>=2 and pins[-2]==expected_previous_checkpoint_sha256 and cp["episode"]==intended_episode
+            and app._learning["schedule"][cp["sequence"]-1]["payload_sha256"]==intended_payload_sha256,
+            "learning recovery exact one intended episode")
+    return {"checkpoint_sha256":pins[-1],"receipt_sha256":cp["receipt_sha256"],"episode":intended_episode,
+            "head_updates":app._boundary["head_updates"],"native_allocations":0,"rerun":False}
