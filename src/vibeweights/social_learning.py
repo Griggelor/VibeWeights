@@ -26,7 +26,7 @@ SELF_THRESHOLD=.35
 INVITE_THRESHOLD=.2
 ACCEPT_THRESHOLD=-.1
 LOCAL_PROBE_REVISION_LIMIT=32
-CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1')
+CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1','serial-context-six-persistent-v1')
 
 
 def _activation_target(delta,policy):
@@ -200,7 +200,7 @@ class SocialPopulation:
         Old runtime handles fail closed after the revision. No implicit
         removal or global routing, and no new expert inherits old heads.
         """
-        if self.credit_policy in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1'):
+        if self.credit_policy in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1','serial-context-six-persistent-v1'):
             raise ContractError('serial population growth not yet supported')
         from .fragment_social_ports import FragmentPortCore
         from .inner_span_social import InnerSpanPortCore
@@ -310,6 +310,10 @@ class SocialPopulation:
             require_prepared(self,session,oracle_id,serial_budget,learn,shots,empty_shots,all_active,selection_intervention,selection_exclusions)
             from .serial_perception_runtime import episode_impulse
             if list(impulse)!=episode_impulse(self,payload):raise ContractError("assimilation exact perceptual impulse")
+        if self.credit_policy==social_serial.SIX_PERSISTENT_POLICY:
+            from .serial_six_runtime import require_prepared
+            require_prepared(self,session,episode,impulse,payload,oracle_id,serial_budget,learn,shots,empty_shots,
+                all_active,selection_intervention,selection_exclusions,member_budget,recall,shot_recall,failure_shots,invite_budget,seed)
         if self.credit_policy==social_serial.SIX_POLICY:
             from .serial_six_experiment import require_prepared
             require_prepared(self,session,episode,impulse,payload,oracle_id,serial_budget,learn,shots,empty_shots,
@@ -406,6 +410,9 @@ class SocialPopulation:
             chain=self._bind(session)
             from .social_selection import residency_snapshot
             residency=residency_snapshot(self.db,session,chain)
+            if self.credit_policy==social_serial.SIX_PERSISTENT_POLICY:
+                from .serial_six_runtime import require_residency
+                require_residency(self,residency)
             if self.credit_policy==social_serial.PERSISTENT_POLICY:
                 from .serial_persistent_runtime import require_residency
                 require_residency(self,residency)
@@ -472,7 +479,7 @@ class SocialPopulation:
                 while len(attempted)<invite_budget:
                     before=set(members)
                     for owner in sorted(reached if exploratory else before):
-                        if self.credit_policy==social_serial.SIX_POLICY:
+                        if self.credit_policy in (social_serial.SIX_POLICY,social_serial.SIX_PERSISTENT_POLICY):
                             # Read inherited local invitation heads without manufacturing historical SGD rows.
                             candidates=[(p,) for p in sorted(eligible-{owner})]
                         else:
@@ -543,6 +550,9 @@ class SocialPopulation:
                     spec_sha,eligible,members,initial,scores,events,shot_ids,exploration_members,
                     learn,serial_budget,residency,chain,selection_intervention,selection_exclusions,
                     shot_recall,empty_shots,empty_trigger,attempted,failure_record=failure_record)
+                if self.credit_policy==social_serial.SIX_PERSISTENT_POLICY:
+                    from .serial_six_runtime import before_commit
+                    before_commit(self,receipt)
                 if self.credit_policy==social_serial.PERSISTENT_POLICY and self._runtime.get("continuation") is not None:
                     from .serial_persistent_continuation import before_commit
                     before_commit(self,receipt)
