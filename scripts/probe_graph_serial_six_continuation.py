@@ -48,6 +48,16 @@ PREVIOUS_CHECKPOINT="a4b6b38d9eeaebc3ca5464f10d8d1a7a5268c4e6b7e0dcc3e44077b4d82
 
 
 from vibeweights.serial_six_continuation import SixContinuation,plan_continuation
+def bind_episode_verifier(mapping, oracle, message):
+    """Snapshot an episode lookup so later segment preparation cannot rebind it."""
+    bound=dict(mapping)
+    def score(ep,payload):
+        require(ep in bound,message)
+        row=bound[ep]
+        require(payload==row["payload"],message)
+        return oracle(row)
+    return score
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ("source","opportunities","request_evidence","models","cohorts","migrated","comparison","revision",
@@ -133,9 +143,7 @@ def main():
     mapping={x["episode"]:r for x,r in zip(planned,data["practice"]+data["held"])}
     verifier_pin=_hash(["dev210-independent-graph-verifier",FRESH])
     require(verifier_pin==learned["learning"]["verifier_sha256"],"perception revision actual verifier pin")
-    def score(ep,payload):
-        r=mapping[ep];require(payload==r["payload"],"perception revision exact historical payload")
-        return verifier(r)
+    score=bind_episode_verifier(mapping,verifier,"perception revision exact historical payload")
     old_ingress=load(a.ingress,"report.json");raw=load(a.ingress,"fixtures.json");payloads=load(a.ingress,"inputs.json")
     excluded=set(load(a.fresh,"excluded.json"))
     excluded.update(r["structure"] for rows in data.values() for r in rows if r["structure"] is not None)
@@ -303,11 +311,8 @@ def main():
             parent.live.db.backup(live.db)
             rr=[{"episode":f"dev220-segment-{ordinal}-{i}","payload":case["payload"],
                  "seed":220000+100*ordinal+i,"learn":i<2} for i,case in enumerate(diagnostics)]
-            mapping={x["episode"]:case for x,case in zip(rr,diagnostics)}
-            # Keep each predecessor's verifier independently bound.
-            def verify_segment(ep,payload,m=dict(mapping)):
-                case=m[ep];require(payload==case["payload"],"six continuation independent exact payload")
-                return verifier(case)
+            segment_mapping={x["episode"]:case for x,case in zip(rr,diagnostics)}
+            verify_segment=bind_episode_verifier(segment_mapping,verifier,"six continuation independent exact payload")
             prior_pin=parent.checkpoint();prior_heads=dict(parent.current_heads);prior_guard=dbpin(parent.live)
             authority=_hash(["dev220-explicit-successor",ordinal,prior_pin,a.expected_paired_sha256])
             vpin=_hash(["dev220-independent-repeat-verifier",ordinal,_hash(diagnostics)])
