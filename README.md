@@ -301,6 +301,10 @@ The goal is to transfer **functional competencies**, not necessarily to dismantl
 
 To establish independence, compare bootstrap alone, bootstrap plus VibeWeights, VibeWeights with bootstrap disabled, and VibeWeights with external teachers unavailable. Evaluate unseen tasks and retention after restart; rule out the encoder, decoder or oracle doing the actual work.
 
+## Dialogic learning — ordinary conversation as a learning source
+
+A user and the system should be able to develop new understanding together through natural-language discussion, argument, correction, counterexamples and abstraction. This is distinct from feedback alone, social-head adaptation and full expert weight mutation. Persistent, scoped and revisable knowledge can improve future behavior without immediate weight changes; validated methods may later become independently evaluated neural competencies. The [dialogic learning contract (DL1–DL4)](docs/DIALOGIC_LEARNING.md) defines persistent insight, abstraction, cross-domain transfer and parametric consolidation as separate acceptance gates. This is a target, not a demonstrated capability. The ongoing bounded native weight/continuation experiments remain the immediate priority.
+
 ## Knowledge-first continual learning
 
 **Immediate research priority:** teach the ecosystem to acquire verified concrete knowledge and established methods, and consolidate them into durable neural weights, before attempting autonomous changes to its intelligence architecture.
