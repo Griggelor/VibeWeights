@@ -1,99 +1,91 @@
 {
-  "head": "f6e44d7d0cbe614bca532cf1316d93974d695efd",
-  "run_id": 47699859195,
-  "job_id": 146241195092,
-  "artifact_id": 16009394661,
-  "artifact_sha256": "d3e579ef59e31ac04dc680f20fccbd105a7b6bbaad2f74ff05aa8387afd70cbd",
-  "proof": {
-    "contract": "six-owner-assimilation-probe-v1",
-    "status": "COMPLETED",
-    "measurement_pass": true,
-    "assimilation_pass": true,
-    "technical": {
-      "actual_complete_208": true,
-      "actual_held_frozen": true,
-      "actual_new_owner_only": true,
-      "actual_two_cold_restarts": true,
-      "unauthorized_run_refused": true,
-      "old_heads_exact": true,
-      "old_source_stores_exact": true,
-      "all_prior_1116": true,
-      "no_native_weights_resident": true
-    },
-    "scientific": {
-      "retain_21": true,
-      "retain_22": true,
-      "retain_23": true,
-      "new24_all_correct": true,
-      "new24_natural_causal": true,
-      "new24_no_old": true,
-      "no_new_on_old_or_opaque": true,
-      "opaque_abstains": true,
-      "actual_new_head_learning": true
-    },
-    "held": {
-      "21": {
-        "cases": 16,
-        "correct": 16,
-        "new_membership": 0,
-        "new_natural": 0,
-        "new_independent": 0,
-        "new_causal": 0,
-        "old_membership": 16,
-        "native_forwards": 160
-      },
-      "22": {
-        "cases": 16,
-        "correct": 16,
-        "new_membership": 0,
-        "new_natural": 0,
-        "new_independent": 0,
-        "new_causal": 0,
-        "old_membership": 16,
-        "native_forwards": 64
-      },
-      "23": {
-        "cases": 16,
-        "correct": 16,
-        "new_membership": 0,
-        "new_natural": 0,
-        "new_independent": 0,
-        "new_causal": 0,
-        "old_membership": 16,
-        "native_forwards": 16
-      },
-      "24": {
-        "cases": 48,
-        "correct": 48,
-        "new_membership": 48,
-        "new_natural": 48,
-        "new_independent": 48,
-        "new_causal": 48,
-        "old_membership": 0,
-        "native_forwards": 48
-      },
-      "opaque": {
-        "cases": 8,
-        "correct": 8,
-        "new_membership": 0,
-        "new_natural": 0,
-        "new_independent": 0,
-        "new_causal": 0,
-        "old_membership": 0,
-        "native_forwards": 0
-      }
-    },
-    "cohort_sha256": "2de4f027e6040737135e2c78fd4e9c26be33cd43051cef5b0eb8c495d433e300",
-    "staging_plan_sha256": "8c2dd023943b0486644b2c26c0dbbd8a86a3b6067de038f2d7fb239b555edcee",
-    "experiment_sha256": "bc3d1a5b814857467cf783eef3b5dcedc48adbb863c26887fdadd29a3692efb3",
-    "checkpoints": {
-      "practice": "7e8881d903b4bbc67379bed3e3c097caf7cc2e0b5b9d5b0971b86da2405aac4f",
-      "held": "e34153273cadafca3d8666cd2ccb6daf146c62d0a31aa16fcf8c03b155eca39d"
-    },
-    "actual_population_episodes": 208,
-    "actual_new_head_updates": 76,
-    "records_sha256": "39133eb4627dc97c00b8cfe4a7b2c3f65aef660f2cf72e211c14f880f6e22e0c",
-    "admission_authorized": false
+  "contract": "six-owner-assimilation-probe-v1",
+  "status": "COMPLETED",
+  "measurement_pass": true,
+  "assimilation_pass": true,
+  "technical": {
+    "actual_complete_208": true,
+    "actual_held_frozen": true,
+    "actual_new_owner_only": true,
+    "actual_two_cold_restarts": true,
+    "unauthorized_run_refused": true,
+    "old_heads_exact": true,
+    "old_source_stores_exact": true,
+    "all_prior_1116": true,
+    "no_native_weights_resident": true
   },
-  "extraction": "actual decoded job logs"
+  "scientific": {
+    "retain_21": true,
+    "retain_22": true,
+    "retain_23": true,
+    "new24_all_correct": true,
+    "new24_natural_causal": true,
+    "new24_no_old": true,
+    "no_new_on_old_or_opaque": true,
+    "opaque_abstains": true,
+    "actual_new_head_learning": true
+  },
+  "held": {
+    "21": {
+      "cases": 16,
+      "correct": 16,
+      "new_membership": 0,
+      "new_natural": 0,
+      "new_independent": 0,
+      "new_causal": 0,
+      "old_membership": 16,
+      "native_forwards": 160
+    },
+    "22": {
+      "cases": 16,
+      "correct": 16,
+      "new_membership": 0,
+      "new_natural": 0,
+      "new_independent": 0,
+      "new_causal": 0,
+      "old_membership": 16,
+      "native_forwards": 64
+    },
+    "23": {
+      "cases": 16,
+      "correct": 16,
+      "new_membership": 0,
+      "new_natural": 0,
+      "new_independent": 0,
+      "new_causal": 0,
+      "old_membership": 16,
+      "native_forwards": 16
+    },
+    "24": {
+      "cases": 48,
+      "correct": 48,
+      "new_membership": 48,
+      "new_natural": 48,
+      "new_independent": 48,
+      "new_causal": 48,
+      "old_membership": 0,
+      "native_forwards": 48
+    },
+    "opaque": {
+      "cases": 8,
+      "correct": 8,
+      "new_membership": 0,
+      "new_natural": 0,
+      "new_independent": 0,
+      "new_causal": 0,
+      "old_membership": 0,
+      "native_forwards": 0
+    }
+  },
+  "cohort_sha256": "2de4f027e6040737135e2c78fd4e9c26be33cd43051cef5b0eb8c495d433e300",
+  "staging_plan_sha256": "8c2dd023943b0486644b2c26c0dbbd8a86a3b6067de038f2d7fb239b555edcee",
+  "experiment_sha256": "bc3d1a5b814857467cf783eef3b5dcedc48adbb863c26887fdadd29a3692efb3",
+  "checkpoints": {
+    "practice": "7e8881d903b4bbc67379bed3e3c097caf7cc2e0b5b9d5b0971b86da2405aac4f",
+    "held": "e34153273cadafca3d8666cd2ccb6daf146c62d0a31aa16fcf8c03b155eca39d"
+  },
+  "actual_population_episodes": 208,
+  "actual_new_head_updates": 76,
+  "records_sha256": "39133eb4627dc97c00b8cfe4a7b2c3f65aef660f2cf72e211c14f880f6e22e0c",
+  "admission_authorized": false
 }
