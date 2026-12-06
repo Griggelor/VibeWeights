@@ -26,7 +26,7 @@ SELF_THRESHOLD=.35
 INVITE_THRESHOLD=.2
 ACCEPT_THRESHOLD=-.1
 LOCAL_PROBE_REVISION_LIMIT=32
-CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1')
+CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1')
 
 
 def _activation_target(delta,policy):
@@ -200,7 +200,7 @@ class SocialPopulation:
         Old runtime handles fail closed after the revision. No implicit
         removal or global routing, and no new expert inherits old heads.
         """
-        if self.credit_policy in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1'):
+        if self.credit_policy in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1'):
             raise ContractError('serial population growth not yet supported')
         from .fragment_social_ports import FragmentPortCore
         from .inner_span_social import InnerSpanPortCore
@@ -310,6 +310,10 @@ class SocialPopulation:
             require_prepared(self,session,oracle_id,serial_budget,learn,shots,empty_shots,all_active,selection_intervention,selection_exclusions)
             from .serial_perception_runtime import episode_impulse
             if list(impulse)!=episode_impulse(self,payload):raise ContractError("assimilation exact perceptual impulse")
+        if self.credit_policy==social_serial.PERSISTENT_POLICY:
+            from .serial_persistent_runtime import require_prepared
+            require_prepared(self,session,episode,impulse,payload,oracle_id,serial_budget,learn,shots,empty_shots,
+                all_active,selection_intervention,selection_exclusions,member_budget,recall,shot_recall,failure_shots)
         if serial:
             if (native_work_budget is not None or native_buffer_budget is not None or
                 proposal_policy!='additive-v1' or peer_credit_policy!='legacy-v1' or
@@ -398,6 +402,9 @@ class SocialPopulation:
             chain=self._bind(session)
             from .social_selection import residency_snapshot
             residency=residency_snapshot(self.db,session,chain)
+            if self.credit_policy==social_serial.PERSISTENT_POLICY:
+                from .serial_persistent_runtime import require_residency
+                require_residency(self,residency)
             if self.credit_policy==social_serial.FOUR_POLICY:
                 from .social_serial_context import ArchivedContextWspPeer
                 cold={k for k,p in self.cores.items() if type(p) is ArchivedContextWspPeer}
