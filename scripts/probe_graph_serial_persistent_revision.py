@@ -10,6 +10,7 @@ from vibeweights.serial_persistent_revision import commit_expansion, read_transi
 from vibeweights.social_revisions import history, historical
 from vibeweights.managed_serial_application import _episode
 from vibeweights.social_selection import residency_snapshot
+from vibeweights.serial_local_variation import _context
 from probe_graph_serial_perception_runtime import CURRENT_PINS, AUTH, PER, FULL_CAP
 from probe_graph_serial_selection_readback import dbpin, refusal, require
 from probe_graph_serial_opportunity import verifier
@@ -101,6 +102,7 @@ def main():
                         require((r,sha)==_episode(original.db,session,ep,spec),"persistent revision historical replay")
                     after=dbpin(live)
                     stale=refusal(commit,"stale or unsupported source") and dbpin(live)==after
+                    old_checkpoint=refusal(lambda:_context(live,session,checkpoint,AUTH[key]),"exact two-revision chain")
                     live.close()
                     live=Cooperation(livepath)
                     cold=read_transition(live,original,audit,session,checkpoint,expected_event_sha256=result["sha256"],
@@ -115,7 +117,7 @@ def main():
                     finally:
                         corrupt.close()
                     gates[key][arm]={"grant_refused":bad_grant,"rollback":rollback,"three_revisions":len(chain)==3,
-                        "old_replay":True,"cold_readback":cold==result,"stale_refused":stale,
+                        "old_replay":True,"cold_readback":cold==result,"stale_refused":stale,"old_checkpoint_refused":old_checkpoint,
                         "tamper_refused":tamper,"original_and_audit_immutable":dbpin(original)==original_pin and dbpin(audit)==audit_pin,
                         "no_execution":not result["execution_authorized"] and result["native_allocations"]==0}
                     results[key][arm]={"event_sha256":result["sha256"],"grant_sha256":gpin,

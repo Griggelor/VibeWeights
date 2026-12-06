@@ -54,3 +54,25 @@ def test_orphan_event_refused_without_genesis():
     with pytest.raises(ContractError,match="orphan"):
         history(db,"s")
     db.close()
+
+
+def test_persistent_policy_requires_proof_bound_non_genesis_revision():
+    import json
+    _,new=specs()
+    db=sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE social_population_v1(session TEXT,contract TEXT,spec_sha TEXT)")
+    db.execute("INSERT INTO social_population_v1 VALUES(?,?,?)",("s",json.dumps(new),_hash(new)))
+    with pytest.raises(ContractError,match="cannot be genesis"):
+        history(db,"s")
+    db.close()
+
+
+def test_source_guard_preserves_episode_row_order():
+    db=sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE episodes(ep TEXT PRIMARY KEY,receipt TEXT)")
+    db.executemany("INSERT INTO episodes VALUES(?,?)",[("a","A"),("b","B")])
+    before=_source_guard(db,"s")
+    db.execute("DELETE FROM episodes WHERE ep='a'")
+    db.execute("INSERT INTO episodes VALUES('a','A')")
+    assert _source_guard(db,"s")!=before
+    db.close()

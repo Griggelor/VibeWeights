@@ -48,7 +48,7 @@ jobs:
           r=json.loads(Path('revision/report.json').read_text())
           assert r['status']=='COMPLETED' and r['revision_pass'] and not r['execution_authorized']
           assert r['new_native_episodes']==0
-          assert len(r['gates'])==4 and all(len(arms)==2 and all(len(g)==9 and all(v is True for v in g.values()) for g in arms.values()) for arms in r['gates'].values())
+          assert len(r['gates'])==4 and all(len(arms)==2 and all(len(g)==10 and all(v is True for v in g.values()) for g in arms.values()) for arms in r['gates'].values())
           PY
       - uses: actions/upload-artifact@v4
         if: always()

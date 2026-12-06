@@ -123,7 +123,9 @@ def history(db,session):
     if row is None:
         if _persistent_exists(db,session):raise ContractError("persistent serial orphan revision event")
         return []
-    first=_decode(*row);result=[(first,row[1])]
+    first=_decode(*row)
+    if first.get("credit_policy")==PERSISTENT_POLICY:raise ContractError("persistent serial revision cannot be genesis")
+    result=[(first,row[1])]
     # Legacy databases need no migration of their immutable genesis.
     if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='social_population_revisions_v1'").fetchone() is None:
         if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(SERIAL_TABLE,)).fetchone() and db.execute(

@@ -118,7 +118,8 @@ def _source_guard(db, session):
         if name == PERSISTENT_TABLE:
             continue
         add([name, schema])
-        sql = "SELECT * FROM " + _quote(name)
+        rowid = "WITHOUT ROWID" not in schema.upper()
+        sql = ("SELECT rowid,* FROM " if rowid else "SELECT * FROM ") + _quote(name)
         params = ()
         if name == "social_population_revisions_v1":
             sql += " WHERE session<>? OR revision<2"
@@ -127,7 +128,7 @@ def _source_guard(db, session):
             sql += " WHERE session<>?"
             params = (session,)
         columns = [r[1] for r in db.execute("PRAGMA table_info(" + _quote(name) + ")")]
-        sql += " ORDER BY " + ",".join(_quote(c) for c in columns)
+        sql += " ORDER BY " + ("rowid" if rowid else ",".join(_quote(c) for c in columns))
         for row in db.execute(sql, params):
             count += 1
             require(count <= MAX_ROWS, "persistent revision source guard row bound")
