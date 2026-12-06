@@ -70,8 +70,17 @@ def validate_population(pop):
     kinds=Counter(type(c) for c in pop.cores.values())
     original=Counter({ContextGraphPeer:1,ContextWspPeer:3})
     grown=original+Counter({AcquiredReadoutPeer:1})
+    identity=IMPULSE
+    if pop.impulse_source_sha256!=IMPULSE:
+        from .serial_inherited_assimilation import InheritedPopulation
+        from .serial_perception_runtime import validate_projection
+        require(type(pop) is InheritedPopulation and pop._migration is not None,
+            "assimilation migrated population requires verified projection")
+        r=pop._fork_record
+        validate_projection(r["snapshot"],r["snapshot_sha256"],r["migration"],r["migration_sha256"])
+        identity=r["migration"]["new_impulse_sha256"]
     require(pop.width==32 and pop.output_width==1 and kinds in (original,grown)
-        and pop.impulse_source_sha256==IMPULSE,"assimilation bounded experimental topology")
+        and pop.impulse_source_sha256==identity,"assimilation bounded experimental topology")
     peers=[p for p in pop.cores.values() if type(p) is ContextWspPeer]
     require(len({id(p.receiver) for p in peers})==len({id(p.bridge) for p in peers})==3,
         "assimilation independent original receivers")
@@ -146,7 +155,8 @@ class AssimilationExperiment:
             "assimilation frozen evaluation cannot resume practice")
         self.grant["running"]=True
         try:
-            result=self.pop.run(self.grant["session"],episode,impulse(payload,"histogram"),payload,oracle,
+            from .serial_perception_runtime import episode_impulse
+            result=self.pop.run(self.grant["session"],episode,episode_impulse(self.pop,payload),payload,oracle,
                 oracle_id=self.grant["oracle_id"],seed=seed,learn=practice,shots=shots,empty_shots=empty_shots,
                 member_budget=5,recall=True,serial_budget=self.grant["budget"])
             if practice and not result["historical"]:self.grant["practice_calls"]+=1
