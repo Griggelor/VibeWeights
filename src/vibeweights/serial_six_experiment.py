@@ -153,6 +153,23 @@ class SixExperiment:
                     and r["oracle_id"]==self.record["oracle_id"] and r["serial_causal"]["budget"]==self.record["budget"]
                     and len(r["shot_ids"])<=s["shots"] and (s["learn"] or not r["updates"]),
                     "six experiment exact historical schedule")
+            spec={"population":p.spec,"impulse":r["impulse"],"payload":r["payload"],
+                  "oracle":self.record["oracle_id"],"shots":s["shots"],"seed":s["seed"],
+                  "learn":s["learn"],"recall":True,"all_active":False,"member_budget":6,
+                  "invite_budget":128,"serial_budget":self.record["budget"]}
+            require(r["spec_sha256"]==_hash(spec),"six experiment exact episode specification")
+            def before_head(owner,peer):
+                if owner==NEW_OWNER:
+                    return current.get((owner,peer),(torch.zeros(32,dtype=torch.float32),0,""))
+                w,rev,pin,_=p.bases[owner,peer]
+                return torch.tensor(w,dtype=torch.float32),rev,pin
+            hpin=_hash([[o,k,*before_head(o,k)[1:]] for o in sorted(p.cores)
+                        for k in ["",*sorted(set(p.cores)-{o})]])
+            z=torch.tensor(r["impulse"],dtype=torch.float32)
+            scores={o:float(before_head(o,"")[0]@z) for o in sorted(p.cores)}
+            require(r["serial_causal"]["initial_heads_sha256"]==hpin and r["scores"]==scores
+                    and r["self_activated"]==sorted(o for o,v in scores.items() if v>.35),
+                    "six experiment actual prior local activation")
             verify_history(db,r,SIX_POLICY,population_spec=p.spec)
             for attempt in r["serial_causal"]["attempts"]:
                 require(attempt["scope"] not in workspaces,"six experiment distinct workspace")
