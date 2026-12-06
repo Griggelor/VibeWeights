@@ -4,6 +4,7 @@ from vibeweights.abi import ContractError
 from vibeweights.qwen3_fragments import _hash
 from vibeweights.serial_inherited_assimilation import SNAPSHOT,FORK,validate_snapshot,_verify_record,_keys
 from vibeweights.social_serial import ASSIMILATION_POLICY
+from vibeweights.managed_serial_application import IMPULSE
 
 
 def sample():
@@ -31,7 +32,7 @@ def test_exact_old_heads_and_neutral_missing_slots():
 
 
 def test_fork_cannot_replace_original_owner_or_relabel_checkpoint():
-    s=sample();spec={"cores":{**s["owners"],"learned":"f"*64},"credit_policy":ASSIMILATION_POLICY}
+    s=sample();spec={"cores":{**s["owners"],"learned":"f"*64},"credit_policy":ASSIMILATION_POLICY,"impulse_source_sha256":IMPULSE}
     r={"contract":FORK,"session":"fork","population_sha256":_hash(spec),"snapshot_sha256":_hash(s),
         "snapshot":s,"acquisition_sha256":"1"*64}
     assert len(_verify_record(r,_hash(r),spec,"fork"))==16
