@@ -1,0 +1,146 @@
+name: Actual persistent six-owner paired plasticity
+on:
+  pull_request:
+    paths:
+      - 'evidence/dev219-measurement-inputs.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [plastic, frozen]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+          python -m py_compile src/vibeweights/serial_six_plasticity.py scripts/probe_graph_serial_six_plasticity.py scripts/compare_graph_serial_six_plasticity.py
+          python -m pytest -q tests/test_serial_six_plasticity_v08.py tests/test_serial_six_runtime_v08.py
+      - name: Verify externally pinned actual cohort
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,re,urllib.request
+          from pathlib import Path
+          m=json.loads(Path('evidence/dev219-measurement-inputs.json').read_text())
+          assert set(m)=={'contract','run_id','head_sha','artifact_id','artifact_sha256','cohort_sha256'}
+          assert m['contract']=='dev219-actual-cohort-input-v1'
+          assert m['run_id']==47707814892 and m['head_sha']=='62a113124f91a74ca866eb53b6ee397d962e8e87'
+          assert type(m['artifact_id']) is int and m['artifact_id']>0
+          assert all(re.fullmatch('[0-9a-f]{64}',m[k]) for k in ('artifact_sha256','cohort_sha256'))
+          api='https://api.github.com/repos/Griggelor/VibeWeights/actions/'
+          def get(path):
+              req=urllib.request.Request(api+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=60) as r:return json.load(r)
+          r=get('runs/'+str(m['run_id']));a=get('artifacts/'+str(m['artifact_id']))
+          assert r['status']=='completed' and r['conclusion']=='success' and r['head_sha']==m['head_sha']
+          assert a['name']=='six-owner-fresh-plasticity-cohort' and not a['expired']
+          assert a['workflow_run']['id']==m['run_id'] and a['digest']=='sha256:'+m['artifact_sha256']
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write('FRESH_ID='+str(m['artifact_id'])+'\nFRESH_SHA='+m['artifact_sha256']+'\nFRESH_PIN='+m['cohort_sha256']+'\n')
+          PY
+      - name: Acquire exact measured inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for item in "15935135664 81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc source" "15956133735 b735b5804c50d2c515a751f7438d5cacabf3d53433feb5a2f5fc3d61e3d1ffad opportunities" "15957366942 9ec5815c3807d93adabb59848ca3ea5b27c74a1e6b8d25607a99a4e760828fd9 request_evidence" "15957395703 ab0530c8a96a75f610ccfe9f43ab0ef586451fffd798017be3a75dc875189fd1 models" "15978238248 a90c72f562187acbd86e4827b37b6af2dff76531d064830a633b9c07d0bc0346 cohorts" "15979128356 cf1cfdf2538bbe3a6ffbfadb662a8e633a1154ba81f10bf2bae6765bc38ea17e migrated" "15978669241 6c6028f5f2b7ebf6734e2e806742cc10e4159f5d358a6b0dea75f601fe1c4d18 comparison" "15983576078 5e58de00ad8817dd58d5008b75c8d7fc395694d95f70e62b20be577d23b608a6 revision" "15991996141 0ec97ebbacfd338cdf9b46d635d7c4562111cf1c027d15fdb6fb3a6b272fc42f prior" "15991772674 6773ad0c1bc4f74b3486b28d89f0885a88b2a368f98986444b38a002df9a0c1e retention" "15993789604 69d099bec0da7701cc94a94a02baef717f686c2c09e6f0aeecb1d0be41293a83 continuation_summary" "15993685961 72b5c98bb9c62032a867de8752f73e5319a11cf53d39cdadfe5958ff5e3600c1 continuation" "16000307769 3272fa5a5aec91c5339e3ffc647604b3f13c7f57de95fef50922513d155f9862 learning_summary" "15999968913 2710a5c652c0048e172343ea026e506e967c026996b3de70cecc6e5b3ced6c95 fresh" "16002234675 c4da0d82504068c27afe65f5899a28cdefcf1b1991a10418f98c7a46d9a70821 learned" "16002419996 51da98394de8c85af63a76251b3cc16f3b02e09cce38dd8c88073e80ab1949db plasticity" "16002574125 c39356bcc23a43f847738c20e06969a3b6bb30b2680f6988badfa974c6823d48 ingress" "16007181665 943896b5eb99ce0f37ed7d298734f03455b82478cd518d96ab7f7c786e581017 perception" "16006559750 61cd05e99e53c523a89810c541e3ad22593328cdd159bb6f524c93e7a55856aa second" "16007579195 7cfc00affdf1ec28c9548a8dc777a35c7e04d54cf5a50cf062bdc8ee8f1130d6 staged" "16007732385 919bb62a040ab957a4cfe46c5dfef60be557ed49d09ae9fe79f90c571db7a53c qualification" "16007229902 83e857455e7f723f25d8d606e6821eeb3f0506670e314b24d99b9543f457c0df six" "16008482422 f4d13b6e9705f57fdbbf0eb93bb3ca1d40a267e455ef8d992a754b09fdb9ae56 mixed" "16009394661 d3e579ef59e31ac04dc680f20fccbd105a7b6bbaad2f74ff05aa8387afd70cbd assimilation" "16011536731 6dbb4cb2ec8da5261094a378b62e9556c9678557813897bd41330811ff4eabcc admitted" "16012430160 adfee3036002faca0786cef118ca760ed0473e2639e6e1fe8ba00e606f38a64b executed" "$FRESH_ID $FRESH_SHA new_cohort"; do
+            read -r id sha name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$sha  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - run: python scripts/probe_graph_serial_six_plasticity.py --source source --opportunities opportunities --request_evidence request_evidence --models models --cohorts cohorts --migrated migrated --comparison comparison --revision revision --prior prior --fresh fresh --retention retention --continuation continuation --continuation_summary continuation_summary --learning_summary learning_summary --learned learned --plasticity plasticity --ingress ingress --perception perception --second second --staged staged --qualification qualification --six six --mixed mixed --assimilation assimilation --admitted admitted --executed executed --new_cohort new_cohort --key paired-redundant-archive-a --arm clone-trained --continuation-pin 6ce1a625c68be6a442bfe6e15eace9e7360c35696efe72f60e4afeae45474abd --checkpoint-pin 257c942024e404ec9e6e482edf60e3d20840ad29346b4cf97abb5ff80569ec3e --expected-cohort-sha256 2de4f027e6040737135e2c78fd4e9c26be33cd43051cef5b0eb8c495d433e300 --fresh-pin "$FRESH_PIN" --mode "${{ matrix.mode }}" --output measured
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: six-plasticity-${{ matrix.mode }}
+          path: measured/
+          if-no-files-found: warn
+  compare:
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+          python -m py_compile src/vibeweights/serial_six_plasticity.py scripts/probe_graph_serial_six_plasticity.py scripts/compare_graph_serial_six_plasticity.py
+          python -m pytest -q tests/test_serial_six_plasticity_v08.py tests/test_serial_six_runtime_v08.py
+      - name: Verify externally pinned actual cohort
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,re,urllib.request
+          from pathlib import Path
+          m=json.loads(Path('evidence/dev219-measurement-inputs.json').read_text())
+          assert set(m)=={'contract','run_id','head_sha','artifact_id','artifact_sha256','cohort_sha256'}
+          assert m['contract']=='dev219-actual-cohort-input-v1'
+          assert m['run_id']==47707814892 and m['head_sha']=='62a113124f91a74ca866eb53b6ee397d962e8e87'
+          assert type(m['artifact_id']) is int and m['artifact_id']>0
+          assert all(re.fullmatch('[0-9a-f]{64}',m[k]) for k in ('artifact_sha256','cohort_sha256'))
+          api='https://api.github.com/repos/Griggelor/VibeWeights/actions/'
+          def get(path):
+              req=urllib.request.Request(api+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=60) as r:return json.load(r)
+          r=get('runs/'+str(m['run_id']));a=get('artifacts/'+str(m['artifact_id']))
+          assert r['status']=='completed' and r['conclusion']=='success' and r['head_sha']==m['head_sha']
+          assert a['name']=='six-owner-fresh-plasticity-cohort' and not a['expired']
+          assert a['workflow_run']['id']==m['run_id'] and a['digest']=='sha256:'+m['artifact_sha256']
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write('FRESH_ID='+str(m['artifact_id'])+'\nFRESH_SHA='+m['artifact_sha256']+'\nFRESH_PIN='+m['cohort_sha256']+'\n')
+          PY
+      - name: Acquire exact measured inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for item in "16006559750 61cd05e99e53c523a89810c541e3ad22593328cdd159bb6f524c93e7a55856aa second" "16008482422 f4d13b6e9705f57fdbbf0eb93bb3ca1d40a267e455ef8d992a754b09fdb9ae56 prior" "$FRESH_ID $FRESH_SHA new_cohort"; do
+            read -r id sha name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$sha  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          name: six-plasticity-plastic
+          path: plastic
+      - uses: actions/download-artifact@v4
+        with:
+          name: six-plasticity-frozen
+          path: frozen
+      - run: python scripts/compare_graph_serial_six_plasticity.py --second second --prior prior --cohort new_cohort --plastic plastic --frozen frozen --fresh-pin "$FRESH_PIN" --output comparison
+      - name: Require actual completion, retain scientific negative outcomes
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('comparison/report.json').read_text())
+          assert r['status']=='COMPLETED' and r['measurement_pass'] and r['actual_native_episodes']==416
+          assert r['retention_pass']==all(r['scientific'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: six-owner-paired-plasticity-evidence
+          path: comparison/
