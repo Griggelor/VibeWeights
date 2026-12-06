@@ -55,3 +55,23 @@ def test_original_schema_constants_are_exact_and_executable():
         db.execute(sql)
         assert db.execute("SELECT sql FROM sqlite_master WHERE name=?",(name,)).fetchone()==(sql,)
     db.close()
+
+
+def test_historical_verifier_remains_bound_across_successor_segments(monkeypatch):
+    from pathlib import Path
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1]/"scripts"))
+    from probe_graph_serial_six_continuation import bind_episode_verifier
+    mapping={"dev210-practice-0":{"payload":[23,1],"expected":1}}
+    original=bind_episode_verifier(mapping,lambda r:r["expected"],"historical payload")
+    mapping.clear()
+    mapping["dev220-segment-2-0"]={"payload":[24,2],"expected":-1}
+    second=bind_episode_verifier(mapping,lambda r:r["expected"],"second payload")
+    mapping={"dev220-segment-3-0":{"payload":[24,3],"expected":1}}
+    third=bind_episode_verifier(mapping,lambda r:r["expected"],"third payload")
+    assert original("dev210-practice-0",[23,1])==1
+    assert second("dev220-segment-2-0",[24,2])==-1
+    assert third("dev220-segment-3-0",[24,3])==1
+    with pytest.raises((ContractError,ValueError,AssertionError),match="historical payload"):
+        original("dev220-segment-2-0",[24,2])
+    with pytest.raises((ContractError,ValueError,AssertionError),match="second payload"):
+        second("dev220-segment-2-0",[24,3])
