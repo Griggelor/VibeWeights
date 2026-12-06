@@ -1,0 +1,58 @@
+name: Actual persistent assimilation revision
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/serial_persistent_revision.py'
+      - 'src/vibeweights/social_revisions.py'
+      - 'scripts/probe_graph_serial_persistent_revision.py'
+      - 'tests/test_serial_persistent_revision_v08.py'
+      - '.github/workflows/graph-serial-persistent-revision.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install safetensors==0.7.0
+          python -m pip install -e "." pytest==9.0.2
+          python -m pip check
+      - run: python -m pytest -q tests/test_serial_persistent_revision_v08.py tests/test_serial_perception_runtime_v08.py tests/test_serial_inherited_assimilation_v08.py
+      - name: Acquire exact measured upstream artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for item in "15935135664 81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc source" "15956133735 b735b5804c50d2c515a751f7438d5cacabf3d53433feb5a2f5fc3d61e3d1ffad opportunities" "15957366942 9ec5815c3807d93adabb59848ca3ea5b27c74a1e6b8d25607a99a4e760828fd9 request_evidence" "15957395703 ab0530c8a96a75f610ccfe9f43ab0ef586451fffd798017be3a75dc875189fd1 models" "15978238248 a90c72f562187acbd86e4827b37b6af2dff76531d064830a633b9c07d0bc0346 cohorts" "15979128356 cf1cfdf2538bbe3a6ffbfadb662a8e633a1154ba81f10bf2bae6765bc38ea17e migrated" "15978669241 6c6028f5f2b7ebf6734e2e806742cc10e4159f5d358a6b0dea75f601fe1c4d18 comparison" "15980331144 b8430a61ce4a4e86471822e87eacedae0a24d36029c00397daef6fc392bdd547 preflight"; do
+            read -r id sha name <<< "$item"
+            curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/$id/zip" -o "$name.zip"
+            echo "$sha  $name.zip" | sha256sum -c -
+            unzip -q "$name.zip" -d "$name"
+          done
+      - run: python scripts/probe_graph_serial_persistent_revision.py --source source --opportunities opportunities --request_evidence request_evidence --models models --cohorts cohorts --migrated migrated --comparison comparison --preflight preflight --output revision
+      - name: Require actual atomic revision evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('revision/report.json').read_text())
+          assert r['status']=='COMPLETED' and r['revision_pass'] and not r['execution_authorized']
+          assert r['new_native_episodes']==0
+          assert len(r['gates'])==4 and all(len(arms)==2 and all(len(g)==9 and all(v is True for v in g.values()) for g in arms.values()) for arms in r['gates'].values())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: serial-persistent-revision-evidence
+          path: revision/
+          if-no-files-found: warn

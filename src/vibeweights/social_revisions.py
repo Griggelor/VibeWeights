@@ -22,7 +22,7 @@ def _decode(raw,sha):
             or set(s)-{'contract','width','output_width','cores','credit_policy','impulse_source_sha256','head_policy','reference_abi','self_credit_policy','experimental_policy'}
             or ('impulse_source_sha256' in s and (type(s['impulse_source_sha256']) is not str or not re.fullmatch('[0-9a-f]{64}',s['impulse_source_sha256'])))
             or s.get('head_policy','online-sgd-v1') not in ('online-sgd-v1','local-ridge-replay-v2','quadratic-online-sgd-v1','local-stratified-ridge-v1')
-            or s.get('credit_policy','leave-one-out-v1') not in ('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1')
+            or s.get('credit_policy','leave-one-out-v1') not in ('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1')
             or (s.get('credit_policy')=='serial-causal-v1' and (s['output_width']!=1 or len(s['cores'])!=2
                 or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy','head_policy'))))
             or (s.get('credit_policy')=='serial-multiport-causal-v1' and (s['output_width']!=3 or len(s['cores'])!=3
@@ -32,6 +32,9 @@ def _decode(raw,sha):
             or (s.get('credit_policy')=='serial-context-four-causal-v1' and (s['output_width']!=1 or len(s['cores'])!=4
                 or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy','head_policy'))))
             or (s.get('credit_policy')=='serial-context-acquired-experiment-v1' and (s['output_width']!=1 or len(s['cores']) not in (4,5)
+                or s['width']!=32 or 'impulse_source_sha256' not in s
+                or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy','head_policy'))))
+            or (s.get('credit_policy')=='serial-context-acquired-persistent-v1' and (s['output_width']!=1 or len(s['cores'])!=5
                 or s['width']!=32 or 'impulse_source_sha256' not in s
                 or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy','head_policy'))))
             or ('self_credit_policy' in s and (s['self_credit_policy']!='directional-v1' or s.get('credit_policy')!='isolated-activation-v2'))
@@ -49,7 +52,7 @@ def _decode(raw,sha):
 
 def additive(previous,current):
     """No mutation, deletion, ABI change, or replacement of any existing ID."""
-    return (previous.get('credit_policy') not in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1') and
+    return (previous.get('credit_policy') not in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1') and
             {k:v for k,v in previous.items() if k!='cores'}==
             {k:v for k,v in current.items() if k!='cores'}
             and len(current['cores'])>len(previous['cores'])
@@ -58,6 +61,8 @@ def additive(previous,current):
 
 SERIAL_EXPANSION="serial-three-to-four-revision-v1"
 SERIAL_TABLE="social_serial_expansion_v1"
+PERSISTENT_TABLE="social_serial_persistent_expansion_v1"
+PERSISTENT_POLICY="serial-context-acquired-persistent-v1"
 
 
 def serial_expansion_shape(previous,current):
@@ -104,17 +109,27 @@ def _serial_event(db,session,previous,current):
         raise ContractError('serial expansion revision event schema') from e
 
 
+def _persistent_exists(db,session):
+    return (db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+        (PERSISTENT_TABLE,)).fetchone() is not None and
+        db.execute("SELECT 1 FROM social_serial_persistent_expansion_v1 WHERE session=?",
+        (session,)).fetchone() is not None)
+
+
 def history(db,session):
     """Genesis plus fully validated chain, at most 31 additive transitions."""
     identifier(session)
     row=db.execute('SELECT contract,spec_sha FROM social_population_v1 WHERE session=?',(session,)).fetchone()
-    if row is None:return []
+    if row is None:
+        if _persistent_exists(db,session):raise ContractError("persistent serial orphan revision event")
+        return []
     first=_decode(*row);result=[(first,row[1])]
     # Legacy databases need no migration of their immutable genesis.
     if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='social_population_revisions_v1'").fetchone() is None:
         if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(SERIAL_TABLE,)).fetchone() and db.execute(
             "SELECT 1 FROM social_serial_expansion_v1 WHERE session=?",(session,)).fetchone():
             raise ContractError('serial expansion orphan revision event')
+        if _persistent_exists(db,session):raise ContractError("persistent serial orphan revision event")
         return result
     rows=db.execute('SELECT revision,previous_sha,spec,spec_sha FROM social_population_revisions_v1 '
                     'WHERE session=? ORDER BY revision LIMIT 32',(session,)).fetchall()
@@ -122,6 +137,9 @@ def history(db,session):
     for n,(rev,parent,raw,sha) in enumerate(rows,1):
         spec=_decode(raw,sha)
         allowed=additive(result[-1][0],spec) or (n==1 and _serial_event(db,session,result[-1][0],spec))
+        if n==2 and not allowed and spec.get('credit_policy')==PERSISTENT_POLICY:
+            from .serial_persistent_revision import validate_event
+            allowed=validate_event(db,session,result[-1][0],spec)
         if rev!=n or parent!=result[-1][1] or not allowed:
             raise ContractError('social population revision ancestry')
         result.append((spec,sha))
@@ -131,8 +149,10 @@ def history(db,session):
         raise ContractError('social population revision head integrity')
     if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(SERIAL_TABLE,)).fetchone():
         exists=db.execute("SELECT 1 FROM social_serial_expansion_v1 WHERE session=?",(session,)).fetchone() is not None
-        if exists != (len(result)==2 and serial_expansion_shape(result[0][0],result[1][0])):
+        if exists != (len(result)>=2 and serial_expansion_shape(result[0][0],result[1][0])):
             raise ContractError('serial expansion orphan revision event')
+    if _persistent_exists(db,session) != (len(result)==3 and result[-1][0].get('credit_policy')==PERSISTENT_POLICY):
+        raise ContractError('persistent serial orphan revision event')
     return result
 
 
