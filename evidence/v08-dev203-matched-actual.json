@@ -1,0 +1,1075 @@
+{
+  "source": {
+    "run_id": 47627167664,
+    "job_id": 146021596480,
+    "head": "e498eeb94099b5b047d9d2f9daa1a43127940a29",
+    "comparison_artifact_id": 15978669241,
+    "comparison_artifact_sha256": "6c6028f5f2b7ebf6734e2e806742cc10e4159f5d358a6b0dea75f601fe1c4d18",
+    "extraction": "actual decoded comparison job log"
+  },
+  "report": {
+    "contract": "serial-perception-runtime-matched-v1",
+    "status": "COMPLETED",
+    "legacy_sha256": "551d4c628b38c7efa313987f3e0bd6cfc0a97a4b3babc92a85097c20bd47de5d",
+    "migrated_sha256": "9fc422d7a5afb21d7bdc00a3613e81f2ace2b1464b09cece14be0935b17c3bc5",
+    "episodes": 11648,
+    "prior": 8010,
+    "practice_sha256": "0d05f47f17c5f322d70495db10ce824dc403b61b47e3dc377b93ea52e673d557",
+    "held_sha256": "bc852d58a542d564e84306f2bd4281d035d2def48b079b2190a8f2dcc3128301",
+    "results": {
+      "paired-redundant-archive-a": {
+        "clone-trained": {
+          "legacy": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 128,
+              "original_membership": 32,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "migrated": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 16,
+              "original_membership": 0,
+              "owner_steps": 16,
+              "subsets": 32
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "legacy_held_work": {
+            "activation_bytes": 4736,
+            "buffer_bytes": 6042528,
+            "events": 480,
+            "native_forwards": 352,
+            "oracle_calls": 392,
+            "owner_steps": 576,
+            "subsets": 392
+          },
+          "migrated_held_work": {
+            "activation_bytes": 3552,
+            "buffer_bytes": 3583808,
+            "events": 384,
+            "native_forwards": 240,
+            "oracle_calls": 232,
+            "owner_steps": 272,
+            "subsets": 232
+          },
+          "saved_owner_steps": 304,
+          "saved_subsets": 160,
+          "saved_native_forwards": 112
+        },
+        "mutation-trained": {
+          "legacy": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 128,
+              "original_membership": 32,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "migrated": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 16,
+              "original_membership": 0,
+              "owner_steps": 16,
+              "subsets": 32
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "legacy_held_work": {
+            "activation_bytes": 4736,
+            "buffer_bytes": 6042528,
+            "events": 480,
+            "native_forwards": 352,
+            "oracle_calls": 392,
+            "owner_steps": 576,
+            "subsets": 392
+          },
+          "migrated_held_work": {
+            "activation_bytes": 3552,
+            "buffer_bytes": 3583808,
+            "events": 384,
+            "native_forwards": 240,
+            "oracle_calls": 232,
+            "owner_steps": 272,
+            "subsets": 232
+          },
+          "saved_owner_steps": 304,
+          "saved_subsets": 160,
+          "saved_native_forwards": 112
+        }
+      },
+      "paired-redundant-archive-b": {
+        "clone-trained": {
+          "legacy": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 128,
+              "original_membership": 32,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "migrated": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 16,
+              "original_membership": 0,
+              "owner_steps": 16,
+              "subsets": 32
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "legacy_held_work": {
+            "activation_bytes": 4736,
+            "buffer_bytes": 6042528,
+            "events": 480,
+            "native_forwards": 352,
+            "oracle_calls": 392,
+            "owner_steps": 576,
+            "subsets": 392
+          },
+          "migrated_held_work": {
+            "activation_bytes": 3552,
+            "buffer_bytes": 3583808,
+            "events": 384,
+            "native_forwards": 240,
+            "oracle_calls": 232,
+            "owner_steps": 272,
+            "subsets": 232
+          },
+          "saved_owner_steps": 304,
+          "saved_subsets": 160,
+          "saved_native_forwards": 112
+        },
+        "mutation-trained": {
+          "legacy": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 128,
+              "original_membership": 32,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "migrated": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 16,
+              "original_membership": 0,
+              "owner_steps": 16,
+              "subsets": 32
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "legacy_held_work": {
+            "activation_bytes": 4736,
+            "buffer_bytes": 6042528,
+            "events": 480,
+            "native_forwards": 352,
+            "oracle_calls": 392,
+            "owner_steps": 576,
+            "subsets": 392
+          },
+          "migrated_held_work": {
+            "activation_bytes": 3552,
+            "buffer_bytes": 3583808,
+            "events": 384,
+            "native_forwards": 240,
+            "oracle_calls": 232,
+            "owner_steps": 272,
+            "subsets": 232
+          },
+          "saved_owner_steps": 304,
+          "saved_subsets": 160,
+          "saved_native_forwards": 112
+        }
+      },
+      "swapped-redundant-archive-a": {
+        "clone-trained": {
+          "legacy": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 320,
+              "original_membership": 48,
+              "owner_steps": 512,
+              "subsets": 256
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 128,
+              "original_membership": 48,
+              "owner_steps": 512,
+              "subsets": 256
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "migrated": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 16,
+              "original_membership": 0,
+              "owner_steps": 16,
+              "subsets": 32
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "legacy_held_work": {
+            "activation_bytes": 5920,
+            "buffer_bytes": 9047904,
+            "events": 672,
+            "native_forwards": 512,
+            "oracle_calls": 584,
+            "owner_steps": 1088,
+            "subsets": 584
+          },
+          "migrated_held_work": {
+            "activation_bytes": 3552,
+            "buffer_bytes": 3583808,
+            "events": 384,
+            "native_forwards": 240,
+            "oracle_calls": 232,
+            "owner_steps": 272,
+            "subsets": 232
+          },
+          "saved_owner_steps": 816,
+          "saved_subsets": 352,
+          "saved_native_forwards": 272
+        },
+        "mutation-trained": {
+          "legacy": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 320,
+              "original_membership": 48,
+              "owner_steps": 512,
+              "subsets": 256
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 128,
+              "original_membership": 48,
+              "owner_steps": 512,
+              "subsets": 256
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "migrated": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 16,
+              "original_membership": 0,
+              "owner_steps": 16,
+              "subsets": 32
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "legacy_held_work": {
+            "activation_bytes": 5920,
+            "buffer_bytes": 9047904,
+            "events": 672,
+            "native_forwards": 512,
+            "oracle_calls": 584,
+            "owner_steps": 1088,
+            "subsets": 584
+          },
+          "migrated_held_work": {
+            "activation_bytes": 3552,
+            "buffer_bytes": 3583808,
+            "events": 384,
+            "native_forwards": 240,
+            "oracle_calls": 232,
+            "owner_steps": 272,
+            "subsets": 232
+          },
+          "saved_owner_steps": 816,
+          "saved_subsets": 352,
+          "saved_native_forwards": 272
+        }
+      },
+      "swapped-redundant-archive-b": {
+        "clone-trained": {
+          "legacy": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 320,
+              "original_membership": 48,
+              "owner_steps": 512,
+              "subsets": 256
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 128,
+              "original_membership": 48,
+              "owner_steps": 512,
+              "subsets": 256
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "migrated": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 16,
+              "original_membership": 0,
+              "owner_steps": 16,
+              "subsets": 32
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "legacy_held_work": {
+            "activation_bytes": 5920,
+            "buffer_bytes": 9047904,
+            "events": 672,
+            "native_forwards": 512,
+            "oracle_calls": 584,
+            "owner_steps": 1088,
+            "subsets": 584
+          },
+          "migrated_held_work": {
+            "activation_bytes": 3552,
+            "buffer_bytes": 3583808,
+            "events": 384,
+            "native_forwards": 240,
+            "oracle_calls": 232,
+            "owner_steps": 272,
+            "subsets": 232
+          },
+          "saved_owner_steps": 816,
+          "saved_subsets": 352,
+          "saved_native_forwards": 272
+        },
+        "mutation-trained": {
+          "legacy": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 320,
+              "original_membership": 48,
+              "owner_steps": 512,
+              "subsets": 256
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 128,
+              "original_membership": 48,
+              "owner_steps": 512,
+              "subsets": 256
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "migrated": {
+            "21": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 64,
+              "original_membership": 32,
+              "owner_steps": 64,
+              "subsets": 64
+            },
+            "22": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 160,
+              "original_membership": 48,
+              "owner_steps": 192,
+              "subsets": 128
+            },
+            "23": {
+              "abstentions": 0,
+              "cases": 16,
+              "correct": 16,
+              "learned_causal": 16,
+              "learned_membership": 16,
+              "learned_natural": 16,
+              "native_forwards": 16,
+              "original_membership": 0,
+              "owner_steps": 16,
+              "subsets": 32
+            },
+            "opaque": {
+              "abstentions": 8,
+              "cases": 8,
+              "correct": 8,
+              "learned_causal": 0,
+              "learned_membership": 0,
+              "learned_natural": 0,
+              "native_forwards": 0,
+              "original_membership": 0,
+              "owner_steps": 0,
+              "subsets": 8
+            }
+          },
+          "legacy_held_work": {
+            "activation_bytes": 5920,
+            "buffer_bytes": 9047904,
+            "events": 672,
+            "native_forwards": 512,
+            "oracle_calls": 584,
+            "owner_steps": 1088,
+            "subsets": 584
+          },
+          "migrated_held_work": {
+            "activation_bytes": 3552,
+            "buffer_bytes": 3583808,
+            "events": 384,
+            "native_forwards": 240,
+            "oracle_calls": 232,
+            "owner_steps": 272,
+            "subsets": 232
+          },
+          "saved_owner_steps": 816,
+          "saved_subsets": 352,
+          "saved_native_forwards": 272
+        }
+      }
+    },
+    "gates": {
+      "paired-redundant-archive-a": {
+        "clone-trained": {
+          "retention": true,
+          "colliding_old_context_membership_reduced": true,
+          "owner_steps_reduced": true,
+          "no_native_work_regression": true
+        },
+        "mutation-trained": {
+          "retention": true,
+          "colliding_old_context_membership_reduced": true,
+          "owner_steps_reduced": true,
+          "no_native_work_regression": true
+        }
+      },
+      "paired-redundant-archive-b": {
+        "clone-trained": {
+          "retention": true,
+          "colliding_old_context_membership_reduced": true,
+          "owner_steps_reduced": true,
+          "no_native_work_regression": true
+        },
+        "mutation-trained": {
+          "retention": true,
+          "colliding_old_context_membership_reduced": true,
+          "owner_steps_reduced": true,
+          "no_native_work_regression": true
+        }
+      },
+      "swapped-redundant-archive-a": {
+        "clone-trained": {
+          "retention": true,
+          "colliding_old_context_membership_reduced": true,
+          "owner_steps_reduced": true,
+          "no_native_work_regression": true
+        },
+        "mutation-trained": {
+          "retention": true,
+          "colliding_old_context_membership_reduced": true,
+          "owner_steps_reduced": true,
+          "no_native_work_regression": true
+        }
+      },
+      "swapped-redundant-archive-b": {
+        "clone-trained": {
+          "retention": true,
+          "colliding_old_context_membership_reduced": true,
+          "owner_steps_reduced": true,
+          "no_native_work_regression": true
+        },
+        "mutation-trained": {
+          "retention": true,
+          "colliding_old_context_membership_reduced": true,
+          "owner_steps_reduced": true,
+          "no_native_work_regression": true
+        }
+      }
+    },
+    "measurement_pass": true,
+    "perception_runtime_pass": true,
+    "admitted": false
+  }
+}
