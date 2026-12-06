@@ -308,6 +308,8 @@ class SocialPopulation:
         if self.credit_policy==social_serial.ASSIMILATION_POLICY:
             from .serial_assimilation import require_prepared
             require_prepared(self,session,oracle_id,serial_budget,learn,shots,empty_shots,all_active,selection_intervention,selection_exclusions)
+            from .serial_perception_runtime import episode_impulse
+            if list(impulse)!=episode_impulse(self,payload):raise ContractError("assimilation exact perceptual impulse")
         if serial:
             if (native_work_budget is not None or native_buffer_budget is not None or
                 proposal_policy!='additive-v1' or peer_credit_policy!='legacy-v1' or

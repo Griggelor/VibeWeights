@@ -86,9 +86,9 @@ def capture_snapshot(source,session,checkpoint,authorization_sha256):
 
 def _verify_record(record,pin,spec,session):
     _hex(pin)
-    require(type(record) is dict and _hash(record)==pin and set(record)=={
-        "contract","session","population_sha256","snapshot_sha256","snapshot","acquisition_sha256"
-    } and record["contract"]==FORK and record["session"]==session and
+    fields={"contract","session","population_sha256","snapshot_sha256","snapshot","acquisition_sha256"}
+    require(type(record) is dict and _hash(record)==pin and set(record) in (fields,fields|{"migration","migration_sha256"})
+        and record["contract"]==FORK and record["session"]==session and
         record["population_sha256"]==_hash(spec) and spec["credit_policy"]==ASSIMILATION_POLICY,
         "inherited fork identity")
     _hex(record["acquisition_sha256"])
@@ -96,16 +96,31 @@ def _verify_record(record,pin,spec,session):
     require(all(spec["cores"].get(k)==v for k,v in snap["owners"].items())
         and len(set(spec["cores"])-set(snap["owners"]))<=1,
         "inherited fork exact retained owners")
+    if "migration" in record:
+        from .serial_perception_runtime import validate_projection
+        validate_projection(snap,record["snapshot_sha256"],record["migration"],record["migration_sha256"])
+        require(spec["impulse_source_sha256"]==record["migration"]["new_impulse_sha256"],
+            "inherited fork migrated impulse identity")
+    else:
+        require(spec.get("impulse_source_sha256")==IMPULSE,"inherited fork original impulse identity")
     return heads
 
 
 class InheritedPopulation(SocialPopulation):
     def __init__(self,host,cores,record,pin):
-        super().__init__(host,cores,width=32,credit_policy=ASSIMILATION_POLICY,impulse_source_sha256=IMPULSE)
         self._fork_record=json.loads(json.dumps(record,allow_nan=False))
+        self._migration=self._fork_record.get("migration")
+        if self._migration is not None:
+            from .serial_perception_runtime import validate_projection
+            validate_projection(self._fork_record["snapshot"],self._fork_record["snapshot_sha256"],
+                self._migration,self._fork_record["migration_sha256"])
+        identity=IMPULSE if self._migration is None else self._migration["new_impulse_sha256"]
+        super().__init__(host,cores,width=32,credit_policy=ASSIMILATION_POLICY,impulse_source_sha256=identity)
         self._fork_pin=pin
         self._inherited=_verify_record(self._fork_record,pin,self.spec,record["session"])
         self.inherited_owners=frozenset(record["snapshot"]["owners"])
+        self._projected={} if self._migration is None else {
+            (r["owner"],r["peer"]):r["weights"] for r in self._migration["heads"]}
 
     def _bind(self,session):
         require(session==self._fork_record["session"],"inherited fork session")
@@ -123,7 +138,8 @@ class InheritedPopulation(SocialPopulation):
         if owner in self.inherited_owners:
             row=self._inherited.get((owner,peer))
             if row is None:return torch.zeros(32,dtype=torch.float32),0,""
-            return torch.tensor(row["weights"],dtype=torch.float32),row["revision"],row["sha256"]
+            w=self._projected.get((owner,peer),row["weights"])
+            return torch.tensor(w,dtype=torch.float32),row["revision"],row["sha256"]
         return super()._head(session,owner,peer)
 
     def _update(self,session,episode,owner,peer,x,reward,lr):
@@ -131,20 +147,31 @@ class InheritedPopulation(SocialPopulation):
         return super()._update(session,episode,owner,peer,x,reward,lr)
 
 
-def prepare_inherited_experiment(host,source,source_session,checkpoint,*,expected_snapshot_sha256,**opts):
+def prepare_inherited_experiment(host,source,source_session,checkpoint,*,expected_snapshot_sha256,
+                                 migration=None,expected_migration_sha256=None,**opts):
     """Exact source snapshot + dev199 qualification; no source mutation."""
     _idle(host);_idle(source)
     snapshot=capture_snapshot(source,source_session,checkpoint,opts["authorization_sha256"])
     validate_snapshot(snapshot,expected_snapshot_sha256)
+    require((migration is None)==(expected_migration_sha256 is None),"inherited migration paired pins")
+    if migration is not None:
+        from .serial_perception_runtime import validate_projection
+        from .serial_perception_migration import plan
+        validate_projection(snapshot,expected_snapshot_sha256,migration,expected_migration_sha256)
+        require(plan(source,source_session,checkpoint,opts["authorization_sha256"],
+            expected_snapshot_sha256=expected_snapshot_sha256)==migration,"inherited actual migration readback")
     session=opts["session"];db=host.db
     app=None
     try:
         # Existing independently qualified material, authority and caps.
         app=prepare_experiment(host,source,source_session,checkpoint,**opts)
         original=app.pop
-        record={"contract":FORK,"session":session,"population_sha256":_hash(original.spec),
+        spec=dict(original.spec)
+        if migration is not None:spec["impulse_source_sha256"]=migration["new_impulse_sha256"]
+        record={"contract":FORK,"session":session,"population_sha256":_hash(spec),
             "snapshot_sha256":expected_snapshot_sha256,"snapshot":snapshot,
             "acquisition_sha256":_hash(app.report)}
+        if migration is not None:record.update(migration=migration,migration_sha256=expected_migration_sha256)
         pin=_hash(record)
         pop=InheritedPopulation(host,list(original.cores.values()),record,pin)
         db.execute("BEGIN IMMEDIATE")
@@ -165,6 +192,10 @@ def prepare_inherited_experiment(host,source,source_session,checkpoint,*,expecte
         app.report={**app.report,"head_inheritance":{"contract":FORK,"sha256":pin,
             "snapshot_sha256":expected_snapshot_sha256,"old_owners":sorted(pop.inherited_owners),
             "frozen":True,"live_revision":False}}
+        if migration is not None:
+            app.report["population"]=pop.spec
+            app.report["perception_migration"]={"sha256":expected_migration_sha256,
+                "impulse_sha256":migration["new_impulse_sha256"],"registry":migration["registry"]}
         return app
     except BaseException:
         if app is not None:app.release()
@@ -182,6 +213,11 @@ def read_inheritance(host,source,session,*,expected_fork_sha256):
     snap=record["snapshot"]
     require(capture_snapshot(source,snap["session"],snap["checkpoint"],snap["authorization_sha256"])==snap,
         "inherited fork actual source snapshot")
+    if "migration" in record:
+        from .serial_perception_migration import plan
+        require(plan(source,snap["session"],snap["checkpoint"],snap["authorization_sha256"],
+            expected_snapshot_sha256=record["snapshot_sha256"])==record["migration"],
+            "inherited fork actual migration readback")
     require(not any(o in snap["owners"] for o, in host.db.execute(
         "SELECT DISTINCT owner FROM social_heads_v1 WHERE session=?",(session,))),
         "inherited fork forbidden old-owner update")
