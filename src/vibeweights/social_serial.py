@@ -323,8 +323,10 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         activation_credit=independent_activation(activation_credit,independent,results)
     changes=[]
     if learn:
-        require(pop.credit_policy!=PERSISTENT_POLICY,"persistent runtime frozen heads")
         locked=frozenset()
+        if pop.credit_policy==PERSISTENT_POLICY:
+            from .serial_persistent_learning import learning_locked_owners
+            locked=learning_locked_owners(pop)
         if pop.credit_policy==ASSIMILATION_POLICY:
             from .serial_inherited_assimilation import InheritedPopulation
             if type(pop) is InheritedPopulation:
