@@ -28,10 +28,10 @@ JOURNAL="serial_six_plasticity_checkpoints_v1"
 HEAD="serial_six_plasticity_head_v1"
 STEPS="serial_six_plasticity_steps_v1"
 SCHEMA={
-EVENT:"CREATE TABLE "+EVENT+"(session TEXT PRIMARY KEY,record TEXT NOT NULL,sha TEXT NOT NULL)",
-JOURNAL:"CREATE TABLE "+JOURNAL+"(session TEXT NOT NULL,sequence INTEGER NOT NULL,record TEXT NOT NULL,sha TEXT NOT NULL,PRIMARY KEY(session,sequence))",
-HEAD:"CREATE TABLE "+HEAD+"(session TEXT PRIMARY KEY,sequence INTEGER NOT NULL,sha TEXT NOT NULL)",
-STEPS:"CREATE TABLE "+STEPS+"(session TEXT NOT NULL,owner TEXT NOT NULL,peer TEXT NOT NULL,revision INTEGER NOT NULL,episode TEXT NOT NULL,record TEXT NOT NULL,sha TEXT NOT NULL,PRIMARY KEY(session,owner,peer,revision))"}
+EVENT:"CREATE TABLE "+event_table+"(session TEXT PRIMARY KEY,record TEXT NOT NULL,sha TEXT NOT NULL)",
+JOURNAL:"CREATE TABLE "+journal_table+"(session TEXT NOT NULL,sequence INTEGER NOT NULL,record TEXT NOT NULL,sha TEXT NOT NULL,PRIMARY KEY(session,sequence))",
+HEAD:"CREATE TABLE "+head_table+"(session TEXT PRIMARY KEY,sequence INTEGER NOT NULL,sha TEXT NOT NULL)",
+STEPS:"CREATE TABLE "+steps_table+"(session TEXT NOT NULL,owner TEXT NOT NULL,peer TEXT NOT NULL,revision INTEGER NOT NULL,episode TEXT NOT NULL,record TEXT NOT NULL,sha TEXT NOT NULL,PRIMARY KEY(session,owner,peer,revision))"}
 MUTABLE=("learned","learned-second")
 MAX_SEGMENT=208
 MAX_STEPS=104*12
@@ -102,55 +102,69 @@ def cp_record(app,seq,previous,heads,episode=None,receipt=None,updates=()):
 
 class SixPlasticity(SixRuntime):
     """Reuse exact six-owner material lifecycle, but separate segment journal."""
+    tables=(EVENT,JOURNAL,HEAD,STEPS)
+    extension_schema=SCHEMA
     def __init__(self,live,prior,rows,grant,*,expected_grant_sha256,verifier_sha256,verifier,expected_checkpoint_sha256=None):
         _idle(live);_hex(expected_grant_sha256)
         require(type(prior) is SixRuntime and callable(verifier) and _hash(grant)==expected_grant_sha256
                 and grant==plan_segment(prior,rows,mode=grant["mode"],
                     expected_prior_checkpoint_sha256=grant["prior_checkpoint_sha256"],authority_sha256=grant["authority_sha256"],
                     verifier_sha256=verifier_sha256,oracle_id=grant["oracle_id"]),"six plasticity exact external segment grant")
+        self._initialize(live,prior,rows,grant,expected_grant_sha256,verifier,expected_checkpoint_sha256,
+                         bases=prior.bases,ancestors=(prior.live,))
+
+    def _initialize(self,live,prior,rows,grant,expected_grant_sha256,verifier,expected_checkpoint_sha256,*,bases,ancestors,recovery=None):
+        event_table,journal_table,head_table,steps_table=self.tables
         self.live=live;self.prior=prior;self.admission=prior.admission;self.rows=rows
         self.grant=grant;self.pin=expected_grant_sha256;self.session=prior.session;self.verifier=verifier
-        self.pop=None;self.peer=None;self.bases=dict(prior.bases);self.chain=prior.chain;self.residency=prior.residency
-        hosts=(live,prior.live,self.admission.live,self.admission.view.live,self.admission.view.app.live,
+        self.pop=None;self.peer=None;self.bases=dict(bases);self.chain=prior.chain;self.residency=prior.residency
+        hosts=(live,*ancestors,self.admission.live,self.admission.view.live,self.admission.view.app.live,
                self.admission.view.app.prior.live,self.admission.view.app.original,self.admission.view.app.audit,self.admission.experiment.host)
         paths=[h.db.execute("PRAGMA database_list").fetchone()[2] for h in hosts]
-        require(all(paths) and len({Path(p).resolve() for p in paths})==len(paths),"six plasticity independent working store")
+        require(all(paths) and len({Path(p).resolve() for p in paths})==len(paths) and len({id(h.db) for h in hosts})==len(hosts),"six plasticity independent working store")
         self.limits=prefix_limits(prior.live.db);db=live.db
         if expected_checkpoint_sha256 is None:
             require(baseline_guard(db,extension_schema={})==grant["baseline_guard"],"six plasticity exact prior copy")
             db.execute("BEGIN IMMEDIATE")
             try:
                 require(baseline_guard(db,extension_schema={})==grant["baseline_guard"],"six plasticity stale initial copy")
-                for sql in SCHEMA.values():db.execute(sql)
-                db.execute("INSERT INTO "+EVENT+" VALUES(?,?,?)",(self.session,_raw(grant),self.pin))
+                for sql in self.extension_schema.values():db.execute(sql)
+                db.execute("INSERT INTO "+event_table+" VALUES(?,?,?)",(self.session,_raw(grant),self.pin))
                 cp=cp_record(self,0,grant["prior_checkpoint_sha256"],self.bases);h=_hash(cp)
-                db.execute("INSERT INTO "+JOURNAL+" VALUES(?,?,?,?)",(self.session,0,_raw(cp),h))
-                db.execute("INSERT INTO "+HEAD+" VALUES(?,?,?)",(self.session,0,h));db.commit()
+                db.execute("INSERT INTO "+journal_table+" VALUES(?,?,?,?)",(self.session,0,_raw(cp),h))
+                db.execute("INSERT INTO "+head_table+" VALUES(?,?,?)",(self.session,0,h));db.commit()
             except BaseException:db.rollback();raise
         else:_hex(expected_checkpoint_sha256)
         pins,receipts,heads,_,steps=self._scan_segment()
         self._current=pins[-1];self.current_heads=heads;self.count=len(receipts);self.steps=steps
-        require(expected_checkpoint_sha256 is None or self._current==expected_checkpoint_sha256,
-                "six plasticity exact external checkpoint")
+        if recovery is None:
+            require(expected_checkpoint_sha256 is None or self._current==expected_checkpoint_sha256,
+                    "six plasticity exact external checkpoint")
+        else:
+            require(len(pins)>=2 and pins[-2]==expected_checkpoint_sha256
+                    and receipts[-1][0]==recovery[0] and receipts[-1][2]==recovery[1],
+                    "six continuation exact one-step recovery intent")
 
     def _scan_segment(self,*,pending=False):
         db=self.live.db;e=self.grant
+        event_table,journal_table,head_table,steps_table=self.tables
+        n=len(e["schedule"])
         self.prior.checkpoint()
         require(baseline_guard(self.prior.live.db,extension_schema={})==
-                baseline_guard(db,limits=self.limits,extension_schema=SCHEMA)==e["baseline_guard"]
+                baseline_guard(db,limits=self.limits,extension_schema=self.extension_schema)==e["baseline_guard"]
                 and _head_pin(self.bases)==e["heads_sha256"] and social_revisions.history(db,self.session)==self.chain,
                 "six plasticity complete immutable prior history")
-        require(db.execute("SELECT session,record,sha FROM "+EVENT).fetchall()==[(self.session,_raw(e),self.pin)]
+        require(db.execute("SELECT session,record,sha FROM "+event_table).fetchall()==[(self.session,_raw(e),self.pin)]
                 and _hash(e)==self.pin,"six plasticity exact grant journal")
         rows=db.execute("SELECT session,episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE rowid>? ORDER BY rowid LIMIT ?",
-                        (self.limits[APPEND[0]],MAX_SEGMENT+1)).fetchall()
+                        (self.limits[APPEND[0]],n+1)).fetchall()
         works=db.execute("SELECT scope,sha FROM serial_workspace_receipts_v1 WHERE rowid>? ORDER BY rowid LIMIT ?",
-                         (self.limits[APPEND[1]],MAX_SEGMENT*64+1)).fetchall()
-        stored=db.execute("SELECT session,owner,peer,revision,episode,record,sha FROM "+STEPS+
+                         (self.limits[APPEND[1]],n*64+1)).fetchall()
+        stored=db.execute("SELECT session,owner,peer,revision,episode,record,sha FROM "+steps_table+
                           " ORDER BY rowid LIMIT ?",(MAX_STEPS+1,)).fetchall()
-        journal=db.execute("SELECT session,sequence,record,sha FROM "+JOURNAL+" ORDER BY sequence LIMIT ?",
-                           (MAX_SEGMENT+2,)).fetchall()
-        require(len(rows)<=MAX_SEGMENT and len(works)<=MAX_SEGMENT*64 and len(stored)<=e["max_head_updates"]
+        journal=db.execute("SELECT session,sequence,record,sha FROM "+journal_table+" ORDER BY sequence LIMIT ?",
+                           (n+2,)).fetchall()
+        require(len(rows)<=n and len(works)<=n*64 and len(stored)<=e["max_head_updates"]
                 and len(journal)==len(rows)+1-int(pending) and len(journal)>=1,"six plasticity bounded suffix")
         current=dict(self.bases);cp=cp_record(self,0,e["prior_checkpoint_sha256"],current);previous=_hash(cp)
         require(journal[0]==(self.session,0,_raw(cp),previous),"six plasticity genesis")
@@ -187,7 +201,7 @@ class SixPlasticity(SixRuntime):
             pins.append(previous)
         require(seen==works and len({s for s,_ in seen})==len(seen) and steps==stored,
                 "six plasticity exact workspace and local step coverage")
-        require(db.execute("SELECT session,sequence,sha FROM "+HEAD).fetchall()==[(self.session,len(pins)-1,pins[-1])],
+        require(db.execute("SELECT session,sequence,sha FROM "+head_table).fetchall()==[(self.session,len(pins)-1,pins[-1])],
                 "six plasticity exact checkpoint head")
         return pins,receipts,current,cp,len(steps)
 
@@ -200,7 +214,7 @@ class SixPlasticity(SixRuntime):
     def run(self,episode,payload):
         self.checkpoint()
         require(self.pop is not None and self.resources()["resident_bytes"]==self.grant["required_bytes"]
-                and self.count<MAX_SEGMENT,"six plasticity prepared unexhausted grant")
+                and self.count<len(self.grant["schedule"]),"six plasticity prepared unexhausted grant")
         s=self.grant["schedule"][self.count]
         require(episode==s["episode"] and _hash(payload)==s["payload_sha256"],"six plasticity exact next input")
         g={"marker":_MARKER,"running":True,**s,"previous":self._current,"staged":[]};self.pop._gate=g
@@ -216,8 +230,13 @@ class SixPlasticity(SixRuntime):
         return r
 
 
+def is_learning_app(app):
+    from .serial_six_continuation import SixContinuation
+    return type(app) in (SixPlasticity,SixContinuation)
+
+
 def locked_owners(pop):
-    require(type(pop) is SixPersistentPopulation and type(pop.app) is SixPlasticity and pop.app.pop is pop
+    require(type(pop) is SixPersistentPopulation and is_learning_app(pop.app) and pop.app.pop is pop
             and pop._gate is not None and pop._gate["running"] and pop._gate["learn"]
             and pop.app.grant["learning_authorized"],"six persistent runtime frozen unless explicit plastic grant")
     return set(pop.cores)-set(pop.app.grant["mutable_owners"])
@@ -234,18 +253,19 @@ def stage_update(pop,session,episode,owner,peer,x,reward,lr):
 
 def commit_step(pop,receipt):
     app=pop.app;g=pop._gate
-    require(type(pop) is SixPersistentPopulation and type(app) is SixPlasticity and app.pop is pop
+    require(type(pop) is SixPersistentPopulation and is_learning_app(app) and app.pop is pop
             and pop.db.in_transaction and g["marker"] is _MARKER and g["running"] and g["episode"]==receipt["episode"],
             "six plasticity exact atomic caller")
     db=pop.db
+    _,journal_table,head_table,steps_table=app.tables
     for row in g["staged"]:
-        db.execute("INSERT INTO "+STEPS+" VALUES(?,?,?,?,?,?,?)",(app.session,row["owner"],row["peer"],
+        db.execute("INSERT INTO "+steps_table+" VALUES(?,?,?,?,?,?,?)",(app.session,row["owner"],row["peer"],
                    row["revision"],row["episode"],_raw(row),_hash(row)))
     pins,rows,_,cp,_=app._scan_segment(pending=True)
     require(pins[-1]==g["previous"]==app._current and rows[-1]==(receipt["episode"],_hash(receipt),g["payload_sha256"]),
             "six plasticity compare and swap prior checkpoint")
-    h=_hash(cp);db.execute("INSERT INTO "+JOURNAL+" VALUES(?,?,?,?)",(app.session,len(pins),_raw(cp),h))
-    cur=db.execute("UPDATE "+HEAD+" SET sequence=?,sha=? WHERE session=? AND sequence=? AND sha=?",
+    h=_hash(cp);db.execute("INSERT INTO "+journal_table+" VALUES(?,?,?,?)",(app.session,len(pins),_raw(cp),h))
+    cur=db.execute("UPDATE "+head_table+" SET sequence=?,sha=? WHERE session=? AND sequence=? AND sha=?",
                    (len(pins),h,app.session,len(pins)-1,pins[-1]))
     require(cur.rowcount==1 and app._scan_segment()[0][-1]==h,"six plasticity atomic checkpoint")
     g["committed"]=h
