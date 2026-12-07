@@ -1,5 +1,7 @@
 # Dialogic Learning — dialogisches Erkenntnislernen (07.12.2026)
 
+**Aktuelle Architekturergänzung (07.12.2026):** [Wissensschutz, schneller Erkenntniszugang und sprachfähige latente Assimilation](KNOWLEDGE_RELIABILITY_AND_LANGUAGE.md) — Erfahrungsindex, kalibrierte dezentrale Evidenzbewertung, unmittelbarer persistenter Zugang für hinreichend gesichertes Wissen, Erhaltung statt Unkorrigierbarkeit von Kernwissen, rekurrenter latenter Denkpfad und gestufte LLM-Assimilation. Zielvertrag, noch keine Implementierung.
+
 Status: Nutzerentscheidung und verbindliche Ziel-/Abnahmeanforderung; keine Implementierung oder nachgewiesene allgemeine Sprachkompetenz. Ergänzt [Vision v0.5](VISION_ARCHITEKTUR_v05.md), [Knowledge-first](KNOWLEDGE_FIRST_LEARNING.md), [Memory v0.7](MEMORY_ARCHITECTURE_v07.md) und die [aktive Roadmap](ACTIVE_ROADMAP.md). Die fünf Entwicklungsziele bleiben bestehen. Die laufende native Gewichtsentwicklung wird zuerst begrenzt abgeschlossen; dieser Strang wird nicht als zweite parallele Runtime aufgebaut.
 
 ## Ziel und Abgrenzung
