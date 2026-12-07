@@ -28,3 +28,17 @@ def test_neutral_additive_registry_only():
     with pytest.raises(ContractError):proposal_registry(old,h,bad)
     h["0","0"]=(tuple([0.]*17+[1.]+[0.]*14),0,"","")
     with pytest.raises(ContractError):proposal_registry(old,h,r)
+
+
+def test_all_old_registry_probes_use_valid_transport(monkeypatch):
+    from pathlib import Path
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1]/"scripts"))
+    from probe_graph_serial_evolved_perception import registry_probes
+    from vibeweights.serial_perception_migration import encode
+    old={"21":28,"22":10,"23":11,"24":16,"77":1,"98":29,"99":30}
+    new={**old,"26":17}
+    probes=registry_probes(old)
+    assert len(probes)==7
+    assert [encode(old,p) for p in probes]==[encode(new,p) for p in probes]
+    with pytest.raises(ContractError,match="reachability input"):
+        encode(old,[21,0])

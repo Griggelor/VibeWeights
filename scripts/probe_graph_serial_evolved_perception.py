@@ -6,10 +6,14 @@ from vibeweights.serial_evolved_perception import (plan_revision,commit_revision
                                                   guard,HEAD,INGRESS_PIN)
 from vibeweights.serial_shortest_ingress import pinned_teacher_payloads
 from vibeweights.serial_perception_migration import encode
+from vibeweights.reachability_protocol import encode as graph_payload
 from probe_graph_serial_six_continuation import main
 from probe_graph_serial_shortest_ingress import restore_readback
 from probe_graph_serial_selection_readback import require,refusal,dbpin
 from probe_graph_serial_persistent_revision import load
+
+def registry_probes(registry):
+    return [[int(k),*graph_payload(2,[(0,1)],0,1)] for k in registry]
 
 def revise(a,prior,continuation,teacher,recomputed):
     ingress=load(a.actual_ingress,"report.json")
@@ -41,7 +45,11 @@ def revise(a,prior,continuation,teacher,recomputed):
         live.close();live=Cooperation(path);view=restore(pin)
         payloads=pinned_teacher_payloads(teacher)
         unknown=refusal(lambda:encode(event["old_registry"],payloads[0]),"unknown symbol")
-        old_payloads=[[int(k),0] for k in event["old_registry"]]
+        historical=[json.loads(raw)["payload"] for raw, in prior.live.db.execute(
+            "SELECT receipt FROM social_episodes_v1 WHERE session=? ORDER BY rowid",(prior.session,))]
+        require(len(historical)==1346,"actual complete historical payload coverage")
+        # Cover the full existing registry, including symbols absent from history.
+        old_payloads=historical+registry_probes(event["old_registry"])
         old_parity=view.encode_many(old_payloads)==[encode(event["old_registry"],p) for p in old_payloads]
         new_vectors=view.encode_many(payloads)
         new_ok=all(z[17]==1. and sum(z)==1. for z in new_vectors)
@@ -58,6 +66,7 @@ def revise(a,prior,continuation,teacher,recomputed):
         require(all(gates.values()),"actual evolved perception gates")
         result={"contract":"evolved-perception-revision-probe-v1","status":"COMPLETED","revision_pass":True,
                 "revision":event,"revision_sha256":pin,"gates":gates,"prior_episodes":count,"native_episodes":0,
+                "historical_encoder_parity_cases":len(historical),"registry_probe_cases":len(event["old_registry"]),
                 "learning_authorized":False,"admission_authorized":False,"native_execution_authorized":False,
                 "competence_deficit_established":False}
         _write(a.output/"report.json",result);print(json.dumps(result,indent=2))
