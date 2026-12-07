@@ -1,0 +1,77 @@
+{
+  "contract": "dev232-local-temporal-native-peer-v1",
+  "status": "COMPLETED",
+  "measurement_pass": true,
+  "gates": {
+    "exact_cases": true,
+    "all_correct": true,
+    "native_forward_count": true,
+    "old_opaque_abstention": true,
+    "invalid_refused": true,
+    "false_qualification_refused": true,
+    "unexpected_request_refused": true,
+    "cold_restore": true,
+    "source_unchanged": true,
+    "candidate_file_unchanged": true
+  },
+  "candidate_sha256": "e0ad9593ed01c55caf30873b594a73b0876c99c10a9c2ba9d3d92b08a2c43470",
+  "peer_sha256": "30ab501658da6e6678e673bf5cdd170896ea7a9af86a47aacabfc0bbeb436949",
+  "qualification_sha256": "24996b23b5d56e5c2e5d7cd91d82167e6a555b42e0936a92d9b39dd5f2055397",
+  "cases": 158,
+  "correct": 158,
+  "native_forwards": 1738,
+  "cold_restore_native_forwards": 22,
+  "logical_buffer_bound_per_invocation": 602112,
+  "records_sha256": "834ba6ac7549f5e5db3be4171854f086cd6b17cb346b4680b6c11699c5ccb3d5",
+  "controls": [
+    {
+      "tag": 21,
+      "payload_sha256": "d856d0bb28d69324da0611beb38682fdfe174db1c17e83658ad170e4d893a127",
+      "result": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": 22,
+      "payload_sha256": "921bca3c9d2c34618d55ab0752dc1d9ceddd87dfeb0bc23cd35628632740e8a0",
+      "result": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": 23,
+      "payload_sha256": "df0d0c9417c55f79392a03e5cb39b7bb0eaf3f8c5fd396807f9ed48a26f1aee0",
+      "result": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": 24,
+      "payload_sha256": "9c2500f761607ac95faa6a81c5a7d7635675dfb92a5b486a5bc227a45b00e7a1",
+      "result": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "tag": 98,
+      "payload_sha256": "36a97d3d88c4bd6a70a9f2da714c05a6e2ffe4fe56e51644ab4e7486ea5f5f32",
+      "result": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "full_application_readback": false,
+  "native_population_episodes": 0,
+  "learning_authorized": false,
+  "admission_authorized": false
+}
