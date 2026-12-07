@@ -1,0 +1,16 @@
+{
+  "all_object_and_run_hashes_verified": true,
+  "all_record_bindings_verified": true,
+  "contract": "dev243-dialogue-readonly-audit-v1",
+  "database_sha256": {
+    "dialogue.sqlite": "00e6d697b64125d710864def3400b859ec052d4a397f29891c5c5c0f18309fb5",
+    "frozen.sqlite": "74c17493b1bc85d42261581bbe93f4d8dbde73fd8af8c0532f313d5bb6d3184a",
+    "premise-only.sqlite": "4526aaf0acd7a021f8cff13d1d19b2317f823eaf795acd5da0ce8630522d4726"
+  },
+  "derivation_runs": 20,
+  "local_regression_tests_passed": 69,
+  "metadata_records": 80,
+  "real_llm_calls": 0,
+  "report_sha256": "c9accc086eaf9f4427ca59640763b09a5a6c1ecf3e0c4af254ca5b0298faaa67",
+  "sqlite_quick_check": "ok"
+}
