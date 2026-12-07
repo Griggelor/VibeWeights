@@ -1,0 +1,283 @@
+{
+  "contract": "six-persistent-runtime-probe-v1",
+  "status": "COMPLETED",
+  "runtime_pass": true,
+  "gates": {
+    "actual_admission": true,
+    "cold_run_refused": true,
+    "raw_run_refused": true,
+    "wrong_input_refused": true,
+    "actual_native_rollback": true,
+    "actual_six_episodes": true,
+    "atomic_seven_checkpoints": true,
+    "two_cold_restores": true,
+    "stale_refused": true,
+    "original_replay": true,
+    "new_replay": true,
+    "exact_36_heads": true,
+    "all_source_stores_exact": true,
+    "actual_diagnostic_correct": true,
+    "new_natural_causal": true,
+    "no_new_on_old": true,
+    "opaque_zero_native": true,
+    "cold_final": true
+  },
+  "admission_sha256": "049fb96a8e2b1639c2d9120cf8cd2692bad6e02b3baeae5ffaed3c53949cc5a5",
+  "population_sha256": "593ab008612199f694f655d24a4c328035ebb73433cb525af02103284341b7ff",
+  "heads_sha256": "e53eb7eab47c824745a6e96f5533ac08a8db7e1a3dbcf8c27186fc4394acaf19",
+  "grant": {
+    "contract": "serial-six-persistent-execution-v1",
+    "session": "paired-redundant",
+    "admission_sha256": "049fb96a8e2b1639c2d9120cf8cd2692bad6e02b3baeae5ffaed3c53949cc5a5",
+    "population_sha256": "593ab008612199f694f655d24a4c328035ebb73433cb525af02103284341b7ff",
+    "heads_sha256": "e53eb7eab47c824745a6e96f5533ac08a8db7e1a3dbcf8c27186fc4394acaf19",
+    "experiment_checkpoint_sha256": "e34153273cadafca3d8666cd2ccb6daf146c62d0a31aa16fcf8c03b155eca39d",
+    "baseline_guard": {
+      "sha256": "92bad9303b67fc1f6deda2298bab765a6f4a8dbc569afb42e4330e655c6fd39c",
+      "rows": 9290,
+      "bytes": 22017749
+    },
+    "registry": {
+      "21": 28,
+      "22": 10,
+      "23": 11,
+      "24": 16,
+      "77": 1,
+      "98": 29,
+      "99": 30
+    },
+    "impulse_sha256": "2d62be17636f2bfcee7409f6edbd7f876b8bef11e97c8cedff183b62d98018ac",
+    "owners": {
+      "a": "54ec71429d3ed6b2ce0ac88cd1b97b8920d131a42543b8e80db001d5305924ef",
+      "b": "94851071d670622375219c7c0d1750ae5be3178775f233134eb356d6e665723d",
+      "g": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+      "learned": "62feded77b2306832a7830c8f4aac0f284053af0eb55330a0d7a6806e17fee8d",
+      "learned-second": "14194fcfb278d4907ad4ff44a23230882331e25084e6c0568a5d13e083f8fd52",
+      "z": "361fdd8adbbef054e794ab8b45a95cd59e0b20d52c45a13b738e9c8a05e7f767"
+    },
+    "authority_sha256": "c8f1350a73b13661e30e15069355a2a6aa5f6210940406ec5fd0bc9b39138ec0",
+    "verifier_sha256": "cb47c517ef0e40b1b9eb8159915273befe444f12c3a24aed51b0b9102118823b",
+    "oracle_id": "six218",
+    "budget": {
+      "contract": "serial-causal-logical-budget-v1",
+      "activation_bytes": 8192,
+      "buffer_bytes": 33554432,
+      "events": 512,
+      "native_forwards": 224,
+      "oracle_calls": 64,
+      "owner_steps": 192,
+      "subsets": 64
+    },
+    "weight_budget_bytes": 1048576,
+    "required_bytes": 891496,
+    "schedule": [
+      {
+        "episode": "dev218-0",
+        "payload_sha256": "0185119bf552e9bbd060a909012c54878335a0adfd47a36682d59b032ccb07a5",
+        "seed": 218101
+      },
+      {
+        "episode": "dev218-1",
+        "payload_sha256": "53ad2d7d2b36e989cc21db12fc1c806ca6a222516e368048d56d0d70e5ba0788",
+        "seed": 218102
+      },
+      {
+        "episode": "dev218-2",
+        "payload_sha256": "22d51bd7948f96c688093f34fe4ae8f65a4a0751b870353659d4955439f8b1b8",
+        "seed": 218103
+      },
+      {
+        "episode": "dev218-3",
+        "payload_sha256": "87ffb880056000ac004dfcf7c0b1d8903239351aaf57b186a3c8ebc718891cb2",
+        "seed": 218104
+      },
+      {
+        "episode": "dev218-4",
+        "payload_sha256": "4dd7351d070d3e659c17210b0f113e3bf2aca3bc393a38a7b5f59789cef74cb5",
+        "seed": 218105
+      },
+      {
+        "episode": "dev218-5",
+        "payload_sha256": "f95ba84287567cdd0620d346067b5433cdbb3947532d3cbefc235c338eec347b",
+        "seed": 218106
+      }
+    ],
+    "learning_authorized": false
+  },
+  "grant_sha256": "ea7980c93fd3d9483a4a3cebce58aeee78993f3274b3a98282ceee537002fa8b",
+  "checkpoints": {
+    "genesis": "22360d20d3f8ddb0655e57274d2fd83abdc835f875cb240c9f7d69310b954024",
+    "mid": "d1eeefa2891b9c4b5561426217223e6f9af0bc1994ccf59b8aea59fbed7bffaf",
+    "final": "a4b6b38d9eeaebc3ca5464f10d8d1a7a5268c4e6b7e0dcc3e44077b4d820165e"
+  },
+  "actual_native_episodes": 6,
+  "aborted_native_attempts": 1,
+  "prior_episodes": 1116,
+  "experiment_episodes": 208,
+  "learning_authorized": false,
+  "diagnostic_only": true,
+  "results": [
+    {
+      "episode": "dev218-0",
+      "receipt_sha256": "f17b2dc272bd66bbc855a50d6108918489845065523c166dda0b4ce7fb1dcbc0",
+      "family": "21",
+      "correct": true,
+      "expected": 1,
+      "released": [
+        1
+      ],
+      "members": [
+        "a",
+        "b",
+        "g"
+      ],
+      "self_activated": [
+        "a",
+        "b",
+        "g"
+      ],
+      "new_independent": false,
+      "new_causal": 0,
+      "actual": {
+        "subsets": 8,
+        "owner_steps": 12,
+        "native_forwards": 10,
+        "buffer_bytes": 129928,
+        "activation_bytes": 144,
+        "events": 18,
+        "oracle_calls": 8
+      }
+    },
+    {
+      "episode": "dev218-1",
+      "receipt_sha256": "aa8bababa552207f60ad136b61d9d776370bf335b1415940cca47d8e3eb9526d",
+      "family": "22",
+      "correct": true,
+      "expected": 1,
+      "released": [
+        1
+      ],
+      "members": [
+        "g",
+        "z"
+      ],
+      "self_activated": [
+        "g",
+        "z"
+      ],
+      "new_independent": false,
+      "new_causal": 0,
+      "actual": {
+        "subsets": 4,
+        "owner_steps": 4,
+        "native_forwards": 4,
+        "buffer_bytes": 62376,
+        "activation_bytes": 64,
+        "events": 6,
+        "oracle_calls": 4
+      }
+    },
+    {
+      "episode": "dev218-2",
+      "receipt_sha256": "950494e94288c02c23746a670e88658b63df8901bbe490cd84af84821cd7499d",
+      "family": "23",
+      "correct": true,
+      "expected": -1,
+      "released": [
+        -1
+      ],
+      "members": [
+        "learned"
+      ],
+      "self_activated": [
+        "learned"
+      ],
+      "new_independent": false,
+      "new_causal": 0,
+      "actual": {
+        "subsets": 2,
+        "owner_steps": 1,
+        "native_forwards": 1,
+        "buffer_bytes": 30132,
+        "activation_bytes": 0,
+        "events": 0,
+        "oracle_calls": 2
+      }
+    },
+    {
+      "episode": "dev218-3",
+      "receipt_sha256": "1825b5701f9b50738c78b5a788d7bee07d3d9ea61cb0b97014ac3cc7de99b0c5",
+      "family": "24",
+      "correct": true,
+      "expected": -1,
+      "released": [
+        -1
+      ],
+      "members": [
+        "learned-second"
+      ],
+      "self_activated": [
+        "learned-second"
+      ],
+      "new_independent": true,
+      "new_causal": 1,
+      "actual": {
+        "subsets": 2,
+        "owner_steps": 1,
+        "native_forwards": 1,
+        "buffer_bytes": 31984,
+        "activation_bytes": 0,
+        "events": 0,
+        "oracle_calls": 2
+      }
+    },
+    {
+      "episode": "dev218-4",
+      "receipt_sha256": "7e7e7d59f18599a8f0fb2e9e820584a1727889d6a28a10444623ca9914217584",
+      "family": "opaque",
+      "correct": true,
+      "expected": null,
+      "released": null,
+      "members": [],
+      "self_activated": [],
+      "new_independent": false,
+      "new_causal": 0,
+      "actual": {
+        "subsets": 1,
+        "owner_steps": 0,
+        "native_forwards": 0,
+        "buffer_bytes": 0,
+        "activation_bytes": 0,
+        "events": 0,
+        "oracle_calls": 1
+      }
+    },
+    {
+      "episode": "dev218-5",
+      "receipt_sha256": "56a4b5283e8e03b6c77aa3530d96251a1a7c05781aa29a83c1793967419b6158",
+      "family": "24",
+      "correct": true,
+      "expected": 1,
+      "released": [
+        1
+      ],
+      "members": [
+        "learned-second"
+      ],
+      "self_activated": [
+        "learned-second"
+      ],
+      "new_independent": true,
+      "new_causal": 1,
+      "actual": {
+        "subsets": 2,
+        "owner_steps": 1,
+        "native_forwards": 1,
+        "buffer_bytes": 31984,
+        "activation_bytes": 0,
+        "events": 0,
+        "oracle_calls": 2
+      }
+    }
+  ]
+}
