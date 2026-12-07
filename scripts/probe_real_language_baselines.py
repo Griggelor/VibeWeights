@@ -153,14 +153,14 @@ def local_peer(model, tokenizer, model_id, torch, traces):
             t.join()
 
 
-def dialogue_probe(teacher, folder):
+def dialogue_probe(teacher, folder, *, cases=CASES, negatives=NEGATIVES):
     rows = []
     def attempt(app, text, **kwargs):
         try:
             return app.dialogue(text, **kwargs)
         except ContractError as exc:
             return {"error":str(exc)}
-    for case in CASES:
+    for case in cases:
         db = folder / (case["name"]+".sqlite")
         row = {"case":case["name"],"initial":[]}
         with Application(ROOT,journal_path=db,dialogue_owner="research",
@@ -199,20 +199,20 @@ def dialogue_probe(teacher, folder):
             row["new_cold"] = attempt(app,"typed new recall",action="recall",query=case["new_query"])
         rows.append(row)
     with Application(ROOT,dialogue_owner="research",dialogue_teacher=teacher,allow_dialogue_text=True) as app:
-        negative = [attempt(app,text,action="propose",slot="n"+str(i)) for i,text in enumerate(NEGATIVES)]
+        negative = [attempt(app,text,action="propose",slot="n"+str(i)) for i,text in enumerate(negatives)]
     with Application(ROOT,dialogue_owner="research") as app:
-        frozen = [attempt(app,"frozen typed recall",action="recall",query=c["query"]) for c in CASES]
+        frozen = [attempt(app,"frozen typed recall",action="recall",query=c["query"]) for c in cases]
     return {"cases":rows,"negative_controls":negative,"frozen_empty_ledger":frozen,
             "full_dl1_pass":False, "chatlog_reasoner_control":"not yet implemented"}
 
 
-def main():
+def main(*, cases=CASES, negatives=NEGATIVES, contract='dev246-frozen-language-baseline-v1'):
     parser = argparse.ArgumentParser()
     parser.add_argument("--model",choices=MODELS,required=True)
     parser.add_argument("--output",type=Path,required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
-    report = {"contract":"dev246-frozen-language-baseline-v1","model":args.model,
+    report = {"contract":contract,"model":args.model,
               "actual_llm_calls":0,"weight_updates":0,"assimilation_pass":False,"full_dl1_pass":False}
     traces = []
     try:
@@ -242,7 +242,7 @@ def main():
         except Exception as exc:
             report["structural"] = {"pass":False,"error":type(exc).__name__+": "+str(exc)}
         with local_peer(model,tokenizer,model_id,torch,traces) as teacher:
-            report["dialogue"] = dialogue_probe(teacher,args.output)
+            report["dialogue"] = dialogue_probe(teacher,args.output,cases=cases,negatives=negatives)
         report["source_state_after"] = state_hash(model)
         report["source_unchanged"] = report["source_state_before"]==report["source_state_after"]
         report["status"] = "COMPLETED"
