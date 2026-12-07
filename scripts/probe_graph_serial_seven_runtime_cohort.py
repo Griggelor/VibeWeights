@@ -10,8 +10,8 @@ from vibeweights.reachability_protocol import decode,structural_signature
 from probe_graph_serial_independent_topology import cyclic
 PRIOR='f401302233041a07b66c81b58f022866f6b2ac68db0818dc516fede62ad0252c'
 
-def check(data,excluded):
-    require(len(excluded)==len(set(excluded))==9341 and set(data)=={'practice','held'},'runtime prior exclusions')
+def check(data,excluded,*,prior_count=9341):
+    require(len(excluded)==len(set(excluded))==prior_count and set(data)=={'practice','held'},'runtime prior exclusions')
     seen=set(excluded);payloads=set()
     for phase in ('practice','held'):
         groups={};counts=Counter();dist=Counter()
@@ -34,7 +34,7 @@ def check(data,excluded):
             seen.add(sig)
         want=Counter({str(t):2 if phase=='practice' else 4 for t in (21,22,23,24)})+Counter({'26':8 if phase=='practice' else 14,'opaque':2 if phase=='practice' else 4})
         require(counts==want and dist==Counter(PAIRS[:4] if phase=='practice' else PAIRS)+(Counter({None:2}) if phase=='held' else Counter()),'runtime exact quotas')
-    require(len(payloads)==52 and len(seen)==9377,'runtime complete exclusion update')
+    require(len(payloads)==52 and len(seen)==prior_count+36,'runtime complete exclusion update')
 
 def generate(source):
     require(digest(source)==PRIOR,'runtime original cohort archive')
