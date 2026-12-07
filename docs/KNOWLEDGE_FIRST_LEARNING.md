@@ -1,5 +1,7 @@
 # Knowledge-first continual learning — Zielvertrag ab v0.8
 
+**Aktuelle Architekturergänzung (07.12.2026):** [Wissensschutz, schneller Erkenntniszugang und sprachfähige latente Assimilation](KNOWLEDGE_RELIABILITY_AND_LANGUAGE.md) — Erfahrungsindex, kalibrierte dezentrale Evidenzbewertung, unmittelbarer persistenter Zugang für hinreichend gesichertes Wissen, Erhaltung statt Unkorrigierbarkeit von Kernwissen, rekurrenter latenter Denkpfad und gestufte LLM-Assimilation. Zielvertrag, noch keine Implementierung.
+
 Status: Architekturentscheidung und Abnahmeplan, nicht implementiert. Ergänzt ARCHITEKTUR_v06 und MEMORY_ARCHITECTURE_v07. Die fünf übergeordneten Entwicklungsziele bleiben bestehen. Das Environment wird durch eine frühe vertikale Lernkette entwickelt; kein Warten auf vollständige allgemeine Intelligenz oder die native GPU-Engine.
 
 ## 1. Forschungsfrage und Priorität

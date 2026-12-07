@@ -1,5 +1,7 @@
 # VibeWeights — Vision, Motivation und verbindliche Zielarchitektur
 
+**Aktuelle Architekturergänzung (07.12.2026):** [Wissensschutz, schneller Erkenntniszugang und sprachfähige latente Assimilation](KNOWLEDGE_RELIABILITY_AND_LANGUAGE.md) — Erfahrungsindex, kalibrierte dezentrale Evidenzbewertung, unmittelbarer persistenter Zugang für hinreichend gesichertes Wissen, Erhaltung statt Unkorrigierbarkeit von Kernwissen, rekurrenter latenter Denkpfad und gestufte LLM-Assimilation. Zielvertrag, noch keine Implementierung.
+
 Stand 26.11.2026 · Konsolidierung aller Architekturentscheidungen bis v0.5.0. Dieses Dokument beschreibt das **Ziel**, nicht den vollständigen Ist-Zustand. Für implementierte Details siehe [platform_v05](platform_v05.md). Es hat Vorrang vor früheren Router-orientierten Zielbildern. Ursprünglicher Auftrag und historische Entscheidungen bleiben nachvollziehbar erhalten.
 
 ## 1. Ursprung und Motivation
