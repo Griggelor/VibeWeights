@@ -1,0 +1,36 @@
+{
+  "actual_imported_steps": 54,
+  "actual_population_episodes": 0,
+  "admission_authorized": false,
+  "contract": "dev236-actual-seven-admission-staging-v1",
+  "full_application_readback": false,
+  "gates": {
+    "actual_experiment_replayed": true,
+    "all_original_rows_exact": true,
+    "cold_restore": true,
+    "duplicate_refused": true,
+    "official_population_unchanged": true,
+    "original_database_unchanged": true,
+    "rollback_exact": true,
+    "stale_source_refused": true,
+    "tampered_proposal_refused": true,
+    "wrong_cold_pin_refused": true,
+    "wrong_pin_refused": true
+  },
+  "heads_sha256": "d2c7aa4afed0148753f521d94538c81753954b6a224338bdf2f02831ec545257",
+  "measurement_pass": true,
+  "new_heads": 13,
+  "official_population_revision": 3,
+  "original_heads": 36,
+  "prior_session_episodes": 1346,
+  "projected_heads": 49,
+  "projected_revision": 4,
+  "proposal_sha256": "c7adef61e91d512a9d99413d462f16a7bd27145f3b71105b014b38f85067c737",
+  "source_guard": {
+    "bytes": 24705362,
+    "rows": 10553,
+    "sha256": "942e9149b4f446bc2d708842af7966addaa9c36fc21a0c1d618df0c520d2f8ca"
+  },
+  "staged_database_sha256": "47f65e9eb6121612357b4cd380281d49705d973ac28574d070a87922572f4f8b",
+  "status": "COMPLETED"
+}
