@@ -24,7 +24,7 @@ HEAD_PIN="617466b0f827b4c6660794c9d92fc132e5efba1d9a828613329ba0e8073098d5"
 PROJECTED="23216c66e73163db1db47e5a51e9bf1f73661fea0ef4a70e9594528807584e5d"
 PEER="30ab501658da6e6678e673bf5cdd170896ea7a9af86a47aacabfc0bbeb436949"
 
-def measure(a,prior,view,old,data,baseline):
+def measure(a,prior,view,old,data,baseline,*,after=None):
     require(digest(a.temporal_material_zip)==MATERIAL and digest(a.topology_evidence_zip)==TOPOLOGY,
             "seven exact local material and topology evidence")
     with zipfile.ZipFile(a.topology_evidence_zip) as z:
@@ -106,6 +106,7 @@ def measure(a,prior,view,old,data,baseline):
                     "subset_attempts":1280,"actual_population_episodes":0,
                     "learning_authorized":False,"admission_authorized":False,
                     "full_application_readback":True,"natural_assimilation_established":False}
+            if after is not None:return after(a,prior,view,peers,heads,report,evidence)
             return report,evidence
         finally:child.t.clear()
 
