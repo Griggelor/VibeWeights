@@ -22,7 +22,7 @@ def _decode(raw,sha):
             or set(s)-{'contract','width','output_width','cores','credit_policy','impulse_source_sha256','head_policy','reference_abi','self_credit_policy','experimental_policy'}
             or ('impulse_source_sha256' in s and (type(s['impulse_source_sha256']) is not str or not re.fullmatch('[0-9a-f]{64}',s['impulse_source_sha256'])))
             or s.get('head_policy','online-sgd-v1') not in ('online-sgd-v1','local-ridge-replay-v2','quadratic-online-sgd-v1','local-stratified-ridge-v1')
-            or s.get('credit_policy','leave-one-out-v1') not in ('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1','serial-context-six-persistent-v1')
+            or s.get('credit_policy','leave-one-out-v1') not in ('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1','serial-context-six-persistent-v1','serial-context-seven-persistent-v1')
             or (s.get('credit_policy')=='serial-causal-v1' and (s['output_width']!=1 or len(s['cores'])!=2
                 or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy','head_policy'))))
             or (s.get('credit_policy')=='serial-multiport-causal-v1' and (s['output_width']!=3 or len(s['cores'])!=3
@@ -40,6 +40,9 @@ def _decode(raw,sha):
             or (s.get('credit_policy') in ('serial-context-six-experiment-v1','serial-context-six-persistent-v1') and (s['output_width']!=1 or len(s['cores'])!=6
                 or s['width']!=32 or 'impulse_source_sha256' not in s
                 or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy','head_policy'))))
+            or (s.get('credit_policy')=='serial-context-seven-persistent-v1' and (s['output_width']!=1 or len(s['cores'])!=7
+                or s['width']!=32 or 'impulse_source_sha256' not in s
+                or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy','head_policy'))))
             or ('self_credit_policy' in s and (s['self_credit_policy']!='directional-v1' or s.get('credit_policy')!='isolated-activation-v2'))
             or any(type(s[k]) is not int or not 1<=s[k]<=64 for k in ('width','output_width'))
             or ('reference_abi' in s and (s['reference_abi']!='signed-binary-multiport-v1' or not 3<=s['output_width']<=8 or 'impulse_source_sha256' not in s or s.get('credit_policy')!='isolated-activation-v2'))
@@ -55,7 +58,7 @@ def _decode(raw,sha):
 
 def additive(previous,current):
     """No mutation, deletion, ABI change, or replacement of any existing ID."""
-    return (previous.get('credit_policy') not in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1','serial-context-six-persistent-v1') and
+    return (previous.get('credit_policy') not in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1','serial-context-six-persistent-v1','serial-context-seven-persistent-v1') and
             {k:v for k,v in previous.items() if k!='cores'}==
             {k:v for k,v in current.items() if k!='cores'}
             and len(current['cores'])>len(previous['cores'])
@@ -68,6 +71,8 @@ PERSISTENT_TABLE="social_serial_persistent_expansion_v1"
 PERSISTENT_POLICY="serial-context-acquired-persistent-v1"
 SIX_PERSISTENT_POLICY="serial-context-six-persistent-v1"
 SIX_TABLE="social_serial_six_admission_v1"
+SEVEN_PERSISTENT_POLICY="serial-context-seven-persistent-v1"
+SEVEN_TABLE="social_serial_seven_admission_v1"
 
 
 def serial_expansion_shape(previous,current):
@@ -126,22 +131,27 @@ def _six_exists(db,session):
             and db.execute("SELECT 1 FROM "+SIX_TABLE+" WHERE session=?",(session,)).fetchone() is not None)
 
 
+def _seven_exists(db,session):
+    return (db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(SEVEN_TABLE,)).fetchone() is not None
+            and db.execute("SELECT 1 FROM "+SEVEN_TABLE+" WHERE session=?",(session,)).fetchone() is not None)
+
+
 def history(db,session):
     """Genesis plus fully validated chain, at most 31 additive transitions."""
     identifier(session)
     row=db.execute('SELECT contract,spec_sha FROM social_population_v1 WHERE session=?',(session,)).fetchone()
     if row is None:
-        if _persistent_exists(db,session) or _six_exists(db,session):raise ContractError("persistent serial orphan revision event")
+        if _persistent_exists(db,session) or _six_exists(db,session) or _seven_exists(db,session):raise ContractError("persistent serial orphan revision event")
         return []
     first=_decode(*row)
-    if first.get("credit_policy") in (PERSISTENT_POLICY,SIX_PERSISTENT_POLICY):raise ContractError("persistent serial revision cannot be genesis")
+    if first.get("credit_policy") in (PERSISTENT_POLICY,SIX_PERSISTENT_POLICY,SEVEN_PERSISTENT_POLICY):raise ContractError("persistent serial revision cannot be genesis")
     result=[(first,row[1])]
     # Legacy databases need no migration of their immutable genesis.
     if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='social_population_revisions_v1'").fetchone() is None:
         if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(SERIAL_TABLE,)).fetchone() and db.execute(
             "SELECT 1 FROM social_serial_expansion_v1 WHERE session=?",(session,)).fetchone():
             raise ContractError('serial expansion orphan revision event')
-        if _persistent_exists(db,session) or _six_exists(db,session):raise ContractError("persistent serial orphan revision event")
+        if _persistent_exists(db,session) or _six_exists(db,session) or _seven_exists(db,session):raise ContractError("persistent serial orphan revision event")
         return result
     rows=db.execute('SELECT revision,previous_sha,spec,spec_sha FROM social_population_revisions_v1 '
                     'WHERE session=? ORDER BY revision LIMIT 32',(session,)).fetchall()
@@ -154,6 +164,9 @@ def history(db,session):
             allowed=validate_event(db,session,result[-1][0],spec)
         if n==3 and not allowed and spec.get('credit_policy')==SIX_PERSISTENT_POLICY:
             from .serial_six_admission import validate_event
+            allowed=validate_event(db,session,result[-1][0],spec)
+        if n==4 and not allowed and spec.get('credit_policy')==SEVEN_PERSISTENT_POLICY:
+            from .serial_seven_admission import validate_event
             allowed=validate_event(db,session,result[-1][0],spec)
         if rev!=n or parent!=result[-1][1] or not allowed:
             raise ContractError('social population revision ancestry')
@@ -168,8 +181,10 @@ def history(db,session):
             raise ContractError('serial expansion orphan revision event')
     if _persistent_exists(db,session) != (len(result)>=3 and result[2][0].get('credit_policy')==PERSISTENT_POLICY):
         raise ContractError('persistent serial orphan revision event')
-    if _six_exists(db,session) != (len(result)==4 and result[-1][0].get("credit_policy")==SIX_PERSISTENT_POLICY):
+    if _six_exists(db,session) != (len(result)>=4 and result[3][0].get("credit_policy")==SIX_PERSISTENT_POLICY):
         raise ContractError("six admission orphan revision event")
+    if _seven_exists(db,session) != (len(result)==5 and result[4][0].get("credit_policy")==SEVEN_PERSISTENT_POLICY):
+        raise ContractError("seven admission orphan revision event")
     return result
 
 
