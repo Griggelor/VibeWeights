@@ -1,0 +1,314 @@
+{
+  "contract": "dev227-local-material-only-evidence-v1",
+  "status": "COMPLETED",
+  "scope": "Local original source material, extracted dependencies, not full CI or persistent application readback",
+  "source_zip_sha256": "81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc",
+  "source_manifest_sha256": "7784d0e8ae90a4e81bca86ddac31498810d5b62a270e15783c4254c8fb14ecff",
+  "source_owner_sha256": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+  "recurrence_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+  "cohort_zip_sha256": "d846e1dcb8df49260729cf2acf5fbcf4466dbeff925d945f0a120dc016abba15",
+  "teacher_sha256": "b5236940417b864d4927f161a54739567d91ce1f535bda90ea814584db92fafb",
+  "held_sha256": "381f2fe27f14ead175c13e14249ecdc7ed787cdad7e7dbc1741beee19164ec1d",
+  "seal_sha256": "06b985669ff7da7ee7a5be62269cb895d627a3165d83812ad088aa439d7b05f8",
+  "selected": "227002-trained",
+  "measurement_pass": true,
+  "scientific_qualification_pass": false,
+  "scientific": {
+    "selected_teacher_exact": true,
+    "selected_held_exact": false,
+    "selected_all_matched_pairs": false,
+    "selected_unreachable_exact": false,
+    "beats_same_seed_controls": false,
+    "terminal_control_no_pair_solution": true
+  },
+  "native_batch_forwards": 132,
+  "source_unchanged": true,
+  "held_used_for_fit": false,
+  "diagnostic_used_for_fit": false,
+  "parent_material_accessed_in_qualification": false,
+  "training_in_qualification": false,
+  "full_application_readback": false,
+  "admission_authorized": false,
+  "disposition": "REJECT_GENERALIZATION_OR_CONTROL",
+  "candidates": {
+    "227001-initial": {
+      "teacher": 24,
+      "held": 32,
+      "pairs": 0,
+      "unreachable": 8,
+      "candidate_manifest_sha256": "50bfc49f36352a5c24ad36313f068fffda21712665fcae2a4a8ff4a997b82d1c",
+      "steps": 0,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 24
+        },
+        "4": {
+          "cases": 24,
+          "correct": 0
+        },
+        "None": {
+          "cases": 8,
+          "correct": 8
+        }
+      }
+    },
+    "227001-reversed": {
+      "teacher": 0,
+      "held": 32,
+      "pairs": 0,
+      "unreachable": 8,
+      "candidate_manifest_sha256": "0f2ec7dd114a61e27d25bea1b13ae79fa25c46406d22abff70ad3a682511d61d",
+      "steps": 512,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 0
+        },
+        "4": {
+          "cases": 24,
+          "correct": 24
+        },
+        "None": {
+          "cases": 8,
+          "correct": 8
+        }
+      }
+    },
+    "227001-terminal": {
+      "teacher": 24,
+      "held": 32,
+      "pairs": 0,
+      "unreachable": 8,
+      "candidate_manifest_sha256": "3c8530b768da0c3b9f6868cdda459847495816b15f7ad34ad1c70df93ab54692",
+      "steps": 512,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 0
+        },
+        "4": {
+          "cases": 24,
+          "correct": 24
+        },
+        "None": {
+          "cases": 8,
+          "correct": 8
+        }
+      }
+    },
+    "227001-trained": {
+      "teacher": 48,
+      "held": 24,
+      "pairs": 0,
+      "unreachable": 0,
+      "candidate_manifest_sha256": "e25fca0fde0227d39d154a178f74a733c9d1a0a414ba6cf16c0e1e319b9b4947",
+      "steps": 512,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 24
+        },
+        "4": {
+          "cases": 24,
+          "correct": 0
+        },
+        "None": {
+          "cases": 8,
+          "correct": 0
+        }
+      }
+    },
+    "227002-initial": {
+      "teacher": 24,
+      "held": 24,
+      "pairs": 0,
+      "unreachable": 0,
+      "candidate_manifest_sha256": "4555adba983aa7db8009550dd92d00cf4ea866cc03ec2d51e5884bcc5d18b4a3",
+      "steps": 0,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 24
+        },
+        "4": {
+          "cases": 24,
+          "correct": 0
+        },
+        "None": {
+          "cases": 8,
+          "correct": 0
+        }
+      }
+    },
+    "227002-reversed": {
+      "teacher": 0,
+      "held": 32,
+      "pairs": 0,
+      "unreachable": 8,
+      "candidate_manifest_sha256": "c4f832e36ad7275aefe731a30dc9c263e8e21983bd597c86d09f66152791d96b",
+      "steps": 512,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 0
+        },
+        "4": {
+          "cases": 24,
+          "correct": 24
+        },
+        "None": {
+          "cases": 8,
+          "correct": 8
+        }
+      }
+    },
+    "227002-terminal": {
+      "teacher": 24,
+      "held": 24,
+      "pairs": 0,
+      "unreachable": 0,
+      "candidate_manifest_sha256": "33dbfd21c87e3338ac0ef3cef4face52073ad6ad081787af8c6e1856250b7629",
+      "steps": 512,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 0
+        },
+        "4": {
+          "cases": 24,
+          "correct": 24
+        },
+        "None": {
+          "cases": 8,
+          "correct": 0
+        }
+      }
+    },
+    "227002-trained": {
+      "teacher": 48,
+      "held": 24,
+      "pairs": 0,
+      "unreachable": 0,
+      "candidate_manifest_sha256": "2dafec6d6251d8c48a9f805e01106908e6034ef339574b47f62ed7fd5f4bf87e",
+      "steps": 512,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 24
+        },
+        "4": {
+          "cases": 24,
+          "correct": 0
+        },
+        "None": {
+          "cases": 8,
+          "correct": 0
+        }
+      }
+    },
+    "227003-initial": {
+      "teacher": 24,
+      "held": 32,
+      "pairs": 0,
+      "unreachable": 8,
+      "candidate_manifest_sha256": "fe4328ebe2e4bc3206419a29a0d5d641d74661bd12c49f0f2b73377db0992f05",
+      "steps": 0,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 0
+        },
+        "4": {
+          "cases": 24,
+          "correct": 24
+        },
+        "None": {
+          "cases": 8,
+          "correct": 8
+        }
+      }
+    },
+    "227003-reversed": {
+      "teacher": 0,
+      "held": 32,
+      "pairs": 0,
+      "unreachable": 8,
+      "candidate_manifest_sha256": "957dab9ade53477689a18af35892398b43308f74f8b1a1ea0ae1385e98a797b4",
+      "steps": 512,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 0
+        },
+        "4": {
+          "cases": 24,
+          "correct": 24
+        },
+        "None": {
+          "cases": 8,
+          "correct": 8
+        }
+      }
+    },
+    "227003-terminal": {
+      "teacher": 24,
+      "held": 24,
+      "pairs": 0,
+      "unreachable": 0,
+      "candidate_manifest_sha256": "4bcdfd984deda87bef137df443e7f22c49d3ee3356bf22e614a4b4fc65357ce3",
+      "steps": 512,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 0
+        },
+        "4": {
+          "cases": 24,
+          "correct": 24
+        },
+        "None": {
+          "cases": 8,
+          "correct": 0
+        }
+      }
+    },
+    "227003-trained": {
+      "teacher": 48,
+      "held": 24,
+      "pairs": 0,
+      "unreachable": 0,
+      "candidate_manifest_sha256": "3a8f33541af30e3b41f16f1f2abb0cc54175a3452ea4dee3294cdac0a428195e",
+      "steps": 512,
+      "distance_breakdown": {
+        "3": {
+          "cases": 24,
+          "correct": 24
+        },
+        "4": {
+          "cases": 24,
+          "correct": 0
+        },
+        "None": {
+          "cases": 8,
+          "correct": 0
+        }
+      }
+    }
+  },
+  "files_sha256": {
+    "stage_report": "1ffc8555bf471b73ae284473638f9d8220edcd06d4ab6effe23704a03025b371",
+    "seal": "56e47ac614014ea437d2a206a11ded41be2b5b320beb74643bd059d5e84c429c",
+    "qualification_report": "1c598b7706fb4afa32aee21c44833935d181ae8952f4e8f63c6c6734c3c7eaca",
+    "evidence_zip": "6bca581142f8bd447923cb7e4614f9bec21af6e71360caced87569d3669762e4",
+    "local_stage_script": "5a57c1d46e515980469de957556e38a576d9bbd2b5157f4596c836f54f3703fc",
+    "local_qualify_script": "128813e408e3229ca63cda4eb2c0363d123ae0829d5e645eedb87390277d940a"
+  },
+  "verified_git_blobs": {
+    "readout": "849f335a6e8ebe8beda65b59532ed0e2ab4dc932",
+    "trace": "4817f196c931c552ad6e0711f40f4502d5c08977"
+  },
+  "python_version": "3.13.5",
+  "torch_version": "2.10.0+cpu",
+  "safetensors_version": "0.7.0"
+}
