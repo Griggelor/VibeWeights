@@ -86,6 +86,8 @@ def main(*,readback=None):
         p.add_argument('--seven-admission-event-pin')
         p.add_argument('--seven-admitted',type=Path)
         p.add_argument('--seven-runtime-cohort',type=Path)
+        p.add_argument('--seven-prior-runtime',type=Path)
+        p.add_argument('--seven-successor-cohorts',type=Path)
     a=p.parse_args();a.mode='plastic';torch.set_num_threads(2)
     require((a.key,a.arm)==("paired-redundant-archive-a","clone-trained"),"six runtime canonical actual source")
     key,arm=a.key,a.arm;session=key.rsplit("-archive-",1)[0];checkpoint,_=CURRENT_PINS[key]
