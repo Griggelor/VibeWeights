@@ -50,7 +50,7 @@ def make_server(app,port=8765):
             else: self.reply(404,{'error':'unknown endpoint'})
         def do_POST(self):
             if not self.guard(): return
-            if self.path not in ('/v1/ask','/v1/feedback','/v1/metrics','/v1/reflections'): self.reply(404,{'error':'unknown endpoint'}); return
+            if self.path not in ('/v1/ask','/v1/feedback','/v1/metrics','/v1/reflections','/v1/dialogue'): self.reply(404,{'error':'unknown endpoint'}); return
             if self.headers.get_content_type()!='application/json' or self.headers.get('Transfer-Encoding') is not None:
                 self.reply(415,{'error':'JSON content length required'}); return
             try:
@@ -58,7 +58,7 @@ def make_server(app,port=8765):
                 if not 1<=n<=MAX_BODY: raise ContractError('request size')
                 data=json.loads(self.rfile.read(n))
                 if not isinstance(data,dict): raise ContractError('request fields')
-                contracts={'/v1/ask':({'text'},{'text','session','budget','work_budget','recall','shots','shot_seed','parent_answer_id'},"ask"),'/v1/feedback':({'answer_id','kind'},{'answer_id','kind','note','session'},"feedback"),'/v1/metrics':(set(),{'session'},"metrics"),'/v1/reflections':(set(),{'session'},"reflections")}
+                contracts={'/v1/dialogue':({'text','action'},{'text','action','session','slot','proposal_id','expected','query'},'dialogue'),'/v1/ask':({'text'},{'text','session','budget','work_budget','recall','shots','shot_seed','parent_answer_id'},"ask"),'/v1/feedback':({'answer_id','kind'},{'answer_id','kind','note','session'},"feedback"),'/v1/metrics':(set(),{'session'},"metrics"),'/v1/reflections':(set(),{'session'},"reflections")}
                 required,allowed,name=contracts[self.path]
                 fn=getattr(app,name,None)
                 if fn is None: self.reply(404,{"error":"endpoint unavailable in baseline"}); return
