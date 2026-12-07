@@ -1,0 +1,51 @@
+{
+  "contract": "serial-full-horizon-shortest-curriculum-v1",
+  "status": "PREPARED",
+  "source_diagnostics_sha256": "56111da94d0f613ac3ae5ba419ce9c97077ddb803129fb25e81eacb5bc5c53f5",
+  "excluded_count": 9002,
+  "excluded_sha256": "99bba69b5f757594d30078409c96132f07f0be32b810fef52990baa712e15c8f",
+  "new_structures": 56,
+  "teacher_cases": 48,
+  "held_cases": 56,
+  "teacher_reachable_pairs": 18,
+  "teacher_mixed_controls": 6,
+  "held_reachable_pairs": 24,
+  "held_unreachable_controls": 8,
+  "distance_histogram": {
+    "teacher": {
+      "1": 4,
+      "2": 3,
+      "3": 4,
+      "4": 3,
+      "5": 4,
+      "6": 3,
+      "7": 4,
+      "8": 3,
+      "9": 5,
+      "10": 6,
+      "11": 3,
+      "None": 6
+    },
+    "held": {
+      "1": 4,
+      "2": 4,
+      "3": 4,
+      "4": 4,
+      "5": 4,
+      "6": 4,
+      "7": 4,
+      "8": 4,
+      "9": 4,
+      "10": 8,
+      "11": 4,
+      "None": 8
+    }
+  },
+  "teacher_sha256": "b702e5c4e3ab32f7ef5f41069a7cf0dd7c1ad925488ca9328b6182ec46db84d6",
+  "held_sha256": "c9f43df5ae7ac11f83fd1a06d310937bc16b10178500436b84eb5a5eaa2dadff",
+  "data_sha256": "0ebe7e6e8c37dd5006f170e7c9a9ebfc90e7e262ee069dfc53700c43f7ec62bb",
+  "native_episodes": 0,
+  "learning_authorized": false,
+  "admission_authorized": false,
+  "scope": "structural generalization within full supported horizons, not length extrapolation"
+}
