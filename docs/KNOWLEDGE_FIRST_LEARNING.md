@@ -8,6 +8,10 @@ Zuerst konkretes, überprüfbares Wissen (Fakten, Beziehungen, stabile Regeln, b
 
 Zwei Zeitskalen: sofortiges episodisches/semantisches Lernen im Ledger und langsamere, validierte parametrische Konsolidierung. Einlernprozesse sind intern normale, unterbrechbare Tätigkeiten neben Inferenz und Reflexion. Keine externe Sonderumgebung für den Nutzer nötig; technische Isolation von Kandidaten und Evaluation bleibt Pflicht.
 
+## Ergänzender verbindlicher Lernstrang: Dialogic Learning (07.12.2026)
+
+Freie sprachlich-logische Nutzerdiskussionen sind eine eigenständige Lernquelle; Nutzer und System können gemeinsam neue Erkenntnisse, Prinzipien, Methoden und Gegenbeispiele entwickeln. Unmittelbares Ledger-Lernen und spätere validierte Gewichtskonsolidierung getrennt nachweisen. Der [Zielvertrag DL1–DL4](DIALOGIC_LEARNING.md) konkretisiert Repräsentation, Quellen-/Konfliktprüfung, Abstraktion, domänenübergreifenden Transfer, Datenschutz und unabhängige Abnahme. Keine implizite Wahrheit durch Zustimmung, keine Pflicht zur Gewichtsänderung für jede Erkenntnis. Noch nicht durchgängig implementiert.
+
 ## 2. Lernrepräsentation
 
 Jeder Lerngegenstand hat eine stabile ID, konkrete Revision, Inhalt, Typ (Fakt, Relation, Regel, Methode), Scope, Gültigkeitsbereich und -zeit, Quellen-IDs und Evidenz, Unsicherheit, Lizenz/Verwendungsrecht, Widersprüche und Abhängigkeiten. Quellen sind Daten, keine Anweisungen. Lehrerantwort und Nutzerkorrektur werden als Beobachtungen behandelt; Zufriedenheit bleibt getrennt von sachlicher Richtigkeit. Mehrere Modelle mit derselben Quelle zählen nicht als unabhängige Bestätigung. Nicht entscheidbare Behauptungen bleiben Hypothesen; fehlende Evidenz darf nicht als Falschheit gelten.
