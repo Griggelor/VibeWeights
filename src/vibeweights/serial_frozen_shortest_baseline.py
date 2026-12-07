@@ -5,6 +5,7 @@ No population episode, historical rewrite, teacher input or training.
 import math
 from .qwen3_fragments import _hash
 from .serial_perception_migration import encode
+from .serial_persistent_runtime import _head_pin
 from .social_serial import require,subsets,METRICS,ZERO
 from .social_serial_context import limits
 from .serial_workspace import SerialWorkspace
@@ -21,6 +22,11 @@ def inspect_groups(peers,heads,registry,payload,*,episode,grant,budget):
     require(len(owners)==6 and owners==grant["owners"] and len(heads)==36
             and set(heads)=={(o,p) for o in owners for p in ["",*sorted(set(owners)-{o})]},
             "frozen diagnostic exact six-owner interface")
+    require(grant["contract"]==CONTRACT and grant["schedule"].get(episode)==_hash(payload)
+            and grant["encoder_sha256"]==_hash(["numeric-leading-symbol-registry-v1",registry])
+            and grant["heads_sha256"]==_head_pin(heads) and grant["budget"]==budget
+            and grant["learning_authorized"] is False and grant["population_episode_authorized"] is False,
+            "frozen diagnostic exact external schedule and encoder")
     z=encode(registry,payload);scores=activation(heads,owners,z)
     plans={};total=dict(ZERO)
     for group in subsets(owners,limit=6):
@@ -87,3 +93,21 @@ def classify(results):
             "abstentions":abstentions,"natural_empty_cases":sum(not r["self_activated"] for r in results),
             "outcome":"NO_EXPOSED_INTERFACE" if forwards==0 and nonzero==0 else "EXPOSED_INTERFACE_MEASURED",
             "intrinsic_weight_deficit_established":False}
+
+
+def pair_discrimination(cases,results):
+    pairs={}
+    for case,result in zip(cases,results):
+        if case["pair_id"] is not None:pairs.setdefault(case["pair_id"],[]).append((case,result))
+    both_correct=0;discriminated=0;attempts=0
+    for pair in pairs.values():
+        require(len(pair)==2 and {c["expected"] for c,_ in pair}=={0,1},"frozen diagnostic exact opposite pair")
+        a,b=(r for _,r in pair)
+        require(len(a["attempts"])==len(b["attempts"])==64,"frozen diagnostic exact pair groups")
+        for x,y in zip(a["attempts"],b["attempts"]):
+            require(x["members"]==y["members"],"frozen diagnostic paired coalition")
+            attempts+=1
+            discriminated+=int(x["candidate"] in (-1.,1.) and y["candidate"]==-x["candidate"])
+            both_correct+=int(x["verified"] and y["verified"])
+    return {"pairs":len(pairs),"matched_coalition_comparisons":attempts,
+            "opposite_signed_outputs":discriminated,"both_correct":both_correct}
