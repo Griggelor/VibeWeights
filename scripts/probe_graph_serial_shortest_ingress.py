@@ -16,7 +16,7 @@ from probe_graph_serial_opportunity import verifier
 def filepin(path):
     with path.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 
-def restore_readback(a,learned219,diagnostics):
+def restore_readback(a,learned219,diagnostics,*,after=None):
     report=load(a.actual_continuation,"report.json")
     segments=checked_continuation(report,a.actual_report_pin)
     require(report["paired_proof_sha256"]==a.expected_paired_sha256
@@ -69,7 +69,12 @@ def restore_readback(a,learned219,diagnostics):
                     "shortest ingress exact unchanged actual and copied stores")
             result["actual_segment_files_sha256"]=before
             result["actual_segment_stores_unchanged"]=True
-            _write(a.output/"report.json",result);print(json.dumps(result,indent=2))
+            if after is None:
+                _write(a.output/"report.json",result);print(json.dumps(result,indent=2))
+            else:
+                after(a,parent,report,teacher,result)
+                require([dbpin(x) for x in stores]==store_guards and [filepin(p) for p in source_paths]==before,
+                        "shortest revision unchanged predecessor stores")
         finally:
             for store in reversed(stores):store.close()
 
