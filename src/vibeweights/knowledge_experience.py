@@ -102,14 +102,6 @@ class ExperienceIndex:
             raise ContractError("experience transaction/event required")
         event.validate()
         target = self.ledger.read(event.revision, access)
-        if event.evidence_revision is not None:
-            evidence = self.ledger.read(event.evidence_revision, access)
-            if evidence.scope not in ("global", target.scope):
-                raise ContractError("experience source scope cannot be widened")
-            # A claimed successful verification must at least reference a live
-            # verified record. This is necessary, not sufficient, for causality.
-            if event.kind in ("verified_success", "confirmation", "causal"):
-                self.ledger.current_verified(evidence.id, access)
         payload = json.dumps(asdict(event), sort_keys=True, separators=(",", ":"), allow_nan=False)
         old = self.db.execute(
             "SELECT revision,payload FROM knowledge_experience_v1 WHERE scope=? AND event_id=?",
@@ -118,6 +110,14 @@ class ExperienceIndex:
             if old != (target.id, payload):
                 raise ContractError("experience idempotency conflict")
             return False
+        if event.evidence_revision is not None:
+            evidence = self.ledger.read(event.evidence_revision, access)
+            if evidence.scope not in ("global", target.scope):
+                raise ContractError("experience source scope cannot be widened")
+            # A claimed successful verification must at least reference a live
+            # verified record. This is necessary, not sufficient, for causality.
+            if event.kind in ("verified_success", "confirmation", "causal"):
+                self.ledger.current_verified(evidence.id, access)
         self.db.execute("INSERT INTO knowledge_experience_v1 VALUES(?,?,?,?,?)",
                         (target.scope, event.event_id, target.id, payload, time.time_ns()))
         return True
@@ -141,6 +141,7 @@ class ExperienceIndex:
         units = {k: set() for k in KINDS}
         groups = {k: set() for k in EVIDENTIAL}
         live_groups = {k: set() for k in EVIDENTIAL}
+        evidence_ids = {k: set() for k in EVIDENTIAL}
         relevance = set()
         last_use = last_check = None
         for payload, created in rows:
@@ -152,6 +153,7 @@ class ExperienceIndex:
             units[e.kind].add((e.episode, e.expert, e.domain))
             if e.kind in EVIDENTIAL:
                 groups[e.kind].add(e.evidence_group)
+                evidence_ids[e.kind].add(e.evidence_revision)
                 try:
                     self.ledger.current_verified(e.evidence_revision, access)
                 except ContractError:
@@ -167,6 +169,7 @@ class ExperienceIndex:
             "revision": target.id, "status": target.status,
             "event_counts": counts,
             "distinct_episode_expert_domain_counts": {k: len(v) for k,v in units.items()},
+            "distinct_evidence_revision_counts": {k: len(v) for k,v in evidence_ids.items()},
             "declared_evidence_group_counts": {k: len(v) for k,v in groups.items()},
             "live_verified_evidence_group_counts": {k: len(v) for k,v in live_groups.items()},
             "relevance_tags": sorted(relevance),
