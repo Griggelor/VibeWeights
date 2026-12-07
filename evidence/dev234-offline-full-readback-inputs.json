@@ -1,0 +1,319 @@
+{
+  "contract": "dev234-offline-full-readback-inputs-v1",
+  "scope": "exact original archive inputs only; no new authority or execution",
+  "github_artifacts": [
+    {
+      "name": "source",
+      "artifact_id": 15935135664,
+      "sha256": "81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc"
+    },
+    {
+      "name": "opportunities",
+      "artifact_id": 15956133735,
+      "sha256": "b735b5804c50d2c515a751f7438d5cacabf3d53433feb5a2f5fc3d61e3d1ffad"
+    },
+    {
+      "name": "request_evidence",
+      "artifact_id": 15957366942,
+      "sha256": "9ec5815c3807d93adabb59848ca3ea5b27c74a1e6b8d25607a99a4e760828fd9"
+    },
+    {
+      "name": "models",
+      "artifact_id": 15957395703,
+      "sha256": "ab0530c8a96a75f610ccfe9f43ab0ef586451fffd798017be3a75dc875189fd1"
+    },
+    {
+      "name": "cohorts",
+      "artifact_id": 15978238248,
+      "sha256": "a90c72f562187acbd86e4827b37b6af2dff76531d064830a633b9c07d0bc0346"
+    },
+    {
+      "name": "migrated",
+      "artifact_id": 15979128356,
+      "sha256": "cf1cfdf2538bbe3a6ffbfadb662a8e633a1154ba81f10bf2bae6765bc38ea17e"
+    },
+    {
+      "name": "comparison",
+      "artifact_id": 15978669241,
+      "sha256": "6c6028f5f2b7ebf6734e2e806742cc10e4159f5d358a6b0dea75f601fe1c4d18"
+    },
+    {
+      "name": "revision",
+      "artifact_id": 15983576078,
+      "sha256": "5e58de00ad8817dd58d5008b75c8d7fc395694d95f70e62b20be577d23b608a6"
+    },
+    {
+      "name": "prior",
+      "artifact_id": 15991996141,
+      "sha256": "0ec97ebbacfd338cdf9b46d635d7c4562111cf1c027d15fdb6fb3a6b272fc42f"
+    },
+    {
+      "name": "retention",
+      "artifact_id": 15991772674,
+      "sha256": "6773ad0c1bc4f74b3486b28d89f0885a88b2a368f98986444b38a002df9a0c1e"
+    },
+    {
+      "name": "continuation_summary",
+      "artifact_id": 15993789604,
+      "sha256": "69d099bec0da7701cc94a94a02baef717f686c2c09e6f0aeecb1d0be41293a83"
+    },
+    {
+      "name": "continuation",
+      "artifact_id": 15993685961,
+      "sha256": "72b5c98bb9c62032a867de8752f73e5319a11cf53d39cdadfe5958ff5e3600c1"
+    },
+    {
+      "name": "learning_summary",
+      "artifact_id": 16000307769,
+      "sha256": "3272fa5a5aec91c5339e3ffc647604b3f13c7f57de95fef50922513d155f9862"
+    },
+    {
+      "name": "fresh",
+      "artifact_id": 15999968913,
+      "sha256": "2710a5c652c0048e172343ea026e506e967c026996b3de70cecc6e5b3ced6c95"
+    },
+    {
+      "name": "learned",
+      "artifact_id": 16002234675,
+      "sha256": "c4da0d82504068c27afe65f5899a28cdefcf1b1991a10418f98c7a46d9a70821"
+    },
+    {
+      "name": "plasticity",
+      "artifact_id": 16002419996,
+      "sha256": "51da98394de8c85af63a76251b3cc16f3b02e09cce38dd8c88073e80ab1949db"
+    },
+    {
+      "name": "ingress",
+      "artifact_id": 16002574125,
+      "sha256": "c39356bcc23a43f847738c20e06969a3b6bb30b2680f6988badfa974c6823d48"
+    },
+    {
+      "name": "perception",
+      "artifact_id": 16007181665,
+      "sha256": "943896b5eb99ce0f37ed7d298734f03455b82478cd518d96ab7f7c786e581017"
+    },
+    {
+      "name": "second",
+      "artifact_id": 16006559750,
+      "sha256": "61cd05e99e53c523a89810c541e3ad22593328cdd159bb6f524c93e7a55856aa"
+    },
+    {
+      "name": "staged",
+      "artifact_id": 16007579195,
+      "sha256": "7cfc00affdf1ec28c9548a8dc777a35c7e04d54cf5a50cf062bdc8ee8f1130d6"
+    },
+    {
+      "name": "qualification",
+      "artifact_id": 16007732385,
+      "sha256": "919bb62a040ab957a4cfe46c5dfef60be557ed49d09ae9fe79f90c571db7a53c"
+    },
+    {
+      "name": "six",
+      "artifact_id": 16007229902,
+      "sha256": "83e857455e7f723f25d8d606e6821eeb3f0506670e314b24d99b9543f457c0df"
+    },
+    {
+      "name": "mixed",
+      "artifact_id": 16008482422,
+      "sha256": "f4d13b6e9705f57fdbbf0eb93bb3ca1d40a267e455ef8d992a754b09fdb9ae56"
+    },
+    {
+      "name": "assimilation",
+      "artifact_id": 16009394661,
+      "sha256": "d3e579ef59e31ac04dc680f20fccbd105a7b6bbaad2f74ff05aa8387afd70cbd"
+    },
+    {
+      "name": "admitted",
+      "artifact_id": 16011536731,
+      "sha256": "6dbb4cb2ec8da5261094a378b62e9556c9678557813897bd41330811ff4eabcc"
+    },
+    {
+      "name": "executed",
+      "artifact_id": 16012430160,
+      "sha256": "adfee3036002faca0786cef118ca760ed0473e2639e6e1fe8ba00e606f38a64b"
+    },
+    {
+      "name": "new_cohort",
+      "artifact_id": 16012472073,
+      "sha256": "38135b702f631d330817a697a4710b014dbdf4c921df0755e8c01330653119a6"
+    },
+    {
+      "name": "plastic_arm",
+      "artifact_id": 16015135096,
+      "sha256": "c89ea719a2cb8dfb7262e7846ba0f1e5454ccb03d1075b605a4229e743af6ac2"
+    },
+    {
+      "name": "frozen_arm",
+      "artifact_id": 16013668478,
+      "sha256": "77f71a1bdd89386361988e25ac58dc807f29867b2b7ee12cb33373cca44d0d77"
+    },
+    {
+      "name": "paired",
+      "artifact_id": 16014961252,
+      "sha256": "261bf104f15fc8bbc939914766ad495c800ffb1bf82d4a8dd26fade4f11ffad8"
+    },
+    {
+      "name": "actual_continuation",
+      "artifact_id": 16015058049,
+      "sha256": "af0914f6ac7e77585a7af399304403ec811d94f7c8b316dbb90709cc02f99180"
+    },
+    {
+      "name": "shortest_cohort",
+      "artifact_id": 16013791036,
+      "sha256": "d846e1dcb8df49260729cf2acf5fbcf4466dbeff925d945f0a120dc016abba15"
+    },
+    {
+      "name": "actual_ingress",
+      "artifact_id": 16015049725,
+      "sha256": "42513a81e414813aa37dba518d65f069f75f2b5163a2e0cf5a7a68b472bf35e1"
+    },
+    {
+      "name": "actual_revision",
+      "artifact_id": 16067915254,
+      "sha256": "2aee01c6f92a895d0f6fa3859b11d5d4d416d53b7e7a1e4dda73fc15a6706430"
+    },
+    {
+      "name": "baseline_cohort",
+      "artifact_id": 16065584422,
+      "sha256": "05957704f2722390ff790642f35898b273e0cd211db5e080fcaae268b0b23b25"
+    },
+    {
+      "name": "actual_baseline",
+      "artifact_id": 16075287900,
+      "sha256": "57bbbb0b934ddb311c6f2d526b12580b9740093817cb604016f605ae7ffa5219"
+    }
+  ],
+  "local_archives": [
+    {
+      "name": "temporal_material",
+      "filename": "VibeWeights_dev229_LOCAL_EVIDENCE.zip",
+      "sha256": "00e26f8cd5ff1d64685b9fb4db747bc9d5d3d6142f37cbd9405485c890f7a409"
+    },
+    {
+      "name": "topology_evidence",
+      "filename": "VibeWeights_dev230_TOPOLOGY_EVIDENCE.zip",
+      "sha256": "140c060006efc7d9b988e87e47c15312a2efbb10857aed0a15d88d9d267af032"
+    },
+    {
+      "name": "seven_cohort",
+      "filename": "VibeWeights_dev233_ASSIMILATION_COHORT.zip",
+      "sha256": "f401302233041a07b66c81b58f022866f6b2ac68db0818dc516fede62ad0252c"
+    }
+  ],
+  "compare_arguments": [
+    "--second",
+    "second",
+    "--prior",
+    "mixed",
+    "--cohort",
+    "new_cohort",
+    "--plastic",
+    "plastic_arm",
+    "--frozen",
+    "frozen_arm",
+    "--fresh-pin",
+    "f791141f8f6d705c082e3cebd2f9cb42fb67fd6d301c86c61c3e61ee58977cf6",
+    "--output",
+    "recomputed"
+  ],
+  "readback_arguments": [
+    "--source",
+    "source",
+    "--opportunities",
+    "opportunities",
+    "--request_evidence",
+    "request_evidence",
+    "--models",
+    "models",
+    "--cohorts",
+    "cohorts",
+    "--migrated",
+    "migrated",
+    "--comparison",
+    "comparison",
+    "--revision",
+    "revision",
+    "--prior",
+    "prior",
+    "--fresh",
+    "fresh",
+    "--retention",
+    "retention",
+    "--continuation",
+    "continuation",
+    "--continuation_summary",
+    "continuation_summary",
+    "--learning_summary",
+    "learning_summary",
+    "--learned",
+    "learned",
+    "--plasticity",
+    "plasticity",
+    "--ingress",
+    "ingress",
+    "--perception",
+    "perception",
+    "--second",
+    "second",
+    "--staged",
+    "staged",
+    "--qualification",
+    "qualification",
+    "--six",
+    "six",
+    "--mixed",
+    "mixed",
+    "--assimilation",
+    "assimilation",
+    "--admitted",
+    "admitted",
+    "--executed",
+    "executed",
+    "--new_cohort",
+    "new_cohort",
+    "--plastic_arm",
+    "plastic_arm",
+    "--frozen_arm",
+    "frozen_arm",
+    "--paired",
+    "paired",
+    "--recomputed",
+    "recomputed",
+    "--key",
+    "paired-redundant-archive-a",
+    "--arm",
+    "clone-trained",
+    "--continuation-pin",
+    "6ce1a625c68be6a442bfe6e15eace9e7360c35696efe72f60e4afeae45474abd",
+    "--checkpoint-pin",
+    "257c942024e404ec9e6e482edf60e3d20840ad29346b4cf97abb5ff80569ec3e",
+    "--expected-cohort-sha256",
+    "2de4f027e6040737135e2c78fd4e9c26be33cd43051cef5b0eb8c495d433e300",
+    "--fresh-pin",
+    "f791141f8f6d705c082e3cebd2f9cb42fb67fd6d301c86c61c3e61ee58977cf6",
+    "--expected-paired-sha256",
+    "366c4bdf57154ef21a487ba8eefedb08b43512fa200fc759ef178a4201b5c7c1",
+    "--actual-continuation",
+    "actual_continuation",
+    "--actual-report-pin",
+    "c6bdd52c41018ca777d776541b54fbe6c41766b6f97d905157565355628b61e4",
+    "--shortest-cohort",
+    "shortest_cohort",
+    "--actual-ingress",
+    "actual_ingress",
+    "--actual-revision",
+    "actual_revision",
+    "--baseline-cohort",
+    "baseline_cohort",
+    "--actual-baseline",
+    "actual_baseline",
+    "--output",
+    "measured",
+    "--temporal-material-zip",
+    "temporal_material.zip",
+    "--topology-evidence-zip",
+    "topology_evidence.zip",
+    "--seven-cohort-zip",
+    "seven_cohort.zip"
+  ]
+}
