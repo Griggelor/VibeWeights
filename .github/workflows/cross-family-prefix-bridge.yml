@@ -1,0 +1,42 @@
+name: Real cross-family prefix bridge
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_cross_family_prefix_bridge.py'
+      - '.github/workflows/cross-family-prefix-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cross-family-bridge-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        donor: [qwen, smol]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned CPU dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - name: Run actual paired anchor transfer
+        run: python scripts/probe_cross_family_prefix_bridge.py --donor ${{ matrix.donor }} --output transfer-${{ matrix.donor }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prefix-transfer-${{ matrix.donor }}
+          path: transfer-${{ matrix.donor }}/
+          if-no-files-found: warn
