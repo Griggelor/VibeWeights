@@ -1,0 +1,25 @@
+{
+  "admitted_database_sha256": "6fab12a43d7ef6ebff8a4c6621a32927251c061137e29034a861e46c72bd35a3",
+  "all_checks_pass": true,
+  "all_prior_receipt_hashes_recomputed": true,
+  "all_prior_receipt_rows_equal": true,
+  "all_prior_receipts_count": 1586,
+  "contract": "dev240-postcommit-readonly-check-v1",
+  "event_sha256": "5685654b80707cd0826eee2ba0f18df53416a84152cc379f6424193e4989b05b",
+  "exact_source_guard": {
+    "bytes": 24705362,
+    "rows": 10553,
+    "sha256": "942e9149b4f446bc2d708842af7966addaa9c36fc21a0c1d618df0c520d2f8ca"
+  },
+  "heads_sha256": "d2c7aa4afed0148753f521d94538c81753954b6a224338bdf2f02831ec545257",
+  "native_population_episodes": 0,
+  "old_revision_chain_exact": true,
+  "other_sessions_unchanged": true,
+  "plan_report_sha256": "8738b11dc13c34c363d45a2ab8e577bb782cd1c858a8469b910f438bf8fdc9d0",
+  "report_sha256": "979002742469ee52b138482b3c8fe33a2b9d70f1a44601362c6d1e705ff3a778",
+  "revision_chain_length": 5,
+  "same_session_count": 1346,
+  "source_database_sha256": "77518e980748096de883cdc66323979c4200023baf97b9663e1c0dcb5273eb82",
+  "sqlite_quick_check": "ok",
+  "status": "COMPLETED"
+}
