@@ -94,6 +94,8 @@ class KnowledgeLedger:
         ''')
         from .knowledge_experience import ExperienceIndex
         self.experience = ExperienceIndex(self)
+        from .guarded_knowledge import GuardedKnowledge
+        self.guarded = GuardedKnowledge(self)
     def close(self):
         if self._owns_connection: self.db.close()
     def __enter__(self): return self
