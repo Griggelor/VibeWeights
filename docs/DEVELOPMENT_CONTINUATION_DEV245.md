@@ -1,0 +1,15 @@
+# Development continuation dev245 — K1 experience index candidate
+
+Date: 07.12.2026. Base: actual dev244 PR250 head 685dee1c68481fcaf3b604b57135fdc19b07fd5b (not the older measured report commit). Numerical workstream stays closed. No existing evidence reinterpreted.
+
+## Implemented
+- ExperienceIndex is initialized by KnowledgeLedger on its existing SQLite connection, including shared Application journal. Append-only table, scope/event ID idempotency, exact revision binding, immutable rows via triggers, bounded cold reconstruction. No second database or cognitive router.
+- Separate event categories for opportunity, retrieval, use, causal contribution, verified success, failure, unknown, confirmation/doubt/conflict/refutation/clarification, relevance and confidence metadata. Evidence-backed events reference a separate ledger revision, declared common-origin cluster and verifier. Positive claims require live VERIFIED evidence at new write. Exact retries remain idempotent after evidence invalidation.
+- Projection separates raw events, distinct episode/expert/domain counts, unique evidence revisions, declared group counts and live VERIFIED evidence group counts. These are counts, NOT statistically independent samples or an evidence score. Core/rare/critical tags do not change truth status. Confidence remains unknown; numeric calibration not implemented.
+- No change to knowledge heads, no automatic promotion, no implicit logging of successful use at READ. Trusted host must supply correctly attributed events; opaque material/episode IDs are metadata, not content. Same-scope access is a logical host boundary only.
+
+## Candidate gates
+New tests: exact retry, collision, correlated evidence, cold reconstruction, stale evidence, relevance separation, absent confidence, scope denial, rollback on shared connection, immutable row and bounded projection. Run python -m pytest -q tests/test_knowledge_experience_v08.py plus regular CI. No local execution: network DNS to GitHub unavailable in this container; repo source accessible through GitHub connector, no prior chat source ZIP mounted. No measurements claimed until CI. Full K1 remains open: automatic production-path observation/attribution, lineage-backed independence rather than declared grouping, explicit clarification linking and calibration remain open.
+
+## Next
+K2 guarded proposal/promotion/conflict transitions without changing legacy raw store semantics; no unverified counterclaim may replace a verified head on the guarded path. General integration requires auditing all productive write sites and existing correction callers. In parallel prepare actual small-model L1 evaluation, independent language holdouts and structural assimilation for at least two model families; no teacher-only or original-model reproduction counted as assimilation. Exact model revisions/licensing and frozen baseline first. DL1 remains open. Sequential reconciliation of dev219 onward still required; no direct main merge from this candidate.
