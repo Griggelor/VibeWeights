@@ -1,0 +1,42 @@
+name: Real small-model language baselines
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_real_language_baselines.py'
+      - '.github/workflows/real-language-baselines.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: real-language-baselines-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  frozen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen, smol]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned CPU dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - name: Run actual synthetic dialogue and structural baseline
+        run: python scripts/probe_real_language_baselines.py --model ${{ matrix.model }} --output baseline-${{ matrix.model }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-language-${{ matrix.model }}
+          path: baseline-${{ matrix.model }}/
+          if-no-files-found: warn
