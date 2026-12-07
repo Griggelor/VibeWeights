@@ -124,7 +124,7 @@ def direct_receiver_prefix(name,expected):
     cfg=AutoConfig.from_pretrained(folder,local_files_only=True,trust_remote_code=False)
     cfg.num_hidden_layers=CUT
     if isinstance(getattr(cfg,"layer_types",None),list):cfg.layer_types=cfg.layer_types[:CUT]
-    prefix=AutoModel.from_config(cfg,trust_remote_code=False,attn_implementation="eager").eval()
+    prefix=AutoModel.from_config(cfg,trust_remote_code=False,attn_implementation="eager",dtype=torch.float32).float().eval()
     prefix.norm=torch.nn.Identity()
     wanted=list(prefix.state_dict())
     with safe_open(str(folder/"model.safetensors"),framework="pt",device="cpu") as f:
@@ -133,6 +133,8 @@ def direct_receiver_prefix(name,expected):
         # No full AutoModelForCausalLM, no LM head or later layer loaded.
         prefix.load_state_dict({"{}".format(k):f.get_tensor("model."+k).float() for k in wanted},strict=True)
     prefix.requires_grad_(False)
+    if any(t.is_floating_point() and t.dtype!=torch.float32 for t in prefix.state_dict().values()):
+        raise RuntimeError("cold receiver precision mismatch")
     if state_hash(prefix)!=expected:raise RuntimeError("cold prefix hash mismatch")
     tok=AutoTokenizer.from_pretrained(folder,local_files_only=True,trust_remote_code=False,use_fast=True)
     if not tok.is_fast:raise RuntimeError("offset-aware tokenizer required")
