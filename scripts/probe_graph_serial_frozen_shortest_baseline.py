@@ -17,7 +17,8 @@ from probe_graph_serial_persistent_revision import load
 REVISION="05802a6f8d0a7464641dd7814e0a5e5bfbcbe16697633dc95adc4ddd5e1b79d6"
 COHORT="56111da94d0f613ac3ae5ba419ce9c97077ddb803129fb25e81eacb5bc5c53f5"
 
-def diagnose(a,prior,continuation,teacher_rows,recomputed,*,after=None):
+def diagnose(a,prior,continuation,teacher_rows,recomputed,*,after=None,cold_after=None):
+    require(after is None or cold_after is None,"baseline mutually exclusive callbacks")
     ingress=load(a.actual_ingress,"report.json")
     require(ingress==recomputed and _hash(ingress)==INGRESS_PIN,"baseline exact actual ingress")
     rev=load(a.actual_revision,"report.json")
@@ -40,6 +41,19 @@ def diagnose(a,prior,continuation,teacher_rows,recomputed,*,after=None):
         try:
             view=EvolvedPerceptionRevision(store,prior,continuation,teacher_rows,ingress,expected_revision_sha256=REVISION)
             require(view.event==rev["revision"] and view.checkpoint()==REVISION,"baseline cold revision restore")
+            if cold_after is not None:
+                # Admission is a cold metadata transaction, not a native probe.
+                require(prior.resources()["resident_bytes"]==0,"baseline cold callback requires no resident material")
+                result,traces=cold_after(a,prior,view)
+                require(view.checkpoint()==REVISION and prior.checkpoint()==prior_pin
+                        and dbpin(prior.live)==prior_guard and prior.current_heads==heads
+                        and _head_pin(prior.current_heads)==head_pin and dbpin(store)==store_guard
+                        and filepin(src)==source_pin and prior.resources()["resident_bytes"]==0,
+                        "baseline cold callback unchanged historical source")
+                result["source_unchanged"]=True;result["cold_released"]=True
+                _write(a.output/"traces.json",traces)
+                _write(a.output/"report.json",result);print(json.dumps(result,indent=2))
+                return
             proof=load(a.qualification,"report.json");seal=load(a.staged,"sealed.json")
             child=SecondSkillCandidate(a.staged/"candidates"/proof["selected"],expected_sha256=CHILD,weight_budget_bytes=MAX_CHILD_BYTES)
             peer=SecondSkillPeer(NEW_OWNER,child,proof,seal,expected_report_sha256=_hash(proof),expected_seal_sha256=SEAL)
