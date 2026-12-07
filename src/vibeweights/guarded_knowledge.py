@@ -29,13 +29,21 @@ class GuardedKnowledge:
         self.db.executescript("""
         CREATE TABLE IF NOT EXISTS knowledge_proposal_v1(
             proposal INTEGER PRIMARY KEY REFERENCES knowledge_v1(id),
-            scope TEXT NOT NULL, target_key TEXT NOT NULL,
+            scope TEXT NOT NULL, target_key TEXT NOT NULL, target_topic TEXT NOT NULL,
             expected INTEGER REFERENCES knowledge_v1(id));
         CREATE TABLE IF NOT EXISTS knowledge_review_v1(
             review_id TEXT NOT NULL, scope TEXT NOT NULL,
             proposal INTEGER NOT NULL REFERENCES knowledge_proposal_v1(proposal),
             result INTEGER NOT NULL REFERENCES knowledge_v1(id),
             receipt TEXT NOT NULL, PRIMARY KEY(scope,review_id));
+        CREATE TRIGGER IF NOT EXISTS knowledge_proposal_no_update_v1
+            BEFORE UPDATE ON knowledge_proposal_v1 BEGIN SELECT RAISE(ABORT,'immutable proposal'); END;
+        CREATE TRIGGER IF NOT EXISTS knowledge_proposal_no_delete_v1
+            BEFORE DELETE ON knowledge_proposal_v1 BEGIN SELECT RAISE(ABORT,'immutable proposal'); END;
+        CREATE TRIGGER IF NOT EXISTS knowledge_review_no_update_v1
+            BEFORE UPDATE ON knowledge_review_v1 BEGIN SELECT RAISE(ABORT,'immutable review'); END;
+        CREATE TRIGGER IF NOT EXISTS knowledge_review_no_delete_v1
+            BEFORE DELETE ON knowledge_review_v1 BEGIN SELECT RAISE(ABORT,'immutable review'); END;
         """)
 
     def _head(self, scope, key):
@@ -61,13 +69,8 @@ class GuardedKnowledge:
             require(self._head(scope,pkey) is None,"duplicate proposal")
             p = self.ledger._store_locked(access,scope=scope,key=pkey,topic=pkey,
                 values=values,source=source,kind="hypothesis",status="HYPOTHESIS")
-            self.db.execute("INSERT INTO knowledge_proposal_v1 VALUES(?,?,?,?)",
-                            (p.id,scope,key,expected))
-            # The proposed topic is not the searchable VERIFIED topic.
-            # Bind it into a separate immutable proposal metadata record.
-            meta_key = pkey+":topic"
-            self.ledger._store_locked(access,scope=scope,key=meta_key,topic=topic,
-                values=(p.id,),source=source,kind="hypothesis",status="HYPOTHESIS")
+            self.db.execute("INSERT INTO knowledge_proposal_v1 VALUES(?,?,?,?,?)",
+                            (p.id,scope,key,topic,expected))
             return p
 
     def review(self, access, *, review_id, proposal, evidence, evidence_group,
@@ -88,10 +91,10 @@ class GuardedKnowledge:
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             p = self.ledger.read(proposal,access)
-            row = self.db.execute("SELECT scope,target_key,expected FROM knowledge_proposal_v1 WHERE proposal=?",
+            row = self.db.execute("SELECT scope,target_key,target_topic,expected FROM knowledge_proposal_v1 WHERE proposal=?",
                                   (proposal,)).fetchone()
             require(row is not None and row[0]==p.scope,"guarded proposal binding")
-            scope,key,expected = row
+            scope,key,topic,expected = row
             request = {"proposal":proposal,"evidence":evidence,"evidence_group":evidence_group,
                        "verifier":verifier_id,"disposition":disposition}
             replay = self.db.execute("SELECT result,receipt FROM knowledge_review_v1 WHERE scope=? AND review_id=?",
@@ -109,14 +112,11 @@ class GuardedKnowledge:
             require(proof.scope in ("global",scope),"guarded proof scope")
             require(proof.id not in (p.id,expected) and proof.source != p.source,
                     "separate proof origin required")
-            meta = self.ledger.read(self._head(scope,p.key+":topic"),access)
-            require(meta.status=="HYPOTHESIS" and meta.values==(p.id,),
-                    "guarded topic binding")
             if old is not None:
-                require(old.topic==meta.topic,"guarded topic cannot change")
+                require(old.topic==topic,"guarded topic cannot change")
             require(verifier(p,old,proof,disposition) is True,"independent review refused")
             values = p.values if disposition=="VERIFIED" else old.values
-            r = self.ledger._store_locked(access,scope=scope,key=key,topic=meta.topic,
+            r = self.ledger._store_locked(access,scope=scope,key=key,topic=topic,
                 values=values,source="k2:"+digest([scope,review_id]),kind="semantic",
                 status=disposition,expected=expected,parents=(proof.id,))
             # A proof depending on the replaced head cannot justify replacing it.
@@ -126,7 +126,7 @@ class GuardedKnowledge:
             kind = {"VERIFIED":"confirmation","UNCERTAIN":"doubt",
                     "CONFLICTED":"contradiction","INVALIDATED":"refutation"}[disposition]
             event = ExperienceEvent("k2:"+digest([scope,review_id]),r.id if disposition=="VERIFIED" else old.id,
-                        review_id,verifier_id,"host-review",kind,meta.topic,
+                        review_id,verifier_id,"host-review",kind,topic,
                         evidence_revision=proof.id,evidence_group=evidence_group,verifier=verifier_id)
             self.ledger.experience._append_locked(access,event)
             receipt = {"request":request,"old":expected,"result":r.id,"target":key,
