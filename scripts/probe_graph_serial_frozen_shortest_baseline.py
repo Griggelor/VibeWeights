@@ -8,7 +8,7 @@ from vibeweights.serial_persistent_runtime import _head_pin
 from vibeweights.serial_second_readout import SecondSkillCandidate,MAX_CHILD_BYTES
 from vibeweights.serial_second_peer import SecondSkillPeer,NEW_OWNER
 from vibeweights.serial_shortest_skill import checker,teacher
-from vibeweights.serial_frozen_shortest_baseline import CONTRACT,inspect_groups,assess,classify
+from vibeweights.serial_frozen_shortest_baseline import CONTRACT,inspect_groups,assess,classify,pair_discrimination
 from probe_graph_serial_six_continuation import main,CHILD,SEAL
 from probe_graph_serial_shortest_ingress import restore_readback,filepin
 from probe_graph_serial_selection_readback import require,dbpin
@@ -52,6 +52,8 @@ def diagnose(a,prior,continuation,teacher_rows,recomputed):
                    "population_sha256":prior.grant["population_sha256"],"owners":prior.grant["owners"],
                    "heads_sha256":head_pin,"cohort_sha256":COHORT,"old_controls_sha256":_hash(prior.rows),
                    "encoder_sha256":view.event["impulse_sha256"],"budget":prior.grant["budget"],
+                   "schedule":{**{f"new-{i}":_hash(r["payload"]) for i,r in enumerate(data)},
+                               **{f"control-{i}":_hash(r["payload"]) for i,r in enumerate(prior.rows)}},
                    "scope":"frozen-external-all-subset-diagnostics","learning_authorized":False,
                    "population_episode_authorized":False,"admission_authorized":False}
             records=[];controls=[]
@@ -67,6 +69,8 @@ def diagnose(a,prior,continuation,teacher_rows,recomputed):
             for p in peers.values():p.ready()
             app.release();child.t.clear()
             new=classify(records);old=classify(controls)
+            new['paired_discrimination']=pair_discrimination(data,records)
+            require(new['paired_discrimination']['pairs']==48,'baseline exact 48 matched pairs')
             gates={"exact_revision":view.checkpoint()==REVISION,"actual_six_materials":len(peers)==6,
                    "complete_new_cases":new["cases"]==104,"complete_new_subsets":new["subset_attempts"]==6656,
                    "complete_old_controls":old["cases"]==8 and old["subset_attempts"]==512,
