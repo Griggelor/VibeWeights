@@ -22,7 +22,7 @@ def check(data,excluded):
                 require(r['structure'] is None and r['expected'] is None and p[0] in (77,98,99),'runtime opaque')
                 continue
             n,e,s,t=decode(p[1:]);sig=structural_signature(n,e)
-            require(sig==r['structure'] and sig not in seen and r['family']==str(p[0]) and cyclic(n,e)==(r['topology']=='cyclic'),'runtime fresh structure')
+            require(sig==r['structure'] and sig not in seen and r['family']==str(p[0]) and r['topology'] in ('dag','cyclic') and cyclic(n,e)==(r['topology']=='cyclic'),'runtime fresh structure')
             groups.setdefault(sig,[]).append(r)
         for sig,g in groups.items():
             if len(g)==2:
