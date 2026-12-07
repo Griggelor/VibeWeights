@@ -20,6 +20,10 @@ SEED=230101
 DISTANCES=((1,2),(3,4),(5,6),(7,8),(9,10),(10,11))
 QUOTA=6
 
+def quota(family,pair):
+    # With n<=12, a DAG of diameter11 is uniquely the directed chain.
+    return 1 if family=="dag" and pair==(10,11) else QUOTA
+
 def exclusions(source):
     require(digest(source)==SOURCE,"dev230 exact dev228 archive")
     with zipfile.ZipFile(source) as z:
@@ -81,7 +85,7 @@ def prepare(source):
     excluded=exclusions(source);seen=set(excluded);rows=[]
     rng=random.Random(SEED)
     for family in ("dag","cyclic"):
-        pending={p:QUOTA for p in DISTANCES};unreachable=12
+        pending={p:quota(family,p) for p in DISTANCES};unreachable=12
         for _ in range(500000):
             if not any(pending.values()) and not unreachable:break
             n,e=draw(rng,family)
@@ -110,13 +114,13 @@ def prepare(source):
         require(not any(pending.values()) and unreachable==0,"dev230 fresh family exhausted")
     rng.shuffle(rows);audit(rows,excluded)
     pins={"contract":CONTRACT,"status":"PREPARED","source_data_sha256":DATA,
-          "excluded_count":9058,"excluded_sha256":_hash(excluded),"new_structures":96,
-          "cases":168,"matched_pairs":72,"unreachable":24,"seed":SEED,
+          "excluded_count":9058,"excluded_sha256":_hash(excluded),"new_structures":91,
+          "cases":158,"matched_pairs":67,"unreachable":24,"seed":SEED,
           "rows_sha256":_hash(rows),"learning_authorized":False,"admission_authorized":False}
     return excluded,rows,pins
 
 def audit(rows,excluded):
-    require(len(excluded)==len(set(excluded))==9058 and len(rows)==168,"dev230 bounds")
+    require(len(excluded)==len(set(excluded))==9058 and len(rows)==158,"dev230 bounds")
     groups={};payloads=set();counts=Counter()
     for r in rows:
         n,e,s,t=decode(r["payload"][1:]);sig=structural_signature(n,e)
@@ -141,7 +145,7 @@ def audit(rows,excluded):
                     and a["pair_id"]==b["pair_id"]==_hash(sorted(_hash(r["payload"]) for r in group)),
                     "dev230 matched pair identity")
             counts[family,p]+=1
-    require(len(groups)==96 and counts==Counter({(f,p):QUOTA for f in ("dag","cyclic") for p in DISTANCES})
+    require(len(groups)==91 and counts==Counter({(f,p):quota(f,p) for f in ("dag","cyclic") for p in DISTANCES})
             +Counter({(f,None):12 for f in ("dag","cyclic")}),"dev230 exact full horizon quotas")
     return True
 
