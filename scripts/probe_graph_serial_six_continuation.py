@@ -71,6 +71,8 @@ def main(*,readback=None):
         p.add_argument('--actual-report-pin',required=True)
         p.add_argument('--shortest-cohort',type=Path,required=True)
         p.add_argument('--actual-ingress',type=Path)
+        p.add_argument('--actual-revision',type=Path)
+        p.add_argument('--baseline-cohort',type=Path)
     a=p.parse_args();a.mode='plastic';torch.set_num_threads(2)
     require((a.key,a.arm)==("paired-redundant-archive-a","clone-trained"),"six runtime canonical actual source")
     key,arm=a.key,a.arm;session=key.rsplit("-archive-",1)[0];checkpoint,_=CURRENT_PINS[key]
