@@ -96,7 +96,7 @@ def _schedule(schedule):
         identifier(s["episode"]);_hex(s["payload_sha256"])
         require(s["episode"] not in seen and not (held and s["learn"]),"learning unique practice-before-held schedule")
         seen.add(s["episode"]);held=held or not s["learn"];practice+=int(s["learn"])
-    require(practice>0 and held,"learning schedule requires practice and held")
+    require(held,"learning schedule requires frozen evaluation")
     return practice
 
 
@@ -121,9 +121,9 @@ def plan_learning(prior,*,expected_checkpoint_sha256,authority_sha256,verifier_s
             "baseline_guard":baseline_guard(prior.live.db),"base_heads_sha256":_head_pin(prior._bases),
             "authority_sha256":authority_sha256,"verifier_sha256":verifier_sha256,"oracle_id":oracle_id,
             "schedule":schedule,"max_learning_episodes":practice,"max_new_episodes":len(schedule),
-            "max_head_updates":practice*5,"mutable_owners":["learned"],
+            "max_head_updates":practice*5,"mutable_owners":["learned"] if practice else [],
             "weight_budget_bytes":prior._cap,"episode_budget":prior._plan["episode_budget"],
-            "authorize_learning":True,"authorize_material_changes":False}
+            "authorize_learning":bool(practice),"authorize_material_changes":False}
 
 
 def _checkpoint(e,pin,seq,previous,boundary,episode=None,receipt=None,updates=None):
@@ -382,6 +382,7 @@ def require_learning(pop,session,episode,learn):
     require(type(app) is LearningApplication and type(pop) is PersistentPopulation and app._pop is pop
             and g["marker"] is _MARKER and g["running"] and not g["closed"] and session==app.session
             and episode==g["episode"] and learn is g["learn"]
+            and (not learn or app._learning["authorize_learning"] is True)
             and app._current_pin==g["previous_checkpoint"],"learning exact managed authority")
 
 
