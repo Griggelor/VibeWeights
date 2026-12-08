@@ -3,7 +3,7 @@
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)
-![Research stage](https://img.shields.io/badge/research-dev290-candidate-blue)
+![Research stage](https://img.shields.io/badge/research-dev290-measured-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue)
 
 **Local-first AI research · Decentralized neural experts · Weight-space programming · Continual learning**
@@ -18,7 +18,9 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 ## Current research status
 
-**Current pointer (08.12.2026): dev230 integrated; dev286–288 CPU PASS; dev289 Linux PASS/Windows pending; dev290 actual native memory withholding candidate.** dev231 combined-base checks passed, main CPU pending. dev290 compares 24 new tasks/model across full/repeat/withheld payload/withheld distractor/substitution using exact frozen Qwen12/Smol24 fragments, planned240 actual forwards; fixed neutral fallback and typed host-delivered payload limit claims, no causal K1 admission or training. Actual and CI running. Full K1/K2, DL1–4, general assimilation and physical target acceptance open. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV290_POINTER.md). Earlier entries below are historical.
+**Current pointer (08.12.2026): dev231 integrated; dev289–290 CPU PASS; dev290 actual native memory withholding both scientific gates FAIL.** Both actual jobs succeeded, all 240 predictions and SQLite evidence audited. Qwen21/24 full and substitution, Smol22/24 but failed neutral omission; no causal K1 admission or learned retrieval claim. Main merge CI pending; next dev232 sequential reconciliation. Full K1/K2, L1/L2, DL1–4, general assimilation and physical target acceptance open. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV290_ACTUAL_POINTER.md). Earlier entries below are historical.
+
+**Historical pointer (08.12.2026): dev230 integrated; dev286–288 CPU PASS; dev289 Linux PASS/Windows pending; dev290 actual native memory withholding candidate.** dev231 combined-base checks passed, main CPU pending. dev290 compares 24 new tasks/model across full/repeat/withheld payload/withheld distractor/substitution using exact frozen Qwen12/Smol24 fragments, planned240 actual forwards; fixed neutral fallback and typed host-delivered payload limit claims, no causal K1 admission or training. Actual and CI running. Full K1/K2, DL1–4, general assimilation and physical target acceptance open. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV290_POINTER.md). Earlier entries below are historical.
 
 **Historical pointer (08.12.2026): dev230 integrated; dev282–285 CPU PASS; dev286–289 production candidates.** dev231 reconciliation pending; dev286/287 Linux passed, Windows pending. dev288 explicit bounded formal necessity assessment with actual symbolic baseline/single-premise withholding and independent verifier, scoped causal evidence only for conditional entailment; dev289 exact domain/expert/material experience projections. New CI running. No neural inference or full K1/K2 acceptance. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV289_POINTER.md). Earlier entries below are historical.
 
