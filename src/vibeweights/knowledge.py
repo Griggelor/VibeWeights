@@ -160,11 +160,29 @@ class KnowledgeLedger:
         rid=cur.lastrowid
         self.db.execute('INSERT INTO knowledge_heads_v1 VALUES(?,?,?) ON CONFLICT(scope,key) DO UPDATE SET id=excluded.id',(scope,key,rid))
         return self.read(rid,access)
-    def search(self,access,*,topic=None,kind=None,source=None,status='VERIFIED',space=None,query=None,limit=8,scan_limit=4096,since_ns=None,until_ns=None):
+    def _live_prefix(self, access, candidates, limit, scan_limit):
+        """Filter before limiting; an exhausted scan is not an empty result."""
+        hits=[]
+        for examined,rid in enumerate(candidates,1):
+            if examined>scan_limit:raise ContractError('live knowledge scan budget exceeded')
+            try:self.current_verified(rid,access)
+            except ContractError as exc:
+                # A stale/unverified dependency is an ordinary unavailable
+                # candidate. Other contract failures (e.g. graph bound) are not.
+                if str(exc)!='current verified knowledge required':raise
+                continue
+            hits.append(rid)
+            if len(hits)==limit:break
+        return tuple(hits)
+
+    def search(self,access,*,topic=None,kind=None,source=None,status='VERIFIED',space=None,query=None,limit=8,scan_limit=4096,since_ns=None,until_ns=None,live=False):
         """Current heads only. Exact indexed filters; optional bounded exact cosine scan.
         No claim of semantic alignment: caller supplies compatible versioned embeddings.
+        live=True filters unavailable dependency chains before the result limit.
+        It is an availability observation, not a reservation against later writes.
         """
         integer(limit,1,128); integer(scan_limit,1,100_000)
+        if type(live) is not bool or (live and status!='VERIFIED'):raise ContractError('live search requires verified status')
         if status is not None and status not in STATES: raise ContractError('status filter')
         if kind is not None and kind not in KINDS: raise ContractError('kind filter')
         if (space is None)!=(query is None): raise ContractError('query space required')
@@ -176,7 +194,11 @@ class KnowledgeLedger:
         if since_ns is not None and until_ns is not None and since_ns>until_ns: raise ContractError('invalid time range')
         sql='SELECT k.id,k.embedding FROM knowledge_v1 k JOIN knowledge_heads_v1 h ON h.id=k.id WHERE '+' AND '.join(where)
         if query is None:
-            return tuple(r[0] for r in self.db.execute(sql+' ORDER BY k.id DESC LIMIT ?',(*args,limit)))
+            if not live:
+                return tuple(r[0] for r in self.db.execute(sql+' ORDER BY k.id DESC LIMIT ?',(*args,limit)))
+            rows=self.db.execute(sql+' ORDER BY k.id DESC LIMIT ?',(*args,scan_limit+1))
+            try:return self._live_prefix(access,(r[0] for r in rows),limit,scan_limit)
+            finally:rows.close()
         q=vector(query,unit=True)
         row=self.db.execute('SELECT width FROM knowledge_spaces_v1 WHERE space=?',(space,)).fetchone()
         if row is None: return ()
@@ -184,14 +206,20 @@ class KnowledgeLedger:
         rows=self.db.execute(sql+' ORDER BY k.id LIMIT ?',(*args,scan_limit+1)).fetchall()
         if len(rows)>scan_limit: raise ContractError('embedding scan budget exceeded')
         scores=[(math.fsum(a*b for a,b in zip(q,json.loads(emb))),rid) for rid,emb in rows]
-        return tuple(rid for _,rid in sorted(scores,key=lambda t:(-t[0],t[1]))[:limit])
+        ranked=tuple(rid for _,rid in sorted(scores,key=lambda t:(-t[0],t[1])))
+        return self._live_prefix(access,ranked,limit,scan_limit) if live else ranked[:limit]
     def link(self,access,src,relation,dst):
         if self.db.in_transaction: raise ContractError('nested public knowledge write')
         identifier(relation); a=self.read(src,access); b=self.read(dst,access)
         if a.scope!=b.scope and b.scope!='global': raise ContractError('relation scope cannot be widened')
         with self.db: self.db.execute('INSERT OR IGNORE INTO knowledge_links_v1 VALUES(?,?,?)',(src,relation,dst))
-    def related(self,access,src,relation,*,limit=8):
-        self.read(src,access); identifier(relation); integer(limit,1,128)
+    def related(self,access,src,relation,*,limit=8,live=False,scan_limit=4096):
+        if type(live) is not bool:raise ContractError('live related contract')
+        self.current_verified(src,access) if live else self.read(src,access)
+        identifier(relation); integer(limit,1,128); integer(scan_limit,1,100_000)
         scopes=access.scopes
         sql='SELECT l.dst FROM knowledge_links_v1 l JOIN knowledge_v1 k ON k.id=l.dst WHERE l.src=? AND l.relation=? AND k.scope IN ('+','.join('?' for _ in scopes)+') ORDER BY l.dst LIMIT ?'
-        return tuple(r[0] for r in self.db.execute(sql,(src,relation,*scopes,limit)))
+        if not live:return tuple(r[0] for r in self.db.execute(sql,(src,relation,*scopes,limit)))
+        rows=self.db.execute(sql,(src,relation,*scopes,scan_limit+1))
+        try:return self._live_prefix(access,(r[0] for r in rows),limit,scan_limit)
+        finally:rows.close()
