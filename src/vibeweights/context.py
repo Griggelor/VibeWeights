@@ -64,6 +64,33 @@ class WorkingContext:
             self.ledger.current_verified(rid,self.access.get(expert,Access(expert)))
             checked.add((expert,rid))
 
+    def commit_verified_result(self,result,access,**fields):
+        """Trusted legacy REMEMBER: validate and write in one source transaction.
+
+        The caller already verified the goal. This is not a new independent
+        evidence source, nor an atomic transaction with an external event log.
+        """
+        ledger=self.ledger
+        if ledger.db.in_transaction:raise ContractError('nested public knowledge write')
+        with ledger.db:
+            ledger.db.execute('BEGIN IMMEDIATE')
+            self.validate_reads()
+            scope=fields['scope']
+            if any(f['scope'] not in ('global',scope) for f in result['facts']) or any(
+                    h['scope'] not in ('global',scope) for h in result['hypotheses']):
+                raise ContractError('memory run scope cannot be widened')
+            roots=set(fields['parents'])
+            for expert,op,rid,_,records in self.trace:
+                if op==int(Op.READ):roots.add(rid)
+            if len(roots)>64:raise ContractError('memory source parent bound')
+            for rid in roots:
+                rec=ledger.current_verified(rid,access)
+                if rec.scope not in ('global',scope):
+                    raise ContractError('memory run scope cannot be widened')
+            fields['parents']=tuple(sorted(roots))
+            record=ledger._store_locked(access,**fields)
+            return ledger.current_verified(record.id,access)
+
     def apply(self,expert,action,*,allow_remember=False):
         if self.actions>=self.limits.actions: raise ContractError('memory action budget exhausted')
         self.actions+=1
