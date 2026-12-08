@@ -3,7 +3,7 @@
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)
-![Research stage](https://img.shields.io/badge/research-dev285-candidate-blue)
+![Research stage](https://img.shields.io/badge/research-dev287-candidate-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue)
 
 **Local-first AI research · Decentralized neural experts · Weight-space programming · Continual learning**
@@ -18,7 +18,9 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 ## Current research status
 
-**Current pointer (08.12.2026): dev229 integrated; dev281 CPU PASS; dev282–285 production candidates.** dev230 combined-base checks pending. dev282 guarded read-only runs; dev283 exact invocation-view opportunity vs retrieved; dev284 formal witness must be present in actual view, separately attributes use; dev285 live dependency-valid runtime search/related, preserves historical queries. dev282–284 Linux CI passed, Windows pending; dev285 CI running. No new model inference, dev279 scientific gates remain failed. Full K1/K2, DL1–4, general assimilation and physical target Objective1 still open. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV285_POINTER.md) for exact heads, CI and next gates. Earlier entries below are historical.
+**Current pointer (08.12.2026): dev230 integrated; dev282–285 CPU PASS; dev286–287 production candidates.** dev230 merged after original/combined-base/main CI,5/5 exact measured blobs; dev231 reconciliation underway. dev286 rechecks loaded records before memory callbacks and all actual reads before release, dev287 atomically rechecks standalone REMEMBER sources and preserves conservative cross-expert lineage, fails closed on commit failure; CI pending. No new model inference, dev279 scientific gates remain failed. Full K1/K2, DL1–4, general assimilation and physical target Objective1 still open. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV287_POINTER.md) for exact heads, CI and next gates. Earlier entries below are historical.
+
+**Historical pointer (08.12.2026): dev229 integrated; dev281 CPU PASS; dev282–285 production candidates.** dev230 combined-base checks pending. dev282 guarded read-only runs; dev283 exact invocation-view opportunity vs retrieved; dev284 formal witness must be present in actual view, separately attributes use; dev285 live dependency-valid runtime search/related, preserves historical queries. dev282–284 Linux CI passed, Windows pending; dev285 CI running. No new model inference, dev279 scientific gates remain failed. Full K1/K2, DL1–4, general assimilation and physical target Objective1 still open. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV285_POINTER.md) for exact heads, CI and next gates. Earlier entries below are historical.
 
 **Historical pointer (08.12.2026): dev229 integrated; dev279 measured (both scientific gates FAIL, CPU PASS); dev280 guarded relation CPU PASS; dev281 runtime READ experience candidate.** dev229 merged after original/combined-base/current main CI,6/6 exact measured blobs. dev280 all4 CPU jobs passed. dev281 records actual scoped READ observations with exact artifact provenance and atomic run receipt, excludes search hits and duplicate loads, no inferred usage/causal/truth credit, CI running. No new neural model measurement this round. dev272 larger cancelled, dev258/263 execution unresolved. Full K1/K2, DL1–4, general assimilation and physical target Objective1 still open. See [current continuation](docs/DEVELOPMENT_CONTINUATION_DEV281_POINTER.md) for exact heads, CI and next gates. Earlier entries below are historical.
 
