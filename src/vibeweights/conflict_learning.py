@@ -27,7 +27,7 @@ def open_case(l, d, entity):
 
 
 def record_conflict(l, task, d, entity, outputs):
-    """Caller holds the source guard; head change and repair case commit together."""
+    """Caller holds the source guard; observed disagreement and hold commit together."""
     if not l.knowledge.db.in_transaction or not l._guard_depth:
         raise ContractError('conflict guard required')
     known={v for v in outputs.values() if v is not None}
@@ -40,12 +40,12 @@ def record_conflict(l, task, d, entity, outputs):
     affected=l.dependencies.descendants(affected)
     # Intents without an artifact are not operational reconstruction targets.
     affected={e for e in affected if l.db.execute('SELECT 1 FROM experts WHERE id=?',(e,)).fetchone()}
-    # Preserve the old fact and all competing outputs for review. The head is
-    # not verified and cannot be consumed by the ordinary memory/learning path.
-    rec=l.knowledge._store_locked(l.access,scope='global',key=f'{d.topic}:entity:{entity}',topic=d.topic,
-        values=prior.values if prior else tuple(sorted(known)),source='conflict:'+_hash(task),
-        status='CONFLICTED',expected=None if prior is None else prior.id)
-    case={'task':task,'domain':asdict(d),'entity':entity,'outcome':'CONFLICT','answer':None,
+    # Observed disagreement justifies an operational hold, not an epistemic
+    # downgrade. Preserve the canonical head (or its absence) exactly.
+    rec=l.knowledge._store_locked(l.access,scope='global',key='k2:conflict-observation:'+_hash(task),
+        topic='k2:conflict-observation',values=tuple(sorted(known)),
+        source='conflict:'+_hash(task),kind='episodic',status='OBSERVED')
+    case={'contract':'conflict-hold-v2','task':task,'domain':asdict(d),'entity':entity,'outcome':'CONFLICT','answer':None,
           'experts':sorted(outputs),'outputs':outputs,'suspects':suspects,'affected':sorted(affected),
           'prior_id':None if prior is None else prior.id,'uncertain_id':rec.id,'conflict_case':task}
     l.knowledge.db.execute('INSERT INTO conflict_cases_v08(task,topic,entity,receipt,uncertain_id) VALUES(?,?,?,?,?)',
@@ -95,7 +95,13 @@ class ConflictLearning:
             else:
                 if c['closed']: raise ContractError('closed conflict')
                 current=_head(l,d,entity)
-                if current is None or current.id!=obs['uncertain_id'] or current.status!='CONFLICTED':
+                if obs.get('contract')=='conflict-hold-v2':
+                    held=l.knowledge.read(obs['uncertain_id'],l.access)
+                    if (None if current is None else current.id)!=obs['prior_id'] or held.status!='OBSERVED' or held.topic!='k2:conflict-observation':
+                        raise ContractError('conflict head changed; review required')
+                elif current is None or current.id!=obs['uncertain_id'] or current.status!='CONFLICTED':
+                    # Legacy persisted cases keep their original history and
+                    # remain resolvable. Never silently resurrect an old head.
                     raise ContractError('conflict head changed; review required')
                 if (l.db.execute('SELECT 1 FROM experts WHERE id=?',(expert_id,)).fetchone() or
                     l.db.execute('SELECT 1 FROM knowledge_jobs_v08 WHERE id=? OR expert_id=?',(job_id,expert_id)).fetchone() or
@@ -123,13 +129,31 @@ class ConflictLearning:
                         value=oracle(i); d.target(value)
                         if value is None or value!=examples[i]: pending.add(eid); continue
                         restore[i]=value; roots.add(cur.id)
-                rec=l.knowledge._store_locked(l.access,scope='global',key=current.key,topic=d.topic,values=(expected,),
-                    source='correction:'+_hash(policy),status='VERIFIED',expected=current.id)
+                # Only an independent host oracle can now advance the canonical
+                # revision. Even equal-value requalification is explicit and
+                # revision-bound, so old dependents need revalidation.
+                token=_hash([task,policy]);guarded=l.knowledge.guarded
+                prior_id=None if current is None else current.id
+                claim=guarded._propose_locked(l.access,proposal_id='correction:'+token,
+                    scope='global',key=f'{d.topic}:entity:{entity}',topic=d.topic,
+                    values=(expected,),source='repair-claim:'+token,expected=prior_id)
+                proof=l.knowledge._store_locked(l.access,scope='global',
+                    key='k2:correction-proof:'+token,topic='k2:oracle-evidence',
+                    values=(entity,expected),source='oracle:'+_hash({'oracle_id':oracle_id}),
+                    kind='episodic',status='VERIFIED')
+                def verify(candidate,prior,evidence,decision):
+                    return (decision=='VERIFIED' and (None if prior is None else prior.id)==prior_id
+                            and candidate.id==claim.id and candidate.values==(expected,)
+                            and evidence.id==proof.id and evidence.values==(entity,expected))
+                rec=guarded._review_locked(l.access,review_id='correction:'+token,proposal=claim.id,
+                    evidence=proof.id,evidence_group=oracle_id,verifier_id=oracle_id,
+                    verifier=verify,disposition='VERIFIED')
                 restore[entity]=expected; roots.add(rec.id)
                 # Source validation catches any roots invalidated by the change.
                 resolution={'policy':policy,'new_head':rec.id,'roots':sorted(roots),
                             'expected':{str(k):v for k,v in sorted(restore.items())},
-                            'pending_reconstruction':sorted(pending),'case_sha256':_hash(obs)}
+                            'pending_reconstruction':sorted(pending),'case_sha256':_hash(obs),
+                            'guarded':{'claim':claim.id,'evidence':proof.id,'review':'correction:'+token}}
                 l.record_intake(job_id=job_id,expert_id=expert_id,domain=d,ids=sorted(roots),method=method,steps=steps,
                     derivation={'correction':resolution})
                 l.knowledge.db.execute('UPDATE conflict_cases_v08 SET resolution=? WHERE task=? AND resolution IS NULL',
