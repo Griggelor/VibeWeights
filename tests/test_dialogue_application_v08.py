@@ -212,7 +212,7 @@ def test_derivation_credits_exact_witness_not_all_loaded_premises(tmp_path):
             ledger=app.dialogue_mode.ledger; access=app.dialogue_mode.access
             for i,rid in enumerate(ids):
                 counts=ledger.experience.projection(access,rid)['event_counts']
-                assert counts['retrieved']==1 and counts['used']==int(i<2)
+                assert counts['retrieved']==counts['opportunity']==1 and counts['used']==int(i<2)
                 assert counts['causal']==counts['verified_success']==0
             assert set(ids)<=set(ledger.read(result['record'],access).parents)
             before=ledger.db.execute('SELECT * FROM knowledge_experience_v1 ORDER BY event_id').fetchall()
@@ -220,7 +220,7 @@ def test_derivation_credits_exact_witness_not_all_loaded_premises(tmp_path):
             assert not missing['conditional_verified'] and 'witness' not in missing
             for i,rid in enumerate(ids):
                 counts=ledger.experience.projection(access,rid)['event_counts']
-                assert counts['retrieved']==2 and counts['used']==int(i<2)
+                assert counts['retrieved']==counts['opportunity']==2 and counts['used']==int(i<2)
             before=ledger.db.execute('SELECT * FROM knowledge_experience_v1 ORDER BY event_id').fetchall()
             ledger.db.set_authorizer(lambda action,t,*args:sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_INSERT and t=='turns' else sqlite3.SQLITE_OK)
             try:
@@ -235,3 +235,5 @@ def test_derivation_credits_exact_witness_not_all_loaded_premises(tmp_path):
         assert d.object(result['record'])[1]['witness']==ids[:2]
         assert app.dialogue('typed recall',action='recall',query=[1,3])['record']==result['record']
         assert app.dialogue_mode.ledger.experience.projection(app.dialogue_mode.access,ids[2])['event_counts']['used']==0
+        counts=app.dialogue_mode.ledger.experience.projection(app.dialogue_mode.access,result['record'])['event_counts']
+        assert counts['retrieved']==counts['opportunity']==counts['used']==1
