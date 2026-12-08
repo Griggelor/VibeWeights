@@ -1,0 +1,46 @@
+name: Actual Granite temporal expert evaluation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/granite-temporal-expert.yml'
+      - 'scripts/probe_granite_relation_qualification.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  temporal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      HF_HOME: ${{ runner.temp }}/granite-temporal-empty-cache
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: granite-sparse-fragment
+          path: pinned-dev256
+          run-id: 48003052406
+          github-token: ${{ github.token }}
+      - name: Prepare local temporal head
+        run: python scripts/probe_granite_relation_qualification.py --package pinned-dev256 --phase prepare --output result
+      - name: Evaluate exact preregistered cohort offline
+        run: python scripts/probe_granite_relation_qualification.py --package pinned-dev256 --phase evaluate --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: granite-temporal-expert
+          path: result/
+          if-no-files-found: warn
