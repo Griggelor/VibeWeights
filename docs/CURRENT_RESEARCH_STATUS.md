@@ -1,5 +1,7 @@
 # Current research status — dev279 measured, dev290 candidate, DL1 open, 08.12.2026
 
+**Current ABA research pointer (08.12.2026):** dev233 integrated; dev310 conditional competence full gate FAIL, no source-specific advantage; dev312 cached native transport actual 16/16 PASS; dev313 weight knowledge and dev314 shared native Environment running; local raw evidence snapshot 22 archives indexed. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV314.md). No general assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev309 generalization FAIL; dev311 actual cache technical PASS 12/12 and 3.89x adapter CPU speed ratio; dev310 cold pending; dev312 reusable cached language binding and dev313 counterfactual weight knowledge running. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV313.md). No general assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev308 teacher qualified, CE13/16 and format demonstrations13/16, distillation full gate FAIL; dev309 cold pending; dev310 matched direct causal/format controls and dev311 native cached causal inference running. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV311.md). No general assimilation or admission. Earlier pointers below historical.
