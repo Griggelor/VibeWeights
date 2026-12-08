@@ -202,3 +202,76 @@ def test_runtime_read_experience_atomic_and_non_successful_run(tmp_path,monkeypa
     counts=k.experience.projection(a,rid)['event_counts']
     assert counts['retrieved']==1 and counts['used']==counts['verified_success']==0
     close(c,p,k)
+
+
+def read_only(p,k,d,run_id='read-only',**kw):
+    return p.run([Signal('global','learned:query',d.encode(0))],('global','result'),
+        {('global','learned:answer'):lambda s,v:v==(0.,1.),
+         ('global','result'):lambda s,v:v==(7.,)},
+        knowledge=k,memory_run_id=run_id,**kw)
+
+
+def attach_one_read(p,rid):
+    e=p._resident['second']
+    actions=[Action(Op.READ,record=rid)]
+    e.memory_action=lambda snapshot,view:actions.pop(0) if actions and any(s.topic=='learned:answer' for s in snapshot) else None
+
+
+def test_read_only_guarded_receipt_and_legacy_unrecorded_route(tmp_path):
+    c,p,k,a,l,d,rid=setup_chain(tmp_path)
+    attach_one_read(p,rid)
+    legacy=read_only(p,k,d,run_id=None)
+    assert legacy['status']=='OK' and 'memory_read_experience' not in legacy and 'run_id' not in legacy
+    assert k.experience.projection(a,rid)['event_counts']['retrieved']==0
+    attach_one_read(p,rid)
+    result=read_only(p,k,d)
+    assert result['status']=='OK' and 'remembered' not in result
+    assert result['run_id']=='read-only' and len(result['memory_read_experience'])==1
+    assert result['memory_read_experience'][0]['revision']==rid
+    assert k.search(a,topic='result',status=None)==()
+    assert k.experience.projection(a,rid)['event_counts']['retrieved']==1
+    assert l.memory_runs.receipt('read-only')==json.loads(json.dumps(result))
+    with pytest.raises(ContractError,match='already recorded'):read_only(p,k,d)
+    with EventLedgerFixture(tmp_path) as ev:
+        with pytest.raises(ContractError,match='atomic source receipt'):read_only(p,k,d,'external',ledger=ev)
+    with l._guard():
+        with pytest.raises(ContractError,match='outer source transaction'):read_only(p,k,d,'nested')
+    close(c,p,k)
+    c,p,k,a,l=fixture(tmp_path)
+    assert l.memory_runs.receipt('read-only')['memory_read_experience']==result['memory_read_experience']
+    assert k.experience.projection(a,rid)['event_counts']['retrieved']==1
+    close(c,p,k)
+
+
+from contextlib import contextmanager
+@contextmanager
+def EventLedgerFixture(path):
+    ev=EventLedger(path/'read-only-events.sqlite')
+    try:yield ev
+    finally:ev.close()
+
+
+def test_read_only_access_denial_and_atomic_receipt_failure(tmp_path,monkeypatch):
+    c,p,k,a,l,d,rid=setup_chain(tmp_path)
+    private=k.store(a,scope='private:'+a.expert,key='private',topic='private-test',
+                    values=(9,),source='fixture',status='VERIFIED')
+    assert a.expert!='second'
+    attach_one_read(p,private.id)
+    denied=read_only(p,k,d,'denied')
+    assert denied['status']=='INVALID' and denied['faults']
+    assert denied['memory_read_experience']==[]
+    assert k.experience.projection(a,private.id)['event_counts']['retrieved']==0
+    original=l.memory_runs.save
+    def fail(result,run_id):
+        original(result,run_id)
+        raise RuntimeError('read-only receipt failure')
+    attach_one_read(p,rid)
+    with monkeypatch.context() as m:
+        m.setattr(l.memory_runs,'save',fail)
+        with pytest.raises(RuntimeError,match='read-only receipt failure'):read_only(p,k,d)
+    assert k.experience.projection(a,rid)['event_counts']['retrieved']==0
+    with pytest.raises(ContractError):l.memory_runs.receipt('read-only')
+    attach_one_read(p,rid)
+    assert read_only(p,k,d)['status']=='OK'
+    assert k.experience.projection(a,rid)['event_counts']['retrieved']==1
+    close(c,p,k)
