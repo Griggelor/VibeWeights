@@ -11,7 +11,7 @@ PROFILE='dialogue-relation-extraction-v3-literal-alias'
 # Digits embedded in identifiers, decimals, signed values or mixed numeral
 # forms are outside this deliberately narrow numeric profile.
 NUMERAL=re.compile(r'\d+')
-LITERAL=re.compile(r'(?<![\w+\-.,])(?:[1-9]|[1-5][0-9]|6[0-4])(?!\w|[.,][0-9])',re.ASCII)
+LITERAL=re.compile(r'(?<![\w+\-.,])(?:[1-9]|[1-5][0-9]|6[0-4])(?!\w|[.,][0-9])')
 
 
 def ground(excerpts):
