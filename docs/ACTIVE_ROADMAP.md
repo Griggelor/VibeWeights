@@ -1,5 +1,7 @@
 # Aktive Forschungs- und Entwicklungsroadmap — dev290 Kandidat, DL1 offen, 08.12.2026
 
+**Current ABA research pointer (08.12.2026):** dev233 integrated; dev306 direct CE10/16 vs base2/16 but full gate FAIL, distillation4/16; dev308 teacher-gated relation cold pending; dev309 direct contrastive/retentive continuation of exact CE prior running. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV309.md). No general assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev307 native curriculum overall FAIL, functional relation family 5/6 PASS with practice demonstrations; dev308 conditional teacher-qualified functional relation distillation running, dev306 cold pending. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV308.md). No general assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev304 resumed exact saved weights but explicit instruction and acquisition gates FAIL; dev305 local utility gate over-suppression FAIL; dev306 forced causal instruction distillation and dev307 native curriculum qualification candidates running. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV307.md). No general assimilation or admission. Earlier pointers below historical.
