@@ -43,8 +43,15 @@ def capture(model,inputs,*,reference):
         if not ("routing" in name.lower() or "router" in name.lower() or "topkgating" in type(module).__name__.lower()):
             continue
         def hook(_m,args,output,n=name):
-            trace.setdefault(n,[]).append([{"shape":list(t.shape),"dtype":str(t.dtype),
-                "sha256":tensor_hash(t)} for t in tensors(output)])
+            entry=[{"shape":list(t.shape),"dtype":str(t.dtype),"sha256":tensor_hash(t)} for t in tensors(output)]
+            if type(_m).__name__=="GraniteMoeTopKGating":
+                if not isinstance(output,(tuple,list)) or len(output)!=5:
+                    raise RuntimeError("unexpected sparse router interface")
+                sizes=output[3]
+                if not isinstance(sizes,list) or len(sizes)!=_m.num_experts or sum(sizes)!=output[4].shape[0]*_m.top_k:
+                    raise RuntimeError("invalid native expert allocation")
+                entry.append({"expert_sizes":sizes,"top_k":_m.top_k})
+            trace.setdefault(n,[]).append(entry)
         hooks.append(module.register_forward_hook(hook))
     if not hooks:raise RuntimeError("no actual sparse routing hook found")
     try:
@@ -60,9 +67,11 @@ def capture(model,inputs,*,reference):
 
 def make_prefix(config):
     prefix=AutoModel.from_config(config,trust_remote_code=False,
-                   dtype=torch.bfloat16,attn_implementation="eager").to(dtype=torch.bfloat16).eval()
+                   dtype=torch.bfloat16,attn_implementation="eager").eval()
     prefix.norm=torch.nn.Identity()
     prefix.requires_grad_(False)
+    if any(p.dtype!=torch.bfloat16 for p in prefix.parameters() if p.is_floating_point()):
+        raise RuntimeError("fragment parameter precision mismatch")
     return prefix
 
 def export(folder):
@@ -90,8 +99,17 @@ def export(folder):
         prefix.load_state_dict({k:state[k] for k in wanted},strict=True)
         if any(p.data_ptr()==dict(model.model.named_parameters())[k].data_ptr() for k,p in prefix.named_parameters()):
             raise RuntimeError("shared storage")
-        if not any("expert" in k for k in wanted) or not any("router" in k or "gate" in k for k in wanted):
-            raise RuntimeError("missing sparse dependency")
+        # Transformers 4.57.1 stores packed experts as input/output_linear,
+        # not as a parameter name containing "expert". Verify exact ABI.
+        for i in range(CUT):
+            stem=f"layers.{i}.block_sparse_moe."
+            shapes={stem+"input_linear.weight":(cfg.num_local_experts,2*cfg.intermediate_size,cfg.hidden_size),
+                    stem+"output_linear.weight":(cfg.num_local_experts,cfg.hidden_size,cfg.intermediate_size),
+                    stem+"router.layer.weight":(cfg.num_local_experts,cfg.hidden_size)}
+            for key,shape in shapes.items():
+                if key not in wanted or tuple(state[key].shape)!=shape:
+                    raise RuntimeError("missing sparse dependency: "+key)
+        report["sparse_dependencies_verified"]=True
         references={};rows=[]
         for i,text in enumerate(TEXTS):
             inputs=tok(text,return_tensors="pt")
