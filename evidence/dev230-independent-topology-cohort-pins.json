@@ -1,0 +1,15 @@
+{
+  "contract": "dev230-independent-topology-cohort-v1",
+  "status": "PREPARED",
+  "source_data_sha256": "0ebe7e6e8c37dd5006f170e7c9a9ebfc90e7e262ee069dfc53700c43f7ec62bb",
+  "excluded_count": 9058,
+  "excluded_sha256": "1d0062d86effbe4e941e095326765960faab84cc13123e357365555b859c4940",
+  "new_structures": 91,
+  "cases": 158,
+  "matched_pairs": 67,
+  "unreachable": 24,
+  "seed": 230101,
+  "rows_sha256": "8ef85b1827b4a7436f6623f1a003ff33d4cfce55a51cc145a41e97780632a68f",
+  "learning_authorized": false,
+  "admission_authorized": false
+}

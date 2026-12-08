@@ -1,0 +1,173 @@
+{
+  "contract": "dev230-local-independent-topology-evidence-v1",
+  "status": "COMPLETED",
+  "scope": "Frozen exact dev229 material in local extracted dependency environment, not full repository or application",
+  "measurement_pass": true,
+  "qualification_pass": true,
+  "scientific": {
+    "selected_all_cases": true,
+    "selected_all_pairs": true,
+    "selected_unreachable": true,
+    "selected_both_families": true,
+    "beats_same_seed_controls": true,
+    "terminal_no_complete_pairs": true
+  },
+  "selected": "227001-trained",
+  "selected_sha256": "e0ad9593ed01c55caf30873b594a73b0876c99c10a9c2ba9d3d92b08a2c43470",
+  "seal_sha256": "c79d6d3cd7c664e6b1f9ace7a547f785cf81ca0230b7de1d876af18041455eff",
+  "cohort_sha256": "8ef85b1827b4a7436f6623f1a003ff33d4cfce55a51cc145a41e97780632a68f",
+  "cases": 158,
+  "new_structures": 91,
+  "prior_exclusions": 9058,
+  "future_exclusions": 9149,
+  "matched_pairs": 67,
+  "unreachable": 24,
+  "native_batch_forwards": 396,
+  "training_in_qualification": false,
+  "parent_material_accessed": false,
+  "full_application_readback": false,
+  "admission_authorized": false,
+  "results": {
+    "227001-initial": {
+      "correct": 91,
+      "cases": 158,
+      "pairs_correct": 0,
+      "unreachable_correct": 24
+    },
+    "227001-reversed": {
+      "correct": 0,
+      "cases": 158,
+      "pairs_correct": 0,
+      "unreachable_correct": 0
+    },
+    "227001-terminal": {
+      "correct": 91,
+      "cases": 158,
+      "pairs_correct": 0,
+      "unreachable_correct": 24
+    },
+    "227001-trained": {
+      "correct": 158,
+      "cases": 158,
+      "pairs_correct": 67,
+      "unreachable_correct": 24
+    },
+    "227002-initial": {
+      "correct": 67,
+      "cases": 158,
+      "pairs_correct": 0,
+      "unreachable_correct": 0
+    },
+    "227002-reversed": {
+      "correct": 0,
+      "cases": 158,
+      "pairs_correct": 0,
+      "unreachable_correct": 0
+    },
+    "227002-terminal": {
+      "correct": 91,
+      "cases": 158,
+      "pairs_correct": 0,
+      "unreachable_correct": 24
+    },
+    "227002-trained": {
+      "correct": 158,
+      "cases": 158,
+      "pairs_correct": 67,
+      "unreachable_correct": 24
+    },
+    "227003-initial": {
+      "correct": 91,
+      "cases": 158,
+      "pairs_correct": 0,
+      "unreachable_correct": 24
+    },
+    "227003-reversed": {
+      "correct": 0,
+      "cases": 158,
+      "pairs_correct": 0,
+      "unreachable_correct": 0
+    },
+    "227003-terminal": {
+      "correct": 91,
+      "cases": 158,
+      "pairs_correct": 0,
+      "unreachable_correct": 24
+    },
+    "227003-trained": {
+      "correct": 158,
+      "cases": 158,
+      "pairs_correct": 67,
+      "unreachable_correct": 24
+    }
+  },
+  "selected_by_family": {
+    "cyclic": {
+      "cases": 84,
+      "correct": 84
+    },
+    "dag": {
+      "cases": 74,
+      "correct": 74
+    }
+  },
+  "selected_by_distance": {
+    "1": {
+      "cases": 12,
+      "correct": 12
+    },
+    "2": {
+      "cases": 12,
+      "correct": 12
+    },
+    "3": {
+      "cases": 12,
+      "correct": 12
+    },
+    "4": {
+      "cases": 12,
+      "correct": 12
+    },
+    "5": {
+      "cases": 12,
+      "correct": 12
+    },
+    "6": {
+      "cases": 12,
+      "correct": 12
+    },
+    "7": {
+      "cases": 12,
+      "correct": 12
+    },
+    "8": {
+      "cases": 12,
+      "correct": 12
+    },
+    "9": {
+      "cases": 12,
+      "correct": 12
+    },
+    "10": {
+      "cases": 19,
+      "correct": 19
+    },
+    "11": {
+      "cases": 7,
+      "correct": 7
+    },
+    "None": {
+      "cases": 24,
+      "correct": 24
+    }
+  },
+  "full_report_sha256": "24996b23b5d56e5c2e5d7cd91d82167e6a555b42e0936a92d9b39dd5f2055397",
+  "report_file_sha256": "0007f6f8e7b9afa482ff0580df40ce9228aa8c4d11927d6e516b9a3425ae586e",
+  "evidence_zip_sha256": "140c060006efc7d9b988e87e47c15312a2efbb10857aed0a15d88d9d267af032",
+  "verified_git_blobs": {
+    "generator": "47ea25d6945d681eb0fecdbdc6f3799d03de4880",
+    "runner": "074f62c1881c0eee4cf22c380d69f0ee5c32b7ff",
+    "readout": "849f335a6e8ebe8beda65b59532ed0e2ab4dc932",
+    "trace": "4817f196c931c552ad6e0711f40f4502d5c08977"
+  }
+}
