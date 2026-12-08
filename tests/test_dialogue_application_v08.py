@@ -111,7 +111,7 @@ def test_actual_dialogue_memory_experience_atomic_and_cold(tmp_path):
             ledger=app.dialogue_mode.ledger; access=app.dialogue_mode.access
             for assumption in (first,second):
                 counts=ledger.experience.projection(access,assumption['record'])['event_counts']
-                assert counts['retrieved']==1 and counts['used']==0 and counts['causal']==0
+                assert counts['retrieved']==counts['used']==1 and counts['causal']==0
             assert ledger.experience.projection(access,proof['record'])['event_counts']['retrieved']==0
         with make(path) as app:
             ledger=app.dialogue_mode.ledger; access=app.dialogue_mode.access
@@ -195,3 +195,43 @@ def test_direct_literal_guard_persisted_original_turn_binding(tmp_path):
         assert len(calls)==3
     with make(path) as app:
         assert app.dialogue('cold typed recall',action='recall',query=[17,59])['record']==proof['record']
+
+
+def test_derivation_credits_exact_witness_not_all_loaded_premises(tmp_path):
+    path=tmp_path/'witness.sqlite'
+    data={'one before two':'{"a":1,"b":2}','two before three':'{"a":2,"b":3}',
+          'four before five':'{"a":4,"b":5}'}
+    with teacher_fixture(data) as (teacher,calls):
+        with make(path,teacher,True) as app:
+            ids=[adopt(app,'a'+str(i),app.dialogue(t,slot='p'+str(i)))['record']
+                 for i,t in enumerate(data)]
+            result=app.dialogue('typed derivation',action='derive',query=[1,3])
+            assert result['conditional_verified']
+            assert result['witness_contract']=='ordered-read-path-v1'
+            assert result['witness']==ids[:2]
+            ledger=app.dialogue_mode.ledger; access=app.dialogue_mode.access
+            for i,rid in enumerate(ids):
+                counts=ledger.experience.projection(access,rid)['event_counts']
+                assert counts['retrieved']==1 and counts['used']==int(i<2)
+                assert counts['causal']==counts['verified_success']==0
+            assert set(ids)<=set(ledger.read(result['record'],access).parents)
+            before=ledger.db.execute('SELECT * FROM knowledge_experience_v1 ORDER BY event_id').fetchall()
+            missing=app.dialogue('unsupported',action='derive',query=[3,1])
+            assert not missing['conditional_verified'] and 'witness' not in missing
+            for i,rid in enumerate(ids):
+                counts=ledger.experience.projection(access,rid)['event_counts']
+                assert counts['retrieved']==2 and counts['used']==int(i<2)
+            before=ledger.db.execute('SELECT * FROM knowledge_experience_v1 ORDER BY event_id').fetchall()
+            ledger.db.set_authorizer(lambda action,t,*args:sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_INSERT and t=='turns' else sqlite3.SQLITE_OK)
+            try:
+                with pytest.raises(sqlite3.Error):
+                    app.dialogue('rollback',action='derive',query=[1,3],expected=result['record'])
+            finally:ledger.db.set_authorizer(None)
+            assert ledger.db.execute('SELECT * FROM knowledge_experience_v1 ORDER BY event_id').fetchall()==before
+            assert not ledger.db.in_transaction
+        assert len(calls)==3
+    with make(path) as app:
+        d=DialogueLearning(app.dialogue_mode.ledger,app.dialogue_mode.access,scope='private:alice',session='default')
+        assert d.object(result['record'])[1]['witness']==ids[:2]
+        assert app.dialogue('typed recall',action='recall',query=[1,3])['record']==result['record']
+        assert app.dialogue_mode.ledger.experience.projection(app.dialogue_mode.access,ids[2])['event_counts']['used']==0
