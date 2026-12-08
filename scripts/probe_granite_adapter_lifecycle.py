@@ -133,6 +133,8 @@ def train(folder,policy_path):
         indices=sorted({i for op in OPS for i in op})
         mt=[capture(model,tok,t,indices) for t in TRAIN];cv=[capture(model,tok,t,indices) for t in CAL]
         catalog=Catalog(folder/'catalog');l=AdapterConstructionLifecycle(catalog)
+        report['practice_split_token_counts']={'train':[next(iter(x.values()))[0].shape[1] for x in mt],
+            'calibration':[next(iter(x.values()))[0].shape[1] for x in cv]}
         for op in OPS:
             tr=pairs(mt,op);va=pairs(cv,op)
             local,cal=calibrated(policy,tr,va,dim)
