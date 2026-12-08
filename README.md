@@ -1,5 +1,7 @@
 # VibeWeights
 
+**Current ABA research pointer (08.12.2026):** dev233 integrated; dev296 actual technical PASS / bounded language FAIL; dev297 actual learned internal adapter structural, behavior, source-specific and cold exact PASS (not semantic gain); dev298 locally activated native language side-expert candidate running. See [current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV298.md). Earlier pointers below are historical. No admission or general assimilation.
+
 **Neue primäre Forschungsstrategie (08.12.2026, Nutzerentscheidung):** [Adaptive Bootstrap Assimilation (ABA)](docs/ADAPTIVE_BOOTSTRAP_ASSIMILATION.md): vollständiger Granite 1B-MoE als eigener semantischer Kern, adaptive dezentrale Erweiterung, anschließend Granite 3B und Phi-tiny als externe latente Quellen; selbstlernende Adapter-Konstruktion als konvergierender Pfad zurück zur ursprünglichen Fragmentarchitektur. Die fünf Ziele bleiben erhalten. Dies ist ein Zielvertrag, noch keine nachgewiesene Kompetenzassimilation.
 
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
