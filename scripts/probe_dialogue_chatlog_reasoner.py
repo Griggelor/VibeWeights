@@ -1,7 +1,8 @@
-"""Actual DL1 comparator: canonical scoped proof memory versus full raw chatlog.
+"""Actual DL1 comparator: canonical scoped proof memory versus raw user premise/correction transcript.
 
 Same pinned frozen model and loopback BootstrapExpert transport. The raw
-chatlog arm is a genuine language-model reasoner, not exact string retrieval.
+chatlog arm is a genuine language-model reasoner over all premise and
+correction texts, not exact string retrieval or a complete interaction log.
 Explicit host adoption in the memory arm is separate supervision; equal
 maximum call/output budgets are not equal realized compute.
 """
@@ -135,9 +136,30 @@ def run_case(teacher,folder,c,traces):
     row["old_invalidated"]=row["memory"]["initial"].get("record") is not None and correction.get("status")=="ASSUMPTION" and row["typed"]["old"].get("status")=="UNKNOWN" and row["typed"]["old"].get("record") is None
     return row
 
+def cold(folder):
+    """Separate process: no source checkpoint, original dialogue or teacher."""
+    import json
+    report=json.loads((folder/"report.json").read_text())
+    if report["cohort"]!=COHORT or report.get("status")!="COMPLETED":
+        raise RuntimeError("cold report identity")
+    rows=[]
+    for c,prior in zip(CASES,report["rows"]):
+        with Application(ROOT,journal_path=folder/(c["id"]+".sqlite"),dialogue_owner="research") as app:
+            old=attempt(app,"cold typed query",action="recall",query=c["query"])
+            new=attempt(app,"cold typed query",action="recall",query=c["new_query"])
+            rows.append({"id":c["id"],"old":old,"new":new,
+                         "old_id_match":old.get("record")==prior["typed"]["old"].get("record") and old.get("status")==prior["typed"]["old"].get("status"),
+                         "new_id_match":new.get("record")==prior["typed"]["new"].get("record") and new.get("status")==prior["typed"]["new"].get("status"),
+                         "positive_new":new.get("record") is not None and new.get("conditional_verified") is True,
+                         "quick_check":app.journal.db.execute("PRAGMA quick_check").fetchone()[0]})
+    dump(folder/"cold.json",{"teacher_loaded":False,"model_loaded":False,"rows":rows})
+    if not all(r["old_id_match"] and r["new_id_match"] and r["quick_check"]=="ok" for r in rows):
+        raise RuntimeError("cold typed recall mismatch")
+
 def main():
     a=argparse.ArgumentParser();a.add_argument("--model",choices=("qwen-small","qwen-larger"),required=True)
-    a.add_argument("--output",type=Path,required=True);p=a.parse_args()
+    a.add_argument("--output",type=Path,required=True);a.add_argument("--phase",choices=("run","cold"),required=True);p=a.parse_args()
+    if p.phase=="cold":cold(p.output);return
     p.output.mkdir(parents=True,exist_ok=False)
     report={"contract":"dev273-dialogue-chatlog-reasoner-v1","model":p.model,"cohort":COHORT,"cases":CASES,
             "call_ceiling_per_arm_dialogue":BUDGET,"max_output_tokens_per_call":96,"full_dl1_pass":False,"promotion":False}
