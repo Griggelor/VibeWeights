@@ -67,10 +67,10 @@ def make_row(n,e,s,t,sig,pair_id,kind):
             "pair_id":pair_id,"kind":kind,"distance":distance,"old_answers":old_answers(raw)}
 
 
-def generate_pairs(seen,phase):
+def generate_pairs(seen,phase,*,seed_domain='dev221-shortest-pairs'):
     rows=[]
     for n,loop in LAYOUT[phase]:
-        rng=random.Random(int(_hash(["dev221-shortest-pairs",phase,n,loop])[:16],16))
+        rng=random.Random(int(_hash([seed_domain,phase,n,loop])[:16],16))
         counts=Counter()
         for attempt in range(MAX_TRIES):
             if sum(counts.values())==4*QUOTA:break
@@ -103,10 +103,10 @@ def generate_pairs(seen,phase):
     return rows
 
 
-def generate_controls(seen):
+def generate_controls(seen,*,seed_domain='dev221-shortest-unreachable'):
     rows=[]
     for n,loop in LAYOUT["held"]:
-        rng=random.Random(int(_hash(["dev221-shortest-unreachable",n,loop])[:16],16))
+        rng=random.Random(int(_hash([seed_domain,n,loop])[:16],16))
         counts=Counter()
         for attempt in range(MAX_TRIES):
             if sum(counts.values())==4:break
@@ -127,8 +127,8 @@ def generate_controls(seen):
     return rows
 
 
-def audit(data,excluded):
-    require(set(data)==set(LAYOUT) and len(excluded)==len(set(excluded))==8890,
+def audit(data,excluded,*,expected_exclusions=8890):
+    require(set(data)==set(LAYOUT) and len(excluded)==len(set(excluded))==expected_exclusions,
             "shortest task exact prior exclusion and partitions")
     seen=set(excluded);payloads=set()
     for phase in ("teacher","held"):
@@ -167,7 +167,7 @@ def audit(data,excluded):
                 and len(groups)==24,"shortest task exact balanced pairs")
         wanted=Counter({(n,loop,p,m):1 for n,loop in LAYOUT["held"] for p in (0,1) for m in (0,1)}) if phase=="held" else Counter()
         require(controls==wanted,"shortest task exact unreachable allocation")
-    require(len(seen)==8946 and len(payloads)==104,"shortest task exact 56 new structures and 104 distinct queries")
+    require(len(seen)==expected_exclusions+56 and len(payloads)==104,"shortest task exact 56 new structures and 104 distinct queries")
 
 
 def prepare(second,mixed,prior):

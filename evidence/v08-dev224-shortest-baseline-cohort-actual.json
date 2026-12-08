@@ -1,0 +1,19 @@
+{
+  "contract": "shortest-frozen-baseline-cohort-v1",
+  "status": "PREPARED",
+  "source_cohort_sha256": "4923278a626ee03f5ab4659fbce87b178d72c72a68119daee7b05618be403c79",
+  "excluded_count": 8946,
+  "excluded_sha256": "357cf1f98955668a2b43ff4fddb2a504e008866cfbc3d2c79730a4c5aba8cd51",
+  "new_structures": 56,
+  "diagnostic_cases": 104,
+  "near_cases": 48,
+  "far_cases": 56,
+  "matched_pairs": 48,
+  "unreachable_controls": 8,
+  "diagnostics_sha256": "56111da94d0f613ac3ae5ba419ce9c97077ddb803129fb25e81eacb5bc5c53f5",
+  "native_episodes": 0,
+  "training_authorized": false,
+  "admission_authorized": false,
+  "native_execution_authorized": false,
+  "competence_deficit_established": false
+}
