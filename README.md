@@ -1,5 +1,7 @@
 # VibeWeights
 
+**Neue primäre Forschungsstrategie (08.12.2026, Nutzerentscheidung):** [Adaptive Bootstrap Assimilation (ABA)](docs/ADAPTIVE_BOOTSTRAP_ASSIMILATION.md): vollständiger Granite 1B-MoE als eigener semantischer Kern, adaptive dezentrale Erweiterung, anschließend Granite 3B und Phi-tiny als externe latente Quellen; selbstlernende Adapter-Konstruktion als konvergierender Pfad zurück zur ursprünglichen Fragmentarchitektur. Die fünf Ziele bleiben erhalten. Dies ist ein Zielvertrag, noch keine nachgewiesene Kompetenzassimilation.
+
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)
