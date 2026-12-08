@@ -381,7 +381,7 @@ class DialogueLearning:
         e = _MemoryExpert(self.access.expert, self.scope, topic, goal, query, recall=recall)
         result = Environment([e], {(self.scope,goal):lambda _, v: v == query and validate()}).run(
             [Signal(self.scope,goal+':query',query)], (self.scope,goal), knowledge=self.ledger,
-            access={e.id:self.access}, limits=Limits(steps=4,rounds=MAX_AXIOMS+4,signals=8),
+            access={e.id:self.access}, _trace_memory_forward_views=True, limits=Limits(steps=4,rounds=MAX_AXIOMS+4,signals=8),
             context_limits=ContextLimits(actions=MAX_AXIOMS+2,records=MAX_AXIOMS,components=2*MAX_AXIOMS,hits=MAX_AXIOMS+1))
         return (result,e.witness) if with_witness else result
 
@@ -402,6 +402,8 @@ class DialogueLearning:
                 require(loaded == {r.id for r in axioms}, 'dialogue exact proof sources')
                 actual_reads={entry[2] for entry in result['memory_trace'] if entry[1]==int(Op.READ) and entry[2] in entry[4] and entry[0]==self.access.expert}
                 require(set(witness)<=actual_reads, 'dialogue witness requires actual reads')
+                require(any(v['expert']==self.access.expert and set(witness)<=set(v['records'])
+                            for v in result['memory_forward_views']), 'dialogue witness requires actual invocation view')
                 self._verify_witness(query,axioms,witness)
                 r = self._append(key=topic,topic=topic,values=query,kind='semantic',status='VERIFIED',expected=expected,
                     parents=tuple(sorted(loaded | {epoch})),metadata={'type':'conclusion','relation':'strict-before',
