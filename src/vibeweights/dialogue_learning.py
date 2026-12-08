@@ -77,9 +77,13 @@ def extract_relation(teacher, excerpts, *, purpose):
     require(type(teacher) is BootstrapExpert and purpose in ('premise','query'), 'dialogue teacher extraction contract')
     instruction = ('Extract one explicitly stated strict-before relation between integer entity IDs 1..64. No inference.'
                    if purpose=='premise' else 'Extract the ordered pair in the question whether one integer entity comes before another (IDs 1..64). Do not answer the question.')
-    from .dialogue_grounding import PROFILE,ground,restore
+    from .dialogue_grounding import PROFILE,DIRECT_PROFILE,ground,restore,guard
     profile=teacher.spec.dialogue_profile
-    aliases=None
+    aliases=source_ids=None
+    if profile==DIRECT_PROFILE:
+        _,source_ids=ground(excerpts)
+        # The exact legacy payload is retained. The guard is local only.
+        profile=EXTRACTION_CONTRACT
     if profile==PROFILE:
         excerpts,aliases=ground(excerpts)
         instruction+=f' Entity numbers in excerpts are local occurrence-order aliases from 1 to {len(aliases)}. Alias order conveys no temporal order. Output only aliases, never any other ID.'
@@ -90,6 +94,7 @@ def extract_relation(teacher, excerpts, *, purpose):
             and result.get('expert')==teacher.spec.id and result.get('model')==teacher.spec.model,'dialogue exact teacher provenance')
     proposal=parse_relation_proposal(result.get('proposal'))
     if aliases is not None:proposal=restore(proposal,aliases)
+    if source_ids is not None:proposal=guard(proposal,source_ids)
     provenance={'expert':teacher.spec.id,'model':teacher.spec.model,'origin':'PRETRAINED','transport':'LOCAL_TEXT',
                 'request_sha256':pin(payload),'response_sha256':pin(result['proposal'])}
     return proposal,provenance
