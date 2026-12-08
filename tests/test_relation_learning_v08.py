@@ -29,7 +29,16 @@ def test_new_relation_additive_transfer(tmp_path,method):
     assert k.search(a,topic=d.topic)==()
     m,ids=derive(l,method)
     assert m['parents']==['e1','e2'] and len(ids)==3
-    assert k.read(ids[0],a).parents==(ar[0],br[1])
+    assert k.read(ids[0],a).parents[:2]==(ar[0],br[1])
+    info=l.job('j3')['spec']['derivation']
+    assert info['contract']=='two-hop-identity-v2-guarded'
+    assert len(info['guarded_reviews'])==3
+    for rid,review in zip(ids,info['guarded_reviews']):
+        proof=k.current_verified(review['evidence'],a)
+        assert review['result']==rid and k.read(review['claim'],a).status=='HYPOTHESIS'
+        assert proof.parents==tuple(review['source_parents'])
+        assert k.current_verified(rid,a).parents==proof.parents+(proof.id,)
+        assert k.experience.projection(a,rid)['event_counts']['confirmation']==1
     assert l.job('j3')['spec']['derivation']['evaluated_cases']==8
     truth={0:0,3:1,4:2};assert l.promote('j3',truth.get,oracle_id='o3')
     assert p.resident_ids()==('e1','e2','e3')
@@ -154,3 +163,50 @@ def test_restart_requires_live_binding_or_explicit_offline(tmp_path):
     with pytest.raises(ContractError): p.compute('e1',d1.encode(0))
     assert p.resident_ids()==('e2',)
     close(c,p,k)
+
+
+def test_guarded_relation_atomic_retry_and_cold_lineage(tmp_path,monkeypatch):
+    from vibeweights.knowledge import KnowledgeLedger
+    from vibeweights.guarded_knowledge import GuardedKnowledge
+    c,p,k,a,l,d1,d2,ar,br=setup_rel(tmp_path)
+    tables=('knowledge_v1','knowledge_heads_v1','knowledge_proposal_v1',
+            'knowledge_review_v1','knowledge_experience_v1','learning_intakes_v08')
+    def counts():return tuple(k.db.execute('SELECT COUNT(*) FROM '+t).fetchone()[0] for t in tables)
+    before=counts();original=GuardedKnowledge._review_locked;calls=[]
+    def interrupt(self,*args,**kwargs):
+        calls.append(kwargs['review_id'])
+        result=original(self,*args,**kwargs)
+        if len(calls)==2:raise ContractError('injected second review failure')
+        return result
+    with monkeypatch.context() as m:
+        m.setattr(GuardedKnowledge,'_review_locked',interrupt)
+        with pytest.raises(ContractError,match='injected second review'):
+            derive(l)
+    assert len(calls)==2 and counts()==before
+    assert k.search(a,topic='object-class')==() and len(c.list())==2
+    m,ids=derive(l)
+    info=l.job('j3')['spec']['derivation']
+    proofs=[x['evidence'] for x in info['guarded_reviews']]
+    assert len(ids)==len(proofs)==3
+    assert l.promote('j3',{0:0,3:1,4:2}.get,oracle_id='o3')
+    close(c,p,k)
+    with KnowledgeLedger(tmp_path/'knowledge.sqlite') as cold:
+        assert cold.db.execute('PRAGMA quick_check').fetchone()==('ok',)
+        for rid,eid in zip(ids,proofs):
+            rec=cold.current_verified(rid,a)
+            proof=cold.current_verified(eid,a)
+            assert rec.parents==proof.parents+(eid,)
+            projection=cold.experience.projection(a,rid)
+            assert projection['event_counts']['confirmation']==1
+            assert projection['event_counts']['used']==projection['event_counts']['verified_success']==0
+            assert projection['live_verified_evidence_group_counts']['confirmation']==1
+        # The independent oracle evidence is a live dependency, not just
+        # an audit annotation. Revoking it preserves history and suspends the fact.
+        proof=cold.current_verified(proofs[0],a)
+        cold.store(a,scope=proof.scope,key=proof.key,topic=proof.topic,
+                   values=proof.values,source='revocation',kind=proof.kind,
+                   status='INVALIDATED',expected=proof.id,parents=proof.parents)
+        with pytest.raises(ContractError):cold.current_verified(ids[0],a)
+        assert cold.read(ids[0],a).status=='VERIFIED'
+        assert cold.experience.projection(a,ids[0])['live_verified_evidence_group_counts']['confirmation']==0
+        assert cold.current_verified(ids[1],a).id==ids[1]
