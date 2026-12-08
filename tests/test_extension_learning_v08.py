@@ -84,3 +84,42 @@ def test_conflict_review_preserves_safety_hold(tmp_path,monkeypatch):
     assert e.review_conflict('unknown','conflict',{}.get,oracle_id='oracle')['outcome']=='UNRESOLVED'
     with pytest.raises(ContractError): e.review_conflict('review','conflict',{2:1}.get,oracle_id='oracle')
     close(c,p,k)
+
+
+def test_guarded_extension_evidence_and_intake_are_atomic(tmp_path,monkeypatch):
+    c,p,k,a,l,d,t,e=setup(tmp_path)
+    m=Model('{"entity":2,"label":2}')
+    def counts():
+        return tuple(k.db.execute('SELECT COUNT(*) FROM '+table).fetchone()[0] for table in
+                     ('knowledge_v1','knowledge_proposal_v1','knowledge_review_v1',
+                      'knowledge_experience_v1','learning_intakes_v08'))
+    before=counts()
+    with monkeypatch.context() as mp:
+        def fail(**kw): raise RuntimeError('injected intake failure')
+        mp.setattr(l,'record_intake',fail)
+        with pytest.raises(RuntimeError,match='injected'):
+            stage(e,m)
+    assert counts()==before and not k.db.in_transaction
+    assert stage(e,m)['state']=='STAGED'
+    assert counts()==tuple(x+y for x,y in zip(before,(3,1,1,1,1)))
+    intake=l.intakes()[0]['spec']
+    refs=intake['derivation']['guarded']
+    claim=k.read(refs['claim'],a)
+    proof=k.current_verified(refs['evidence'],a)
+    target=k.current_verified(intake['roots'][0],a)
+    assert claim.status=='HYPOTHESIS' and target.values==(2,)
+    assert proof.values==(2,2) and target.parents==(proof.id,)
+    assert k.experience.projection(a,target.id)['event_counts']['confirmation']==1
+    assert k.experience.projection(a,target.id)['event_counts']['verified_success']==0
+    assert stage(e,m)['state']=='STAGED' and len(m.prompts)==2
+    assert counts()==tuple(x+y for x,y in zip(before,(3,1,1,1,1)))
+    close(c,p,k)
+    c,p,k,a,l=fixture(tmp_path);e=ExtensionLearning(TaskLearning(l))
+    assert stage(e,m)['state']=='STAGED' and len(m.prompts)==2
+    k.store(a,scope=proof.scope,key=proof.key,topic=proof.topic,values=proof.values,
+            source='review',kind=proof.kind,status='INVALIDATED',expected=proof.id)
+    with pytest.raises(ContractError):
+        k.current_verified(target.id,a)
+    with pytest.raises(ContractError):
+        e.promote('new-job',{2:2}.get,oracle_id='oracle')
+    close(c,p,k)
