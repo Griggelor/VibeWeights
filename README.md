@@ -1,5 +1,7 @@
 # VibeWeights
 
+**Current ABA research pointer (08.12.2026):** dev233 integrated; dev315 both address-validation gates FAIL, zero value training; dev316 supervised native multi-token span addressing with independent open-set calibration running. dev314 actual technical Environment PASS. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV316.md). No general assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev313 weight acquisition FAIL with template shortcut; dev314 actual shared native Environment technical PASS; dev315 separated native associative addressing and value acquisition candidate. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV315.md). No general assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev310 conditional competence full gate FAIL, no source-specific advantage; dev312 cached native transport actual 16/16 PASS; dev313 weight knowledge and dev314 shared native Environment running; local raw evidence snapshot 22 archives indexed. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV314.md). No general assimilation or admission. Earlier pointers below historical.
