@@ -100,3 +100,33 @@ def test_shared_transaction_rollback_and_immutable_rows(tmp_path):
         assert db.execute("PRAGMA quick_check").fetchone() == ("ok",)
     finally:
         db.close()
+
+
+def test_domain_expert_material_projection_is_exact_and_cold(tmp_path):
+    path=tmp_path/'filtered.sqlite';a=Access('alice')
+    with KnowledgeLedger(path) as l:
+        target=record(l,a,'target');proof=record(l,a,'proof')
+        base=event(target.id,kind='causal',evidence_revision=proof.id,evidence_group='one',verifier='checker')
+        for e in (base,replace(base,event_id='e2',domain='neural'),
+                  replace(base,event_id='e3',expert='peer'),
+                  replace(base,event_id='e4',material='material2'),
+                  event(target.id,event_id='e5',kind='retrieved')):
+            l.experience.append(a,e)
+        p=l.experience.projection(a,target.id,domain='formal',expert='expert',material='material1')
+        assert p['filters']=={'domain':'formal','expert':'expert','material':'material1'}
+        assert p['event_counts']['causal']==p['event_counts']['retrieved']==1
+        assert p['live_verified_evidence_group_counts']['causal']==1
+        assert l.experience.projection(a,target.id,domain='neural')['event_counts']['causal']==1
+        assert l.experience.projection(a,target.id,domain='unknown')['event_counts']['causal']==0
+        assert l.experience.projection(a,target.id)['event_counts']['causal']==4
+        assert 'filters' not in l.experience.projection(a,target.id)
+        with pytest.raises(ContractError,match='budget'):
+            l.experience.projection(a,target.id,domain='unknown',max_events=1)
+        with pytest.raises(ContractError):l.experience.projection(a,target.id,domain='')
+    with KnowledgeLedger(path) as l:
+        assert l.experience.projection(a,target.id,**p['filters'])==p
+        record(l,a,'proof',status='INVALIDATED',expected=proof.id)
+        q=l.experience.projection(a,target.id,**p['filters'])
+        assert q['event_counts']['causal']==1
+        assert q['live_verified_evidence_group_counts']['causal']==0
+        assert q['calibrated_confidence'] is None
