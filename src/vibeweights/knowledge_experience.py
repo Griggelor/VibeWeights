@@ -122,14 +122,17 @@ class ExperienceIndex:
                         (target.scope, event.event_id, target.id, payload, time.time_ns()))
         return True
 
-    def projection(self, access, revision, *, max_events=10000):
+    def projection(self, access, revision, *, max_events=10000, domain=None, expert=None, material=None):
         """Reconstruct counts without treating repetitions or usage as truth.
 
         Explicitly bounded; never silently truncate. Correlated group counts
-        are upper bounds, not statistically independent samples.
+        are upper bounds, not statistically independent samples. Optional exact
+        domain/expert/material filters apply after validating the bounded event
+        stream; max_events bounds all scanned events, not just matching ones.
         """
         from .knowledge import integer
         integer(max_events, 1, 100000)
+        filters = {k: identifier(v) for k,v in (("domain",domain),("expert",expert),("material",material)) if v is not None}
         target = self.ledger.read(revision, access)
         rows = self.db.execute(
             "SELECT payload,created_ns FROM knowledge_experience_v1 "
@@ -149,6 +152,8 @@ class ExperienceIndex:
             e.validate()
             if e.revision != target.id:
                 raise ContractError("experience revision binding")
+            if any(getattr(e,k)!=v for k,v in filters.items()):
+                continue
             counts[e.kind] += 1
             units[e.kind].add((e.episode, e.expert, e.domain))
             if e.kind in EVIDENTIAL:
@@ -165,7 +170,7 @@ class ExperienceIndex:
                 last_use = created
             if e.relevance is not None:
                 relevance.add(e.relevance)
-        return {
+        result = {
             "revision": target.id, "status": target.status,
             "event_counts": counts,
             "distinct_episode_expert_domain_counts": {k: len(v) for k,v in units.items()},
@@ -176,3 +181,5 @@ class ExperienceIndex:
             "last_use_ns": last_use, "last_check_ns": last_check,
             "calibrated_confidence": None,
         }
+        if filters:result["filters"]=filters
+        return result
