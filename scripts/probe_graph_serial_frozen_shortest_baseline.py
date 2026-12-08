@@ -17,7 +17,7 @@ from probe_graph_serial_persistent_revision import load
 REVISION="05802a6f8d0a7464641dd7814e0a5e5bfbcbe16697633dc95adc4ddd5e1b79d6"
 COHORT="56111da94d0f613ac3ae5ba419ce9c97077ddb803129fb25e81eacb5bc5c53f5"
 
-def diagnose(a,prior,continuation,teacher_rows,recomputed):
+def diagnose(a,prior,continuation,teacher_rows,recomputed,*,after=None):
     ingress=load(a.actual_ingress,"report.json")
     require(ingress==recomputed and _hash(ingress)==INGRESS_PIN,"baseline exact actual ingress")
     rev=load(a.actual_revision,"report.json")
@@ -56,6 +56,19 @@ def diagnose(a,prior,continuation,teacher_rows,recomputed):
                                **{f"control-{i}":_hash(r["payload"]) for i,r in enumerate(prior.rows)}},
                    "scope":"frozen-external-all-subset-diagnostics","learning_authorized":False,
                    "population_episode_authorized":False,"admission_authorized":False}
+            if after is not None:
+                result,traces=after(a,prior,view,peers,data,grant)
+                for p in peers.values():p.ready()
+                app.release();child.t.clear()
+                require(view.checkpoint()==REVISION and prior.checkpoint()==prior_pin
+                        and dbpin(prior.live)==prior_guard and prior.current_heads==heads
+                        and _head_pin(prior.current_heads)==head_pin and dbpin(store)==store_guard
+                        and filepin(src)==source_pin and prior.resources()["resident_bytes"]==0 and not child.t,
+                        "temporal latent actual source and heads unchanged")
+                result["source_unchanged"]=True;result["cold_released"]=True
+                _write(a.output/"traces.json",traces)
+                _write(a.output/"report.json",result);print(json.dumps(result,indent=2))
+                return
             records=[];controls=[]
             for i,row in enumerate(data):
                 payload=row["payload"];y=2*row["expected"]-1
