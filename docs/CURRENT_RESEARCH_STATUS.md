@@ -1,5 +1,7 @@
 # Current research status — dev279 measured, dev290 candidate, DL1 open, 08.12.2026
 
+**Current ABA research pointer (08.12.2026):** dev233 integrated; corrected dev302 actual structural qualification 6/6 and exact cold PASS, full transfer FAIL on native KL; dev303 functional suffix-gradient alignment and dev304 intermediate native semantic acquisition candidates running. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV304.md). No general assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev298 actual A3 gate FAIL despite exact cold restore; dev300 structural adapter construction useful/no-op gates PASS but transfer selection FAIL vs fixed rank32; dev299 native span generation and dev302 calibrated persistent construction actual candidates running, dev301 staged lifecycle implemented. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV302.md). No general assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev296 actual technical PASS / bounded language FAIL; dev297 actual learned internal adapter structural, behavior, source-specific and cold exact PASS (not semantic gain); dev298 locally activated native language side-expert candidate running. See [current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV298.md). Earlier pointers below are historical. No admission or general assimilation.
