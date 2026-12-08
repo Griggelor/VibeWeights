@@ -341,3 +341,63 @@ def test_evicted_source_still_checked_at_release_and_remember(tmp_path):
         assert 'remembered' not in r and l.search(A,topic='result',status=None)==()
         assert [x[1] for x in r['memory_trace']]==[Op.READ,Op.EVICT,Op.REMEMBER]
         assert any(t[:2]==('memory','release') for t in r['faults'])
+
+
+def test_legacy_remember_rechecks_inside_write_transaction(tmp_path,monkeypatch):
+    path=tmp_path/'k'
+    with KnowledgeLedger(path) as l, KnowledgeLedger(path) as writer:
+        source=put(l,'source',(7,))
+        class Reader:
+            id='reader'
+            def relevant(self,s):return True
+            def memory_action(self,s,view):
+                if not view.records:return Action(Op.READ,record=source.id)
+                if not view.remember and any(x.topic=='result' for x in s):return Action(Op.REMEMBER)
+                return None
+            def forward_with_memory(self,s,view):
+                return [Signal('global','result',view.records[0].values)]
+        original=WorkingContext.commit_verified_result
+        def race(self,*args,**kwargs):
+            put(writer,'source',(8,),expected=source.id)
+            return original(self,*args,**kwargs)
+        with monkeypatch.context() as m:
+            m.setattr(WorkingContext,'commit_verified_result',race)
+            r=Environment([Reader()],{('global','result'):lambda s,v:v==(7,)}).run(
+                [],('global','result'),knowledge=l,remember_experts=('reader',))
+        assert r['status']=='INVALID' and r['value'] is None
+        assert 'current verified' in r['memory_commit_error']
+        assert 'remembered' not in r and l.search(A,topic='result',status=None)==()
+        assert not l.db.in_transaction and l.read(source.id,A).values==(7,)
+
+
+def test_legacy_remember_preserves_all_read_sources_and_scope(tmp_path):
+    with KnowledgeLedger(tmp_path/'k') as l:
+        extra=put(l,'extra',(5,)); source=put(l,'source',(7,))
+        class Reader:
+            id='reader'
+            def relevant(self,s):return True
+            def memory_action(self,s,view):
+                if not view.records:return Action(Op.READ,record=source.id)
+                if not view.remember and any(x.topic=='result' for x in s):return Action(Op.REMEMBER)
+                return None
+            def forward_with_memory(self,s,view):
+                return [Signal('global','result',view.records[0].values)]
+        class Other:
+            id='other'
+            def __init__(self):self.actions=[Action(Op.READ,record=extra.id),Action(Op.EVICT,record=extra.id)]
+            def relevant(self,s):return True
+            def memory_action(self,s,view):return self.actions.pop(0) if self.actions else None
+            def forward_with_memory(self,s,view):return []
+        validator={('global','result'):lambda s,v:v==(7,)}
+        r=Environment([Reader(),Other()],validator).run([],('global','result'),knowledge=l,
+                                                          remember_experts=('reader',))
+        assert r['status']=='OK' and r['remembered']['parents']==tuple(sorted((source.id,extra.id)))
+        result_id=r['remembered']['id']
+        put(l,'extra',(6,),expected=extra.id)
+        with pytest.raises(ContractError):l.current_verified(result_id,A)
+        before=l.search(A,topic='result',status=None)
+        r=Environment([Reader()],validator).run([Signal('private:reader','private-input',(9,))],
+            ('global','result'),knowledge=l,remember_experts=('reader',))
+        assert r['status']=='INVALID' and r['value'] is None and 'remembered' not in r
+        assert 'scope cannot be widened' in r['memory_commit_error']
+        assert l.search(A,topic='result',status=None)==before
