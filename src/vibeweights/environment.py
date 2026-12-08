@@ -64,14 +64,14 @@ class Environment:
     def __init__(self,experts,validators,ledger=None):
         self.experts=tuple(sorted(experts,key=lambda e:e.id)); self.validators=dict(validators); self.ledger=ledger
         if len({identifier(e.id) for e in self.experts})!=len(self.experts): raise ContractError('duplicate instance')
-    def run(self,inputs,goal,*,limits=Limits(),seed=0,knowledge=None,access=None,context_limits=None,remember_experts=(),_remember_writer=None,_run_id=None):
+    def run(self,inputs,goal,*,limits=Limits(),seed=0,knowledge=None,access=None,context_limits=None,remember_experts=(),_remember_writer=None,_run_id=None,_trace_memory_forward_views=False):
         from .context import WorkingContext, ContextLimits
         from .knowledge import Access
         context=WorkingContext(knowledge,access or {},context_limits or ContextLimits()) if knowledge is not None else None
         remember_experts=frozenset(identifier(x) for x in remember_experts)
         run_id=uuid.uuid4().hex if _run_id is None else identifier(_run_id); proposal_parents=defaultdict(set)
         if type(seed) is not int: raise ContractError('seed')
-        identifier(goal[0]); identifier(goal[1]); facts={}; hypotheses=defaultdict(set); trace=[]; faults=[]; seen=set(); steps=probes=0; status='STAGNATION'; rng=random.Random(seed)
+        identifier(goal[0]); identifier(goal[1]); facts={}; hypotheses=defaultdict(set); trace=[]; faults=[]; seen=set(); steps=probes=0; status='STAGNATION'; rng=random.Random(seed); memory_forward_views=[]
         for x in inputs:
             if not isinstance(x,Signal) or (x.scope,x.topic) in facts: raise ContractError('duplicate/invalid input')
             facts[x.scope,x.topic]=x.values
@@ -106,7 +106,14 @@ class Environment:
                 if steps>=limits.steps: status='BUDGET'; break
                 seen.add(signature); steps+=1
                 try:
-                    out=tuple(islice(expert.forward_with_memory(own_snapshot,context.view(expert.id)) if uses_memory else expert.forward(own_snapshot),limits.signals+1))
+                    if uses_memory:
+                        view=context.view(expert.id)
+                        if _trace_memory_forward_views:
+                            memory_forward_views.append({'step':steps,'round':round_no,'expert':expert.id,
+                                                         'records':tuple(r.id for r in view.records)})
+                        out=tuple(islice(expert.forward_with_memory(own_snapshot,view),limits.signals+1))
+                    else:
+                        out=tuple(islice(expert.forward(own_snapshot),limits.signals+1))
                     if len(out)>limits.signals or any(not isinstance(p,Signal) for p in out): raise ContractError('invalid proposals')
                     if context is not None:
                         scopes=context.access.get(expert.id,Access(expert.id)).scopes
@@ -157,6 +164,8 @@ class Environment:
         if context is not None:
             result['memory_actions']=context.actions
             result['memory_trace']=context.trace
+        if _trace_memory_forward_views:
+            result['memory_forward_views']=memory_forward_views
         if _remember_writer is not None and faults:
             status='INVALID'; result['status']=status; result['value']=None
         if context is not None and status=='OK':
