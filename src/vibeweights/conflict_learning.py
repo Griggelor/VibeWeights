@@ -9,6 +9,33 @@ from .abi import ContractError
 from .environment import identifier
 from .knowledge_learning import Domain, _hash
 from .population import RESIDENT
+from .knowledge_experience import ExperienceEvent
+
+
+CLARIFICATION_DOMAIN='knowledge.conflict-epistemic-v1'
+
+
+def _clarification_open(l, case):
+    revision=case['prior_id'] if case['prior_id'] is not None else case['uncertain_id']
+    identity=_hash([case['task'],case['uncertain_id'],revision])
+    return ExperienceEvent('clarification-open:'+identity,revision,case['task'],
+        l.access.expert,'typed-conflict-observation-v2','clarification_open',CLARIFICATION_DOMAIN)
+
+
+def _resolve_clarification(l, case, proof, oracle_id):
+    # Do not backfill old cases that predate the open-event contract. New cases
+    # record opening and observation atomically; the event ID binds both.
+    if case.get('contract')!='conflict-hold-v2':return
+    opened=_clarification_open(l,case)
+    record=l.knowledge.read(opened.revision,l.access)
+    if not l.knowledge.db.execute('SELECT 1 FROM knowledge_experience_v1 WHERE scope=? AND event_id=?',
+            (record.scope,opened.event_id)).fetchone():return
+    if l.knowledge.experience._append_locked(l.access,opened):
+        raise ContractError('clarification open binding')
+    event=ExperienceEvent('clarification-resolved:'+_hash([opened.event_id,proof.id]),
+        opened.revision,case['task'],oracle_id,'typed-conflict-oracle-v1','clarification_resolved',
+        CLARIFICATION_DOMAIN,evidence_revision=proof.id,evidence_group=oracle_id,verifier=oracle_id)
+    l.knowledge.experience._append_locked(l.access,event)
 
 
 def _head(l, d, entity):
@@ -48,6 +75,7 @@ def record_conflict(l, task, d, entity, outputs):
     case={'contract':'conflict-hold-v2','task':task,'domain':asdict(d),'entity':entity,'outcome':'CONFLICT','answer':None,
           'experts':sorted(outputs),'outputs':outputs,'suspects':suspects,'affected':sorted(affected),
           'prior_id':None if prior is None else prior.id,'uncertain_id':rec.id,'conflict_case':task}
+    l.knowledge.experience._append_locked(l.access,_clarification_open(l,case))
     l.knowledge.db.execute('INSERT INTO conflict_cases_v08(task,topic,entity,receipt,uncertain_id) VALUES(?,?,?,?,?)',
         (task,d.topic,entity,json.dumps(case,sort_keys=True),rec.id))
     l.knowledge.db.commit()
@@ -148,6 +176,7 @@ class ConflictLearning:
                 rec=guarded._review_locked(l.access,review_id='correction:'+token,proposal=claim.id,
                     evidence=proof.id,evidence_group=oracle_id,verifier_id=oracle_id,
                     verifier=verify,disposition='VERIFIED')
+                _resolve_clarification(l,obs,proof,oracle_id)
                 restore[entity]=expected; roots.add(rec.id)
                 # Source validation catches any roots invalidated by the change.
                 resolution={'policy':policy,'new_head':rec.id,'roots':sorted(roots),
