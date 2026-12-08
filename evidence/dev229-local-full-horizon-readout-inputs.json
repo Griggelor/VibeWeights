@@ -1,0 +1,38 @@
+{
+  "contract": "dev229-local-full-horizon-readout-input-v1",
+  "scope": "local material-only experiment; no full application readback or runtime admission",
+  "source_artifact_id": 15935135664,
+  "source_zip_sha256": "81f90ce846f6bf752f6602fc6df85d3f6ba5147d6a73646bf0b7068b6854d2dc",
+  "source_owner": "g",
+  "source_sha256": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+  "recurrence_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+  "cohort_zip_sha256": "debbd5313bd903f496a1feecda971247a46440ba16aeeba18f8e0b7a626adfde",
+  "teacher_sha256": "b702e5c4e3ab32f7ef5f41069a7cf0dd7c1ad925488ca9328b6182ec46db84d6",
+  "held_sha256": "c9f43df5ae7ac11f83fd1a06d310937bc16b10178500436b84eb5a5eaa2dadff",
+  "data_sha256": "0ebe7e6e8c37dd5006f170e7c9a9ebfc90e7e262ee069dfc53700c43f7ec62bb",
+  "readout_blob": "849f335a6e8ebe8beda65b59532ed0e2ab4dc932",
+  "trace_blob": "4817f196c931c552ad6e0711f40f4502d5c08977",
+  "prior_negative_seal": "06b985669ff7da7ee7a5be62269cb895d627a3165d83812ad088aa439d7b05f8",
+  "seeds": [
+    227001,
+    227002,
+    227003
+  ],
+  "modes": [
+    "trained",
+    "initial",
+    "reversed",
+    "terminal"
+  ],
+  "fit_steps": 512,
+  "teacher_selection": "teacher-correct-then-loss-then-id-v1",
+  "scientific_gates": [
+    "selected_teacher_exact",
+    "selected_held_exact",
+    "selected_all_matched_pairs",
+    "selected_unreachable_exact",
+    "beats_same_seed_controls",
+    "terminal_control_no_pair_solution"
+  ],
+  "admission_authorized": false
+}
