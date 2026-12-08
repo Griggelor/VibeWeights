@@ -141,3 +141,75 @@ def test_witness_requires_single_actual_invocation_view(monkeypatch):
         r=d.derive('good-view',1,3)
         assert r['witness']==[x.id,y.id]
         assert any(set(r['witness'])<=set(v['records']) for v in r['environment']['memory_forward_views'])
+
+
+def test_formal_necessity_distinguishes_used_from_required_and_revokes(tmp_path):
+    path=tmp_path/'necessity.sqlite'
+    with KnowledgeLedger(path) as k:
+        d=make(k)
+        first=premise(d,'first',1,2)
+        duplicate=premise(d,'duplicate',1,2)
+        required=premise(d,'required',2,3)
+        irrelevant=premise(d,'irrelevant',4,5)
+        proof=d.derive('baseline',1,3)
+        assert required.id in proof['witness'] and len(proof['witness'])==2
+        before=k.db.execute('SELECT COUNT(*) FROM dialogue_runs_v1').fetchone()
+        result=d.assess_necessity('ablate-1',proof['record'])
+        assert result['necessary']==[required.id]
+        assert len(result['trials'])==5
+        assert result['trials'][0]['omitted'] is None and result['trials'][0]['entails']
+        for trial in result['trials']:
+            assert trial['entails']==(trial['omitted']!=required.id)
+            assert not trial['environment']['faults']
+            if trial['omitted'] is not None:
+                assert all(trial['omitted'] not in v['records'] for v in trial['environment']['memory_forward_views'])
+        assert k.db.execute('SELECT COUNT(*) FROM dialogue_runs_v1').fetchone()==before
+        assert d.object(result['record'])[1]['trials']==result['trials']
+        assert d.recall(1,3)['record']==proof['record']
+        for rec in (first,duplicate,required,irrelevant):
+            counts=k.experience.projection(d.access,rec.id)['event_counts']
+            assert counts['causal']==int(rec==required)
+            assert counts['verified_success']==counts['confirmation']==0
+        with pytest.raises(ContractError,match='duplicate assessment'):
+            d.assess_necessity('ablate-1',proof['record'])
+        repeated=d.assess_necessity('ablate-2',proof['record'])
+        assert repeated['necessary']==result['necessary']
+        p=k.experience.projection(d.access,required.id)
+        assert p['event_counts']['causal']==2
+        assert p['declared_evidence_group_counts']['causal']==1
+    with KnowledgeLedger(path) as k:
+        d=make(k)
+        assert d.object(result['record'])[1]['necessary']==[required.id]
+        assert k.current_verified(result['record'],d.access).parents==(proof['record'],)
+        premise(d,'irrelevant',5,4,expected=irrelevant.id)
+        with pytest.raises(ContractError):k.current_verified(result['record'],d.access)
+        p=k.experience.projection(d.access,required.id)
+        assert p['event_counts']['causal']==2 and p['live_verified_evidence_group_counts']['causal']==0
+        with pytest.raises(ContractError):d.assess_necessity('stale',proof['record'])
+
+
+def test_formal_necessity_single_edge_and_atomic_inconclusive(tmp_path,monkeypatch):
+    with KnowledgeLedger(tmp_path/'necessity.sqlite') as k:
+        d=make(k); x=premise(d,'one',1,2)
+        proof=d.derive('baseline',1,2)
+        tables=('knowledge_v1','knowledge_heads_v1','dialogue_objects_v1','dialogue_runs_v1','knowledge_experience_v1')
+        def counts():return [k.db.execute('SELECT COUNT(*) FROM '+t).fetchone() for t in tables]
+        before=counts(); original=DialogueLearning._environment
+        def corrupt(self,*args,**kw):
+            result,witness=original(self,*args,**kw)
+            if kw.get('omit') is not None:result['status']='BUDGET'
+            return result,witness
+        with monkeypatch.context() as m:
+            m.setattr(DialogueLearning,'_environment',corrupt)
+            with pytest.raises(ContractError,match='inconclusive execution'):
+                d.assess_necessity('probe',proof['record'])
+        assert counts()==before
+        k.db.set_authorizer(lambda action,t,*args:sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_INSERT and t=='knowledge_experience_v1' else sqlite3.SQLITE_OK)
+        try:
+            with pytest.raises(sqlite3.Error):d.assess_necessity('probe',proof['record'])
+        finally:k.db.set_authorizer(None)
+        assert counts()==before
+        result=d.assess_necessity('probe',proof['record'])
+        assert result['necessary']==[x.id]
+        assert result['trials'][1]['environment']['status']=='STAGNATION'
+        assert d.recall(1,2)['record']==proof['record']
