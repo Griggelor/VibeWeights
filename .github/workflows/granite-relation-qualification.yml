@@ -1,9 +1,7 @@
 name: Real Granite relation qualification
 on:
   pull_request:
-    paths:
-      - 'scripts/probe_granite_relation_qualification.py'
-      - '.github/workflows/granite-relation-qualification.yml'
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,6 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   qualify:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'dev258-granite-relation-qualification'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
