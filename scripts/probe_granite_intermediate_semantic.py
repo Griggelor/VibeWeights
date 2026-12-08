@@ -51,7 +51,8 @@ def cohort(held):
     return rows
 
 def native(model,ids,*,expert=None,arm='intermediate',grad=False,observe=False):
-    if not 1<=len(ids)<=MAX_TOKENS:raise RuntimeError('prefix budget')
+    limit=256 if expert is None and not grad and not observe else MAX_TOKENS
+    if not 1<=len(ids)<=limit:raise RuntimeError('prefix budget')
     layers=model.model.layers;si=len(layers)//2-1;ti=len(layers)-1 if arm=='final' else len(layers)-4
     state={};handles=[];calls=[0,0]
     def source(_m,_args,out):
@@ -117,7 +118,14 @@ def fit(model,expert,arm,rows,negative):
         negative_capture_calls=len(cache),native_gradient_steps=STEPS)
 
 def generate(model,tok,prompt,expert,arm):
-    ids=encode(tok,prompt);tail=[];receipts=[];logit_hashes=[];_,ends=eos_id(model)
+    if expert is None:
+        x=tok.apply_chat_template([{'role':'user','content':prompt}],tokenize=True,add_generation_prompt=True,
+            return_dict=True,return_tensors='pt')
+        ids=x['input_ids'][0].tolist()
+        if x['input_ids'].shape[0]!=1 or not torch.all(x['attention_mask']==1) or not 1<=len(ids)<=256-BUDGET:
+            raise RuntimeError('unmodified reference prompt budget')
+    else:ids=encode(tok,prompt)
+    tail=[];receipts=[];logit_hashes=[];_,ends=eos_id(model)
     for _ in range(BUDGET):
         s=native(model,ids+tail,expert=expert,arm=arm)
         token=int(s['logits'].argmax());tail.append(token);receipts.append(s.get('receipt'))
@@ -166,21 +174,25 @@ def train(folder):
             report['materials'][arm]=dict(file=sha_file(p),state=model_hash(e))
         dump(folder/'preheld.json',dict(cohort=COHORT,training=report['training'],materials=report['materials']))
         report['preheld_sha256']=sha_file(folder/'preheld.json')
-        test=evaluate(model,tok,experts);s=summarize(test);live=s['intermediate']
-        unchanged=model_hash(model)==start and all(model_hash(e)==report['materials'][arm]['state'] for arm,e in experts.items())
-        competence=s['instructed']['correct']>=9
-        gain=live['correct']>=9 and live['correct']>=s['base']['correct']+3 and live['both_orders']>=4
-        retention=live['neutral_retained']==4 and live['neutral_inactive']==4
-        local=live['first_active']>=10
-        specific=live['correct']>max(s['intermediate-self']['correct'],s['shuffle']['correct'])
-        site=live['correct']>s['final']['correct']
-        report.update(status='COMPLETED',rows=test,summary=s,source_unchanged=unchanged,
-            explicit_instruction_reference_gate=competence,bounded_gain_gate=gain,retention_gate=retention,
-            local_activation_gate=local,source_specific_gate=specific,intermediate_site_gate=site,
-            bounded_a3c_gate=unchanged and competence and gain and retention and local and specific and site)
+        finish(model,tok,experts,report,start)
+
     except Exception as exc:
         report.update(status='FAILED',error=type(exc).__name__+': '+str(exc));raise
     finally:dump(folder/'report.json',report)
+
+def finish(model,tok,experts,report,start):
+    test=evaluate(model,tok,experts);s=summarize(test);live=s['intermediate']
+    unchanged=model_hash(model)==start and all(model_hash(e)==report['materials'][arm]['state'] for arm,e in experts.items())
+    competence=s['instructed']['correct']>=9
+    gain=live['correct']>=9 and live['correct']>=s['base']['correct']+3 and live['both_orders']>=4
+    retention=live['neutral_retained']==4 and live['neutral_inactive']==4
+    local=live['first_active']>=10
+    specific=live['correct']>max(s['intermediate-self']['correct'],s['shuffle']['correct'])
+    site=live['correct']>s['final']['correct']
+    report.update(status='COMPLETED',rows=test,summary=s,source_unchanged=unchanged,
+        explicit_instruction_reference_gate=competence,bounded_gain_gate=gain,retention_gate=retention,
+        local_activation_gate=local,source_specific_gate=specific,intermediate_site_gate=site,
+        bounded_a3c_gate=unchanged and competence and gain and retention and local and specific and site)
 
 def cold(folder):
     r=json.loads((folder/'report.json').read_text(encoding='utf-8'))

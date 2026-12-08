@@ -1,9 +1,5 @@
 name: Granite intermediate semantic expert
 on:
-  pull_request:
-    paths:
-      - 'scripts/probe_granite_intermediate_semantic.py'
-      - '.github/workflows/granite-intermediate-semantic.yml'
   workflow_dispatch:
 permissions:
   contents: read
