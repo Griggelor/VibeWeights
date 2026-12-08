@@ -51,12 +51,32 @@ def derive_relation(learning, *, first_job, second_job, result_domain, job_id,
                 if i not in ra or mid not in rb: raise ContractError('derived provenance missing')
                 inferred.append((i,value,tuple(dict.fromkeys((ra[i],rb[mid])))))
         if not inferred: raise ContractError('no verified derived facts')
-        ids=[]
+        ids=[]; reviews=[]
+        guarded=learning.knowledge.guarded
         for i,value,refs in inferred:
-            rec=learning.knowledge._store_locked(learning.access,scope='global',key=f'{d.topic}:entity:{i}',topic=d.topic,values=(value,),source=source,status='VERIFIED',parents=refs)
+            token=_hash([job_id,expert_id,bridge_id,oracle_id,d.topic,i,refs])
+            claim=guarded._propose_locked(learning.access,proposal_id='relation:'+token,
+                scope='global',key=f'{d.topic}:entity:{i}',topic=d.topic,values=(value,),source=source)
+            # Exhaustive oracle agreement was checked before any write.
+            # Both original source revisions remain dependencies of the
+            # evidence AND the canonical result. No extra inference.
+            proof=learning.knowledge._store_locked(learning.access,scope='global',
+                key='k2:relation-proof:'+token,topic='k2:oracle-evidence',
+                values=(i,value),source='oracle:'+_hash({'oracle_id':oracle_id}),
+                kind='episodic',status='VERIFIED',parents=refs)
+            def verify(candidate,prior,evidence,decision):
+                return (decision=='VERIFIED' and prior is None and candidate.id==claim.id
+                        and candidate.values==(value,) and evidence.id==proof.id
+                        and evidence.values==(i,value) and evidence.parents==refs)
+            rec=guarded._review_locked(learning.access,review_id='relation:'+token,
+                proposal=claim.id,evidence=proof.id,evidence_group=oracle_id,
+                verifier_id=oracle_id,verifier=verify,disposition='VERIFIED',source_parents=refs)
             ids.append(rec.id)
-        metadata={'contract':'two-hop-identity-v1','bridge_id':bridge_id,'parent_jobs':[first_job,second_job],
-                  'oracle_id':oracle_id,'evaluated_cases':d.entities+2,'derived_facts':len(ids)}
+            reviews.append({'entity':i,'claim':claim.id,'evidence':proof.id,'review':'relation:'+token,
+                            'result':rec.id,'source_parents':list(refs)})
+        metadata={'contract':'two-hop-identity-v2-guarded','bridge_id':bridge_id,'parent_jobs':[first_job,second_job],
+                  'oracle_id':oracle_id,'evaluated_cases':d.entities+2,'derived_facts':len(ids),
+                  'guarded_reviews':reviews}
         learning.record_intake(job_id=job_id,expert_id=expert_id,domain=d,ids=ids,method=method,
                                steps=steps,parents=parents,derivation=metadata)
         learning.knowledge.db.commit()
