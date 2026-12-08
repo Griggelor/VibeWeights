@@ -1,0 +1,38 @@
+name: Native full language boundary
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_native_full_language.py'
+      - 'src/vibeweights/native_language.py'
+      - '.github/workflows/native-full-language.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen-small, qwen-larger]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - run: python scripts/probe_native_full_language.py --model ${{ matrix.model }} --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-full-language-${{ matrix.model }}
+          path: result/
+          if-no-files-found: warn
