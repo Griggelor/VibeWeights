@@ -1,0 +1,84 @@
+{
+  "contract": "actual-frozen-graph-temporal-latent-probe-v1",
+  "status": "COMPLETED",
+  "measurement_pass": true,
+  "baseline_grant_sha256": "c0188e26ddf3df9ad83456f7e56a538c1c64d397805e7e669171b2022809a529",
+  "baseline_records_sha256": "ca874f8b19d230b79ee97cd5136f9b3e2d9048f1046e7fab715e7703e8bd8e37",
+  "revision_sha256": "05802a6f8d0a7464641dd7814e0a5e5bfbcbe16697633dc95adc4ddd5e1b79d6",
+  "checkpoint_sha256": "2b1ec33190781e78976c897af8bb8826c8182f22108c3baeefda1734b9c541a0",
+  "diagnostic_cohort_sha256": "56111da94d0f613ac3ae5ba419ce9c97077ddb803129fb25e81eacb5bc5c53f5",
+  "cases": 104,
+  "graph_materials": {
+    "g": {
+      "artifact_sha256": "445f27ba1e77eabb40b493f37043a88b3dfe422666e9566158e67a88fb0343ae",
+      "full_tensor_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+      "recurrence_tensor_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+      "trace_sha256": "858361f9b7ffd15a6d4e0f52fd6a7b81a944b34db55fbb3cfcdbaf83a80a81bf",
+      "final_state_exact": 104,
+      "native_trace_batch_forwards": 11,
+      "native_final_check_batch_forwards": 1,
+      "logical_recurrent_case_steps": 8008,
+      "exported_float32_bytes": 64896,
+      "pairs": {
+        "pairs": 48,
+        "same_full_temporal_state": 48,
+        "different_query_projection": 48,
+        "same_final_query_projection": 48,
+        "temporal_distinction_lost_at_final": 48
+      }
+    },
+    "learned": {
+      "artifact_sha256": "62feded77b2306832a7830c8f4aac0f284053af0eb55330a0d7a6806e17fee8d",
+      "full_tensor_sha256": "86f459c8ffa09ff8b508950ddd48b414ed8351aa69ad690e392882f54995590f",
+      "recurrence_tensor_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+      "trace_sha256": "858361f9b7ffd15a6d4e0f52fd6a7b81a944b34db55fbb3cfcdbaf83a80a81bf",
+      "final_state_exact": 104,
+      "native_trace_batch_forwards": 11,
+      "native_final_check_batch_forwards": 104,
+      "logical_recurrent_case_steps": 8008,
+      "exported_float32_bytes": 64896,
+      "pairs": {
+        "pairs": 48,
+        "same_full_temporal_state": 48,
+        "different_query_projection": 48,
+        "same_final_query_projection": 48,
+        "temporal_distinction_lost_at_final": 48
+      }
+    },
+    "learned-second": {
+      "artifact_sha256": "14194fcfb278d4907ad4ff44a23230882331e25084e6c0568a5d13e083f8fd52",
+      "full_tensor_sha256": "7791ee084ea19967eeff122822abe8a8084dfdf5a901dffadffe39968f8740c8",
+      "recurrence_tensor_sha256": "3cf378c08eeef59508f0a351c81f63ec0313f88f91cb9147a7625baaeabc40f1",
+      "trace_sha256": "858361f9b7ffd15a6d4e0f52fd6a7b81a944b34db55fbb3cfcdbaf83a80a81bf",
+      "final_state_exact": 104,
+      "native_trace_batch_forwards": 11,
+      "native_final_check_batch_forwards": 1,
+      "logical_recurrent_case_steps": 8008,
+      "exported_float32_bytes": 64896,
+      "pairs": {
+        "pairs": 48,
+        "same_full_temporal_state": 48,
+        "different_query_projection": 48,
+        "same_final_query_projection": 48,
+        "temporal_distinction_lost_at_final": 48
+      }
+    }
+  },
+  "non_graph_receivers": [
+    "a",
+    "b",
+    "z"
+  ],
+  "traces_sha256": "2be591b34848b77cb02378ab4d8893825ef72f9f6c4923b01683d6264c850689",
+  "native_trace_batch_forwards": 33,
+  "native_final_check_batch_forwards": 106,
+  "logical_recurrent_case_steps": 24024,
+  "exported_float32_bytes": 194688,
+  "actual_population_episodes": 0,
+  "training_authorized": false,
+  "admission_authorized": false,
+  "new_skill_claimed": false,
+  "intrinsic_weight_deficit_established": false,
+  "source_unchanged": true,
+  "cold_released": true
+}
