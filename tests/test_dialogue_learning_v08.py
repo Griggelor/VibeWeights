@@ -116,3 +116,28 @@ def test_actual_walk_witness_independent_check_and_rollback(monkeypatch):
         r=d.derive('good-witness',1,3)
         assert r['witness']==[x.id,y.id] and d.object(r['record'])[1]['witness']==r['witness']
         assert d.recall(1,3)['record']==r['record']
+
+
+def test_witness_requires_single_actual_invocation_view(monkeypatch):
+    from vibeweights.dialogue_learning import DialogueLearning
+    with KnowledgeLedger(':memory:') as k:
+        d=make(k); x=premise(d,'one',1,2); y=premise(d,'two',2,3)
+        original=DialogueLearning._environment
+        def corrupt(self,*args,**kwargs):
+            result=original(self,*args,**kwargs)
+            if kwargs.get('with_witness'):
+                env,witness=result
+                env['memory_forward_views']=[{'step':1,'round':0,'expert':self.access.expert,'records':(x.id,)},
+                                             {'step':2,'round':1,'expert':self.access.expert,'records':(y.id,)}]
+                return env,witness
+            return result
+        before=k.db.execute('SELECT COUNT(*) FROM knowledge_v1').fetchone()
+        with monkeypatch.context() as m:
+            m.setattr(DialogueLearning,'_environment',corrupt)
+            with pytest.raises(ContractError,match='actual invocation view'):
+                d.derive('bad-view',1,3)
+        assert k.db.execute('SELECT COUNT(*) FROM knowledge_v1').fetchone()==before
+        assert d.recall(1,3)['record'] is None
+        r=d.derive('good-view',1,3)
+        assert r['witness']==[x.id,y.id]
+        assert any(set(r['witness'])<=set(v['records']) for v in r['environment']['memory_forward_views'])
