@@ -58,3 +58,33 @@ def test_exact_adapter_provenance_and_legacy_behavior(monkeypatch):
     assert json.loads(calls[-1])['contract']=='dialogue-relation-extraction-v2'
     assert json.loads(calls[-1])['excerpts']==excerpts('Task 59 follows task 23.')
     with pytest.raises(ContractError):BootstrapSpec('teacher','fixture',dialogue_profile='unsupported')
+
+
+def test_direct_guard_uses_exact_legacy_payload_and_retains_direction(monkeypatch):
+    from vibeweights.dialogue_grounding import DIRECT_PROFILE
+    legacy=BootstrapExpert(BootstrapSpec('teacher','fixture'))
+    teacher=BootstrapExpert(replace(legacy.spec,dialogue_profile=DIRECT_PROFILE))
+    calls=[];answer=['{"a":23,"b":59}']
+    def propose(self,payload):
+        calls.append(payload)
+        return {'expert':self.spec.id,'model':self.spec.model,'origin':'PRETRAINED',
+                'transport':'LOCAL_TEXT','verified':False,'proposal':answer[0]}
+    monkeypatch.setattr(BootstrapExpert,'propose',propose)
+    text=excerpts('Task 59 follows task 23.')
+    v,p=extract_relation(legacy,text,purpose='premise')
+    w,q=extract_relation(teacher,text,purpose='premise')
+    assert v==w==(23,59) and calls[0]==calls[1]
+    assert q=={**p,'literal_guard':{'profile':DIRECT_PROFILE,'ids':[59,23]}}
+    answer[0]='{"a":59,"b":23}'
+    assert extract_relation(teacher,text,purpose='premise')[0]==(59,23)
+    answer[0]='{"a":1,"b":23}'
+    with pytest.raises(ContractError,match='outside literal source set'):
+        extract_relation(teacher,text,purpose='query')
+    answer[0]='null'
+    assert extract_relation(teacher,text,purpose='premise')[0] is None
+    before=len(calls)
+    with pytest.raises(ContractError):
+        extract_relation(teacher,excerpts('Task 59 follows task 99.'),purpose='query')
+    assert len(calls)==before
+    normalized,ids=ground([{'id':7,'actor':'user','text':'Task 59 follows task 23.'}])
+    assert normalized==[{'id':7,'actor':'user','text':'Task 1 follows task 2.'}] and ids==(59,23)
