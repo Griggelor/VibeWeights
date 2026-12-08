@@ -1,5 +1,7 @@
 # VibeWeights
 
+**Current ABA research pointer (08.12.2026):** dev233 integrated; dev316 learned span addressing and dev317 independent oracle value transport still running, no new model result; dev318 append-only frozen-parent value extension implemented, fixture CI pending. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV318.md). No general assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev316 learned span address qualification pending; dev317 independent oracle-address value transport diagnostic running; raw evidence snapshot expanded to26 archives through dev315. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV317.md). No general assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev315 both address-validation gates FAIL, zero value training; dev316 supervised native multi-token span addressing with independent open-set calibration running. dev314 actual technical Environment PASS. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV316.md). No general assimilation or admission. Earlier pointers below historical.
