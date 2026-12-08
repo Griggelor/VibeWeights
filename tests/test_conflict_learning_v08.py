@@ -29,14 +29,21 @@ def args(oracle, **kwargs):
 def test_hold_and_relearn_preserves_old_competence(tmp_path,monkeypatch,method):
     c,p,k,a,l,d,t,e=conflict(tmp_path,monkeypatch); f=ConflictLearning(t)
     r=f.case('conflict')['receipt']; old=r['prior_id']; uncertain=r['uncertain_id']
-    assert k.read(old,a).status=='VERIFIED' and k.read(uncertain,a).status=='CONFLICTED'
-    assert old not in k.search(a,topic=d.topic)
-    with pytest.raises(ContractError): k.current_verified(old,a)
+    assert r['contract']=='conflict-hold-v2'
+    assert k.read(old,a).status=='VERIFIED' and k.read(uncertain,a).status=='OBSERVED'
+    assert old in k.search(a,topic=d.topic) and k.current_verified(old,a).id==old
+    # Verified memory and executable learning authority are different.
+    with pytest.raises(ContractError,match='operational conflict hold'):
+        l._snapshot([old],d)
     assert not p.resident_ids() and len(f.pending())==1
     assert t.observe('during-hold',d,2)['answer'] is None
     hashes={m['id']:m['sha256'] for m in c.list()}
     truth={0:1,2:0}.get  # independent new evidence corrects both competing labels
     assert f.stage('conflict',**args(truth,method=method))['state']=='STAGED'
+    resolved=f.case('conflict')['resolution']
+    assert k.current_verified(resolved['new_head'],a).parents==(resolved['guarded']['evidence'],)
+    assert k.read(resolved['guarded']['claim'],a).status=='HYPOTHESIS'
+    with pytest.raises(ContractError): k.current_verified(old,a)
     assert not p.resident_ids() and t.observe('during-stage',d,2)['outcome']=='CONFLICT'
     assert f.promote('conflict',truth,oracle_id='proof')
     assert t.observe('after',d,2)['answer']==0 and t.observe('retained',d,0)['answer']==1
@@ -122,4 +129,47 @@ def test_case_survives_failure_before_task_journal(tmp_path,monkeypatch):
     close(c,p,k);c,p,k,a,l=fixture(tmp_path);t=TaskLearning(l);f=ConflictLearning(t)
     assert t.observation('conflict')['outcome']=='CONFLICT' and len(f.pending())==1
     assert t.observe('after-crash',d,2)['answer'] is None and not p.resident_ids()
+    close(c,p,k)
+
+
+def test_unverified_conflict_without_canonical_fact(tmp_path,monkeypatch):
+    c,p,k,a,l=fixture(tmp_path);d=Domain('catalog',4,3)
+    for name,value in (('one',1),('two',2)):
+        l.prepare(name+'-job',name,d,facts(k,a,d,{value-1:value}),method='DIRECT')
+        assert l.promote(name+'-job',{value-1:value}.get,oracle_id='oracle')
+    t=TaskLearning(l);f=ConflictLearning(t)
+    original=p.compute
+    with monkeypatch.context() as mp:
+        mp.setattr(p,'compute',lambda id,x:d.target(1 if id=='one' else 2) if x==d.encode(3) else original(id,x))
+        assert t.observe('missing-fact',d,3)['outcome']=='CONFLICT'
+    case=f.case('missing-fact')['receipt']
+    assert case['prior_id'] is None and k.read(case['uncertain_id'],a).status=='OBSERVED'
+    assert not k.db.execute("SELECT id FROM knowledge_heads_v1 WHERE scope='global' AND key=?",(d.topic+':entity:3',)).fetchone()
+    assert not p.resident_ids()
+    truth={0:1,1:2,3:0}.get
+    assert f.stage('missing-fact',**args(truth,method='DIRECT'))['state']=='STAGED'
+    assert f.promote('missing-fact',truth,oracle_id='proof')
+    assert t.observe('resolved',d,3)['answer']==0
+    close(c,p,k)
+
+
+def test_failed_independent_review_leaves_verified_head_and_hold(tmp_path,monkeypatch):
+    c,p,k,a,l,d,t,e=conflict(tmp_path,monkeypatch);f=ConflictLearning(t)
+    old=f.case('conflict')['receipt']['prior_id'];truth={0:1,2:0}.get
+    before=tuple(k.db.execute('SELECT COUNT(*) FROM '+name).fetchone()[0] for name in
+                 ('knowledge_v1','knowledge_proposal_v1','knowledge_review_v1','knowledge_experience_v1','learning_intakes_v08'))
+    with monkeypatch.context() as mp:
+        mp.setattr(l,'record_intake',lambda **kw:(_ for _ in ()).throw(RuntimeError('injected')))
+        with pytest.raises(RuntimeError,match='injected'):
+            f.stage('conflict',**args(truth,method='DIRECT'))
+    after=tuple(k.db.execute('SELECT COUNT(*) FROM '+name).fetchone()[0] for name in
+                ('knowledge_v1','knowledge_proposal_v1','knowledge_review_v1','knowledge_experience_v1','learning_intakes_v08'))
+    assert after==before and k.current_verified(old,a).values==(2,)
+    assert f.case('conflict')['resolution'] is None and not p.resident_ids()
+    assert f.stage('conflict',**args(truth,method='DIRECT'))['state']=='STAGED'
+    proof=k.current_verified(f.case('conflict')['resolution']['guarded']['evidence'],a)
+    k.store(a,scope=proof.scope,key=proof.key,topic=proof.topic,values=proof.values,
+            source='review',kind=proof.kind,status='INVALIDATED',expected=proof.id)
+    with pytest.raises(ContractError):
+        f.promote('conflict',truth,oracle_id='proof')
     close(c,p,k)
