@@ -168,13 +168,18 @@ def fit_values(model,tok,keys,rows,arm,layer,dim):
         if name!='values' and not torch.equal(v,a.state_dict()[name]):raise RuntimeError('key mutation')
     return a,dict(steps=VALUE_STEPS,before=initial,after=model_hash(a),losses=losses)
 
+@torch.no_grad()
+def checked_address(a,captured,threshold,margin):
+    rows,summary=assess(raw_address(a,captured),threshold,margin)
+    for row,item in zip(rows,captured):
+        actual=int(a.scores(item['state'])[0].softmax(-1).argmax())
+        if row['predicted']!=actual:raise RuntimeError('calibrated inference decision mismatch')
+    return rows,summary
+
 def held_addresses(model,tok,keys,layers):
     rows=cohort('held');out={}
     for name,a in keys.items():
-        raw=raw_address(a,cache(model,tok,rows,layers[name]))
-        rr,s=assess(raw,float(a.threshold),float(a.margin))
-        for row in rr:
-            if row['predicted']!=decision(row,float(a.threshold),float(a.margin)):raise RuntimeError('address decision')
+        rr,s=checked_address(a,cache(model,tok,rows,layers[name]),float(a.threshold),float(a.margin))
         out[name]=dict(rows=rr,summary=s)
     return out
 
@@ -221,7 +226,7 @@ def run(folder):
             a,rec=fit_keys(cache(model,tok,train,layer,spans),dim)
             raw=raw_address(a,cache(model,tok,cohort('cal'),layer));threshold,margin=choose(raw)
             a.calibrate(threshold,margin);cr,cs=assess(raw,threshold,margin)
-            vr,vs=assess(raw_address(a,cache(model,tok,cohort('val'),layer)),threshold,margin)
+            vr,vs=checked_address(a,cache(model,tok,cohort('val'),layer),threshold,margin)
             report['key_training'][name]=rec;report['calibration'][name]=dict(rows=cr,summary=cs,threshold=threshold,margin=margin)
             report['validation'][name]=dict(rows=vr,summary=vs,qualified=qualifies(vs))
             keys[name]=a;save(folder,'keys-'+name,a,report)
