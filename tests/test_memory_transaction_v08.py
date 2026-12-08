@@ -143,3 +143,62 @@ os._exit(73)
         assert k.current_verified(receipt['remembered']['id'],a).values==(7.,)
         with pytest.raises(ContractError):run(p,k,d)
     close(c,p,k)
+
+
+def attach_reads(p,rid):
+    e=p._resident['second']
+    actions=[Action(Op.SEARCH,topic='search-only'),Action(Op.READ,record=rid),
+             Action(Op.EVICT,record=rid),Action(Op.READ,record=rid)]
+    def action(snapshot,view):
+        if not any(s.topic=='learned:answer' for s in snapshot):return None
+        if actions:return actions.pop(0)
+        if not view.remember and any(s.topic=='result' for s in snapshot):return Action(Op.REMEMBER)
+        return None
+    e.memory_action=action
+
+
+def test_runtime_reads_count_actual_access_not_search_or_repeated_load(tmp_path):
+    c,p,k,a,l,d,rid=setup_chain(tmp_path)
+    hit=k.store(a,scope='global',key='unread',topic='search-only',values=(8,),source='fixture',status='VERIFIED')
+    attach_reads(p,rid)
+    result=run(p,k,d)
+    assert result['status']=='OK'
+    reads=[t for t in result['memory_trace'] if t[1]==int(Op.READ)]
+    assert len(reads)==2 and all(t[0]=='second' and t[2]==rid for t in reads)
+    events=result['memory_read_experience']
+    assert len(events)==1 and events[0]['revision']==rid and events[0]['expert']=='second'
+    assert events[0]['material']=='sha256:'+c.manifest('second')['sha256']
+    counts=k.experience.projection(a,rid)['event_counts']
+    assert counts['retrieved']==1
+    assert counts['used']==counts['causal']==counts['verified_success']==0
+    assert k.experience.projection(a,hit.id)['event_counts']['retrieved']==0
+    assert l.memory_runs.receipt('run1')['memory_read_experience']==events
+    close(c,p,k)
+    c,p,k,a,l=fixture(tmp_path)
+    assert l.memory_runs.receipt('run1')['memory_read_experience']==events
+    assert k.experience.projection(a,rid)['event_counts']['retrieved']==1
+    close(c,p,k)
+
+
+def test_runtime_read_experience_atomic_and_non_successful_run(tmp_path,monkeypatch):
+    c,p,k,a,l,d,rid=setup_chain(tmp_path)
+    k.store(a,scope='global',key='unread',topic='search-only',values=(8,),source='fixture',status='VERIFIED')
+    original=l.memory_runs.save
+    def fail(result,run_id):
+        assert len(result['memory_read_experience'])==1
+        original(result,run_id)
+        raise RuntimeError('after read receipt')
+    attach_reads(p,rid)
+    with monkeypatch.context() as m:
+        m.setattr(l.memory_runs,'save',fail)
+        with pytest.raises(RuntimeError,match='after read receipt'):run(p,k,d)
+    assert k.experience.projection(a,rid)['event_counts']['retrieved']==0
+    assert k.search(a,topic='result',status=None)==()
+    with pytest.raises(ContractError):l.memory_runs.receipt('run1')
+    attach_reads(p,rid)
+    result=run(p,k,d,validator=lambda s,v:False)
+    assert result['status']!='OK' and 'remembered' not in result
+    assert len(result['memory_read_experience'])==1
+    counts=k.experience.projection(a,rid)['event_counts']
+    assert counts['retrieved']==1 and counts['used']==counts['verified_success']==0
+    close(c,p,k)
