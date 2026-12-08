@@ -127,7 +127,12 @@ class DependencyIndex:
             for rid,task in sc:
                 if rid is not None: candidates.update(self.consumers(rid))
             conflicts=(row for _,task in sc if task is not None for row in s.execute('SELECT receipt FROM conflict_cases_v08 WHERE task=?',(task,)))
-        for raw, in conflicts: invalid.update(json.loads(raw)['suspects'])
+        for raw, in conflicts:
+            case=json.loads(raw)
+            # v2 no longer advances the epistemic head at observation time.
+            # Explicitly quarantine the entire captured operational dependency
+            # set; legacy cases also retain their historical suspect hold.
+            invalid.update(case['affected'] if case.get('contract')=='conflict-hold-v2' else case['suspects'])
         checked=0
         for expert in sorted(candidates):
             row=c.execute('SELECT state,manifest FROM experts WHERE id=?',(expert,)).fetchone()
