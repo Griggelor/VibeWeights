@@ -20,7 +20,7 @@ def ground(excerpts):
         raise ContractError('literal grounding excerpt bounds')
     ids=[];normalized=[]
     for excerpt in excerpts:
-        if type(excerpt) is not dict or set(excerpt)!={'actor','text'} or type(excerpt['text']) is not str:
+        if type(excerpt) is not dict or set(excerpt) not in ({'actor','text'},{'id','actor','text'}) or type(excerpt['text']) is not str:
             raise ContractError('literal grounding excerpt shape')
         text=excerpt['text']
         if not 0<len(text)<=4096:
@@ -32,7 +32,7 @@ def ground(excerpts):
             value=int(m.group())
             if value not in ids:ids.append(value)
             return str(ids.index(value)+1)
-        normalized.append({'actor':excerpt['actor'],'text':LITERAL.sub(alias,text)})
+        normalized.append({**excerpt,'text':LITERAL.sub(alias,text)})
     if len(ids) not in (2,3):
         raise ContractError('literal grounding requires two or three distinct entity IDs')
     return normalized,tuple(ids)
