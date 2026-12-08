@@ -26,7 +26,7 @@ TRAIN=[
  ("query","Findet Arbeitsschritt {a} vor Arbeitsschritt {b} statt?","ab","Findet Arbeitsschritt {a} nach Arbeitsschritt {b} statt?","ba"),
  ("query","Ist Vorgang {a} zeitlich vor Vorgang {b} vorgesehen?","ab","Ist Vorgang {a} zeitlich nach Vorgang {b} vorgesehen?","ba"),
  ("correction","Revision: item {a}, not item {b}, precedes item {c}.","ac","Revision: item {a}, not item {b}, follows item {c}.","ca"),
- ("correction","Revision: job {a} precedes job {b}; job {c} is withdrawn.","ab","Revision: job {a} precedes job {c}; job {b} is withdrawn.","ac"),
+ ("correction","Revision: job {a} precedes job {b}; job {c} is withdrawn.","ab","Revision: job {a} no longer precedes job {b}; it precedes job {c}.","ac"),
  ("correction","Änderung: Abschnitt {a} entfällt; Abschnitt {b} liegt vor Abschnitt {c}.","bc","Änderung: Abschnitt {a} entfällt; Abschnitt {b} liegt nach Abschnitt {c}.","cb"),
  ("correction","Korrektur: Station {a} statt Station {b} liegt vor Station {c}.","ac","Korrektur: Station {b} statt Station {a} liegt nach Station {c}.","cb"),
  ("negative","Shipment {a} and shipment {b} may occur in either order.",None,"Shipment {a} and shipment {b} may occur simultaneously.",None),
@@ -51,17 +51,22 @@ STRESS=[
 MODES=("premise","query","correction","negative")
 
 def groups(templates,n,pool,seed):
-    rng=random.Random(seed);out=[]
+    rng=random.Random(seed);out=[];seen=set()
     for mode,t0,y0,t1,y1 in templates:
         for _ in range(n):
-            values=rng.sample(list(pool),3)
-            perm=[values[1],values[2],values[0]] if "{c}" in t0 else [values[1],values[0],values[2]]
-            rows=[]
-            for ids in (values,perm):
-                d=dict(zip("abc",ids))
-                for t,y in ((t0,y0),(t1,y1)):
-                    text=t.format(**d);target=[d[k] for k in y] if y else None
-                    rows.append({"mode":mode,"text":text,"target":target})
+            for attempt in range(1000):
+                values=rng.sample(list(pool),3)
+                perm=[values[1],values[2],values[0]] if "{c}" in t0 else [values[1],values[0],values[2]]
+                rows=[]
+                for ids in (values,perm):
+                    d=dict(zip("abc",ids))
+                    for t,y in ((t0,y0),(t1,y1)):
+                        text=t.format(**d);target=[d[k] for k in y] if y else None
+                        rows.append({"mode":mode,"text":text,"target":target})
+                keys={row["text"] for row in rows}
+                if len(keys)==4 and not keys&seen:break
+            else:raise RuntimeError("cohort construction exhausted")
+            seen.update(keys)
             codes=[label(x["text"],x["target"]) for x in rows]
             assert codes[:2]==codes[2:] and (mode=="negative" or codes[0]!=codes[1])
             out.append(rows)
