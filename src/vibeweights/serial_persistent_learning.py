@@ -192,11 +192,11 @@ def _step(e,pin,previous,episode,key,base,current,impulse,reward):
     return record,result,(tuple(new.tolist()),rev+1,digest,STEP)
 
 
-def targets(rr,owners,oracle):
+def targets(rr,owners,oracle,*,limit=5,mutable=("learned",)):
     """Recompute causal rewards from actual full, solo, removal and pair evidence."""
     group=tuple(rr["members"]);serial=rr["serial_causal"]
     require(list(group)==sorted(set(group)) and set(group)<=set(owners)
-            and [tuple(a["members"]) for a in serial["attempts"]]==list(subsets(group,limit=5)),
+            and [tuple(a["members"]) for a in serial["attempts"]]==list(subsets(group,limit=limit)),
             "learning complete actual interventions")
     results={};total=dict.fromkeys(METRICS,0)
     for a in serial["attempts"]:
@@ -223,9 +223,8 @@ def targets(rr,owners,oracle):
             and serial["participation_credit"]==reward and serial["independent_competence"]==independent
             and serial["partner_credit"]==pair and serial["activation_credit"]==activation
             and serial["solo"]==solo and serial["empty"]==empty,"learning recomputed causal credit")
-    if "learned" not in group:return []
-    return [(("learned",""),activation["learned"])]+[(("learned",p),pair["learned"][p])
-            for p in group if p in pair.get("learned",{})]
+    return [((o,""),activation[o]) for o in group if o in mutable]+[
+            ((o,p),pair[o][p]) for o in group if o in mutable for p in group if p in pair.get(o,{})]
 
 
 def _derive(e,pin,previous,rr,bases,heads,learn,oracle):

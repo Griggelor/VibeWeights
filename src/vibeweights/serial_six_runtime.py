@@ -43,7 +43,8 @@ def prefix_limits(db):
     return {t:db.execute("SELECT COALESCE(MAX(rowid),0) FROM "+t).fetchone()[0] for t in APPEND}
 
 
-def baseline_guard(db,*,limits=None):
+def baseline_guard(db,*,limits=None,extension_schema=None):
+    extension_schema=SCHEMA if extension_schema is None else extension_schema
     """Cover every original schema object and row, including admission CAS."""
     h=hashlib.sha256();count=size=0
     def add(v):
@@ -51,8 +52,8 @@ def baseline_guard(db,*,limits=None):
         raw=_raw(v).encode("utf-8");size+=len(raw);require(size<=MAX_BYTES,"six runtime byte cap")
         h.update(len(raw).to_bytes(8,"big"));h.update(raw)
     for kind,name,table,sql in db.execute("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name"):
-        if name in SCHEMA:
-            require(limits is not None and kind=="table" and table==name and sql==SCHEMA[name],
+        if name in extension_schema:
+            require(limits is not None and kind=="table" and table==name and sql==extension_schema[name],
                     "six runtime exact extension schema")
             continue
         add([kind,name,table,sql])
@@ -118,7 +119,7 @@ def require_prepared(pop,session,episode,impulse,payload,oracle_id,budget,learn,
     require(g is not None and g["marker"] is _MARKER and g["running"] and pop.app.pop is pop
             and session==pop.app.session and episode==g["episode"] and _hash(list(payload))==g["payload_sha256"]
             and oracle_id==pop.app.grant["oracle_id"] and budget==pop.app.grant["budget"] and seed==g["seed"]
-            and learn is False and not shots and not empty_shots and not all_active and intervention is None and exclusions is None
+            and learn is g.get("learn",False) and not shots and not empty_shots and not all_active and intervention is None and exclusions is None
             and member_budget==6 and recall is True and not shot_recall and not failure_shots and invite_budget==128
             and list(impulse)==encode(pop.app.grant["registry"],payload),
             "six runtime explicit frozen execution grant")
@@ -144,10 +145,12 @@ class SixPersistentPopulation(SocialPopulation):
 
     def _head(self,session,owner,peer):
         require(session==self.app.session and (owner,peer) in self.app.bases,"six runtime exact imported head")
-        w,r,h,_=self.app.bases[owner,peer]
+        w,r,h,_=getattr(self.app,'current_heads',self.app.bases)[owner,peer]
         return torch.tensor(w,dtype=torch.float32),r,h
 
     def _update(self,*args,**kwargs):
+        from .serial_six_plasticity import SixPlasticity,stage_update
+        if type(self.app) is SixPlasticity:return stage_update(self,*args,**kwargs)
         raise ContractError("six runtime frozen imported heads")
 
 
@@ -310,6 +313,8 @@ class SixRuntime:
 
 
 def before_commit(pop,receipt):
+    from .serial_six_plasticity import SixPlasticity,commit_step
+    if type(pop.app) is SixPlasticity:return commit_step(pop,receipt)
     app=pop.app;g=pop._gate
     require(type(pop) is SixPersistentPopulation and app.pop is pop and pop.db.in_transaction and g is not None
             and g["marker"] is _MARKER and g["running"] and g["episode"]==receipt["episode"],
