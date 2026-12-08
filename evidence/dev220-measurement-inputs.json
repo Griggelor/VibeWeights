@@ -1,0 +1,20 @@
+{
+  "contract": "dev220-actual-positive-paired-input-v1",
+  "run_id": 47709801024,
+  "head_sha": "31eaff201220217a4d28187ec0828b46a9177867",
+  "paired_sha256": "366c4bdf57154ef21a487ba8eefedb08b43512fa200fc759ef178a4201b5c7c1",
+  "artifacts": {
+    "plastic": {
+      "id": 16015135096,
+      "sha256": "c89ea719a2cb8dfb7262e7846ba0f1e5454ccb03d1075b605a4229e743af6ac2"
+    },
+    "frozen": {
+      "id": 16013668478,
+      "sha256": "77f71a1bdd89386361988e25ac58dc807f29867b2b7ee12cb33373cca44d0d77"
+    },
+    "paired": {
+      "id": 16014961252,
+      "sha256": "261bf104f15fc8bbc939914766ad495c800ffb1bf82d4a8dd26fade4f11ffad8"
+    }
+  }
+}

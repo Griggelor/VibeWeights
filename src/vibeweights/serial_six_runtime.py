@@ -149,8 +149,8 @@ class SixPersistentPopulation(SocialPopulation):
         return torch.tensor(w,dtype=torch.float32),r,h
 
     def _update(self,*args,**kwargs):
-        from .serial_six_plasticity import SixPlasticity,stage_update
-        if type(self.app) is SixPlasticity:return stage_update(self,*args,**kwargs)
+        from .serial_six_plasticity import is_learning_app,stage_update
+        if is_learning_app(self.app):return stage_update(self,*args,**kwargs)
         raise ContractError("six runtime frozen imported heads")
 
 
@@ -313,8 +313,8 @@ class SixRuntime:
 
 
 def before_commit(pop,receipt):
-    from .serial_six_plasticity import SixPlasticity,commit_step
-    if type(pop.app) is SixPlasticity:return commit_step(pop,receipt)
+    from .serial_six_plasticity import is_learning_app,commit_step
+    if is_learning_app(pop.app):return commit_step(pop,receipt)
     app=pop.app;g=pop._gate
     require(type(pop) is SixPersistentPopulation and app.pop is pop and pop.db.in_transaction and g is not None
             and g["marker"] is _MARKER and g["running"] and g["episode"]==receipt["episode"],
