@@ -1,5 +1,7 @@
 # Current research status — dev279 measured, dev290 candidate, DL1 open, 08.12.2026
 
+**Current ABA research pointer (08.12.2026):** dev233 integrated; dev308 teacher qualified, CE13/16 and format demonstrations13/16, distillation full gate FAIL; dev309 cold pending; dev310 matched direct causal/format controls and dev311 native cached causal inference running. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV311.md). No general assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev306 direct CE10/16 vs base2/16 but full gate FAIL, distillation4/16; dev308 teacher-gated relation cold pending; dev309 direct contrastive/retentive continuation of exact CE prior running. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV309.md). No general assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev307 native curriculum overall FAIL, functional relation family 5/6 PASS with practice demonstrations; dev308 conditional teacher-qualified functional relation distillation running, dev306 cold pending. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV308.md). No general assimilation or admission. Earlier pointers below historical.
