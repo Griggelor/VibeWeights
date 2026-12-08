@@ -124,7 +124,7 @@ class Population:
         if any(k.startswith('_') for k in options):
             raise ContractError('internal environment options')
         if (self._source_owner is not None and options.get('knowledge') is self._source_owner.knowledge
-                and options.get('remember_experts')):
+                and (options.get('remember_experts') or memory_run_id is not None)):
             if ledger is not None:
                 raise ContractError('guarded memory run uses atomic source receipt, not external ledger')
             return self._source_owner.memory_runs.execute(tuple(self._resident.values()),inputs,goal,validators,
