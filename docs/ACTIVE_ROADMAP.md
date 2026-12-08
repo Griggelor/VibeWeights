@@ -1,5 +1,7 @@
 # Aktive Forschungs- und Entwicklungsroadmap — dev290 Kandidat, DL1 offen, 08.12.2026
 
+**Current ABA research pointer (08.12.2026):** dev233 integrated; dev316 actual learned address16/16 known,8/8 unknown, inverse worlds12/16 and14/16,10 correct flips, full qualification FAIL; dev317 cold pending; dev320 learned local unknown rendering with both known banks frozen started. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV320.md). No general assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev316 cold and dev317 actual still running; dev318 additive value extension fixture CPU4/4 PASS; dev319 durable staged value lineage implemented, CI pending. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV319.md). No general assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev316 learned span addressing and dev317 independent oracle value transport still running, no new model result; dev318 append-only frozen-parent value extension implemented, fixture CI pending. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV318.md). No general assimilation or admission. Earlier pointers below historical.
