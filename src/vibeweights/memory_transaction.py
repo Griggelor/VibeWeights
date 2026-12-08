@@ -9,6 +9,9 @@ from .abi import ContractError
 from .environment import Environment, identifier
 from .knowledge_learning import _hash
 from .population import RESIDENT
+from .context import Op
+from .knowledge import Access
+from .knowledge_experience import ExperienceEvent
 
 
 class MemoryRunTransaction:
@@ -71,6 +74,34 @@ class MemoryRunTransaction:
         result['memory_core_provenance'] = sorted(bindings,key=lambda x:x['expert'])
         return record
 
+    def _record_reads(self, result, run_id, accesses, expert_ids):
+        """Actual successful READ actions only, never a causal usage claim."""
+        l = self.learning
+        seen = set()
+        events = []
+        for expert, op, rid, hits, records in result.get('memory_trace', ()):
+            if op != int(Op.READ):
+                continue
+            if expert not in expert_ids or rid not in records:
+                raise ContractError('memory experience read binding')
+            if (expert,rid) in seen:
+                continue
+            actor = accesses.get(expert,Access(expert))
+            rec = l.knowledge.current_verified(rid,actor)
+            manifest = l.catalog.manifest(expert)
+            if manifest['state'] not in RESIDENT:
+                raise ContractError('memory reader not resident')
+            event = ExperienceEvent('memory-read:'+_hash([run_id,expert,rid]),
+                rec.id,run_id,expert,'sha256:'+manifest['sha256'],
+                'retrieved','memory.runtime-read-v1')
+            l.knowledge.experience._append_locked(actor,event)
+            seen.add((expert,rid))
+            events.append({'event_id':event.event_id,'revision':rid,'expert':expert,
+                           'material':event.material})
+        # The receipt binds exactly the observations committed with this run.
+        # Neither the goal topic nor loaded values are copied into experience.
+        result['memory_read_experience'] = events
+
     def save(self, result, run_id):
         """Environment ledger protocol; no independent commit."""
         receipt = dict(result,run_id=run_id)
@@ -87,7 +118,17 @@ class MemoryRunTransaction:
             raise ContractError('memory run identity bound')
         if self.db.execute('SELECT 1 FROM memory_runs_v08 WHERE id=?',(run_id,)).fetchone():
             raise ContractError('memory run already recorded; read historical receipt')
-        result = Environment(experts,validators,self).run(inputs,goal,
+        # Use the same access snapshot as WorkingContext. Do not retain a
+        # mutable per-run access map on the persistent transaction object.
+        accesses = dict(options.get('access') or {})
+        options['access'] = accesses
+        expert_ids = frozenset(e.id for e in experts)
+        transaction = self
+        class ReceiptWriter:
+            def save(self, result, identity):
+                transaction._record_reads(result,identity,accesses,expert_ids)
+                return transaction.save(result,identity)
+        result = Environment(experts,validators,ReceiptWriter()).run(inputs,goal,
             _remember_writer=self._write,_run_id=run_id,**options)
         # One commit contains the verified record, head, index events, and receipt.
         # Any exception before it is rolled back by the outer source guard.
