@@ -1,0 +1,104 @@
+{
+  "contract": "v08-sequential-integration-receipt-dev258-262-v1",
+  "date": "2026-12-09",
+  "base": "f2a114c96546c8505b6d9cc0eb0c25ab992530f7",
+  "stages": [
+    {
+      "dev": 258,
+      "pr": 264,
+      "head": "b9893cb64a56ca00540e0f35db46e610fd5b46fc",
+      "merge": "cee57a2c2bd68604b5db6d20c5882a15161b802f",
+      "tree": "c84323e74c2c8353d00c7c9a4fc34b6c0a5e9907",
+      "runs": [
+        48345761992
+      ],
+      "all_observed_candidate_runs_success": true,
+      "base_tree_and_postmerge_tree_exact": true,
+      "scope": "research harness only, three added research files, no active runtime delta",
+      "scientific_execution": false,
+      "qualification": false,
+      "explicit_pr_comment": 7558529139
+    },
+    {
+      "dev": 259,
+      "pr": 265,
+      "head": "40494b26140c51b38a3af0d35681b94536afee7d",
+      "merge": "323a94e83f8d2a13bd1639a48ba8916af52d5829",
+      "tree": "d3327a86c69649146fac5df9d98860419f42b5bf",
+      "runs": [
+        48345822255,
+        48345822177
+      ],
+      "all_observed_candidate_runs_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 260,
+      "pr": 266,
+      "head": "2b42d2c171af9010981b1f0f7551b1a3fd4aabc3",
+      "merge": "d3a208785a00e8fd79e4617ba45f6f4d03f63262",
+      "tree": "61bd8a87fed83fba7be9327280ee1b31d6ff6863",
+      "runs": [
+        48345853018
+      ],
+      "all_observed_candidate_runs_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 261,
+      "pr": 267,
+      "head": "1cf770655dc8bab296c424d65f039270d95ff6cc",
+      "merge": "f307f0adbb68556481bb71a794ecaf642d666c44",
+      "tree": "ad839e1948395e0c7c911b9196f13759618a0723",
+      "runs": [
+        48345881243,
+        48345881774
+      ],
+      "all_observed_candidate_runs_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 262,
+      "pr": 268,
+      "head": "ada62419ead0b327ef482d12a7f5c505999b3259",
+      "merge": "cf0fe63916ae6bda45c62995df7b1927fe1c630e",
+      "tree": "7d0b6d68f3ee82c6f289cb4734e86368bf1abdce",
+      "runs": [
+        48346219023
+      ],
+      "all_observed_candidate_runs_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    }
+  ],
+  "final_main": "cf0fe63916ae6bda45c62995df7b1927fe1c630e",
+  "final_main_cpu": {
+    "id": 48352020684,
+    "status": "in_progress_at_snapshot"
+  },
+  "main_workflow_startup_failures": [
+    {
+      "id": 48352015671,
+      "path": ".github/workflows/granite-temporal-expert.yml",
+      "jobs": 0
+    },
+    {
+      "id": 48352012894,
+      "path": ".github/workflows/granite-relation-qualification.yml",
+      "jobs": 0
+    }
+  ],
+  "recovery": {
+    "pr": 340,
+    "cpu": 48349387885,
+    "cpu_success": true,
+    "actual_execution_not_confirmed": true
+  },
+  "next": {
+    "dev": 263,
+    "pr": 269,
+    "head": "f0754ec81c355413b1a9f287d078ebb5d95c4e47",
+    "cpu_not_confirmed": true,
+    "scientific_execution_not_confirmed": true
+  },
+  "active_aba_admission": false
+}
