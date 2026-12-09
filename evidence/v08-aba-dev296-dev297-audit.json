@@ -1,0 +1,100 @@
+{
+  "contract": "aba-dev296-dev297-independent-artifact-audit-v1",
+  "date": "2026-12-08",
+  "source": {
+    "model": "ibm-granite/granite-3.1-1b-a400m-instruct",
+    "revision": "0da7a48b0276d500ce5922fd2b33944091fc6c09",
+    "precision": "FP32",
+    "state": "e49a5de2cd13b4ae8bf6b5f4ba81851c4ebdddf12c9d28a0f426f8bbdf3668b7",
+    "parameters": 1334628352
+  },
+  "dev296": {
+    "head": "29bcb4ae8ef76de88ad8d2a5fe95245ad8a1b53e",
+    "run": 48100547252,
+    "job": 147598380121,
+    "artifact": 16187011407,
+    "zip_sha256": "2ce7f3a34cc0e126020d1bf06640a2661b83f58a93ce39a45728f05e9e32693a",
+    "generation_calls": 48,
+    "exact_token_parity": 16,
+    "diagnostic_forward_calls": 16,
+    "diagnostic_exact_and_nonzero_effect": 4,
+    "technical_gate": true,
+    "bounded_language_gate": false,
+    "strict": {
+      "instruction": 3,
+      "reason": 0,
+      "unknown": 0
+    },
+    "normalized": {
+      "instruction": 3,
+      "reason": 0,
+      "unknown": 0
+    },
+    "source_unchanged": true
+  },
+  "dev297": {
+    "head": "d686b0cd0ecf653f48dfa2de58c88f9c9312eca2",
+    "run": 48101081445,
+    "job": 147600264778,
+    "artifact": 16186149016,
+    "zip_sha256": "a9eb35a29c11b1ac65755288b6664240f2aeb922aa2beacb6afc52733670c4d2",
+    "training_steps": {
+      "learned": 192,
+      "self_only": 192
+    },
+    "source_layer": 9,
+    "target_layer": 11,
+    "rank": 32,
+    "held_cases": 8,
+    "held_intervention_rows": 48,
+    "cold_exact": true,
+    "cold_rows_equal": true,
+    "cold_summary_equal": true,
+    "source_unchanged": true,
+    "three_adapter_file_hashes_and_shapes_verified": true,
+    "summary": {
+      "skip": [
+        1,
+        0.5633258972869359,
+        3
+      ],
+      "random": [
+        1.0026239305734634,
+        0.560705602684283,
+        3
+      ],
+      "identity": [
+        1.5866490602493286,
+        0.8208166842272018,
+        6
+      ],
+      "shuffled": [
+        1.1026713252067566,
+        0.7063777192047636,
+        2
+      ],
+      "self-only": [
+        0.3778272494673729,
+        0.3036499723464608,
+        4
+      ],
+      "learned": [
+        0.36895400285720825,
+        0.28460604092671576,
+        4
+      ]
+    },
+    "metric_order": [
+      "normalized_residual_error",
+      "mean_logit_kl",
+      "top1_matches"
+    ],
+    "structural_gate": true,
+    "bounded_behavior_gate": true,
+    "source_specific_gate": true,
+    "semantic_gain_pass": false,
+    "autonomous_adapter_creation_pass": false,
+    "foreign_assimilation_pass": false
+  },
+  "scope": "Local ZIP/report/row/hash audit, not independently rerunning original full model. Raw artifacts expire 2027-03-08. No promotion."
+}

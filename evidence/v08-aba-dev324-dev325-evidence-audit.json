@@ -1,0 +1,313 @@
+{
+  "contract": "aba-dev324-dev325-evidence-audit-v1",
+  "date": "2026-12-09",
+  "scope": "Local ZIP CRC/SHA, eight file/state pins per archive (six reused), preheld manifest SHA and contents, both calibration grid searches per archive, 336 boundary decisions and 612 relevance decisions recomputed. dev324 exact cold rows and held addresses; dev325 pre-cold only. Generation summaries reported by workflows; not independently rescored in this audit. No independent full model execution.",
+  "dev324": {
+    "head": "e256447cbc339d6386c93814803e930d02852931",
+    "run": 48263729493,
+    "job": 148163755244,
+    "artifact": 16271005478,
+    "zip_sha256": "98af6d293161d75da1714dee11566377ef25b21ed182c1ffb95ee627932dbbdc",
+    "report_sha256": "2ebdbee5db00ea25f8e5681a1fd100693191571a5a2aab37cd3ee21c1d791164",
+    "cold_sha256": "d7b33c04d0c49de8a448d08077d37b685f510b81e4b467cf27b3ebbf1e4a7173",
+    "preheld_sha256": "1e3c45ebe2d5d541f5b83f138523e5f3ebf7ef02d5a976c7ea371462c8d3b6e1",
+    "cohort": "a02c1e86028aa234e36e48e2f7ab4661569d448dd474e3f26dd775383ce84d07",
+    "optimizer_steps": 480,
+    "native_gradient_steps": 0,
+    "materials": {
+      "span": {
+        "file": "37b038b3d8ec4e59176135138197f24776cd37c25fc30160e4319fd59d28c985",
+        "state": "ebfe4469ce53d8ac526ada8904cc5bc722fdde8c143208a4ac2dfe32d2edb21a"
+      },
+      "boundary": {
+        "file": "3010f7a33f39ddcfe09d45e959644c0aaf30ebb1e68da56b377801b32e61868e",
+        "state": "dd183f7ce0a796d25fced4700e765c22f821eaceaeb4cf4cc037fe13053e8be7"
+      }
+    },
+    "thresholds": {
+      "span": 2,
+      "boundary": 2
+    },
+    "metric_order": [
+      "old_correct/16",
+      "new_correct/8",
+      "unknown_correct/24",
+      "collisions"
+    ],
+    "calibration": {
+      "span": [
+        16,
+        8,
+        2,
+        0
+      ],
+      "boundary": [
+        16,
+        8,
+        22,
+        0
+      ]
+    },
+    "validation": {
+      "span": [
+        16,
+        8,
+        18,
+        0
+      ],
+      "boundary": [
+        16,
+        6,
+        24,
+        0
+      ]
+    },
+    "held": {
+      "prior": [
+        16,
+        8,
+        2,
+        0
+      ],
+      "span": [
+        16,
+        8,
+        10,
+        0
+      ],
+      "boundary": [
+        15,
+        5,
+        19,
+        0
+      ]
+    },
+    "actual_generation_address": {
+      "prior": [
+        14,
+        8,
+        2,
+        8
+      ],
+      "span": [
+        14,
+        8,
+        10,
+        8
+      ],
+      "boundary": [
+        13,
+        5,
+        19,
+        8
+      ]
+    },
+    "actual_generation_address_order": [
+      "old/16",
+      "new/8",
+      "unknown/24",
+      "neutral/8"
+    ],
+    "generation_per_world": {
+      "prior": [
+        8,
+        4,
+        2,
+        8
+      ],
+      "span": [
+        8,
+        4,
+        10,
+        8
+      ],
+      "boundary": [
+        8,
+        4,
+        19,
+        8
+      ]
+    },
+    "generation_order": [
+      "old_correct/16",
+      "new_correct/8",
+      "unknown_rendered/24",
+      "neutral_exact/8"
+    ],
+    "known_prior_logit_exact": {
+      "span": [
+        16,
+        8
+      ],
+      "boundary": [
+        15,
+        5
+      ]
+    },
+    "address_decisions": 336,
+    "generation_arm_rows": 392,
+    "source_and_frozen_unchanged": true,
+    "cold_exact": true,
+    "preheld_equal": true,
+    "boundary_address_gate": false,
+    "actual_domain_address_gate": false,
+    "boundary_advantage_gate": true,
+    "exact_known_retention_gate": false,
+    "bounded_boundary_gate": false,
+    "admission": false
+  },
+  "dev325_preliminary": {
+    "head": "ebb690ca2dc553de0c730a150bd262426c7a4ca1",
+    "run": 48269264279,
+    "job": 148182573083,
+    "artifact": 16268457510,
+    "zip_sha256": "a0d39e4694e84a33e2548b32f52d7ac25868a6c36105a20dad2fc96f7b2006b1",
+    "report_sha256": "2e32d0d2ed964982d24ebe7887ee2c54cd91a58f532f85e0cedfa1752a9d5049",
+    "preheld_sha256": "4491b38e082ddecb68670e40bd58e4a5a1519c2d5a6963562835e634ff7c1b41",
+    "cohort": "f52fdef52925944f9cf6121147e50c109ec4ffbc5b5e7b2324f3168758b3fabf",
+    "optimizer_steps": 320,
+    "native_gradient_steps": 0,
+    "materials": {
+      "warm": {
+        "file": "e65c4c8139977d64041f8ab466268bec644eb3935a892d244be2f3af4021e88e",
+        "state": "8d73b253cc17a93ad5c95b5f008117100c6e0ea5bd5325b1b29c643e3fe138bb"
+      },
+      "fresh": {
+        "file": "9108e44104d695b74ec0976a9e3694cd4683e7ac29cb83792df77bdce36e7dfe",
+        "state": "d4dfcdbd8b1da3a35cd5d7cc60577b347bd1ebc0f4d8af6517c34645d1deb07d"
+      }
+    },
+    "thresholds": {
+      "prior": -4,
+      "warm": 6,
+      "fresh": 3
+    },
+    "metric_order": [
+      "known_positive/24",
+      "unknown_positive/8",
+      "known_negative/24",
+      "unknown_negative/8",
+      "generic/4",
+      "pairs/32",
+      "total/68"
+    ],
+    "calibration": {
+      "prior": [
+        24,
+        8,
+        19,
+        6,
+        4,
+        25,
+        61
+      ],
+      "warm": [
+        24,
+        8,
+        24,
+        8,
+        4,
+        32,
+        68
+      ],
+      "fresh": [
+        24,
+        8,
+        24,
+        8,
+        4,
+        32,
+        68
+      ]
+    },
+    "validation": {
+      "prior": [
+        12,
+        4,
+        13,
+        4,
+        4,
+        1,
+        37
+      ],
+      "warm": [
+        24,
+        8,
+        24,
+        8,
+        4,
+        32,
+        68
+      ],
+      "fresh": [
+        24,
+        8,
+        24,
+        8,
+        4,
+        32,
+        68
+      ]
+    },
+    "held": {
+      "prior": [
+        24,
+        8,
+        16,
+        5,
+        4,
+        21,
+        57
+      ],
+      "warm": [
+        24,
+        8,
+        24,
+        8,
+        4,
+        32,
+        68
+      ],
+      "fresh": [
+        24,
+        8,
+        24,
+        8,
+        4,
+        32,
+        68
+      ]
+    },
+    "selected": "warm",
+    "generation_order": [
+      "known_correct/24",
+      "unknown_rendered/8",
+      "irrelevant_logit_exact/36"
+    ],
+    "generation_per_world": {
+      "prior": [
+        0,
+        8,
+        25
+      ],
+      "candidate": [
+        0,
+        8,
+        36
+      ]
+    },
+    "same_decision_exact_per_world": 57,
+    "local_address_exact_per_world": 68,
+    "address_decisions": 612,
+    "generation_arm_rows": 340,
+    "source_and_frozen_unchanged": true,
+    "preheld_equal": true,
+    "cold_verified": false,
+    "held_relevance_gate": true,
+    "relevance_improvement_gate": true,
+    "transport_retention_gate": true,
+    "bounded_domain_relevance_gate": true,
+    "admission": false,
+    "notes": "Provisional run gate PASS. Warm selected by prespecified tie rule on validation. Both candidates achieve perfect relevance classification; only warm actual generation measured. All known answers fail strict grammar; observed native apology/extended response. No autonomous utility or broad domain claim. Cold still running."
+  }
+}
