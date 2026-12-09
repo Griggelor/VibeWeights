@@ -1,0 +1,191 @@
+{
+  "actual_experiment": {
+    "actual_experiment_episodes": 512,
+    "actual_population_episodes": 0,
+    "admission_authorized": false,
+    "arms": {
+      "frozen": {
+        "actual": {
+          "activation_bytes": 11248,
+          "buffer_bytes": 17828552,
+          "events": 1232,
+          "native_forwards": 887,
+          "oracle_calls": 960,
+          "owner_steps": 1184,
+          "subsets": 960
+        },
+        "final_experiment_sha256": "0484657c585d095f79d556d55bea2f6abe2d1af67265f0772f46b95f6d95a67a",
+        "final_heads_sha256": "23216c66e73163db1db47e5a51e9bf1f73661fea0ef4a70e9594528807584e5d",
+        "held": {
+          "21": {
+            "cases": 16,
+            "correct": 16,
+            "native_forwards": 160,
+            "new_independent": 0,
+            "new_necessary": 0,
+            "new_participated": 0,
+            "new_self_activated": 0
+          },
+          "22": {
+            "cases": 16,
+            "correct": 16,
+            "native_forwards": 64,
+            "new_independent": 0,
+            "new_necessary": 0,
+            "new_participated": 0,
+            "new_self_activated": 0
+          },
+          "23": {
+            "cases": 16,
+            "correct": 16,
+            "native_forwards": 16,
+            "new_independent": 0,
+            "new_necessary": 0,
+            "new_participated": 0,
+            "new_self_activated": 0
+          },
+          "24": {
+            "cases": 16,
+            "correct": 16,
+            "native_forwards": 16,
+            "new_independent": 0,
+            "new_necessary": 0,
+            "new_participated": 0,
+            "new_self_activated": 0
+          },
+          "26": {
+            "cases": 56,
+            "correct": 0,
+            "native_forwards": 0,
+            "new_independent": 0,
+            "new_necessary": 0,
+            "new_participated": 0,
+            "new_self_activated": 0
+          },
+          "opaque": {
+            "cases": 8,
+            "correct": 8,
+            "native_forwards": 0,
+            "new_independent": 0,
+            "new_necessary": 0,
+            "new_participated": 0,
+            "new_self_activated": 0
+          }
+        },
+        "local_steps": 0
+      },
+      "plastic": {
+        "actual": {
+          "activation_bytes": 11248,
+          "buffer_bytes": 94898888,
+          "events": 1232,
+          "native_forwards": 2295,
+          "oracle_calls": 1094,
+          "owner_steps": 1357,
+          "subsets": 1094
+        },
+        "final_experiment_sha256": "4ac23e335698a28c46d1d2a58441dcca0217ec7f9ed47b59037c0147ab0156fb",
+        "final_heads_sha256": "d2c7aa4afed0148753f521d94538c81753954b6a224338bdf2f02831ec545257",
+        "held": {
+          "21": {
+            "cases": 16,
+            "correct": 16,
+            "native_forwards": 160,
+            "new_independent": 0,
+            "new_necessary": 0,
+            "new_participated": 0,
+            "new_self_activated": 0
+          },
+          "22": {
+            "cases": 16,
+            "correct": 16,
+            "native_forwards": 64,
+            "new_independent": 0,
+            "new_necessary": 0,
+            "new_participated": 0,
+            "new_self_activated": 0
+          },
+          "23": {
+            "cases": 16,
+            "correct": 16,
+            "native_forwards": 16,
+            "new_independent": 0,
+            "new_necessary": 0,
+            "new_participated": 0,
+            "new_self_activated": 0
+          },
+          "24": {
+            "cases": 16,
+            "correct": 16,
+            "native_forwards": 16,
+            "new_independent": 0,
+            "new_necessary": 0,
+            "new_participated": 0,
+            "new_self_activated": 0
+          },
+          "26": {
+            "cases": 56,
+            "correct": 56,
+            "native_forwards": 616,
+            "new_independent": 56,
+            "new_necessary": 56,
+            "new_participated": 56,
+            "new_self_activated": 56
+          },
+          "opaque": {
+            "cases": 8,
+            "correct": 8,
+            "native_forwards": 0,
+            "new_independent": 0,
+            "new_necessary": 0,
+            "new_participated": 0,
+            "new_self_activated": 0
+          }
+        },
+        "local_steps": 54
+      }
+    },
+    "assimilation_pass": true,
+    "contract": "serial-seven-social-experiment-v1",
+    "grant_sha256": "4e0d5934398a5b4d114ae3489428cacfc5c42210004b8cccde4be64d766bc2fb",
+    "measurement_pass": true,
+    "persistent_runtime_changed": false,
+    "scientific": {
+      "actual_activation_learning": true,
+      "frozen_heads_exact": true,
+      "frozen_no_new_competence": true,
+      "new_causal_independent": true,
+      "new_natural_exact": true,
+      "new_no_old_interference": true,
+      "old_retention": true,
+      "opaque_zero_native": true
+    },
+    "status": "COMPLETED"
+  },
+  "actual_experiment_episodes": 512,
+  "actual_population_episodes": 0,
+  "actual_records_sha256": "99583a6621a6b71ec46052647d73c58cedb7f0fc4eb0762a6ae73d77dae6fb53",
+  "admission_authorized": false,
+  "binding_pass": true,
+  "cold_released": true,
+  "contract": "dev236-full-application-material-binding-v1",
+  "full_application_readback": true,
+  "gates": {
+    "exact_experiment_summary": true,
+    "exact_final_heads": true,
+    "exact_frozen_chain": true,
+    "exact_frozen_native_records": true,
+    "exact_plastic_chain": true,
+    "initial_heads_unchanged": true,
+    "scientific_retention": true
+  },
+  "historical_frozen_readback_sha256": "1015e342bc0a78129d5c2e1ed3963ce3b897e3386a64e38b63041ccd77a071ca",
+  "measurement_pass": true,
+  "native_execution_authorized": false,
+  "original_records_sha256": "99583a6621a6b71ec46052647d73c58cedb7f0fc4eb0762a6ae73d77dae6fb53",
+  "original_report_sha256": "058550c79af2bbe1ae915ba20acc08414e0e9557cb9719ec90f4e756f7b96bd7",
+  "projected_population_sha256": "4b1e272ac37a9bbf83956beef487502e91f947ccccfba1d2dedf7b69feeb8146",
+  "proposal_sha256": "c7adef61e91d512a9d99413d462f16a7bd27145f3b71105b014b38f85067c737",
+  "source_unchanged": true,
+  "status": "COMPLETED"
+}
