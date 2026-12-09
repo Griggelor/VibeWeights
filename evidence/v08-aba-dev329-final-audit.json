@@ -1,0 +1,49 @@
+{
+  "contract": "v08-aba-dev329-final-local-audit",
+  "date": "2026-12-09",
+  "scope": "ZIP CRC/SHA, reconstructed safetensors state and file hashes, evidence pins, recorded scores and family/pair consistency, inverse-world recorded parity, cold equality; no independent model execution",
+  "run": 48294583617,
+  "artifact": 16283485644,
+  "head": "fc69c589fb96758f9e6cdf68bc0b3c9d2d0b7a3f",
+  "zip_sha256": "c511faa5504803de3e6f7db82a14b111e8fe498fc811b57d9384a28ab96aa49a",
+  "report_sha256": "4db71175069675adeefe15a9fe13d86e3646cfccd5e2f4b8fada279fce972864",
+  "cold_sha256": "b97451f009dbd29af757c0b447beecce022626595556642e75967a82983e3506",
+  "crc_pass": true,
+  "file_state_pins_verified": 11,
+  "dependency_pins_verified": 8,
+  "preheld_hash_verified": true,
+  "classification_decisions_recomputed": 2112,
+  "prior_native_world_parity_rows_checked": 352,
+  "cold_exact": true,
+  "cold_steps": 0,
+  "training_steps": 1008,
+  "selected": null,
+  "calibration": {
+    "prior": 92,
+    "warm": 176,
+    "fresh": 176,
+    "attention": 176,
+    "total": 176
+  },
+  "validation": {
+    "prior": 126,
+    "warm": 128,
+    "fresh": 120,
+    "attention": 144,
+    "total": 176
+  },
+  "held": {
+    "prior": 92,
+    "warm": 148,
+    "fresh": 122,
+    "attention": 148,
+    "total": 176,
+    "worst_polarity_all": 0
+  },
+  "prior_native_held_relevant_activated": 0,
+  "prior_native_held_relevant_total": 84,
+  "prior_native_held_inactive_exact_per_world": 92,
+  "bounded_intent_family_gate": false,
+  "bounded_joint_address_gate": false,
+  "admission": false
+}
