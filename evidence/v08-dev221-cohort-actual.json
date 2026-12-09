@@ -1,0 +1,22 @@
+{
+  "contract": "serial-odd-shortest-path-v1",
+  "status": "PREPARED",
+  "proposed_symbol": 26,
+  "excluded_count": 8890,
+  "new_structures": 56,
+  "teacher_cases": 48,
+  "held_cases": 56,
+  "teacher_pairs": 24,
+  "held_pairs": 24,
+  "unreachable_held_controls": 8,
+  "old21_24_complement_checked": 192,
+  "identical_old_answer_pairs": 48,
+  "excluded_sha256": "9a40e4898743770dc84c7dd5d4d0bc9fe7e44a07e090821db7599ded4a652b44",
+  "teacher_sha256": "b5236940417b864d4927f161a54739567d91ce1f535bda90ea814584db92fafb",
+  "held_sha256": "381f2fe27f14ead175c13e14249ecdc7ed787cdad7e7dbc1741beee19164ec1d",
+  "data_sha256": "4923278a626ee03f5ab4659fbce87b178d72c72a68119daee7b05618be403c79",
+  "prior_cohort_sha256": "f791141f8f6d705c082e3cebd2f9cb42fb67fd6d301c86c61c3e61ee58977cf6",
+  "native_episodes": 0,
+  "learning_authorized": false,
+  "admission_authorized": false
+}

@@ -1,0 +1,56 @@
+{
+  "contract": "dev256-granite-moe-two-layer-export-actual-audit-v1",
+  "failed_initial_run": 48002682648,
+  "failed_initial_head": "17fb0f1b8aff987562e4522841dc839deed9a1ef",
+  "initial_failure": "Incorrect name-based sparse dependency assertion; no reference or cold result. Packed expert tensors use input_linear/output_linear names in Transformers 4.57.1. Corrected exact ABI shapes and router allocation check; preserve original rotary buffer precision.",
+  "head": "0bf2e803ca1fbc9744edcc3c9a4178c986c89b4d",
+  "run": 48003052406,
+  "artifact": 16141353215,
+  "artifact_sha256": "7a1b5abf89e5fe36eac590311af1a2af3fccc07a1894981702992161f112e1a9",
+  "artifact_bytes": 249740803,
+  "artifact_expires": "2027-03-08T06:32:22Z",
+  "export_sha256": "906be72b7d5f1739592db8c74b1fb8d4fe10fb9ea9daa6e22478b90511c33c54",
+  "cold_sha256": "6e72777f0bfda032d323f3ba65ebdf765620b58436a3f42716530039876a9b65",
+  "reference_sha256": "078340418e7d2c837901d9da9a045ae6dda8be276b58b6259a157d5826eb1cd6",
+  "model": "ibm-granite/granite-3.1-1b-a400m-instruct",
+  "revision": "0da7a48b0276d500ce5922fd2b33944091fc6c09",
+  "precision": "BF16",
+  "cut": 2,
+  "parameters": 157359104,
+  "tensor_count": 19,
+  "fragment_bytes": 314720344,
+  "fragment_sha256": "f4a196044d18e1c56747d47e099d04ba5e873005a19777cc93b0e3867b8224a1",
+  "prefix_state_sha256": "d2af400b1c0098455e68852b4f5778d04b4c0175bb0a7ee28590a640154270d0",
+  "experts_per_layer": 32,
+  "active_per_token": 8,
+  "packed_weight_shapes_per_layer": {
+    "input_linear": [
+      32,
+      1024,
+      1024
+    ],
+    "output_linear": [
+      32,
+      1024,
+      512
+    ],
+    "router": [
+      32,
+      1024
+    ]
+  },
+  "reference_hidden_exact": 4,
+  "reference_router_exact": 4,
+  "cold_tokenization_exact": 4,
+  "cold_hidden_exact": 4,
+  "cold_router_exact": 4,
+  "max_reference_error": 0,
+  "source_unchanged": true,
+  "cold_unchanged": true,
+  "full_source_loaded_cold": false,
+  "structural_pass": true,
+  "full_assimilation_pass": false,
+  "promotion": false,
+  "audit": "Downloaded 249,740,803-byte ZIP; SHA256 matches published digest, CRC valid. Verified every package file hash by streaming, export/cold/reference hashes, exact four-case cold flags and unchanged state, independently inspected safetensors header and packed tensors. Source README retained; source did not contain standalone LICENSE in exported package. No local re-inference. Separate process offline flags and empty HF cache, no full checkpoint loaded; not OS sandbox. Artifact expires, reproducible from pinned source; not permanent registry.",
+  "interpretation": "A separately owned restorable two-layer sparse prefix with exact internal expert allocation, gates and hidden tensors. Native Granite router remains local to imported material, not global cognitive router. No individual expert independent capability, general intelligence, or automatic admission; independent local competence test still required."
+}
