@@ -1,0 +1,113 @@
+{
+  "contract": "dev270-request-representation-actual-audit-v1",
+  "head": "155bfff054cfe4cca183e2b56f7786a2f3f7963c",
+  "run": 48037725349,
+  "cohort": "9b26c65fd24deb70a57840706d2c895eb06d968220c597fff34355b0e5823904",
+  "train": 64,
+  "held": 64,
+  "stress": 16,
+  "models": {
+    "qwen": {
+      "artifact": 16156258317,
+      "zip_sha256": "48b17954b0591f9879e49f6c1377ee81b075231c79ad1f9c8e4ce5028969a2ce",
+      "report_sha256": "22f9c56a5b0bb853174c726c2f2055dc5e4eea5c57d11122da3a8531246b6c24",
+      "state_sha256": "b762f930e12810649ba57320f2f763b6f1fb00a31f7b7940ef323f1f86e4792e",
+      "bag": 28,
+      "best_native": 39,
+      "best_centered": 40,
+      "best_projected64": 38,
+      "held_counts": [
+        27,
+        26,
+        14,
+        31,
+        31,
+        20,
+        12,
+        16,
+        16,
+        39,
+        40,
+        32,
+        36,
+        37,
+        26,
+        16,
+        19,
+        17,
+        38,
+        38,
+        38,
+        31,
+        31,
+        25,
+        29,
+        26,
+        26
+      ]
+    },
+    "smol": {
+      "artifact": 16158070418,
+      "zip_sha256": "6d35685241144b9a633300504985f06f03247696020ea3d6de417c32c9da3382",
+      "report_sha256": "d69d1803eefc9cd32a747934f2b41dfa5860e58c0467ee4f91afbb89acb74c6d",
+      "state_sha256": "eca60b2a391ea1d7b36a6e0cf0b53e05fb6ace0f7a34aa698580442f3841ef20",
+      "bag": 29,
+      "best_native": 36,
+      "best_centered": 36,
+      "best_projected64": 28,
+      "held_counts": [
+        27,
+        28,
+        28,
+        27,
+        28,
+        22,
+        16,
+        16,
+        16,
+        24,
+        29,
+        19,
+        31,
+        31,
+        28,
+        16,
+        18,
+        20,
+        32,
+        34,
+        25,
+        36,
+        36,
+        25,
+        22,
+        24,
+        26
+      ]
+    }
+  },
+  "order": {
+    "layer": [
+      4,
+      12,
+      24
+    ],
+    "pool": [
+      "last",
+      "content_last",
+      "mean"
+    ],
+    "representation": [
+      "native",
+      "centered_unit",
+      "projected64_unit"
+    ]
+  },
+  "cells": 54,
+  "passed": 0,
+  "gate": false,
+  "promotion": false,
+  "full_assimilation_pass": false,
+  "audit": "Both downloaded ZIP CRC and SHA match Actions. Recounted all held and stress correct and shuffled counts for 54 cells plus 2 lexical comparators, 224 aggregate count checks, and checked thresholded predictions against recorded scores. Full reports retain all modes, scores, tokens and controls. Source hashes unchanged as reported by capture. Actual model inference only on Actions. No general upper bound on nonlinear or role-conditioned perception.",
+  "interpretation": "No fixed cell qualifies. Best Qwen centered-unit layer12 last40/64: other12 lexical12 operation3 combined13, stress8/16. Best Smol36/64 at layer24 content-last native and centered. Random64 can lose task information but native representations plus tested linear readout remain insufficient. Stop further social policy tuning until independent relevance perception qualifies."
+}
