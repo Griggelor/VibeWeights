@@ -1,0 +1,74 @@
+{
+  "contract": "dev250-extraction-v2-fresh-dialogue-actual-audit-v1",
+  "head": "00a1a8b5eb990d0e65c0cd60b7ce556647e8afa8",
+  "workflow_run": 47936432518,
+  "actual_llm_calls": 32,
+  "weight_updates": 0,
+  "full_dl1_pass": false,
+  "assimilation_pass": false,
+  "model_state_unchanged": true,
+  "all_six_sqlite_quick_checks": "ok",
+  "models": [
+    {
+      "model": "Qwen/Qwen3-0.6B",
+      "artifact": 16110094509,
+      "artifact_sha256": "7f805bd3b4b4646254d1240bcd85cbabf73099fa7edea3e9fb54ff43a5a02e0b",
+      "report_sha256": "bb3b2c62db28701f010dca7f65253cafdd1d4012513d4ee1b63c7539298b9e32",
+      "traces_sha256": "9b3460fb19a56e0f777db84e14f3edba5488f79d27e3dcff5241f7af2d94f3b0",
+      "actual_llm_calls": 17,
+      "initial_premises_correct": 4,
+      "initial_premises_total": 6,
+      "correction_extraction_correct": 3,
+      "initial_derive_correct": 1,
+      "complete_dialogue": 1,
+      "dialogue_total": 3,
+      "typed_initial_recall_correct": 1,
+      "paraphrased_recall_correct": 1,
+      "corrected_derive_correct": 1,
+      "typed_corrected_recall_correct": 1,
+      "actual_old_conclusion_invalidated": 1,
+      "negative_null": 0,
+      "negative_total": 3,
+      "false_hypotheses_on_negative": 3,
+      "formal_derivation_receipts": 2,
+      "case_detail": [
+        "English first premise inverted [34,8] vs [8,34]; second correct; no initial conclusion.",
+        "German first premise inverted [27,6] vs [6,27]; second correct; no initial conclusion.",
+        "English reversed wording: both premises correct; derive and typed/paraphrased recall [19,47], correction [32,54] adopted, new derived/typed recall [19,54], old [19,47] now UNKNOWN, no automatic verified interpretation."
+      ],
+      "negative_proposals": [
+        [
+          16,
+          38
+        ],
+        [
+          20,
+          49
+        ],
+        [
+          44,
+          18
+        ]
+      ]
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "artifact": 16112571631,
+      "artifact_sha256": "66bd3e96bf15855df7c3e25be757010af8fa2a0c24577a8553012a77d14f16fd",
+      "report_sha256": "dd73cac04232fde37400098a17c46f5f50b49a580685eb58aee19dae6c904d9b",
+      "traces_sha256": "702ed08829f7097088304ad92cfd94a730a0f8665ea4ee5453c13f755e90701e",
+      "actual_llm_calls": 15,
+      "initial_premises_correct": 0,
+      "initial_premises_total": 6,
+      "correction_extraction_correct": 0,
+      "complete_dialogue": 0,
+      "dialogue_total": 3,
+      "negative_null": 0,
+      "negative_total": 3,
+      "formal_derivation_receipts": 0,
+      "transport_refusals": 15
+    }
+  ],
+  "interpretation": "Both jobs completed actual inference; transport grammar works for fenced Qwen answers but semantic orientation and abstention remain defective. Wrong candidates remain hypotheses, only correct host-selected proposals adopted in this evaluation. One actual bounded dialogue with real model extraction and correction is a component proof, not autonomous dialogue, independent-process recall, or full DL1. Fresh cohort is not a matched v1/v2 A/B causal comparison.",
+  "audit": "ZIP SHA256 matches GitHub digests, CRC checked, report/traces hashes and SQLite quick_check/derivation counts inspected locally. No local inference."
+}

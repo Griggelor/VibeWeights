@@ -1,0 +1,3 @@
+# dev232 sequential integration candidate — 08.12.2026
+
+Exact original measured head 92953ea6401f913fffe66493e302557dd2713d72; original CPU47884841976 and managed47884841984 passed. Integrated dev231 ef8b5f7bb66b9f8fcf9e830f1f76dc2d584a396b. Current main a83d394225ff140f3a12b0975b9fbf7978c55e37 has no independent overlap with eight measured delta files relative to f22bd3104e40356cac09682b81790c35435849df. The one modified existing script has identical main/original-base blob 03503165dcd90c24f619aa04de8e89abcf7f7211. Combined-base CPU and managed tests and exact current main CPU required before merge. No measured changes, no new science, no full seven-owner application qualification.

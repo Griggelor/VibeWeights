@@ -1,0 +1,120 @@
+{
+  "contract": "dev269-contextual-social-impulse-actual-audit-v1",
+  "head": "b738e5453385e4037882832a692dea0714da994b",
+  "run": 48030324338,
+  "cpu_run": 48030324242,
+  "artifact": 16154222906,
+  "artifact_sha256": "93949fe116cee8c9322b7a095a98d132c5879891fd249f26f5c6f545d732eaf1",
+  "report_sha256": "9b0bf595e4f8ebcd5839d1a1e9284739dbd6c6e6b338b0d489af86e7cf3e6270",
+  "prepare_sha256": "89265b662776ec9d0ae154534f982d0ba0d03a247fe7180bdb843dc94b4bd186",
+  "projection_sha256": "4fb3a6de934a2495bda50b7d7186ce1f0ee214e1691d263270c6f2045402311a",
+  "final_database_sha256": "37e0b0ad6f7f3150e805b899bfea082bb31c9a1077502c93dc0b51475f3cea92",
+  "training_database_sha256": "3f869d3c0b53bdcff8714df990f4ff93c6a184cf067d9cbb90ac74e0f6c77ce2",
+  "head_hash": "9058380afe5d11f14dee1284d5009bd7e49f150c1b872106121ee995318bcc98",
+  "cohort": "fc660036a879e2dac6bd08c86131ff372ff4a9fc384a9a4e10464eab67523ce4",
+  "training": {
+    "per_arm": 384,
+    "context": {
+      "verified": 88,
+      "logical_calls": 1001,
+      "updates": 1201
+    },
+    "bag": {
+      "verified": 78,
+      "logical_calls": 1076,
+      "updates": 1274
+    },
+    "frozen": {
+      "verified": 73,
+      "logical_calls": 768,
+      "updates": 0
+    },
+    "logical_calls": 2845,
+    "actual_competence_forwards": 34,
+    "request_encodings": 64,
+    "request_batch_forwards": 8
+  },
+  "held_request_phrasings": 16,
+  "held_episodes": 48,
+  "arm_executions": 288,
+  "counts": {
+    "context": {
+      "other": 12,
+      "lexical": 0,
+      "operation": 2,
+      "combined": 9
+    },
+    "context_no_recall": {
+      "other": 12,
+      "lexical": 0,
+      "operation": 2,
+      "combined": 6
+    },
+    "bag": {
+      "other": 12,
+      "lexical": 0,
+      "operation": 0,
+      "combined": 6
+    },
+    "bag_no_recall": {
+      "other": 12,
+      "lexical": 0,
+      "operation": 0,
+      "combined": 2
+    },
+    "frozen": {
+      "other": 12,
+      "lexical": 0,
+      "operation": 0,
+      "combined": 0
+    },
+    "all_active": {
+      "other": 0,
+      "lexical": 0,
+      "operation": 0,
+      "combined": 8
+    }
+  },
+  "competence_calls": {
+    "context": 63,
+    "context_no_recall": 54,
+    "bag": 36,
+    "bag_no_recall": 21,
+    "frozen": 0,
+    "all_active": 192
+  },
+  "request_calls": {
+    "context": 48,
+    "context_no_recall": 48,
+    "bag": 0,
+    "bag_no_recall": 0,
+    "frozen": 0,
+    "all_active": 0
+  },
+  "invitations": {
+    "context": 18,
+    "context_no_recall": 0,
+    "bag": 15,
+    "bag_no_recall": 0,
+    "frozen": 0,
+    "all_active": 0
+  },
+  "held_competence_forwards": 366,
+  "held_request_forwards": 96,
+  "episode_receipts": 1440,
+  "head_revisions": 2475,
+  "receipt_hash_mismatches": 0,
+  "head_hash_mismatches": 0,
+  "head_ancestry_mismatches": 0,
+  "held_updates": 0,
+  "invalid_impulse_norms": 0,
+  "wrong_verified_releases": 0,
+  "sqlite_quick_check": "ok",
+  "head_and_prefixes_unchanged": true,
+  "bounded_gate": false,
+  "full_assimilation_pass": false,
+  "emergent_group_pass": false,
+  "promotion": false,
+  "audit": "Downloaded ZIP CRC and SHA match. Independently counted all 288 held results, invitation events, calls and impulse unit norms, all 1440 receipt hashes/spec/session/episode bindings, all 2475 head hashes and predecessor links. Recomputed final head digest matches preparation; SQLite quick_check ok. No wrong verified candidate. Actual inference on Actions only.",
+  "interpretation": "Context23/48 vs bag18, gain5 below6 criterion, both far below40; lexical0/12 in both, operation2/12 context, combined9/12. Invitations help context3 combined episodes. Context63 competence +48 request forwards, bag36 competence; not equal cost or latency. No evidence that contextual broadcast alone solves selection. Diagnose frozen representation information vs projection and downstream learning on independent dev270 cohort."
+}
