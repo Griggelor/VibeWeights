@@ -1,5 +1,7 @@
 # Current research status — dev279 measured, dev290 candidate, DL1 open, 08.12.2026
 
+**Current ABA research pointer (09.12.2026):** dev233 integrated; dev325 final bounded relevance PASS68/68 and exact cold, known slot24/24 but free recall0/24; dev326 native rendering pending; dev327 independent complete entity localization/identity diagnostic started. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV327.md). No general assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (09.12.2026):** dev233 integrated; dev324 boundary veto FAIL despite better unknown rejection; dev325 preliminary bounded relevance PASS68/68, native known recall0/24; dev326 conditional known rendering with pinned improved gate started. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV326.md). No general assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (09.12.2026):** dev233 integrated; dev322 bounded additive learned growth PASS; dev324 boundary verification technical CPU4/4 PASS, native run pending; dev325 paired intent relevance with frozen memory started. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV325.md). No general assimilation or admission. Earlier pointers below historical.
