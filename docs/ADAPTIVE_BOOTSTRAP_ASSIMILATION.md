@@ -1,5 +1,7 @@
 # Adaptive Bootstrap Assimilation (ABA) — Architekturentscheidung 08.12.2026
 
+**Current bootstrap decision (09.12.2026):** The user authorized a stronger Phi ~3B-class bootstrap candidate after the final dev332 negative gates. Prioritize pinned Microsoft Phi-4-mini-instruct 3.8B in dev333/334; Granite1B remains frozen comparison and fragment source. No qualified model replacement/admission yet. The earlier Granite-specific plan below is historical where it conflicts with this priority. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV334_POINTER.md).
+
 **Status: Nutzerentscheidung und Forschungsplan. Keine bestandene Assimilation.** Diese Entscheidung priorisiert den neuen Entwicklungsweg; sie ersetzt nicht die fünf Ziele aus [Vision v0.5](VISION_ARCHITEKTUR_v05.md), die dezentralen Architekturregeln, [Fragment Assimilation](FRAGMENT_ASSIMILATION.md), [K1/K2 und L1/L2](KNOWLEDGE_RELIABILITY_AND_LANGUAGE.md) oder [DL1–4](DIALOGIC_LEARNING.md). Sie löst frühere offene Bootstrap-Modellauswahl und die Priorität isolierter Fragmentversuche ab. Alte Evidenz, Kandidaten und gemessene Negativergebnisse bleiben erhalten.
 
 ## 1. Nutzerentscheidungen und Forschungsfrage
