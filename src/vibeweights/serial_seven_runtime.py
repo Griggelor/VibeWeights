@@ -98,23 +98,28 @@ class SevenRuntime:
                 'planned':planned,'actual':actual,'causal':c,'update':update,'released':released,'correct':released==([truth] if truth is not None else None)},new
 
     def replay(self,expected):
-        self.source_check();require(self.db.execute('SELECT record,sha FROM seven_grant_v1').fetchall()==[(raw(self.grant),self.pin)],'seven runtime exact stored grant')
+        self.source_check();require(_hash(self.grant)==self.pin and _hash(self.data)==self.grant['cohort_sha256']
+                and self.rows==self.data['practice']+self.data['held']
+                and self.db.execute('SELECT record,sha FROM seven_grant_v1').fetchall()==[(raw(self.grant),self.pin)],'seven runtime exact stored grant and cohort')
         # No unexpected schema objects or rows accepted in the dedicated journal.
         require({r[0] for r in self.db.execute("SELECT sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'")}==set(SCHEMA),'seven runtime exact journal schema')
-        rows=self.db.execute('SELECT ordinal,episode,record,sha FROM seven_episodes_v1 ORDER BY ordinal LIMIT 53').fetchall();require(len(rows)<=52,'seven runtime bounded journal')
+        rows=self.db.execute('SELECT ordinal,episode,record,sha FROM seven_episodes_v1 ORDER BY ordinal LIMIT ?',(len(self.rows)+1,)).fetchall();require(len(rows)<=len(self.rows),'seven runtime bounded journal')
         previous=self.genesis;heads=dict(self.bases)
         for i,(n,ep,raw_record,pin) in enumerate(rows):
-            r=json.loads(raw_record);require(n==i+1 and ep==self.grant['schedule'][i]['episode'] and _hash(r)==pin,'seven runtime receipt ancestry')
+            r=json.loads(raw_record);require(n==i+1 and ep==self.grant['schedule'][i]['episode'] and _hash(r)==pin and raw(r)==raw_record,'seven runtime receipt ancestry')
             want,heads=self._record(i,heads,previous,json.loads(raw(r['attempts'])),r['planned'],r['actual']);require(want==r,'seven runtime replay exact evidence');previous=pin
         require(self.db.execute('SELECT id,ordinal,sha,heads FROM seven_checkpoint_v1').fetchall()==[(1,len(rows),previous,_head_pin(heads))] and previous==expected,'seven runtime exact checkpoint pin')
         return len(rows),previous,heads
 
     def run(self,peers,*,episode,payload,expected_checkpoint_sha256):
-        require(not self.db.in_transaction and expected_checkpoint_sha256==self.checkpoint_sha256 and self.count<52,'seven runtime explicit current checkpoint')
+        require(not self.db.in_transaction and expected_checkpoint_sha256==self.checkpoint_sha256 and self.count<len(self.rows),'seven runtime explicit current checkpoint')
         s=self.grant['schedule'][self.count];require(episode==s['episode'] and _hash(payload)==s['payload_sha256'],'seven runtime exact next input')
         require({o:p.artifact_sha256 for o,p in peers.items()}==self.grant['owners'],'seven runtime exact material identities')
         self.source_check();self.db.execute('BEGIN IMMEDIATE')
         try:
+            # Validate the entire committed prefix inside the write lock before native calls.
+            require(self.replay(self.checkpoint_sha256)==(self.count,self.checkpoint_sha256,self.heads),
+                    'seven runtime exact live prefix')
             require(self.db.execute('SELECT ordinal,sha,heads FROM seven_checkpoint_v1 WHERE id=1').fetchone()==(self.count,self.checkpoint_sha256,_head_pin(self.heads)),'seven runtime stale checkpoint')
             for p in peers.values():p.ready()
             z=encode(self.registry,payload);chosen=select(self.heads,z,peers,seed=s['seed'],explore=False)

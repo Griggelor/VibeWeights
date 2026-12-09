@@ -1,0 +1,37 @@
+{
+  "actual_report_sha256": "b73aea47d2a3ec63f4da01aa44598651ed86c6933bd7be5ec16170c470db642b",
+  "actual_traces_sha256": "80d7d147e3581d2d15de71355cf64268e9632f5077cb660e0da8f47468ba72df",
+  "admitted_source_unchanged": true,
+  "all_checks_pass": true,
+  "all_journals": [
+    {
+      "checkpoint": "bdf3b4296cd2ecc1fa08e0843681cebd4577561a617f97a8266755f9e19d576b",
+      "file": "24cf633146311165bd3cc5859b236081407c64678c8583f08e88ebb0fd921d2f",
+      "heads": "229e901f5ce85d7cad2ed10a298f5b47389bcabcaa92211c445166a4ec2e0f12",
+      "journal": "runtime.sqlite",
+      "records": 52
+    },
+    {
+      "checkpoint": "a109cdda77337c8e631f07829472191e2483dbd6971936e698e9b10bbbabe3e9",
+      "file": "fb7506b198957cf677e9dc900690053d4e97057a395a6b293c8cd02eab8b71bd",
+      "heads": "bc0acfa0bea1915e6b70edb2b01405e344dd99356740aa32446386d17bbbac6b",
+      "journal": "segment-2.sqlite",
+      "records": 52
+    },
+    {
+      "checkpoint": "14fcd8d267c2e5ce75391dedf8bb78e52c726f516ec2ae43349301ecde771964",
+      "file": "ed96c9db0034ba55c0b0ebd6551606ce67437a72cbfda6962d2e201f5ce40422",
+      "heads": "97a0aec893f80c08f9eaefb8112d4b82c58beec2cb7ab5c3b268cb1686c3e501",
+      "journal": "segment-3.sqlite",
+      "records": 52
+    }
+  ],
+  "all_receipt_hashes_recomputed": true,
+  "all_rows": 156,
+  "all_unique_payloads": 156,
+  "contract": "dev242-three-journal-readonly-audit-v1",
+  "local_head_updates": 24,
+  "native_forwards_executed": 0,
+  "native_forwards_recorded": 1014,
+  "status": "COMPLETED"
+}
