@@ -78,6 +78,8 @@ def main(*,readback=None):
         p.add_argument('--temporal-material-zip',type=Path)
         p.add_argument('--topology-evidence-zip',type=Path)
         p.add_argument('--seven-cohort-zip',type=Path)
+        p.add_argument('--dev235-evidence-zip',type=Path)
+        p.add_argument('--dev236-staging-zip',type=Path)
     a=p.parse_args();a.mode='plastic';torch.set_num_threads(2)
     require((a.key,a.arm)==("paired-redundant-archive-a","clone-trained"),"six runtime canonical actual source")
     key,arm=a.key,a.arm;session=key.rsplit("-archive-",1)[0];checkpoint,_=CURRENT_PINS[key]

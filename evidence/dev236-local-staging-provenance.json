@@ -1,0 +1,15 @@
+{
+  "actual_report_sha256": "1577824f7ca7d141d613be8a9880c4bf147449f94a18df6ebf68e0643313b580",
+  "admission_authorized": false,
+  "archive_bytes": 3490984,
+  "archive_filename": "VibeWeights_dev236_ADMISSION_STAGING_EVIDENCE.zip",
+  "archive_sha256": "dba5a0c0acec0e17f3e384438e727fdd4a92033d19e3485acf5b442061430e37",
+  "contract": "dev236-local-staging-provenance-v1",
+  "full_application_readback": false,
+  "projected_population_sha256": "4b1e272ac37a9bbf83956beef487502e91f947ccccfba1d2dedf7b69feeb8146",
+  "proposal_sha256": "c7adef61e91d512a9d99413d462f16a7bd27145f3b71105b014b38f85067c737",
+  "report_file_sha256": "b89936dec4acec4d7390f6aef7ed67f1e57b00dcba7cb71fc9920f6102ef6e58",
+  "scope": "Actual local isolated SQLite proposal; original source and dev235 evidence replay; no official revision or runtime authority",
+  "script_git_blob": "2b148263e3c6f0dc66726b89aa8b351d521599fb",
+  "source_archive_sha256": "0fbb38d42e9aa77312065c43363187d0879e4ddc184cca7b67585e2ee7c7eb88"
+}
