@@ -1,0 +1,179 @@
+{
+  "contract": "v08-sequential-integration-receipt-dev269-v1",
+  "date": "2026-12-09",
+  "previous_receipt": "v08-integration-dev267-268-receipt.json",
+  "stage": {
+    "dev": 269,
+    "pr": 275,
+    "original": "b738e5453385e4037882832a692dea0714da994b",
+    "head": "a2bec106ff4aed90679dd825ec902d2b15ecd298",
+    "base": "3c2a4dbd7460503d30afafb7bac01eb9453e5a16",
+    "merge": "5ea5d3ab2fab616dbeea4ff908d86cc7559c9d7c",
+    "tree": "004ae816a62a76a8e8b1d9b77a338b2ee4d1dc10",
+    "prior_main_cpu": 48399300311,
+    "runs": [
+      48358085164,
+      48358085329
+    ],
+    "all_observed_candidate_runs_success": true,
+    "base_and_postmerge_tree_exact": true,
+    "scientific_gate": false
+  },
+  "final_main": "5ea5d3ab2fab616dbeea4ff908d86cc7559c9d7c",
+  "main_cpu": {
+    "id": 48403255778,
+    "status": "in_progress_at_snapshot",
+    "linux_success": 2,
+    "windows_pending": 2
+  },
+  "candidate_gates": {
+    "dev270": {
+      "pr": 276,
+      "success": [
+        48358164527,
+        48358164514
+      ]
+    },
+    "dev271": {
+      "pr": 277,
+      "success": [
+        48358190221,
+        48358190223
+      ]
+    },
+    "dev272": {
+      "pr": 278,
+      "success": [
+        48358225406,
+        48358225138
+      ],
+      "actual_attempt": 2,
+      "all_teacher_gates": false
+    },
+    "dev273_278": {
+      "success": [
+        48399653339,
+        48399653655,
+        48399821259,
+        48399932181,
+        48399932176,
+        48399992882,
+        48400057752,
+        48400057832,
+        48400119782
+      ]
+    }
+  },
+  "archives": [
+    {
+      "pr": 346,
+      "original": "0bf8c578f8e99db185903cf8561412407caa380e",
+      "base": "ee2adb8b44098c759aa0a3a73348ce237d904730",
+      "head": "d13e4aa883861d086bb3a6e4271a7b64b6024779",
+      "tree": "d81f1dd0d6b8c3676bb19dc2a873244d6b7d7104",
+      "original_zips": 5,
+      "verification_success": [
+        48403654731,
+        48403654755,
+        48403654744,
+        48403654723
+      ],
+      "cpu": 48403654893
+    },
+    {
+      "pr": 349,
+      "original": "154af5cbe991d72b413259cff3e4cb455466e60c",
+      "base": "d13e4aa883861d086bb3a6e4271a7b64b6024779",
+      "reconciled_exact_original_delta": "02c490bb4d825cc1f4f1a5706b608401552cab3b",
+      "head": "d9bb8b7bc1a9626e4b04a9d6e603c1226364a6a0",
+      "tree": "51025f45bbfd90857507982578a88d6dd19591ec",
+      "original_zips": 16,
+      "verification_success": [
+        48404587052
+      ],
+      "cpu": 48404587140
+    }
+  ],
+  "prospective": [
+    {
+      "dev": 279,
+      "pr": 285,
+      "original": "70a61781107cedcdf68a854c6e33ed30e10f3302",
+      "base": "d9bb8b7bc1a9626e4b04a9d6e603c1226364a6a0",
+      "head": "ec9e7175de0b1b1863ebe4d36451f05e35a20b68",
+      "tree": "0be6a78ced12096fe65290e3d7386bde7319f52b",
+      "runs": [
+        48404721366,
+        48404721368
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 280,
+      "pr": 286,
+      "original": "21ffa6d5a8058846c8c53fb1a890b36354af72f9",
+      "base": "ec9e7175de0b1b1863ebe4d36451f05e35a20b68",
+      "head": "dcef6e8724072b5d6f661c0f8e0c9359bb20e2bb",
+      "tree": "3e31da1a07b7b1e64f2321e1a4e85f91f400ef66",
+      "runs": [
+        48404809696
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 281,
+      "pr": 287,
+      "original": "97f69749dbc68a337c509a73f2ddcf241c61fa4d",
+      "base": "dcef6e8724072b5d6f661c0f8e0c9359bb20e2bb",
+      "head": "da1b615747b4c790352259e87926b71f4e680ad9",
+      "tree": "010d2bfbc42f4e8800e1f562f14bb2af365e2053",
+      "runs": [
+        48404875867
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 282,
+      "pr": 288,
+      "original": "b9ee081714f13e7f96b9ecbc69db8fd95ff75411",
+      "base": "da1b615747b4c790352259e87926b71f4e680ad9",
+      "head": "a50e698980726a35487c801beee1a007551c638a",
+      "tree": "ff1728c232968b27dfa5ce289fe70a2d95d62549",
+      "runs": [
+        48404942923
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 283,
+      "pr": 289,
+      "original": "4917db08b6b2054e0cccbfb7b3aafc82f473826d",
+      "base": "a50e698980726a35487c801beee1a007551c638a",
+      "head": "b2aaf433190b0ffc4f29f094794b401659253015",
+      "tree": "36c3df3410ea9f1fc19accf1cb4eb2f66320b92d",
+      "runs": [
+        48405008371
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 284,
+      "pr": 290,
+      "original": "9883e905a08106154840928973ae9a883678fb88",
+      "base": "b2aaf433190b0ffc4f29f094794b401659253015",
+      "head": "e62e2baf6300c3f745e001c1984808a04301e1c9",
+      "tree": "b9be9930563a8975d4ab1bc5806fc2f66288658a",
+      "runs": [
+        48405080975
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    }
+  ],
+  "active_aba_admission": false
+}
