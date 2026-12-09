@@ -1,0 +1,3 @@
+# dev229 integration result — 08.12.2026
+
+PR235 merged be55d774aa26360095f6cbdc28a8883ac47869f4 after original CPU47874211236 and managed47874211396, combined-base managed48071800148 and CPU48071800276, current main CPU48072987644 all SUCCESS. Exact measured head add10545dd94b3a8d5667f655ba509a1fdf62ab8 and parent d4c96ccfa21ae0d4879e0a1f6a9e6a06641211fe; marker6ed6fbc2e1058f151fef885ec82c2aaab0a9234a. No independent main delta overlap; all six changed file blob SHAs identical after merge. No new numerical science. Next dev230 sequential reconciliation.
