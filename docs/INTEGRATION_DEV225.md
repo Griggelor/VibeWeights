@@ -1,0 +1,3 @@
+# dev225 sequential integration candidate — 08.12.2026
+
+Exact measured head 610553a379ad6efdde68f6ade3d89fda4d2fde3a, original three workflows SUCCESS (actual47853596444). dev224 merged as088bb21e6adc9a4ca4edaf7cbb283167069cb0e4 after4/4 combined-base and main CPU acceptance; all7 exact measured delta blobs retained. Seven changed files relative to exact dev224 measured parent d7301f4bb966c0842832f626f902931199f9640d, no independent main delta overlap. PR231 retargeted to main; documentation-only marker, combined-base checks required before merge. No new science, no bulk merge; bounded numerical workstream remains closed.

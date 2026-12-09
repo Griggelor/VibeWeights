@@ -1,0 +1,118 @@
+{
+  "contract": "dev268-peer-credit-comparison-actual-audit-v1",
+  "head": "73e243780cd3b563fb79679510a30bb6396627ec",
+  "run": 48025416608,
+  "artifact": 16152312521,
+  "artifact_sha256": "58446db494c678849a721900167187ee78227ccf433bc2062903d8249be4c790",
+  "report_sha256": "c25e5b5efcf29812bbc7c395efd76f4503186640b2a19582e7f3cc173c896ac3",
+  "prepare_sha256": "a9c09043fa4f3bc0dab5095e713e0e7cac005baa5289840a147453a63a766df7",
+  "final_database_sha256": "03c374223fdd12c56b9b12606d4a605c790102d50686cce022397c6596a4394d",
+  "training_database_sha256": "4f26fcbc130e5b497761a48e42384977acfb6a9f10d26c5fd7a1b2c9ea6604f5",
+  "head_hash": "859099dd607cbed92693d03697881ffa190e4adb5d29ebaa2038f1ec1ad3217b",
+  "cohort": "a4895add87a49a03d15ccdf4044626622ca3fb960ef002616d5cda44715f5de6",
+  "training": {
+    "per_arm": 384,
+    "coordinated": {
+      "verified": 95,
+      "logical_calls": 1034,
+      "oracle_calls": 3552,
+      "updates": 1428
+    },
+    "legacy": {
+      "verified": 90,
+      "logical_calls": 1193,
+      "oracle_calls": 2716,
+      "updates": 1416
+    },
+    "frozen": {
+      "verified": 103,
+      "logical_calls": 768,
+      "oracle_calls": 2184,
+      "updates": 0
+    },
+    "logical_calls_total": 2995,
+    "actual_native_forwards": 34,
+    "memo_training_only": true,
+    "coordinated_peer_evidence": {
+      "VERIFIED_OVERLAP_REDUNDANT": 227,
+      "VERIFIED_REMOVAL_REPAIRS": 119,
+      "VERIFIED_BOTH_NEEDED": 48
+    }
+  },
+  "held_request_phrasings": 16,
+  "held_episodes": 48,
+  "held_arm_executions": 288,
+  "counts": {
+    "coordinated": {
+      "other": 12,
+      "lexical": 2,
+      "operation": 3,
+      "combined": 6
+    },
+    "coordinated_no_recall": {
+      "other": 12,
+      "lexical": 2,
+      "operation": 3,
+      "combined": 6
+    },
+    "legacy": {
+      "other": 12,
+      "lexical": 2,
+      "operation": 3,
+      "combined": 8
+    },
+    "legacy_no_recall": {
+      "other": 12,
+      "lexical": 4,
+      "operation": 3,
+      "combined": 6
+    },
+    "frozen": {
+      "other": 12,
+      "lexical": 0,
+      "operation": 0,
+      "combined": 0
+    },
+    "all_active": {
+      "other": 0,
+      "lexical": 0,
+      "operation": 0,
+      "combined": 8
+    }
+  },
+  "actual_prefix_calls": {
+    "coordinated": 81,
+    "coordinated_no_recall": 81,
+    "legacy": 87,
+    "legacy_no_recall": 69,
+    "frozen": 0,
+    "all_active": 192
+  },
+  "held_native_forwards": 510,
+  "held_invitations": {
+    "coordinated": 0,
+    "legacy": 39
+  },
+  "episode_receipts": 1440,
+  "head_revisions": 2844,
+  "receipt_hash_mismatches": 0,
+  "head_hash_mismatches": 0,
+  "head_ancestry_mismatches": 0,
+  "held_updates": 0,
+  "sqlite_quick_check": "ok",
+  "head_and_prefixes_unchanged": true,
+  "wrong_verified_releases": 0,
+  "bounded_gate": false,
+  "full_assimilation_pass": false,
+  "emergent_group_pass": false,
+  "promotion": false,
+  "regression_dev267": {
+    "head": "aa19b3d1ddd925f7b4808bf58f3306d29763df0f",
+    "success": 37,
+    "total": 37,
+    "cpu_run": 48025012152
+  },
+  "dev268_cpu": 48025416324,
+  "audit": "Downloaded ZIP, verified CRC and SHA against Actions, hashed all files. Recounted all 288 held results/calls/invites, verified no wrong verified candidate, all 1440 receipt hashes/spec bindings, all 2844 head hashes and predecessor links, final head digest matches training, held zero updates, SQLite quick_check ok. Actual inference on Actions; local artifact audit only.",
+  "interpretation": "Coordinated policy 23/48 vs legacy25/48, no recall effect because zero invitations (legacy39). Both outperform empty frozen12 but neither qualifies. New credit suppresses invitations on this cohort; mechanism contains 346 negative versus48 positive edge events, not causal proof that imbalance alone caused failure. Training memo means34 actual native forwards, not2995; 510 true held forwards. Fresh contextual perception hypothesis, not retuning this cohort."
+}

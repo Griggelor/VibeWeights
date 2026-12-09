@@ -1,0 +1,40 @@
+{
+  "contract": "aba-raw-evidence-archive-receipt-v1",
+  "date": "2026-12-09",
+  "source_commit": "97a51c4c81568c96682dab775da90d6be3573b6e",
+  "run": 48316903052,
+  "scope": "Original archived ZIPs from prior indexes and seven final dev323–329 runs. Not full history or model backup.",
+  "draft": true,
+  "published": false,
+  "groups": {
+    "historical": {
+      "release_id": 475265375,
+      "tag": "aba-raw-evidence-through-dev322",
+      "verify_job": 148348632876,
+      "archive_job": 148349235653,
+      "zip_count": 32,
+      "asset_count": 33,
+      "zip_bytes": 71760989,
+      "manifest_asset_id": 855600491,
+      "manifest_sha256": "dad1b3a83f4e07aacfaf305ae9f5f6bc378cfc8cfea2c985c7803267a4eddc2e"
+    },
+    "recent": {
+      "release_id": 475265311,
+      "tag": "aba-raw-evidence-dev323-329",
+      "verify_job": 148348632241,
+      "archive_job": 148349235487,
+      "zip_count": 7,
+      "asset_count": 8,
+      "zip_bytes": 32178002,
+      "manifest_asset_id": 855600370,
+      "manifest_sha256": "e8cb616d1443a3fd7b71d7055b146654c97e39f8a4746cd40e5c61988d4f1ac1"
+    }
+  },
+  "all_four_jobs_success": true,
+  "all_zip_asset_metadata_pins_match": true,
+  "zip_count": 39,
+  "zip_bytes": 103938991,
+  "stored_byte_redownload_verification": "CI archive jobs success; workflow requires SHA256 match of every re-downloaded asset before completion",
+  "dev330_included": false,
+  "admission": false
+}
