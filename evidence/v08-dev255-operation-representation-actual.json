@@ -1,0 +1,260 @@
+{
+  "contract": "dev255-operation-diagnostic-actual-audit-v1",
+  "head": "897e56ce5d49b455dd11ec25b62478e9a775c0b2",
+  "run": 48002424105,
+  "cohort_hash": "eba5d41e09edb790070e68ac2e004984fa1d5aa6325d2cd25993acbeb62dbe1a",
+  "train_count": 108,
+  "held_count": 48,
+  "stress_count": 9,
+  "columns": [
+    "layer",
+    "pool",
+    "held_correct",
+    "reverse_correct",
+    "unspecified_correct",
+    "preserve_correct",
+    "false_commit",
+    "shuffle_correct",
+    "stress_correct",
+    "diagnostic_gate"
+  ],
+  "models": [
+    {
+      "model": "qwen",
+      "artifact": 16141293380,
+      "artifact_sha256": "7040d5b81881ce29aebf243f1db1bc369e6f6b895b9a265352f570109d87ec26",
+      "report_sha256": "d508f3c603532f12f56afbf9f2ad1a400cae41c5fbe6489b88c746a6b3e05c82",
+      "cells": [
+        [
+          4,
+          "last",
+          28,
+          12,
+          16,
+          0,
+          0,
+          2,
+          6,
+          false
+        ],
+        [
+          4,
+          "content_last",
+          23,
+          12,
+          0,
+          11,
+          16,
+          11,
+          4,
+          false
+        ],
+        [
+          4,
+          "mean",
+          28,
+          8,
+          16,
+          4,
+          0,
+          20,
+          4,
+          false
+        ],
+        [
+          12,
+          "last",
+          45,
+          16,
+          16,
+          13,
+          0,
+          16,
+          8,
+          true
+        ],
+        [
+          12,
+          "content_last",
+          41,
+          16,
+          10,
+          15,
+          6,
+          17,
+          6,
+          false
+        ],
+        [
+          12,
+          "mean",
+          32,
+          8,
+          16,
+          8,
+          0,
+          14,
+          5,
+          false
+        ],
+        [
+          24,
+          "last",
+          38,
+          16,
+          16,
+          6,
+          0,
+          22,
+          8,
+          false
+        ],
+        [
+          24,
+          "content_last",
+          40,
+          15,
+          12,
+          13,
+          4,
+          16,
+          7,
+          false
+        ],
+        [
+          24,
+          "mean",
+          29,
+          9,
+          16,
+          4,
+          0,
+          12,
+          4,
+          false
+        ]
+      ]
+    },
+    {
+      "model": "smol",
+      "artifact": 16140873530,
+      "artifact_sha256": "02082d2468fa14047deb0a984177deab2b46ddb2f90d6c0951d97aaa210ff62d",
+      "report_sha256": "43365c919dc587d17a9687dacd7a9e9f348f5b082ccc0fc60dda43304db798f5",
+      "cells": [
+        [
+          4,
+          "last",
+          30,
+          7,
+          14,
+          9,
+          2,
+          6,
+          5,
+          false
+        ],
+        [
+          4,
+          "content_last",
+          33,
+          9,
+          8,
+          16,
+          8,
+          26,
+          4,
+          false
+        ],
+        [
+          4,
+          "mean",
+          28,
+          4,
+          16,
+          8,
+          0,
+          22,
+          4,
+          false
+        ],
+        [
+          12,
+          "last",
+          39,
+          12,
+          16,
+          11,
+          0,
+          12,
+          6,
+          false
+        ],
+        [
+          12,
+          "content_last",
+          35,
+          13,
+          6,
+          16,
+          10,
+          9,
+          6,
+          false
+        ],
+        [
+          12,
+          "mean",
+          28,
+          4,
+          16,
+          8,
+          0,
+          10,
+          6,
+          false
+        ],
+        [
+          24,
+          "last",
+          43,
+          13,
+          16,
+          14,
+          0,
+          9,
+          8,
+          true
+        ],
+        [
+          24,
+          "content_last",
+          43,
+          15,
+          12,
+          16,
+          4,
+          14,
+          7,
+          false
+        ],
+        [
+          24,
+          "mean",
+          27,
+          4,
+          16,
+          7,
+          0,
+          5,
+          6,
+          false
+        ]
+      ]
+    }
+  ],
+  "diagnostic_passes": 2,
+  "full_assimilation_pass": false,
+  "promotion": false,
+  "audit": "Both downloaded ZIP SHA256 match GitHub artifact digests; CRC passed; report hashes computed; every held and stress correct count for actual and shuffled heads recounted from stored predictions and ground truth (72 counts). Capture checks exact model states before and after. No local inference. Selected cells are exploratory, not independently confirmed.",
+  "next": "Preregister Qwen12 last and Smol24 last independent prefix-only operation head confirmation on fresh templates with ambiguity and negation. Include matched permutation, cold tensor restore, no held tuning. Then actual cooperative test with existing transferred polarity head."
+}
