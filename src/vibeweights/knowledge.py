@@ -92,6 +92,8 @@ class KnowledgeLedger:
           dst INTEGER NOT NULL REFERENCES knowledge_v1(id), PRIMARY KEY(src,relation,dst));
         CREATE INDEX IF NOT EXISTS knowledge_links_reverse_v1 ON knowledge_links_v1(dst,relation,src);
         ''')
+        from .knowledge_experience import ExperienceIndex
+        self.experience = ExperienceIndex(self)
     def close(self):
         if self._owns_connection: self.db.close()
     def __enter__(self): return self
