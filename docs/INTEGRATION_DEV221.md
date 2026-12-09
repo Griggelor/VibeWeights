@@ -1,0 +1,3 @@
+# dev221 sequential integration candidate — 08.12.2026
+
+Exact measured head21f56fdf925ce879058b11384301d6c5d1a430a0, original three workflows SUCCESS. dev220 merged as2557ae7a58bd11578ab7207ab71522d27580acba with all nine exact measured delta blobs. Compare with actual measured dev220 head8f94def8090f286b9b22f642e09dd287a7e639bc: five added files, one identical docs overlap (docs/SERIAL_SHORTEST_SKILL.md blob aa94acfc331177a0d9f315a8e0afad471d2c9d16), no runtime overlap. Retarget PR226 to main, documentation-only marker, combined-base checks required before merge. Preserve tag24=-tag21 correction and no new science. Do not reopen closed numerical research stream.

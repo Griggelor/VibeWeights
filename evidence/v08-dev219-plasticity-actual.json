@@ -1,0 +1,113 @@
+{
+  "contract": "six-persistent-plasticity-probe-v1",
+  "status": "COMPLETED",
+  "measurement_pass": true,
+  "retention_pass": true,
+  "scientific": {
+    "plastic_21_correct": true,
+    "plastic_21_no_new": true,
+    "plastic_22_correct": true,
+    "plastic_22_no_new": true,
+    "plastic_23_correct": true,
+    "plastic_23_causal": true,
+    "plastic_24_correct": true,
+    "plastic_24_causal": true,
+    "plastic_opaque_correct": true,
+    "plastic_opaque_zero_native": true,
+    "frozen_21_correct": true,
+    "frozen_21_no_new": true,
+    "frozen_22_correct": true,
+    "frozen_22_no_new": true,
+    "frozen_23_correct": true,
+    "frozen_23_causal": true,
+    "frozen_24_correct": true,
+    "frozen_24_causal": true,
+    "frozen_opaque_correct": true,
+    "frozen_opaque_zero_native": true,
+    "no_frozen_only_correct": true,
+    "actual_both_acquired_owners_change": true,
+    "frozen_unchanged": true
+  },
+  "held": {
+    "plastic": {
+      "21": {
+        "cases": 16,
+        "correct": 16,
+        "native_forwards": 160
+      },
+      "22": {
+        "cases": 16,
+        "correct": 16,
+        "native_forwards": 64
+      },
+      "23": {
+        "cases": 16,
+        "correct": 16,
+        "native_forwards": 16
+      },
+      "24": {
+        "cases": 48,
+        "correct": 48,
+        "native_forwards": 48
+      },
+      "opaque": {
+        "cases": 8,
+        "correct": 8,
+        "native_forwards": 0
+      }
+    },
+    "frozen": {
+      "21": {
+        "cases": 16,
+        "correct": 16,
+        "native_forwards": 160
+      },
+      "22": {
+        "cases": 16,
+        "correct": 16,
+        "native_forwards": 64
+      },
+      "23": {
+        "cases": 16,
+        "correct": 16,
+        "native_forwards": 16
+      },
+      "24": {
+        "cases": 48,
+        "correct": 48,
+        "native_forwards": 48
+      },
+      "opaque": {
+        "cases": 8,
+        "correct": 8,
+        "native_forwards": 0
+      }
+    }
+  },
+  "paired": {
+    "both_correct": 104,
+    "plastic_only": 0,
+    "frozen_only": 0,
+    "both_wrong": 0
+  },
+  "cohort_sha256": "f791141f8f6d705c082e3cebd2f9cb42fb67fd6d301c86c61c3e61ee58977cf6",
+  "prior_checkpoint_sha256": "a4b6b38d9eeaebc3ca5464f10d8d1a7a5268c4e6b7e0dcc3e44077b4d820165e",
+  "actual_native_episodes": 416,
+  "actual_head_updates": 64,
+  "updates_by_owner": {
+    "learned": 16,
+    "learned-second": 48
+  },
+  "arms": {
+    "plastic": {
+      "grant_sha256": "3e9eb3b701c7d0e8563d2563942291f8870d167ce90c51b52c35fa78c8726a96",
+      "final_checkpoint": "d02c90ebf9a815b2711cee24f8b6322ac0105db269342194c98ee0e770fc5e28",
+      "final_heads_sha256": "d3fb3579cf869494faeae9d2cb234a21063d00a404e9df1a81a93868f4aadbc4"
+    },
+    "frozen": {
+      "grant_sha256": "385b5a9c0313540d2e453d380765a6dd3b01ea4659b9e3fde53cb7dbf4c918dd",
+      "final_checkpoint": "756b66119033e1c0e89a4e4e91b576025911514621b94ff6684589f893e03f3c",
+      "final_heads_sha256": "e53eb7eab47c824745a6e96f5533ac08a8db7e1a3dbcf8c27186fc4394acaf19"
+    }
+  }
+}
