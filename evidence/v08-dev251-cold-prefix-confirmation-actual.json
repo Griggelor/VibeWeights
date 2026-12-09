@@ -1,0 +1,80 @@
+{
+  "contract": "dev251-cold-prefix-confirmation-actual-audit-v1",
+  "failed_initial_run": 47937013542,
+  "failed_initial_head": "ed69fc7d1dc402c15c90875d28aadbdaa4eef0e8",
+  "initial_failure": "BF16 configuration caused unsupported NumPy conversion before receiver evaluation; no held measurements",
+  "head": "5a34f0ea28034cec7b8b48313741a77ae1c4661f",
+  "corrected_run": 47937357831,
+  "cohort_hash": "c1efb91e5a4483d39a96c62eb7a147c82aa836263b199be99a2d09b14ee1eb16",
+  "original_weight_updates": 0,
+  "held_count_per_direction": 48,
+  "stress_count_per_direction": 16,
+  "paired_anchor_count": 96,
+  "neutral_anchor_count": 96,
+  "training_count": 48,
+  "full_assimilation_pass": false,
+  "full_dl1_pass": false,
+  "promotion": false,
+  "directions": [
+    {
+      "donor": "qwen",
+      "receiver": "smol",
+      "artifact": 16112992436,
+      "artifact_sha256": "6b6cd5d38fd69c8424878cb40d1b239d35ed293f65312a54913c165ac42acab0",
+      "report_sha256": "8bc4d04236c5aeffe6aa3e7d08963c644193babdd03213e70da4adb8165932c9",
+      "prepare_sha256": "335b8f877b9e12ed786df5aa011e3c62924ddacade41975ecd938af82ae64aa1",
+      "learned_sha256": "88b2aea8f101bd48c093654308d54c65b5c42f46bc459f4f7a73193be7cd0ad5",
+      "receiver_prefix_hash": "8c1599934f0277a84263ea2443681b77aea5e8dcfbd796c6acc48fdbafee6772",
+      "receiver_tensor_count": 37,
+      "held": {
+        "paired": 47,
+        "shuffle": 34,
+        "within": 35,
+        "neutral": 24,
+        "receiver_supervised": 36,
+        "donor_own": 38
+      },
+      "negation_stress": {
+        "paired": 0,
+        "shuffle": 2,
+        "within": 3,
+        "neutral": 8,
+        "receiver_supervised": 4,
+        "donor_own": 2
+      },
+      "bounded_transfer_pass": true,
+      "paired_advantage_over_within": 12
+    },
+    {
+      "donor": "smol",
+      "receiver": "qwen",
+      "artifact": 16111692719,
+      "artifact_sha256": "72a8485dd5e5989eca53db9f64a91699e85efb0fc17fd451740aa4522a8671d3",
+      "report_sha256": "116ca051854b933b0e3463d0726856dfcc4951e922689daf881298bb31ebcef8",
+      "prepare_sha256": "0ec0c447ee53d91f20ef0c2ba4047b0f54032c92166a3612fe2f2cd5d2f2829b",
+      "learned_sha256": "a2cdb735a4edc3757f42f935cbde369764a4aec57f44f783a15a209a7673f985",
+      "receiver_prefix_hash": "e0298bf735db79fc7ee92579672ad8bdf7721dd28bddab84eb831b1fea3af50b",
+      "receiver_tensor_count": 45,
+      "held": {
+        "paired": 24,
+        "shuffle": 24,
+        "within": 24,
+        "neutral": 24,
+        "receiver_supervised": 38,
+        "donor_own": 36
+      },
+      "negation_stress": {
+        "paired": 8,
+        "shuffle": 8,
+        "within": 8,
+        "neutral": 8,
+        "receiver_supervised": 2,
+        "donor_own": 4
+      },
+      "bounded_transfer_pass": false,
+      "paired_advantage_over_within": 0
+    }
+  ],
+  "audit": "Downloaded both artifact ZIPs; verified SHA256 against GitHub and CRC; report/prepare/learned hashes verified; independently recomputed all 24 accuracy counts and all 128 per-case Environment agreement checks. Both receiver prefix hashes exact, unchanged; report confirms donor and full receiver not loaded during separate evaluate process. No local re-inference or OS isolation proof.",
+  "interpretation": "Confirmed narrow Qwen->Smol lexical polarity transfer (47/48 vs random34, within-class35, direct receiver supervision36); opposite direction failed. Negation 0/16 for positive arm shows lexical shortcut, no compositional language or general semantic competence. Preserve positive and negative outcomes. Next: test actual multi-expert coalition with independent nonlexical task and explicit uncertainty/abstention, stronger language bootstrap candidate, no promotion of polarity readout as general expert."
+}
