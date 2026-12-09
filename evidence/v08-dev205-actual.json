@@ -1,0 +1,231 @@
+{
+  "source": {
+    "head": "aaccf08755ebdc8ee744070a8c8b01270e688db5",
+    "run_id": 47638489643,
+    "job_id": 146047148736,
+    "artifact_id": 15983576078,
+    "artifact_sha256": "5e58de00ad8817dd58d5008b75c8d7fc395694d95f70e62b20be577d23b608a6",
+    "extraction": "actual decoded job log"
+  },
+  "report": {
+    "contract": "serial-persistent-revision-probe-v1",
+    "status": "COMPLETED",
+    "sources": 4,
+    "arms": 2,
+    "results": {
+      "paired-redundant-archive-a": {
+        "clone-trained": {
+          "event_sha256": "bc206a02109b25e605a23c45f2e5ebb2625bf4ca6e03021eb2c805f4b732c7fa",
+          "grant_sha256": "bced402ecab4f073272040b7fc48ae1c3f63199c10f4295a7af1d32e42fb2708",
+          "plan_sha256": "bd347353ba15285c51d75eb99d76660b379a218617b8c75674538e6f7ab3f705",
+          "source_guard": {
+            "sha256": "2d6001aa9ba72b297cbbb68ec68750e6a0305b28c166d385d1be2f0ec49eb988",
+            "rows": 7981,
+            "bytes": 18623082
+          },
+          "population_sha256": "ff81e8864e6ad8f208ad0ce9ef477e76c462c7163997bfb67c703eb214fcd62a",
+          "historical_episodes": 890
+        },
+        "mutation-trained": {
+          "event_sha256": "27240576721cd5861026d56d353a33780072fd852f7eb08c137405f031d1fb55",
+          "grant_sha256": "e6ec95b74a384a575526fa5496151514b5133c29d55d07e3020b495eea63af14",
+          "plan_sha256": "d3c0ab1487911f7482df6959a9a7cfb68217072ab7460a4517f261ec2c3bf04a",
+          "source_guard": {
+            "sha256": "2d6001aa9ba72b297cbbb68ec68750e6a0305b28c166d385d1be2f0ec49eb988",
+            "rows": 7981,
+            "bytes": 18623082
+          },
+          "population_sha256": "d0f1f2297d670733158d511fad145d9240efc9a20e68fbbd5c3d503fab41bea2",
+          "historical_episodes": 890
+        }
+      },
+      "paired-redundant-archive-b": {
+        "clone-trained": {
+          "event_sha256": "dbcbde055ba16af1e81877bb9ba959ff0c825ce7059a82fe943cb88a3bed09e2",
+          "grant_sha256": "f5c922fd53ad7b97d90f271b9a1bb843d720d7fd01cba057aac48f97cc9bf20f",
+          "plan_sha256": "fc2ba8c5ddab9e35b0bb0001d51b29a337ee9ea9b75af350c3f73b1e9292278a",
+          "source_guard": {
+            "sha256": "ebc8cf243cfdf0f6036b64fb023adca6198c07c22a631255f82d4d13822cba22",
+            "rows": 7981,
+            "bytes": 18623145
+          },
+          "population_sha256": "32f174a216d563186c22127e111528c599f7088442e854a8bac129ba148b8db1",
+          "historical_episodes": 890
+        },
+        "mutation-trained": {
+          "event_sha256": "48f2696c76f2fee37ac3625b17ac7873c2bdd422a49fcb53347c82bc28455de5",
+          "grant_sha256": "c723fc475cfadb17407551db69ca767a71818de24a5dd59e68e2f3e8e66b928c",
+          "plan_sha256": "388ad505b24665d2567cc51d866e0f29212d54c78d2c46a82df7f811d1e4eae4",
+          "source_guard": {
+            "sha256": "ebc8cf243cfdf0f6036b64fb023adca6198c07c22a631255f82d4d13822cba22",
+            "rows": 7981,
+            "bytes": 18623145
+          },
+          "population_sha256": "1ff9d6e3bd88af710ee58ac4c2cacfb216b5d8f23380e7110e95a612b19ee8cf",
+          "historical_episodes": 890
+        }
+      },
+      "swapped-redundant-archive-a": {
+        "clone-trained": {
+          "event_sha256": "63cb960de2664b2f29c2f3d718c901722e2f93d4f6ec6c2cf63d96dc62861865",
+          "grant_sha256": "ca3da0ece1be80559d2b5bc2ed4a253270dd52996f18e88bd5c30a55b78a7e52",
+          "plan_sha256": "e0abaa779286e723f3f5ed18ea46e694da49cc72defbc7e73a7afc9181cdcb94",
+          "source_guard": {
+            "sha256": "cc97df96992124a46fda436e6ee01731ea80b7c6eda8a9a2a5873a9de9a96c8e",
+            "rows": 8013,
+            "bytes": 18684910
+          },
+          "population_sha256": "b6b0c56ffc1ed3358c769894cc52d1ef3dc311aab6434af956c91db100624c05",
+          "historical_episodes": 890
+        },
+        "mutation-trained": {
+          "event_sha256": "2fb0a75d7980150db0665ef5f463521675e8b8ac3e11256259ca7edf6ec336c7",
+          "grant_sha256": "14bedc6ce7d73bbaed1d1e4342758b1fd7dd09846a5a8f5e59ddccb514ad9d41",
+          "plan_sha256": "dd641f54333727109daf3b4dc40664c2b7593f4eb2ea11b51eef18582f0a9cdc",
+          "source_guard": {
+            "sha256": "cc97df96992124a46fda436e6ee01731ea80b7c6eda8a9a2a5873a9de9a96c8e",
+            "rows": 8013,
+            "bytes": 18684910
+          },
+          "population_sha256": "47e57e1948c89ca0322fbf16d22eca7dab3d3ca406b43d542031861716acf55b",
+          "historical_episodes": 890
+        }
+      },
+      "swapped-redundant-archive-b": {
+        "clone-trained": {
+          "event_sha256": "71d2c8749df6db8f60314a0a456e0a2facd84023d6a1b13201b2b39f48471656",
+          "grant_sha256": "2c1f66edcb850c5bdbfa25b0413390ea0b8e32446a5c20f99d076f47a4a50f01",
+          "plan_sha256": "a2252b236bbef963b26d79a316bd5d0eec6d841c41566dd1e8eacd2311c9fd82",
+          "source_guard": {
+            "sha256": "304a5ff7e7034601539266e3af4a519f395fa930e3641b4e005cdfc5db52ce1f",
+            "rows": 8013,
+            "bytes": 18684973
+          },
+          "population_sha256": "4ab9c9a338978a7fae20c3d79d7a61ea7a5f1734a2842e759554f2de67ad7c65",
+          "historical_episodes": 890
+        },
+        "mutation-trained": {
+          "event_sha256": "fc2b5503d6e7e628ca84bc26ecd9bf1cc2680928500f50e811d4055fad2e58e0",
+          "grant_sha256": "f832371bcc1385d054a1ea4db842ea9f89dbd7dd74404bc1ad397376596684f9",
+          "plan_sha256": "bf4e2c10b9ce20f47d4d004c9b2559d3aca5d8f2a7cc89d40b339163a72bebc9",
+          "source_guard": {
+            "sha256": "304a5ff7e7034601539266e3af4a519f395fa930e3641b4e005cdfc5db52ce1f",
+            "rows": 8013,
+            "bytes": 18684973
+          },
+          "population_sha256": "842058b2c214bc08a4c8a832733a5fe780386130b7075e002f4fe75dd18b01d7",
+          "historical_episodes": 890
+        }
+      }
+    },
+    "gates": {
+      "paired-redundant-archive-a": {
+        "clone-trained": {
+          "grant_refused": true,
+          "rollback": true,
+          "three_revisions": true,
+          "old_replay": true,
+          "cold_readback": true,
+          "stale_refused": true,
+          "old_checkpoint_refused": true,
+          "tamper_refused": true,
+          "original_and_audit_immutable": true,
+          "no_execution": true
+        },
+        "mutation-trained": {
+          "grant_refused": true,
+          "rollback": true,
+          "three_revisions": true,
+          "old_replay": true,
+          "cold_readback": true,
+          "stale_refused": true,
+          "old_checkpoint_refused": true,
+          "tamper_refused": true,
+          "original_and_audit_immutable": true,
+          "no_execution": true
+        }
+      },
+      "paired-redundant-archive-b": {
+        "clone-trained": {
+          "grant_refused": true,
+          "rollback": true,
+          "three_revisions": true,
+          "old_replay": true,
+          "cold_readback": true,
+          "stale_refused": true,
+          "old_checkpoint_refused": true,
+          "tamper_refused": true,
+          "original_and_audit_immutable": true,
+          "no_execution": true
+        },
+        "mutation-trained": {
+          "grant_refused": true,
+          "rollback": true,
+          "three_revisions": true,
+          "old_replay": true,
+          "cold_readback": true,
+          "stale_refused": true,
+          "old_checkpoint_refused": true,
+          "tamper_refused": true,
+          "original_and_audit_immutable": true,
+          "no_execution": true
+        }
+      },
+      "swapped-redundant-archive-a": {
+        "clone-trained": {
+          "grant_refused": true,
+          "rollback": true,
+          "three_revisions": true,
+          "old_replay": true,
+          "cold_readback": true,
+          "stale_refused": true,
+          "old_checkpoint_refused": true,
+          "tamper_refused": true,
+          "original_and_audit_immutable": true,
+          "no_execution": true
+        },
+        "mutation-trained": {
+          "grant_refused": true,
+          "rollback": true,
+          "three_revisions": true,
+          "old_replay": true,
+          "cold_readback": true,
+          "stale_refused": true,
+          "old_checkpoint_refused": true,
+          "tamper_refused": true,
+          "original_and_audit_immutable": true,
+          "no_execution": true
+        }
+      },
+      "swapped-redundant-archive-b": {
+        "clone-trained": {
+          "grant_refused": true,
+          "rollback": true,
+          "three_revisions": true,
+          "old_replay": true,
+          "cold_readback": true,
+          "stale_refused": true,
+          "old_checkpoint_refused": true,
+          "tamper_refused": true,
+          "original_and_audit_immutable": true,
+          "no_execution": true
+        },
+        "mutation-trained": {
+          "grant_refused": true,
+          "rollback": true,
+          "three_revisions": true,
+          "old_replay": true,
+          "cold_readback": true,
+          "stale_refused": true,
+          "old_checkpoint_refused": true,
+          "tamper_refused": true,
+          "original_and_audit_immutable": true,
+          "no_execution": true
+        }
+      }
+    },
+    "revision_pass": true,
+    "new_native_episodes": 0,
+    "execution_authorized": false
+  }
+}
