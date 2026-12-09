@@ -1,0 +1,88 @@
+{
+  "contract": "aba-dev315-native-association-actual-audit-v1",
+  "date": "2026-12-08",
+  "head": "b1f99e7ec2b9fb8dd083a9969ecf653caae3ab63",
+  "run": 48161545082,
+  "job": 147815083413,
+  "artifact": 16218456406,
+  "zip_sha256": "569e667fa1c17da4f6f114cc0a2041a328e4963ddcb3cff4dc0c36619ae89cad",
+  "report_sha256": "72dc0ba0f1712026ba1d91a719195f9d2efeb87730b66fe0eb0a856f197f68d6",
+  "cold_sha256": "40234ad9732a2a9b45ae35df30d1dca0fee8d0c76f9a2f7cfb536b9fd73ba7dd",
+  "address_validation_sha256": "418b190baa73aac0886865fdbcb543c395636e948689c5db3b42455303ea1293",
+  "preheld_sha256": "80d038ff28b2bc340aed459e7ed34a13e651553f0bc238062b99ee270dc6ad79",
+  "cohort": "dd26b961d073088a28400080c57fba75b66ff4d3a35499076f00857e4ec85156",
+  "source_state_before": "e49a5de2cd13b4ae8bf6b5f4ba81851c4ebdddf12c9d28a0f426f8bbdf3668b7",
+  "source_unchanged": true,
+  "materials": {
+    "keys-early": {
+      "file": "413f5897cb0df88023e5534465e6d55c8e5f0bf9a955df0de5c74c27541b865e",
+      "state": "c7967cfa7fcc2ec2fa099cc8a0ae06eddaa597f0ceeff4d079d362d9174da2ee"
+    },
+    "keys-self": {
+      "file": "ffe97927b9f98b22ddbb495ef2056cbbe5eb7d38b889d9b7f2cee98929cecc46",
+      "state": "9b106603bc4a1a17bf49fc4ea5cc259878bfc7c554431b2c1e7287e2e73a9cae"
+    }
+  },
+  "key_optimizer_steps": 480,
+  "value_optimizer_steps": 0,
+  "practice_captures": 104,
+  "validation_captures": 48,
+  "held_address_rows": 56,
+  "held_base_generations": 28,
+  "validation": {
+    "early": {
+      "known_correct": 4,
+      "known_total": 16,
+      "unknown_correct": 0,
+      "unknown_total": 8,
+      "qualified": false
+    },
+    "self": {
+      "known_correct": 10,
+      "known_total": 16,
+      "unknown_correct": 0,
+      "unknown_total": 8,
+      "qualified": false
+    }
+  },
+  "held": {
+    "early": {
+      "known_correct": 4,
+      "known_total": 16,
+      "unknown_correct": 0,
+      "unknown_total": 8,
+      "neutral_rejected": 0,
+      "neutral_total": 4
+    },
+    "self": {
+      "known_correct": 10,
+      "known_total": 16,
+      "unknown_correct": 0,
+      "unknown_total": 8,
+      "neutral_rejected": 0,
+      "neutral_total": 4
+    }
+  },
+  "base_generation": {
+    "correct_a": 2,
+    "correct_b": 1,
+    "unknown_correct": 5,
+    "neutral_exact": 4
+  },
+  "value_arms": [],
+  "correct_counterfactual_flips": 0,
+  "cold_exact": true,
+  "preheld_equal": true,
+  "address_validation_equal": true,
+  "all_address_argmax_recomputed": true,
+  "bounded_qualification_gate": false,
+  "forced_weight_knowledge_gate": false,
+  "address_gate": false,
+  "retention_gate": false,
+  "unknown_answer_gate": false,
+  "source_specific_gate": false,
+  "admission": false,
+  "notes": "Early most names get nearly identical posterior per prompt template; self slot6 default for multiple known/unknown names. Self two held unknown prompts confidently (>0.9995) classified as known slot3. No open-set rejection, no value training attempted. Cause of collapse not conclusively proven; association model learns single-position or shared-subword shortcuts is a hypothesis. Base-only generation cannot assess value transport.",
+  "scope": "Local ZIP and internal CRC; both material file SHA and tensor-state hashes independently reconstructed from safetensor headers/data. Validation and preheld manifest SHA/content exact. All 104 validation/held address posterior argmax and counts recomputed. Cold rows and held addresses exact. Original model hash unchanged per report, no independent full model rerun locally.",
+  "raw_expiry": "2027-03-08"
+}
