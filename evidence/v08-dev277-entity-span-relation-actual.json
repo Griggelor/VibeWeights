@@ -1,0 +1,130 @@
+{
+  "contract": "dev277-entity-span-relation-actual-audit-v1",
+  "head": "2cfc718bafffb549cbd649fa46defee4fdc7b436",
+  "run": 48061127787,
+  "cpu_run": 48061127469,
+  "dev276_cpu": 48060724033,
+  "cohort": "2476dce733dd1b50047f394fb98d0fc2454a95aa89e27105cdbcfd6dc00bd08e",
+  "train": 240,
+  "held": 60,
+  "stress": 16,
+  "mode_order": [
+    "premise",
+    "query",
+    "correction",
+    "negative"
+  ],
+  "models": {
+    "qwen": {
+      "artifact": 16167353252,
+      "zip_sha256": "2cd65e13f951fe49856d1b59107bad3d097f12f6c9b299728f8ca6a3b956048f",
+      "heads_sha256": "ae4bda43c45a6f2fe0a4ae50e293c8ba86cb18dad60018d96a1461fbe7aacac8",
+      "prepare_sha256": "a85b14decfec031b8beeee360537027c65a1a5794e3268be7c6a757df201a8a8",
+      "report_sha256": "efc988005dcc4de2e09c2ef2115228d4b1189a57d42013c0ad0d56141131ee56",
+      "prefix_sha256": "48138f9205a2836e38d97614261f0fb45f04e64aa847d060c8e9210caddb87cd",
+      "held": {
+        "span": [
+          10,
+          9,
+          12,
+          18
+        ],
+        "last": [
+          12,
+          10,
+          9,
+          18
+        ],
+        "shuffle": [
+          3,
+          5,
+          0,
+          4
+        ]
+      },
+      "stress": {
+        "span": [
+          2,
+          3,
+          0,
+          4
+        ],
+        "last": [
+          0,
+          2,
+          2,
+          4
+        ],
+        "shuffle": [
+          1,
+          2,
+          0,
+          2
+        ]
+      },
+      "native_calls": 76,
+      "gate": false
+    },
+    "smol": {
+      "artifact": 16168556220,
+      "zip_sha256": "4620295841859b801bb7d70e05c7d0d4ab04bb189dce9de1685f9870deff75d7",
+      "heads_sha256": "c6042218f07d5afec0bf2cb0749e058b029b037eed8952128f8b00cd1709d07a",
+      "prepare_sha256": "a2737ebeea477b8569ea93c59fdde7f99cbf681e696a8564e06472e4e9cb7ea3",
+      "report_sha256": "ab470a866de508fa081db6dac4d98789a1a4ea13bc7fba29a4798ce09fc1686d",
+      "prefix_sha256": "7cc39f25093c623163923df9361103949aafbdafae946c67b123b260c9dc43fe",
+      "held": {
+        "span": [
+          3,
+          5,
+          6,
+          18
+        ],
+        "last": [
+          4,
+          6,
+          3,
+          18
+        ],
+        "shuffle": [
+          6,
+          3,
+          2,
+          5
+        ]
+      },
+      "stress": {
+        "span": [
+          0,
+          2,
+          1,
+          4
+        ],
+        "last": [
+          0,
+          2,
+          2,
+          4
+        ],
+        "shuffle": [
+          1,
+          1,
+          0,
+          3
+        ]
+      },
+      "native_calls": 76,
+      "gate": false
+    }
+  },
+  "held_stress_native_forwards": 152,
+  "training_batch_forwards": 60,
+  "source_and_heads_unchanged": true,
+  "prediction_score_mismatches": 0,
+  "environment_agreement_mismatches": 0,
+  "train_held_literal_id_overlap": 0,
+  "duplicate_texts": 0,
+  "full_dl1_pass": false,
+  "promotion": false,
+  "audit": "Both downloaded ZIP CRCs and SHA256 verified; per-file SHA256, safetensors headers and head pins checked. Recomputed all456 arm predictions from raw argmax and literal ID mapping, 48 mode counts, 152 Environment agreements, all case counts and disjoint literal train/held IDs/text. Source unchanged as reported by actual process. No local inference.",
+  "interpretation": "Qwen span49/60 equals last-only49/60, Smol32 vs31. Both span and last achieve18/18 negative held and4/4 negative stress, bounded abstention learned but no span advantage. Qwen stress9/16, no stress correction solved. Both fixed gates FAIL; no default admission, no held retuning. Proceed independently with production proof experience and rethink semantic learning hypothesis."
+}
