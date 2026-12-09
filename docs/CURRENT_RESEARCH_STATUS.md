@@ -1,5 +1,7 @@
 # Current research status — dev279 measured, dev290 candidate, DL1 open, 08.12.2026
 
+**Current ABA research pointer (09.12.2026):** dev233 integrated; dev322 bounded additive learned growth PASS; dev323 combined address validation FAIL, zero renderer training; dev324 learned local boundary veto with frozen memory started. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV324.md). No general assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (09.12.2026):** dev233 integrated; dev320 final unknown/domain partial PASS, dev321 full FAIL, dev322 actual bounded additive growth PASS (8->12 slots, new7/8 and8/8, exact old retention), dev323 composed contextual rendering started. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV323.md). No general assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev317 intermediate oracle value transport PASS; dev320 preliminary unknown rendering and neutral retention PASS, full gate FAIL, cold pending; dev321 known correction running; dev322 independent additive local association started. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV322.md). No general assimilation or admission. Earlier pointers below historical.
