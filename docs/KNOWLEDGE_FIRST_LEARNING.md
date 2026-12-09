@@ -1,5 +1,7 @@
 # Knowledge-first continual learning — Zielvertrag ab v0.8
 
+**Aktuelle Architekturergänzung (07.12.2026):** [Wissensschutz, schneller Erkenntniszugang und sprachfähige latente Assimilation](KNOWLEDGE_RELIABILITY_AND_LANGUAGE.md) — Erfahrungsindex, kalibrierte dezentrale Evidenzbewertung, unmittelbarer persistenter Zugang für hinreichend gesichertes Wissen, Erhaltung statt Unkorrigierbarkeit von Kernwissen, rekurrenter latenter Denkpfad und gestufte LLM-Assimilation. Zielvertrag, noch keine Implementierung.
+
 Status: Architekturentscheidung und Abnahmeplan, nicht implementiert. Ergänzt ARCHITEKTUR_v06 und MEMORY_ARCHITECTURE_v07. Die fünf übergeordneten Entwicklungsziele bleiben bestehen. Das Environment wird durch eine frühe vertikale Lernkette entwickelt; kein Warten auf vollständige allgemeine Intelligenz oder die native GPU-Engine.
 
 ## 1. Forschungsfrage und Priorität
@@ -7,6 +9,10 @@ Status: Architekturentscheidung und Abnahmeplan, nicht implementiert. Ergänzt A
 Zuerst konkretes, überprüfbares Wissen (Fakten, Beziehungen, stabile Regeln, bekannte Methoden) erwerben und in Gewichten nutzbar machen. Die bestehenden kognitiven Strukturen und Bootstrap-Gewichte bleiben anfangs unverändert. Hypothese: bessere Wissensbasis, Abstraktion, Kooperation und Verdichtung verbessern auch den Transfer und die Effizienz weiteren Lernens. Mehr Fakten allein sind kein Beleg für allgemeine Intelligenz oder rekursive Selbstverbesserung.
 
 Zwei Zeitskalen: sofortiges episodisches/semantisches Lernen im Ledger und langsamere, validierte parametrische Konsolidierung. Einlernprozesse sind intern normale, unterbrechbare Tätigkeiten neben Inferenz und Reflexion. Keine externe Sonderumgebung für den Nutzer nötig; technische Isolation von Kandidaten und Evaluation bleibt Pflicht.
+
+## Ergänzender verbindlicher Lernstrang: Dialogic Learning (07.12.2026)
+
+Freie sprachlich-logische Nutzerdiskussionen sind eine eigenständige Lernquelle; Nutzer und System können gemeinsam neue Erkenntnisse, Prinzipien, Methoden und Gegenbeispiele entwickeln. Unmittelbares Ledger-Lernen und spätere validierte Gewichtskonsolidierung getrennt nachweisen. Der [Zielvertrag DL1–DL4](DIALOGIC_LEARNING.md) konkretisiert Repräsentation, Quellen-/Konfliktprüfung, Abstraktion, domänenübergreifenden Transfer, Datenschutz und unabhängige Abnahme. Keine implizite Wahrheit durch Zustimmung, keine Pflicht zur Gewichtsänderung für jede Erkenntnis. Noch nicht durchgängig implementiert.
 
 ## 2. Lernrepräsentation
 
