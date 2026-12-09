@@ -1,0 +1,121 @@
+{
+  "contract": "aba-dev304-resume-dev305-audit-v1",
+  "date": "2026-12-08",
+  "scope": "Local ZIP and file hashes, all newly trained material tensor-state hashes, preheld manifests, report rows/cold equality and dev305 summary recomputation. No independent full model rerun locally.",
+  "dev304": {
+    "head": "f79eafc0aa5f894c37be85ab5ce07fc027842aa5",
+    "run": 48123129023,
+    "job": 147678836413,
+    "artifact": 16196989356,
+    "zip_sha256": "d86c2953e24a7d82f38ea50f96953dc9f5e3ebee1926319f4fa98ba87e1a2d5d",
+    "report_sha256": "51e1e17884ec30337f6470a0e680c7d7734c5a76c0296128b8d1b41d0e2590c6",
+    "cold_sha256": "92ce567ffed2ef64c8a05429f75ffa565a815f4c05a7897c3190551ac7251adf",
+    "preheld_sha256": "a06c870235bc571bd8d24ecb1b3ce5a8893b54e2cba6a0f4267ba8df3aa84049",
+    "original_training_steps": 192,
+    "resume_training_steps": 0,
+    "source_unchanged": true,
+    "cold_exact": true,
+    "correct": {
+      "base": 3,
+      "instructed": 2,
+      "intermediate": 4,
+      "intermediate-self": 6,
+      "final": 3,
+      "shuffle": 4
+    },
+    "held_skill": 12,
+    "held_neutral": 4,
+    "instructed_german_correct": 0,
+    "instructed_german_total": 6,
+    "intermediate_neutral_retained": 3,
+    "intermediate_neutral_inactive": 0,
+    "intermediate_first_active": 6,
+    "intermediate_both_orders": 2,
+    "explicit_instruction_reference_gate": false,
+    "bounded_gain_gate": false,
+    "retention_gate": false,
+    "local_activation_gate": false,
+    "source_specific_gate": false,
+    "intermediate_site_gate": true,
+    "bounded_a3c_gate": false
+  },
+  "dev305": {
+    "head": "1b581de55610e56edef7df77d651727f4e249238",
+    "run": 48123732822,
+    "job": 147680997059,
+    "artifact": 16195463513,
+    "zip_sha256": "a77714e8cb469e54ae894c90c83fc2b3627aaedcd76b8587323f90049c4c20e7",
+    "report_sha256": "011e6762432493784e09e480481fce5c42f340a136820e827d7aa0d2b2f8a6a9",
+    "cold_sha256": "38161db1d64fc126e6d20178794573c818945018931674739bea1473549bf09a",
+    "preheld_sha256": "d26643f14c266e66b5cb40902c8891f7ea4931d6fe2daa75aea2f1ee73c4040c",
+    "cohort": "5c8506bb416a6293244fa1a260e9057a76f15e5c14d77fd8b7f3e54fe1683a18",
+    "practice": 62,
+    "validation": 20,
+    "held_skill": 32,
+    "held_neutral": 8,
+    "optimizer_steps": 480,
+    "source_and_experts_unchanged": true,
+    "cold_exact": true,
+    "summary": {
+      "base": {
+        "first_token_correct": 0,
+        "positive_gain": 0,
+        "negative_gain": 0,
+        "mean_target_logprob_delta": 0,
+        "neutral_exact": 8,
+        "neutral_active": 0,
+        "wrong_rule_active": 0,
+        "correct_rule_active": 0
+      },
+      "original": {
+        "first_token_correct": 2,
+        "positive_gain": 24,
+        "negative_gain": 0,
+        "mean_target_logprob_delta": 1.9347078502178192,
+        "neutral_exact": 4,
+        "neutral_active": 4,
+        "wrong_rule_active": 0,
+        "correct_rule_active": 24
+      },
+      "task": {
+        "first_token_correct": 2,
+        "positive_gain": 11,
+        "negative_gain": 0,
+        "mean_target_logprob_delta": 1.2132929489016533,
+        "neutral_exact": 8,
+        "neutral_active": 0,
+        "wrong_rule_active": 0,
+        "correct_rule_active": 11
+      },
+      "utility": {
+        "first_token_correct": 0,
+        "positive_gain": 0,
+        "negative_gain": 0,
+        "mean_target_logprob_delta": 0,
+        "neutral_exact": 8,
+        "neutral_active": 0,
+        "wrong_rule_active": 0,
+        "correct_rule_active": 0
+      }
+    },
+    "thresholds": {
+      "task-MIRAL": 5,
+      "utility-MIRAL": 8,
+      "task-KOVEN": 5,
+      "utility-KOVEN": 5
+    },
+    "positive_practice_labels": {
+      "task-MIRAL": 24,
+      "utility-MIRAL": 24,
+      "task-KOVEN": 24,
+      "utility-KOVEN": 19
+    },
+    "miral_task_and_utility_weights_identical": true,
+    "neutral_retention_gate": true,
+    "nontrivial_utility_gate": false,
+    "utility_selectivity_gate": false,
+    "bounded_gate": false
+  },
+  "admission": false,
+  "raw_expiry": "2027-03-08"
+}
