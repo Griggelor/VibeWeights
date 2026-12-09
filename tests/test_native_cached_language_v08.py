@@ -58,3 +58,37 @@ def test_error_cleanup_and_no_reentrant_session():
         g.generate((1,),2,observe=lambda _: (_ for _ in ()).throw(RuntimeError('observer fault')))
     assert all(not l._forward_hooks for l in m.model.layers)
     assert g((1,),2)
+
+
+def test_explicit_bf16_transport_retains_fp32_adapter_and_zero_parity():
+    m,a,_=make();m.to(torch.bfloat16)
+    kw=dict(source_layer=0,target_layer=1,vocab_size=11,eos_ids=(10,),prefix_limit=12)
+    with pytest.raises(ContractError):
+        CachedNativeGenerator(m,**kw)
+    kw.update(native_dtype=torch.bfloat16,logits_dtype=torch.bfloat16)
+    base=CachedNativeGenerator(m,**kw)
+    zero=CachedNativeGenerator(m,adapter=a,**kw)
+    xb=[];xz=[]
+    assert base.generate((1,2,3),4,observe=xb.append)==zero.generate((1,2,3),4,observe=xz.append)
+    assert len(xb)==len(xz) and all(x.dtype==torch.float32 and torch.equal(x,z) for x,z in zip(xb,xz))
+    assert all(p.dtype==torch.float32 for p in a.parameters())
+    assert all(p.dtype==torch.bfloat16 for p in m.parameters())
+    with torch.no_grad():a.output.weight.normal_(std=.03)
+    changed=[]
+    zero.generate((1,2,3),4,observe=changed.append)
+    assert not torch.equal(changed[0],xb[0])
+    assert all(not l._forward_hooks for l in m.model.layers)
+    wrong=CachedNativeGenerator(m,**{**kw,'logits_dtype':torch.float32})
+    with pytest.raises(ContractError):wrong((1,),1)
+    assert base((1,),1)
+
+
+def test_bf16_realized_residual_is_bounded_and_exact_zero():
+    from vibeweights.native_cached_language import _native_residual
+    h=torch.tensor([[[-0.,1.,-2.,3.]]],dtype=torch.bfloat16)
+    y=_native_residual(h,torch.zeros_like(h,dtype=torch.float32),.25)
+    assert torch.equal(h.view(torch.int16),y.view(torch.int16))
+    with pytest.raises(ContractError):
+        _native_residual(h,torch.ones_like(h,dtype=torch.float32)*10,.25)
+    y=_native_residual(h,torch.full_like(h,.01,dtype=torch.float32),.25)
+    assert (y.double()-h.double()).norm()<=h.double().norm()*.25
