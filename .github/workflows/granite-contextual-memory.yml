@@ -1,0 +1,58 @@
+name: Granite contextual memory rendering
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_granite_contextual_memory.py'
+      - 'src/vibeweights/contextual_memory_renderer.py'
+      - '.github/workflows/granite-contextual-memory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: granite-contrastive-span
+          path: old
+          run-id: 48164005544
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: granite-additive-association
+          path: growth
+          run-id: 48176101935
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: granite-unknown-rendering
+          path: unknown
+          run-id: 48170571686
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - run: python scripts/probe_granite_contextual_memory.py --phase run --old old --growth growth --unknown unknown --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: granite-contextual-memory-pre-cold
+          path: result/
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_granite_contextual_memory.py --phase cold --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: granite-contextual-memory
+          path: result/
+          if-no-files-found: warn
