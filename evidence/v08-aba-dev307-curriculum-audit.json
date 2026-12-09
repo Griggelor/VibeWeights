@@ -1,0 +1,81 @@
+{
+  "contract": "aba-dev307-curriculum-audit-v1",
+  "date": "2026-12-08",
+  "head": "3b0141528726139f8e068a84188c90572b720279",
+  "run": 48127457155,
+  "job": 147694238038,
+  "artifact": 16199216382,
+  "zip_sha256": "39d499936db642207ccf05f1f65fc93c0c43cb54c5bf49e1db939dd3449fa5d7",
+  "report_sha256": "ca6ccf812cbb0e6576d79523abd3ca9b26c38cfe1213c34c38b3bd6a52e127d5",
+  "cold_sha256": "ffb9b91a664701ca730f6235fd4a20876ea77dbc2e72bae33f2189a63355ac0a",
+  "preheld_sha256": "f972a8cb4ff7c8e68979103913c01e5f1dea8168f8a70cad7aa0b425dc6c740d",
+  "cohort": "2536b4cd92721678d01b6d39ea7aa2a9ff31d3122da78afab6427b58fe3e5d14",
+  "source_state_before": "e49a5de2cd13b4ae8bf6b5f4ba81851c4ebdddf12c9d28a0f426f8bbdf3668b7",
+  "source_unchanged": true,
+  "training_steps": 0,
+  "calibration_calls": 36,
+  "held_calls": 54,
+  "cold_calls": 54,
+  "all_90_scoring_rows_recomputed": true,
+  "preheld_equal": true,
+  "cold_exact": true,
+  "chosen": "demonstrations",
+  "calibration_correct": {
+    "native": 2,
+    "concise-system": 6,
+    "demonstrations": 9
+  },
+  "held_correct": {
+    "native": 4,
+    "concise-system": 7,
+    "demonstrations": 11
+  },
+  "held_family_order": [
+    "relation",
+    "sequence",
+    "evidence"
+  ],
+  "held_family_correct": {
+    "native": [
+      0,
+      3,
+      1
+    ],
+    "concise-system": [
+      2,
+      4,
+      1
+    ],
+    "demonstrations": [
+      5,
+      3,
+      3
+    ]
+  },
+  "chosen_family_language_correct": {
+    "relation": [
+      3,
+      2
+    ],
+    "sequence": [
+      1,
+      2
+    ],
+    "evidence": [
+      2,
+      1
+    ]
+  },
+  "language_order": [
+    "en",
+    "de"
+  ],
+  "qualified_families": {
+    "relation": true,
+    "sequence": false,
+    "evidence": false
+  },
+  "bounded_curriculum_gate": false,
+  "raw_expiry": "2027-03-08",
+  "scope": "Local ZIP and SHA verification, preheld equality, all90 scoring rows independently recomputed with original fixed grammar, cold rows exact. No independent full model inference. Native relation EN article-only outputs (A hammer., A telescope., A dustpan.) rejected by original grammar; preserve scores and note format sensitivity. No general language or acquisition claim."
+}
