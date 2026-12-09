@@ -1,5 +1,7 @@
 # VibeWeights
 
+**Current ABA research pointer (09.12.2026):** dev233 integrated; dev320 final unknown/domain partial PASS, dev321 full FAIL, dev322 actual bounded additive growth PASS (8->12 slots, new7/8 and8/8, exact old retention), dev323 composed contextual rendering started. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV323.md). No general assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev317 intermediate oracle value transport PASS; dev320 preliminary unknown rendering and neutral retention PASS, full gate FAIL, cold pending; dev321 known correction running; dev322 independent additive local association started. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV322.md). No general assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (08.12.2026):** dev233 integrated; dev316 learned address PASS and bounded inverse recall partial result, full gate FAIL; dev319 technical CPU4/4 PASS; dev317 and dev320 model reports pending; dev321 frozen-parent known-value correction with matched CE/competition initiated. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV321.md). No general assimilation or admission. Earlier pointers below historical.
