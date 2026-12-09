@@ -1,0 +1,51 @@
+{
+  "contract": "v08-aba-dev328-final-local-audit",
+  "date": "2026-12-09",
+  "scope": "ZIP CRC/SHA, dependency and reconstructed state pins, recorded decision and parity checks, cold equality; no independent model execution",
+  "run": 48286590282,
+  "artifact": 16277021303,
+  "head": "5c8a82c545d062ae41a89f4970d90ba3f96d63dc",
+  "zip_sha256": "1e3c4ace6c9007ca003fdf2ae9f2237fa6e929887fab30f4b065ccee148b9774",
+  "report_sha256": "df637ad2b51e7e602f871ac133e4018007d1066a4338ff7c6d196425b11f7788",
+  "cold_sha256": "b180b54fe00fe3819e9f4c16dc2db5753e1d2a618135e0405e769bb18dd03934",
+  "crc_pass": true,
+  "file_state_pins_verified": 8,
+  "report_pins_verified": 6,
+  "preheld_hash_verified": true,
+  "recorded_address_decisions_recomputed": 480,
+  "world_decision_parity_rows_checked": 480,
+  "cold_exact": true,
+  "training_steps": 0,
+  "validation": {
+    "prior": 105,
+    "located": 120,
+    "total": 120,
+    "gate": true
+  },
+  "held": {
+    "prior": 89,
+    "located": 91,
+    "total": 120,
+    "gate": false,
+    "old": 9,
+    "new": 4,
+    "near": 10,
+    "novel": 4,
+    "irrelevant": 56,
+    "generic": 8,
+    "gate_off_relevant": 25,
+    "gate_off_by_category": {
+      "old": 7,
+      "new": 4,
+      "near": 10,
+      "novel": 4
+    },
+    "accepted_relevant": 31,
+    "accepted_correct": 27,
+    "near_accepted_correct": 10,
+    "near_accepted_total": 14,
+    "inactive_exact_per_world": 64
+  },
+  "bounded_joint_address_gate": false,
+  "admission": false
+}

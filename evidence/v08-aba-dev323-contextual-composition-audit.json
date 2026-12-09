@@ -1,0 +1,121 @@
+{
+  "contract": "aba-dev323-contextual-composition-actual-audit-v1",
+  "date": "2026-12-09",
+  "head": "f400d8b4155772f6b34f44a54fd000cfdb92e812",
+  "run": 48252543359,
+  "job": 148126242386,
+  "artifact": 16260128922,
+  "zip_sha256": "b47c3afca0657e616dc813c8ece3e027e8e6a54a78e5bf63d0636c6e0af4c6c8",
+  "report_sha256": "3bf898ba58894482060ef0b28191e0758ac0f756f02ecf22817ae3659bef5f3f",
+  "cold_sha256": "831b7601a0ac2064b91508fe0ac1ed54d464364225a7a8b4f0a6865a736303aa",
+  "preheld_sha256": "ce2af08955ceb9384dd2d1ed5ad8850628a791f70a4a5c3af7fbd4fead9a8157",
+  "cohort": "b4e8e6b20552a75a23f44aa1d2bb432b0c26c2610b66dcf5148751323a30b436",
+  "source_state_before": "e49a5de2cd13b4ae8bf6b5f4ba81851c4ebdddf12c9d28a0f426f8bbdf3668b7",
+  "source_and_frozen_unchanged": true,
+  "frozen_materials": {
+    "world-a": [
+      "693d6d69a307ffd13619ae770723de05dbf5a24977a61d732eb1251f1ad140a0",
+      "2de0aea58c8e5f5c4a4a4ba06cf2f2e17d2da1e7c0812d22551459cee9afeabc"
+    ],
+    "world-b": [
+      "c99535841ec3bcf3ae7c1ddbb09d18f435815664f6eb22516d9e3cafe860055e",
+      "63bd970df1d1bdf74de5bdb3b2f6b75c897dfe3dcd0efa085822f3f78d139853"
+    ],
+    "new-a": [
+      "58b6ad233a9fc7542bf9c23dd11089bc5bd17f82ee3102026f2af90b1b3c01d8",
+      "3689f9f782b7f642636ba6a5817c1839ec9eb346a41eebc17bf86075ec5a0ee2"
+    ],
+    "new-b": [
+      "8212dfd47faa15395124d5716ea305da4e687050fccded0225bf63158f669264",
+      "861e1bafa0c379694226ca8dfb9731169cb9038df8e9d4128de6490084f4e5e0"
+    ],
+    "domain": [
+      "00e6043937479960d3dc52bf443e3e7172c381aafa2b0d93225b271ef25af69f",
+      "2c2431ddb3e7fc50c51c1b5541c881e4eac152c0b36594fb78f4fc13b8c2c567"
+    ],
+    "renderer": [
+      "93a5c00d3768cffbb168a23c47ba7696f040254660ad09f87125b7b446790888",
+      "42b62759ec8365f3a8680640cdaeda42c1cd3c52cf6ede6ca4865c52e9fe1d87"
+    ]
+  },
+  "practice_correct": 36,
+  "practice_total": 48,
+  "eligible_per_slot": [
+    4,
+    3,
+    3,
+    3,
+    4,
+    2,
+    3,
+    2,
+    2,
+    3,
+    3,
+    4
+  ],
+  "practice_domain_false_negatives": 12,
+  "address_decisions_checked": 128,
+  "generation_arm_rows": 120,
+  "validation": {
+    "old": 16,
+    "new": 8,
+    "unknown": 4,
+    "neutral": 8,
+    "qualified": false
+  },
+  "held_address": {
+    "old": 16,
+    "new": 8,
+    "unknown": 6,
+    "neutral": 8
+  },
+  "optimizer_steps": 0,
+  "native_gradient_forwards": 0,
+  "materials": {},
+  "metric_order": [
+    "old_correct",
+    "old_both",
+    "new_correct",
+    "new_both",
+    "unknown_correct",
+    "neutral_logit_exact"
+  ],
+  "summary": {
+    "base": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      8
+    ],
+    "composed-a": [
+      10,
+      2,
+      6,
+      2,
+      3,
+      8
+    ],
+    "composed-b": [
+      10,
+      2,
+      6,
+      2,
+      3,
+      8
+    ]
+  },
+  "opposing_flips": 13,
+  "address_gate": false,
+  "known_recall_gate": false,
+  "contextual_advantage_gate": false,
+  "retention_gate": false,
+  "bounded_composed_rendering_gate": false,
+  "cold_exact": true,
+  "preheld_equal": true,
+  "admission": false,
+  "notes": "All12 ineligible practice known prompts have correct local slot but domain false. Independent validation 4/8 unknown due Korvexor and Bralvekis false accept. Held Surnakum both prompts false accept to Surnak. Other6 unknown correctly addressed, only3 strict unknown answers (3 'unknown only'). Known first held wording often refusal or extended phrase ('glass bottle'); strict original grammar kept. Renderer comparison never trained, so cannot infer its efficacy. Boundary hypothesis not proven.",
+  "scope": "Local ZIP CRC and SHA, all six frozen file and tensor state pins independently reconstructed, exact preheld and cold rows/held addresses, all128 recorded address correctness decisions and all120 generation-arm parses and summary, inverse flips recomputed. Source unchanged per actual report. No independent full native model rerun."
+}
