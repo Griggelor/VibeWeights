@@ -1,0 +1,42 @@
+{
+  "contract": "vibeweights-local-raw-evidence-snapshot-v3",
+  "date": "2026-12-09",
+  "filename": "VibeWeights_Rohmessdaten_bis_dev322_2026-12-09.zip",
+  "bytes": 71776739,
+  "sha256": "a14cf6c9d3b4e2884adcb5309ad6ed6af91d957b6899f1d58fb2cedbf7b286b6",
+  "archive_count": 32,
+  "previous_index": "v08-aba-raw-archive-index-dev315-20261208.json",
+  "additional_entries": [
+    {
+      "artifact_id": 16221841660,
+      "bytes": 3057542,
+      "sha256": "e80c92207d16be1e17e7f3926823c0ed55f2734149ba5e09a9a6979139cfd5bd"
+    },
+    {
+      "artifact_id": 16223965493,
+      "bytes": 188934,
+      "sha256": "3f29ee299df0763076cfe4754d2f48cf8353a1904ba0e68c742dfbe36cc0a1a2"
+    },
+    {
+      "artifact_id": 16224138859,
+      "bytes": 2105037,
+      "sha256": "26eedf9dcf7759e767a132017fab9c121753fd9aa83f9295dc16c9331db96163"
+    },
+    {
+      "artifact_id": 16224430889,
+      "bytes": 2071476,
+      "sha256": "9722a562c453ec63f6f66c01e710d5656884a0d14c3b33bc6585b863171bdf1b"
+    },
+    {
+      "artifact_id": 16228154148,
+      "bytes": 1781679,
+      "sha256": "8b8046604a7a515f174bb23b6137ab9d19caf376b5585f6701c5a806662ad846"
+    },
+    {
+      "artifact_id": 16228790412,
+      "bytes": 3835447,
+      "sha256": "d790d4374eb0c38aa9110521d190be4e54a002619e96e4710d4a61999ff130b9"
+    }
+  ],
+  "scope": "All locally available original workflow ZIPs at snapshot; each inner CRC and packaged SHA verified. Includes full MANIFEST.json and SHA256SUMS.txt. User-downloadable file, not uploaded to GitHub. Not complete historic archive, core checkpoint or source backup. Must retain outside expiring storage."
+}
