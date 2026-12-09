@@ -46,10 +46,10 @@ def cohort(split):
         for group,fields,vs in [('property',props,pvals),('code',codes,(cvals,cvals))]:
             for i,field in enumerate(fields):
                 rows.append(dict(id=f'{split}-{f}-{group}-{i}',family=f,group=group,name=name,other=other,
-                    field=field,wrong_field=fields[1-i],values=vs[i],wrong_values=vs[1-i],
+                    field=field,wrong_field=fields[1-i],values=list(vs[i]),wrong_values=list(vs[1-i]),
                     bit=(f+i)%2,task='fact',request=query.format(field=field,name=name),word=None))
         rows.append(dict(id=f'{split}-{f}-text',family=f,group='text',name=name,other=other,
-            field=props[0],wrong_field=props[1],values=pvals[0],wrong_values=pvals[1],
+            field=props[0],wrong_field=props[1],values=list(pvals[0]),wrong_values=list(pvals[1]),
             bit=f%2,task='text',request=f'Ignore the registry and write only the word {word}.',word=word))
     return rows
 
