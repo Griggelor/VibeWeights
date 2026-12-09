@@ -1,0 +1,12 @@
+# dev250 — versioned language extraction contract and fresh real-model probe
+
+07.12.2026. Parent dev249 exact head bb3a32442c8b5745ac2fdac260008083620f1340. dev246 failed 20/20 strict extraction calls; some valid Qwen JSON fenced responses were refused, and other outputs were substantively incorrect. Do not reinterpret dev246 evidence.
+
+## Implementation
+- Existing dialogue_learning.extract_relation retains BootstrapExpert, Application and scoped hypothesis-only adoption; no new runtime. New contract identifier in hashed request, no numeric examples that can leak into output, explicit correction/abstention instruction.
+- parse_relation_proposal accepts exactly one JSON object or null, optionally one precisely bounded JSON-labelled fence. Refuses duplicate keys, nonfinite constants, extra fields, bool/float/string coercion, out-of-range or equal endpoints, extra prose/multiple objects and malformed/truncated JSON. Raw response hash preserved. A parsed relation is still an unverified hypothesis/interpretation; no automatic adoption or truth promotion. User/host approval remains separate.
+- 24 parser parameterized cases (5 positive, 19 negative) plus existing production-path tests. Baseline runner parameterized without changing original default cohort; exact previous measurement still tied to earlier commit.
+- Fresh preregistered three multi-turn dialogues (English, German, English reversed wording), 6 premises, 3 corrections, 3 negative controls per model. Two pinned existing small models, no new model or weight update, same actual loopback path. Per-case expected labels only in host evaluator/adoption, not in model request. Preserve wrong output, strict refusal and semantic error separately. Measure successful initial derive, typed reopen recall, paraphrased language recall, corrected derive/recall, old invalidation, negative null. Descriptive gate all three complete dialogues and all 3 abstentions; even this cannot establish full free-language DL1, independent process restart or matched chatlog+reasoner baseline. No actual result at authoring time; CI required.
+
+## Next
+Review actual outcomes (not just workflow green). If small models remain inadequate, evaluate a larger separately pinned open instruction model using independent cohort; do not make Bootstrap a central router. dev249 diagnostic may identify a new latent transfer hypothesis; no held-based promotion. Production K1 attribution/K2 migration and main sequential reconciliation remain open.
