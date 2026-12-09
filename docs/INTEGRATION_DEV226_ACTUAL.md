@@ -1,0 +1,3 @@
+# dev226 integration result — 08.12.2026
+
+PR232 merged as22348675ca07880aebad0c3af200320922a56bb8 after all three combined-base workflows on marker f313782d522e1983befcebb766d70640cd72b9b9 passed (48037969395,48037969007,48037969289) and current main push CPU48041764863 passed. Measured head b55e9ae1b59aeeeb5ca8dd14c4fd9053803d2d6f preserved. Independent main advances only documentation/evidence. All nine measured delta Git blob SHAs checked identical between measured head and merge. Historical actual47854883706 remains reference; no new numerical science. Runtime frontier main dev226; continue sequential dev227 only after identifying exact measured delta and CI, no bulk merge.
