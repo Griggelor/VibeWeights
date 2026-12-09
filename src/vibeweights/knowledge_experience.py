@@ -122,7 +122,8 @@ class ExperienceIndex:
                         (target.scope, event.event_id, target.id, payload, time.time_ns()))
         return True
 
-    def projection(self, access, revision, *, max_events=10000, domain=None, expert=None, material=None):
+    def projection(self, access, revision, *, max_events=10000, domain=None, expert=None, material=None,
+                   correlate=False, max_lineage=4096):
         """Reconstruct counts without treating repetitions or usage as truth.
 
         Explicitly bounded; never silently truncate. Correlated group counts
@@ -132,6 +133,9 @@ class ExperienceIndex:
         """
         from .knowledge import integer
         integer(max_events, 1, 100000)
+        if type(correlate) is not bool:
+            raise ContractError('experience correlation policy')
+        integer(max_lineage, 1, 100000)
         filters = {k: identifier(v) for k,v in (("domain",domain),("expert",expert),("material",material)) if v is not None}
         target = self.ledger.read(revision, access)
         rows = self.db.execute(
@@ -147,11 +151,15 @@ class ExperienceIndex:
         evidence_ids = {k: set() for k in EVIDENTIAL}
         relevance = set()
         last_use = last_check = None
+        correlation_events = []
+        live_evidence_ids = {k: set() for k in EVIDENTIAL}
         for payload, created in rows:
             e = ExperienceEvent(**json.loads(payload))
             e.validate()
             if e.revision != target.id:
                 raise ContractError("experience revision binding")
+            if correlate and e.kind in EVIDENTIAL:
+                correlation_events.append(e)
             if any(getattr(e,k)!=v for k,v in filters.items()):
                 continue
             counts[e.kind] += 1
@@ -165,6 +173,7 @@ class ExperienceIndex:
                     pass
                 else:
                     live_groups[e.kind].add(e.evidence_group)
+                    live_evidence_ids[e.kind].add(e.evidence_revision)
                 last_check = created
             if e.kind in ("retrieved", "used", "causal", "verified_success", "failure", "unknown_outcome"):
                 last_use = created
@@ -182,4 +191,8 @@ class ExperienceIndex:
             "calibrated_confidence": None,
         }
         if filters:result["filters"]=filters
+        if correlate:
+            from .experience_correlation import correlated_groups
+            result["correlation"] = correlated_groups(self.ledger, access, target.scope,
+                correlation_events, evidence_ids, live_evidence_ids, max_lineage=max_lineage)
         return result
