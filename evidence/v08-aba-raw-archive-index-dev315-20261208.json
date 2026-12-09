@@ -1,0 +1,32 @@
+{
+  "contract": "vibeweights-local-raw-evidence-snapshot-v2",
+  "date": "2026-12-08",
+  "filename": "VibeWeights_Rohmessdaten_bis_dev315_2026-12-08.zip",
+  "bytes": 58740278,
+  "sha256": "d1f28d7e6a04030ff3ab6fa8571e704236829bc3307a9ffc942c7ec771615a2a",
+  "archive_count": 26,
+  "previous_index": "v08-aba-raw-archive-index-20261208.json",
+  "additional_entries": [
+    {
+      "artifact_id": 16211409972,
+      "bytes": 1005202,
+      "sha256": "0b4d6f8ba6054066e406d372a3ce35e0feb0429a7c7e2aea32aa621b85bcb188"
+    },
+    {
+      "artifact_id": 16211983992,
+      "bytes": 1017279,
+      "sha256": "b8ed107ab3dc5f00f6175383fc9a5126c957082815ec5eca3eb42a58c7aaa40b"
+    },
+    {
+      "artifact_id": 16214650307,
+      "bytes": 3054529,
+      "sha256": "b8f30f7d3bc694d1236b0da0e4b12277e43324e0971afac07503598817e9a15a"
+    },
+    {
+      "artifact_id": 16218456406,
+      "bytes": 531304,
+      "sha256": "569e667fa1c17da4f6f114cc0a2041a328e4963ddcb3cff4dc0c36619ae89cad"
+    }
+  ],
+  "scope": "All 26 locally available downloaded original workflow ZIPs at snapshot; each internal ZIP CRC and embedded SHA-256 verified. Package includes full MANIFEST.json and SHA256SUMS.txt. User-downloadable local file, not uploaded to GitHub, not full source repository/model checkpoint/historical backup. User must save it outside expiring storage. dev316/317 reports unavailable."
+}
