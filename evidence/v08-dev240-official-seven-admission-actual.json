@@ -1,0 +1,34 @@
+{
+  "actual_imported_steps": 54,
+  "actual_population_episodes": 0,
+  "admission_pass": true,
+  "admitted_database_sha256": "6fab12a43d7ef6ebff8a4c6621a32927251c061137e29034a861e46c72bd35a3",
+  "binding_sha256": "6ac0a58032421b633283dc1428d7496f8f09a4452b2ad76bc5823420c3a6e5d6",
+  "cold_released": true,
+  "contract": "dev237-official-seven-admission-probe-v1",
+  "event_sha256": "5685654b80707cd0826eee2ba0f18df53416a84152cc379f6424193e4989b05b",
+  "gates": {
+    "actual_full_binding": true,
+    "actual_rollback": true,
+    "duplicate_refused": true,
+    "exact_cold_heads": true,
+    "exact_old_guard": true,
+    "official_revision4": true,
+    "old_history_preserved": true,
+    "original_source_unchanged": true,
+    "wrong_pin_refused": true
+  },
+  "heads_sha256": "d2c7aa4afed0148753f521d94538c81753954b6a224338bdf2f02831ec545257",
+  "learning_authorized": false,
+  "native_execution_authorized": false,
+  "official_population_revision": 4,
+  "old_receipt_sample_sha256": [
+    "9800ba965e7487377ab7ab89f7f6021e43608639c5792246e022a861a44cf875",
+    "647de728fbd9317566c1afe8eacc1eec9ef6697dcadfdd9c359b870db196ec4d"
+  ],
+  "prior_session_episodes": 1346,
+  "projected_revision": 4,
+  "proposal_sha256": "c7adef61e91d512a9d99413d462f16a7bd27145f3b71105b014b38f85067c737",
+  "source_unchanged": true,
+  "status": "COMPLETED"
+}

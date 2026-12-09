@@ -24,7 +24,7 @@ def refuse(call):
     except (ContractError,sqlite3.Error):return True
     raise ContractError("seven admission expected refusal")
 
-def admit(a,prior,view,peers,data,baseline):
+def admit(a,prior,view):
     require(a.seven_binding is not None and a.seven_binding_pin is not None
             and a.seven_authority_pin is not None and a.dev236_staging_zip is not None,
             "seven admission explicit binding and authority inputs")
@@ -83,4 +83,4 @@ def admit(a,prior,view,peers,data,baseline):
 
 if __name__=="__main__":
     main(readback=lambda a,p,d:restore_readback(a,p,d,
-         after=lambda a,p,c,t,r:diagnose(a,p,c,t,r,after=admit)))
+         after=lambda a,p,c,t,r:diagnose(a,p,c,t,r,cold_after=admit)))
