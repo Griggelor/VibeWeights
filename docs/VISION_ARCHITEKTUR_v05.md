@@ -1,5 +1,9 @@
 # VibeWeights — Vision, Motivation und verbindliche Zielarchitektur
 
+**Neue primäre Forschungsstrategie (08.12.2026, Nutzerentscheidung):** [Adaptive Bootstrap Assimilation (ABA)](ADAPTIVE_BOOTSTRAP_ASSIMILATION.md): vollständiger Granite 1B-MoE als eigener semantischer Kern, adaptive dezentrale Erweiterung, anschließend Granite 3B und Phi-tiny als externe latente Quellen; selbstlernende Adapter-Konstruktion als konvergierender Pfad zurück zur ursprünglichen Fragmentarchitektur. Die fünf Ziele bleiben erhalten. Dies ist ein Zielvertrag, noch keine nachgewiesene Kompetenzassimilation.
+
+**Aktuelle Architekturergänzung (07.12.2026):** [Wissensschutz, schneller Erkenntniszugang und sprachfähige latente Assimilation](KNOWLEDGE_RELIABILITY_AND_LANGUAGE.md) — Erfahrungsindex, kalibrierte dezentrale Evidenzbewertung, unmittelbarer persistenter Zugang für hinreichend gesichertes Wissen, Erhaltung statt Unkorrigierbarkeit von Kernwissen, rekurrenter latenter Denkpfad und gestufte LLM-Assimilation. Zielvertrag, noch keine Implementierung.
+
 Stand 26.11.2026 · Konsolidierung aller Architekturentscheidungen bis v0.5.0. Dieses Dokument beschreibt das **Ziel**, nicht den vollständigen Ist-Zustand. Für implementierte Details siehe [platform_v05](platform_v05.md). Es hat Vorrang vor früheren Router-orientierten Zielbildern. Ursprünglicher Auftrag und historische Entscheidungen bleiben nachvollziehbar erhalten.
 
 ## 1. Ursprung und Motivation
