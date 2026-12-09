@@ -7,7 +7,6 @@ import argparse,hashlib,json,math,re,time
 from pathlib import Path
 from probe_native_bootstrap_comparison import (
     load_candidate,model_hash,tensor_hash,sha_file,dump,read,require,likelihoods,normalize)
-from probe_phi_bf16_native_transport import logit_dtype
 
 SEED=338; BUDGET=32
 FORMATS=('sparse','keyed')
@@ -186,6 +185,7 @@ def encode(tok,text):
 
 def assess(model,tok,info,split):
     import torch
+    from probe_phi_bf16_native_transport import logit_dtype
     from vibeweights.native_cached_language import CachedNativeGenerator
     g=CachedNativeGenerator(model,source_layer=len(model.model.layers)//2-1,
         target_layer=len(model.model.layers)-6,vocab_size=model.config.vocab_size,
