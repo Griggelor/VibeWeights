@@ -1,0 +1,178 @@
+"""Explicit local training boundary for frozen native causal decoders.
+
+Research-only, no semantic routing, teacher selection, admission or persistence.
+Only FP32 side material is updated. The existing native generation lease is
+shared. Frozen suffix differentiation is allowed; the prefix is detached.
+"""
+import math
+import torch
+from torch import nn
+from torch.nn import functional as F
+from .abi import ContractError
+from .causal_instruction import CausalInstructionAdapter,MAX_PREFIX
+from .native_cached_language import _model_lease,_hidden,_native_residual
+
+
+class _NativeCastResidual(torch.autograd.Function):
+    """Use the exact inference forward and an explicit cast-gradient surrogate.
+
+    BF16 rounding is discrete. Backward uses the usual floating cast gradient
+    (identity to the FP32 delta), including at zero. This is not a claim of
+    an exact derivative through BF16 rounding. Native state is detached.
+    """
+    @staticmethod
+    def forward(ctx,h,delta,max_fraction):
+        return _native_residual(h,delta,max_fraction)
+
+    @staticmethod
+    def backward(ctx,grad):
+        return None,grad.float(),None
+
+
+class NativeLocalTrainingBoundary:
+    """One bounded, transactional local SGD step with no momentum or source update.
+
+    The caller owns evidence, target construction and qualification. Training
+    inputs are explicit token sequences, not a second language runtime. Do not
+    use the underlying model concurrently outside the trusted native lease.
+    """
+    def __init__(self,model,adapter,*,source_layer,target_layer,vocab_size,
+                 native_dtype=torch.float32,logits_dtype=torch.float32,
+                 prefix_limit=MAX_PREFIX):
+        layers=getattr(getattr(model,'model',None),'layers',None)
+        if (not isinstance(model,nn.Module) or model.training
+                or type(adapter) is not CausalInstructionAdapter
+                or not isinstance(layers,nn.ModuleList)
+                or type(source_layer) is not int or type(target_layer) is not int
+                or not 0<=source_layer<target_layer<len(layers)
+                or native_dtype not in (torch.float32,torch.bfloat16)
+                or logits_dtype not in (torch.float32,native_dtype)
+                or type(vocab_size) is not int or not 2<=vocab_size<=300000
+                or type(prefix_limit) is not int or not 2<=prefix_limit<=MAX_PREFIX):
+            raise ContractError('local native training configuration')
+        self._model=model;self._adapter=adapter;self._layers=layers
+        self._source=source_layer;self._target=target_layer;self._vocab=vocab_size
+        self._dtype=native_dtype;self._logits=logits_dtype;self._limit=prefix_limit
+        params=tuple(model.parameters())
+        if not params:raise ContractError('native model parameters required')
+        self._device=params[0].device;self._lock=_model_lease(model)
+        self._signature=self._source_signature()
+        self._binding()
+
+    def _source_signature(self):
+        # Cheap per-step mutation/identity guard. Actual experiment checkpoints
+        # must independently hash the full model state before and after runs.
+        return tuple((name,id(t),t._version,t.dtype,t.device,tuple(t.shape))
+                     for name,t in (*self._model.named_parameters(),*self._model.named_buffers()))
+
+    def _binding(self):
+        m,a=self._model,self._adapter
+        params=tuple(m.parameters());local=tuple(a.parameters())
+        if (any(x.training for x in m.modules())
+                or getattr(m.model,'layers',None) is not self._layers
+                or not params or not local or not a.training
+                or any(p.requires_grad or p.grad is not None or p.dtype!=self._dtype
+                       or p.device!=self._device for p in params)
+                or any(not p.requires_grad or p.grad is not None or p.dtype!=torch.float32
+                       or p.device!=self._device or not torch.isfinite(p).all() for p in local)
+                or set(map(id,params))&set(map(id,local))
+                or self._source_signature()!=self._signature):
+            raise ContractError('local training frozen binding changed')
+        return local
+
+    def _sequence(self,prompt,target):
+        if (type(prompt) is not tuple or type(target) is not tuple or not prompt or not target
+                or len(prompt)+len(target)-1>self._limit
+                or any(type(t) is not int or not 0<=t<self._vocab for t in prompt+target)):
+            raise ContractError('local training token budget')
+        return (torch.tensor([prompt+target[:-1]],dtype=torch.long,device=self._device),
+                torch.tensor(target,dtype=torch.long,device=self._device))
+
+    def _loss(self,x,y,prompt_len,*,gradient):
+        state={};handles=[];calls=[0,0];a=self._adapter
+        def read(_m,_args,out):
+            h=_hidden(out,self._dtype)
+            if h.requires_grad:raise ContractError('gradient in frozen prefix')
+            calls[0]+=1;state['source']=h.detach().float()
+        def write(_m,_args,out):
+            h=_hidden(out,self._dtype)
+            if calls!=[1,0] or h.requires_grad:
+                raise ContractError('causal local training boundary')
+            calls[1]+=1;h=h.detach()
+            delta=a(state['source'],h.float())
+            if gradient:
+                value=_NativeCastResidual.apply(h,delta,a.max_fraction)
+            else:
+                value=_native_residual(h,delta,a.max_fraction)
+            state['realized']=float((value.detach().double()-h.double()).norm(dim=-1).max())
+            return (value,*out[1:]) if isinstance(out,tuple) else value
+        try:
+            handles.append(self._layers[self._source].register_forward_hook(read))
+            handles.append(self._layers[self._target].register_forward_hook(write))
+            with torch.set_grad_enabled(gradient):
+                out=self._model(input_ids=x,attention_mask=torch.ones_like(x),use_cache=False)
+                logits=out.logits
+                if (calls!=[1,1] or not isinstance(logits,torch.Tensor)
+                        or logits.shape!=(1,x.shape[1],self._vocab) or logits.dtype!=self._logits
+                        or logits.requires_grad!=gradient):
+                    raise ContractError('local training native logit binding')
+                # Predict complete supplied continuation incl. EOS, if present,
+                # from each preceding position. No loss on prompt-only tokens.
+                selected=logits[0,prompt_len-1:].float()
+                if selected.shape!=(y.numel(),self._vocab) or not torch.isfinite(selected).all():
+                    raise ContractError('local training continuation alignment')
+                loss=F.cross_entropy(selected,y)
+                if not torch.isfinite(loss):
+                    raise ContractError('local training nonfinite loss')
+            return loss,state['realized']
+        finally:
+            for handle in handles:handle.remove()
+
+    def step(self,prompt,target,*,learning_rate=.01,max_grad_norm=1.):
+        """Return before/after measured loss, gradient and realized residual.
+
+        A finite update is not a scientific pass. Any post-update failure
+        restores all local parameters byte-for-byte; source mutations are
+        detected, not repaired. No optimizer state is retained.
+        """
+        if (torch.is_inference_mode_enabled()
+                or type(learning_rate) not in (int,float) or not math.isfinite(learning_rate)
+                or not 0<learning_rate<=1
+                or type(max_grad_norm) not in (int,float) or not math.isfinite(max_grad_norm)
+                or not 0<max_grad_norm<=100):
+            raise ContractError('local training step budget')
+        x,y=self._sequence(prompt,target)
+        if not self._lock.acquire(blocking=False):
+            raise ContractError('native model busy')
+        params=();saved=None
+        try:
+            params=self._binding()
+            saved=tuple(p.detach().clone() for p in params)
+            before,residual_before=self._loss(x,y,len(prompt),gradient=True)
+            gradients=torch.autograd.grad(before,params,allow_unused=False)
+            if any(not torch.isfinite(g).all() for g in gradients):
+                raise ContractError('local training nonfinite gradient')
+            norm=math.sqrt(sum(float(g.detach().double().square().sum()) for g in gradients))
+            if not math.isfinite(norm) or norm<=0:
+                raise ContractError('local training missing gradient')
+            scale=min(1.,max_grad_norm/norm)
+            self._binding()
+            with torch.no_grad():
+                for p,g in zip(params,gradients):
+                    p.add_(g,alpha=-float(learning_rate)*scale)
+            self._binding()
+            if all(torch.equal(p,old) for p,old in zip(params,saved)):
+                raise ContractError('local training no representable update')
+            after,residual_after=self._loss(x,y,len(prompt),gradient=False)
+            self._binding()
+            return dict(loss_before=float(before.detach()),loss_after=float(after),
+                        gradient_norm=norm,clip_scale=scale,
+                        residual_before=residual_before,residual_after=residual_after,
+                        steps=1,target_tokens=y.numel(),source_parameters_updated=0)
+        except BaseException:
+            if saved is not None:
+                with torch.no_grad():
+                    for p,old in zip(params,saved):p.copy_(old)
+            raise
+        finally:
+            self._lock.release()
