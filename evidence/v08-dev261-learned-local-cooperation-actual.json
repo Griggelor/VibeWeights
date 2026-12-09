@@ -1,0 +1,83 @@
+{
+  "contract": "dev261-learned-local-cooperation-actual-audit-v1",
+  "head": "94748cec61de15b9eb6c26777c09d6946fc2f596",
+  "run": 48013824165,
+  "artifact": 16146897544,
+  "artifact_sha256": "46e251c6bec48807aad66511df2f9ee67fb557c293b1503447608a865e70ae09",
+  "report_sha256": "817bacb524388e2a07f8403349cbec22f0dee250b899fbef719bc4b06ba4db03",
+  "prepare_sha256": "20376793d230377b5b6b1cd41d73a7b8e18b1db51c160ab376d7d1f1754feb96",
+  "gates_sha256": "6479adc183be8b55991f442cfdbd2225f35e4408442607e91b91c8100777dc8f",
+  "composition_sha256": "6ad1870e2a78550bf57f05adccbc356746b491f7c82c287247726f896c4a5617",
+  "cohort": "d8ff0e8b308b7e0f4f007c3bde9de08f997b10159634893aa35025fb41ecd8ed",
+  "training_requests": 32,
+  "held_request_phrasings": 12,
+  "episodes": 96,
+  "arms": 7,
+  "arm_executions": 672,
+  "counts": {
+    "learned": {
+      "other": 24,
+      "lexical": 24,
+      "operation": 19,
+      "combined": 24
+    },
+    "shuffled_activation": {
+      "other": 0,
+      "lexical": 8,
+      "operation": 5,
+      "combined": 8
+    },
+    "shuffled_composition": {
+      "other": 24,
+      "lexical": 24,
+      "operation": 19,
+      "combined": 8
+    },
+    "without_invitation": {
+      "other": 24,
+      "lexical": 24,
+      "operation": 19,
+      "combined": 0
+    },
+    "without_composition": {
+      "other": 24,
+      "lexical": 24,
+      "operation": 19,
+      "combined": 0
+    },
+    "without_lexical": {
+      "other": 24,
+      "lexical": 0,
+      "operation": 16,
+      "combined": 0
+    },
+    "without_operation": {
+      "other": 24,
+      "lexical": 24,
+      "operation": 3,
+      "combined": 0
+    }
+  },
+  "native_calls": {
+    "learned": 96,
+    "shuffled_activation": 128,
+    "shuffled_composition": 96,
+    "without_invitation": 72,
+    "without_composition": 96,
+    "without_lexical": 16,
+    "without_operation": 56
+  },
+  "always_on_count_reference": 192,
+  "exact_group_patterns": 88,
+  "learned_correct": 91,
+  "all_native_calls": 560,
+  "faults": 0,
+  "prefixes_unchanged": true,
+  "bounded_gate": false,
+  "failed_gate": "operation-only 19/24 below preregistered 20/24",
+  "full_assimilation_pass": false,
+  "emergent_group_pass": false,
+  "promotion": false,
+  "audit": "Downloaded ZIP, verified CRC and GitHub-published SHA256, all file hashes; independently recomputed all 672 arm outcomes and calls from raw hypotheses/status/faults. 12 distinct request phrasings. Operation request 'Give the transformation class; ignore the sentiment.' produced lexical direct / operation idle, 3 coincidental correct answers and 5 errors. All three combined requests produced partner/partner; all unsupported requests idle/idle. One lexical-only request produced lexical direct/operation partner but no invitation, so operation prefix not invoked. Native call count excludes cheap gate inference; always-on count is arithmetic reference, not measured runtime. Composition supervised on all six sign pairs. No local inference.",
+  "next": "New independent contextual gate hypothesis on negation/contrastive instructions; avoid modifying old gate threshold or training on observed failed held phrasing. Compare cheap hashed bag to actual contextual prefix gate, including additional activation inference cost."
+}
