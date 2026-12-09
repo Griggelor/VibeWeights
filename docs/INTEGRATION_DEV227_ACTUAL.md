@@ -1,0 +1,3 @@
+# dev227 integration result — 08.12.2026
+
+PR233 merged as93b29b7a925f25e34d3c9c3f2eeab3f6fa254b8f. Exact marker c37c3d3b1cb4eee7465af66e4220f3e63969128f combined-base managed48061340065 and CPU48061340101 SUCCESS; current main push CPU48061528413 SUCCESS. Independent main changes documentation only. Original measured head0ad2c1d5899f0c59cad0347029a71ba9aebaf6b8 (original CPU47872626589 and managed47872626602 success), exact measured parent b55e9ae1b59aeeeb5ca8dd14c4fd9053803d2d6f. All nine delta file Git blob SHAs checked identical between measured head and merge. No new numerical science, no bulk merge. Integrated runtime dev227; next dev228 requires exact measured delta and combined-base CI.

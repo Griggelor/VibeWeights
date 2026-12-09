@@ -1,0 +1,28 @@
+# Current continuation — dev282–285, 08.12.2026
+
+**Integrated runtime: dev229. Latest completed research: dev279 (both scientific gates FAIL, CPU PASS). Latest fully CI-qualified production candidate: dev281. Latest implementation candidate: dev285.** Previous [dev281 pointer](DEVELOPMENT_CONTINUATION_DEV281_POINTER.md). No release, general assimilation, native population admission or full DL1 claim.
+
+## Integration
+dev229 merged be55d774aa26360095f6cbdc28a8883ac47869f4, all6 original measured delta blobs unchanged. dev230 [PR236](https://github.com/Griggelor/VibeWeights/pull/236) retargeted to main, measured head5b1209efec2d487ae67d8baf2fa1b9901f166fd3, marker282df05b25acc60a46558872ac0d382ec1459778, exact measured parent add10545dd94b3a8d5667f655ba509a1fdf62ab8. Five-file delta with zero independent main overlap. Original CPU47876621237 and managed47876621379 SUCCESS, combined-base managed48076666885 SUCCESS, CPU48076666967 3/4 jobs SUCCESS and Windows3.13 pending. Then-current main265c55942a6d691509bf8340401222e948b8c16b CPU48075126126 SUCCESS. Not merged. Check exact-head and current main CI; verify all five measured blobs after merge. No bulk merge or renewed numerical science.
+
+## dev281 acceptance
+Exact head97f69749dbc68a337c509a73f2ddcf241c61fa4d, CPU48074848595 SUCCESS all4. Existing guarded memory-run actual successful READ observations, scoped exact source and artifact provenance, dedup and atomic receipt. No new model work or K1 full acceptance.
+
+## dev282 read-only guarded runs
+[PR288](https://github.com/Griggelor/VibeWeights/pull/288), exact head b9ee081714f13e7f96b9ecbc69db8fd95ff75411. Explicit memory_run_id on Population.run with own KnowledgeLearning source ledger now enters guarded transaction even without REMEMBER experts. Legacy no-id read-only path unchanged, external ledger on guarded route/nested transaction/duplicate ID refused. No result record without authorized REMEMBER, guarded INVALID on faults, unauthorized READ no experience, cold receipt and rollback. CPU48076924972 Linux2/2 SUCCESS, Windows pending.
+
+## dev283 exact opportunity observations
+[PR289](https://github.com/Griggelor/VibeWeights/pull/289), exact head4917db08b6b2054e0cccbfb7b3aafc82f473826d. Optional internal Environment _trace_memory_forward_views records exact view revision IDs supplied immediately before actual attempted memory-aware forward, step/round/expert. Existing guarded memory transaction records K1 opportunity events only for verified actual-read-bound revisions exposed in such an invocation, dedup run/expert/revision, exact artifact SHA, scoped access, atomic receipt, no use or causal inference. Evicted before invocation = retrieved but no opportunity; attempted failed callback = opportunity not use. Non-guarded Environment default output unchanged. Tests corruption and rollback. CPU48077197244 Linux2/2 SUCCESS, Windows pending.
+
+## dev284 formal dialogue attribution
+[PR290](https://github.com/Griggelor/VibeWeights/pull/290), exact head9883e905a08106154840928973ae9a883678fb88. Existing dialogue formal reference expert uses same working-view trace. Independent Warshall and ordered path verifier remain mandatory; entire witness must be present in one actual invocation, not merely union of earlier reads. Application records retrieved, opportunity and used separately (used only checked formal path or exact recalled conclusion). No retroactive history, epoch/source dependencies, conditional validity and explicit user adoption unchanged. No causal/empirical truth inference. Tests irrelevant premise, failed derivation, cold recall, split witness rejection and atomic rollback. CPU48077579494 Linux2/2 SUCCESS, Windows pending.
+
+## dev285 dependency-valid runtime discovery
+[PR291](https://github.com/Griggelor/VibeWeights/pull/291), exact head6166ef6182ee080db3336255944b2f49b0a8d1a3. Existing ledger search/related default historical/current-head behavior unchanged; optional live=True checks current_verified transitive source dependencies before limit, preserving ranking and exact cosine scan. Live related requires live source. Skip ordinary current-verified status/head failure only, propagate other errors including source dependency bound. Explicit candidate scan budget, no silent truncation on exhaustion. WorkingContext SEARCH/RELATED use live mode, READ still independently rechecks. Historical records untouched; no snapshot guarantee for unguarded paths across external writes. Tests invalid candidate displacing valid, embedding rank, stale links, historical behavior and bounds. CPU48078009851 running at snapshot. No extra neural inference.
+
+## Next
+1. Retrieve dev282/283/284/285 exact-head CI and fix demonstrated failures before new changes. Preserve historical receipts and scope/atomicity. dev230 sequential integration after exact-head/current main CI, exact blob check.
+2. Consider current-view revalidation at actual forward boundary on ordinary unguarded execution and stronger guarded result persistence. Existing guarded transaction protects against competing writes. Do not equate view exposure with actual use or causal benefit. Remaining formal/low-level host admission paths require distinct contracts; explicit user premises are conditional assumptions, not empirical truth.
+3. Full K1/K2, DL1–4, general assimilation and physical target GPU/UMA still open. dev279 negative scientific result unchanged; dev272 larger cancelled, dev258/263 unresolved; working dispatch/pinned environment required. No substitute measurements, no repeat small-head sweeps. Further neural work needs materially distinct independently qualified hypothesis.
+
+All earlier actual model inference on Actions; no new model inference in this round. No package release.
