@@ -1,0 +1,169 @@
+{
+  "dev210": {
+    "head": "f04ae52a9a56af1a7ca76d1a40002c4f1ca14a7a",
+    "run_id": 47685267124,
+    "job_id": 146200230262,
+    "artifact_id": 16002419996,
+    "artifact_sha256": "51da98394de8c85af63a76251b3cc16f3b02e09cce38dd8c88073e80ab1949db",
+    "summary": {
+      "contract": "persistent-fresh-plasticity-probe-v1",
+      "status": "COMPLETED",
+      "sources": 4,
+      "lineages": 2,
+      "arms": 16,
+      "excluded_structures": 8298,
+      "new_structures": 96,
+      "new_native_episodes": 1792,
+      "actual_head_updates": 128,
+      "cohort_sha256": "1ceefa9a1cba9eba1f7ae7d98415b2cb3699e604a3df743f32dc02307f913b6d",
+      "measurement_pass": true,
+      "retention_pass": true,
+      "superiority_claimed": false,
+      "new_skill_claimed": false
+    }
+  },
+  "dev211": {
+    "head": "6476dcd7ee8defba1b089c9bcaec0756142edbbe",
+    "run_id": 47685753839,
+    "job_id": 146196772441,
+    "artifact_id": 16002574125,
+    "artifact_sha256": "c39356bcc23a43f847738c20e06969a3b6bb30b2680f6988badfa974c6823d48",
+    "summary": {
+      "contract": "persistent-ingress-preflight-v1",
+      "status": "COMPLETED",
+      "source": "paired-redundant-archive-a",
+      "arm": "clone-trained",
+      "ingress_pass": true,
+      "gates": {
+        "actual_learned_checkpoint": true,
+        "exact_8394_excluded": true,
+        "novel_16": true,
+        "unknown_refused": true,
+        "duplicate_not_inflated": true,
+        "opaque_not_eligible": true,
+        "known_not_novel": true,
+        "neutral_new_slot": true,
+        "old_slots_exact": true,
+        "capacity_refused": true,
+        "wrong_checkpoint_refused": true,
+        "wrong_input_refused": true,
+        "actual_encoder_unchanged": true,
+        "exact_current_heads": true,
+        "zero_native": true,
+        "all_stores_unchanged": true,
+        "no_authority": true
+      },
+      "plan_sha256": "3d3bf04ce00ade2e053359e0b13c7b07db0705cb6eb4bf161d5e86003dbb704d",
+      "fixture_sha256": "672355e96be21df8d9fdc56a5d77c45729672601108553ae2d514892f36975a6",
+      "excluded_sha256": "dca669442a0e1a6cf46d84ab41d37e15ba7206edc2c95a7bdcafa62e97d5b599",
+      "excluded_structures": 8394,
+      "new_structures": 16,
+      "native_episodes": 0,
+      "native_allocations": 0,
+      "learning_authorized": false
+    }
+  },
+  "extraction": "actual decoded aggregate job logs; complete per-arm records and plans in pinned artifacts",
+  "dev212": {
+    "head": "4d7f5b79d0fb061906e97e929ba713c9ba0d7d71",
+    "run_id": 47695655644,
+    "job_id": 146227899189,
+    "artifact_id": 16007181665,
+    "artifact_sha256": "943896b5eb99ce0f37ed7d298734f03455b82478cd518d96ab7f7c786e581017",
+    "report": {
+      "contract": "persistent-perception-revision-probe-v1",
+      "status": "COMPLETED",
+      "source": "paired-redundant-archive-a",
+      "arm": "clone-trained",
+      "revision_pass": true,
+      "gates": {
+        "actual_dev210_source": true,
+        "current_heads_exact": true,
+        "explicit_pin_refusal": true,
+        "conflict_refusal": true,
+        "cold_readback": true,
+        "old_impulses_exact": true,
+        "new_neutral_impulse": true,
+        "opaque_refused": true,
+        "old_encoder_refuses_new": true,
+        "legacy_runtime_refused": true,
+        "second_revision_refused": true,
+        "stale_pin_refused": true,
+        "all_1116_prior_episodes": true,
+        "source_stores_unchanged": true,
+        "no_native_authority": true,
+        "no_native_allocations": true
+      },
+      "revision_sha256": "44f1fd103227c0c473afc28e7bd3066df2baf137f354aed387bdf7976fbbfa1c",
+      "revision": {
+        "contract": "serial-persistent-perception-revision-v1",
+        "session": "paired-redundant",
+        "revision": 1,
+        "population_sha256": "ff81e8864e6ad8f208ad0ce9ef477e76c462c7163997bfb67c703eb214fcd62a",
+        "learning_sha256": "dc4099da19a405523910a636a7514dafa28f87f6f161f5165c211d2cec411a94",
+        "prior_checkpoint_sha256": "a9b7bc317573678116a32ff18b26bedd82b05294051442214b57ccc7edd87c33",
+        "prior_boundary": {
+          "prior_boundary": {
+            "episode_suffix_sha256": "88d43a000d25b2fab89baea3d59976a52def3f977af14960c8efcf313b23e148",
+            "event_sha256": "bc206a02109b25e605a23c45f2e5ebb2625bf4ca6e03021eb2c805f4b732c7fa",
+            "head_bases_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+            "historical_episodes": 890,
+            "new_episodes": 114,
+            "new_workspaces": 474,
+            "original_guard": {
+              "bytes": 18623082,
+              "rows": 7981,
+              "sha256": "2d6001aa9ba72b297cbbb68ec68750e6a0305b28c166d385d1be2f0ec49eb988"
+            },
+            "population_sha256": "ff81e8864e6ad8f208ad0ce9ef477e76c462c7163997bfb67c703eb214fcd62a",
+            "workspace_suffix_sha256": "eed0fe6ebaa55732286576552e701b110821ba6c65a2be7cfbc56676c6650b2b"
+          },
+          "base_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+          "current_heads_sha256": "4df7bc8d2d9f09b434321ff4cf7abc24a340ec5336568ade188fc145cfd4cea5",
+          "new_episodes": 112,
+          "learning_episodes": 56,
+          "head_updates": 16,
+          "episode_suffix_sha256": "9f5ab3ed7c28fd7b0941b31cf0859ea4375c36567c30cdc492eb44f48e18d374",
+          "workspace_suffix_sha256": "e339899759be6f386b0208206f73d2611ebe8756282cfcd5c33e894aa6fd475f",
+          "head_suffix_sha256": "2f61f2716070b01e1e5bfb33bfaeab9f283573b8cf7d261db6b25fec795b8ae9"
+        },
+        "source_guard": {
+          "sha256": "7691e932fbefa24c242413ef21f044f814466ed9a2cbbe1f5a5ff4905433231c",
+          "rows": 9286,
+          "bytes": 22004048
+        },
+        "inputs_sha256": "065ae2900abfc9477adfa5e2f3da7d5a2fd64a2cae0cfa77f4421ae2cde3f568",
+        "ingress_sha256": "ca8b7c0714757471e5e02b9aca08880e9ee83aec7ab1557d43ce966df9210d43",
+        "seed": 211102,
+        "authority_sha256": "a76a3dae3fb537f3f3b2ace0818f37f9f16e9ad0b56c61529487d5e75facaa76",
+        "old_registry": {
+          "21": 28,
+          "22": 10,
+          "23": 11,
+          "77": 1,
+          "98": 29,
+          "99": 30
+        },
+        "registry": {
+          "21": 28,
+          "22": 10,
+          "23": 11,
+          "24": 16,
+          "77": 1,
+          "98": 29,
+          "99": 30
+        },
+        "impulse_sha256": "2d62be17636f2bfcee7409f6edbd7f876b8bef11e97c8cedff183b62d98018ac",
+        "current_heads_sha256": "4df7bc8d2d9f09b434321ff4cf7abc24a340ec5336568ade188fc145cfd4cea5",
+        "new_symbol": 24,
+        "new_slot": 16,
+        "native_execution_authorized": false,
+        "learning_authorized": false,
+        "admission_authorized": false
+      },
+      "native_episodes": 0,
+      "native_allocations": 0,
+      "learning_authorized": false
+    }
+  }
+}
