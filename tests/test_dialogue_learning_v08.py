@@ -1,0 +1,92 @@
+import sqlite3
+import pytest
+from vibeweights.abi import ContractError
+from vibeweights.knowledge import KnowledgeLedger, Access
+from vibeweights.dialogue_learning import DialogueLearning, verbalize_recall
+from vibeweights.bootstrap import BootstrapExpert, BootstrapSpec
+
+
+def make(k, session='plan'):
+    return DialogueLearning(k, Access('alice'), scope='private:alice', session=session)
+
+
+def premise(d, slot, a, b, *, expected=None):
+    t=d.turn('t-'+slot+'-'+str(a)+'-'+str(b),'user',f'Voraussetzung: {a} vor {b}.')
+    return d.annotate(slot,a,b,turns=(t.id,),category='assumption',expected=expected)
+
+
+def test_derive_cold_recall_and_correct(tmp_path,monkeypatch):
+    path=tmp_path/'knowledge.sqlite'
+    with KnowledgeLedger(path) as k:
+        d=make(k); x=premise(d,'one',1,2); y=premise(d,'two',2,3)
+        r=d.derive('derive-1',1,3)['record']; assert r is not None
+        assert {x.id,y.id} <= set(d.object(r)[0].parents)
+        assert d.derive('unsupported',3,1)['record'] is None
+    with KnowledgeLedger(path) as k:
+        d=make(k)
+        with monkeypatch.context() as m:
+            m.setattr(DialogueLearning,'_verify',staticmethod(lambda *_:pytest.fail('recall recomputed proof')))
+            ans=d.recall(1,3); assert ans['record']==r and ans['status']=='VERIFIED_CONDITIONAL'
+            assert '1 vor 3' in verbalize_recall(ans)
+        premise(d,'two',3,2,expected=y.id)
+        assert d.recall(1,3)['status']=='UNKNOWN'
+        with pytest.raises(ContractError):k.current_verified(r,d.access)
+        assert k.read(r,d.access).values==(1,3)
+        assert d.derive('derive-2',1,3)['record'] is None
+        premise(d,'three',3,1)
+        new=d.derive('derive-3',3,2)['record']; assert new is not None
+        assert d.recall(3,2)['record']==new
+
+
+def test_new_contradiction_invalidates_old_even_for_generic_read():
+    with KnowledgeLedger(':memory:') as k:
+        d=make(k); premise(d,'one',1,2); premise(d,'two',2,3)
+        r=d.derive('r',1,3)['record']; premise(d,'cycle',3,1)
+        with pytest.raises(ContractError): k.current_verified(r,d.access)
+        assert d.recall(1,3)['status']=='UNKNOWN'
+        assert d.derive('conflict',1,3)['record'] is None
+
+
+def test_hypothesis_preference_scope_and_revision():
+    with KnowledgeLedger(':memory:') as k:
+        d=make(k); t=d.turn('t','assistant','I guess 1 before 3')
+        h=d.annotate('guess',1,3,turns=(t.id,)); assert h.status=='HYPOTHESIS'
+        p=d.annotate('want',1,3,turns=(t.id,),category='preference');assert p.status=='OBSERVED'
+        with pytest.raises(ContractError):d.annotate('truth',1,3,turns=(t.id,),category='assumption')
+        assert d.derive('no-proof',1,3)['record'] is None
+        assert make(k,'other').recall(1,3)['status']=='UNKNOWN'
+        with pytest.raises(ContractError): DialogueLearning(k,Access('bob'),scope='private:alice',session='plan')
+        with pytest.raises(ContractError): DialogueLearning(k,Access('alice'),scope='global',session='plan')
+        with pytest.raises(ContractError):d.turn('t','assistant','edit without expected revision')
+        n=d.turn('t','assistant','corrected',expected=t.id);assert n.previous==t.id
+        with pytest.raises(ContractError):d.annotate('old-source',2,3,turns=(t.id,))
+
+
+def test_atomic_metadata_rollback_and_tamper():
+    with KnowledgeLedger(':memory:') as k:
+        d=make(k); premise(d,'one',1,2); premise(d,'two',2,3)
+        before=k.db.execute('SELECT COUNT(*) FROM knowledge_v1').fetchone()
+        k.db.set_authorizer(lambda action,t,*args:sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_INSERT and t=='dialogue_runs_v1' else sqlite3.SQLITE_OK)
+        try:
+            with pytest.raises(sqlite3.Error):d.derive('failed',1,3)
+        finally:k.db.set_authorizer(None)
+        assert k.db.execute('SELECT COUNT(*) FROM knowledge_v1').fetchone()==before
+        assert d.recall(1,3)['status']=='UNKNOWN'
+        r=d.derive('ok',1,3)['record']
+        with pytest.raises(ContractError):d.derive('ok',1,3)
+        with k.db:k.db.execute('UPDATE dialogue_objects_v1 SET sha=? WHERE id=?',('0'*64,r))
+        assert d.recall(1,3)['status']=='UNKNOWN'
+
+
+def test_local_teacher_only_hypothesis(monkeypatch):
+    with KnowledgeLedger(':memory:') as k:
+        d=make(k); t=d.turn('t','user','Ich denke 1 kommt vor 3')
+        teacher=BootstrapExpert(BootstrapSpec('teacher','test-fixture')); calls=[]
+        def fixture(self,text):
+            calls.append(text); return {'expert':'teacher','model':'test-fixture','origin':'PRETRAINED','transport':'LOCAL_TEXT','verified':False,'proposal':'{"a":1,"b":3}'}
+        monkeypatch.setattr(BootstrapExpert,'propose',fixture)
+        with pytest.raises(ContractError):d.bootstrap_hypothesis('guess',teacher,turns=(t.id,))
+        assert not calls
+        h=d.bootstrap_hypothesis('guess',teacher,turns=(t.id,),allow_local_text=True)
+        assert h.status=='HYPOTHESIS' and d.object(h.id)[1]['teacher']['model']=='test-fixture'
+        assert len(calls)==1 and d.derive('r',1,3)['record'] is None
