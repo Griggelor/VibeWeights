@@ -127,6 +127,14 @@ class KnowledgeLearning:
             head=self.knowledge.db.execute('SELECT id FROM knowledge_heads_v1 WHERE scope=? AND key=?',(rec.scope,rec.key)).fetchone()
             if rec.scope!='global' or rec.status!='VERIFIED' or head!=(rid,):
                 raise ContractError('current verified global knowledge required')
+            # Existing verified knowledge remains readable during an observed
+            # dispute, but no new neural learning may consume the held revision
+            # until an independently reviewed replacement is recorded.
+            if self.knowledge.db.execute("""SELECT 1 FROM conflict_cases_v08
+                WHERE closed=0 AND resolution IS NULL
+                AND json_extract(receipt,'$.contract')='conflict-hold-v2'
+                AND json_extract(receipt,'$.prior_id')=? LIMIT 1""",(rid,)).fetchone():
+                raise ContractError('operational conflict hold on learning source')
             records[rid]=rec
             pending.extend(rec.parents)
         for rid in roots:
