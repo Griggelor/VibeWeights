@@ -1,0 +1,328 @@
+{
+  "contract": "v08-sequential-integration-receipt-dev248-254-v1",
+  "date": "2026-12-09",
+  "base": "d3dc6091a6b0373d1720cd2f843bc2b79ef10a45",
+  "scope": "Seven sequential merges following exact candidate CI success, prerequisite and postmerge tree identity. Twelve prospective candidates reconstructed from exact historical file deltas on tested predecessors; conflict checks and full tree readback before fast-forward refs. No scientific promotion. Documentation kept on dedicated handoff branch to avoid invalidating CI-pinned prerequisite trees.",
+  "stages": [
+    {
+      "dev": 248,
+      "pr": 254,
+      "head": "17beafb16dd75d977b3d9efdff8cda70e8f524d6",
+      "merge": "2ff7de6505312f04ebdb3c77b805f13961941aed",
+      "tree": "c6b5d5fe86c20317a443e5372c67d30b014366e2",
+      "runs": [
+        48341614691,
+        48341614970
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 249,
+      "pr": 255,
+      "head": "2a18a49c1d26defd9080b8931e5769729f770ade",
+      "merge": "026d9bf591796b1c1050cfdcbe7dfe9f960bef06",
+      "tree": "9f7f4a684754eaab9abdd57b1b1f6fa1deb592bf",
+      "runs": [
+        48341659970,
+        48341659946
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 250,
+      "pr": 256,
+      "head": "53fd4a6db49a5f14393b3bc6b954215ef739a3cc",
+      "merge": "fd10611f006359008b1c1457b73ff5d7d032db78",
+      "tree": "8bf45f7b40875e0796356b81c036b8aa550db6cd",
+      "runs": [
+        48341726851,
+        48341726973,
+        48341727045
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 251,
+      "pr": 257,
+      "head": "cbb1b492845c647622e684f2d125815c076ee86d",
+      "merge": "95659b9aee9b202e073f98ba24b1b61d03c2d38d",
+      "tree": "034047980cd18df6e932073906b2082765cd08ab",
+      "runs": [
+        48341758931,
+        48341758836
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 252,
+      "pr": 258,
+      "head": "3efcacc41de6a11689215d2bd1e7aae5c82954ae",
+      "merge": "3c815839acdc21ecffa214b87e88891fafd2dc70",
+      "tree": "cf09a068124db02ba40cbfd63567b76fc3803086",
+      "runs": [
+        48341839316
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 253,
+      "pr": 259,
+      "head": "a137fb7e75815ce7aab568288d4855ac85291370",
+      "merge": "9103df1fbf22a9e903e51b030e00928ed43ae4f1",
+      "tree": "44185fdf38e095cad859ae3762b2e2af3ecb6084",
+      "runs": [
+        48341866445,
+        48341866523
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 254,
+      "pr": 260,
+      "head": "de52dd481977a75c271a2d3280eb1cfdcb69bbb0",
+      "merge": "bdfed0b35cd12575d77eaa3a9c437c95e7b080fe",
+      "tree": "74e55f50a0561780b85105af2749df75a981d4a7",
+      "runs": [
+        48341937661,
+        48341937149
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    }
+  ],
+  "final_main": "bdfed0b35cd12575d77eaa3a9c437c95e7b080fe",
+  "final_main_cpu": {
+    "id": 48346112734,
+    "status": "queued",
+    "conclusion": null
+  },
+  "prospective": [
+    {
+      "dev": 255,
+      "pr": 261,
+      "original": "897e56ce5d49b455dd11ec25b62478e9a775c0b2",
+      "head": "905b86094e86f1c033b1cb50075f33fea013300e",
+      "tree": "cb4d75dab6bba46aabec1e27f9e38c5837640e6e",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 48345642110,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 48345642496,
+          "name": "Real operation representation diagnostic",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 256,
+      "pr": 262,
+      "original": "0bf2e803ca1fbc9744edcc3c9a4178c986c89b4d",
+      "head": "9ac3332aa0759f3559301420784c78c00c47cd30",
+      "tree": "e40dd017d4a3098aa670bc0975ecc13163834361",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 48345711635,
+          "name": "Real Granite sparse fragment export",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48345711658,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 257,
+      "pr": 263,
+      "original": "8c81a3cf4c10995dd6aeacddc51ada79024f5422",
+      "head": "5898994de944d8cdef9a90112764282e61d394fc",
+      "tree": "9646843a59ec4a7562f6e777aa0a13da611b8442",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 48345732860,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 48345732695,
+          "name": "Real cold operation expert qualification",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 258,
+      "pr": 264,
+      "original": "c1e158d083e2b46c71b8f005b792b7c3acd0616d",
+      "head": "b9893cb64a56ca00540e0f35db46e610fd5b46fc",
+      "tree": "c84323e74c2c8353d00c7c9a4fc34b6c0a5e9907",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 48345761992,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 259,
+      "pr": 265,
+      "original": "838cd674694ba8cf70a18213f31e90d07d4ef826",
+      "head": "40494b26140c51b38a3af0d35681b94536afee7d",
+      "tree": "d3327a86c69649146fac5df9d98860419f42b5bf",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 48345822255,
+          "name": "Real native fragment coalition",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 48345822177,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 260,
+      "pr": 266,
+      "original": "a27ff86ec8c176d30060476386cd7a13dcf66130",
+      "head": "2b42d2c171af9010981b1f0f7551b1a3fd4aabc3",
+      "tree": "61bd8a87fed83fba7be9327280ee1b31d6ff6863",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 48345853018,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 261,
+      "pr": 267,
+      "original": "94748cec61de15b9eb6c26777c09d6946fc2f596",
+      "head": "1cf770655dc8bab296c424d65f039270d95ff6cc",
+      "tree": "ad839e1948395e0c7c911b9196f13759618a0723",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 48345881774,
+          "name": "VibeWeights CPU CI",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 48345881243,
+          "name": "Real learned local cooperation",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "dev": 262,
+      "pr": 268,
+      "original": "940b16248b5410add4021125ca3cf1eabe7a846b",
+      "head": "ada62419ead0b327ef482d12a7f5c505999b3259",
+      "tree": "7d0b6d68f3ee82c6f289cb4734e86368bf1abdce",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 48346219023,
+          "name": "VibeWeights CPU CI",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 263,
+      "pr": 269,
+      "original": "a60eac53eacd3ab410dc6815a9f9e07db492b4a3",
+      "head": "f0754ec81c355413b1a9f287d078ebb5d95c4e47",
+      "tree": "354ed2bfec4dd2388a80f4dd1b45357306fd4f56",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": []
+    },
+    {
+      "dev": 264,
+      "pr": 270,
+      "original": "97e514779b279204715b24eb962b9668e0a9d993",
+      "head": "3d4de01289adc29537202a82e436880c98f68049",
+      "tree": "c82bde2a6425983a4310b72d606b451700828575",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": []
+    },
+    {
+      "dev": 265,
+      "pr": 271,
+      "original": "397467d4713a0971d12314b2326c15cb66ce250b",
+      "head": "a306ec31d6ab6b55a7ffcc6a1fba38407bd9a4f1",
+      "tree": "9c9d387a4af1e9b224b5f43d46c203c6633d7cb5",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 48346887145,
+          "name": "Real heterogeneous social experience",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "dev": 266,
+      "pr": 272,
+      "original": "8a4b7435ed92798d8c95cc43d3cb0867513d42e8",
+      "head": "570476b6433904627f22297524109d5c2cb2e380",
+      "tree": "32a914b792e46de24846e09231f47ba4c8df115b",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false,
+      "runs": [
+        {
+          "id": 48346911371,
+          "name": "VibeWeights CPU CI",
+          "status": "queued",
+          "conclusion": null
+        }
+      ]
+    }
+  ],
+  "active_aba_admission": false
+}
