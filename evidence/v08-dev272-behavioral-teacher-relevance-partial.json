@@ -1,0 +1,126 @@
+{
+  "contract": "dev272-behavioral-teacher-relevance-partial-audit-v1",
+  "head": "1d4110f2118d5d774c5b6606ebfbefc5c4591ace",
+  "run": 48040532687,
+  "cohort": "4780ad9c7d9dc5541162ca30d537eca855f54c0f799fdd09705ea99817828d34",
+  "mode_order": [
+    "other",
+    "lexical",
+    "operation",
+    "combined"
+  ],
+  "models": {
+    "smol": {
+      "artifact": 16159430761,
+      "zip_sha256": "8df290f75d8a9875962282940b72daa419543abd886062b4bcaf0135c43383d4",
+      "report_sha256": "9598925a0961c187ed5d7f7c8667cd6d586b17e68db07283030656891d9d5ff9",
+      "state_sha256": "82589c573e17fe8be2e691b0c79c82d5fd94e9a414ebfce599e51430eed0bf5d",
+      "held": {
+        "consensus": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "order0": [
+          0,
+          0,
+          0,
+          16
+        ],
+        "order1": [
+          16,
+          0,
+          0,
+          0
+        ],
+        "abstentions": 128,
+        "false_activations": 0
+      },
+      "stress": {
+        "consensus": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "order0": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "order1": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "abstentions": 32,
+        "false_activations": 0
+      },
+      "native_calls": 320,
+      "unconstrained_choice_count": 320,
+      "gate": false
+    },
+    "qwen_small": {
+      "artifact": 16158816711,
+      "zip_sha256": "8e095e3206188e2fae181d70da359688d0712fcbfef2030f446d52006956e43b",
+      "report_sha256": "ffa70c923b9d552f7bc9e017e43bf62dc29d24f4e0de1226ca136703b2e931d1",
+      "state_sha256": "6de5d091d626a9fd0734f2483e17f3e264800b9f8aa06133428ecc77416a32e8",
+      "held": {
+        "consensus": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "order0": [
+          0,
+          1,
+          0,
+          16
+        ],
+        "order1": [
+          16,
+          0,
+          0,
+          0
+        ],
+        "abstentions": 126,
+        "false_activations": 0
+      },
+      "stress": {
+        "consensus": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "order0": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "order1": [
+          4,
+          0,
+          0,
+          0
+        ],
+        "abstentions": 32,
+        "false_activations": 0
+      },
+      "native_calls": 320,
+      "unconstrained_choice_count": 320,
+      "gate": false
+    }
+  },
+  "qwen_larger": "pending",
+  "completed_models": 2,
+  "actual_calls": 640,
+  "full_assimilation_pass": false,
+  "promotion": false,
+  "audit": "Downloaded two available ZIPs, checked published SHA and CRC, recomputed all selected labels, mapped relevance, consensus and 48 aggregate counts from raw scores. Neither model qualified; almost complete answer-order dependence, abstentions are not negative classifications. No actual generation claimed. Larger model still running; do not conclude full experiment completed."
+}
