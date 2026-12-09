@@ -1,5 +1,7 @@
 # VibeWeights
 
+**Current ABA research pointer (09.12.2026):** dev233 integrated; dev330 final exact cold, 1152 local steps, all four readouts rank 48/48 held intent pairs correctly but fail absolute qualification. dev331 native semantic scope and counterfactual utility diagnostic started. 39 original ABA ZIPs durably archived through dev329. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV331.md). No semantic recall, autonomous growth, foreign assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (09.12.2026):** dev233 integrated; dev329 final exact cold, all1008 local steps but no qualifying readout (whole-family intent failures); dev330 matched contrastive native layer representation experiment started. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV330.md). No semantic recall, autonomous growth, foreign assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (09.12.2026):** dev233 integrated; dev328 final exact cold, validation120/120, held91/120 and joint gate FAIL (25 relevant gate-off,4 near-name false accepts). dev329 family-generalizing local intent candidate started. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV329.md). No semantic recall, autonomous growth, foreign assimilation or admission. Earlier pointers below historical.

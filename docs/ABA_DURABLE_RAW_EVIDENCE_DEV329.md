@@ -5,3 +5,7 @@ Two independently pinned groups: 32 exact original ZIPs from the existing local 
 
 Pinned data: [manifest](../evidence/v08-aba-durable-archive-dev329-pins.json).
 Workflow: [ABA original archive](../.github/workflows/aba-raw-evidence-archive.yml).
+
+## Actual durable archive receipt
+
+Verified workflow [48316903052](https://github.com/Griggelor/VibeWeights/actions/runs/48316903052) all four jobs SUCCESS. Draft release IDs 475265375 (32 originals + manifest) and 475265311 (7 originals + manifest); 103938991 original ZIP bytes, all asset digests match pins. CI re-downloaded and verified every stored asset. No publication. [Receipt](../evidence/v08-aba-durable-archive-dev329-receipt.json). dev330 and later not covered.
