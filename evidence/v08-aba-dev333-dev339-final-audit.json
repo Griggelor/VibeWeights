@@ -1,0 +1,102 @@
+{
+  "contract": "v08-aba-dev333-dev339-final-audit-v1",
+  "date": "2026-12-09",
+  "scope": "Independent saved-record arithmetic and artifact audit, not a local native inference or independent original model-state rehash.",
+  "pin_manifest": "v08-aba-durable-archive-dev333-dev339-final-pins.json",
+  "all_six_original_crc_and_outer_member_hashes_verified": true,
+  "all_pre_cold_members_byte_exact": true,
+  "dev333": {
+    "run": 48348864270,
+    "head": "1986c5585a593e4efe52fd82f38374245bc9cd9a",
+    "cohort": "a955665943365c02bcf2221a955a66a6cff45db2cc9794483dd8c4445ac9f2e0",
+    "generations_recomputed": 420,
+    "likelihoods_recomputed": 1400,
+    "rankings_and_family_summaries_match": true,
+    "models": {
+      "phi": {
+        "validation": {
+          "matched": 12,
+          "wrong_reject": 6,
+          "base_unknown": 12,
+          "text": 4,
+          "denominator": 12,
+          "text_denominator": 6,
+          "score_matched": 12,
+          "score_wrong_reject": 6,
+          "score_base_unknown": 12
+        },
+        "held": {
+          "matched": 16,
+          "wrong_reject": 9,
+          "base_unknown": 15,
+          "text": 8,
+          "denominator": 16,
+          "text_denominator": 8,
+          "score_matched": 16,
+          "score_wrong_reject": 9,
+          "score_base_unknown": 16
+        },
+        "cold_exact": true,
+        "free_gate": false,
+        "score_gate": false
+      },
+      "granite": {
+        "validation": {
+          "matched": 0,
+          "wrong_reject": 6,
+          "base_unknown": 9,
+          "text": 0,
+          "denominator": 12,
+          "text_denominator": 6,
+          "score_matched": 1,
+          "score_wrong_reject": 12,
+          "score_base_unknown": 12
+        },
+        "held": {
+          "matched": 2,
+          "wrong_reject": 14,
+          "base_unknown": 16,
+          "text": 2,
+          "denominator": 16,
+          "text_denominator": 8,
+          "score_matched": 2,
+          "score_wrong_reject": 14,
+          "score_base_unknown": 16
+        },
+        "cold_exact": true,
+        "free_gate": false,
+        "score_gate": false
+      }
+    },
+    "training_steps": 0
+  },
+  "dev339": {
+    "run": 48360429873,
+    "head": "f23e25b76a5ff51eb71cbbd7f191f1f8421f6fc6",
+    "cases": 4,
+    "direct_local_ce_equal": 4,
+    "gradient_norms": [
+      1.841378667472135,
+      2.19601283289552,
+      1.5328099039215233,
+      2.5583341439614076
+    ],
+    "losses": [
+      7.267168045043945,
+      9.93388843536377,
+      8.836773872375488,
+      15.553719520568848
+    ],
+    "source_state_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+    "recorded_source_identity_with_dev333_phi": true,
+    "local_state_sha256": "0060b9c83921cfba84758ee64f50f67fe1e6ce89a017725afa0a42c6669c2c44",
+    "local_state_recomputed": true,
+    "zero_residual": true,
+    "no_grad_leak": true,
+    "training_steps": 0,
+    "cold_exact": true,
+    "technical_gate": true
+  },
+  "dev337_receipt": false,
+  "admission": false
+}
