@@ -3,7 +3,7 @@
   "date": "2026-12-09",
   "target": "6fb7daa301799abb3cbe45d4a937debb1d321a47",
   "draft": true,
-  "scope": "Six original final and pre-cold ZIPs from dev333 matched negative experiment and dev339 read-only gradient technical pass. All members pinned. Existing final_cold schema applies only to dev333; dev339 gradient cold and material state separately audited, archival verifier uses exact member hashes without asserting a transport/preheld schema.",
+  "scope": "Six original final and pre-cold ZIPs from dev333 matched negative experiment and dev339 read-only gradient technical pass. All members pinned. Existing final_cold schema applies only to dev333; dev339 gradient cold and material state separately audited, archival verifier uses exact member hashes without asserting a transport/preheld schema. Add original dev338 final and pre-cold negative results, exact CRC/outer/member hash verification.",
   "groups": {
     "recent": {
       "tag": "aba-raw-evidence-dev333-dev339-final",
@@ -69,7 +69,7 @@
           "run": 48348864270,
           "id": 16315515548,
           "bytes": 77065,
-          "sha256": "8d7b18d042a9e3992636937fff1fb2cc6297a52c4aa30a4539bc68f4d0714",
+          "sha256": "8d7b18d042a9e3992636937fff1fb2cc28c6297a52c4aa30a4539bc68f4d0714",
           "name": "dev333-artifact-16315515548.zip",
           "member_sha256": {
             "preheld.json": "ae4f8809a123f0d9e4ad92bbfd3b213b6dfd1706cefe0ca4cea4e2d1735322d2",
@@ -87,6 +87,32 @@
           "member_sha256": {
             "report.json": "3977a247bcd23b04bedfd8e9abe8a195272c25b4e20e3c7ba0dc4050e8dfa366",
             "zero.safetensors": "e22b90a5c36431ba5f4b020ee091e327162597145c63e3911b2ba8f41be52db7"
+          }
+        },
+        {
+          "dev": 338,
+          "run": 48359538672,
+          "id": 16331142534,
+          "bytes": 171291,
+          "sha256": "7f39217c5c66b714841be09bbee091ab6d1b3620ebae72b96900e4f4b18c09e1",
+          "name": "dev338-artifact-16331142534.zip",
+          "final_cold": true,
+          "member_sha256": {
+            "cold.json": "73833aa01abb467c07dbc36afcd8d1937b507287ff169ddc96cb1fd9ef2c855f",
+            "preheld.json": "2579726211538fbd2f83c015d07187422b6ded2d5c41f82dc0a8f8e98b876d7a",
+            "report.json": "00091a0b89123f684a96a820fe3bb6f4c35d5aff91c0cf7e8767d3e543f626ac"
+          }
+        },
+        {
+          "dev": 338,
+          "run": 48359538672,
+          "id": 16323743715,
+          "bytes": 120259,
+          "sha256": "35c00b0b515b46d563d1d243006ed661403121a941682de71c2683e0e4eb83bf",
+          "name": "dev338-artifact-16323743715.zip",
+          "member_sha256": {
+            "preheld.json": "2579726211538fbd2f83c015d07187422b6ded2d5c41f82dc0a8f8e98b876d7a",
+            "report.json": "00091a0b89123f684a96a820fe3bb6f4c35d5aff91c0cf7e8767d3e543f626ac"
           }
         }
       ]
