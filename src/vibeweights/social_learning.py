@@ -20,6 +20,7 @@ from . import social_deference
 from . import social_conflicts
 from . import social_head_replay
 from . import social_quadratic
+from . import social_peer_credit
 
 CONTRACT='social-episodes-v1'
 SELF_THRESHOLD=.35
@@ -361,10 +362,12 @@ class SocialPopulation:
             raise ContractError('social local probe policy')
         if type(empty_shots) is not int or not 0<=empty_shots<=32 or (empty_shots and shots):
             raise ContractError('social empty workspace shot budget')
-        if peer_credit_policy not in ('legacy-v1','counterfactual-shot-v1','verified-redundant-neutral-v1','verified-redundant-cost-v1'):
+        if peer_credit_policy not in ('legacy-v1','counterfactual-shot-v1','verified-redundant-neutral-v1','verified-redundant-cost-v1',social_peer_credit.POLICY):
             raise ContractError('social peer credit policy')
         if peer_credit_policy!='legacy-v1' and self.credit_policy!='isolated-activation-v2':
             raise ContractError('counterfactual peer credit requires isolated activation credit')
+        if peer_credit_policy==social_peer_credit.POLICY and (proposal_policy!=social_proposals.POLICY or local_probe or local_probe_pair):
+            raise ContractError('coordinated peer credit requires exact alternatives without local probes')
         if proposal_policy not in ('additive-v1',social_proposals.POLICY,social_deference.POLICY,social_conflicts.POLICY,social_composite.POLICY):
             raise ContractError('social proposal policy')
         if proposal_policy!= 'additive-v1' and self.credit_policy!='isolated-activation-v2':
@@ -648,13 +651,19 @@ class SocialPopulation:
                         pair_record.update(candidate=candidate,assessment=assessed,marginal=marginal_pair,
                             credited=bool(assessed['verified'] and all(v>0 for v in marginal_pair.values())))
                 probe_record['pair']=pair_record
+            coordinated_credit=None
+            if peer_credit_policy==social_peer_credit.POLICY and learn:
+                coordinated_credit=social_peer_credit.evaluate(evaluated,exploration_members,contributions,full,total,assess,
+                    seed=seed,session=session,episode=episode)
             changes=[]
             if learn:
                 for k,r in self_credit.items():
                     changes.append(self._update(session,episode,k,'',x,r,.15))
                 if probe_owner is not None:
                     changes.append(self._update(session,episode,probe_owner,'',x,probe_record['observation']['credit'],.15))
-                for owner in sorted(members):
+                for edge in (coordinated_credit or {}).get('edges',[]):
+                    changes.append(self._update(session,episode,edge['owner'],edge['peer'],x,edge['reward'],.2))
+                for owner in sorted(members) if coordinated_credit is None else ():
                     for peer in sorted(members-{owner}):
                         # Positive edge needs verified coalition and both
                         # members' actual positive marginal contributions.
@@ -716,6 +725,9 @@ class SocialPopulation:
                 if pair_record is not None and pair_record['assessment'] is not None:
                     receipt['oracle_calls']+=1
             if empty_shots:receipt['empty_shots']={'budget':empty_shots,'triggered':empty_trigger,'used':len(shot_ids)}
+            if coordinated_credit is not None:
+                receipt['coordinated_peer_credit']=coordinated_credit
+                receipt['oracle_calls']+=coordinated_credit['oracle_calls']
             if peer_credit_policy!='legacy-v1':receipt['peer_credit_policy']=peer_credit_policy
             if shot_recall:
                 receipt['shot_recall']={'enabled':True,'roots':shot_ids,

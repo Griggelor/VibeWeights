@@ -90,3 +90,29 @@ def test_local_teacher_only_hypothesis(monkeypatch):
         h=d.bootstrap_hypothesis('guess',teacher,turns=(t.id,),allow_local_text=True)
         assert h.status=='HYPOTHESIS' and d.object(h.id)[1]['teacher']['model']=='test-fixture'
         assert len(calls)==1 and d.derive('r',1,3)['record'] is None
+
+
+def test_actual_walk_witness_independent_check_and_rollback(monkeypatch):
+    from vibeweights.dialogue_learning import _MemoryExpert
+    with KnowledgeLedger(':memory:') as k:
+        d=make(k); x=premise(d,'one',1,2); y=premise(d,'two',2,3)
+        premise(d,'unused',4,5)
+        with pytest.raises(ContractError,match='discontinuity'):
+            d._verify_witness((1,3),[x,y],(y.id,x.id))
+        with pytest.raises(ContractError,match='source'):
+            d._verify_witness((1,3),[x,y],(x.id,9999))
+        before=k.db.execute('SELECT COUNT(*) FROM knowledge_v1').fetchone()
+        original=_MemoryExpert.forward_with_memory
+        def corrupt(self,*args,**kwargs):
+            result=original(self,*args,**kwargs)
+            if result and not self.recall:self.witness=(y.id,x.id)
+            return result
+        with monkeypatch.context() as m:
+            m.setattr(_MemoryExpert,'forward_with_memory',corrupt)
+            with pytest.raises(ContractError,match='discontinuity'):
+                d.derive('bad-witness',1,3)
+        assert k.db.execute('SELECT COUNT(*) FROM knowledge_v1').fetchone()==before
+        assert d.recall(1,3)['record'] is None
+        r=d.derive('good-witness',1,3)
+        assert r['witness']==[x.id,y.id] and d.object(r['record'])[1]['witness']==r['witness']
+        assert d.recall(1,3)['record']==r['record']

@@ -146,3 +146,50 @@ def test_calendar_cli_proposal_stage_promotion(tmp_path,monkeypatch,capsys):
     out=json.loads(capsys.readouterr().out)
     assert out['job']['state']=='ACTIVE' and out['answers_days']==[calendar.monthrange(2024,i+1)[1] for i in range(12)]
     assert len(calls)==2
+
+
+def test_guarded_batch_intake_atomic_and_revocable(tmp_path,monkeypatch):
+    c,p,k,a,l=fixture(tmp_path); i=LearningInitiative(l); ops=opportunities()
+    chooser=Model('{"action":"LEARN","target":"b"}')
+    teacher=Model('{"facts":[{"entity":0,"label":2},{"entity":3,"label":1}]}')
+    truth={0:2,3:1}.get
+    i.propose('batch',ops,chooser)
+    def counts():
+        return tuple(k.db.execute('SELECT COUNT(*) FROM '+table).fetchone()[0] for table in
+                     ('knowledge_v1','knowledge_proposal_v1','knowledge_review_v1',
+                      'knowledge_experience_v1','learning_intakes_v08'))
+    before=counts()
+    original=k.guarded._review_locked
+    calls=[]
+    def interrupt(*args,**kw):
+        calls.append(kw['proposal'])
+        if len(calls)==2: raise RuntimeError('second review interrupted')
+        return original(*args,**kw)
+    with monkeypatch.context() as mp:
+        mp.setattr(k.guarded,'_review_locked',interrupt)
+        with pytest.raises(RuntimeError,match='second review interrupted'):
+            i.stage('batch',ops,teacher,oracles={'oracle-b':truth})
+    assert len(calls)==2 and counts()==before and not k.db.in_transaction
+    assert not c.list()
+    assert i.stage('batch',ops,teacher,oracles={'oracle-b':truth})['state']=='STAGED'
+    assert counts()==tuple(x+y for x,y in zip(before,(6,2,2,2,1)))
+    spec=l.intakes()[0]['spec']; refs=spec['derivation']['guarded_reviews']
+    assert len(refs)==2 and [r['result'] for r in refs]==spec['roots']
+    for r in refs:
+        target=k.current_verified(r['result'],a)
+        proof=k.current_verified(r['evidence'],a)
+        assert k.read(r['claim'],a).status=='HYPOTHESIS'
+        assert target.parents==(proof.id,) and proof.values==(r['entity'],truth(r['entity']))
+        assert k.experience.projection(a,target.id)['event_counts']['confirmation']==1
+    close(c,p,k); c,p,k,a,l=fixture(tmp_path); i=LearningInitiative(l)
+    assert i.stage('batch',ops,teacher,oracles={'oracle-b':truth})['state']=='STAGED'
+    assert len(teacher.prompts)==2 and len(chooser.prompts)==1
+    assert counts()==tuple(x+y for x,y in zip(before,(6,2,2,2,1)))
+    proof=k.current_verified(refs[0]['evidence'],a)
+    k.store(a,scope=proof.scope,key=proof.key,topic=proof.topic,values=proof.values,
+            source='review',kind=proof.kind,status='INVALIDATED',expected=proof.id)
+    with pytest.raises(ContractError): k.current_verified(refs[0]['result'],a)
+    assert k.current_verified(refs[1]['result'],a).values==(1,)
+    with pytest.raises(ContractError):
+        l.promote('initiative:batch',truth,oracle_id='oracle-b')
+    close(c,p,k)

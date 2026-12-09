@@ -111,7 +111,7 @@ def test_actual_dialogue_memory_experience_atomic_and_cold(tmp_path):
             ledger=app.dialogue_mode.ledger; access=app.dialogue_mode.access
             for assumption in (first,second):
                 counts=ledger.experience.projection(access,assumption['record'])['event_counts']
-                assert counts['retrieved']==1 and counts['used']==0 and counts['causal']==0
+                assert counts['retrieved']==counts['used']==1 and counts['causal']==0
             assert ledger.experience.projection(access,proof['record'])['event_counts']['retrieved']==0
         with make(path) as app:
             ledger=app.dialogue_mode.ledger; access=app.dialogue_mode.access
@@ -132,3 +132,106 @@ def test_actual_dialogue_memory_experience_atomic_and_cold(tmp_path):
         with make(path) as app:
             counts=app.dialogue_mode.ledger.experience.projection(app.dialogue_mode.access,proof['record'])['event_counts']
             assert counts['retrieved']==counts['used']==1
+
+
+def test_literal_profile_existing_application_and_cold_recall(tmp_path):
+    from dataclasses import replace
+    from vibeweights.dialogue_grounding import PROFILE
+    path=tmp_path/'alias.sqlite'
+    responses={'Task 1 follows task 2.':'{"a":2,"b":1}',
+               'Task 1 comes before task 2.':'{"a":1,"b":2}',
+               'Is task 1 before task 2?':'{"a":1,"b":2}',
+               'Correction: task 1, not task 2, follows task 3.':'{"a":3,"b":1}',
+               'Invalid task 1 and task 2.':'{"a":3,"b":1}'}
+    with teacher_fixture(responses) as (teacher,calls):
+        teacher=BootstrapExpert(replace(teacher.spec,dialogue_profile=PROFILE))
+        with make(path,teacher,True) as app:
+            first=app.dialogue('Task 42 follows task 17.',slot='p1')
+            assert first['query']==[17,42] and first['status']=='HYPOTHESIS' and not first['verified']
+            adopt(app,'a1',first)
+            second=adopt(app,'a2',app.dialogue('Task 42 comes before task 59.',slot='p2'))
+            proof=app.dialogue('Is task 17 before task 59?',action='derive')
+            assert proof['conditional_verified'] and not proof['interpretation_verified']
+            count=app.journal.db.execute('SELECT COUNT(*) FROM turns').fetchone()
+            with pytest.raises(ContractError):
+                app.dialogue('Invalid task 17 and task 59.',slot='bad')
+            assert app.journal.db.execute('SELECT COUNT(*) FROM turns').fetchone()==count
+            corrected=app.dialogue('Correction: task 63, not task 59, follows task 42.',slot='p3')
+            assert corrected['query']==[42,63]
+            adopt(app,'a2',corrected,expected=second['record'])
+            new=app.dialogue('Is task 17 before task 63?',action='derive')
+            assert new['conditional_verified']
+        assert len(calls)==6
+    with make(path) as app:
+        assert app.dialogue('typed old recall',action='recall',query=[17,59])['record'] is None
+        assert app.dialogue('typed corrected recall',action='recall',query=[17,63])['record']==new['record']
+
+
+def test_direct_literal_guard_persisted_original_turn_binding(tmp_path):
+    from dataclasses import replace
+    from vibeweights.dialogue_grounding import DIRECT_PROFILE
+    path=tmp_path/'direct-guard.sqlite'
+    responses={'Task 42 follows task 17.':'{"a":17,"b":42}',
+               'Task 42 comes before task 59.':'{"a":42,"b":59}',
+               'Invalid task 17 and task 59.':'{"a":3,"b":17}'}
+    with teacher_fixture(responses) as (teacher,calls):
+        teacher=BootstrapExpert(replace(teacher.spec,dialogue_profile=DIRECT_PROFILE))
+        with make(path,teacher,True) as app:
+            h=app.dialogue('Task 42 follows task 17.',slot='p1')
+            assert h['adapter']['literal_guard']=={'profile':DIRECT_PROFILE,'ids':[42,17]}
+            d=DialogueLearning(app.dialogue_mode.ledger,app.dialogue_mode.access,scope='private:alice',session='default')
+            _,meta=d.object(h['record'])
+            assert meta['teacher']==h['adapter']
+            forged={**h['adapter'],'literal_guard':{'profile':DIRECT_PROFILE,'ids':[42,3]}}
+            with pytest.raises(ContractError,match='provenance mismatch'):
+                d.record_teacher_hypothesis('forged',(3,42),forged,turns=(h['user_turn'],))
+            adopt(app,'a1',h)
+            adopt(app,'a2',app.dialogue('Task 42 comes before task 59.',slot='p2'))
+            proof=app.dialogue('typed derivation',action='derive',query=[17,59])
+            before=app.journal.db.execute('SELECT COUNT(*) FROM turns').fetchone()
+            with pytest.raises(ContractError):
+                app.dialogue('Invalid task 17 and task 59.',slot='invalid')
+            assert app.journal.db.execute('SELECT COUNT(*) FROM turns').fetchone()==before
+        assert len(calls)==3
+    with make(path) as app:
+        assert app.dialogue('cold typed recall',action='recall',query=[17,59])['record']==proof['record']
+
+
+def test_derivation_credits_exact_witness_not_all_loaded_premises(tmp_path):
+    path=tmp_path/'witness.sqlite'
+    data={'one before two':'{"a":1,"b":2}','two before three':'{"a":2,"b":3}',
+          'four before five':'{"a":4,"b":5}'}
+    with teacher_fixture(data) as (teacher,calls):
+        with make(path,teacher,True) as app:
+            ids=[adopt(app,'a'+str(i),app.dialogue(t,slot='p'+str(i)))['record']
+                 for i,t in enumerate(data)]
+            result=app.dialogue('typed derivation',action='derive',query=[1,3])
+            assert result['conditional_verified']
+            assert result['witness_contract']=='ordered-read-path-v1'
+            assert result['witness']==ids[:2]
+            ledger=app.dialogue_mode.ledger; access=app.dialogue_mode.access
+            for i,rid in enumerate(ids):
+                counts=ledger.experience.projection(access,rid)['event_counts']
+                assert counts['retrieved']==1 and counts['used']==int(i<2)
+                assert counts['causal']==counts['verified_success']==0
+            assert set(ids)<=set(ledger.read(result['record'],access).parents)
+            before=ledger.db.execute('SELECT * FROM knowledge_experience_v1 ORDER BY event_id').fetchall()
+            missing=app.dialogue('unsupported',action='derive',query=[3,1])
+            assert not missing['conditional_verified'] and 'witness' not in missing
+            for i,rid in enumerate(ids):
+                counts=ledger.experience.projection(access,rid)['event_counts']
+                assert counts['retrieved']==2 and counts['used']==int(i<2)
+            before=ledger.db.execute('SELECT * FROM knowledge_experience_v1 ORDER BY event_id').fetchall()
+            ledger.db.set_authorizer(lambda action,t,*args:sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_INSERT and t=='turns' else sqlite3.SQLITE_OK)
+            try:
+                with pytest.raises(sqlite3.Error):
+                    app.dialogue('rollback',action='derive',query=[1,3],expected=result['record'])
+            finally:ledger.db.set_authorizer(None)
+            assert ledger.db.execute('SELECT * FROM knowledge_experience_v1 ORDER BY event_id').fetchall()==before
+            assert not ledger.db.in_transaction
+        assert len(calls)==3
+    with make(path) as app:
+        d=DialogueLearning(app.dialogue_mode.ledger,app.dialogue_mode.access,scope='private:alice',session='default')
+        assert d.object(result['record'])[1]['witness']==ids[:2]
+        assert app.dialogue('typed recall',action='recall',query=[1,3])['record']==result['record']
+        assert app.dialogue_mode.ledger.experience.projection(app.dialogue_mode.access,ids[2])['event_counts']['used']==0
