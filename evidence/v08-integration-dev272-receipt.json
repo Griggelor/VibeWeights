@@ -1,0 +1,156 @@
+{
+  "contract": "v08-sequential-integration-receipt-dev272-v1",
+  "date": "2026-12-09",
+  "previous_receipt": "v08-integration-dev271-receipt.json",
+  "stage": {
+    "dev": 272,
+    "pr": 278,
+    "head": "f7ae28b39d13d1c7eee6d5f225d09b638350ad77",
+    "base": "2e03393c28aefd4f336bd3e30ac8bc0730a37bba",
+    "merge": "93fbfea7621d016401da640429e207728e9a8b5f",
+    "tree": "6ed3e26a179c71c75241b9e60e6b5d9bd07b1f5b",
+    "prior_main_cpu": 48408001384,
+    "runs": [
+      48358225406,
+      48358225138
+    ],
+    "all_observed_candidate_runs_success": true,
+    "base_and_postmerge_tree_exact": true,
+    "scientific_gate": false,
+    "main_cpu": {
+      "id": 48417473717,
+      "status": "in_progress_at_snapshot",
+      "linux": "2/2 success",
+      "windows": "pending"
+    }
+  },
+  "final_main": "93fbfea7621d016401da640429e207728e9a8b5f",
+  "dev285_295_observed_success_runs": [
+    48409067217,
+    48409152468,
+    48409228087,
+    48409299273,
+    48409369457,
+    48409434577,
+    48409434613,
+    48409508181,
+    48409574690,
+    48409574732,
+    48409574678,
+    48409637328,
+    48409707065,
+    48409774338,
+    48409774357
+  ],
+  "pr351_runs_success": [
+    48408861593,
+    48408861343
+  ],
+  "prospective": [
+    {
+      "dev": 296,
+      "pr": 302,
+      "original": "29bcb4ae8ef76de88ad8d2a5fe95245ad8a1b53e",
+      "base": "eb2b87dfba9c8ddf29714c97177891a3517e44d5",
+      "head": "8168698d5562fd278255c0e7763f7da6f0a510b4",
+      "tree": "ee479af0ef3d5e97b360ab29025552fd63d3d6b9",
+      "runs": [
+        48417726116,
+        48417726095
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 297,
+      "pr": 303,
+      "original": "d686b0cd0ecf653f48dfa2de58c88f9c9312eca2",
+      "base": "8168698d5562fd278255c0e7763f7da6f0a510b4",
+      "head": "4b3e51a9dba6a6684ccf039669d2e1327801bf86",
+      "tree": "8b774fab3cdabed9f0226d79f3bb0fa6e0ddf002",
+      "runs": [
+        48417751187,
+        48417751189
+      ],
+      "delta": 3,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 298,
+      "pr": 304,
+      "original": "81927511d090f2d2248a8de8033cbaf95e0f0ab6",
+      "base": "4b3e51a9dba6a6684ccf039669d2e1327801bf86",
+      "head": "f7b5935d48229a13835d252789bc1a13df50a668",
+      "tree": "59c083c9eed4fbe05f1af731dabb6d1d87ebfcd4",
+      "runs": [
+        48417897494,
+        48417897412
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 299,
+      "pr": 305,
+      "original": "9779e95664fe37c033e75d75a1fe1b921090017e",
+      "base": "f7b5935d48229a13835d252789bc1a13df50a668",
+      "head": "7ac321b5ae88262e10d07d557cb8efcec58c7087",
+      "tree": "28e4f32b9a8e1d50328424e3b567abacc35ac44a",
+      "runs": [
+        48417908220,
+        48417908163
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 300,
+      "pr": 306,
+      "original": "bda7ea1ba6c9c1fc75a89e4f0ab07ed6dbf1c89d",
+      "base": "7ac321b5ae88262e10d07d557cb8efcec58c7087",
+      "head": "c1400f42d2a650e5dd1e1067303c0b5d246730be",
+      "tree": "5f3e0fdbaed404ffc9a7cf2ede93339e04664d13",
+      "runs": [
+        48417971963,
+        48417971971
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 301,
+      "pr": 307,
+      "original": "9e6ec38372ec9b995aefb7473fbc47babfe0430e",
+      "base": "c1400f42d2a650e5dd1e1067303c0b5d246730be",
+      "head": "fd0ed32dcd9d17d39affa13e61a7fe6793c6ff45",
+      "tree": "5aa62c50c8d5a43fa3a73c6d17be5af8ddf7e938",
+      "runs": [
+        48417987014
+      ],
+      "delta": 3,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    }
+  ],
+  "read_only_preflight": {
+    "from": 302,
+    "to": 310,
+    "conflicts": [],
+    "not_pushed": true
+  },
+  "aba": {
+    "dev": 340,
+    "run": 48399208589,
+    "status": "in_progress_at_snapshot",
+    "fixture": "success",
+    "native_assess": "in_progress",
+    "artifacts": [],
+    "dev337_blocked": true,
+    "admission": false
+  }
+}
