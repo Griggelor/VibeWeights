@@ -1,5 +1,7 @@
 # Current research status — dev279 measured, dev290 candidate, DL1 open, 08.12.2026
 
+**Current ABA research pointer (09.12.2026):** dev233 integrated; dev329 final exact cold, all1008 local steps but no qualifying readout (whole-family intent failures); dev330 matched contrastive native layer representation experiment started. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV330.md). No semantic recall, autonomous growth, foreign assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (09.12.2026):** dev233 integrated; dev328 final exact cold, validation120/120, held91/120 and joint gate FAIL (25 relevant gate-off,4 near-name false accepts). dev329 family-generalizing local intent candidate started. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV329.md). No semantic recall, autonomous growth, foreign assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (09.12.2026):** dev233 integrated; dev326 final exact cold but address FAIL and zero renderer training; dev327 final bounded single-entity address PASS (24/24 known, 42/48 near unknown rejection, 72/72 span, exact cold); dev328 frozen domain+span native composition candidate running. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV328.md). No semantic recall, autonomous growth, foreign assimilation or admission. Earlier pointers below historical.
