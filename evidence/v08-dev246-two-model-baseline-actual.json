@@ -1,0 +1,96 @@
+{
+  "contract": "dev246-actual-two-family-baseline-audit-v1",
+  "measured_head": "134036f784c6824c6193693c7cd7a19b38ca8543",
+  "run": 47933258030,
+  "workflow_jobs_success": 2,
+  "actual_llm_calls": 20,
+  "weight_updates": 0,
+  "structural_exact_cases": 4,
+  "structural_total_cases": 4,
+  "accepted_initial_premises": 0,
+  "initial_premises_attempted": 8,
+  "successful_dialogues": 0,
+  "dialogues_attempted": 4,
+  "accepted_negative_abstentions": 0,
+  "negative_attempts": 4,
+  "successful_corrections": 0,
+  "corrections_attempted": 4,
+  "all_four_sqlite_quick_checks": "ok",
+  "full_dl1_pass": false,
+  "assimilation_pass": false,
+  "model_reports": [
+    {
+      "model": "Qwen/Qwen3-0.6B",
+      "revision": "4aaff58b290d29a4bedaa6dc2a60f87b16e3da30",
+      "job": 147027026847,
+      "artifact": 16109354511,
+      "artifact_sha256": "8bd9ca10b0e4f1c422bdc09062ead7bb536668d5ae3e5150e726abc57535b223",
+      "report_sha256": "ca7afeb48a73617a0679e546bc27d1e9bd8dd8700dade89001783d015040a520",
+      "traces_sha256": "fad699dfaf9d3400d06395f43d15f4ce162af166433e6be9f814908c22ff0e06",
+      "weights_file_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+      "full_state_sha256": "b762f930e12810649ba57320f2f763b6f1fb00a31f7b7940ef323f1f86e4792e",
+      "parameters": 596049920,
+      "layer0_parameters": 15730944,
+      "layer0_owned_bytes": 62923776,
+      "layer0_hash": "ddf5110052234fd37a651015b285b775efd3d2c079c710ee0a77e64697cf76ed",
+      "exact_block_cases": 2,
+      "source_unchanged": true,
+      "actual_calls": 10,
+      "strict_accepted_calls": 0,
+      "errors": "10/10 single fenced JSON refused; English first two premises and recall pair correct in raw output, incorrect German/correction/negative responses. No adoption.",
+      "raw_outputs": [
+        "```json\n{\"a\": 11, \"b\": 17}\n```",
+        "```json\n{\"a\": 17, \"b\": 23}\n```",
+        "```json\n{\"a\": 11, \"b\": 23}\n```",
+        "```json\n{\"a\": 1, \"b\": 2}\n```",
+        "```json\n{\"a\": 1, \"b\": 2}\n```",
+        "```json\n{\"a\": 15, \"b\": 9}\n```",
+        "```json\n{\"a\": 1, \"b\": 2}\n```",
+        "```json\n{\"a\": 1, \"b\": 2}\n```",
+        "```json\n{\"a\": 1, \"b\": 2}\n```",
+        "```json\n{\"a\": 1, \"b\": 2}\n```"
+      ],
+      "db_sha256": [
+        "c33fe896aa81e66c7e0fecaa660470e329f133df0df0fa0515d836fbdd9acb02",
+        "8a1f97e7f38543855c28211dae817e5327f2189c4d79dda59dabae69788402d1"
+      ]
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+      "job": 147027027495,
+      "artifact": 16110661628,
+      "artifact_sha256": "6ba4bbd077d689f30a339f0f9a7441eca4160e898aa5c9d084b5962dc029c6aa",
+      "report_sha256": "026a407041edc9975a3a5ae1af0beeedfd4654ba65662ff5b13f21b91cc2eb83",
+      "traces_sha256": "960121e9498bbed9cc062918988a09af35e592d1760aea36346801ab2879055d",
+      "weights_file_sha256": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+      "full_state_sha256": "eca60b2a391ea1d7b36a6e0cf0b53e05fb6ace0f7a34aa698580442f3841ef20",
+      "parameters": 361821120,
+      "layer0_parameters": 9832320,
+      "layer0_owned_bytes": 39329280,
+      "layer0_hash": "216129a36a11cc44479805e25dab7500ee595e1888d875ce7cc32d3b4c9d3af2",
+      "exact_block_cases": 2,
+      "source_unchanged": true,
+      "actual_calls": 10,
+      "strict_accepted_calls": 0,
+      "errors": "9/10 shape refusal, 1/10 truncated JSON refusal; copied prompt/excerpts rather than extracting relation. No adoption.",
+      "db_sha256": [
+        "f75807412996d86ab35d38b541719139a8dd986589929c467ea0966268a0e5a3",
+        "33ac3e00ab9bab15c1a549929a443b2f4c5e3deb9e50466786069dc913da994d"
+      ]
+    }
+  ],
+  "database_per_case": {
+    "turns": 3,
+    "knowledge_v1": 6,
+    "knowledge_experience_v1": 0,
+    "dialogue_objects_v1": 6,
+    "dialogue_runs_v1": 0
+  },
+  "limitations": [
+    "Workflow success means completed measurement only, not behavioral acceptance.",
+    "Original prefix inputs provided to clone; not standalone native competence.",
+    "Both strict extraction paths failed before adoption. No correction/derivation/positive recall could be tested.",
+    "No independent process restart for positive stored conclusion; no chatlog+reasoner baseline."
+  ]
+}
