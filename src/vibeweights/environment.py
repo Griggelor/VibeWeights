@@ -64,7 +64,53 @@ class Environment:
     def __init__(self,experts,validators,ledger=None):
         self.experts=tuple(sorted(experts,key=lambda e:e.id)); self.validators=dict(validators); self.ledger=ledger
         if len({identifier(e.id) for e in self.experts})!=len(self.experts): raise ContractError('duplicate instance')
-    def run(self,inputs,goal,*,limits=Limits(),seed=0,knowledge=None,access=None,context_limits=None,remember_experts=(),_remember_writer=None,_run_id=None,_trace_memory_forward_views=False):
+    def run(self,inputs,goal,*,limits=Limits(),seed=0,knowledge=None,access=None,context_limits=None,remember_experts=(),_remember_writer=None,_run_id=None,_trace_memory_forward_views=False,guarded_read_only=False):
+        """Optional standalone read guard; the same Environment executes both paths.
+
+        The explicit host-only guard excludes competing ledger writers during
+        evaluation and release. It is not a lasting reservation after return
+        or a sandbox for arbitrary Python callbacks. No persistent run receipt,
+        REMEMBER, external event ledger or nested source transaction here.
+        """
+        if type(guarded_read_only) is not bool:
+            raise ContractError('guarded read-only policy')
+        options=dict(limits=limits,seed=seed,knowledge=knowledge,access=access,
+            context_limits=context_limits,remember_experts=remember_experts,
+            _remember_writer=_remember_writer,_run_id=_run_id,
+            _trace_memory_forward_views=_trace_memory_forward_views)
+        if not guarded_read_only:
+            return self._run(inputs,goal,**options)
+        from .knowledge import KnowledgeLedger
+        if not isinstance(knowledge,KnowledgeLedger) or self.ledger is not None or remember_experts or _remember_writer is not None or _run_id is not None:
+            raise ContractError('standalone guarded read-only contract')
+        db=knowledge.db
+        if db.in_transaction or db.execute('PRAGMA query_only').fetchone()!=(0,):
+            raise ContractError('idle writable ledger required for read guard')
+        # Reserve the source DB against competing writers before any callback.
+        # query_only is enabled only AFTER BEGIN IMMEDIATE (SQLite refuses
+        # BEGIN IMMEDIATE when query_only is already enabled).
+        db.execute('BEGIN IMMEDIATE')
+        before=db.total_changes
+        try:
+            db.execute('PRAGMA query_only=ON')
+            result=self._run(inputs,goal,**options)
+            if (not db.in_transaction or db.execute('PRAGMA query_only').fetchone()!=(1,)
+                    or db.total_changes!=before):
+                raise ContractError('guarded read-only transaction changed')
+            if result['faults']:
+                result['status']='INVALID'
+                result['value']=None
+            result['read_guard']='immediate-read-only-v1'
+            return result
+        finally:
+            # There are no authorized writes. Always release the reservation,
+            # even on input/validator failure, and restore connection policy.
+            try:
+                if db.in_transaction:db.rollback()
+            finally:
+                db.execute('PRAGMA query_only=OFF')
+
+    def _run(self,inputs,goal,*,limits,seed,knowledge,access,context_limits,remember_experts,_remember_writer,_run_id,_trace_memory_forward_views):
         from .context import WorkingContext, ContextLimits
         from .knowledge import Access
         context=WorkingContext(knowledge,access or {},context_limits or ContextLimits()) if knowledge is not None else None
