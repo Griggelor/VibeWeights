@@ -1,0 +1,193 @@
+{
+  "source": {
+    "head": "70fc37e7c7b91ebb9e426fb2b6881bb0ebbe57c5",
+    "run_id": 47659151583,
+    "job_id": 146114467319,
+    "artifact_id": 15991772674,
+    "artifact_sha256": "6773ad0c1bc4f74b3486b28d89f0885a88b2a368f98986444b38a002df9a0c1e",
+    "extraction": "actual decoded comparison job log summary, full per-arm reports in artifact"
+  },
+  "report": {
+    "contract": "persistent-fresh-retention-probe-v1",
+    "status": "COMPLETED",
+    "sources": 4,
+    "arms": 2,
+    "excluded_structures": 8202,
+    "new_structures": 96,
+    "new_native_episodes": 896,
+    "cohort_sha256": "e6e13bc4fedf55bfe497f37024e634210e0cf3278f5baddef0f05b7831df91aa",
+    "scientific": {
+      "paired-redundant-archive-a": {
+        "clone-trained": {
+          "after": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          },
+          "before": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          }
+        },
+        "mutation-trained": {
+          "after": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          },
+          "before": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          }
+        }
+      },
+      "paired-redundant-archive-b": {
+        "clone-trained": {
+          "after": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          },
+          "before": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          }
+        },
+        "mutation-trained": {
+          "after": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          },
+          "before": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          }
+        }
+      },
+      "swapped-redundant-archive-a": {
+        "clone-trained": {
+          "after": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          },
+          "before": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          }
+        },
+        "mutation-trained": {
+          "after": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          },
+          "before": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          }
+        }
+      },
+      "swapped-redundant-archive-b": {
+        "clone-trained": {
+          "after": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          },
+          "before": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          }
+        },
+        "mutation-trained": {
+          "after": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          },
+          "before": {
+            "new23_retained": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "old21_retained": true,
+            "old22_retained": true,
+            "opaque_abstention": true
+          }
+        }
+      }
+    },
+    "measurement_pass": true,
+    "retention_pass": true,
+    "learning_authorized": false
+  }
+}

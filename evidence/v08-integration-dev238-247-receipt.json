@@ -1,0 +1,136 @@
+{
+  "contract": "v08-sequential-integration-receipt-dev238-247-v1",
+  "date": "2026-12-09",
+  "base": "dae1e32e9cb893da03398f82594fe87125ac15be",
+  "scope": "Combined prospective CI workflows completed successfully for all ten exact candidate trees. Sequential merges, prerequisite tree identity before each and final tree identity after each verified. No new scientific qualification or physical target evidence.",
+  "stages": [
+    {
+      "dev": 238,
+      "pr": 244,
+      "head": "64281a95cbbe503dafd75f96222840cb1d0dbfdd",
+      "merge": "fdcfaa0aed884034cef4f82246f7b3928bd78846",
+      "tree": "28d5ce5361ee53a1f811149dbfb20cd02bfa2f22",
+      "runs": [
+        48328263980
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 239,
+      "pr": 245,
+      "head": "455992b60f0c27077b555ea8d35b0897548d02ea",
+      "merge": "c61c2b8b2145faae745b4a203f0b4fa174ca5756",
+      "tree": "d6d9aaba3f45492af022df5311be2f3d20cbf8f6",
+      "runs": [
+        48328369867
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 240,
+      "pr": 246,
+      "head": "f8ca7a3db73939be3cb44de6e74a3661d43223a6",
+      "merge": "c4414dba2472a7b1944d69b3481804550f406982",
+      "tree": "ffdbd1ac6b11e67ec14a37234c21a05732b498d8",
+      "runs": [
+        48328444017,
+        48328444173
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 241,
+      "pr": 247,
+      "head": "7b0dae24846390af80f220608090d81d8d2e28dc",
+      "merge": "c58d289970adaa0f5a8ffdf77da2d7ee8512a531",
+      "tree": "64454732ef02e6377b44ef71902a53b8f95c55b3",
+      "runs": [
+        48328575415,
+        48328575393
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 242,
+      "pr": 248,
+      "head": "3c668be874aa876052dc6863d3a893bc73ebc3dd",
+      "merge": "2ff7d9daa512b4403cc4475d9848c3526b131719",
+      "tree": "ecaff5403236be7a81e18a7b0d60165e60852e4f",
+      "runs": [
+        48328664436,
+        48328664443
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 243,
+      "pr": 249,
+      "head": "6bfde1634e011024dcec6f2e6e969d9c57acb445",
+      "merge": "3065083b613d6fa454ce6aaa4cb2dcb58db84fc8",
+      "tree": "2c607843d5809cb9f3cb384f3e572e25f8c00018",
+      "runs": [
+        48328919652
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 244,
+      "pr": 250,
+      "head": "3e2ac8305593841aa9e9728357435d81533bf2c9",
+      "merge": "1a1e24664bc4f7676ab56cb2f29e07a8921bb80d",
+      "tree": "85e39d6d9f5c7bd48c27f47894bacfcfcbe2b21a",
+      "runs": [
+        48329020764
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 245,
+      "pr": 251,
+      "head": "7e8c40c06fa11b14cca547536ebc3adf874ebdcd",
+      "merge": "bf9ce2dbb01752edfc8cfd28930db35b24366015",
+      "tree": "f2d4a321e8d1c154e7d47436bc8d59cd0783f7af",
+      "runs": [
+        48329100894
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 246,
+      "pr": 252,
+      "head": "e7e30c5718f986f4bf4c7087a1ba66cfacecbc2b",
+      "merge": "a2e3f61ef8800877e192415df3a64ab90b76b0fc",
+      "tree": "85bd099bd46597a6e4a6148524b88f6523790b3a",
+      "runs": [
+        48329213826,
+        48329213929
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 247,
+      "pr": 253,
+      "head": "297aca5c90192e370e328cdd5ff8111021b3ae7c",
+      "merge": "77938f68d193ff649e17fe37b14fba76a1e29468",
+      "tree": "73bce8d23041e3f2e49474610bbdb3bc1e6d2cda",
+      "runs": [
+        48329281515
+      ],
+      "all_success": true,
+      "base_tree_and_postmerge_tree_exact": true
+    }
+  ],
+  "final_main": "77938f68d193ff649e17fe37b14fba76a1e29468",
+  "final_main_cpu_run": 48340444910,
+  "final_main_cpu_status_at_snapshot": "in_progress",
+  "active_aba_admission": false
+}
