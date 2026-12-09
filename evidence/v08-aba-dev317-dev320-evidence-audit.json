@@ -1,0 +1,252 @@
+{
+  "contract": "aba-dev317-dev320-evidence-audit-v1",
+  "date": "2026-12-08",
+  "scope": "Downloaded archives checked locally: ZIP CRC/SHA, eight file and reconstructed tensor-state hashes including repeated dev316 parents, original answer grammar and all 420 generation-arm counts, dev317 option preferences, opposite and wrong-slot flips, exact abstention, cold rows and preheld; dev320 all108 domain/address decisions, generation metrics, preheld and domain qualification manifest. No independent full model execution. dev320 preliminary run only, cold not yet available.",
+  "dev317": {
+    "head": "f77b19f2e3c32590e2dd2c604bf4709680a2198c",
+    "run": 48164937773,
+    "job": 147827142362,
+    "artifact": 16223965493,
+    "zip_sha256": "3f29ee299df0763076cfe4754d2f48cf8353a1904ba0e68c742dfbe36cc0a1a2",
+    "report_sha256": "e34496df637a2c5c4c61e4115a698a60dc6efb21fdff000b34e0c6ba60b39dca",
+    "cold_sha256": "384def39e950405b6338073d5ba2ecfdfc5208181876334ff1542bc9e806e3b8",
+    "preheld_sha256": "f0532a0d89cf05d2ad251c76264403fd9035c0ce1913808309d5464ecc4c8101",
+    "cohort": "6c1c0aa06f6870e48f3086a2fecc912e8fb356006edcdc45321f97aec6277eba",
+    "optimizer_steps": 256,
+    "held_arm_rows": 168,
+    "source_unchanged": true,
+    "cold_exact": true,
+    "preheld_equal": true,
+    "oracle_addressing": true,
+    "materials": {
+      "intermediate-a": {
+        "file": "ac6c200cf36ab2b2cc44f8ea5a7e9373134d77d067385a009a51b3e74caaa1de",
+        "state": "f139dece1302467432e96e1ae1361ee7e25fce3eb176dcaab7b2f757d04a7b5d"
+      },
+      "intermediate-b": {
+        "file": "71fe199ad6bb9598ba2ce86c46d5c56f4d9be1fae1f2de27b2cb76264a1df729",
+        "state": "0cae56ee02b7fbf08b4f80308a597643e84dd61f29a287b02c0a918fe18c5226"
+      },
+      "final-a": {
+        "file": "e3da9966d32cf3647a56ebf052a26135e7f8f884d4a8785c775311418ff8064c",
+        "state": "f12502495f0dae4278ec131ab54f77b8a2f860f991ffe49bee518b4851f46295"
+      },
+      "final-b": {
+        "file": "2e44baedda6b62a31136c6407e0ea8773cc17d8c792571437bd1ac3743df9c88",
+        "state": "c8f7d2f0e399dd2c869d9611dc26c7de6ce6ec6370dd69e6758470f8fd89dd16"
+      }
+    },
+    "metric_order": [
+      "correct_a",
+      "correct_b",
+      "both_paraphrases_a",
+      "both_paraphrases_b",
+      "mean_preference_a",
+      "mean_preference_b",
+      "abstention_token_parity",
+      "abstention_logit_parity"
+    ],
+    "summary": {
+      "base": [
+        0,
+        0,
+        0,
+        0,
+        8,
+        8,
+        8,
+        8
+      ],
+      "intermediate-a": [
+        15,
+        0,
+        7,
+        0,
+        16,
+        0,
+        8,
+        8
+      ],
+      "intermediate-b": [
+        0,
+        16,
+        0,
+        8,
+        0,
+        16,
+        8,
+        8
+      ],
+      "final-a": [
+        11,
+        0,
+        3,
+        0,
+        16,
+        0,
+        8,
+        8
+      ],
+      "final-b": [
+        0,
+        10,
+        0,
+        2,
+        0,
+        16,
+        8,
+        8
+      ],
+      "intermediate-wrong-a": [
+        0,
+        14,
+        0,
+        6,
+        0,
+        16,
+        8,
+        8
+      ],
+      "final-wrong-a": [
+        0,
+        11,
+        0,
+        3,
+        0,
+        16,
+        8,
+        8
+      ]
+    },
+    "site_gates": {
+      "intermediate": {
+        "correct_inverse_world_flips": 15,
+        "correct_wrong_slot_flips": 13,
+        "oracle_value_transport_gate": true
+      },
+      "final": {
+        "correct_inverse_world_flips": 8,
+        "correct_wrong_slot_flips": 8,
+        "oracle_value_transport_gate": false
+      }
+    },
+    "any_oracle_value_transport_pass": true,
+    "admission": false
+  },
+  "dev320_preliminary": {
+    "head": "748065a889a368bef5d03966503f8552dc515fb7",
+    "run": 48170571686,
+    "job": 147847110885,
+    "artifact": 16224430889,
+    "zip_sha256": "9722a562c453ec63f6f66c01e710d5656884a0d14c3b33bc6585b863171bdf1b",
+    "report_sha256": "58b5321fdde0852711bdda40efcfa2da940be9868b2e8b9f53533d7cc8d400b7",
+    "preheld_sha256": "45f9d7839fd4410c14ea953ec113021fd500d69c4f44584d5c2d8f211e1dbc3e",
+    "domain_qualification_sha256": "05d24c121fef43718e323005a8a243fe4782c640cdc61d6c3c38cdba38fc14ba",
+    "cohort": "f759b9d9d28d29bcf0871059799803a31be8201b72811df7ecc22be80b37481b",
+    "gate_steps": 120,
+    "unknown_steps": 96,
+    "eligible_unknown_practice": 16,
+    "held_arm_rows": 252,
+    "domain_threshold": -4,
+    "metric_order": [
+      "known_correct",
+      "unknown_correct",
+      "neutral_exact",
+      "neutral_logit_exact"
+    ],
+    "summary": {
+      "base": [
+        0,
+        4,
+        12,
+        12
+      ],
+      "prior-a": [
+        10,
+        3,
+        8,
+        7
+      ],
+      "gate-a": [
+        10,
+        3,
+        12,
+        12
+      ],
+      "full-a": [
+        10,
+        6,
+        12,
+        12
+      ],
+      "prior-b": [
+        11,
+        4,
+        8,
+        7
+      ],
+      "gate-b": [
+        11,
+        4,
+        12,
+        12
+      ],
+      "full-b": [
+        11,
+        7,
+        12,
+        12
+      ]
+    },
+    "domain_calibration": [
+      16,
+      8,
+      12
+    ],
+    "domain_validation": [
+      16,
+      8,
+      12
+    ],
+    "domain_held": [
+      16,
+      8,
+      12
+    ],
+    "held_address_known": 16,
+    "held_address_unknown": 6,
+    "known_gate_logit_exact": {
+      "a": 16,
+      "b": 16
+    },
+    "materials": {
+      "domain": {
+        "file": "00e6043937479960d3dc52bf443e3e7172c381aafa2b0d93225b271ef25af69f",
+        "state": "2c2431ddb3e7fc50c51c1b5541c881e4eac152c0b36594fb78f4fc13b8c2c567"
+      },
+      "renderer": {
+        "file": "93a5c00d3768cffbb168a23c47ba7696f040254660ad09f87125b7b446790888",
+        "state": "42b62759ec8365f3a8680640cdaeda42c1cd3c52cf6ede6ca4865c52e9fe1d87"
+      }
+    },
+    "prior_pins": {
+      "a": [
+        "693d6d69a307ffd13619ae770723de05dbf5a24977a61d732eb1251f1ad140a0",
+        "2de0aea58c8e5f5c4a4a4ba06cf2f2e17d2da1e7c0812d22551459cee9afeabc"
+      ],
+      "b": [
+        "c99535841ec3bcf3ae7c1ddbb09d18f435815664f6eb22516d9e3cafe860055e",
+        "63bd970df1d1bdf74de5bdb3b2f6b75c897dfe3dcd0efa085822f3f78d139853"
+      ]
+    },
+    "source_and_priors_unchanged": true,
+    "held_domain_gate": true,
+    "unknown_render_gate": true,
+    "known_retention_gate": false,
+    "neutral_retention_gate": true,
+    "bounded_unknown_rendering_gate": false,
+    "cold_verified": false,
+    "admission": false,
+    "notes": "Two unknown held prompts both correspond to Korvexal, falsely accepted as old slot1. Six rejected unknowns correctly rendered unknown by both full arms. One of the two false acceptance prompts coincidentally produces unknown for B. Known full vs gate-only all16 logit exact, but absolute known accuracy insufficient. Domain gate alone restores all12 neutral logits. No old held retuning. Preliminary report only."
+  }
+}
