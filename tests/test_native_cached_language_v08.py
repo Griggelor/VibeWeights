@@ -92,3 +92,51 @@ def test_bf16_realized_residual_is_bounded_and_exact_zero():
         _native_residual(h,torch.ones_like(h,dtype=torch.float32)*10,.25)
     y=_native_residual(h,torch.full_like(h,.01,dtype=torch.float32),.25)
     assert (y.double()-h.double()).norm()<=h.double().norm()*.25
+
+
+def test_explicit_full_prefix_strategy_same_native_lease_and_no_cache():
+    class FullModel(Model):
+        def forward(self,input_ids,attention_mask,past_key_values,use_cache):
+            if use_cache:
+                return super().forward(input_ids,attention_mask,past_key_values,use_cache)
+            assert past_key_values is None
+            assert attention_mask.shape==input_ids.shape
+            x=self.embed(input_ids)
+            for layer in self.model.layers:x=layer(x)
+            return SimpleNamespace(logits=self.head(x),past_key_values=None)
+    torch.manual_seed(336)
+    m=FullModel().eval().requires_grad_(False)
+    a=CausalInstructionAdapter(8,width=4).eval().requires_grad_(False)
+    kw=dict(source_layer=0,target_layer=1,vocab_size=11,eos_ids=(10,),prefix_limit=16)
+    base=CachedNativeGenerator(m,execution='full-prefix',**kw)
+    zero=CachedNativeGenerator(m,execution='full-prefix',adapter=a,**kw)
+    cached=CachedNativeGenerator(m,**kw)
+    x=[];y=[]
+    tokens,n=base.generate((1,2,3),4,observe=x.append)
+    z,zn=zero.generate((1,2,3),4,observe=y.append)
+    assert tokens==z and n==zn==sum(3+i for i in range(len(tokens)))
+    assert len(x)==len(y) and all(torch.equal(p,q) for p,q in zip(x,y))
+    def observer(_):
+        with pytest.raises(ContractError,match='busy'):
+            cached((1,),1)
+    assert base.generate((1,2,3),4,observe=observer)[0]==tokens
+    with torch.no_grad():a.output.weight.normal_(std=.03)
+    changed=[]
+    zero.generate((1,2,3),4,observe=changed.append)
+    assert not torch.equal(changed[0],x[0])
+    assert all(not l._forward_hooks for l in m.model.layers)
+    with pytest.raises(ContractError):
+        CachedNativeGenerator(m,execution='automatic',**kw)
+
+
+def test_full_prefix_does_not_silently_switch_to_cache():
+    class WrongCacheModel(Model):
+        def forward(self,input_ids,attention_mask,past_key_values,use_cache):
+            # Deliberately violates full-prefix contract.
+            return super().forward(input_ids,attention_mask,past_key_values,True)
+    m=WrongCacheModel().eval().requires_grad_(False)
+    g=CachedNativeGenerator(m,source_layer=0,target_layer=1,vocab_size=11,
+        eos_ids=(10,),execution='full-prefix')
+    with pytest.raises(ContractError,match='unexpected cache'):
+        g((1,),1)
+    assert all(not l._forward_hooks for l in m.model.layers)
