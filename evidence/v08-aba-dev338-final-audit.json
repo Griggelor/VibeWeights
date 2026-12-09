@@ -1,0 +1,78 @@
+{
+  "contract": "v08-aba-dev338-final-audit-v1",
+  "date": "2026-12-09",
+  "head": "d9557f542f79e7a1d0f7319e4c4b37b409aa8564",
+  "run": 48359538672,
+  "artifact": 16331142534,
+  "pre_cold_artifact": 16323743715,
+  "cohort": "b3615f19aeba53bccbb106edb321bd57358889f4d96070f98b7b3a1818c3220d",
+  "crc_outer_and_member_sha_verified": true,
+  "prior_members_byte_exact": true,
+  "cold_exact": true,
+  "generations_recomputed": 350,
+  "likelihoods_recomputed": 1120,
+  "all_summaries_and_gates_recomputed": true,
+  "source_state_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+  "splits": {
+    "validation": {
+      "n": 8,
+      "sparse": {
+        "free_match": 8,
+        "score_match": 8,
+        "free_wrong_field": 3,
+        "score_wrong_field": 4,
+        "wrong_entity": 8,
+        "base": 8,
+        "code_wrong_field": 0,
+        "text": 2
+      },
+      "keyed": {
+        "free_match": 8,
+        "score_match": 8,
+        "free_wrong_field": 5,
+        "score_wrong_field": 5,
+        "wrong_entity": 8,
+        "base": 8,
+        "code_wrong_field": 2,
+        "text": 2
+      }
+    },
+    "held": {
+      "n": 12,
+      "sparse": {
+        "free_match": 11,
+        "score_match": 12,
+        "free_wrong_field": 6,
+        "score_wrong_field": 6,
+        "wrong_entity": 12,
+        "base": 12,
+        "code_wrong_field": 1,
+        "text": 2
+      },
+      "keyed": {
+        "free_match": 12,
+        "score_match": 12,
+        "free_wrong_field": 9,
+        "score_wrong_field": 9,
+        "wrong_entity": 12,
+        "base": 12,
+        "code_wrong_field": 4,
+        "text": 2
+      }
+    }
+  },
+  "gates": {
+    "sparse": {
+      "free": false,
+      "score": false
+    },
+    "keyed": {
+      "free": false,
+      "score": false
+    }
+  },
+  "training_steps": 0,
+  "admission": false,
+  "dev337_gate_waiver": false,
+  "scope": "Independent saved record arithmetic/classification audit, not model rerun or independent source state hash. Both formats show all relative wrong-field copy flips; absolute wrong-field abstention remains limiting. Keyed improves some held families but still fails the first held/validation family and text retention."
+}
