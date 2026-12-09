@@ -1,0 +1,124 @@
+{
+  "contract": "dev271-competence-conditioned-relevance-actual-audit-v1",
+  "head": "be3fe8e2acc5190929b4ab010651813749eb12be",
+  "run": 48038458764,
+  "cpu_run": 48038458820,
+  "cohort": "b7d83d04b642a65fff00e81c41e0fba5150201831756377d1f75a66280104096",
+  "train": 64,
+  "held": 64,
+  "stress": 16,
+  "models": {
+    "qwen": {
+      "artifact": 16157062472,
+      "zip_sha256": "899f1804ebe0ca63bc6e449ceab3a0c19000b8b6e29f0e6a87a9c6dc783a77c8",
+      "heads_sha256": "d5d3e9f51badda4a58543dc766bd9a58beef17bd15e07d08725d0d58ca397a45",
+      "prepare_sha256": "e2600980c6d48e53b816bf3bfc5bfe18d43d019babdb2522c8fbcce9cd76ca04",
+      "report_sha256": "778a1df2017875540d34a107d2cddba6ad5963fe3f3fa0519872bac4d79826f2",
+      "prefix_sha256": "48138f9205a2836e38d97614261f0fb45f04e64aa847d060c8e9210caddb87cd",
+      "held": {
+        "conditioned": [
+          13,
+          1,
+          10,
+          3
+        ],
+        "neutral": [
+          14,
+          1,
+          12,
+          7
+        ],
+        "shuffle": [
+          8,
+          2,
+          0,
+          3
+        ]
+      },
+      "stress": {
+        "conditioned": [
+          1,
+          0,
+          1,
+          2
+        ],
+        "neutral": [
+          2,
+          1,
+          0,
+          3
+        ],
+        "shuffle": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "native_calls": 320,
+      "gate": false
+    },
+    "smol": {
+      "artifact": 16156069291,
+      "zip_sha256": "8b52d170795580dff4577a0d3e9feccdc6d8ce959bc1e09938c9cdbe25ac7070",
+      "heads_sha256": "06b3c0dc33679d65bf16f9e4832e58f54a9c009df47abf47cbf768c29fbd117a",
+      "prepare_sha256": "d0a430086f819fdad297f583e75e889a89208d1a89b480a384e119c9cff33462",
+      "report_sha256": "124b4624edabe4fcf901cbca26dc3632ec8d3105c306d6cd99a5c3598d9ae07d",
+      "prefix_sha256": "7cc39f25093c623163923df9361103949aafbdafae946c67b123b260c9dc43fe",
+      "held": {
+        "conditioned": [
+          11,
+          10,
+          3,
+          8
+        ],
+        "neutral": [
+          8,
+          6,
+          9,
+          5
+        ],
+        "shuffle": [
+          4,
+          5,
+          0,
+          8
+        ]
+      },
+      "stress": {
+        "conditioned": [
+          0,
+          4,
+          1,
+          4
+        ],
+        "neutral": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "shuffle": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "native_calls": 320,
+      "gate": false
+    }
+  },
+  "mode_order": [
+    "other",
+    "lexical",
+    "operation",
+    "combined"
+  ],
+  "native_calls": 640,
+  "gate": false,
+  "promotion": false,
+  "full_assimilation_pass": false,
+  "audit": "Both downloaded ZIP CRC and SHA match Actions; all file hashes checked; recomputed each of 48 mode/part/arm aggregate counts and all 960 binary predictions from score > 0.5. Source unchanged as recorded; actual inference on Actions only. Neither model qualified. No standalone role-conditioned readout promoted.",
+  "interpretation": "Qwen conditioned27/64 vs neutral34; Smol32 vs28; stress4/16 and9/16. Same linear relevance strategy insufficient; stop projection/descriptor sweeps. New behavioral teacher hypothesis must independently qualify, no central production router."
+}
