@@ -1,0 +1,179 @@
+{
+  "contract": "aba-dev310-dev312-actual-audit-v1",
+  "date": "2026-12-08",
+  "scope": "Downloaded archives: ZIP/file SHA-256, five safetensors tensor-state hashes independently reconstructed from headers/data (including repeated prior), exact cold row equality, dev310 preheld equality and recomputed per-arm counts, group success, option mean/sum comparison, dev312 exact token/proposal and numerical thresholds, processed-token and timing ratios. No independent full model execution locally; source unchanged per reports.",
+  "dev310": {
+    "head": "5cecb089a76b21c2e47587f7172b9fe7676987ee",
+    "run": 48143874660,
+    "job": 147752463861,
+    "artifact": 16212580206,
+    "zip_sha256": "ce4aef9e3a6dcf174aa749b870180c23626cfbdc2ef90bfc6a1c26816826ea11",
+    "report_sha256": "0047d5daba15c3307fc5aebfa51447a1df9a054874d77a53ce66d135b3735078",
+    "cold_sha256": "25ef87f2a9581869c05e3cd97847dc52f9a529603b5b9ae5b9602f59bda0a89e",
+    "preheld_sha256": "17a0781f8a6a86c78cc2b15d5a1ed84e83ac4825289f445f161bb2e2b51f4a23",
+    "cohort": "cc0819ef8c2ab46dc3c968d919a8c835f2de4e00fb2b103ba69d7312fc835960",
+    "optimizer_steps": 144,
+    "held_skill": 24,
+    "held_neutral": 4,
+    "held_arm_rows": 196,
+    "source_and_prior_unchanged": true,
+    "cold_exact": true,
+    "preheld_equal": true,
+    "metrics_order": [
+      "correct",
+      "mean_option_correct",
+      "sum_option_correct",
+      "all_four_generated",
+      "all_four_preferences",
+      "mean_conditional_margin",
+      "neutral_exact"
+    ],
+    "summary": {
+      "base": [
+        13,
+        11,
+        13,
+        0,
+        0,
+        0.03502494702115655,
+        4
+      ],
+      "prior": [
+        13,
+        13,
+        14,
+        0,
+        0,
+        0.551316718980767,
+        1
+      ],
+      "prior-shuffle": [
+        14,
+        15,
+        16,
+        0,
+        0,
+        0.5435033831236069,
+        2
+      ],
+      "paired": [
+        16,
+        16,
+        16,
+        1,
+        1,
+        0.4071564015563733,
+        1
+      ],
+      "self": [
+        16,
+        16,
+        16,
+        1,
+        1,
+        0.40690431018204737,
+        1
+      ],
+      "format": [
+        12,
+        10,
+        11,
+        0,
+        0,
+        0.0572232548535491,
+        2
+      ],
+      "shuffle": [
+        16,
+        16,
+        16,
+        1,
+        1,
+        0.4165480832549899,
+        1
+      ]
+    },
+    "generated_gate": false,
+    "preference_gate": false,
+    "format_control_gate": true,
+    "source_specific_gate": false,
+    "bounded_forced_competence_gate": false,
+    "materials": {
+      "paired": {
+        "file": "8c448f9f89e17bf4015ab75d427530f077a24114cc02c7b5c119c046da0e62e1",
+        "state": "014ae4686e3f803575787c229391c8fc3b3f12298b43fbd6c6fb99387362dde4"
+      },
+      "self": {
+        "file": "b7f7ff5ee1c024dc665c6bbd27f3c5ccb78cfe86a8d398545c6595c0c7ec4f01",
+        "state": "a32f3449e9a87be841c1efa3d7b285e2a0477e4092f7c2591637840c38aacd2d"
+      },
+      "format": {
+        "file": "8e6bf1bf4a364ac928cbbef5767ac6165a4232957d41e132b467eeb984b55f64",
+        "state": "88a8930cf63e800f95d32dec65cef4685a3e13619d95fb1c4ec2304cdb5c174b"
+      },
+      "prior": {
+        "file": "d7ee88394e82df77ffbc71d723651473ac66cd180589c3ba1624baf50207b175",
+        "state": "3bd489582b9b43a064eb53c3a127488b0c7b30b6c8c847676da056d19481412e"
+      }
+    }
+  },
+  "dev312": {
+    "head": "7608ddac1c94ee7a31257ba544979af8917e12b4",
+    "run": 48151609615,
+    "job": 147779907376,
+    "artifact": 16211507598,
+    "zip_sha256": "34203a7d5343704662f02488c3582bd883c5c1bd9042c8c61eaf2425b15c9cc5",
+    "report_sha256": "8035147ce9e7f5043f363b2209411a125a7711c6f9564fa681ee01e43cb9a541",
+    "cold_sha256": "8f42746b6cb91bfa922f631d9630cc8a99f9d4e291100c62c5632318ccf320ae",
+    "cohort": "0e6b2d3cbd61ac5f35ada23aa0ab925aabc5e7529ea57b9679abdc2478f89fc3",
+    "training_steps": 0,
+    "source_and_adapter_unchanged": true,
+    "cold_exact": true,
+    "technical_language_transport_gate": true,
+    "metric_order": [
+      "parity_cases",
+      "max_logit_error",
+      "max_kl",
+      "full_processed",
+      "cached_processed",
+      "speed_ratio"
+    ],
+    "summary": {
+      "base": [
+        4,
+        0.000041961669921875,
+        1.2027243201373494e-7,
+        1683,
+        245,
+        3.4812053918640165
+      ],
+      "midpoint": [
+        4,
+        0.00011920928955078125,
+        1.5268417996594508e-7,
+        1170,
+        236,
+        2.9507754982964287
+      ],
+      "self": [
+        4,
+        0.00013446807861328125,
+        1.7425459475362004e-7,
+        1170,
+        236,
+        2.929826861096135
+      ],
+      "shuffle": [
+        4,
+        0.00003814697265625,
+        1.3490677019944997e-7,
+        1223,
+        237,
+        2.9920154884938412
+      ]
+    },
+    "notes": "Full vs cached token parity, direct NativeLanguageExpert.forward, not actual Environment.run. FP32 CPU small sample, no GPU performance claim."
+  },
+  "admission": false,
+  "raw_expiry": "2027-03-08"
+}
