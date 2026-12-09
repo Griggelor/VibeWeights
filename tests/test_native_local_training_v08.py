@@ -110,3 +110,33 @@ def test_refuses_bad_bindings_and_unbounded_input():
     with pytest.raises(ContractError,match='binding'):
         t.step((1,),(4,))
     assert all(not l._forward_hooks for l in m.model.layers)
+
+
+@pytest.mark.parametrize('dtype',[torch.float32,torch.bfloat16])
+def test_read_only_native_gradient_probe(dtype):
+    m,a,t,kw=make(dtype)
+    a0={k:v.clone() for k,v in a.state_dict().items()}
+    m0={k:v.clone() for k,v in m.state_dict().items()}
+    g=CachedNativeGenerator(m,eos_ids=(12,),**kw)
+    def observe():
+        with pytest.raises(ContractError,match='busy'):
+            g((1,),1)
+    m.observe=observe
+    result=t.inspect_gradient((1,2,3),(4,12))
+    assert result['steps']==result['local_parameters_updated']==result['source_parameters_updated']==0
+    assert result['target_tokens']==2 and result['gradient_norm']>0
+    assert result['residual']==0 and result['parameter_gradient_norms']['output.weight']>0
+    assert all(torch.equal(v,a0[k]) for k,v in a.state_dict().items())
+    assert all(torch.equal(v,m0[k]) for k,v in m.state_dict().items())
+    assert all(p.grad is None for p in (*m.parameters(),*a.parameters()))
+    assert all(not l._forward_hooks for l in m.model.layers)
+    m.observe=None
+    assert g((1,),1)
+    with torch.inference_mode():
+        with pytest.raises(ContractError):t.inspect_gradient((1,),(4,))
+    m.fail_at=m.calls+1
+    with pytest.raises(RuntimeError,match='fixture failure'):
+        t.inspect_gradient((1,),(4,))
+    assert all(not l._forward_hooks for l in m.model.layers)
+    m.fail_at=None
+    assert t.inspect_gradient((1,),(4,))['steps']==0
