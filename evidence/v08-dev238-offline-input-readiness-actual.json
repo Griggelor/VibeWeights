@@ -1,0 +1,28 @@
+{
+  "admission_authorized": false,
+  "archive_bytes": 153008431,
+  "contract": "dev238-offline-input-readiness-v1",
+  "dev234_launcher_git_blob": "daf65e0d1935951db4f0de91ed317a2b38611b02",
+  "dev236_launcher_git_blob": "0d81c4fc87258d9d81e2ef6905ac1348588e981f",
+  "full_application_readback": false,
+  "full_checkout_available": false,
+  "gates": {
+    "all_41_original_hashes": true,
+    "exact_launcher_blobs": true,
+    "exact_manifest_blob": true,
+    "missing_additional_evidence_refused_before_extraction": true,
+    "missing_original_refused_before_extraction": true,
+    "modified_original_refused_before_extraction": true,
+    "prepare_only_success": true
+  },
+  "github_archive_count": 36,
+  "input_readiness_pass": true,
+  "local_archive_count": 5,
+  "native_population_episodes": 0,
+  "prepared_bytes": 1138770762,
+  "prepared_files": 261,
+  "source_commit": "0892968c332a27cc5a920bc474d54113eaf7d94c",
+  "source_manifest_git_blob": "59780be873d68b6cb598aa0156808b5888ad7e9e",
+  "status": "COMPLETED",
+  "verified_archive_count": 41
+}
