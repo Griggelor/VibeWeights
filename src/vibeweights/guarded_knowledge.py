@@ -53,7 +53,17 @@ class GuardedKnowledge:
 
     def propose(self, access, *, proposal_id, scope, key, topic, values, source,
                 expected=None):
-        """Unverified counterclaims always have a separate key and no truth authority."""
+        """Own transaction; an unverified claim never changes the target head."""
+        require(not self.db.in_transaction, "nested guarded write")
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            return self._propose_locked(access,proposal_id=proposal_id,scope=scope,key=key,
+                topic=topic,values=values,source=source,expected=expected)
+
+    def _propose_locked(self, access, *, proposal_id, scope, key, topic, values, source,
+                        expected=None):
+        """Internal trusted host path; caller owns the IMMEDIATE transaction."""
+        require(self.db.in_transaction, "guarded proposal transaction required")
         for x in (proposal_id,scope,key,topic,source):
             identifier(x)
         require(not key.startswith("k2:proposal:"), "reserved proposal namespace")
@@ -62,75 +72,79 @@ class GuardedKnowledge:
             integer(expected)
         values = vector(values)
         pkey = "k2:proposal:" + digest([scope,key,proposal_id])
-        require(not self.db.in_transaction, "nested guarded write")
-        with self.db:
-            self.db.execute("BEGIN IMMEDIATE")
-            require(self._head(scope,key)==expected,"stale guarded target")
-            require(self._head(scope,pkey) is None,"duplicate proposal")
-            p = self.ledger._store_locked(access,scope=scope,key=pkey,topic=pkey,
-                values=values,source=source,kind="hypothesis",status="HYPOTHESIS")
-            self.db.execute("INSERT INTO knowledge_proposal_v1 VALUES(?,?,?,?,?)",
-                            (p.id,scope,key,topic,expected))
-            return p
+        require(self._head(scope,key)==expected,"stale guarded target")
+        require(self._head(scope,pkey) is None,"duplicate proposal")
+        p = self.ledger._store_locked(access,scope=scope,key=pkey,topic=pkey,
+            values=values,source=source,kind="hypothesis",status="HYPOTHESIS")
+        self.db.execute("INSERT INTO knowledge_proposal_v1 VALUES(?,?,?,?,?)",
+                        (p.id,scope,key,topic,expected))
+        return p
 
     def review(self, access, *, review_id, proposal, evidence, evidence_group,
                verifier_id, verifier, disposition):
-        """Atomically verify admission OR mark an existing claim disputed.
+        """Own transaction for evidence-gated review."""
+        require(not self.db.in_transaction,"nested guarded write")
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            return self._review_locked(access,review_id=review_id,proposal=proposal,
+                evidence=evidence,evidence_group=evidence_group,verifier_id=verifier_id,
+                verifier=verifier,disposition=disposition)
 
-        verifier(proposal_record, old_record_or_None, evidence_record, disposition)
-        must return exactly True. This is a bounded host trust boundary; it cannot
-        establish empirical independence or generic semantic truth by itself.
+    def _review_locked(self, access, *, review_id, proposal, evidence, evidence_group,
+                       verifier_id, verifier, disposition):
+        """Internal path: trusted independent host verifier in caller transaction.
+
+        The verifier must return exactly True. This is not a generic empirical
+        independence proof. Caller owns commit/rollback for the whole intake.
         """
+        require(self.db.in_transaction,"guarded review transaction required")
         for x in (review_id,evidence_group,verifier_id):
             identifier(x)
         integer(proposal); integer(evidence)
         require(disposition in ("VERIFIED","UNCERTAIN","CONFLICTED","INVALIDATED"),
                 "guarded disposition")
         require(callable(verifier),"independent verifier required")
-        require(not self.db.in_transaction,"nested guarded write")
-        with self.db:
-            self.db.execute("BEGIN IMMEDIATE")
-            p = self.ledger.read(proposal,access)
-            row = self.db.execute("SELECT scope,target_key,target_topic,expected FROM knowledge_proposal_v1 WHERE proposal=?",
-                                  (proposal,)).fetchone()
-            require(row is not None and row[0]==p.scope,"guarded proposal binding")
-            scope,key,topic,expected = row
-            request = {"proposal":proposal,"evidence":evidence,"evidence_group":evidence_group,
-                       "verifier":verifier_id,"disposition":disposition}
-            replay = self.db.execute("SELECT result,receipt FROM knowledge_review_v1 WHERE scope=? AND review_id=?",
-                                     (scope,review_id)).fetchone()
-            if replay is not None:
-                require(json.loads(replay[1])["request"]==request,"guarded review id conflict")
-                return self.ledger.read(replay[0],access)
-            require(p.status=="HYPOTHESIS" and self._head(scope,p.key)==p.id,
-                    "current hypothesis required")
-            require(self._head(scope,key)==expected,"stale guarded target")
-            old = self.ledger.read(expected,access) if expected is not None else None
-            if disposition!="VERIFIED":
-                require(old is not None and old.status=="VERIFIED","live verified target required")
-            proof = self.ledger.current_verified(evidence,access)
-            require(proof.scope in ("global",scope),"guarded proof scope")
-            require(proof.id not in (p.id,expected) and proof.source != p.source,
-                    "separate proof origin required")
-            if old is not None:
-                require(old.topic==topic,"guarded topic cannot change")
-            require(verifier(p,old,proof,disposition) is True,"independent review refused")
-            values = p.values if disposition=="VERIFIED" else old.values
-            r = self.ledger._store_locked(access,scope=scope,key=key,topic=topic,
-                values=values,source="k2:"+digest([scope,review_id]),kind="semantic",
-                status=disposition,expected=expected,parents=(proof.id,))
-            # A proof depending on the replaced head cannot justify replacing it.
-            self.ledger.current_verified(proof.id,access)
-            if disposition=="VERIFIED":
-                self.ledger.current_verified(r.id,access)
-            kind = {"VERIFIED":"confirmation","UNCERTAIN":"doubt",
-                    "CONFLICTED":"contradiction","INVALIDATED":"refutation"}[disposition]
-            event = ExperienceEvent("k2:"+digest([scope,review_id]),r.id if disposition=="VERIFIED" else old.id,
-                        review_id,verifier_id,"host-review",kind,topic,
-                        evidence_revision=proof.id,evidence_group=evidence_group,verifier=verifier_id)
-            self.ledger.experience._append_locked(access,event)
-            receipt = {"request":request,"old":expected,"result":r.id,"target":key,
-                       "proof_revision":proof.id}
-            self.db.execute("INSERT INTO knowledge_review_v1 VALUES(?,?,?,?,?)",
-                            (review_id,scope,p.id,r.id,json.dumps(receipt,sort_keys=True)))
-            return r
+        p = self.ledger.read(proposal,access)
+        row = self.db.execute("SELECT scope,target_key,target_topic,expected FROM knowledge_proposal_v1 WHERE proposal=?",
+                              (proposal,)).fetchone()
+        require(row is not None and row[0]==p.scope,"guarded proposal binding")
+        scope,key,topic,expected = row
+        request = {"proposal":proposal,"evidence":evidence,"evidence_group":evidence_group,
+                   "verifier":verifier_id,"disposition":disposition}
+        replay = self.db.execute("SELECT result,receipt FROM knowledge_review_v1 WHERE scope=? AND review_id=?",
+                                 (scope,review_id)).fetchone()
+        if replay is not None:
+            require(json.loads(replay[1])["request"]==request,"guarded review id conflict")
+            return self.ledger.read(replay[0],access)
+        require(p.status=="HYPOTHESIS" and self._head(scope,p.key)==p.id,
+                "current hypothesis required")
+        require(self._head(scope,key)==expected,"stale guarded target")
+        old = self.ledger.read(expected,access) if expected is not None else None
+        if disposition!="VERIFIED":
+            require(old is not None and old.status=="VERIFIED","live verified target required")
+        proof = self.ledger.current_verified(evidence,access)
+        require(proof.scope in ("global",scope),"guarded proof scope")
+        require(proof.id not in (p.id,expected) and proof.source != p.source,
+                "separate proof origin required")
+        if old is not None:
+            require(old.topic==topic,"guarded topic cannot change")
+        require(verifier(p,old,proof,disposition) is True,"independent review refused")
+        values = p.values if disposition=="VERIFIED" else old.values
+        r = self.ledger._store_locked(access,scope=scope,key=key,topic=topic,
+            values=values,source="k2:"+digest([scope,review_id]),kind="semantic",
+            status=disposition,expected=expected,parents=(proof.id,))
+        # A proof depending on the replaced head cannot justify replacing it.
+        self.ledger.current_verified(proof.id,access)
+        if disposition=="VERIFIED":
+            self.ledger.current_verified(r.id,access)
+        kind = {"VERIFIED":"confirmation","UNCERTAIN":"doubt",
+                "CONFLICTED":"contradiction","INVALIDATED":"refutation"}[disposition]
+        event = ExperienceEvent("k2:"+digest([scope,review_id]),r.id if disposition=="VERIFIED" else old.id,
+                    review_id,verifier_id,"host-review",kind,topic,
+                    evidence_revision=proof.id,evidence_group=evidence_group,verifier=verifier_id)
+        self.ledger.experience._append_locked(access,event)
+        receipt = {"request":request,"old":expected,"result":r.id,"target":key,
+                   "proof_revision":proof.id}
+        self.db.execute("INSERT INTO knowledge_review_v1 VALUES(?,?,?,?,?)",
+                        (review_id,scope,p.id,r.id,json.dumps(receipt,sort_keys=True)))
+        return r

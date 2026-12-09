@@ -82,9 +82,27 @@ class ExtensionLearning:
             if old is not None: return old
             expected=oracle(entity); d.target(expected)
             if label!=expected: raise ContractError('independent extension verification failed')
-            rec=l.knowledge._store_locked(l.access,scope='global',key=key,topic=d.topic,values=(label,),source=source,status='VERIFIED')
+            # Preserve the teacher claim and independently checked oracle evidence
+            # as separate immutable revisions. This remains a trusted typed host
+            # oracle, not proof of empirical independence for arbitrary models.
+            proposal_hash=_hash(raw); token=_hash(policy)
+            guarded=l.knowledge.guarded
+            claim=guarded._propose_locked(l.access,proposal_id='extension:'+token,
+                scope='global',key=key,topic=d.topic,values=(label,),source=source)
+            proof=l.knowledge._store_locked(l.access,scope='global',
+                key='k2:extension-proof:'+token,topic='k2:oracle-evidence',
+                values=(entity,expected),source='oracle:'+_hash({'oracle_id':oracle_id}),
+                kind='episodic',status='VERIFIED')
+            def verify(candidate,prior,evidence,decision):
+                return (decision=='VERIFIED' and prior is None and
+                        candidate.id==claim.id and candidate.values==(expected,) and
+                        evidence.id==proof.id and evidence.values==(entity,expected))
+            rec=guarded._review_locked(l.access,review_id='extension:'+token,proposal=claim.id,
+                evidence=proof.id,evidence_group=oracle_id,verifier_id=oracle_id,
+                verifier=verify,disposition='VERIFIED')
             l.record_intake(job_id=job_id,expert_id=expert_id,domain=d,ids=[rec.id],method=method,steps=steps,
-                            derivation={'policy':policy,'proposal_sha256':_hash(raw)})
+                            derivation={'policy':policy,'proposal_sha256':proposal_hash,
+                                        'guarded':{'claim':claim.id,'evidence':proof.id,'review':'extension:'+token}})
             l.knowledge.db.commit()
         return l.resume_intake(job_id)
 
