@@ -1,0 +1,41 @@
+{
+  "contract": "v08-aba-dev336-pre-cold-audit-v1",
+  "date": "2026-12-09",
+  "head": "632e771ecbf528ba31d17337b065a992583d096a",
+  "run": 48352995638,
+  "artifact": 16307489207,
+  "bytes": 2561408,
+  "zip_sha256": "2b0b635d29df6b89ab4ccfb51b57a650ed65c26869d9101680b5e5d87eb8267a",
+  "report_sha256": "43a8066adb96f5aebac35909a8307a89bf109e13b082147a0bcdc1f97d544cde",
+  "crc_pass": true,
+  "source_identity_matches_dev334": true,
+  "material": {
+    "zero": {
+      "file_sha256": "fc1b91867e8174f75a0f691424055f3c2d4585f13049107f78035ae24f412d4d",
+      "state_sha256": "7e7fb8a0dec091c4c320bce186fa9e2833bcba5dfe4aea28563d759be1c3cbf7",
+      "parameters": 395328
+    },
+    "perturbed": {
+      "file_sha256": "3cc7cfb3c2f22e902b96fd03a411dc0b795fa4b6d345cd35689de9cb0847373b",
+      "state_sha256": "08eaeecf4e1cb5e85d1f03513274f8b24956f1b35e4b79cbb9018dcd9bef8e6b",
+      "parameters": 395328
+    }
+  },
+  "material_file_and_state_hashes_verified": true,
+  "arm_flags_recomputed": 18,
+  "parity_pass": 18,
+  "zero_identity_pass": 6,
+  "nonzero_intervention_pass": 6,
+  "deny_ok": true,
+  "base_cache_tokens_match": 6,
+  "base_cache_logit_hashes_match": 0,
+  "base_full_processed_input_tokens": 612,
+  "base_cached_processed_input_tokens": 106,
+  "full_to_cached_processed_tokens_ratio": 5.773584905660377,
+  "technical_full_prefix_gate": true,
+  "cold": "pending",
+  "training_steps": 0,
+  "admission": false,
+  "cache_equivalence_claim": false,
+  "scope": "Independent archive and material byte/state hashes and recorded metrics recount; not independent model inference, runtime latency or FLOP ratio."
+}

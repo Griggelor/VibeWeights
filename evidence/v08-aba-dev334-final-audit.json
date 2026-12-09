@@ -1,0 +1,84 @@
+{
+  "contract": "v08-aba-dev334-final-audit-v1",
+  "date": "2026-12-09",
+  "head": "4fffa8948eac09586990ec721286fb32cc2668a8",
+  "run": 48350359322,
+  "artifact": 16309211218,
+  "bytes": 2562728,
+  "zip_sha256": "1170a62fe43997351f32b2c59586e53fbb6cf1629c4eaea5b0ffd2c4b31490f0",
+  "report_sha256": "48ee66dd8cf6891d1a8a07489802ba67198bd7b5d6926e947370d4cbe5a0e771",
+  "crc_pass": true,
+  "source": {
+    "repo": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "parameters": 3836021760,
+    "hidden": 3072,
+    "layers": 32,
+    "state_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2"
+  },
+  "material": {
+    "zero": {
+      "file_sha256": "1932b73f1a0767bb896bba729926935f9bc0a66274d3e472f302642f2f187426",
+      "state_sha256": "249fdaa4805fd59cb360cf544c9f30cc6549bd475189ac123e6b068ea7b5bc6c",
+      "parameters": 395328,
+      "output_nonzero": 0
+    },
+    "perturbed": {
+      "file_sha256": "a888da1e8778dc2460617ecbfdbc6f1a75dfc161e2f86a4ed347196fd74c9c1a",
+      "state_sha256": "045dabdce8342e535d454449f50d9a4ce50403548f3f9b10677987c8ac139ca1",
+      "parameters": 395328,
+      "output_nonzero": 98304
+    }
+  },
+  "material_file_and_state_hashes_recomputed": true,
+  "arm_flags_recomputed": 12,
+  "parity_pass": 10,
+  "zero_identity_pass": 4,
+  "interventions_pass": 4,
+  "deny_ok": true,
+  "failures": [
+    {
+      "case": 3,
+      "arms": [
+        "base",
+        "zero"
+      ],
+      "full_tokens": [
+        16,
+        13,
+        125496,
+        2228,
+        844,
+        124574,
+        988,
+        2812
+      ],
+      "cached_tokens": [
+        16,
+        13,
+        125496,
+        2228,
+        844,
+        124574,
+        988,
+        25
+      ],
+      "max_error": 0.25,
+      "max_kl": 0.007841356098651886,
+      "kl_threshold": 0.002,
+      "first_logit_hash_difference_step": 3,
+      "environment": "STAGNATION"
+    }
+  ],
+  "technical_transport_gate": false,
+  "cold": "exact",
+  "training_steps": 0,
+  "admission": false,
+  "scope": "Independent archive and material byte/state hashes and recorded metrics recount; not independent model inference. Native source hash reported by actual run, not locally rehashed. Arithmetic root cause not established.",
+  "pre_cold_artifact": 16308432867,
+  "pre_cold_payloads_byte_exact": true,
+  "cold_sha256": "f6b6a4a8e1a5ea4395d743ed6183fc5ba49e646a3709faacf25f1f5f26c751c9",
+  "cold_training_steps": 0,
+  "cold_result_exact": true,
+  "workflow_conclusion": "success"
+}
