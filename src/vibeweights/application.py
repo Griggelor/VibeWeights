@@ -73,7 +73,7 @@ class BaselineApplication:
 
 class Application:
     """Default v0.4 path; v0.3 remains an explicit comparison reference."""
-    def __init__(self,root,*,memory_path=':memory:',journal_path=':memory:',cooperation_path=None):
+    def __init__(self,root,*,memory_path=':memory:',journal_path=':memory:',cooperation_path=None,dialogue_owner=None,dialogue_teacher=None,allow_dialogue_text=False):
         from .coalition import Cooperation
         from .coalition_arithmetic import ArithmeticCoalitions
         self.memory=Memory(memory_path)
@@ -83,7 +83,14 @@ class Application:
             weights=LexicalWeights.load(root); self.encoder=WeightedInput(weights); self.decoder=WeightedOutput(weights)
             self.journal=SessionJournal(journal_path)
             self.learning=LearningLedger(self.journal.db)
+            self.dialogue_mode=None
+            if dialogue_owner is not None:
+                from .dialogue_application import DialogueMode
+                self.dialogue_mode=DialogueMode(self.journal,self.learning,owner=dialogue_owner,teacher=dialogue_teacher,allow_local_text=allow_dialogue_text)
+            elif dialogue_teacher is not None or allow_dialogue_text:
+                raise ContractError('dialogue explicit owner required')
         except Exception:
+            if hasattr(self,'journal'): self.journal.close()
             if hasattr(self,'cooperation'): self.cooperation.close()
             self.memory.close(); raise
     def close(self):
@@ -124,6 +131,10 @@ class Application:
             self.learning.record(session,text,response,identities,parent_answer_id)
             self.journal.db.execute('INSERT INTO turns(session,request,response) VALUES(?,?,?)',(session,text,json.dumps(response,ensure_ascii=False)))
         return response
+
+    def dialogue(self,text,**kwargs):
+        if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
+        return self.dialogue_mode.run(text,**kwargs)
 
     def feedback(self,answer_id,kind,note='',*,session='default'):
         self.journal.check(session)

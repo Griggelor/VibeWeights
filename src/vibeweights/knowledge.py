@@ -60,6 +60,17 @@ class Access:
 class KnowledgeLedger:
     def __init__(self,path):
         self.db=sqlite3.connect(path,timeout=2)
+        self._owns_connection=True
+        try: self._initialize()
+        except BaseException: self.db.close(); raise
+    @classmethod
+    def on_connection(cls,db):
+        """Share an idle trusted application's existing SQLite transaction boundary."""
+        if type(db) is not sqlite3.Connection or db.in_transaction:
+            raise ContractError('idle application connection required')
+        obj=cls.__new__(cls); obj.db=db; obj._owns_connection=False
+        obj._initialize(); return obj
+    def _initialize(self):
         self.db.execute('PRAGMA foreign_keys=ON')
         self.db.executescript('''
         CREATE TABLE IF NOT EXISTS knowledge_v1(
@@ -81,7 +92,8 @@ class KnowledgeLedger:
           dst INTEGER NOT NULL REFERENCES knowledge_v1(id), PRIMARY KEY(src,relation,dst));
         CREATE INDEX IF NOT EXISTS knowledge_links_reverse_v1 ON knowledge_links_v1(dst,relation,src);
         ''')
-    def close(self): self.db.close()
+    def close(self):
+        if self._owns_connection: self.db.close()
     def __enter__(self): return self
     def __exit__(self,*args): self.close()
     @staticmethod
