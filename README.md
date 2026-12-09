@@ -1,5 +1,7 @@
 # VibeWeights
 
+**Current ABA research pointer (09.12.2026):** dev233 integrated; dev326 final exact cold but address FAIL and zero renderer training; dev327 final bounded single-entity address PASS (24/24 known, 42/48 near unknown rejection, 72/72 span, exact cold); dev328 frozen domain+span native composition candidate running. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV328.md). No semantic recall, autonomous growth, foreign assimilation or admission. Earlier pointers below historical.
+
 **Current ABA research pointer (09.12.2026):** dev233 integrated; dev325 final bounded relevance PASS68/68 and exact cold, known slot24/24 but free recall0/24; dev326 native rendering pending; dev327 independent complete entity localization/identity diagnostic started. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV327.md). No general assimilation or admission. Earlier pointers below historical.
 
 **Current ABA research pointer (09.12.2026):** dev233 integrated; dev324 boundary veto FAIL despite better unknown rejection; dev325 preliminary bounded relevance PASS68/68, native known recall0/24; dev326 conditional known rendering with pinned improved gate started. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV326.md). No general assimilation or admission. Earlier pointers below historical.
