@@ -1,0 +1,91 @@
+{
+  "contract": "dev273-dialogue-chatlog-reasoner-actual-audit-v1",
+  "head": "266c63de8c613bcf388e463219a15bc6df0802bf",
+  "run": 48041277923,
+  "cpu_run": 48041277571,
+  "cohort": "a9215dc5abfc5bb6d7aba490e323aeca5ef7bb05364642fbdcd40e3da44e2f44",
+  "models": {
+    "qwen_small": {
+      "artifact": 16158694368,
+      "zip_sha256": "7e6a9f6be0fcdccd377e2213fcd06a13661b2114cbc9fb4d29447fdef4df7913",
+      "report_sha256": "f15fab4fed2f4d0015a3ed4bd688d1ba3f702142e6f3ffcc602470e4be9cb1a0",
+      "cold_sha256": "47d15815a39cb8218913d43f0015aeff9f580f2ce8863d3f57cf449fd33b29e6",
+      "traces_sha256": "781db72219d71c4d09261665dc1ac1c0aedc2cdb53733e2a67d77b5215634edf",
+      "memory": {
+        "positive": 2,
+        "negative": 1,
+        "calls": 32,
+        "input_tokens": 4670,
+        "output_tokens": 592,
+        "invalid_query_responses": 0
+      },
+      "chatlog": {
+        "positive": 0,
+        "negative": 8,
+        "calls": 20,
+        "input_tokens": 4060,
+        "output_tokens": 45,
+        "invalid_query_responses": 0
+      },
+      "frozen": {
+        "positive": 0,
+        "negative": 8,
+        "calls": 20,
+        "input_tokens": 2828,
+        "output_tokens": 40,
+        "invalid_query_responses": 0
+      },
+      "positive_cold": 2,
+      "corrected_positive_separate_process": 1,
+      "corrections_adopted": 2,
+      "old_invalidated": 0,
+      "experience_events_after_cold": 28,
+      "gate": false
+    },
+    "qwen_larger": {
+      "artifact": 16159567163,
+      "zip_sha256": "589e089cfa1190e64f77998d9c03d39b8d5990321766291f02c3c47f9f897356",
+      "report_sha256": "fb37934c08b7c5edf62b9c7b5a2a5d75b393c7ecd851b62ea1082fae2267232c",
+      "cold_sha256": "c93acb3ab30879d6befd29c351f3a62e168e7ce658b61bf5a5bfa835f4733c4d",
+      "traces_sha256": "231ebc07dc562f0b9b03183f40c6e6f59490311b03cebc37eed43b1acbddc748",
+      "memory": {
+        "positive": 0,
+        "negative": 3,
+        "calls": 32,
+        "input_tokens": 4670,
+        "output_tokens": 422,
+        "invalid_query_responses": 9
+      },
+      "chatlog": {
+        "positive": 0,
+        "negative": 0,
+        "calls": 20,
+        "input_tokens": 4060,
+        "output_tokens": 1920,
+        "invalid_query_responses": 20
+      },
+      "frozen": {
+        "positive": 10,
+        "negative": 0,
+        "calls": 20,
+        "input_tokens": 2828,
+        "output_tokens": 454,
+        "invalid_query_responses": 2
+      },
+      "positive_cold": 0,
+      "corrected_positive_separate_process": 0,
+      "corrections_adopted": 1,
+      "old_invalidated": 0,
+      "experience_events_after_cold": 4,
+      "gate": false
+    }
+  },
+  "actual_model_outputs": 144,
+  "original_weights_unchanged": true,
+  "sqlite_quick_check": "8/8 ok",
+  "cold_old_new_status_id_matches": 16,
+  "full_dl1_pass": false,
+  "promotion": false,
+  "audit": "Downloaded both ZIPs, verified SHA256 and CRC; independently recounted all 120 language query scores, actual call counts and token totals, inspected all 8 SQLite quick_checks and experience rows. All 144 traces contain raw output. Separate process cold report records 16/16 exact old/new status and ID matches, only one corrected positive; matches of absent IDs are not positive recall. No local inference.",
+  "interpretation": "Both bounded gates fail. Small model text reasoner returns correct null on negatives but also misses all positives; larger no-context arm extracts correct pairs on 10/12 positive questions despite lacking premises and fails all negatives, not evidence of valid reasoning. Memory failures include reversed queries and invented numeric IDs. Explicit adoption is host-supervised. No equal realized compute or general DL1 claim."
+}

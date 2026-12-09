@@ -1,0 +1,24 @@
+{
+  "head": "7699fc8124c93332dd092998a9162d28ddc63181",
+  "run_id": 47699595188,
+  "job_id": 146240359653,
+  "artifact_id": 16008482422,
+  "artifact_sha256": "f4d13b6e9705f57fdbbf0eb93bb3ca1d40a267e455ef8d992a754b09fdb9ae56",
+  "cohort": {
+    "contract": "serial-six-assimilation-cohort-v1",
+    "status": "PREPARED",
+    "excluded_count": 8506,
+    "new_structures": 192,
+    "excluded_sha256": "f40308c579c67c207168fb3ed8627e2e9ae87dc34ce705e9d92b12e788c935b5",
+    "raw_sha256": "203301aa45bb1f9c3e6391321348fa6847ec96426e86766ccf9cc191e67264cd",
+    "data_sha256": "2de4f027e6040737135e2c78fd4e9c26be33cd43051cef5b0eb8c495d433e300",
+    "practice_cases": 104,
+    "held_cases": 104,
+    "native_episodes": 0,
+    "admission_authorized": false
+  },
+  "measurement_head": "f6e44d7d0cbe614bca532cf1316d93974d695efd",
+  "measurement_run": 47699859195,
+  "measurement_verified": false,
+  "extraction": "actual decoded job logs"
+}
