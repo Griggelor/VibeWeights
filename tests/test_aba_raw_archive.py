@@ -52,5 +52,29 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(len(m.verify(p,pin)['members']),3)
 
 
+    def test_transport_cold_and_member_binding(self):
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t);result={'rows':[{'parity':False}]}
+            material={n:{'file_sha256':hashlib.sha256(n.encode()).hexdigest()} for n in ('zero','perturbed')}
+            files={'report.json':json.dumps({'status':'COMPLETED','training_steps':0,
+                'admission':False,'source_and_material_unchanged':True,
+                'technical_transport_gate':False,'material':material,'result':result}),
+                'cold.json':json.dumps({'cold_exact':True,'training_steps':0,'result':result}),
+                'zero.safetensors':'zero','perturbed.safetensors':'perturbed'}
+            p,pin=self.make(d,files);pin['transport_cold']=True
+            pin['member_sha256']={k:hashlib.sha256(v.encode()).hexdigest() for k,v in files.items()}
+            self.assertEqual(len(m.verify(p,pin)['members']),4)
+            pin['member_sha256']['cold.json']='0'*64
+            with self.assertRaises(ValueError):m.verify(p,pin)
+            del pin['member_sha256']
+            files['cold.json']=json.dumps({'cold_exact':True,'training_steps':0,'result':{}})
+            p,pin=self.make(d,files);pin['transport_cold']=True
+            with self.assertRaises(ValueError):m.verify(p,pin)
+            files['cold.json']=json.dumps({'cold_exact':True,'training_steps':0,'result':result})
+            files['zero.safetensors']='wrong'
+            p,pin=self.make(d,files);pin['transport_cold']=True
+            with self.assertRaises(ValueError):m.verify(p,pin)
+
+
 if __name__=='__main__':
     unittest.main()
