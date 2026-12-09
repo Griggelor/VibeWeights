@@ -1,0 +1,78 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-09",
+  "target": "2e03393c28aefd4f336bd3e30ac8bc0730a37bba",
+  "draft": true,
+  "scope": "Eight exact reconciled-head dev273,275,277,279 original ZIPs, all negative. Exact outer bytes pinned; existing verifier produces complete member hash manifest. Dev273 cold ID/status and SQLite separately audited; generic preheld/transport cold contracts not applicable.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev273-dev279-reconciled",
+      "artifacts": [
+        {
+          "dev": 273,
+          "run": 48399653339,
+          "id": 16334171134,
+          "bytes": 83630,
+          "sha256": "8c066053a3b39e3c169e8d9b04b45f13c033012dbee987daf852573d5635f5cb",
+          "name": "dev273-artifact-16334171134.zip"
+        },
+        {
+          "dev": 273,
+          "run": 48399653339,
+          "id": 16331518708,
+          "bytes": 98482,
+          "sha256": "c81bc68eb14616ba0e38f30fb3d0499f2cbd67eeb0d311ad5c916eefc434e888",
+          "name": "dev273-artifact-16331518708.zip"
+        },
+        {
+          "dev": 275,
+          "run": 48399932181,
+          "id": 16334555306,
+          "bytes": 12852,
+          "sha256": "9edcbbfbaae2d1edaf920f1b58f8499a69e35a38903a9d207944fb6ef6b7c136",
+          "name": "dev275-artifact-16334555306.zip"
+        },
+        {
+          "dev": 275,
+          "run": 48399932181,
+          "id": 16333845703,
+          "bytes": 12811,
+          "sha256": "509882631eda09da6583b3f35dccbb8d49a08720149f16dcabc8f689647801a3",
+          "name": "dev275-artifact-16333845703.zip"
+        },
+        {
+          "dev": 277,
+          "run": 48400057832,
+          "id": 16333510661,
+          "bytes": 2759528,
+          "sha256": "9fbfb94f6d737f6feddf5613193f87addc29d8bca9f5a31e5bbc2571336bc7eb",
+          "name": "dev277-artifact-16333510661.zip"
+        },
+        {
+          "dev": 277,
+          "run": 48400057832,
+          "id": 16331104772,
+          "bytes": 2942391,
+          "sha256": "34b8e273ff25cc65db2f6b2e4318158b570b0449a5f2e0fe8feb312a0402b034",
+          "name": "dev277-artifact-16331104772.zip"
+        },
+        {
+          "dev": 279,
+          "run": 48404721368,
+          "id": 16336375649,
+          "bytes": 2962387,
+          "sha256": "3084cbf0407e1f9ecb34f0bda977af541756c4a564e35ccd797c2e29b0341ecc",
+          "name": "dev279-artifact-16336375649.zip"
+        },
+        {
+          "dev": 279,
+          "run": 48404721368,
+          "id": 16336011199,
+          "bytes": 2780663,
+          "sha256": "46bf1f27a6aaed6cc5afd383c883823191702df33e19001d7f51e49593cd4e47",
+          "name": "dev279-artifact-16336011199.zip"
+        }
+      ]
+    }
+  }
+}
