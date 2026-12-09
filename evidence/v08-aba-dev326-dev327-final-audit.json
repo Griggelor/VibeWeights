@@ -1,0 +1,71 @@
+{
+  "contract": "v08-aba-dev326-dev327-final-local-audit",
+  "date": "2026-12-09",
+  "scope": "local ZIP CRC, SHA256, reconstructed tensor state hashes, recorded decision consistency, exact cold rows; no independent model execution",
+  "dev326": {
+    "run": 48280633546,
+    "artifact": 16273084804,
+    "zip_sha256": "772c2b24857f54198f19d219da78f60eff3e6f117e985083fca1f773f52daef3",
+    "report_sha256": "4171fc0f2103274c8f0b84ed5dda17352f095842fe521d4c7e98dc69a3752ec7",
+    "cold_sha256": "6419ef758b63a547a0e90593963fb45e9fb5a8590fa407fa0555fb910ecc277e",
+    "crc_pass": true,
+    "file_and_state_pins_verified": 7,
+    "preheld_hash_verified": true,
+    "preliminary_members_byte_exact": 10,
+    "cold_exact": true,
+    "cold_steps": 0,
+    "recorded_address_correctness_recomputed": 152,
+    "training_authorized": false,
+    "renderer_training_steps": 0,
+    "validation": {
+      "old": 8,
+      "new": 4,
+      "unknown": 4,
+      "neutral": 8
+    },
+    "held": {
+      "old": 8,
+      "new": 4,
+      "unknown": 2,
+      "neutral": 8
+    },
+    "bounded_composed_rendering_gate": false
+  },
+  "dev327": {
+    "run": 48283437624,
+    "artifact": 16274110551,
+    "zip_sha256": "ae4ae5b7cc05c5f23d8c91dc6814b5673a35498a611243b8cdbf88b908d1935a",
+    "report_sha256": "9a849814a7389b16b9e2b9b09a776eece84bc01ba0b344fe0b3375bb627548d7",
+    "cold_sha256": "33b5a1d5f111784efedafef94d1ab9dfd6521ca90447b9a965adeff2f9b2e830",
+    "crc_pass": true,
+    "file_and_state_pins_verified": 8,
+    "preheld_hash_verified": true,
+    "cold_exact": true,
+    "cold_steps": 0,
+    "recorded_decisions_checked": 672,
+    "whole_span_score_decisions_recomputed": 504,
+    "prior_decisions_read_from_report": 168,
+    "selected_offsets": [
+      0,
+      0
+    ],
+    "validation": {
+      "old": 16,
+      "new": 8,
+      "unknown": 22
+    },
+    "held": {
+      "old": 16,
+      "new": 8,
+      "unknown": 42,
+      "span_exact": 72,
+      "collisions": 0
+    },
+    "prior_held_unknown": 16,
+    "inside_held_unknown": 32,
+    "oracle_held_unknown": 42,
+    "training_steps": 360,
+    "bounded_single_entity_address_gate": true
+  },
+  "admission": false
+}
