@@ -1,0 +1,62 @@
+{
+  "contract": "dev234-local-activation-component-summary-v1",
+  "status": "COMPLETED",
+  "scope": "Practice-only actual local solo activation component, not full seven-owner assimilation",
+  "measurement_pass": true,
+  "component_pass": true,
+  "gates": {
+    "exact_initial_heads": true,
+    "practice_only": true,
+    "plastic_actual_positive_updates": true,
+    "plastic_new_activation": true,
+    "frozen_no_activation": true,
+    "old_contexts_neutral": true,
+    "frozen_no_update": true
+  },
+  "practice_sha256": "d4e3dd6bdb3621c44e05302a080220c8887345a6d68c72ee9bdf94c9bfdfb751",
+  "initial_heads_sha256": "23216c66e73163db1db47e5a51e9bf1f73661fea0ef4a70e9594528807584e5d",
+  "candidate_sha256": "e0ad9593ed01c55caf30873b594a73b0876c99c10a9c2ba9d3d92b08a2c43470",
+  "source_database_sha256": "77518e980748096de883cdc66323979c4200023baf97b9663e1c0dcb5273eb82",
+  "source_unchanged": true,
+  "held_accessed": false,
+  "old_peer_native_execution": false,
+  "full_application_readback": false,
+  "native_population_episodes": 0,
+  "natural_assimilation_established": false,
+  "admission_authorized": false,
+  "arms": {
+    "plastic": {
+      "native_forwards": 462,
+      "actual_solo_calls": 54,
+      "positive_steps": 42,
+      "local_steps": 54,
+      "first_self_activation_practice_index_zero_based": 38,
+      "final_slot17": 0.9989145994186401,
+      "final_heads_sha256": "946bd08b0a9077d592c3cd13f0ee865c91e69fbdf90ee4557a60703ae68f2d8e",
+      "retrospective_practice_self_activation_new": 56,
+      "retrospective_practice_self_activation_other": 0,
+      "final_record_sha256": "956357a32f110e0411f806454e5b29e135b713b141db4c7dfd4cf3741f0a453d"
+    },
+    "frozen": {
+      "native_forwards": 99,
+      "actual_solo_calls": 21,
+      "positive_steps": 0,
+      "local_steps": 0,
+      "first_self_activation_practice_index_zero_based": null,
+      "final_slot17": 0,
+      "final_heads_sha256": "23216c66e73163db1db47e5a51e9bf1f73661fea0ef4a70e9594528807584e5d",
+      "retrospective_practice_self_activation_new": 0,
+      "retrospective_practice_self_activation_other": 0,
+      "final_record_sha256": "470c3e9c465cc1aaa149b4d5cd4e8ea692a72989721f5c256d76dadf1e89bc79"
+    }
+  },
+  "records_sha256": "a0c5e2f49d5659043ad9788c86890b5cc8df7be4758d243902dbfbe9d89654d7",
+  "actual_report_sha256": "c6d976db09e2c630eb6eeb69ee58fb4aceb21020c67a4e7d0dfa37f05d91e190",
+  "local_evidence_zip_sha256": "3dd52bb143495c8247be1f0565cb950f3c51f060a6049399694ad389418b34fe",
+  "verified_git_blobs": {
+    "selection_and_step": "8f388a0de280a948b46bfcef92b976e527d5b68b",
+    "local_runner": "43a31998463acd472fbc97ac453edd8602611d01",
+    "snapshot": "95e2d742e12f43bf396aaddb275008a972286758"
+  },
+  "reuse_learned_head_for_full_experiment": false
+}

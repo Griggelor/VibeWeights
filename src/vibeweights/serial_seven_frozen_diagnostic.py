@@ -4,6 +4,7 @@ No receipt is appended to the historical population. This is a bounded
 external diagnostic, not a production scheduler or natural assimilation.
 """
 import math
+from itertools import combinations
 from .qwen3_fragments import _hash
 from .serial_perception_migration import encode
 from .serial_persistent_runtime import _head_pin
@@ -31,14 +32,42 @@ def inspect_groups(peers,heads,registry,payload,*,episode,grant):
             and grant["learning_authorized"] is False and grant["population_episode_authorized"] is False
             and grant["admission_authorized"] is False,"seven exact frozen experimental grant")
     z=encode(registry,payload);scores={o:math.fsum(a*b for a,b in zip(heads[o,""][0],z)) for o in owners}
-    total=full_subset_plan(peers,payload)
-    require(all(total[k]<=budget[k] for k in METRICS),"seven aggregate diagnostic budget")
+    total,actual,rows=execute_selected(peers,heads,z,payload,episode=episode,grant=grant,
+                                      members=tuple(sorted(owners)),scope="dev232-seven-diagnostic")
+    require(len(rows)==128 and actual["owner_steps"]==448,"seven full diagnostic coverage")
+    return {"episode":episode,"payload_sha256":_hash(payload),"scores":scores,
+            "self_activated":[o for o in owners if scores[o]>.35],"planned":total,"actual":actual,"attempts":rows}
+
+def execute_selected(peers,heads,z,payload,*,episode,grant,members,scope):
+    """Shared bounded local transport for actual membership interventions.
+
+    Callers bind schedule, selection, head state and authority separately.
+    No verifier or teacher is available here. No historical writes.
+    """
+    owners={o:p.artifact_sha256 for o,p in sorted(peers.items())}
+    require(len(owners)==7 and owners==grant["owners"] and type(members) is tuple
+            and members==tuple(sorted(set(members))) and set(members)<=set(owners)
+            and scope in ("dev232-seven-diagnostic","dev234-seven-experiment"),
+            "seven bounded selected membership")
+    budget=normalize_budget(grant["budget"])
+    require(budget==BUDGET and len(z)==32 and sum(z)==1. and all(v in (0.,1.) for v in z),
+            "seven exact diagnostic budget and impulse")
+    member_sets=tuple(g for n in range(len(members)+1) for g in combinations(members,n))
+    costs={o:peers[o].cost(payload) for o in members}
+    require(all(set(c)==set(METRICS)-{"subsets","oracle_calls"} and c["owner_steps"]==1
+                and all(type(v) is int and v>=0 for v in c.values()) for c in costs.values()),
+            "seven selected local cost schema")
+    total={**ZERO,"subsets":len(member_sets),"oracle_calls":len(member_sets)}
+    for g in member_sets:
+        for o in g:
+            for k,v in costs[o].items():total[k]+=v
+    require(all(total[k]<=budget[k] for k in METRICS),"seven aggregate selected budget")
     actual=dict(ZERO);rows=[]
-    for idx,group in enumerate(groups(owners)):
+    for idx,group in enumerate(member_sets):
         cap={**ZERO,"subsets":1,"oracle_calls":1}
         for o in group:
-            for k,v in peers[o].cost(payload).items():cap[k]+=v
-        ws=SerialWorkspace(session="dev232-seven-diagnostic",episode=episode,
+            for k,v in costs[o].items():cap[k]+=v
+        ws=SerialWorkspace(session=scope,episode=episode,
              attempt=f"{idx}-{_hash([_hash(grant),episode,group])}",population_sha256=grant["experiment_population_sha256"],
              payload_sha256=_hash(payload),owners=owners,eligible=group,limits=limits(payload,receivers=3))
         ps=[peers[o] for o in group]
@@ -64,7 +93,6 @@ def inspect_groups(peers,heads,registry,payload,*,episode,grant):
         for k in METRICS:actual[k]+=usage[k]
         rows.append({"members":list(group),"candidate":math.fsum(contributions.values()),"contributions":contributions,
                      "usage":usage,"workspace":record,"workspace_sha256":_hash(record),"consent":decisions})
-    require(len(rows)==128 and actual["owner_steps"]==448 and all(actual[k]<=total[k] for k in METRICS),
-            "seven full diagnostic coverage")
-    return {"episode":episode,"payload_sha256":_hash(payload),"scores":scores,
-            "self_activated":[o for o in owners if scores[o]>.35],"planned":total,"actual":actual,"attempts":rows}
+    require(len(rows)==len(member_sets) and all(actual[k]<=total[k] for k in METRICS),
+            "seven exact selected intervention coverage")
+    return total,actual,rows
