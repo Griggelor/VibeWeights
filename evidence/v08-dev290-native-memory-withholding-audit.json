@@ -1,0 +1,90 @@
+{
+  "contract": "dev290-independent-artifact-audit-v1",
+  "date": "2026-12-08",
+  "measured_head": "4d0dea20cb4cd129354ec957946ecc9ad88d4f2b",
+  "actual_run": 48084722034,
+  "cpu_run": 48084721804,
+  "cpu_jobs_passed": 4,
+  "technical_jobs_passed": 2,
+  "cohort": "c2b3709e56565eae676afcc75f26563432a46b47d52830b9f1fdb4827acd6645",
+  "checks": [
+    "ZIP SHA256 matches Actions metadata",
+    "report and ledger SHA256",
+    "report prefix/head hashes match pinned code",
+    "24 unique tasks and five arm identities/model",
+    "all 240 score argmax predictions, target/alternative labels, original-task Environment oracle release, exact READ traces, invocation views and database payloads",
+    "SQLite integrity_check and foreign_key_check, 25 records and heads/model, zero experience events",
+    "recomputed all preregistered counts and gates"
+  ],
+  "models": {
+    "qwen": {
+      "artifact": 16177388775,
+      "job": 147542003529,
+      "archive_sha256": "a5deb28750c0ac5e27067143ef145accdae5cd0f5bde0552141c6b5513e7776a",
+      "report_sha256": "b4d2de504a6692dea5a849447aa960a1e2117a1635cc8dc53317bf2f1a4bd57b",
+      "ledger_sha256": "9478147aa5630c518a5ef6cd50c0f58d115a9bdc7d580850784d1a0bedfa1937",
+      "prefix_sha256": "48138f9205a2836e38d97614261f0fb45f04e64aa847d060c8e9210caddb87cd",
+      "head_sha256": "3a85cdad28e4d36ff42bee52953dd49a9a858bc2cb828f24281419e454d461c4",
+      "counts": {
+        "full": 21,
+        "repeat": 21,
+        "without_payload": 8,
+        "without_distractor": 21,
+        "substitution": 1
+      },
+      "alternative_correct": 21,
+      "positive_omission_correct": 0,
+      "unknown_omission_correct": 8,
+      "native_calls": 120,
+      "score_invariance": {
+        "repeat": 24,
+        "without_distractor": 24
+      },
+      "bounded_gate": false,
+      "integrity": "ok",
+      "foreign_key_violations": 0,
+      "experience_events": 0,
+      "records": 25,
+      "source_and_head_unchanged_reported": true
+    },
+    "smol": {
+      "artifact": 16177628179,
+      "job": 147542003382,
+      "archive_sha256": "76befb47f2fbce50a6c32fef2847ac2518e8aef7c98f6e68f934aa943d7f7c8d",
+      "report_sha256": "457577b253c78b146be173cfce169bf2736552db33813f9710050ecca33fe307",
+      "ledger_sha256": "ddda3f2bf931e0831e97ef3a222e9f256b4cecab1649e03796690bc45ddd188d",
+      "prefix_sha256": "7cc39f25093c623163923df9361103949aafbdafae946c67b123b260c9dc43fe",
+      "head_sha256": "4e1ab523442e8570ea52b24f4dd5828acdcceccc4ecfc3e09354456c5dddbede",
+      "counts": {
+        "full": 22,
+        "repeat": 22,
+        "without_payload": 8,
+        "without_distractor": 22,
+        "substitution": 1
+      },
+      "alternative_correct": 22,
+      "positive_omission_correct": 8,
+      "unknown_omission_correct": 0,
+      "native_calls": 120,
+      "score_invariance": {
+        "repeat": 24,
+        "without_distractor": 24
+      },
+      "bounded_gate": false,
+      "integrity": "ok",
+      "foreign_key_violations": 0,
+      "experience_events": 0,
+      "records": 25,
+      "source_and_head_unchanged_reported": true
+    }
+  },
+  "limitations": [
+    "Artifact audit only; no new native inference or independent weight reconstruction.",
+    "Fixed neutral replacement text and host-selected typed payload IDs; no learned retrieval, generalized necessity or matched FLOPs.",
+    "Substitution original-target release remains distinct from alternative-label accuracy.",
+    "Actions ZIP archives expire 2027-03-08; full raw archival preservation remains open."
+  ],
+  "causal_experience_admitted": false,
+  "promotion": false,
+  "full_dl1_pass": false
+}

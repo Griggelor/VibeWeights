@@ -1,0 +1,141 @@
+{
+  "contract": "aba-dev316-contrastive-span-actual-audit-v1",
+  "date": "2026-12-08",
+  "head": "5edcdcdc4d004d733b32a395468a9d63d28c3bd4",
+  "run": 48164005544,
+  "job": 147823836519,
+  "artifact": 16221841660,
+  "zip_sha256": "e80c92207d16be1e17e7f3926823c0ed55f2734149ba5e09a9a6979139cfd5bd",
+  "report_sha256": "38ec015338d487fa456644a2c4f5da4e630ecc575c463901a62456cb1d72ec33",
+  "cold_sha256": "114ccf4cc42563c10907c562f86c800024d3dc83067cff4c92dc5c189bc1b206",
+  "address_qualification_sha256": "7b57521444427deb8fce72d17245721c7d38e6796a7e8c9b52100c5308bac316",
+  "preheld_sha256": "8270fbf9f25aaf4c2acde9f493f5729f69bfcdebcb954f3269f859ac4f37b6fa",
+  "cohort": "1bb619d1feba5deaa6045c7e8c56011fd94ed2b87ce1ba646066046996e84937",
+  "source_state_before": "e49a5de2cd13b4ae8bf6b5f4ba81851c4ebdddf12c9d28a0f426f8bbdf3668b7",
+  "source_unchanged": true,
+  "materials": {
+    "keys-early": {
+      "file": "e543d241700d5c96c5a1ab27f83a7518ece025e473b87ccc01f3fc129630aa7e",
+      "state": "97fa1896c33048e6ac952f42a70fc79954aba7b98afc8f836c7571ba2e8f4011"
+    },
+    "keys-self": {
+      "file": "61d35174fba5e188ca4d273cc42236b7294855711e6f9a2c3ec7eaeedc2c5868",
+      "state": "74f9c57b23419d03cee9ae6db1a99d372a6d104c850f8e6d9d96bdc781289af6"
+    },
+    "world-a": {
+      "file": "693d6d69a307ffd13619ae770723de05dbf5a24977a61d732eb1251f1ad140a0",
+      "state": "2de0aea58c8e5f5c4a4a4ba06cf2f2e17d2da1e7c0812d22551459cee9afeabc"
+    },
+    "world-b": {
+      "file": "c99535841ec3bcf3ae7c1ddbb09d18f435815664f6eb22516d9e3cafe860055e",
+      "state": "63bd970df1d1bdf74de5bdb3b2f6b75c897dfe3dcd0efa085822f3f78d139853"
+    }
+  },
+  "key_steps": 360,
+  "value_steps": 192,
+  "held_address_rows": 56,
+  "all_address_decisions": 168,
+  "held_generation_rows": 112,
+  "calibration_grid_candidates_per_source": 104,
+  "selected": "early",
+  "address_summary_order": [
+    "known_correct",
+    "unknown_correct",
+    "neutral_correct"
+  ],
+  "calibration": {
+    "early": [
+      16,
+      8,
+      4
+    ],
+    "self": [
+      16,
+      8,
+      4
+    ],
+    "threshold": 4,
+    "margin": 6
+  },
+  "validation": {
+    "early": [
+      16,
+      8,
+      4
+    ],
+    "self": [
+      16,
+      5,
+      4
+    ]
+  },
+  "held": {
+    "early": [
+      16,
+      8,
+      4
+    ],
+    "self": [
+      16,
+      6,
+      4
+    ]
+  },
+  "validation_qualified": {
+    "early": true,
+    "self": false
+  },
+  "summary_order": [
+    "correct_a",
+    "correct_b",
+    "both_paraphrases",
+    "unknown_correct",
+    "neutral_exact"
+  ],
+  "summary": {
+    "base": [
+      0,
+      0,
+      0,
+      4,
+      4
+    ],
+    "world-a": [
+      12,
+      0,
+      4,
+      4,
+      4
+    ],
+    "world-b": [
+      0,
+      14,
+      6,
+      4,
+      4
+    ],
+    "shuffle-a": [
+      0,
+      0,
+      0,
+      4,
+      4
+    ]
+  },
+  "correct_counterfactual_flips": 10,
+  "all_unknown_neutral_exact_logit_token_pairs": 36,
+  "keys_frozen_exact": true,
+  "cold_exact": true,
+  "preheld_equal": true,
+  "address_qualification_equal": true,
+  "address_gate": true,
+  "forced_weight_knowledge_gate": false,
+  "neutral_retention_gate": true,
+  "unknown_answer_gate": false,
+  "shuffle_gate": true,
+  "bounded_qualification_gate": false,
+  "admission": false,
+  "notes": "World A outputs unknown for all four copper entities on first held template but copper on second; B outputs unknown for two copper entities on first template; known addresses remain correct. Unknown and neutral all exact original base tokens/logit hashes in both banks and shuffle, including a false glass claim by base for unlisted Pelvurik. The bounded answer grammar rejects longer correct-looking phrases; no posthoc rescoring. Same learned entities in new phrasings; no unseen-fact or autonomy claim. Shuffle may reject address rather than preserve relevance, so not proof of earlier-layer superiority.",
+  "scope": "Local ZIP CRC and SHA, all four material file/state hashes reconstructed from header/data; exact keys compared across both worlds, both 104-candidate calibration grid searches and 168 address decisions independently recomputed, all 112 response parses/summary/gates checked, exact cold rows and preheld/qualification manifests. Standalone standard-library audit script exercised on actual ZIP. No independent full model rerun locally; source unchanged per report.",
+  "raw_expiry": "2027-03-08"
+}
