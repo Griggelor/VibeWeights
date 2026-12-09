@@ -1,0 +1,211 @@
+{
+  "contract": "v08-sequential-integration-receipt-dev271-v1",
+  "date": "2026-12-09",
+  "previous_receipt": "v08-integration-dev270-receipt.json",
+  "stage": {
+    "dev": 271,
+    "pr": 277,
+    "head": "da59a4d5eb630508885df000417e53bf60327fe6",
+    "base": "b06067113e245c9b8e11ae5ec57893ada455527a",
+    "merge": "2e03393c28aefd4f336bd3e30ac8bc0730a37bba",
+    "tree": "be692fa0cc2321490ede936a44a6c8f3caccf646",
+    "prior_main_cpu": 48405610101,
+    "runs": [
+      48358190221,
+      48358190223
+    ],
+    "all_observed_candidate_runs_success": true,
+    "base_and_postmerge_tree_exact": true,
+    "scientific_gate": false
+  },
+  "final_main": "2e03393c28aefd4f336bd3e30ac8bc0730a37bba",
+  "final_main_cpu": {
+    "id": 48408001384,
+    "status": "in_progress_at_snapshot"
+  },
+  "archives": {
+    "pr346": {
+      "all_candidate_runs_success": true,
+      "original_zips": 5
+    },
+    "pr349": {
+      "all_candidate_runs_success": true,
+      "original_zips": 16
+    },
+    "pr351": {
+      "base": "e62e2baf6300c3f745e001c1984808a04301e1c9",
+      "head": "2348a0c26e60012fd837859bd24cbdef8ed340ed",
+      "tree": "518ed99baed30ba576a0d3176c1b990b389197b2",
+      "original_zips": 8,
+      "verification": 48408861593,
+      "verification_success": true,
+      "cpu": 48408861343,
+      "cpu_status": "in_progress_at_snapshot"
+    }
+  },
+  "dev279_284_runs_success": [
+    48404721366,
+    48404721368,
+    48404809696,
+    48404875867,
+    48404942923,
+    48405008371,
+    48405080975
+  ],
+  "prospective": [
+    {
+      "dev": 285,
+      "pr": 291,
+      "original": "6166ef6182ee080db3336255944b2f49b0a8d1a3",
+      "base": "2348a0c26e60012fd837859bd24cbdef8ed340ed",
+      "head": "2b6c31d0804ccc8a7ae48f389350aad7ac47c0ba",
+      "tree": "06c6d6982c5d5daaf2d5b4602556ca120f3d9cc6",
+      "runs": [
+        48409067217
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 286,
+      "pr": 292,
+      "original": "9789168bcd8d6d923c801e9067b1adf278b2de7e",
+      "base": "2b6c31d0804ccc8a7ae48f389350aad7ac47c0ba",
+      "head": "a7e591abee69facb5610b5ddccbed9a392344077",
+      "tree": "fd1b35cbc426329c47fa573264e88a45eb7de858",
+      "runs": [
+        48409152468
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 287,
+      "pr": 293,
+      "original": "0bcd5a62743964de14841a684b898b37fd314c14",
+      "base": "a7e591abee69facb5610b5ddccbed9a392344077",
+      "head": "f57b3210021d369043f4fdf4c96973fd29339919",
+      "tree": "8264118db250ed498673d3fb891027357ae26d56",
+      "runs": [
+        48409228087
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 288,
+      "pr": 294,
+      "original": "e508e698c93a5d379457103f8fa7eb415f27811a",
+      "base": "f57b3210021d369043f4fdf4c96973fd29339919",
+      "head": "d42f8695ab287e37eb74d775b664aec5ad44c871",
+      "tree": "3e68bde3b59734b26c0dcd768f7373f02ff3bfda",
+      "runs": [
+        48409299273
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 289,
+      "pr": 295,
+      "original": "e43e75d592788d9dcba865ec8a3a3a838afd59cd",
+      "base": "d42f8695ab287e37eb74d775b664aec5ad44c871",
+      "head": "900e7abee4cc014a8ea1e7dbf47e609eea0160de",
+      "tree": "c0e94b40e037af466ab90af7ad8ddf658b9ea737",
+      "runs": [
+        48409369457
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 290,
+      "pr": 296,
+      "original": "4d0dea20cb4cd129354ec957946ecc9ad88d4f2b",
+      "base": "900e7abee4cc014a8ea1e7dbf47e609eea0160de",
+      "head": "9f9670173786091c389315488a1c86bbe72ce670",
+      "tree": "e2477ecd427ef5b630f8084e00f5a66d4be0c9e0",
+      "runs": [
+        48409434577,
+        48409434613
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 291,
+      "pr": 297,
+      "original": "97649c4a052101129cc99a86a9bb69580f1bc787",
+      "base": "9f9670173786091c389315488a1c86bbe72ce670",
+      "head": "78d781a3047a3743b44ae367e7d711f418b89347",
+      "tree": "51f26d301d066e128fa8723f2bff17649f51ff1c",
+      "runs": [
+        48409508181
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 292,
+      "pr": 298,
+      "original": "38d0d2e365d6ce324002a1d8a96bb11384ff560e",
+      "base": "78d781a3047a3743b44ae367e7d711f418b89347",
+      "head": "daa28c8730127e9b6dec7b1a8ac1ece08c46013d",
+      "tree": "eb78bd34059fa09de6a86797087002a33ac82615",
+      "runs": [
+        48409574690,
+        48409574732,
+        48409574678
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 293,
+      "pr": 299,
+      "original": "1f05275f0d11857dae3540750c01f166430e7a81",
+      "base": "daa28c8730127e9b6dec7b1a8ac1ece08c46013d",
+      "head": "52f683f465dc323a705c5c9671b95abba6c59905",
+      "tree": "21526faca9ecc65b35dfe4b1a530319385782c16",
+      "runs": [
+        48409637328
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 294,
+      "pr": 300,
+      "original": "f1ab6711d1ec967add054fde78e3a6c7fcb44e80",
+      "base": "52f683f465dc323a705c5c9671b95abba6c59905",
+      "head": "e7ab43d7050a1926cc38cc7cb2f91d1a65209f14",
+      "tree": "f067f0deec4dab7ea48bcea3f04c012f9737213e",
+      "runs": [
+        48409707065
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 295,
+      "pr": 301,
+      "original": "f4fd8d93f850b060ffe07a4a5808161ea27ec671",
+      "base": "e7ab43d7050a1926cc38cc7cb2f91d1a65209f14",
+      "head": "eb2b87dfba9c8ddf29714c97177891a3517e44d5",
+      "tree": "5b374503afe2ef5abc06f2fcc4f7ae5d1540caf2",
+      "runs": [
+        48409774338,
+        48409774357
+      ],
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    }
+  ],
+  "aba": {
+    "dev": 340,
+    "run": 48399208589,
+    "status": "in_progress_at_snapshot",
+    "no_artifact_observed": true,
+    "active_admission": false
+  }
+}
