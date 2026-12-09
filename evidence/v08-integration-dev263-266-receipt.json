@@ -1,0 +1,131 @@
+{
+  "contract": "v08-sequential-integration-receipt-dev263-266-v1",
+  "date": "2026-12-09",
+  "base": "7e037ff77abb4877e9b987a8653f7a2189015eac",
+  "stages": [
+    {
+      "dev": 263,
+      "pr": 269,
+      "head": "0cde008991ac5cb46c5e6f5d5ebee0582b40511a",
+      "merge": "d11f00e41bb372a03984c86536c1c7df84770d56",
+      "tree": "807cf3c8f03ea561938b595d49eff63dc0b89570",
+      "runs": [
+        48357185550,
+        48357185645
+      ],
+      "all_observed_candidate_runs_success": true,
+      "base_and_postmerge_tree_exact": true,
+      "scientific_gate": false,
+      "recovery_run": 48355484121,
+      "workflow_reconciliation": "historical workflow blobs archived, normal CI preserved"
+    },
+    {
+      "dev": 264,
+      "pr": 270,
+      "head": "1b6f1b587258c4ad8d5f4b6d925dd0c73c720f11",
+      "merge": "6cff456667ce4e125c85c6eafae12728362b8ef5",
+      "tree": "cc2c464252e947dff876066a8a3cbca34c9c4604",
+      "runs": [
+        48357274651
+      ],
+      "all_observed_candidate_runs_success": true,
+      "base_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 265,
+      "pr": 271,
+      "head": "d83230978ee3cb76f0813444c97b030a982d281c",
+      "merge": "713eba6eed20fa7d9ab098c106de5c793c9cb284",
+      "tree": "7343f54e9128e5e5db3ed4a78e1e4b5c3c3589fa",
+      "runs": [
+        48357301687,
+        48357301751
+      ],
+      "all_observed_candidate_runs_success": true,
+      "base_and_postmerge_tree_exact": true
+    },
+    {
+      "dev": 266,
+      "pr": 272,
+      "head": "1f778b3d1eba9a8e0c1e24d108bdd73e2b8c2f95",
+      "merge": "e11021fb6ca461e75f5d2280b7ea8d75fbed5d8d",
+      "tree": "73ebeb2eb23a4adbee9f0c350cdf8b283553408e",
+      "runs": [
+        48357395975
+      ],
+      "all_observed_candidate_runs_success": true,
+      "base_and_postmerge_tree_exact": true,
+      "workflow_reconciliation": "old recovery workflow archived, already executed separately"
+    }
+  ],
+  "final_main": "e11021fb6ca461e75f5d2280b7ea8d75fbed5d8d",
+  "final_main_cpu": {
+    "id": 48359894500,
+    "status": "queued_at_snapshot"
+  },
+  "historical_recovery": {
+    "run": 48355484121,
+    "cpu": 48355483998,
+    "all_execution_success": true,
+    "dev258_gate": false,
+    "dev263_gate": false,
+    "dev264_targeted_tests": 57
+  },
+  "prospective": [
+    {
+      "dev": 267,
+      "pr": 273,
+      "original": "aa19b3d1ddd925f7b4808bf58f3306d29763df0f",
+      "head": "34321fc7096c1f310d672613ae36a25c27cdb4e1",
+      "tree": "0ab95491650fcd2c6ecf30e3bb0a769ef08b4cfa",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 268,
+      "pr": 274,
+      "original": "73e243780cd3b563fb79679510a30bb6396627ec",
+      "head": "77e890566be1b33d450868e6e5961924353cd906",
+      "tree": "327028067f3a25fb03b9f4608a3e225e9defcb5e",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 269,
+      "pr": 275,
+      "original": "b738e5453385e4037882832a692dea0714da994b",
+      "head": "a2bec106ff4aed90679dd825ec902d2b15ecd298",
+      "tree": "004ae816a62a76a8e8b1d9b77a338b2ee4d1dc10",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 270,
+      "pr": 276,
+      "original": "155bfff054cfe4cca183e2b56f7786a2f3f7963c",
+      "head": "b17febca9883756f61874051441d8edf24112731",
+      "tree": "00368212ac733b90f9ac72d934a15dc05181624f",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 271,
+      "pr": 277,
+      "original": "be3fe8e2acc5190929b4ab010651813749eb12be",
+      "head": "da59a4d5eb630508885df000417e53bf60327fe6",
+      "tree": "be692fa0cc2321490ede936a44a6c8f3caccf646",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 272,
+      "pr": 278,
+      "original": "1d4110f2118d5d774c5b6606ebfbefc5c4591ace",
+      "head": "f7ae28b39d13d1c7eee6d5f225d09b638350ad77",
+      "tree": "6ed3e26a179c71c75241b9e60e6b5d9bd07b1f5b",
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    }
+  ],
+  "active_aba_admission": false
+}
