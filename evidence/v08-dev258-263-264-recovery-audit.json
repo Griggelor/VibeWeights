@@ -1,0 +1,98 @@
+{
+  "contract": "v08-historical-dev258-263-264-recovery-audit-v1",
+  "date": "2026-12-09",
+  "pr": 340,
+  "head": "52cd4fb64471660e5c1957850de35cb1dfe8673c",
+  "run": 48355484121,
+  "workflow_conclusion": "success",
+  "root_cause": "job-level env used runner.temp, disallowed by documented GitHub context availability; moved cache setup to runner step using RUNNER_TEMP/GITHUB_ENV; three jobs actually executed",
+  "original_probe_blobs": {
+    "dev258": "1ccb650835b9eabe3f22b8ece5dd61aa7bcb7799",
+    "dev263": "eea9fa58abb1892fd3c8f1ae78c48d7e0cb0e04d"
+  },
+  "dev258": {
+    "artifact": 16309217270,
+    "bytes": 65042,
+    "zip_sha256": "b9f0e037a879b2f3865ca861d6d25b60758714928f8d86665995f1c232cb9d0b",
+    "report_sha256": "5fbcff02b168033712b721aa6a5daf27298d7b1c0084ff9d41ec245b72c53a3c",
+    "prepare_sha256": "032c97f0176abbd3ab7f8798d3443c7c3947c8f5a16027f2e59fd61327f976a1",
+    "head_sha256": "e582d0596737fd87a9a9fd9282fd8568864911fb342211ba375a419297d42f66",
+    "train": 96,
+    "held": {
+      "correct": 28,
+      "total": 48,
+      "shuffled": 15,
+      "bag": 17,
+      "negative_direction_correct": 0,
+      "negative_direction_total": 16,
+      "unknown_correct": 16,
+      "unknown_total": 16,
+      "false_commit": 0
+    },
+    "stress": {
+      "correct": 7,
+      "total": 12
+    },
+    "gate": false,
+    "all_stored_score_argmax_and_metrics_recomputed": true,
+    "environment_agreement": true,
+    "prefix_unchanged_reported": true,
+    "promotion": false
+  },
+  "dev263": {
+    "artifact": 16311320501,
+    "bytes": 136939,
+    "zip_sha256": "5641d68e9ec18899faf77c65b7ce155220d1a3ef657bc68237873424594793c9",
+    "report_sha256": "513c4ac25b747f9969032276957ad5720fd116b1672c2717fd16732ab09d7290",
+    "prepare_sha256": "29e70f4d3d5b536ba7bdb97f9c6562b8920fdc5e5a18c60b48db11a3a017fc65",
+    "head_sha256": "ad622b0e49b501fa89506a477bb80c75bf5f8fad57a292b8876982f255c911a0",
+    "train": 64,
+    "held": {
+      "correct": 19,
+      "total": 48,
+      "bag": 15,
+      "context_shuffle": 3,
+      "bag_shuffle": 3,
+      "context_by_mode": {
+        "other": 12,
+        "lexical": 3,
+        "operation": 1,
+        "combined": 3
+      }
+    },
+    "stress": {
+      "correct": 5,
+      "total": 16
+    },
+    "mirrored": {
+      "lexical": {
+        "pairs": 12,
+        "bag_collision": 12,
+        "context_both": 3,
+        "bag_both": 0
+      },
+      "operation": {
+        "pairs": 12,
+        "bag_collision": 12,
+        "context_both": 4,
+        "bag_both": 0
+      }
+    },
+    "native_prefix_calls": 128,
+    "gate": false,
+    "all_stored_score_argmax_counts_and_mirrors_recomputed": true,
+    "environment_agreement": true,
+    "prefix_unchanged_reported": true,
+    "promotion": false
+  },
+  "dev264": {
+    "artifact": 16309526866,
+    "bytes": 1624,
+    "zip_sha256": "4e613e419c5687c5f30d6161fb9e8240a166cc6f6695cd8a536cc32761e55e02",
+    "tests": 57,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "limitations": "Local ZIP CRC, SHA256, saved learned-material file hashes, recorded prediction/score/metric reconciliation, not independent native inference or full source rehash."
+}

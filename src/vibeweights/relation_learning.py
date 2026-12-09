@@ -3,7 +3,7 @@ No free-form semantic alignment, autonomous group formation or teacher calls.
 """
 from .abi import ContractError
 from .environment import identifier
-from .knowledge_learning import Domain
+from .knowledge_learning import Domain, _hash
 from .population import RESIDENT
 
 
@@ -114,16 +114,39 @@ def stage_teacher_knowledge(learning, teacher, *, domain, request, job_id, exper
             raise ContractError('teacher namespace already used')
         # Check whole finite domain. Missing required facts do not become false
         # abstentions; independent oracle defines the scope of this learning job.
+        checked={}
         for i in range(domain.entities):
             expected=oracle(i);domain.target(expected)
             if facts.get(i)!=expected: raise ContractError('independent teacher verification failed')
-        ids=[]
+            checked[i]=expected
+        ids=[];reviews=[]
+        # Separate each claim from its independently checked proof. The
+        # declared oracle group is shared across the batch; its size is not
+        # independent corroboration. The entire batch and intake are atomic.
+        guarded=learning.knowledge.guarded
+        proposal_hash=hashlib.sha256(raw.encode()).hexdigest()
         for i,value in sorted(facts.items()):
-            rec=learning.knowledge._store_locked(learning.access,scope='global',key=f'{domain.topic}:entity:{i}',topic=domain.topic,values=(value,),source=source,status='VERIFIED')
+            token=_hash([job_id,expert_id,domain.topic,i,oracle_id,proposal_hash])
+            claim=guarded._propose_locked(learning.access,proposal_id='batch:'+token,
+                scope='global',key=f'{domain.topic}:entity:{i}',topic=domain.topic,
+                values=(value,),source=source)
+            proof=learning.knowledge._store_locked(learning.access,scope='global',
+                key='k2:batch-proof:'+token,topic='k2:oracle-evidence',
+                values=(i,checked[i]),source='oracle:'+_hash({'oracle_id':oracle_id}),
+                kind='episodic',status='VERIFIED')
+            def verify(candidate,prior,evidence,decision):
+                return (decision=='VERIFIED' and prior is None and candidate.id==claim.id
+                        and candidate.values==(checked[i],) and evidence.id==proof.id
+                        and evidence.values==(i,checked[i]))
+            rec=guarded._review_locked(learning.access,review_id='batch:'+token,
+                proposal=claim.id,evidence=proof.id,evidence_group=oracle_id,
+                verifier_id=oracle_id,verifier=verify,disposition='VERIFIED')
             ids.append(rec.id)
-        metadata={'contract':'local-teacher-json-v1','teacher_id':teacher.spec.id,'model':teacher.spec.model,
+            reviews.append({'entity':i,'claim':claim.id,'evidence':proof.id,'review':'batch:'+token,'result':rec.id})
+        metadata={'contract':'local-teacher-json-v2-guarded','teacher_id':teacher.spec.id,'model':teacher.spec.model,
                   'oracle_id':oracle_id,'request_sha256':hashlib.sha256(request.encode()).hexdigest(),
-                  'proposal_sha256':hashlib.sha256(raw.encode()).hexdigest(),'verified_facts':len(ids)}
+                  'proposal_sha256':proposal_hash,'verified_facts':len(ids),
+                  'guarded_reviews':reviews}
         if initiative_sha256 is not None: metadata['initiative_sha256']=initiative_sha256
         learning.record_intake(job_id=job_id,expert_id=expert_id,domain=domain,ids=ids,method=method,
                                steps=steps,derivation=metadata)
