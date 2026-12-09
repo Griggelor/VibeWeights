@@ -47,7 +47,9 @@ def execute_selected(peers,heads,z,payload,*,episode,grant,members,scope):
     owners={o:p.artifact_sha256 for o,p in sorted(peers.items())}
     require(len(owners)==7 and owners==grant["owners"] and type(members) is tuple
             and members==tuple(sorted(set(members))) and set(members)<=set(owners)
-            and scope in ("dev232-seven-diagnostic","dev234-seven-experiment"),
+            and (scope in ("dev232-seven-diagnostic","dev234-seven-experiment")
+                 or (grant.get("contract")=="serial-seven-persistent-continuation-v1"
+                     and scope==grant.get("session") and grant.get("population_episode_authorized") is True)),
             "seven bounded selected membership")
     budget=normalize_budget(grant["budget"])
     require(budget==BUDGET and len(z)==32 and sum(z)==1. and all(v in (0.,1.) for v in z),

@@ -1,0 +1,93 @@
+{
+  "aborted_native_attempts": 1,
+  "actual_head_updates": 8,
+  "actual_interventions": 146,
+  "actual_native_forwards": 338,
+  "actual_population_episodes": 52,
+  "actual_transfers": 24,
+  "cold_released": true,
+  "contract": "dev241-actual-persistent-seven-runtime-v1",
+  "final_checkpoint_sha256": "bdf3b4296cd2ecc1fa08e0843681cebd4577561a617f97a8266755f9e19d576b",
+  "final_heads_sha256": "229e901f5ce85d7cad2ed10a298f5b47389bcabcaa92211c445166a4ec2e0f12",
+  "gates": {
+    "actual_52_committed": true,
+    "actual_atomic_rollback": true,
+    "actual_eight_steps": true,
+    "admitted_source_unchanged": true,
+    "final_cold_replay": true,
+    "held_frozen": true,
+    "old_48_heads_exact": true,
+    "practice_cold_restore": true,
+    "sqlite_integrity": true,
+    "wrong_checkpoint_refused": true,
+    "wrong_cold_checkpoint_refused": true
+  },
+  "grant_sha256": "a4681ea22f27fc6b9e465bf9a4c0c3d8f2af40b3295c7f425c5c5722120fb30f",
+  "held": {
+    "21": {
+      "cases": 4,
+      "correct": 4,
+      "native_forwards": 40,
+      "new_independent": 0,
+      "new_natural": 0,
+      "new_necessary": 0
+    },
+    "22": {
+      "cases": 4,
+      "correct": 4,
+      "native_forwards": 16,
+      "new_independent": 0,
+      "new_natural": 0,
+      "new_necessary": 0
+    },
+    "23": {
+      "cases": 4,
+      "correct": 4,
+      "native_forwards": 4,
+      "new_independent": 0,
+      "new_natural": 0,
+      "new_necessary": 0
+    },
+    "24": {
+      "cases": 4,
+      "correct": 4,
+      "native_forwards": 4,
+      "new_independent": 0,
+      "new_natural": 0,
+      "new_necessary": 0
+    },
+    "26": {
+      "cases": 14,
+      "correct": 14,
+      "native_forwards": 154,
+      "new_independent": 14,
+      "new_natural": 14,
+      "new_necessary": 14
+    },
+    "opaque": {
+      "cases": 4,
+      "correct": 4,
+      "native_forwards": 0,
+      "new_independent": 0,
+      "new_natural": 0,
+      "new_necessary": 0
+    }
+  },
+  "initial_heads_sha256": "d2c7aa4afed0148753f521d94538c81753954b6a224338bdf2f02831ec545257",
+  "journal_sha256": "24cf633146311165bd3cc5859b236081407c64678c8583f08e88ebb0fd921d2f",
+  "practice_checkpoint_sha256": "f3f7fd41ddf1dc43b4505254fc89eaaf2d5bbe4ee1677e315dc564d5cb8cd36b",
+  "records_sha256": "e7f2a3a37a7a3ef6c918f02f423598a49f69eb129eb37b50e9a0a30a93f822fb",
+  "scientific": {
+    "held_all_correct": true,
+    "new_natural_causal": true,
+    "old_retention": true,
+    "opaque_zero_native": true
+  },
+  "scientific_pass": true,
+  "scope": "versioned persistent sidecar journal bound to actual admission; legacy receipt table unchanged",
+  "source_database_sha256": "6fab12a43d7ef6ebff8a4c6621a32927251c061137e29034a861e46c72bd35a3",
+  "source_unchanged": true,
+  "status": "COMPLETED",
+  "technical_pass": true,
+  "weight_bytes": 991072
+}
