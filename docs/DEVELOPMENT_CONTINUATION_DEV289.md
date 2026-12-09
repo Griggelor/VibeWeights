@@ -1,0 +1,3 @@
+# dev289 — exact experience projections by domain and material
+
+08.12.2026. Parent dev288 e508e698c93a5d379457103f8fa7eb415f27811a. Existing ExperienceIndex.projection accepts optional exact domain, expert and material filters, combined conjunctively. Preserve unfiltered historical aggregate output; filtered result includes explicit filters. Validate entire bounded stream before selecting matching events, max_events still bounds scanned events; scope and live evidence checks retained. No inferred calibration or cross-domain equivalence. Allows formal necessity evidence to be distinguished from neural/task-specific experience. Tests exact selection, unknown domain, cold equality, live evidence revocation, invalid filter and scan budget. No model work, CI pending.
