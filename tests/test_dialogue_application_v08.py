@@ -98,3 +98,37 @@ def test_loopback_api_and_no_request_control_of_teacher(tmp_path):
         status,body=request({'text':'Ist eins vor zwei?','action':'recall','query':[1,2]});assert status==200 and body['status']=='UNKNOWN'
         assert request({'text':'x','action':'propose','slot':'p','allow_local_text':True})[0]==400
         assert request({'text':'x','action':'propose','slot':'p'})[0]==400
+
+
+def test_actual_dialogue_memory_experience_atomic_and_cold(tmp_path):
+    path=tmp_path/'experience.sqlite'
+    with teacher_fixture({'one before two':'{"a":1,"b":2}','two before three':'{"a":2,"b":3}'}) as (teacher,calls):
+        with make(path,teacher,True) as app:
+            first=adopt(app,'a1',app.dialogue('one before two',slot='p1'))
+            second=adopt(app,'a2',app.dialogue('two before three',slot='p2'))
+            proof=app.dialogue('typed derivation',action='derive',query=[1,3])
+            assert proof['verified']
+            ledger=app.dialogue_mode.ledger; access=app.dialogue_mode.access
+            for assumption in (first,second):
+                counts=ledger.experience.projection(access,assumption['record'])['event_counts']
+                assert counts['retrieved']==1 and counts['used']==0 and counts['causal']==0
+            assert ledger.experience.projection(access,proof['record'])['event_counts']['retrieved']==0
+        with make(path) as app:
+            ledger=app.dialogue_mode.ledger; access=app.dialogue_mode.access
+            assert app.dialogue('cold typed recall',action='recall',query=[1,3])['record']==proof['record']
+            counts=ledger.experience.projection(access,proof['record'])['event_counts']
+            assert counts['retrieved']==counts['used']==1
+            assert counts['causal']==counts['verified_success']==0
+            assert app.dialogue('unknown',action='recall',query=[3,1])['record'] is None
+            before=ledger.db.execute('SELECT * FROM knowledge_experience_v1 ORDER BY event_id').fetchall()
+            ledger.db.set_authorizer(lambda action,t,*args:sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_INSERT and t=='turns' else sqlite3.SQLITE_OK)
+            try:
+                with pytest.raises(sqlite3.Error):
+                    app.dialogue('rollback',action='recall',query=[1,3])
+            finally:
+                ledger.db.set_authorizer(None)
+            assert ledger.db.execute('SELECT * FROM knowledge_experience_v1 ORDER BY event_id').fetchall()==before
+            assert not ledger.db.in_transaction
+        with make(path) as app:
+            counts=app.dialogue_mode.ledger.experience.projection(app.dialogue_mode.access,proof['record'])['event_counts']
+            assert counts['retrieved']==counts['used']==1

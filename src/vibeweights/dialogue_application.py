@@ -9,6 +9,8 @@ import uuid
 from .abi import ContractError
 from .bootstrap import BootstrapExpert
 from .knowledge import KnowledgeLedger, Access, integer
+from .context import Op
+from .knowledge_experience import ExperienceEvent
 from .dialogue_learning import DialogueLearning, extract_relation, pair, verbalize_recall, require
 
 
@@ -25,6 +27,36 @@ class DialogueMode:
             journal.db.execute('CREATE TABLE IF NOT EXISTS dialogue_application_owner_v1(id INTEGER PRIMARY KEY CHECK(id=1),owner TEXT NOT NULL)')
             journal.db.execute('INSERT OR IGNORE INTO dialogue_application_owner_v1 VALUES(1,?)',(owner,))
             require(journal.db.execute('SELECT owner FROM dialogue_application_owner_v1').fetchall()==[(owner,)],'dialogue journal owner mismatch')
+
+    def _record_memory_experience(self, uid, result):
+        """Attribute successful actual READs, not SEARCH hits or model guesses.
+
+        Called inside the same application transaction. A formal derivation
+        may load irrelevant premises, so only exact conditional recall gets
+        a 'used' event. Neither retrieval nor use establishes truth/causality.
+        """
+        environment = result.get('environment')
+        if environment is None:
+            return
+        loaded = set()
+        for expert, op, record, _hits, records in environment['memory_trace']:
+            if op == int(Op.READ):
+                require(expert == self.access.expert and record in records,
+                        'dialogue actual memory read attribution')
+                loaded.add(record)
+        for rid in sorted(loaded):
+            rec = self.ledger.current_verified(rid,self.access)
+            require(rec.scope == self.scope,'dialogue experience scope')
+            self.ledger.experience._append_locked(self.access,ExperienceEvent(
+                uid+':retrieved:'+str(rid),rid,uid,self.access.expert,
+                'dialogue-formal-reference-v1','retrieved','dialogue.formal-precedence'))
+        if result['action']=='recall' and result['verified']:
+            rid = result['record']
+            require(rid in loaded and environment['status']=='OK' and not environment['faults'],
+                    'dialogue used record must have actual successful read')
+            self.ledger.experience._append_locked(self.access,ExperienceEvent(
+                uid+':used:'+str(rid),rid,uid,self.access.expert,
+                'dialogue-formal-reference-v1','used','dialogue.formal-precedence'))
 
     def run(self,text,*,session='default',action='propose',slot=None,proposal_id=None,expected=None,query=None):
         self.journal.check(session)
@@ -66,6 +98,7 @@ class DialogueMode:
                 else:result['output']='Unter den aktuellen formalen Annahmen nicht ableitbar.'
             elif action=='recall' and extracted is not None:
                 ans=d.recall(*extracted);result.update(status=ans['status'],verified=ans['record'] is not None,record=ans['record'],environment=ans['environment'],output=verbalize_recall(ans))
+            self._record_memory_experience(uid,result)
             # Verification is conditional on the selected numeric query, not on
             # correctness of the teacher's language interpretation.
             result['conditional_verified']=result['verified']
