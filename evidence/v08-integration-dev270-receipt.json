@@ -1,0 +1,27 @@
+{
+  "contract": "v08-sequential-integration-receipt-dev270-v1",
+  "date": "2026-12-09",
+  "previous_receipt": "v08-integration-dev269-receipt.json",
+  "stage": {
+    "dev": 270,
+    "pr": 276,
+    "head": "b17febca9883756f61874051441d8edf24112731",
+    "base": "5ea5d3ab2fab616dbeea4ff908d86cc7559c9d7c",
+    "merge": "b06067113e245c9b8e11ae5ec57893ada455527a",
+    "tree": "00368212ac733b90f9ac72d934a15dc05181624f",
+    "prior_main_cpu": 48403255778,
+    "runs": [
+      48358164527,
+      48358164514
+    ],
+    "all_observed_candidate_runs_success": true,
+    "base_and_postmerge_tree_exact": true,
+    "scientific_gate": false
+  },
+  "final_main": "b06067113e245c9b8e11ae5ec57893ada455527a",
+  "final_main_cpu": {
+    "id": 48405610101,
+    "status": "queued_at_snapshot"
+  },
+  "active_aba_admission": false
+}
