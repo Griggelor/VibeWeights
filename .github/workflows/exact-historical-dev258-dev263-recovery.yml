@@ -44,8 +44,13 @@ jobs:
       MKL_NUM_THREADS: '2'
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
-      HF_HOME: ${{ runner.temp }}/granite-temporal-empty-cache
     steps:
+      - name: Bind empty offline cache on runner
+        run: |
+          cache="$RUNNER_TEMP/granite-temporal-empty-cache"
+          test ! -e "$cache"
+          mkdir "$cache"
+          printf 'HF_HOME=%s\n' "$cache" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - name: Verify unchanged original experiment scripts
         run: |
