@@ -1,0 +1,58 @@
+{
+  "contract": "aba-dev325-final-relevance-audit-v1",
+  "date": "2026-12-09",
+  "head": "ebb690ca2dc553de0c730a150bd262426c7a4ca1",
+  "run": 48269264279,
+  "job": 148182573083,
+  "artifact": 16269859919,
+  "zip_sha256": "5dcb128e1363facce612ed086418cbb53f4efa2aa673c76ddc47a2b1f41ce308",
+  "report_sha256": "2e32d0d2ed964982d24ebe7887ee2c54cd91a58f532f85e0cedfa1752a9d5049",
+  "cold_sha256": "ec8fa62ffbcccb96717a9ff1ea56bf0bbcb3b9665d7819ebb18c3af0cfbb070c",
+  "preheld_sha256": "4491b38e082ddecb68670e40bd58e4a5a1519c2d5a6963562835e634ff7c1b41",
+  "preliminary_artifact": 16268457510,
+  "preliminary_members_byte_identical": 10,
+  "materials": {
+    "warm": {
+      "file": "e65c4c8139977d64041f8ab466268bec644eb3935a892d244be2f3af4021e88e",
+      "state": "8d73b253cc17a93ad5c95b5f008117100c6e0ea5bd5325b1b29c643e3fe138bb"
+    },
+    "fresh": {
+      "file": "9108e44104d695b74ec0976a9e3694cd4683e7ac29cb83792df77bdce36e7dfe",
+      "state": "d4dfcdbd8b1da3a35cd5d7cc60577b347bd1ebc0f4d8af6517c34645d1deb07d"
+    }
+  },
+  "all_eight_file_state_pins_verified": true,
+  "optimizer_steps": 320,
+  "held_relevance": {
+    "prior": 57,
+    "warm": 68,
+    "fresh": 68,
+    "total": 68
+  },
+  "held_pairs": {
+    "prior": 21,
+    "warm": 32,
+    "fresh": 32,
+    "total": 32
+  },
+  "selected": "warm",
+  "held_known_correct_slot_per_world": 24,
+  "held_known_correct_free_answer_per_world": 0,
+  "held_unknown_correct_free_answer_per_world": 8,
+  "irrelevant_exact_logit_prior": 25,
+  "irrelevant_exact_logit_candidate": 36,
+  "irrelevant_total": 36,
+  "same_decision_logit_parity": 57,
+  "local_address_parity": 68,
+  "recomputed_relevance_decisions": 612,
+  "recomputed_generation_arm_counts": 340,
+  "cold_exact": true,
+  "cold_training_steps": 0,
+  "source_and_frozen_unchanged": true,
+  "held_relevance_gate": true,
+  "relevance_improvement_gate": true,
+  "transport_retention_gate": true,
+  "bounded_domain_relevance_gate": true,
+  "admission": false,
+  "scope": "Local ZIP CRC and SHA, all ten preliminary archive members byte-identical in final archive, all eight tensor file/state hashes reconstructed, preheld hash, exact cold rows/held and zero cold training steps, 612 relevance classifications and 340 generation arm counts and logit/decision parity independently recomputed from recorded rows (not re-decoding token IDs or independently executing model). Original core unchanged per report. All24 known addresses in both selected candidate worlds correct, all24 answers fail strict grammar. Bounded intent relevance qualification only; not semantic recall, open-set or autonomous recruitment."
+}
