@@ -1,0 +1,50 @@
+{
+  "contract": "dev235-local-execution-provenance-v1",
+  "scope": "Extracted CPU dependency environment; exact full experiment and runner, pinned actual materials; not full repository or historical application",
+  "report_sha256": "058550c79af2bbe1ae915ba20acc08414e0e9557cb9719ec90f4e756f7b96bd7",
+  "records_sha256": "99583a6621a6b71ec46052647d73c58cedb7f0fc4eb0762a6ae73d77dae6fb53",
+  "replay_report_sha256": "d5aaac7c59c2ae605359fc62fcc11eb9811ff5127e3d82ed32d5df4ca18e536e",
+  "report_file_sha256": "4c5e09b7ccd72d3245355cb585195389ec23228f92410dec20ccf80698f4967f",
+  "records_file_sha256": "eb51008013ae99af836d355d87093e3867a67760b6fa0e00afc3ee445f4f0b3f",
+  "environment_sha256": "f3342b567dd51e4f17a5e16b7c224d1cb1ef29615a79a2a2d832f879df743b80",
+  "archive_sha256": "0fbb38d42e9aa77312065c43363187d0879e4ddc184cca7b67585e2ee7c7eb88",
+  "archive_bytes": 15970076,
+  "archive_filename": "VibeWeights_dev235_SEVEN_OWNER_EVIDENCE.zip",
+  "exact_git_blobs": {
+    "runner": "4494cbe864ac8c4e2ce18aaa279144bdcbdc5579",
+    "replay": "faafe14c11ada2c209fd46a97b0c811a0a0f719b",
+    "experiment": "5f6ce3573446e244bc17f8e313fcb94aa5e75b12",
+    "workspace_execution": "79b330852b467cbccdc8a35282e39dc03c64936f",
+    "selection_and_step": "8f388a0de280a948b46bfcef92b976e527d5b68b",
+    "temporal_peer": "e4d467e7d29355928bb6f4f3d21c21d422d62bee",
+    "temporal_readout": "849f335a6e8ebe8beda65b59532ed0e2ab4dc932",
+    "temporal_trace": "4817f196c931c552ad6e0711f40f4502d5c08977",
+    "prior_snapshot": "95e2d742e12f43bf396aaddb275008a972286758",
+    "cohort_generator": "4da7543b2c26c403e5f9ae74e636a884bce945bb"
+  },
+  "exact_neural_method_source_sha256": {
+    "looped_wsp._forward_torch": "6aa3ec93c9156d0b7f04d78865c68817112920e88af8e05cdd74d3a3ab270b20",
+    "LearnedReachability.forward": "71edc2fb1159ac488137ef54d92bc81ee89df444fc32bdf10d212d43bfb43439",
+    "serial_second_readout._features_and_logits": "5ef13ad2416b8f68498d2c8102d971cade892ea711a98fe2263334415e7a94f8"
+  },
+  "frozen_repeat": {
+    "cases": 2,
+    "subsets": 256,
+    "native_forwards": 1408,
+    "verified_subsets": 128,
+    "neutral_natural_activation": true
+  },
+  "actual_experiment": {
+    "episodes": 512,
+    "subsets": 2054,
+    "native_forwards": 3182,
+    "actual_transfers": 404,
+    "plastic_steps": 54,
+    "positive_steps": 42,
+    "neutral_steps": 12,
+    "first_natural_self_activation": "practice-38"
+  },
+  "future_exclusion_count": 9341,
+  "held_consumed": true,
+  "admission_authorized": false
+}

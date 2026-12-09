@@ -1,0 +1,30 @@
+{
+  "admission_authorized": false,
+  "arms": {
+    "frozen": {
+      "consumed_transfers": 202,
+      "episodes": 256,
+      "final_heads_sha256": "23216c66e73163db1db47e5a51e9bf1f73661fea0ef4a70e9594528807584e5d",
+      "recomputed_steps": 0,
+      "workspaces": 960
+    },
+    "plastic": {
+      "consumed_transfers": 202,
+      "episodes": 256,
+      "final_heads_sha256": "d2c7aa4afed0148753f521d94538c81753954b6a224338bdf2f02831ec545257",
+      "recomputed_steps": 54,
+      "workspaces": 1094
+    }
+  },
+  "consumed_transfers": 404,
+  "contract": "dev235-recorded-experiment-replay-v1",
+  "episodes": 512,
+  "full_application_readback": false,
+  "native_forwards": 0,
+  "recomputed_steps": 54,
+  "replay_pass": true,
+  "source_records_sha256": "99583a6621a6b71ec46052647d73c58cedb7f0fc4eb0762a6ae73d77dae6fb53",
+  "source_report_sha256": "058550c79af2bbe1ae915ba20acc08414e0e9557cb9719ec90f4e756f7b96bd7",
+  "status": "COMPLETED",
+  "workspaces": 2054
+}
