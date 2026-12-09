@@ -1,0 +1,92 @@
+{
+  "contract": "dev265-heterogeneous-social-experience-actual-audit-v1",
+  "head": "397467d4713a0971d12314b2326c15cb66ce250b",
+  "run": 48016214925,
+  "artifact": 16147538929,
+  "artifact_sha256": "ed30e64bec37a8df511544c3a590ec64da04b2c767ea583607d170aa331cd5a3",
+  "report_sha256": "34c9178cd64213d98027156688d670fd047e3bc66bbc695930eecfd716baaa67",
+  "prepare_sha256": "59b0da5371666cd899f2145d48c23d6a23d750b3338786a798652e895c163839",
+  "final_database_sha256": "682a7e577bb2db06ad9494d1f7b2728110428ae6471c5cdc77eb2499e4b4edea",
+  "training_database_sha256": "38a5c3f897a632feed45e12dd792478913a44cf07a1400449bd39c958a8ab263",
+  "head_hash": "b632f2ee25d9805db14789ab0c9d4dfb8c06728f584b9da6bb88325f51ab694c",
+  "cohort": "3ba014a2858514be2037d72cc00fbfa785fc70b44e1abc69c9e75f5012ceb22c",
+  "training": {
+    "per_arm": 384,
+    "plastic_verified": 70,
+    "frozen_verified": 72,
+    "plastic_core_calls": 1195,
+    "frozen_core_calls": 768,
+    "logical_calls_total": 1963,
+    "native_forwards": 34,
+    "plastic_invites": 517,
+    "memo_training_only": true
+  },
+  "held_request_phrasings": 16,
+  "held_episodes": 48,
+  "held_arm_executions": 240,
+  "counts": {
+    "plastic": {
+      "other": 9,
+      "lexical": 6,
+      "operation": 6,
+      "combined": 5
+    },
+    "no_recall": {
+      "other": 9,
+      "lexical": 9,
+      "operation": 8,
+      "combined": 3
+    },
+    "frozen": {
+      "other": 12,
+      "lexical": 0,
+      "operation": 0,
+      "combined": 0
+    },
+    "frozen_shots": {
+      "other": 0,
+      "lexical": 3,
+      "operation": 3,
+      "combined": 6
+    },
+    "all_active": {
+      "other": 0,
+      "lexical": 0,
+      "operation": 0,
+      "combined": 10
+    }
+  },
+  "actual_prefix_calls": {
+    "plastic": 72,
+    "no_recall": 60,
+    "frozen": 0,
+    "frozen_shots": 96,
+    "all_active": 192
+  },
+  "held_native_forwards": 420,
+  "held_invitations": 48,
+  "recall_vs_no_recall": {
+    "improved_combined": 2,
+    "harmed_lexical": 3,
+    "harmed_operation": 2,
+    "net": -3
+  },
+  "social_head_updates": {
+    "total": 1382,
+    "self": 1195,
+    "peer": 187
+  },
+  "episode_receipts": 1008,
+  "episode_hash_mismatches": 0,
+  "head_hash_mismatches": 0,
+  "head_ancestry_mismatches": 0,
+  "sqlite_quick_check": "ok",
+  "head_and_prefixes_unchanged": true,
+  "wrong_verified_releases": 0,
+  "bounded_gate": false,
+  "full_assimilation_pass": false,
+  "emergent_group_pass": false,
+  "promotion": false,
+  "audit": "Downloaded ZIP, checked archive CRC/SHA against GitHub and all three file hashes. Independently counted all 240 held arm outcomes, calls, invitations and candidate equality on verified results; checked all 1008 persisted episode receipt hashes and all 1382 head row hashes and predecessor links. Recomputed final head digest matching preparation and independently opened SQLite quick_check. Actual model inference only on Actions. Training memo is exact token replay:1963 logical calls are NOT 1963 native forwards; 34 actual native forwards in training, 420 actual no-memo held forwards. Four peer adapters share three prefix instances, no independent residency or general competence admission.",
+  "interpretation": "Learned selection 26/48 vs neutral12, frozen random shots12, always-active10, but no-recall29/48. Invitations help two combined episodes and hurt five single-skill episodes. Unsupported9/12, both single skills6/12, combined5/12. Overall preregistered gate FAIL. Training plastic70/384 vs frozen72/384, no training superiority. Head persistence and genuine local SGD plus variable groups demonstrated technically, not robust autonomous group discovery. Some identical competing contributions coalesce after both compute; group cost remains. No threshold change, no reuse of held texts. Next isolate context-sensitive invitation credit, competing expert deference and per-mode false activation on fresh cohorts; obtain missing dev263/dev258 actual runs first."
+}

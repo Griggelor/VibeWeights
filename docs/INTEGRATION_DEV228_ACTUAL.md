@@ -1,0 +1,3 @@
+# dev228 integration result — 08.12.2026
+
+PR234 merged as781bbac329c547b6bbc4f290ec0d76b0bdfec436. Exact marker c8633ce815a22f3c9e9c7cf35a1fb50ca286e982 combined-base managed48068976670 and CPU48068976672 SUCCESS; current main push CPU48069152619 SUCCESS. Independent main changes documentation only. Original measured head d4c96ccfa21ae0d4879e0a1f6a9e6a06641211fe (original CPU47873149097 and managed47873149123 SUCCESS), exact measured parent0ad2c1d5899f0c59cad0347029a71ba9aebaf6b8. All four delta blob SHAs checked identical between measured head and merge. No new numerical science, no bulk merge. Integrated runtime dev228; next dev229 requires exact measured delta and combined-base CI.
