@@ -1,0 +1,122 @@
+name: ABA dev362 Theta 3B source-free restoration
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_theta3b_source_free_restoration.py'
+      - 'tests/test_theta3b_source_free_restoration.py'
+      - '.github/workflows/theta3b-source-free-restoration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 safetensors==0.7.0
+          python -m unittest discover -s tests -p test_theta3b_source_free_restoration.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta3b-compact-latent-refinement
+          path: prior
+          run-id: 48661010973
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_theta3b_source_free_restoration.py --phase pack --prior prior --output bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theta3b-latent-only-bundle
+          path: bundle/
+  restore:
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: weightspacelabs/theta
+          ref: 7953fb4206bb00522661e397c56a4da22c9bd74d
+          path: theta-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C theta-upstream rev-parse HEAD)" = 7953fb4206bb00522661e397c56a4da22c9bd74d
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 transformers==5.20.2 diffusers==0.41.0 huggingface-hub==1.33.0 safetensors==0.8.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta3b-latent-only-bundle
+          path: bundle
+      - run: python scripts/probe_theta_size_reconstruction.py --phase prepare --variant 3B --snapshot-file snapshot.json
+      - name: Restore from latent and schema only
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          PYTHONPATH: theta-upstream/src
+        run: python scripts/probe_theta3b_source_free_restoration.py --phase restore --bundle bundle --snapshot-file snapshot.json --output restored
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theta3b-source-free-restoration-pre-cold
+          path: restored/
+      - name: Independent source-free cold
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          PYTHONPATH: theta-upstream/src
+        run: python scripts/probe_theta3b_source_free_restoration.py --phase restore-cold --bundle bundle --snapshot-file snapshot.json --output restored
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta3b-source-free-restoration
+          path: restored/
+          if-no-files-found: warn
+  readout:
+    needs: restore
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install numpy==2.3.5 safetensors==0.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta3b-latent-only-bundle
+          path: bundle
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta3b-source-free-restoration
+          path: restored
+      - run: python scripts/probe_theta3b_source_free_restoration.py --phase readout --bundle bundle --restored restored --output readout
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theta3b-source-free-readout-pre-cold
+          path: readout/
+      - run: python scripts/probe_theta3b_source_free_restoration.py --phase readout-cold --bundle bundle --restored restored --output readout
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta3b-source-free-readout
+          path: readout/
+          if-no-files-found: warn
