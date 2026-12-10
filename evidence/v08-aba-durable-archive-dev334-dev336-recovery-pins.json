@@ -1,0 +1,81 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-09",
+  "target": "7e037ff77abb4877e9b987a8653f7a2189015eac",
+  "draft": true,
+  "scope": "Exact original final transport ZIPs dev334 (cache FAIL) and dev336 (full-prefix technical PASS), plus recovered historical dev258/263 negative and dev264 targeted-test originals. No publication or admission. Transport-specific cold schema lacks preheld by design; original historical preheld contract unchanged.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev334-dev336-recovery",
+      "artifacts": [
+        {
+          "dev": 334,
+          "run": 48350359322,
+          "id": 16309211218,
+          "bytes": 2562728,
+          "sha256": "1170a62fe43997351f32b2c59586e53fbb6cf1629c4eaea5b0ffd2c4b31490f0",
+          "name": "dev334-artifact-16309211218.zip",
+          "transport_cold": true,
+          "member_sha256": {
+            "cold.json": "f6b6a4a8e1a5ea4395d743ed6183fc5ba49e646a3709faacf25f1f5f26c751c9",
+            "perturbed.safetensors": "a888da1e8778dc2460617ecbfdbc6f1a75dfc161e2f86a4ed347196fd74c9c1a",
+            "report.json": "48ee66dd8cf6891d1a8a07489802ba67198bd7b5d6926e947370d4cbe5a0e771",
+            "zero.safetensors": "1932b73f1a0767bb896bba729926935f9bc0a66274d3e472f302642f2f187426"
+          }
+        },
+        {
+          "dev": 336,
+          "run": 48352995638,
+          "id": 16310431214,
+          "bytes": 2567371,
+          "sha256": "96134a43cbaee950f9abfbee7ad0ba4f085a57a268c0bc5682806d9a5346ff59",
+          "name": "dev336-artifact-16310431214.zip",
+          "transport_cold": true,
+          "member_sha256": {
+            "cold.json": "16bf4ecf19a477ae10108e0cc780afced77a08e58e99e2c232d27f4a9c49f859",
+            "perturbed.safetensors": "3cc7cfb3c2f22e902b96fd03a411dc0b795fa4b6d345cd35689de9cb0847373b",
+            "report.json": "43a8066adb96f5aebac35909a8307a89bf109e13b082147a0bcdc1f97d544cde",
+            "zero.safetensors": "fc1b91867e8174f75a0f691424055f3c2d4585f13049107f78035ae24f412d4d"
+          }
+        },
+        {
+          "dev": 258,
+          "run": 48355484121,
+          "id": 16309217270,
+          "bytes": 65042,
+          "sha256": "b9f0e037a879b2f3865ca861d6d25b60758714928f8d86665995f1c232cb9d0b",
+          "name": "dev258-artifact-16309217270.zip",
+          "member_sha256": {
+            "prepare.json": "032c97f0176abbd3ab7f8798d3443c7c3947c8f5a16027f2e59fd61327f976a1",
+            "heads.safetensors": "e582d0596737fd87a9a9fd9282fd8568864911fb342211ba375a419297d42f66",
+            "report.json": "5fbcff02b168033712b721aa6a5daf27298d7b1c0084ff9d41ec245b72c53a3c"
+          }
+        },
+        {
+          "dev": 263,
+          "run": 48355484121,
+          "id": 16311320501,
+          "bytes": 136939,
+          "sha256": "5641d68e9ec18899faf77c65b7ce155220d1a3ef657bc68237873424594793c9",
+          "name": "dev263-artifact-16311320501.zip",
+          "member_sha256": {
+            "activation.safetensors": "ad622b0e49b501fa89506a477bb80c75bf5f8fad57a292b8876982f255c911a0",
+            "prepare.json": "29e70f4d3d5b536ba7bdb97f9c6562b8920fdc5e5a18c60b48db11a3a017fc65",
+            "report.json": "513c4ac25b747f9969032276957ad5720fd116b1672c2717fd16732ab09d7290"
+          }
+        },
+        {
+          "dev": 264,
+          "run": 48355484121,
+          "id": 16309526866,
+          "bytes": 1624,
+          "sha256": "4e613e419c5687c5f30d6161fb9e8240a166cc6f6695cd8a536cc32761e55e02",
+          "name": "dev264-artifact-16309526866.zip",
+          "member_sha256": {
+            "guarded-tests.xml": "a689d2a94651355f431d7b4dc9819ced2649d4c951a934c3f204cea0d6f6068d"
+          }
+        }
+      ]
+    }
+  }
+}
