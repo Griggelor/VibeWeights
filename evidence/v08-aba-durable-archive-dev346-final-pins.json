@@ -1,0 +1,37 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-10",
+  "target": "7b72ce29308472bbcd8484ebfd38a8d432e2e9df",
+  "draft": true,
+  "scope": "Exact dev346 gain intervention final and pre-cold, negative retrospective diagnostic; no admission.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev346-final",
+      "artifacts": [
+        {
+          "dev": 346,
+          "run": 48635703774,
+          "id": 16455166813,
+          "bytes": 65317,
+          "sha256": "7f093a6218524d0049d49c61a3fd624a65401dfcdc9274f27a950598e0b56de5",
+          "name": "dev346-artifact-16455166813.zip",
+          "member_sha256": {
+            "report.json": "09b75a9e180953f97a844f4d6fb8653d3cdaf865ab16f61ecf1e53d6396df03d",
+            "cold.json": "24349a08533764f34663a2e5a8da10da7923de44411014f207b4170650425809"
+          }
+        },
+        {
+          "dev": 346,
+          "run": 48635703774,
+          "id": 16452822671,
+          "bytes": 32484,
+          "sha256": "b8b4792201dad651ecbe7f6e66969c5911072674916af1929390b2eb17b4f621",
+          "name": "dev346-artifact-16452822671.zip",
+          "member_sha256": {
+            "report.json": "09b75a9e180953f97a844f4d6fb8653d3cdaf865ab16f61ecf1e53d6396df03d"
+          }
+        }
+      ]
+    }
+  }
+}
