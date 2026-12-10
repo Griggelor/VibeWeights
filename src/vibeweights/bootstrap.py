@@ -17,8 +17,11 @@ class BootstrapSpec:
     port: int=1234
     max_tokens: int=512
     timeout: int=60
+    dialogue_profile: str='dialogue-relation-extraction-v2'
     def __post_init__(self):
         identifier(self.id)
+        from .dialogue_grounding import PROFILE
+        if self.dialogue_profile not in ('dialogue-relation-extraction-v2',PROFILE): raise ContractError('invalid dialogue extraction profile')
         if not isinstance(self.model,str) or not 1<=len(self.model)<=256 or type(self.port) is not int or not 1<=self.port<=65535 or type(self.max_tokens) is not int or not 1<=self.max_tokens<=4096 or type(self.timeout) is not int or not 1<=self.timeout<=300: raise ContractError('invalid bootstrap configuration')
 
 class BootstrapExpert:

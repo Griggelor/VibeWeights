@@ -132,3 +132,36 @@ def test_actual_dialogue_memory_experience_atomic_and_cold(tmp_path):
         with make(path) as app:
             counts=app.dialogue_mode.ledger.experience.projection(app.dialogue_mode.access,proof['record'])['event_counts']
             assert counts['retrieved']==counts['used']==1
+
+
+def test_literal_profile_existing_application_and_cold_recall(tmp_path):
+    from dataclasses import replace
+    from vibeweights.dialogue_grounding import PROFILE
+    path=tmp_path/'alias.sqlite'
+    responses={'Task 1 follows task 2.':'{"a":2,"b":1}',
+               'Task 1 comes before task 2.':'{"a":1,"b":2}',
+               'Is task 1 before task 2?':'{"a":1,"b":2}',
+               'Correction: task 1, not task 2, follows task 3.':'{"a":3,"b":1}',
+               'Invalid task 1 and task 2.':'{"a":3,"b":1}'}
+    with teacher_fixture(responses) as (teacher,calls):
+        teacher=BootstrapExpert(replace(teacher.spec,dialogue_profile=PROFILE))
+        with make(path,teacher,True) as app:
+            first=app.dialogue('Task 42 follows task 17.',slot='p1')
+            assert first['query']==[17,42] and first['status']=='HYPOTHESIS' and not first['verified']
+            adopt(app,'a1',first)
+            second=adopt(app,'a2',app.dialogue('Task 42 comes before task 59.',slot='p2'))
+            proof=app.dialogue('Is task 17 before task 59?',action='derive')
+            assert proof['conditional_verified'] and not proof['interpretation_verified']
+            count=app.journal.db.execute('SELECT COUNT(*) FROM turns').fetchone()
+            with pytest.raises(ContractError):
+                app.dialogue('Invalid task 17 and task 59.',slot='bad')
+            assert app.journal.db.execute('SELECT COUNT(*) FROM turns').fetchone()==count
+            corrected=app.dialogue('Correction: task 63, not task 59, follows task 42.',slot='p3')
+            assert corrected['query']==[42,63]
+            adopt(app,'a2',corrected,expected=second['record'])
+            new=app.dialogue('Is task 17 before task 63?',action='derive')
+            assert new['conditional_verified']
+        assert len(calls)==6
+    with make(path) as app:
+        assert app.dialogue('typed old recall',action='recall',query=[17,59])['record'] is None
+        assert app.dialogue('typed corrected recall',action='recall',query=[17,63])['record']==new['record']
