@@ -220,8 +220,8 @@ class NativeLocalTrainingBoundary:
         """One local SGD step with an explicit equal-length wrong continuation.
 
         J = CE(positive) + weight * softplus(margin + CE(positive) - CE(negative)).
-        Native suffix gradients are calculated serially at the same frozen local
-        state, then combined analytically. No simultaneous two-model graphs,
+        Native suffix gradients are weighted at graph output and calculated
+        serially at the same frozen local state, then summed. No simultaneous two-model graphs,
         retained optimizer state, inference-time answer selection, or source update.
         All post-update failures restore local parameter values byte-for-byte.
         """
@@ -247,24 +247,40 @@ class NativeLocalTrainingBoundary:
             if not torch.isfinite(value):
                 raise ContractError('nonfinite contrastive objective')
             return value
-        def measure(x,y):
-            loss,residual=self._loss(x,y,len(prompt),gradient=True)
-            gradients=torch.autograd.grad(loss,params,allow_unused=False)
+        def weighted_gradient(loss,coefficient):
+            gradients=torch.autograd.grad(loss,params,grad_outputs=coefficient,allow_unused=False)
             if any(g.dtype!=torch.float32 or not torch.isfinite(g).all() for g in gradients):
                 raise ContractError('contrastive local gradient precision or finite contract')
-            return loss.detach(),residual,tuple(g.detach() for g in gradients)
+            return tuple(g.detach() for g in gradients)
         try:
             params=self._binding()
             saved=tuple(p.detach().clone() for p in params)
-            lp,rp,gp=measure(xp,yp)
+            # Fix both loss values before updating. Keep at most one suffix
+            # graph alive: the wrong-target scalar is initially measured without
+            # a graph, then replayed for its weighted backward pass.
+            positive_loss,rp=self._loss(xp,yp,len(prompt),gradient=True)
+            lp=positive_loss.detach()
+            ln,rn=self._loss(xn,yn,len(prompt),gradient=False)
+            ln=ln.detach()
             self._binding()
-            ln,rn,gn=measure(xn,yn)
+            a=lp.clone().requires_grad_(True);b=ln.clone().requires_grad_(True)
+            j=objective(a,b)
+            cp,cn=torch.autograd.grad(j,(a,b))
+            before=j.detach()
+            w=float(-cn)
+            # Apply coefficients at native graph outputs, not to already
+            # rounded BF16 backward results. Those operations are not equivalent.
+            gp=weighted_gradient(positive_loss,cp)
+            del positive_loss,j,a,b
+            negative_loss,rn_replayed=self._loss(xn,yn,len(prompt),gradient=True)
+            if not torch.equal(negative_loss.detach(),ln) or rn_replayed!=rn:
+                raise ContractError('contrastive negative native replay mismatch')
+            gn=weighted_gradient(negative_loss,cn)
+            del negative_loss
             self._binding()
             if any(not torch.equal(p,v) for p,v in zip(params,saved)):
                 raise ContractError('contrastive preupdate local material changed')
-            before=objective(lp,ln)
-            w=float(contrast_weight)*float(torch.sigmoid(float(margin)+lp-ln))
-            gradients=tuple((1.+w)*a-w*b for a,b in zip(gp,gn))
+            gradients=tuple(a+b for a,b in zip(gp,gn))
             del gp,gn
             if any(g.dtype!=torch.float32 or not torch.isfinite(g).all() for g in gradients):
                 raise ContractError('contrastive combined gradient')
@@ -291,7 +307,8 @@ class NativeLocalTrainingBoundary:
                 positive_residual_before=rp,negative_residual_before=rn,
                 positive_residual_after=arp,negative_residual_after=arn,
                 steps=1,target_tokens=yp.numel(),negative_target_tokens=yn.numel(),
-                source_parameters_updated=0,serial_gradient_passes=2)
+                source_parameters_updated=0,serial_gradient_passes=2,
+                native_forward_passes=5,gradient_weighting='native-output-before-backward')
         except BaseException:
             if saved is not None:
                 with torch.no_grad():

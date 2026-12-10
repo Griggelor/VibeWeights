@@ -162,6 +162,8 @@ def test_serial_contrastive_gradient_matches_full_objective(dtype):
     assert result['loss_before']==float(joint.detach())
     assert result['gradient_norm']==pytest.approx(norm,rel=1e-5)
     assert result['serial_gradient_passes']==2 and result['source_parameters_updated']==0
+    assert result['native_forward_passes']==5
+    assert result['gradient_weighting']=='native-output-before-backward'
     assert result['steps']==1 and result['target_tokens']==result['negative_target_tokens']==2
     for actual,wanted in zip(params,expected):
         torch.testing.assert_close(actual,wanted,rtol=1e-5,atol=1e-7)
@@ -173,8 +175,9 @@ def test_serial_contrastive_gradient_matches_full_objective(dtype):
 def test_contrastive_rollback_and_shared_lease():
     m,a,t,kw=make()
     initial={k:v.clone() for k,v in a.state_dict().items()}
-    # Fail during the second post-update evaluation after two serial gradients.
-    m.fail_at=m.calls+4
+    # Fail during the second post-update evaluation after two serial gradients
+    # and one read-only wrong-target scalar pass.
+    m.fail_at=m.calls+5
     with pytest.raises(RuntimeError,match='fixture failure'):
         t.contrastive_step((1,2),(4,12),(5,12))
     assert all(torch.equal(v,initial[k]) for k,v in a.state_dict().items())
