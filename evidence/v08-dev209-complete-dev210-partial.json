@@ -1,0 +1,402 @@
+{
+  "dev209": {
+    "head": "d0e15b0901839bef9043f3ebc22c2c88f57ce823",
+    "run_id": 47677869180,
+    "job_id": 146177840964,
+    "artifact_id": 16000307769,
+    "artifact_sha256": "3272fa5a5aec91c5339e3ffc647604b3f13c7f57de95fef50922513d155f9862",
+    "summary": {
+      "contract": "persistent-online-learning-probe-v1",
+      "status": "COMPLETED",
+      "learning_pass": true,
+      "arms": 8,
+      "gates_passed": 184,
+      "committed_native_episodes": 48,
+      "learning_episodes": 16,
+      "aborted_native_attempts": 8,
+      "actual_head_updates": 16,
+      "fresh_scientific_holdout_pass": false,
+      "material_training_authorized": false
+    }
+  },
+  "dev210": {
+    "cohort_head": "740e2f68560b06c15f6be70d694b833cab4fb54b",
+    "cohort_run": 47678297679,
+    "cohort_job": 146173138031,
+    "cohort_artifact_id": 15999968913,
+    "cohort_artifact_sha256": "2710a5c652c0048e172343ea026e506e967c026996b3de70cecc6e5b3ced6c95",
+    "cohort": {
+      "contract": "persistent-fresh-plasticity-cohort-v1",
+      "prior_cohort_sha256": "e6e13bc4fedf55bfe497f37024e634210e0cf3278f5baddef0f05b7831df91aa",
+      "excluded_count": 8298,
+      "excluded_sha256": "081e95ab304ecb09e78fd426753effd97113e0260b1ca54b61db006de6a9ef93",
+      "new_structures": 96,
+      "raw_sha256": "98f6242642d10af2c39f6de00b5aad81431d043bc4e98fc0afbc4e4c88493317",
+      "data_sha256": "1ceefa9a1cba9eba1f7ae7d98415b2cb3699e604a3df743f32dc02307f913b6d",
+      "practice_cases": 56,
+      "held_cases": 56,
+      "arms": [
+        "plastic",
+        "frozen"
+      ],
+      "scientific_objective": "retention-under-local-plasticity-vs-frozen-control",
+      "superiority_required": false
+    },
+    "measurement_head": "f04ae52a9a56af1a7ca76d1a40002c4f1ca14a7a",
+    "measurement_run": 47685267124,
+    "confirmed_arms": 4,
+    "planned_arms": 16,
+    "aggregate_verified": false,
+    "reports": [
+      {
+        "job_id": 146195516149,
+        "report": {
+          "contract": "persistent-fresh-plasticity-arm-v1",
+          "status": "COMPLETED",
+          "source": "paired-redundant-archive-a",
+          "arm": "clone-trained",
+          "mode": "plastic",
+          "cohort_sha256": "1ceefa9a1cba9eba1f7ae7d98415b2cb3699e604a3df743f32dc02307f913b6d",
+          "prior_checkpoint": "257c942024e404ec9e6e482edf60e3d20840ad29346b4cf97abb5ff80569ec3e",
+          "prior_continuation": "6ce1a625c68be6a442bfe6e15eace9e7360c35696efe72f60e4afeae45474abd",
+          "baseline_guard": {
+            "sha256": "618452f4761a87b86a409346429c314b76a4f37c5ce60c14ed8e093391e71fb7",
+            "rows": 8579,
+            "bytes": 20220330
+          },
+          "base_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+          "learning_sha256": "dc4099da19a405523910a636a7514dafa28f87f6f161f5165c211d2cec411a94",
+          "checkpoints": {
+            "practice": "8ac718b0d8dbbeed61f85e2f5c15b1b67b409d7735b8f8e640dae7f97034b026",
+            "held": "a9b7bc317573678116a32ff18b26bedd82b05294051442214b57ccc7edd87c33"
+          },
+          "boundary": {
+            "prior_boundary": {
+              "episode_suffix_sha256": "88d43a000d25b2fab89baea3d59976a52def3f977af14960c8efcf313b23e148",
+              "event_sha256": "bc206a02109b25e605a23c45f2e5ebb2625bf4ca6e03021eb2c805f4b732c7fa",
+              "head_bases_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+              "historical_episodes": 890,
+              "new_episodes": 114,
+              "new_workspaces": 474,
+              "original_guard": {
+                "bytes": 18623082,
+                "rows": 7981,
+                "sha256": "2d6001aa9ba72b297cbbb68ec68750e6a0305b28c166d385d1be2f0ec49eb988"
+              },
+              "population_sha256": "ff81e8864e6ad8f208ad0ce9ef477e76c462c7163997bfb67c703eb214fcd62a",
+              "workspace_suffix_sha256": "eed0fe6ebaa55732286576552e701b110821ba6c65a2be7cfbc56676c6650b2b"
+            },
+            "base_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+            "current_heads_sha256": "4df7bc8d2d9f09b434321ff4cf7abc24a340ec5336568ade188fc145cfd4cea5",
+            "new_episodes": 112,
+            "learning_episodes": 56,
+            "head_updates": 16,
+            "episode_suffix_sha256": "9f5ab3ed7c28fd7b0941b31cf0859ea4375c36567c30cdc492eb44f48e18d374",
+            "workspace_suffix_sha256": "e339899759be6f386b0208206f73d2611ebe8756282cfcd5c33e894aa6fd475f",
+            "head_suffix_sha256": "2f61f2716070b01e1e5bfb33bfaeab9f283573b8cf7d261db6b25fec795b8ae9"
+          },
+          "records_sha256": "abe8358705c9b293cb0e0bca4e5b5126dcdc6da84b6df65b49ed841d937595a7",
+          "steps_sha256": "984e866685bd55d3dbfd703d6394802d1df135d9a34087da8f1c585f71222862",
+          "head_updates": 16,
+          "max_full_group_plan": {
+            "subsets": 32,
+            "owner_steps": 80,
+            "native_forwards": 112,
+            "buffer_bytes": 731584,
+            "activation_bytes": 704,
+            "events": 128,
+            "oracle_calls": 32
+          },
+          "technical": {
+            "actual_112": true,
+            "exact_schedule": true,
+            "old_heads_frozen": true,
+            "held_frozen": true,
+            "cold_restarts": true,
+            "current_receipts_replayed": true,
+            "prior_replay": true,
+            "prior_1004_immutable": true,
+            "bounded_resources": true,
+            "exact_head_lineage": true,
+            "final_cold": true
+          },
+          "scientific": {
+            "old21_retained": true,
+            "old22_retained": true,
+            "new23_retained": true,
+            "opaque_abstention": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "actual_plastic_change": true
+          },
+          "measurement_pass": true,
+          "retention_pass": true,
+          "material_training_authorized": false
+        }
+      },
+      {
+        "job_id": 146195516197,
+        "report": {
+          "contract": "persistent-fresh-plasticity-arm-v1",
+          "status": "COMPLETED",
+          "source": "paired-redundant-archive-a",
+          "arm": "mutation-trained",
+          "mode": "plastic",
+          "cohort_sha256": "1ceefa9a1cba9eba1f7ae7d98415b2cb3699e604a3df743f32dc02307f913b6d",
+          "prior_checkpoint": "0d4cd7afbfc5466d2022b8702ca04af8e6001cb6c37ce80115067ccac36c189d",
+          "prior_continuation": "c63fadcc09855e03ff2c7d5df4e71442628a41424762b6731b36a8ad6456de89",
+          "baseline_guard": {
+            "sha256": "5dccf88c8f3f7e7557abf652526b0efda80bb224e648bd670c3c24c07fc19c73",
+            "rows": 8579,
+            "bytes": 20220333
+          },
+          "base_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+          "learning_sha256": "1c14ad21c8aa5f4f14b08ea11e8592caa1ed119377c44b3a45bd88da286a1822",
+          "checkpoints": {
+            "practice": "0b947ca033858ec16710a40d80adde2c49cbb477a4e8a97b5b01eea085518edc",
+            "held": "239b1877970a1eca7f9819a1e926245a1e94d151988d318291a658a2ef733c67"
+          },
+          "boundary": {
+            "prior_boundary": {
+              "episode_suffix_sha256": "de1e2ed7529a179b9150f27f6a9a8a96449236a0ca6078db3790e0e533b23776",
+              "event_sha256": "27240576721cd5861026d56d353a33780072fd852f7eb08c137405f031d1fb55",
+              "head_bases_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+              "historical_episodes": 890,
+              "new_episodes": 114,
+              "new_workspaces": 474,
+              "original_guard": {
+                "bytes": 18623082,
+                "rows": 7981,
+                "sha256": "2d6001aa9ba72b297cbbb68ec68750e6a0305b28c166d385d1be2f0ec49eb988"
+              },
+              "population_sha256": "d0f1f2297d670733158d511fad145d9240efc9a20e68fbbd5c3d503fab41bea2",
+              "workspace_suffix_sha256": "cbe25810afb3c6107c9e06264d10898d650e952b57947b39e49d137c1ba696d5"
+            },
+            "base_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+            "current_heads_sha256": "c2001f5db18463d7189e2871f0c035531fb400c4ff49570e9e99218366ccb113",
+            "new_episodes": 112,
+            "learning_episodes": 56,
+            "head_updates": 16,
+            "episode_suffix_sha256": "503ae655e32bf4988cae535c563fad0c951eb8d08f1dd8f43860c34d09cad70f",
+            "workspace_suffix_sha256": "b25c883820587778b0548e83686aa930df403c407132418eb6e502efff254025",
+            "head_suffix_sha256": "9350cc85c80eb5e7e71d436eed489133fc46729837e4cc8d72d3a48cdd7e1998"
+          },
+          "records_sha256": "346570c1e7dfef574882ce98a00ae813f47049c0ab9067e0ccc65e5d3a2a277f",
+          "steps_sha256": "9fe5faecf2ab48c0ff977ab54d8ff3a9bc369679d38164409d41393675d1ec32",
+          "head_updates": 16,
+          "max_full_group_plan": {
+            "subsets": 32,
+            "owner_steps": 80,
+            "native_forwards": 112,
+            "buffer_bytes": 731584,
+            "activation_bytes": 704,
+            "events": 128,
+            "oracle_calls": 32
+          },
+          "technical": {
+            "actual_112": true,
+            "exact_schedule": true,
+            "old_heads_frozen": true,
+            "held_frozen": true,
+            "cold_restarts": true,
+            "current_receipts_replayed": true,
+            "prior_replay": true,
+            "prior_1004_immutable": true,
+            "bounded_resources": true,
+            "exact_head_lineage": true,
+            "final_cold": true
+          },
+          "scientific": {
+            "old21_retained": true,
+            "old22_retained": true,
+            "new23_retained": true,
+            "opaque_abstention": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "actual_plastic_change": true
+          },
+          "measurement_pass": true,
+          "retention_pass": true,
+          "material_training_authorized": false
+        }
+      },
+      {
+        "job_id": 146195516251,
+        "report": {
+          "contract": "persistent-fresh-plasticity-arm-v1",
+          "status": "COMPLETED",
+          "source": "paired-redundant-archive-a",
+          "arm": "mutation-trained",
+          "mode": "frozen",
+          "cohort_sha256": "1ceefa9a1cba9eba1f7ae7d98415b2cb3699e604a3df743f32dc02307f913b6d",
+          "prior_checkpoint": "0d4cd7afbfc5466d2022b8702ca04af8e6001cb6c37ce80115067ccac36c189d",
+          "prior_continuation": "c63fadcc09855e03ff2c7d5df4e71442628a41424762b6731b36a8ad6456de89",
+          "baseline_guard": {
+            "sha256": "5dccf88c8f3f7e7557abf652526b0efda80bb224e648bd670c3c24c07fc19c73",
+            "rows": 8579,
+            "bytes": 20220333
+          },
+          "base_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+          "learning_sha256": "2102b8a978111ae87f5306f9c514a1cbfe3c3b84f9207ac4430d2d54e02cf3bd",
+          "checkpoints": {
+            "practice": "10265f6dcc3f84ae39751477bdd2352dd82a8ac00896735383158c98eb5b1b2c",
+            "held": "83b6c58affb2a4eed8ca953db654b7981f1e4f22a7e07a7db9ec2c3a22a482d8"
+          },
+          "boundary": {
+            "prior_boundary": {
+              "episode_suffix_sha256": "de1e2ed7529a179b9150f27f6a9a8a96449236a0ca6078db3790e0e533b23776",
+              "event_sha256": "27240576721cd5861026d56d353a33780072fd852f7eb08c137405f031d1fb55",
+              "head_bases_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+              "historical_episodes": 890,
+              "new_episodes": 114,
+              "new_workspaces": 474,
+              "original_guard": {
+                "bytes": 18623082,
+                "rows": 7981,
+                "sha256": "2d6001aa9ba72b297cbbb68ec68750e6a0305b28c166d385d1be2f0ec49eb988"
+              },
+              "population_sha256": "d0f1f2297d670733158d511fad145d9240efc9a20e68fbbd5c3d503fab41bea2",
+              "workspace_suffix_sha256": "cbe25810afb3c6107c9e06264d10898d650e952b57947b39e49d137c1ba696d5"
+            },
+            "base_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+            "current_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+            "new_episodes": 112,
+            "learning_episodes": 0,
+            "head_updates": 0,
+            "episode_suffix_sha256": "6e1818da2decbb0407569ce82d4ebaf3899f511cdc04ed2c8f5411c2897c1d0d",
+            "workspace_suffix_sha256": "6d2d27ac7333efed9070ebc9dd0ef3d83521246a367c29349097c952179f4574",
+            "head_suffix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "records_sha256": "418e6ef6fa992368439bb356b436b6b4824149f0977d2b303228cef069ec7f3f",
+          "steps_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "head_updates": 0,
+          "max_full_group_plan": {
+            "subsets": 32,
+            "owner_steps": 80,
+            "native_forwards": 112,
+            "buffer_bytes": 731584,
+            "activation_bytes": 704,
+            "events": 128,
+            "oracle_calls": 32
+          },
+          "technical": {
+            "actual_112": true,
+            "exact_schedule": true,
+            "old_heads_frozen": true,
+            "held_frozen": true,
+            "cold_restarts": true,
+            "current_receipts_replayed": true,
+            "prior_replay": true,
+            "prior_1004_immutable": true,
+            "bounded_resources": true,
+            "exact_head_lineage": true,
+            "final_cold": true
+          },
+          "scientific": {
+            "old21_retained": true,
+            "old22_retained": true,
+            "new23_retained": true,
+            "opaque_abstention": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "exact_frozen_control": true
+          },
+          "measurement_pass": true,
+          "retention_pass": true,
+          "material_training_authorized": false
+        }
+      },
+      {
+        "job_id": 146195516314,
+        "report": {
+          "contract": "persistent-fresh-plasticity-arm-v1",
+          "status": "COMPLETED",
+          "source": "paired-redundant-archive-a",
+          "arm": "clone-trained",
+          "mode": "frozen",
+          "cohort_sha256": "1ceefa9a1cba9eba1f7ae7d98415b2cb3699e604a3df743f32dc02307f913b6d",
+          "prior_checkpoint": "257c942024e404ec9e6e482edf60e3d20840ad29346b4cf97abb5ff80569ec3e",
+          "prior_continuation": "6ce1a625c68be6a442bfe6e15eace9e7360c35696efe72f60e4afeae45474abd",
+          "baseline_guard": {
+            "sha256": "618452f4761a87b86a409346429c314b76a4f37c5ce60c14ed8e093391e71fb7",
+            "rows": 8579,
+            "bytes": 20220330
+          },
+          "base_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+          "learning_sha256": "f8a574b1f512af2cddff99a5f5578685a6619d5cd958a4c9899571b8dfce7c52",
+          "checkpoints": {
+            "practice": "30dca03ee0d859b15aa968b92c0a451c99dd7d7d64cdc6520e4b25122bf028e0",
+            "held": "8743c1f53c94ebb4f675767449cb13c20f8b58b727176c90e089148f482be1c1"
+          },
+          "boundary": {
+            "prior_boundary": {
+              "episode_suffix_sha256": "88d43a000d25b2fab89baea3d59976a52def3f977af14960c8efcf313b23e148",
+              "event_sha256": "bc206a02109b25e605a23c45f2e5ebb2625bf4ca6e03021eb2c805f4b732c7fa",
+              "head_bases_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+              "historical_episodes": 890,
+              "new_episodes": 114,
+              "new_workspaces": 474,
+              "original_guard": {
+                "bytes": 18623082,
+                "rows": 7981,
+                "sha256": "2d6001aa9ba72b297cbbb68ec68750e6a0305b28c166d385d1be2f0ec49eb988"
+              },
+              "population_sha256": "ff81e8864e6ad8f208ad0ce9ef477e76c462c7163997bfb67c703eb214fcd62a",
+              "workspace_suffix_sha256": "eed0fe6ebaa55732286576552e701b110821ba6c65a2be7cfbc56676c6650b2b"
+            },
+            "base_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+            "current_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+            "new_episodes": 112,
+            "learning_episodes": 0,
+            "head_updates": 0,
+            "episode_suffix_sha256": "9ab1527dee8f4603387e9bb44d672ec963cf9958bfc0b51c07a50d499a96a2c0",
+            "workspace_suffix_sha256": "664846c415fdd3338cdf9a929fc1d9ddf9be3f342e574b31f23d90f7507a259e",
+            "head_suffix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "records_sha256": "89211289cd150668aa562297116825a8e130784e0ff2c8e5f3424471bda711c2",
+          "steps_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "head_updates": 0,
+          "max_full_group_plan": {
+            "subsets": 32,
+            "owner_steps": 80,
+            "native_forwards": 112,
+            "buffer_bytes": 731584,
+            "activation_bytes": 704,
+            "events": 128,
+            "oracle_calls": 32
+          },
+          "technical": {
+            "actual_112": true,
+            "exact_schedule": true,
+            "old_heads_frozen": true,
+            "held_frozen": true,
+            "cold_restarts": true,
+            "current_receipts_replayed": true,
+            "prior_replay": true,
+            "prior_1004_immutable": true,
+            "bounded_resources": true,
+            "exact_head_lineage": true,
+            "final_cold": true
+          },
+          "scientific": {
+            "old21_retained": true,
+            "old22_retained": true,
+            "new23_retained": true,
+            "opaque_abstention": true,
+            "new_natural_independent_causal": true,
+            "no_new_on_old_or_opaque": true,
+            "no_old_on_new": true,
+            "exact_frozen_control": true
+          },
+          "measurement_pass": true,
+          "retention_pass": true,
+          "material_training_authorized": false
+        }
+      }
+    ]
+  },
+  "extraction": "actual decoded job logs"
+}

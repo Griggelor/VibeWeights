@@ -1,0 +1,128 @@
+{
+  "contract": "aba-dev313-dev314-actual-audit-v1",
+  "date": "2026-12-08",
+  "scope": "Downloaded archives: ZIP SHA-256 and internal CRC, all five material file and tensor-state hashes independently reconstructed from safetensors headers/data; dev313 preheld equality and summary recomputed; all140 full/cached token and numeric parity records checked; dev314 all16 Environment outcomes independently checked against recorded references; all three cold row equalities. No independent full model rerun locally; source unchanged per reports.",
+  "dev313": {
+    "head": "28d1f394c5237bcc4b4b4b8cf3490ed65518e467",
+    "run": 48151993141,
+    "job": 147781239848,
+    "artifact": 16214650307,
+    "zip_sha256": "b8f30f7d3bc694d1236b0da0e4b12277e43324e0971afac07503598817e9a15a",
+    "report_sha256": "44b101077daf51ae66b1e960bb87f5bec13c221b9b017c883ba304ea8ec65ef1",
+    "cold_sha256": "554da65df017f2f5e438419d8f3228ae588d0c02fecd77bd820d8135d2cf8c09",
+    "preheld_sha256": "8d4b1b44b0a64de5a0d4e12dd5ba084107aea7d2abe45c2e0ed219a1440f2027",
+    "cohort": "f40e19ca908a27dbdb92ad5e7b8131b4842dc99e895d8374c44c3d8a66ac8253",
+    "optimizer_steps": 360,
+    "held_known": 16,
+    "held_unknown": 8,
+    "held_neutral": 4,
+    "held_arm_rows": 140,
+    "cold_exact": true,
+    "preheld_equal": true,
+    "source_unchanged": true,
+    "max_cached_error": 0.00004357099533081055,
+    "max_cached_kl": 3.2906550018196867e-7,
+    "metric_order": [
+      "correct_a",
+      "correct_b",
+      "both_paraphrases",
+      "unknown_correct",
+      "neutral_exact"
+    ],
+    "summary": {
+      "base": [
+        4,
+        2,
+        0,
+        0,
+        4
+      ],
+      "world-a": [
+        8,
+        8,
+        0,
+        0,
+        3
+      ],
+      "world-b": [
+        4,
+        6,
+        0,
+        3,
+        2
+      ],
+      "self-a": [
+        8,
+        7,
+        0,
+        1,
+        3
+      ],
+      "shuffle-a": [
+        8,
+        8,
+        0,
+        0,
+        2
+      ]
+    },
+    "correct_counterfactual_flips": 0,
+    "materials": {
+      "world-a": {
+        "file": "9d7c92c47364daa512d7da33925624b8f5946520db5d1d8b481bbd1176215974",
+        "state": "b9d8c684e0ba6e29884826161cafb32abd32172508513a2376a9d38669666e24"
+      },
+      "world-b": {
+        "file": "4334083942ebb94f861652df9171195f2259cefdfeb9b06dec32d3ce763a2d6b",
+        "state": "7e8e0371348138223dfff2d6881fdec2d53a0184704f19784ac28e5719d27f42"
+      },
+      "self-a": {
+        "file": "ea2463fe8cee48f579114f3c851e49527bba42d28f31384900eb6de5906a4b11",
+        "state": "c886bd94098016c3f1f446ff3230f8738d6032e0c3f1fda30c9e8e60aedf18df"
+      }
+    },
+    "forced_weight_knowledge_gate": false,
+    "unknown_gate": false,
+    "neutral_retention_gate": false,
+    "source_specific_gate": false,
+    "bounded_qualification_gate": false,
+    "notes": "World A outputs copper for all first held templates and glass for all second, including unknowns. The same template pattern holds for shuffle A. No evidence of entity-specific weight-carried recall. Template shortcut observed, mechanistic cause not conclusively proven."
+  },
+  "dev314": {
+    "head": "0c155154004e17e9e9fe17106c7272d080c85070",
+    "run": 48154619247,
+    "job": 147790516731,
+    "artifact": 16211409972,
+    "zip_sha256": "0b4d6f8ba6054066e406d372a3ce35e0feb0429a7c7e2aea32aa621b85bcb188",
+    "report_sha256": "b821c204792f8cbfe0d87819fff038809d2b332a3499a8ba7fac6864dd2abc50",
+    "cold_sha256": "210b3f954d74a9b63df5c6c3b2bab2d73aad9065e480c476c9104e85f5e514d9",
+    "cohort": "837ca780dba3f7d39d1f6c647fdd9744651df4dcfb5a48b60c20adaee104094b",
+    "prior_file": "d7ee88394e82df77ffbc71d723651473ac66cd180589c3ba1624baf50207b175",
+    "prior_state": "3bd489582b9b43a064eb53c3a127488b0c7b30b6c8c847676da056d19481412e",
+    "training_steps": 0,
+    "source_and_adapter_unchanged": true,
+    "cold_exact": true,
+    "environment_runs": 16,
+    "proposals": 32,
+    "unverified_stagnation": 4,
+    "deny_stagnation": 4,
+    "reference_ok": 4,
+    "accept_all_conflict": 3,
+    "accept_all_ok": 1,
+    "cross_instance_busy_rejections": 4,
+    "technical_environment_gate": true,
+    "cache_regression": {
+      "run": 48154619004,
+      "job": 147790516456,
+      "artifact": 16211983992,
+      "zip_sha256": "b8ed107ab3dc5f00f6175383fc9a5126c957082815ec5eca3eb42a58c7aaa40b",
+      "report_sha256": "f573d69364bebed27ce26bea9b3dbef9f3e3b7eadce32f530f117bb3a3f3ce17",
+      "cold_sha256": "7c5c22aac3d6dbd22404f6fe58e653f0e076f8d50177d4355dfb2b9e88369828",
+      "cold_exact": true,
+      "technical_language_transport_gate": true
+    },
+    "notes": "Reference verifier checks native transport tokens, not truth. No semantic coalition, learned relevance or active admission. Shared lease is technical resource guard."
+  },
+  "admission": false,
+  "raw_expiry": "2027-03-08"
+}
