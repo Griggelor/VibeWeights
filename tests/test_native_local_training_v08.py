@@ -140,3 +140,62 @@ def test_read_only_native_gradient_probe(dtype):
     assert all(not l._forward_hooks for l in m.model.layers)
     m.fail_at=None
     assert t.inspect_gradient((1,),(4,))['steps']==0
+
+
+
+@pytest.mark.parametrize('dtype',[torch.float32,torch.bfloat16])
+def test_serial_contrastive_gradient_matches_full_objective(dtype):
+    from torch.nn import functional as F
+    m,a,t,kw=make(dtype)
+    prompt=(1,2,3);positive=(4,12);negative=(5,12)
+    params=tuple(a.parameters());old=tuple(p.detach().clone() for p in params)
+    m0={k:v.clone() for k,v in m.state_dict().items()}
+    xp,yp=t._sequence(prompt,positive);xn,yn=t._sequence(prompt,negative)
+    lp,_=t._loss(xp,yp,len(prompt),gradient=True)
+    ln,_=t._loss(xn,yn,len(prompt),gradient=True)
+    joint=lp+1.25*F.softplus(.5+lp-ln)
+    full=torch.autograd.grad(joint,params)
+    norm=sum(float(g.double().square().sum()) for g in full)**.5
+    scale=min(1.,1./norm)
+    expected=tuple(v.add(g,alpha=-.01*scale) for v,g in zip(old,full))
+    result=t.contrastive_step(prompt,positive,negative,contrast_weight=1.25)
+    assert result['loss_before']==float(joint.detach())
+    assert result['gradient_norm']==pytest.approx(norm,rel=1e-5)
+    assert result['serial_gradient_passes']==2 and result['source_parameters_updated']==0
+    assert result['steps']==1 and result['target_tokens']==result['negative_target_tokens']==2
+    for actual,wanted in zip(params,expected):
+        torch.testing.assert_close(actual,wanted,rtol=1e-5,atol=1e-7)
+    assert all(torch.equal(v,m0[k]) for k,v in m.state_dict().items())
+    assert all(p.grad is None for p in (*m.parameters(),*a.parameters()))
+    assert all(not l._forward_hooks for l in m.model.layers)
+
+
+def test_contrastive_rollback_and_shared_lease():
+    m,a,t,kw=make()
+    initial={k:v.clone() for k,v in a.state_dict().items()}
+    # Fail during the second post-update evaluation after two serial gradients.
+    m.fail_at=m.calls+4
+    with pytest.raises(RuntimeError,match='fixture failure'):
+        t.contrastive_step((1,2),(4,12),(5,12))
+    assert all(torch.equal(v,initial[k]) for k,v in a.state_dict().items())
+    assert all(not l._forward_hooks for l in m.model.layers)
+    m.fail_at=None
+    g=CachedNativeGenerator(m,eos_ids=(12,),**kw)
+    def observe():
+        with pytest.raises(ContractError,match='busy'):
+            g((1,),1)
+    m.observe=observe
+    assert t.contrastive_step((1,2),(4,12),(5,12))['steps']==1
+    m.observe=None
+    assert g((1,),1)
+
+
+def test_contrastive_rejects_bad_target_and_budget():
+    m,a,t,kw=make()
+    for pos,neg in (((4,12),(4,12)),((4,),(5,12)),((4,12),(13,12))):
+        with pytest.raises(ContractError):t.contrastive_step((1,2),pos,neg)
+    for kwargs in (dict(contrast_weight=0.),dict(margin=float('nan')),dict(learning_rate=2.)):
+        with pytest.raises(ContractError):t.contrastive_step((1,2),(4,12),(5,12),**kwargs)
+    with torch.inference_mode():
+        with pytest.raises(ContractError):t.contrastive_step((1,2),(4,12),(5,12))
+    assert all(not l._forward_hooks for l in m.model.layers)

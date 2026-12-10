@@ -213,3 +213,89 @@ class NativeLocalTrainingBoundary:
             raise
         finally:
             self._lock.release()
+
+
+    def contrastive_step(self,prompt,positive,negative,*,learning_rate=.01,
+                         max_grad_norm=1.,contrast_weight=1.,margin=.5):
+        """One local SGD step with an explicit equal-length wrong continuation.
+
+        J = CE(positive) + weight * softplus(margin + CE(positive) - CE(negative)).
+        Native suffix gradients are calculated serially at the same frozen local
+        state, then combined analytically. No simultaneous two-model graphs,
+        retained optimizer state, inference-time answer selection, or source update.
+        All post-update failures restore local parameter values byte-for-byte.
+        """
+        if (torch.is_inference_mode_enabled()
+                or type(learning_rate) not in (int,float) or not math.isfinite(learning_rate)
+                or not 0<learning_rate<=1
+                or type(max_grad_norm) not in (int,float) or not math.isfinite(max_grad_norm)
+                or not 0<max_grad_norm<=100
+                or type(contrast_weight) not in (int,float) or not math.isfinite(contrast_weight)
+                or not 0<contrast_weight<=4
+                or type(margin) not in (int,float) or not math.isfinite(margin)
+                or not 0<=margin<=4):
+            raise ContractError('contrastive local step budget')
+        xp,yp=self._sequence(prompt,positive)
+        xn,yn=self._sequence(prompt,negative)
+        if positive==negative or len(positive)!=len(negative):
+            raise ContractError('distinct equal-length contrastive continuations required')
+        if not self._lock.acquire(blocking=False):
+            raise ContractError('native model busy')
+        params=();saved=None
+        def objective(a,b):
+            value=a+float(contrast_weight)*F.softplus(float(margin)+a-b)
+            if not torch.isfinite(value):
+                raise ContractError('nonfinite contrastive objective')
+            return value
+        def measure(x,y):
+            loss,residual=self._loss(x,y,len(prompt),gradient=True)
+            gradients=torch.autograd.grad(loss,params,allow_unused=False)
+            if any(g.dtype!=torch.float32 or not torch.isfinite(g).all() for g in gradients):
+                raise ContractError('contrastive local gradient precision or finite contract')
+            return loss.detach(),residual,tuple(g.detach() for g in gradients)
+        try:
+            params=self._binding()
+            saved=tuple(p.detach().clone() for p in params)
+            lp,rp,gp=measure(xp,yp)
+            self._binding()
+            ln,rn,gn=measure(xn,yn)
+            self._binding()
+            if any(not torch.equal(p,v) for p,v in zip(params,saved)):
+                raise ContractError('contrastive preupdate local material changed')
+            before=objective(lp,ln)
+            w=float(contrast_weight)*float(torch.sigmoid(float(margin)+lp-ln))
+            gradients=tuple((1.+w)*a-w*b for a,b in zip(gp,gn))
+            del gp,gn
+            if any(g.dtype!=torch.float32 or not torch.isfinite(g).all() for g in gradients):
+                raise ContractError('contrastive combined gradient')
+            norm=math.sqrt(sum(float(g.double().square().sum()) for g in gradients))
+            if not math.isfinite(norm) or norm<=0:
+                raise ContractError('contrastive missing gradient')
+            scale=min(1.,max_grad_norm/norm)
+            with torch.no_grad():
+                for p,g in zip(params,gradients):
+                    p.add_(g,alpha=-float(learning_rate)*scale)
+            self._binding()
+            if all(torch.equal(p,old) for p,old in zip(params,saved)):
+                raise ContractError('contrastive no representable update')
+            ap,arp=self._loss(xp,yp,len(prompt),gradient=False)
+            an,arn=self._loss(xn,yn,len(prompt),gradient=False)
+            after=objective(ap,an)
+            self._binding()
+            return dict(loss_before=float(before),loss_after=float(after),
+                positive_ce_before=float(lp),negative_ce_before=float(ln),
+                positive_ce_after=float(ap),negative_ce_after=float(an),
+                preference_margin_before=float(ln-lp),preference_margin_after=float(an-ap),
+                gradient_norm=norm,clip_scale=scale,contrast_coefficient=w,
+                contrast_weight=float(contrast_weight),margin=float(margin),
+                positive_residual_before=rp,negative_residual_before=rn,
+                positive_residual_after=arp,negative_residual_after=arn,
+                steps=1,target_tokens=yp.numel(),negative_target_tokens=yn.numel(),
+                source_parameters_updated=0,serial_gradient_passes=2)
+        except BaseException:
+            if saved is not None:
+                with torch.no_grad():
+                    for p,old in zip(params,saved):p.copy_(old)
+            raise
+        finally:
+            self._lock.release()
