@@ -1,0 +1,74 @@
+{
+  "contract": "dev345-independent-saved-record-audit-v1",
+  "head": "34363a4124c77fe62c70a757ab6ebeeaec0e17ef",
+  "run": 48633792795,
+  "source_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+  "cohort": "f3de76c7768e3831d3f0f3ef5feb735a74c4cd2b3bab6884a538e5e90e876add",
+  "artifacts": [
+    {
+      "dev": 345,
+      "run": 48633792795,
+      "id": 16450347274,
+      "bytes": 214327,
+      "sha256": "9a7de500077118690d9f288cc46b3f2124a123fefd4134af43b93677f5cf5eea",
+      "name": "dev345-artifact-16450347274.zip",
+      "member_sha256": {
+        "report.json": "948b9574f5f6e2728ae880920da38a6a3d8bea1d90ea5484a84a056190abcaf5",
+        "cold.json": "fbe1da9dcdc0b58c624ad53ae33a19e4e25101b1da9931c67223b192550c9dec"
+      }
+    },
+    {
+      "dev": 345,
+      "run": 48633792795,
+      "id": 16448813901,
+      "bytes": 106831,
+      "sha256": "e0e910abc05ca225fe9be65d567289a50baccb2da2d4ccab49a428ddd6a39f0a",
+      "name": "dev345-artifact-16448813901.zip",
+      "member_sha256": {
+        "report.json": "948b9574f5f6e2728ae880920da38a6a3d8bea1d90ea5484a84a056190abcaf5"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "pre_cold_report_byte_identical": true,
+  "cold_actual_equals_report": true,
+  "cold_report_sha256_verified": true,
+  "training_steps": 0,
+  "rows": 16,
+  "native_forwards": 96,
+  "zero_exact_rows": 16,
+  "adapter_and_zero_first_token_identical_base": 80,
+  "all_learned_prefix": {
+    "tokens": 1200,
+    "mean_requested_utilization": 0.07581405438475806,
+    "max_requested_utilization": 0.10801393978445695,
+    "mean_realized_utilization": 0.07610712977587214,
+    "max_realized_utilization": 0.10822248899159391,
+    "near_cap": 0,
+    "mean_relative_rounding": 0.1386651016810912,
+    "suppressed": 510584,
+    "requested_nonzero": 3686400
+  },
+  "last_position": {
+    "tokens": 64,
+    "mean_requested_utilization": 0.07392540829140205,
+    "max_requested_utilization": 0.07770483771703544,
+    "mean_realized_utilization": 0.07409655739274071,
+    "max_realized_utilization": 0.07809989839776878,
+    "near_cap": 0,
+    "mean_relative_rounding": 0.1036120288092338,
+    "suppressed": 20427,
+    "requested_nonzero": 196608
+  },
+  "checks": [
+    "Recomputed every per-token ratio and component bound from recorded physical norms/counts",
+    "Recomputed all 30 split/arm scope summaries and matched exactly",
+    "Verified all 80 first token comparisons, zero rows, cold equality, both original ZIP/member digests"
+  ],
+  "limitations": [
+    "No local source model replay or independent reconstruction of original hidden tensors",
+    "Post-cap requested magnitude only; no pre-cap raw data",
+    "Previously exposed cohort, not scientific qualification"
+  ],
+  "admission": false
+}
