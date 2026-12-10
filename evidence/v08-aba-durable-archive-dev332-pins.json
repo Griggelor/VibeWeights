@@ -1,0 +1,23 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-09",
+  "target": "f2a114c96546c8505b6d9cc0eb0c25ab992530f7",
+  "draft": true,
+  "scope": "Exact original final Actions ZIP dev332, including failed scientific gates and exact cold; not model/application release. Extends separate 41 ZIP archive through dev331.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev332",
+      "artifacts": [
+        {
+          "dev": 332,
+          "run": 48341017634,
+          "id": 16305034545,
+          "bytes": 323919,
+          "sha256": "2cca46ad2a6ee4e3d448bf8365f53c8aa42ca3fb236de8d6caec46813f145863",
+          "name": "dev332-artifact-16305034545.zip",
+          "final_cold": true
+        }
+      ]
+    }
+  }
+}

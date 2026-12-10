@@ -1,0 +1,340 @@
+{
+  "contract": "aba-dev320-dev321-dev322-final-evidence-audit-v1",
+  "date": "2026-12-09",
+  "scope": "Local ZIP CRC/SHA, all 15 material file/state bindings independently reconstructed (dev321 correction state assembled with exact parent tensor digests), preheld manifests, all 752 generation arm rows rescored with original grammar, recorded summaries/address decisions and counterfactual flips independently recomputed, exact cold rows and address records. dev320 final report byte-identical to preliminary. No independent full model rerun locally; core unchanged per actual reports.",
+  "dev320": {
+    "head": "748065a889a368bef5d03966503f8552dc515fb7",
+    "run": 48170571686,
+    "job": 147847110885,
+    "artifact": 16224138859,
+    "zip_sha256": "26eedf9dcf7759e767a132017fab9c121753fd9aa83f9295dc16c9331db96163",
+    "report_sha256": "58b5321fdde0852711bdda40efcfa2da940be9868b2e8b9f53533d7cc8d400b7",
+    "cold_sha256": "010b877ec75833eb9044e30052023de910bfc676be1f1b94d08269f38b76c120",
+    "preliminary_artifact": 16224430889,
+    "preliminary_report_identical": true,
+    "materials_unchanged": true,
+    "cold_exact": true,
+    "preheld_equal": true,
+    "gate_steps": 120,
+    "value_steps": 96,
+    "held_arm_rows": 252,
+    "held_domain": [
+      16,
+      8,
+      12
+    ],
+    "held_address_known": 16,
+    "held_address_unknown": 6,
+    "held_domain_gate": true,
+    "unknown_render_gate": true,
+    "known_retention_gate": false,
+    "neutral_retention_gate": true,
+    "bounded_unknown_rendering_gate": false,
+    "prior_a": [
+      10,
+      3,
+      7
+    ],
+    "prior_b": [
+      11,
+      4,
+      7
+    ],
+    "full_a": [
+      10,
+      6,
+      12
+    ],
+    "full_b": [
+      11,
+      7,
+      12
+    ],
+    "metrics": [
+      "known_correct",
+      "unknown_correct",
+      "neutral_logit_exact"
+    ],
+    "full_vs_gate_known_logit_exact": [
+      16,
+      16
+    ],
+    "admission": false,
+    "previous_audit": "v08-aba-dev317-dev320-evidence-audit.json"
+  },
+  "dev321": {
+    "head": "4e9371d5632ba38ed4b12e2dc06469595c659900",
+    "run": 48172003197,
+    "job": 147852115931,
+    "artifact": 16228154148,
+    "zip_sha256": "8b8046604a7a515f174bb23b6137ab9d19caf376b5585f6701c5a806662ad846",
+    "report_sha256": "7e383c7acd5ed5e3043857e805a3da5a26dec5c6ca6976da76423b186d4aae03",
+    "cold_sha256": "2edb0ae770780c44bbaacaf10f583de419ce8e6a52f93f2f96ed6a66d7f93d31",
+    "preheld_sha256": "e0f7e20adc6d8d0be47ee47742a93061ba3c67e576d13b04e2ca60e8bea3b886",
+    "cohort": "cf6dffd710017ca1a4c16f583ef854eb9c2cc64bb2600fd4a392001beef9f0e9",
+    "optimizer_steps": 256,
+    "held_arm_rows": 320,
+    "eligible_per_slot": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "validation_address": [
+      16,
+      6,
+      4
+    ],
+    "held_address": [
+      24,
+      4,
+      6
+    ],
+    "address_metric_order": [
+      "known_correct",
+      "unknown_correct",
+      "neutral_correct"
+    ],
+    "metric_order": [
+      "correct",
+      "copper_correct",
+      "glass_correct",
+      "all_three",
+      "unknown_rendered",
+      "unknown_logit_exact",
+      "neutral_logit_exact"
+    ],
+    "summary": {
+      "base": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        8,
+        8
+      ],
+      "prior-a": [
+        19,
+        8,
+        11,
+        3,
+        1,
+        4,
+        6
+      ],
+      "prior-b": [
+        20,
+        8,
+        12,
+        4,
+        1,
+        4,
+        6
+      ],
+      "ce-a": [
+        20,
+        8,
+        12,
+        4,
+        0,
+        4,
+        6
+      ],
+      "ce-b": [
+        19,
+        8,
+        11,
+        3,
+        0,
+        4,
+        6
+      ],
+      "contrast-a": [
+        20,
+        8,
+        12,
+        4,
+        0,
+        4,
+        6
+      ],
+      "contrast-b": [
+        20,
+        8,
+        12,
+        4,
+        0,
+        4,
+        6
+      ],
+      "shuffle-a": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        8,
+        8
+      ]
+    },
+    "flips": {
+      "prior": 16,
+      "ce": 16,
+      "contrast": 16
+    },
+    "address_parity_all40": true,
+    "materials": {
+      "ce-a": {
+        "file": "8be5718b89875ab9a3f85070af4a6e4ffd4541a61900c5213a606e7ce2cfc452",
+        "state": "3487d7192bbe3f28c73b35b2a05f02224f9731777ddabaaca6cc9353133a6482"
+      },
+      "ce-b": {
+        "file": "4f9ce542b3aa157a96e2d29528dcbc978925855daf3aa407f8329678586c300f",
+        "state": "1829b32e1c6d21a2f39dc1cc3ace43ef99e9ef7ab9f6e556590a9c1f6a2f7381"
+      },
+      "contrast-a": {
+        "file": "bdfaaaa6750e93e7e06610cd2104e4095d43d0e287ff9adc1adfaa725ea31167",
+        "state": "c91792225453c4ebad6c20c2713ed1966ed62c4be65d17c812895e32ba5ea3e2"
+      },
+      "contrast-b": {
+        "file": "2adf42635690936eb37457c8b9b0498fdc0f266c5eb0364706469000ba01029a",
+        "state": "4fd067e6e1f2c6cd87fbec6d1abf90dea20443ad45d643d965d6baabf98ff645"
+      }
+    },
+    "source_and_priors_unchanged": true,
+    "cold_exact": true,
+    "preheld_equal": true,
+    "address_gate": false,
+    "known_render_gate": false,
+    "contrastive_advantage_gate": false,
+    "retention_gate": true,
+    "shuffle_gate": true,
+    "bounded_known_rendering_gate": false,
+    "admission": false,
+    "notes": "Contrast aggregate gain only one correct answer over matched CE and prior. All copper entities fail first held template in both contrast worlds; several native refusal/explanation strings, not just wrong candidate first token. Known address perfect, novel near-name Fendarii/Korvexum falsely accepted twice each. No held adaptation. Do not select correction as qualified."
+  },
+  "dev322": {
+    "head": "c0ae3fec03171b52b94be9905c4a043a25d32c0e",
+    "run": 48176101935,
+    "job": 147866405115,
+    "artifact": 16228790412,
+    "zip_sha256": "d790d4374eb0c38aa9110521d190be4e54a002619e96e4710d4a61999ff130b9",
+    "report_sha256": "cccffe531fca0ed296543545f1cd67ad24cf0d605e629308a1773efcd1e7e365",
+    "cold_sha256": "44cfc3c6078ceb917f3c999a74019910d8f2d15ea8db38f5afafe105271d44f2",
+    "preheld_sha256": "46309255affda413f602834f41e3d6f61fb62375fe77042f83f34b49e59e24f6",
+    "cohort": "627e4551bf16f5c42f9786db79fa84b557daaa80efb299ffc0cf1a801ea563f3",
+    "key_steps": 180,
+    "value_steps": 128,
+    "held_arm_rows": 180,
+    "eligible_per_new_slot": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "calibration_threshold": 6,
+    "calibration_margin": 6,
+    "address_metrics": [
+      "old_correct",
+      "new_correct",
+      "unknown_correct",
+      "neutral_correct",
+      "conflicts"
+    ],
+    "calibration": [
+      16,
+      8,
+      8,
+      4,
+      0
+    ],
+    "validation": [
+      16,
+      8,
+      6,
+      4,
+      0
+    ],
+    "held": [
+      16,
+      8,
+      8,
+      4,
+      0
+    ],
+    "metric_order": [
+      "old_correct",
+      "old_both",
+      "new_correct",
+      "new_both"
+    ],
+    "summary": {
+      "base": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "prior-a": [
+        8,
+        0,
+        1,
+        0
+      ],
+      "prior-b": [
+        8,
+        0,
+        1,
+        0
+      ],
+      "grown-a": [
+        8,
+        0,
+        7,
+        3
+      ],
+      "grown-b": [
+        8,
+        0,
+        8,
+        4
+      ]
+    },
+    "exact_parent_logit_per_world": [
+      16,
+      8,
+      4
+    ],
+    "exact_parent_logit_total": 56,
+    "correct_new_counterfactual_flips": 7,
+    "materials": {
+      "new-keys": {
+        "file": "ce1acfe04e49bf07e541394b526e248d2db1aea5f65cad88dca536c0c8b42b2e",
+        "state": "8540a661ddf2838635a4eaa94c626b2d683d9bace09047fe62c5dd3e3d0d1b78"
+      },
+      "new-a": {
+        "file": "58b6ad233a9fc7542bf9c23dd11089bc5bd17f82ee3102026f2af90b1b3c01d8",
+        "state": "3689f9f782b7f642636ba6a5817c1839ec9eb346a41eebc17bf86075ec5a0ee2"
+      },
+      "new-b": {
+        "file": "8212dfd47faa15395124d5716ea305da4e687050fccded0225bf63158f669264",
+        "state": "861e1bafa0c379694226ca8dfb9731169cb9038df8e9d4128de6490084f4e5e0"
+      }
+    },
+    "new_keys_unchanged": true,
+    "source_and_priors_unchanged": true,
+    "cold_exact": true,
+    "preheld_equal": true,
+    "additive_address_gate": true,
+    "new_recall_gate": true,
+    "exact_parent_retention_gate": true,
+    "bounded_additive_growth_gate": true,
+    "admission": false,
+    "notes": "First bounded cumulative growth of independently learned local addresses and native values. Old eight entities partial accuracy8/16 each; all old answers on first held wording fail (often refusal/explanation), exact preservation includes mistakes. New four entities learned, no test-time true slots, host-selected inverse worlds. Synthetic English same material domain only. No autonomy, active population, broad competence or foreign assimilation."
+  }
+}
