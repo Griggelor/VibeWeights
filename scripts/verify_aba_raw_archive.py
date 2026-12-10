@@ -56,6 +56,25 @@ def verify(path,pin):
                     while block:=f.read(CHUNK):
                         h.update(block)
                 files[name]={'bytes':m.file_size,'sha256':h.hexdigest()}
+        if 'member_sha256' in pin:
+            require(type(pin['member_sha256']) is dict and set(pin['member_sha256'])==set(files),
+                    'pinned member set')
+            require(all(files[name]['sha256']==digest for name,digest in pin['member_sha256'].items()),
+                    'pinned member digest')
+        if pin.get('transport_cold'):
+            require(not pin.get('final_cold') and 'report.json' in files and 'cold.json' in files,
+                    'transport cold evidence')
+            require(files['report.json']['bytes']<=32*1024**2 and files['cold.json']['bytes']<=32*1024**2,
+                    'transport report size bound')
+            report=json.loads(z.read('report.json'));cold=json.loads(z.read('cold.json'))
+            require(report['status']=='COMPLETED' and report['training_steps']==0
+                    and report['admission'] is False and report['source_and_material_unchanged'] is True
+                    and cold['cold_exact'] is True and cold['training_steps']==0
+                    and cold['result']==report['result'],'transport exact cold contract')
+            require(set(report['material'])=={'zero','perturbed'}
+                    and all(name+'.safetensors' in files and
+                            files[name+'.safetensors']['sha256']==material['file_sha256']
+                            for name,material in report['material'].items()),'transport material binding')
         if pin.get('final_cold'):
             require('report.json' in files and 'cold.json' in files,'missing final evidence')
             require(files['report.json']['bytes']<=32*1024**2 and files['cold.json']['bytes']<=32*1024**2,
