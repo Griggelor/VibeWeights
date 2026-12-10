@@ -1,0 +1,109 @@
+"""Bounded native cached language generation on an explicit frozen decoder.
+
+Research-only host binding, no model loading, training, semantic selection
+or admission. Use a single shared generator instance per model and do not
+call the underlying model concurrently outside this trusted boundary.
+"""
+from threading import Lock
+import torch
+from torch import nn
+from .abi import ContractError
+from .causal_instruction import CausalInstructionAdapter,MAX_PREFIX
+from .causal_session import CausalAdapterSession
+
+def _hidden(out):
+    h=out[0] if isinstance(out,tuple) and out else out
+    if not isinstance(h,torch.Tensor) or h.ndim!=3 or h.dtype!=torch.float32:
+        raise ContractError('native cached hidden ABI')
+    return h
+
+class CachedNativeGenerator:
+    def __init__(self,model,*,source_layer,target_layer,vocab_size,eos_ids,
+                 adapter=None,mode='midpoint',prefix_limit=MAX_PREFIX):
+        layers=getattr(getattr(model,'model',None),'layers',None)
+        if (not isinstance(model,nn.Module) or model.training
+                or any(p.requires_grad or p.dtype!=torch.float32 for p in model.parameters())
+                or not isinstance(layers,nn.ModuleList)
+                or type(source_layer) is not int or type(target_layer) is not int
+                or not 0<=source_layer<target_layer<len(layers)
+                or type(vocab_size) is not int or not 2<=vocab_size<=300000
+                or type(eos_ids) is not tuple or not eos_ids
+                or any(type(t) is not int or not 0<=t<vocab_size for t in eos_ids)
+                or type(prefix_limit) is not int or not 2<=prefix_limit<=MAX_PREFIX
+                or mode not in ('midpoint','self','shuffle')
+                or (adapter is not None and type(adapter) is not CausalInstructionAdapter)):
+            raise ContractError('cached generator configuration')
+        params=tuple(model.parameters())
+        if not params or any(p.device!=params[0].device for p in params):
+            raise ContractError('cached generator single device required')
+        self._device=params[0].device
+        if adapter is not None:
+            if adapter.query.weight.device!=self._device:raise ContractError('adapter device')
+            CausalAdapterSession(adapter).close()
+        self._model=model;self._layers=layers;self._source=source_layer;self._target=target_layer
+        self._vocab=vocab_size;self._eos=frozenset(eos_ids);self._adapter=adapter
+        self._mode=mode;self._limit=prefix_limit;self._lock=Lock()
+
+    def __call__(self,tokens,output_limit):
+        return self.generate(tokens,output_limit)[0]
+
+    @torch.no_grad()
+    def generate(self,tokens,output_limit,*,observe=None):
+        """Return (generated token tuple, processed-input count).
+
+        Observer receives detached copies of native logits. No partial
+        answer is returned on failures. Hooks and caches always released.
+        """
+        if (type(tokens) is not tuple or not tokens
+                or any(type(t) is not int or not 0<=t<self._vocab for t in tokens)
+                or type(output_limit) is not int or not 1<=output_limit<=self._limit
+                or len(tokens)+output_limit-1>self._limit
+                or (observe is not None and not callable(observe))):
+            raise ContractError('cached generator token budget')
+        if not self._lock.acquire(blocking=False):raise ContractError('cached generator busy')
+        handles=[];session=None;past=None
+        try:
+            model=self._model
+            if (model.training or getattr(model.model,'layers',None) is not self._layers
+                    or any(p.requires_grad or p.dtype!=torch.float32 or p.device!=self._device for p in model.parameters())):
+                raise ContractError('native frozen binding changed')
+            session=None if self._adapter is None else CausalAdapterSession(self._adapter)
+            state={};offset=0;calls=[0,0];tail=[]
+            def read(_m,_args,out):
+                calls[0]+=1;state['source']=_hidden(out).detach()
+            def write(_m,_args,out):
+                calls[1]+=1;h=_hidden(out)
+                s=h.detach() if self._mode=='self' else state['source']
+                if self._mode=='shuffle':s=s.roll(31,dims=-1)
+                d=session.step(s,h,offset=offset)
+                y=h+d
+                return (y,*out[1:]) if isinstance(out,tuple) else y
+            if session is not None:
+                handles.append(self._layers[self._source].register_forward_hook(read))
+                handles.append(self._layers[self._target].register_forward_hook(write))
+            chunk=tokens
+            for _ in range(output_limit):
+                x=torch.tensor([chunk],dtype=torch.long,device=self._device)
+                n=offset+len(chunk)
+                out=model(input_ids=x,attention_mask=torch.ones((1,n),dtype=torch.long,device=self._device),
+                    past_key_values=past,use_cache=True)
+                past=out.past_key_values
+                if past is None or not callable(getattr(past,'get_seq_length',None)) or past.get_seq_length()!=n:
+                    raise ContractError('native cache stream length')
+                if session is not None and (session.tokens!=n or calls!=[len(tail)+1]*2):
+                    raise ContractError('native adapter stream binding')
+                logits=out.logits
+                if (not isinstance(logits,torch.Tensor) or logits.shape!=(1,len(chunk),self._vocab)
+                        or logits.dtype!=torch.float32 or not torch.isfinite(logits[0,-1]).all()):
+                    raise ContractError('native cached logit ABI')
+                scores=logits[0,-1]
+                token=int(scores.argmax());tail.append(token);offset=n
+                if observe is not None:observe(scores.detach().clone())
+                if token in self._eos:break
+                chunk=(token,)
+            return tuple(tail),offset
+        finally:
+            for h in handles:h.remove()
+            if session is not None:session.close()
+            past=None
+            self._lock.release()
