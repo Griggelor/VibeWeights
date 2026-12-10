@@ -31,6 +31,16 @@ class ThetaSourceTest(unittest.TestCase):
         info.card_data.license='unknown'
         with self.assertRaises(ValueError):p.inventory(info)
 
+    def test_legacy_bundle_only(self):
+        lape=dict(api_model='qwen/qwen3-embedding-8b',dim=512,producer_dim=4096,layer_prompt='test\nQuery:')
+        args=(p.PINNED_REVISION,p.PINNED_LAPE_CONFIG,p.PINNED_INDEX)
+        r=p.bundled_lape_contract(lape,*args)
+        self.assertTrue(r['bundled_exact_lookup_only'])
+        self.assertFalse(r['custom_embedding_producer_qualified'])
+        self.assertFalse(r['declared_lape_v1'])
+        with self.assertRaises(ValueError):p.bundled_lape_contract(lape,'a'*40,*args[1:])
+        with self.assertRaises(ValueError):p.bundled_lape_contract(dict(lape,dim=511),*args)
+
     def test_verified_blob(self):
         with tempfile.TemporaryDirectory() as d:
             f=Path(d)/'data';f.write_bytes(b'abc')

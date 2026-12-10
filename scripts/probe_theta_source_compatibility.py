@@ -11,6 +11,9 @@ from pathlib import Path
 REPO='weightspacelabs/theta-200M'
 CODE='7953fb4206bb00522661e397c56a4da22c9bd74d'
 SOURCE='https://github.com/weightspacelabs/theta'
+PINNED_REVISION='1ca50ef01360affdefa2f704371f9d51ba7291d8'
+PINNED_LAPE_CONFIG='4329e20491cbc5316718cf5aefb74ee56d650403607564e90349a0e015e15170'
+PINNED_INDEX='b654ac413a57ae8324119bc1677ed066efb83c6dc8bc9f43325d25a91784d535'
 CAP=8*1024**3
 INDEX_CAP=128*1024**2
 PRIOR_PINS={'a.safetensors':'38a4765f39a023f50bad85b5dfa5b99dd15cb8ed9699d0d29d1ab98e1a15abb2',
@@ -131,15 +134,28 @@ def index_rows(value):
     return out
 
 
+def bundled_lape_contract(lape,revision,config_digest,index_digest):
+    # Observed release omits the newer declaration fields. The exact pinned
+    # upstream resolver uses literal index keys, not those declaration fields.
+    # This permits bundled lookup only; never authorizes generating vectors.
+    require(revision==PINNED_REVISION and config_digest==PINNED_LAPE_CONFIG
+        and index_digest==PINNED_INDEX,'exact inspected legacy checkpoint')
+    require(set(lape)=={'api_model','dim','layer_prompt','producer_dim'}
+        and lape['dim']==512 and lape['producer_dim']==4096
+        and lape['api_model']=='qwen/qwen3-embedding-8b'
+        and isinstance(lape['layer_prompt'],str) and lape['layer_prompt'].endswith('\nQuery:'),
+        'inspected legacy LAPE fields')
+    return dict(declared_lape_v1=False,bundled_exact_lookup_only=True,
+                custom_embedding_producer_qualified=False)
+
+
 def discover(prior,out):
     from huggingface_hub import HfApi,hf_hub_download
     schemas={name:adapter_schema(prior/name) for name in PRIOR_PINS}
     require(all(s==next(iter(schemas.values())) for s in schemas.values()),'matched adapter schema')
     api=HfApi()
-    initial=api.model_info(REPO,files_metadata=True)
-    require(re.fullmatch('[0-9a-f]{40}',initial.sha or ''),'immutable revision')
-    info=api.model_info(REPO,revision=initial.sha,files_metadata=True)
-    require(info.sha==initial.sha,'pinned model revision')
+    info=api.model_info(REPO,revision=PINNED_REVISION,files_metadata=True)
+    require(info.sha==PINNED_REVISION,'pinned model revision')
     files=inventory(info)
     out.mkdir(parents=True,exist_ok=False)
     metadata={}
@@ -155,13 +171,13 @@ def discover(prior,out):
     # Do not silently substitute upstream code defaults for checkpoint metadata.
     abi_ok=lape.get('string_format')=='lape-v1' and lape.get('dim')==512
     dump(out/'metadata-binding.json',dict(repo=REPO,revision=info.sha,code_revision=CODE,files=files,metadata_sha256=metadata,lape_abi_ok=abi_ok,lape_config=lape))
-    require(abi_ok,'upstream LAPE ABI; inspect preserved metadata-binding.json')
+    lape_contract=bundled_lape_contract(lape,info.sha,metadata['preprocessing/lape_config.json'],metadata['preprocessing/lape_index.json'])
     if 'model/model.safetensors.index.json' in metadata:
         weightmap=read(out/'metadata/model/model.safetensors.index.json')['weight_map']
         require(set('model/'+v for v in weightmap.values())=={n for n in files if n.startswith('model/') and n.endswith('.safetensors')},'shard map')
     report=dict(contract='dev347-theta-source-compatibility-v1',status='COMPLETED',repo=REPO,
         revision=info.sha,code_repository=SOURCE,code_revision=CODE,license='mit',
-        files=files,metadata_sha256=metadata,lape_index_rows=len(index),lape_config=lape,
+        files=files,metadata_sha256=metadata,lape_index_rows=len(index),lape_config=lape,lape_contract=lape_contract,
         adapter_material_sha256=PRIOR_PINS,adapter_coverage=coverage(next(iter(schemas.values())),index),
         reference_coverage=coverage(REFERENCE,index),downloaded_model_weights=False,
         model_executed=False,training_steps=0,admission=False,assimilation_pass=False)
