@@ -1,0 +1,73 @@
+{
+  "contract": "dev351-independent-saved-material-audit-v1",
+  "head": "301919e52a4bae68a528f83191a2fecec0e38d0c",
+  "run": 48646322730,
+  "artifacts": [
+    {
+      "dev": 351,
+      "run": 48646322730,
+      "id": 16455472495,
+      "bytes": 1049560,
+      "sha256": "abb94fdd55667f404914b24327748887ea307d4d24b2471fc3cb2f443c710ef3",
+      "name": "dev351-artifact-16455472495.zip",
+      "member_sha256": {
+        "material.safetensors": "38bc993061514a48c55e753da0ca720ae1671748df64cb7857f4a91c9b6380dc",
+        "preheld.json": "06392ce34f0d76d474b4100f7d2f55a68940727e8986209e9d114f544116f5ce",
+        "report.json": "882a322006d321ec30cd190bc80e96c4f9c807adf14f826b518c0bc960ee2113",
+        "cold.json": "8b598c3d7ae127afd09068981dd03acfc217d8fa4677718ebd902151fbceeeef"
+      },
+      "final_cold": true
+    },
+    {
+      "dev": 351,
+      "run": 48646322730,
+      "id": 16454288770,
+      "bytes": 1047628,
+      "sha256": "d1cb28328567464a6dd182f485ddf6abba9d61147cf0d9815a31e0b9ad369d40",
+      "name": "dev351-artifact-16454288770.zip",
+      "member_sha256": {
+        "material.safetensors": "38bc993061514a48c55e753da0ca720ae1671748df64cb7857f4a91c9b6380dc",
+        "preheld.json": "06392ce34f0d76d474b4100f7d2f55a68940727e8986209e9d114f544116f5ce",
+        "report.json": "882a322006d321ec30cd190bc80e96c4f9c807adf14f826b518c0bc960ee2113"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "pre_cold_members_byte_identical": true,
+  "cold_actual_matches_report": true,
+  "preheld_and_material_hashes_verified": true,
+  "cold_report_sha256_verified": true,
+  "training_steps": 8,
+  "steps_per_arm": 4,
+  "active_latent_elements": 8192,
+  "direct_elements": 9408,
+  "inactive_latent_coordinates_exact": true,
+  "source_initial_final_state_hashes_verified": true,
+  "locally_recomputed_input_output_hashes_exact": true,
+  "locally_recomputed_all_12_functional_metrics_exact": true,
+  "local_torch": "2.10.0+cpu",
+  "relative_l2": {
+    "practice": {
+      "initial": 0.557624,
+      "direct": 0.45003263,
+      "latent": 0.44437335
+    },
+    "validation": {
+      "initial": 0.56022088,
+      "direct": 0.47549476,
+      "latent": 0.45441084
+    },
+    "held": {
+      "initial": 0.56830561,
+      "direct": 0.48114746,
+      "latent": 0.46122272
+    }
+  },
+  "metric_precision_note": "Rounded for concise audit; exact values in pinned report.",
+  "limitations": [
+    "No local full Theta checkpoint, differentiable decoder or training rerun; workflow reported frozen Theta and exact cold",
+    "Single untrained reference convolution, no trained competence or semantic transfer",
+    "Matched step counts and relative coordinate displacement, not matched wall time or equivalent optimizer strength"
+  ],
+  "admission": false
+}
