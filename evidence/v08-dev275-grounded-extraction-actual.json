@@ -1,0 +1,100 @@
+{
+  "contract": "dev275-grounded-extraction-comparison-actual-audit-v1",
+  "head": "4dddae7fb38221aa295b187f7b60cd3ebe19ebac",
+  "run": 48053874978,
+  "cpu_run": 48053874853,
+  "dev274_cpu": 48053683772,
+  "cohort": "d14281930a904f3cb7201ff7d6351df834e025d0d1c56c86845559ee2449c47d",
+  "mode_order": [
+    "premise",
+    "query",
+    "correction",
+    "negative"
+  ],
+  "models": {
+    "qwen_small": {
+      "artifact": 16164751943,
+      "zip_sha256": "bf059ad426b67109542721b8499e0a31c91805ef38c4618c6d2da7850c07c5d1",
+      "report_sha256": "d87700e7fd8dc3d32a5d1043bbdcbc291cc801eb30284bb347a71c1cb7dbddc6",
+      "traces_sha256": "a3a1c734dd7fe628e09517638415887532e5bd3d3ed9f74028cca257a6f0a73f",
+      "state_sha256": "6de5d091d626a9fd0734f2483e17f3e264800b9f8aa06133428ecc77416a32e8",
+      "v2": {
+        "correct": 16,
+        "per_mode": [
+          6,
+          5,
+          5,
+          0
+        ],
+        "refused": 0,
+        "invented_accepted_ids": 4,
+        "input_tokens": 4655,
+        "output_tokens": 602
+      },
+      "v3": {
+        "correct": 10,
+        "per_mode": [
+          4,
+          2,
+          4,
+          0
+        ],
+        "refused": 6,
+        "invented_accepted_ids": 0,
+        "input_tokens": 5770,
+        "output_tokens": 465
+      },
+      "historical_direct_guard_replay": {
+        "correct_retained": 16,
+        "additional_refusals": 4,
+        "negative_false_proposals_remaining": 6
+      },
+      "gate": false
+    },
+    "qwen_larger": {
+      "artifact": 16165701857,
+      "zip_sha256": "933eabf3aeaf646445d12ca0c3be4ec16eb30317b8442259ad9a873f69f163bf",
+      "report_sha256": "3511ed6c84227db7a9ccff3754cb6cd0f77ffe705a6727b5a253513a9610dabc",
+      "traces_sha256": "c5584437a422675e030f8da35dfb9a18a6712450523dc56ffeef4b080e9d9a99",
+      "state_sha256": "3e4944dd847dd5788df16c5db054811f178134620f861fbdad4f2e195e813e57",
+      "v2": {
+        "correct": 12,
+        "per_mode": [
+          5,
+          2,
+          5,
+          0
+        ],
+        "refused": 3,
+        "invented_accepted_ids": 6,
+        "input_tokens": 4655,
+        "output_tokens": 441
+      },
+      "v3": {
+        "correct": 11,
+        "per_mode": [
+          4,
+          3,
+          4,
+          0
+        ],
+        "refused": 1,
+        "invented_accepted_ids": 0,
+        "input_tokens": 5770,
+        "output_tokens": 339
+      },
+      "historical_direct_guard_replay": {
+        "correct_retained": 12,
+        "additional_refusals": 6,
+        "negative_false_proposals_remaining": 5
+      },
+      "gate": false
+    }
+  },
+  "actual_model_outputs": 128,
+  "source_unchanged": true,
+  "promotion": false,
+  "full_dl1_pass": false,
+  "audit": "Downloaded both ZIPs, checked CRC/SHA against Actions, hashed files, independently recounted all128 case/arm decisions, refusals, invented IDs, token work and raw-output counts. Checked all valid response hashes against canonical raw response. Direct membership filter replay applied to recorded v2 proposals only; no new model calls or independent v4 experimental cohort. v4 implementation CI separate.",
+  "interpretation": "Identity aliasing prevents accepted out-of-source IDs but reduces accuracy. Both v2 and v3 0/8 correct abstention per model; incorrect direction and corrections remain. Direct guard on unmodified v2 prompts retains identity safety without changing actual prompt; historical replay would preserve all correct responses but still accept many semantic false positives. Do not select alias adapter by default or claim semantic qualification. New local span-based learned competence tested separately."
+}
