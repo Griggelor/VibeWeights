@@ -1,0 +1,11 @@
+# dev350 — local LAPE reference reproduction (2026-12-10)
+
+Dev349 exact independent metadata audit completed, all metadata hashes and safe four-shard LFS pins verified; 15,134,634,568 producer weight bytes. Pinned exact source and tokenizer revision, separate authentic Theta LAPE bundle files. Local runner has explicit prepare/download then offline run/cold phases, no cloud credentials or custom weights transmitted, no external code execution, no fallback. BF16 Qwen3Model, last-token pooling, 4096 raw values, normalize first 512. The independently inspected actual tokenizer postprocessor appends <|endoftext|> token 151643 (different from config eos151645); validate exactly, do not append another token. Source and producer state hashed and frozen. Seven existing Theta reference rows only; matched-vs-wrong screening as dev349, all raw and prefix vectors retained, exact cold required. Even a screen pass is not proof of original hosted producer equivalence; no custom LAPE or population admission in this version. No 8B run on ordinary hosted CPU CI; fixture tests only. Physical hardware and exact backend unqualified. Local user command examples from this branch in PowerShell (separate Python environment, pinned torch backend of choice and transformers 4.57.1, safetensors 0.7.0 or compatible):
+```powershell
+python scripts/probe_theta_local_lape_qualification.py --phase prepare --paths local-lape-paths.json
+$env:HF_HUB_OFFLINE="1"
+$env:TRANSFORMERS_OFFLINE="1"
+python scripts/probe_theta_local_lape_qualification.py --phase run --paths local-lape-paths.json --output local-lape-result --device cpu
+python scripts/probe_theta_local_lape_qualification.py --phase cold --paths local-lape-paths.json --output local-lape-result --device cpu
+```
+For a verified HIP/CUDA PyTorch backend, explicitly choose cuda for both run and cold, not automatic fallback. Do not overwrite results; source pins include ~15.1GB Qwen shards and ~1.75GB LAPE metadata/matrix, not Theta decoder. Reserve sufficient host RAM, disk and device memory. No real local run performed by assistant. Next after screen + cold: independent audit, custom seven-key LAPE derivation on same exact qualified producer, then native adapter behavioral reconstruction. Existing ABA/Environment untouched.
