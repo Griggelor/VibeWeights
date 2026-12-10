@@ -77,9 +77,13 @@ def extract_relation(teacher, excerpts, *, purpose):
     require(type(teacher) is BootstrapExpert and purpose in ('premise','query'), 'dialogue teacher extraction contract')
     instruction = ('Extract one explicitly stated strict-before relation between integer entity IDs 1..64. No inference.'
                    if purpose=='premise' else 'Extract the ordered pair in the question whether one integer entity comes before another (IDs 1..64). Do not answer the question.')
-    from .dialogue_grounding import PROFILE,ground,restore
+    from .dialogue_grounding import PROFILE,DIRECT_PROFILE,ground,restore,guard
     profile=teacher.spec.dialogue_profile
-    aliases=None
+    aliases=source_ids=None
+    if profile==DIRECT_PROFILE:
+        _,source_ids=ground(excerpts)
+        # The exact legacy payload is retained. The guard is local only.
+        profile=EXTRACTION_CONTRACT
     if profile==PROFILE:
         excerpts,aliases=ground(excerpts)
         instruction+=f' Entity numbers in excerpts are local occurrence-order aliases from 1 to {len(aliases)}. Alias order conveys no temporal order. Output only aliases, never any other ID.'
@@ -90,8 +94,10 @@ def extract_relation(teacher, excerpts, *, purpose):
             and result.get('expert')==teacher.spec.id and result.get('model')==teacher.spec.model,'dialogue exact teacher provenance')
     proposal=parse_relation_proposal(result.get('proposal'))
     if aliases is not None:proposal=restore(proposal,aliases)
+    if source_ids is not None:proposal=guard(proposal,source_ids)
     provenance={'expert':teacher.spec.id,'model':teacher.spec.model,'origin':'PRETRAINED','transport':'LOCAL_TEXT',
                 'request_sha256':pin(payload),'response_sha256':pin(result['proposal'])}
+    if source_ids is not None:provenance['literal_guard']={'profile':DIRECT_PROFILE,'ids':list(source_ids)}
     return proposal,provenance
 
 
@@ -271,15 +277,23 @@ class DialogueLearning:
         """Trusted adapter commits a proposal; never confers truth or adoption."""
         identifier(slot); values=pair(*values)
         require(type(turns) is tuple and 1<=len(turns)<=4 and len(set(turns))==len(turns), 'dialogue teacher turn bound')
-        require(type(provenance) is dict and set(provenance)=={'expert','model','origin','transport','request_sha256','response_sha256'}
+        from .dialogue_grounding import DIRECT_PROFILE,ground,guard
+        base_fields={'expert','model','origin','transport','request_sha256','response_sha256'}
+        require(type(provenance) is dict and set(provenance) in (base_fields,base_fields|{'literal_guard'})
                 and provenance['origin']=='PRETRAINED' and provenance['transport']=='LOCAL_TEXT', 'dialogue teacher provenance')
         identifier(provenance['expert'])
         require(type(provenance['model']) is str and 0<len(provenance['model'])<=256 and all(type(provenance[k]) is str and len(provenance[k])==64 and all(c in '0123456789abcdef' for c in provenance[k]) for k in ('request_sha256','response_sha256')), 'dialogue teacher provenance bounds')
         key=self.prefix+':annotation:'+pin(slot)[:32]
         with self._transaction(write=True):
+            excerpts=[]
             for i in turns:
                 self._current(i); _, meta=self.object(i)
                 require(meta['type']=='turn', 'dialogue teacher source turn required')
+                excerpts.append({'actor':meta['actor'],'text':meta['text']})
+            if 'literal_guard' in provenance:
+                _,ids=ground(excerpts)
+                require(provenance['literal_guard']=={'profile':DIRECT_PROFILE,'ids':list(ids)}, 'dialogue literal guard provenance mismatch')
+                guard(values,ids)
             if expected is not None:
                 old,meta=self.object(expected)
                 require(old.key==key and meta['type']=='annotation' and meta['category']=='hypothesis', 'dialogue teacher can only revise hypothesis')

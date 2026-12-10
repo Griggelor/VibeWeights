@@ -165,3 +165,33 @@ def test_literal_profile_existing_application_and_cold_recall(tmp_path):
     with make(path) as app:
         assert app.dialogue('typed old recall',action='recall',query=[17,59])['record'] is None
         assert app.dialogue('typed corrected recall',action='recall',query=[17,63])['record']==new['record']
+
+
+def test_direct_literal_guard_persisted_original_turn_binding(tmp_path):
+    from dataclasses import replace
+    from vibeweights.dialogue_grounding import DIRECT_PROFILE
+    path=tmp_path/'direct-guard.sqlite'
+    responses={'Task 42 follows task 17.':'{"a":17,"b":42}',
+               'Task 42 comes before task 59.':'{"a":42,"b":59}',
+               'Invalid task 17 and task 59.':'{"a":3,"b":17}'}
+    with teacher_fixture(responses) as (teacher,calls):
+        teacher=BootstrapExpert(replace(teacher.spec,dialogue_profile=DIRECT_PROFILE))
+        with make(path,teacher,True) as app:
+            h=app.dialogue('Task 42 follows task 17.',slot='p1')
+            assert h['adapter']['literal_guard']=={'profile':DIRECT_PROFILE,'ids':[42,17]}
+            d=DialogueLearning(app.dialogue_mode.ledger,app.dialogue_mode.access,scope='private:alice',session='default')
+            _,meta=d.object(h['record'])
+            assert meta['teacher']==h['adapter']
+            forged={**h['adapter'],'literal_guard':{'profile':DIRECT_PROFILE,'ids':[42,3]}}
+            with pytest.raises(ContractError,match='provenance mismatch'):
+                d.record_teacher_hypothesis('forged',(3,42),forged,turns=(h['user_turn'],))
+            adopt(app,'a1',h)
+            adopt(app,'a2',app.dialogue('Task 42 comes before task 59.',slot='p2'))
+            proof=app.dialogue('typed derivation',action='derive',query=[17,59])
+            before=app.journal.db.execute('SELECT COUNT(*) FROM turns').fetchone()
+            with pytest.raises(ContractError):
+                app.dialogue('Invalid task 17 and task 59.',slot='invalid')
+            assert app.journal.db.execute('SELECT COUNT(*) FROM turns').fetchone()==before
+        assert len(calls)==3
+    with make(path) as app:
+        assert app.dialogue('cold typed recall',action='recall',query=[17,59])['record']==proof['record']

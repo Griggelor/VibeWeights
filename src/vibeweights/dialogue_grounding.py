@@ -8,6 +8,7 @@ import re
 from .abi import ContractError
 
 PROFILE='dialogue-relation-extraction-v3-literal-alias'
+DIRECT_PROFILE='dialogue-relation-extraction-v4-literal-guard'
 # Digits embedded in identifiers, decimals, signed values or mixed numeral
 # forms are outside this deliberately narrow numeric profile.
 NUMERAL=re.compile(r'\d+')
@@ -19,7 +20,7 @@ def ground(excerpts):
         raise ContractError('literal grounding excerpt bounds')
     ids=[];normalized=[]
     for excerpt in excerpts:
-        if type(excerpt) is not dict or set(excerpt)!={'actor','text'} or type(excerpt['text']) is not str:
+        if type(excerpt) is not dict or set(excerpt) not in ({'actor','text'},{'id','actor','text'}) or type(excerpt['text']) is not str:
             raise ContractError('literal grounding excerpt shape')
         text=excerpt['text']
         if not 0<len(text)<=4096:
@@ -31,7 +32,7 @@ def ground(excerpts):
             value=int(m.group())
             if value not in ids:ids.append(value)
             return str(ids.index(value)+1)
-        normalized.append({'actor':excerpt['actor'],'text':LITERAL.sub(alias,text)})
+        normalized.append({**excerpt,'text':LITERAL.sub(alias,text)})
     if len(ids) not in (2,3):
         raise ContractError('literal grounding requires two or three distinct entity IDs')
     return normalized,tuple(ids)
@@ -42,3 +43,11 @@ def restore(proposal,ids):
     if type(proposal) is not tuple or len(proposal)!=2 or any(type(i) is not int or not 1<=i<=len(ids) for i in proposal) or proposal[0]==proposal[1]:
         raise ContractError('teacher proposed entity outside literal alias set')
     return tuple(ids[i-1] for i in proposal)
+
+
+def guard(proposal,ids):
+    """Validate identities only; retain the exact proposed direction."""
+    if proposal is None:return None
+    if type(proposal) is not tuple or len(proposal)!=2 or any(type(i) is not int or i not in ids for i in proposal) or proposal[0]==proposal[1]:
+        raise ContractError('teacher proposed entity outside literal source set')
+    return proposal
