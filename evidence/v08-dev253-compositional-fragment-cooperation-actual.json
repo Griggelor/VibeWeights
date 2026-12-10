@@ -1,0 +1,33 @@
+{
+  "contract": "dev253-structured-two-fragment-cooperation-actual-audit-v1",
+  "head": "3d8a5cd3c769eb5ff447eb45794849cd92e3aa5d",
+  "run": 47938518217,
+  "artifact": 16112894303,
+  "artifact_sha256": "f327ea8196abf4c7847ccede8f12c4779160d118c6649b5ea02c0145442c4884",
+  "report_sha256": "cda9296c394305fbd65796fbe60930ee5e33880bb57fd76d30159e61e6016edd",
+  "operation_sha256": "39921ffdc2cca600140ba4a3cad8455af90a37c7d9e575865261a88f8c538a7d",
+  "source_bridge_sha256": "88b2aea8f101bd48c093654308d54c65b5c42f46bc459f4f7a73193be7cd0ad5",
+  "cohort_hash": "e89e67ed58501f8904c6a4f48b044c726fa817d9d543560dd893aadc38820cd3",
+  "local_lexical_correct": 8,
+  "local_operator_correct": 4,
+  "local_each_total": 8,
+  "held_crossed_cases": 64,
+  "counts": {
+    "paired": 32,
+    "shuffle": 32,
+    "receiver_supervised": 32,
+    "without_lexical": 0,
+    "without_operator": 0,
+    "without_composition": 0
+  },
+  "original_weight_updates": 0,
+  "qwen_unchanged": true,
+  "smol_unchanged": true,
+  "environment_faults": 0,
+  "bounded_gate": false,
+  "native_emergent_group_pass": false,
+  "full_assimilation_pass": false,
+  "promotion": false,
+  "audit": "Artifact ZIP downloaded locally; SHA256 matches published digest, CRC valid, report and operation tensors hashed. Independently recounted all six arms' OK flags and raw final hypothesis equality against recorded case labels; 384 arm executions, identical counts, zero faults. No local re-inference.",
+  "interpretation": "Previously transferred lexical readout correct 8/8 on new phrases (not disjoint vocabulary). Operation head only 4/8; composed arms all 32/64, no advantage over shuffled or supervised controls. Removing either local head or fixed composer eliminates result under predetermined typed contract. This is technical component dependency, not discovered causal competence cooperation or emergent groups. No further tuning on this held set. A fresh operation-specific representation/semantic diagnostic is required before stronger cooperative claim."
+}
