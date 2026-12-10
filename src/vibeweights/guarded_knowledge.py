@@ -91,7 +91,7 @@ class GuardedKnowledge:
                 verifier=verifier,disposition=disposition)
 
     def _review_locked(self, access, *, review_id, proposal, evidence, evidence_group,
-                       verifier_id, verifier, disposition):
+                       verifier_id, verifier, disposition, source_parents=()):
         """Internal path: trusted independent host verifier in caller transaction.
 
         The verifier must return exactly True. This is not a generic empirical
@@ -104,6 +104,9 @@ class GuardedKnowledge:
         require(disposition in ("VERIFIED","UNCERTAIN","CONFLICTED","INVALIDATED"),
                 "guarded disposition")
         require(callable(verifier),"independent verifier required")
+        require(type(source_parents) is tuple and len(source_parents)<=63 and len(set(source_parents))==len(source_parents),"guarded source parent contract")
+        for rid in source_parents:integer(rid)
+        require(not source_parents or disposition=="VERIFIED","guarded source parents require verification")
         p = self.ledger.read(proposal,access)
         row = self.db.execute("SELECT scope,target_key,target_topic,expected FROM knowledge_proposal_v1 WHERE proposal=?",
                               (proposal,)).fetchone()
@@ -111,6 +114,7 @@ class GuardedKnowledge:
         scope,key,topic,expected = row
         request = {"proposal":proposal,"evidence":evidence,"evidence_group":evidence_group,
                    "verifier":verifier_id,"disposition":disposition}
+        if source_parents:request["source_parents"]=list(source_parents)
         replay = self.db.execute("SELECT result,receipt FROM knowledge_review_v1 WHERE scope=? AND review_id=?",
                                  (scope,review_id)).fetchone()
         if replay is not None:
@@ -126,13 +130,16 @@ class GuardedKnowledge:
         require(proof.scope in ("global",scope),"guarded proof scope")
         require(proof.id not in (p.id,expected) and proof.source != p.source,
                 "separate proof origin required")
+        if source_parents:
+            require(proof.parents==source_parents and proof.id not in source_parents,
+                    "guarded proof source parent binding")
         if old is not None:
             require(old.topic==topic,"guarded topic cannot change")
         require(verifier(p,old,proof,disposition) is True,"independent review refused")
         values = p.values if disposition=="VERIFIED" else old.values
         r = self.ledger._store_locked(access,scope=scope,key=key,topic=topic,
             values=values,source="k2:"+digest([scope,review_id]),kind="semantic",
-            status=disposition,expected=expected,parents=(proof.id,))
+            status=disposition,expected=expected,parents=source_parents+(proof.id,))
         # A proof depending on the replaced head cannot justify replacing it.
         self.ledger.current_verified(proof.id,access)
         if disposition=="VERIFIED":

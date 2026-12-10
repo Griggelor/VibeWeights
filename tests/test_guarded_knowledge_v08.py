@@ -102,3 +102,25 @@ def test_proof_dependency_scope_and_rollback(tmp_path):
         assert l.db.execute("SELECT COUNT(*) FROM knowledge_experience_v1").fetchone()==(0,)
         l.db.execute("DROP TRIGGER reject_review")
         assert review(l,a,p,proof).values==(2,)
+
+
+def test_internal_guarded_source_parents_are_proof_bound(tmp_path):
+    a=Access("alice")
+    with KnowledgeLedger(tmp_path/"lineage.sqlite") as l:
+        x=store(l,a,"x");y=store(l,a,"y");z=store(l,a,"unrelated")
+        p=propose(l,a,"claim","target",(7,))
+        proof=store(l,a,"proof",(7,),parents=(x.id,y.id))
+        def commit(parents):
+            with l.db:
+                l.db.execute("BEGIN IMMEDIATE")
+                return l.guarded._review_locked(a,review_id="review",proposal=p.id,evidence=proof.id,
+                    evidence_group="one-source",verifier_id="checker",verifier=lambda *_:True,
+                    disposition="VERIFIED",source_parents=parents)
+        for parents in ((x.id,z.id),(y.id,x.id),(x.id,)):
+            with pytest.raises(ContractError,match="source parent binding"):commit(parents)
+        assert l.db.execute("SELECT COUNT(*) FROM knowledge_review_v1").fetchone()==(0,)
+        r=commit((x.id,y.id))
+        assert r.parents==(x.id,y.id,proof.id)
+        assert commit((x.id,y.id))==r
+        with pytest.raises(ContractError,match="review id conflict"):commit(())
+        assert l.experience.projection(a,r.id)["event_counts"]["confirmation"]==1
