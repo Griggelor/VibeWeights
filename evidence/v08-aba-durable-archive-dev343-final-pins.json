@@ -1,0 +1,50 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-10",
+  "target": "4f365fa1833499040082a25b6e59f2155b8eb533",
+  "draft": true,
+  "scope": "Exact dev343 final and pre-cold originals, local learned operational rule gate FAIL. No admission.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev343-final",
+      "artifacts": [
+        {
+          "dev": 343,
+          "run": 48553117763,
+          "id": 16413831995,
+          "bytes": 11807823,
+          "sha256": "562406cc83d6b81b71bb38bd3848bb1f495e70a9287a2f5833f9054d9d64bfdf",
+          "name": "dev343-artifact-16413831995.zip",
+          "member_sha256": {
+            "a-control.safetensors": "76af628b13ee5e2129fb1de25a681f035b727171073111261b1b9616bfc9bdca",
+            "a.safetensors": "38a4765f39a023f50bad85b5dfa5b99dd15cb8ed9699d0d29d1ab98e1a15abb2",
+            "b-control.safetensors": "b6759752549a6511540f72299496f4c31327c909c95a80f48814b6b6ec5a8655",
+            "b.safetensors": "0f254107958e331e19f61fd674ab0c982a1289825e73b4d38961e394ab8eac8b",
+            "preheld.json": "c57ea3ab2441df82c9d966c9eb7cd3f4ec0b1f450800597f184c7f561d3c8258",
+            "pretraining.json": "5db2c02c1558f7bc25a518c6ecd34be64c67d27b02cefdfbeb16ae40b836ba72",
+            "report.json": "4710e2698aee8eced011ebdfedb41ba6c5c57af0e3e042c0f9263b700b053ea0",
+            "cold.json": "42ed647374572a1009660e2834343f018fba669e0a3e82e826d8f1f7d6c46454"
+          },
+          "final_cold": true
+        },
+        {
+          "dev": 343,
+          "run": 48553117763,
+          "id": 16412101727,
+          "bytes": 11798946,
+          "sha256": "d8dc10d1cc8658e8216465850ff5776a8d82083460bacb5006d7b4e75a8ecf27",
+          "name": "dev343-artifact-16412101727.zip",
+          "member_sha256": {
+            "a-control.safetensors": "76af628b13ee5e2129fb1de25a681f035b727171073111261b1b9616bfc9bdca",
+            "a.safetensors": "38a4765f39a023f50bad85b5dfa5b99dd15cb8ed9699d0d29d1ab98e1a15abb2",
+            "b-control.safetensors": "b6759752549a6511540f72299496f4c31327c909c95a80f48814b6b6ec5a8655",
+            "b.safetensors": "0f254107958e331e19f61fd674ab0c982a1289825e73b4d38961e394ab8eac8b",
+            "preheld.json": "c57ea3ab2441df82c9d966c9eb7cd3f4ec0b1f450800597f184c7f561d3c8258",
+            "pretraining.json": "5db2c02c1558f7bc25a518c6ecd34be64c67d27b02cefdfbeb16ae40b836ba72",
+            "report.json": "4710e2698aee8eced011ebdfedb41ba6c5c57af0e3e042c0f9263b700b053ea0"
+          }
+        }
+      ]
+    }
+  }
+}
