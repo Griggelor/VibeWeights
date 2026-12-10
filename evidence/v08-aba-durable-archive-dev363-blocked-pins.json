@@ -1,0 +1,39 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-10",
+  "target": "03501e7aacb8afb5dc1091cb4ae12ad56e8d062c",
+  "draft": true,
+  "scope": "Exact dev363 streamed Qwen native reference screen PASS but cold exact FAIL; no custom LAPE.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev363-blocked",
+      "artifacts": [
+        {
+          "dev": 363,
+          "run": 48665032340,
+          "id": 16464971769,
+          "bytes": 95067,
+          "sha256": "173db5326b4da100a2a54788a981c6f71738b3d697da1324080dd36440d7fa46",
+          "name": "dev363-artifact-16464971769.zip",
+          "member_sha256": {
+            "reference-vectors.safetensors": "7db2fcbb319a3909a7f08616f5257734d6cfb44fd1a237f9b9fbc3ccb5aa3e0c",
+            "report.json": "6a24a72a3af9146cb06ac8e74bcf28baada0ad125c9b36adc79b73f689f585b7"
+          }
+        },
+        {
+          "dev": 363,
+          "run": 48665032340,
+          "id": 16465685995,
+          "bytes": 114791,
+          "sha256": "bcca9d361d84738d43276da96854f8e163bbe435a2c523d8a40050313208605a",
+          "name": "dev363-artifact-16465685995.zip",
+          "member_sha256": {
+            "reference-vectors.safetensors": "7db2fcbb319a3909a7f08616f5257734d6cfb44fd1a237f9b9fbc3ccb5aa3e0c",
+            "report.json": "6a24a72a3af9146cb06ac8e74bcf28baada0ad125c9b36adc79b73f689f585b7",
+            "cold.json": "77341f403cd8be93910d46dfe6c88ad256a98af7bb3de6310011424a31eeed43"
+          }
+        }
+      ]
+    }
+  }
+}
