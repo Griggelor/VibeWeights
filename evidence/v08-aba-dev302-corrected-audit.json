@@ -1,0 +1,97 @@
+{
+  "contract": "aba-dev302-corrected-artifact-audit-v1",
+  "date": "2026-12-08",
+  "head": "9bf5692d99502685378e9f60c15933dd56d79b9b",
+  "run": 48112349110,
+  "job": 147640520412,
+  "artifact": 16191786441,
+  "zip_sha256": "0b488dd912db4c23b6cf021d91aa211f1b0a73ba97841b2428ed96939e2d285e",
+  "report_sha256": "680e406858e6f675bc32796d427cae82a09a05f39e1ed26bf235b6992bfad25a",
+  "cold_sha256": "4faf74f0ab1f46cd50b35e2c7d7d533488174c9fa8f7f98ef3f63ff8a9f279b2",
+  "preheld_sha256": "f8913d39ea04f8ea8316e9a69437db576477d129ecb97551bba37722e52351c0",
+  "cohort": "74969d71ef954009305a2df48ad317994158645e9fe1d202c7b3fee5a6c1d609",
+  "train_tokens": 545,
+  "calibration_tokens": 267,
+  "source_unchanged": true,
+  "summary": {
+    "learned": {
+      "utility": 0.3536505044500033,
+      "mean_kl": 0.527138863350658,
+      "top1_matches": 26,
+      "skipped": 2
+    },
+    "calibrated": {
+      "utility": 0.3441982657710711,
+      "mean_kl": 0.5545479471036625,
+      "top1_matches": 26,
+      "skipped": 2
+    },
+    "fixed": {
+      "utility": 0.4115343600180414,
+      "mean_kl": 0.43163140586764803,
+      "top1_matches": 26,
+      "skipped": 0
+    }
+  },
+  "opportunities": [
+    [
+      1,
+      6
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      10,
+      18
+    ],
+    [
+      16,
+      23
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      15,
+      15
+    ]
+  ],
+  "learned_actions": [
+    "raw8",
+    "rms32",
+    "raw32",
+    "rms32",
+    "skip",
+    "skip"
+  ],
+  "calibrated_actions": [
+    "raw32",
+    "rms32",
+    "raw8",
+    "rms32",
+    "skip",
+    "skip"
+  ],
+  "total_optimizer_steps": 1440,
+  "calibrated_qualified": 6,
+  "no_op_gate": true,
+  "structural_usefulness_gate": true,
+  "calibrated_transfer_gate": false,
+  "cold_exact": true,
+  "cold_rows_and_histories_equal": true,
+  "preheld_opportunities_equal": true,
+  "all_material_file_hashes_verified": true,
+  "catalog_event_count": 36,
+  "catalog_history_count": 12,
+  "catalog_integrity": "ok",
+  "foreign_key_check_empty": true,
+  "active_experts": 0,
+  "scope": "Downloaded report/ZIP/file SHA checks, all 36 native row metrics recomputed for each reported arm, 36 catalog receipts and SQLite contents verified, preheld and cold exact. No independent original-model execution or independent weight-state tensor recomputation in this audit.",
+  "full_a4_pass": false,
+  "semantic_gain_pass": false,
+  "admission": false,
+  "raw_expiry": "2027-03-08"
+}

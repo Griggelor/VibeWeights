@@ -1,0 +1,169 @@
+{
+  "contract": "dev279-counterfactual-relation-actual-audit-v1",
+  "head": "70a61781107cedcdf68a854c6e33ed30e10f3302",
+  "run": 48071119922,
+  "cpu_run": 48071119585,
+  "cohort": "28d7067da960e30e765e17260a9a7516ec7dea9f3999aa7b661bb7b69c5b776c",
+  "train_groups": 64,
+  "held_groups": 24,
+  "stress_groups": 8,
+  "mode_order": [
+    "premise",
+    "query",
+    "correction",
+    "negative"
+  ],
+  "models": {
+    "qwen": {
+      "artifact": 16170784549,
+      "zip_sha256": "24318e6344f9321637da9820ac1e023ac908b2bc312c82ffa2933c76655690b4",
+      "head_file_sha256": "6d92f55eb92559b09c5197e4148cec33dae702c75fa88adddcefdbc3f031930d",
+      "prepare_sha256": "3995fee0b2a2964fd3f7c9d45a6f0c03b93fb5c9e83a94b0ca63df2bbc9cd3f6",
+      "report_sha256": "8d1a33f3b0417788c44559de8fabb36f3d7e16dc8516fd5db0787a0e8ae193b4",
+      "prefix_sha256": "48138f9205a2836e38d97614261f0fb45f04e64aa847d060c8e9210caddb87cd",
+      "held": {
+        "paired": [
+          7,
+          14,
+          7,
+          24
+        ],
+        "ce": [
+          7,
+          14,
+          7,
+          24
+        ],
+        "shuffle": [
+          12,
+          10,
+          0,
+          1
+        ]
+      },
+      "stress": {
+        "paired": [
+          4,
+          4,
+          0,
+          8
+        ],
+        "ce": [
+          4,
+          4,
+          0,
+          8
+        ],
+        "shuffle": [
+          1,
+          4,
+          4,
+          0
+        ]
+      },
+      "held_all_four_correct": {
+        "paired": 6,
+        "ce": 6,
+        "shuffle": 0
+      },
+      "held_id_invariance": {
+        "paired": 20,
+        "ce": 20,
+        "shuffle": 14
+      },
+      "stress_all_four_correct": {
+        "paired": 2,
+        "ce": 2,
+        "shuffle": 0
+      },
+      "stress_id_invariance": {
+        "paired": 8,
+        "ce": 8,
+        "shuffle": 6
+      },
+      "native_calls": 128,
+      "gate": false
+    },
+    "smol": {
+      "artifact": 16173430389,
+      "zip_sha256": "74b7664451f9c27d8cf44f9faf5bc29f8792aef0a93074654255272f76a5ba83",
+      "head_file_sha256": "7c79706af140ab30453145f54ad431aa5cb9819b40543c1c0211564bb427c338",
+      "prepare_sha256": "05a30dcc63af48b95224552d38ff00d34ddde0f86c7afc22112299ea0ea459d3",
+      "report_sha256": "3492931872aaebc44bc85ac37cdba23a317839e43576ed8d03fe4d71f48373f6",
+      "prefix_sha256": "7cc39f25093c623163923df9361103949aafbdafae946c67b123b260c9dc43fe",
+      "held": {
+        "paired": [
+          6,
+          11,
+          0,
+          18
+        ],
+        "ce": [
+          6,
+          10,
+          0,
+          18
+        ],
+        "shuffle": [
+          6,
+          7,
+          0,
+          6
+        ]
+      },
+      "stress": {
+        "paired": [
+          4,
+          4,
+          0,
+          4
+        ],
+        "ce": [
+          4,
+          4,
+          0,
+          2
+        ],
+        "shuffle": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "held_all_four_correct": {
+        "paired": 4,
+        "ce": 3,
+        "shuffle": 0
+      },
+      "held_id_invariance": {
+        "paired": 21,
+        "ce": 20,
+        "shuffle": 22
+      },
+      "stress_all_four_correct": {
+        "paired": 0,
+        "ce": 0,
+        "shuffle": 0
+      },
+      "stress_id_invariance": {
+        "paired": 8,
+        "ce": 6,
+        "shuffle": 6
+      },
+      "native_calls": 128,
+      "gate": false
+    }
+  },
+  "held_stress_native_forwards": 256,
+  "training_batch_forwards": 64,
+  "source_and_heads_unchanged": true,
+  "prediction_score_mismatches": 0,
+  "environment_agreement_mismatches": 0,
+  "train_held_literal_id_overlap": 0,
+  "duplicate_texts": 0,
+  "full_dl1_pass": false,
+  "promotion": false,
+  "audit": "Downloaded both ZIPs, checked published SHA256 and CRC, all three file hashes per archive, safetensors headers (12 tensors each), exact head file pins. Independently reconstructed 768 predictions from score argmax and literal ID mapping, 256 Environment agreements, 72 aggregate mode/group/invariance counts, no duplicate text or train-vs-held ID overlap. Original prefix unchanged as reported by actual process. Actual inference via Actions, local artifact audit only.",
+  "interpretation": "Qwen paired52/96=CE52, Smol35 vs34; fully correct groups6/24=6 and4 vs3; stress16/32=16 and12 vs10; both fail all scientific qualification gates. Invariance alone can coexist with wrong predictions (e.g. shuffled Smol22/24 invariant groups), no causal semantic claim. No stress correction solved by paired arms. Do not tune fixed held cohort or repeat same final-state head sweeps. Consider materially different native perception/teacher hypothesis only under independent qualification; prioritize other K1/K2 production gaps."
+}
