@@ -1,0 +1,41 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-10",
+  "target": "6db8c9e62a6f9a8a054b5b56de39bdb3533b0aa9",
+  "draft": true,
+  "scope": "Exact failed dev354 parity and successful dev355 3B source discovery; no scientific promotion.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev354-dev355",
+      "artifacts": [
+        {
+          "dev": 354,
+          "run": 48656195009,
+          "id": 16461580680,
+          "bytes": 611,
+          "sha256": "65e8a758bb6964f95f89c90b26b1e24a089a6356c6b1177e32ada879c86defb7",
+          "name": "dev354-artifact-16461580680.zip",
+          "member_sha256": {
+            "parity.json": "e71e362fc388953c84196e2f203825c9a0f35d3615f897f553053d617f82fe1c"
+          }
+        },
+        {
+          "dev": 355,
+          "run": 48656384174,
+          "id": 16460467458,
+          "bytes": 6669215,
+          "sha256": "e87b74852a1f976e593ed3f4615908336d8b8fd517e19f36243658d60cdd3fbc",
+          "name": "dev355-artifact-16460467458.zip",
+          "member_sha256": {
+            "metadata/model/config.json": "357f952854079065e8031fdb3b084a30ddb275560c16898c6b660f334b2e7e68",
+            "metadata/preprocessing/lape_config.json": "4329e20491cbc5316718cf5aefb74ee56d650403607564e90349a0e015e15170",
+            "metadata/config.json": "2a89eb34d448f22d9832545ac3268d98dccdc65919d43df2cb0ad271b8699b59",
+            "metadata/README.md": "d810437ebd1f3ea58aa28d19d04ce71e8b38cfdb551106febfcab5ff908c51a9",
+            "metadata/preprocessing/lape_index.json": "b654ac413a57ae8324119bc1677ed066efb83c6dc8bc9f43325d25a91784d535",
+            "report.json": "1b77cbaa14a20c2819644f4e22cc8e1979e97869e81089080b26494a93f9ab29"
+          }
+        }
+      ]
+    }
+  }
+}

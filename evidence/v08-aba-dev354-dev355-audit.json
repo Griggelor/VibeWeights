@@ -1,0 +1,82 @@
+{
+  "contract": "dev354-dev355-independent-saved-audit-v1",
+  "artifacts": [
+    {
+      "dev": 354,
+      "run": 48656195009,
+      "id": 16461580680,
+      "bytes": 611,
+      "sha256": "65e8a758bb6964f95f89c90b26b1e24a089a6356c6b1177e32ada879c86defb7",
+      "name": "dev354-artifact-16461580680.zip",
+      "member_sha256": {
+        "parity.json": "e71e362fc388953c84196e2f203825c9a0f35d3615f897f553053d617f82fe1c"
+      }
+    },
+    {
+      "dev": 355,
+      "run": 48656384174,
+      "id": 16460467458,
+      "bytes": 6669215,
+      "sha256": "e87b74852a1f976e593ed3f4615908336d8b8fd517e19f36243658d60cdd3fbc",
+      "name": "dev355-artifact-16460467458.zip",
+      "member_sha256": {
+        "metadata/model/config.json": "357f952854079065e8031fdb3b084a30ddb275560c16898c6b660f334b2e7e68",
+        "metadata/preprocessing/lape_config.json": "4329e20491cbc5316718cf5aefb74ee56d650403607564e90349a0e015e15170",
+        "metadata/config.json": "2a89eb34d448f22d9832545ac3268d98dccdc65919d43df2cb0ad271b8699b59",
+        "metadata/README.md": "d810437ebd1f3ea58aa28d19d04ce71e8b38cfdb551106febfcab5ff908c51a9",
+        "metadata/preprocessing/lape_index.json": "b654ac413a57ae8324119bc1677ed066efb83c6dc8bc9f43325d25a91784d535",
+        "report.json": "1b77cbaa14a20c2819644f4e22cc8e1979e97869e81089080b26494a93f9ab29"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "all_outer_and_member_sha256_verified": true,
+  "parity": {
+    "head": "0d56f270e5d693229b7eb9389307575fe4346c00",
+    "run": 48656195009,
+    "old_saved_hash": "1c1999c5b50db84bd9716262ee168e8106dc8b48b6c46a99fd252337e1a20bd6",
+    "actual_public_hash": "7f4fd92223a22aa3ae1fc2a8c631ececeb5af840e466f3d0592d14f8ffb53a74",
+    "actual_differentiable_hash": "7f4fd92223a22aa3ae1fc2a8c631ececeb5af840e466f3d0592d14f8ffb53a74",
+    "public_vs_differentiable_exact_tensors": 8,
+    "public_vs_historical_exact_tensors": 0,
+    "max_historical_abs_error": 5.979090929031372e-7,
+    "passed": false,
+    "training_steps": 0
+  },
+  "source": {
+    "head": "02ecc041b01da95757dd126849431469fe376c60",
+    "run": 48656384174,
+    "repo": "weightspacelabs/theta-3B",
+    "revision": "c77103ee498173e4edc96278fc4fcf2957be4cb4",
+    "metadata_git_lfs_hashes_verified": true,
+    "config": {
+      "d_model": 3072,
+      "num_layers": 14
+    },
+    "weight_bytes": 13069345312,
+    "bundle_identity": {
+      "config_same": true,
+      "index_same": true,
+      "matrix_same": true
+    },
+    "lape_index_rows": 1589944,
+    "reference_coverage": [
+      1,
+      1
+    ],
+    "trained_cnn_coverage": [
+      8,
+      8
+    ],
+    "adapter_coverage": [
+      0,
+      7
+    ],
+    "model_executed": false
+  },
+  "limitations": [
+    "Saved parity report only; no independent local actual Theta rerun; historical numerical drift cause not isolated",
+    "3B model/LAPE matrix byte equality based on reported LFS pins, metadata independently verified; full checkpoint not independently downloaded locally"
+  ],
+  "admission": false
+}
