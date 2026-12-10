@@ -1,0 +1,128 @@
+name: Durable ABA raw evidence dev352-final
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/aba-raw-evidence-archive-dev352-final.yml'
+      - 'scripts/verify_aba_raw_archive.py'
+      - 'tests/test_aba_raw_archive.py'
+      - 'evidence/v08-aba-durable-archive-dev352-final-pins.json'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/aba-raw-evidence-archive-dev352-final.yml'
+      - 'evidence/v08-aba-durable-archive-dev352-final-pins.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aba-raw-evidence-dev352-final-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [recent]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/test_aba_raw_archive.py
+      - name: Fetch and verify exact original ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          pins=evidence/v08-aba-durable-archive-dev352-final-pins.json
+          mkdir archived
+          jq -r --arg group "$GROUP" '.groups[$group].artifacts[] | [.id,.name] | @tsv' "$pins" |
+            while IFS=$'\t' read -r id name; do
+              [[ "$id" =~ ^[0-9]+$ && "$name" =~ ^(dev[0-9]+-)?artifact-[0-9]+\.zip$ ]]
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "archived/$name"
+            done
+          python scripts/verify_aba_raw_archive.py --pins "$pins" --group "$GROUP" --directory archived
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-aba-${{ matrix.group }}-original-zips
+          path: archived/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Store original bytes in main-only draft research archive and verify download
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ matrix.group }}
+        # Write permission is intentionally confined to a distinct job below.
+        run: echo "Verified originals ready; draft archive creation is separate."
+  archive:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !cancelled()
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [recent]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-aba-${{ matrix.group }}-original-zips
+          path: archived
+      - name: Reverify and create or resume immutable draft research archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          pins=evidence/v08-aba-durable-archive-dev352-final-pins.json
+          python scripts/verify_aba_raw_archive.py --pins "$pins" --group "$GROUP" --directory archived
+          tag=$(jq -er --arg group "$GROUP" '.groups[$group].tag' "$pins")
+          target=$(jq -er '.target' "$pins")
+          ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\") | .id")
+          if [ -z "$ids" ]; then
+            id=$(gh api --method POST "repos/$GITHUB_REPOSITORY/releases" \
+              -f tag_name="$tag" -f target_commitish="$target" \
+              -f name="ABA raw evidence dev352-final (not an application release)" \
+              -f body="Original pinned Actions ZIPs, including negative and intermediate evidence. Draft only. Not a qualification, model release, or complete source backup. See evidence/v08-aba-durable-archive-dev352-final-pins.json." \
+              -F draft=true -F prerelease=true --jq '.id')
+          else
+            [[ "$ids" =~ ^[0-9]+$ ]]
+            id="$ids"
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/$id" > release.json
+          jq -e --arg tag "$tag" --arg target "$target" '.draft == true and .tag_name == $tag and .target_commitish == $target' release.json
+          for file in archived/*; do
+            name=$(basename "$file")
+            expected=$(sha256sum "$file" | cut -d' ' -f1)
+            size=$(stat -c %s "$file")
+            existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" --jq ".[] | select(.name == \"$name\") | .id")
+            if [ -z "$existing" ]; then
+              content_type=application/zip
+              if [ "$name" = archive-manifest.json ]; then content_type=application/json; fi
+              existing=$(gh api --method POST -H "Content-Type: $content_type" --input "$file" \
+                "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$id/assets?name=$name" --jq '.id')
+            fi
+            [[ "$existing" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/releases/assets/$existing" > asset.json
+            jq -e --arg name "$name" --arg digest "sha256:$expected" --argjson size "$size" \
+              '.name == $name and .size == $size and .state == "uploaded" and (.digest == null or .digest == $digest)' asset.json
+            gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$existing" > downloaded
+            echo "$expected  downloaded" | sha256sum --check
+            rm downloaded
+          done
+          expected_count=$(find archived -maxdepth 1 -type f | wc -l)
+          actual_count=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases/$id/assets?per_page=100" --jq '.[] | .id' | wc -l)
+          test "$expected_count" -eq "$actual_count"
+          echo "Verified durable draft release ID: $id; $actual_count assets; no publication performed."
+
+
+
