@@ -97,7 +97,7 @@ class SpanLatentExpert(nn.Module):
 @torch.no_grad()
 def collect_span(experts,prefix,current,*,max_fraction=.25):
     experts=tuple(experts)
-    if (not 1<=len(experts)<=64 or any(type(e) is not SpanLatentExpert for e in experts)
+    if (not 1<=len(experts)<=64 or any(type(e) not in (SpanLatentExpert,UtilitySpanExpert) for e in experts)
         or len({e.id for e in experts})!=len(experts)
         or not isinstance(prefix,torch.Tensor) or not isinstance(current,torch.Tensor)
         or prefix.ndim!=3 or prefix.shape[0]!=1 or not 1<=prefix.shape[1]<=MAX_TOKENS
@@ -124,3 +124,67 @@ def collect_span(experts,prefix,current,*,max_fraction=.25):
     total*=torch.minimum(torch.ones_like(total[:,:1]),current.norm(dim=-1,keepdim=True)*max_fraction/
                           total.norm(dim=-1,keepdim=True).clamp_min(1e-12))
     return total,{'active':sorted(seen),'steps':run['steps'],'status':run['status'],'prefix_tokens':prefix.shape[1]}
+
+
+class LocalUtilityGate(nn.Module):
+    """Independent learned activation, using only native causal states.
+
+    Frozen expert competence and its original gate stay untouched. Score
+    predicts utility from practice interventions, not a global router.
+    """
+    def __init__(self,dim,width=48):
+        super().__init__()
+        if type(dim) is not int or not 1<=dim<=4096 or type(width) is not int or not 1<=width<=128:
+            raise ContractError('utility gate dimensions')
+        self.dim,self.width=dim,width
+        self.key=nn.Linear(dim,width,bias=False)
+        self.value=nn.Linear(dim,width,bias=False)
+        self.query=nn.Linear(dim,width,bias=False)
+        self.readout=nn.Sequential(nn.Linear(2*width,width),nn.Tanh(),nn.Linear(width,1))
+
+    def forward(self,prefix,current,mask=None):
+        if (not isinstance(prefix,torch.Tensor) or not isinstance(current,torch.Tensor)
+            or prefix.ndim!=3 or current.shape!=(prefix.shape[0],self.dim)
+            or prefix.shape[-1]!=self.dim or not 1<=prefix.shape[0]<=32
+            or not 1<=prefix.shape[1]<=MAX_TOKENS or prefix.dtype!=torch.float32
+            or current.dtype!=torch.float32 or prefix.device!=current.device
+            or prefix.device!=self.key.weight.device
+            or not torch.isfinite(prefix).all() or not torch.isfinite(current).all()):
+            raise ContractError('utility gate inputs')
+        if mask is None:mask=torch.ones(prefix.shape[:2],dtype=torch.bool,device=prefix.device)
+        if (not isinstance(mask,torch.Tensor) or mask.dtype!=torch.bool or mask.shape!=prefix.shape[:2]
+            or mask.device!=prefix.device or not mask.any(1).all()):
+            raise ContractError('utility gate mask')
+        def norm(x):
+            z=x.detach().double()
+            return (z/z.square().mean(-1,keepdim=True).clamp_min(1e-12).sqrt()).float()
+        p=norm(prefix);q=self.query(norm(current))
+        a=((self.key(p)*q[:,None]).sum(-1)/math.sqrt(self.width)).masked_fill(~mask,float('-inf')).softmax(-1)
+        v=(a[...,None]*self.value(p)).sum(1)
+        score=self.readout(torch.cat((q,v),-1)).squeeze(-1)
+        if not torch.isfinite(score).all():raise ContractError('utility gate nonfinite')
+        return score
+
+
+class UtilitySpanExpert(nn.Module):
+    """Local gate wrapper around an immutable existing span expert."""
+    def __init__(self,expert,gate,*,threshold=0.):
+        super().__init__()
+        if (type(expert) is not SpanLatentExpert or type(gate) is not LocalUtilityGate
+            or gate.dim!=expert.dim or gate.key.weight.device!=expert.key.weight.device
+            or any(p.requires_grad for p in expert.parameters())
+            or type(threshold) not in (int,float) or not math.isfinite(threshold)):
+            raise ContractError('utility expert binding')
+        self.expert,self.gate,self.threshold=expert,gate,float(threshold)
+        self.id,self.topic,self.dim,self.max_fraction=expert.id,expert.topic,expert.dim,expert.max_fraction
+
+    @property
+    def key(self):return self.expert.key
+
+    @torch.no_grad()
+    def relevant(self,snapshot):
+        frame=self.expert._frame(snapshot)
+        return frame is not None and float(self.gate(*frame)[0])>=self.threshold
+
+    @torch.no_grad()
+    def forward(self,snapshot):return self.expert.forward(snapshot)
