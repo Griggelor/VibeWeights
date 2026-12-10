@@ -103,9 +103,10 @@ def extract_relation(teacher, excerpts, *, purpose):
 
 class _MemoryExpert:
     """Local symbolic reference expert; only numeric scoped memory is visible."""
-    def __init__(self, owner, scope, topic, goal, query, *, recall=False):
+    def __init__(self, owner, scope, topic, goal, query, *, recall=False, omit=None):
         self.id, self.scope, self.topic, self.goal, self.query = owner, scope, topic, goal, query
         self.recall = recall
+        self.omit = omit
         self.witness = ()
 
     def relevant(self, snapshot):
@@ -116,7 +117,7 @@ class _MemoryExpert:
             return Action(Op.SEARCH, topic=self.topic, limit=MAX_AXIOMS + 1)
         require(len(view.hits) <= (1 if self.recall else MAX_AXIOMS), 'dialogue working-set bound')
         for rid in view.hits:
-            if rid not in {r.id for r in view.records}:
+            if rid != self.omit and rid not in {r.id for r in view.records}:
                 return Action(Op.READ, record=rid)
         return None
 
@@ -376,9 +377,9 @@ class DialogueLearning:
             u=b; seen.add(u)
         require(u==query[1], 'dialogue witness target')
 
-    def _environment(self, query, topic, validate, *, recall=False, with_witness=False):
+    def _environment(self, query, topic, validate, *, recall=False, with_witness=False, omit=None):
         goal = self.prefix + ':result'
-        e = _MemoryExpert(self.access.expert, self.scope, topic, goal, query, recall=recall)
+        e = _MemoryExpert(self.access.expert, self.scope, topic, goal, query, recall=recall, omit=omit)
         result = Environment([e], {(self.scope,goal):lambda _, v: v == query and validate()}).run(
             [Signal(self.scope,goal+':query',query)], (self.scope,goal), knowledge=self.ledger,
             access={e.id:self.access}, _trace_memory_forward_views=True, limits=Limits(steps=4,rounds=MAX_AXIOMS+4,signals=8),
@@ -415,6 +416,74 @@ class DialogueLearning:
             if rid is not None:receipt.update(witness_contract='ordered-read-path-v1',witness=list(witness))
             self.db.execute('INSERT INTO dialogue_runs_v1 VALUES(?,?,?,?,?)',(run_id,self.scope,self.session,canonical(receipt),pin(receipt)))
             return json.loads(canonical(receipt))
+
+    def assess_necessity(self, assessment_id, conclusion):
+        """Explicit bounded formal counterfactual, never an automatic recall.
+
+        Repeat the same reference expert on the same live premise set, then
+        withhold one exact revision at a time from its READ actions.
+        The independent verifier is evaluated on the corresponding subset.
+        This assesses conditional formal entailment, not neural causality.
+        """
+        from .knowledge_experience import ExperienceEvent
+        identifier(assessment_id); integer(conclusion)
+        with self._transaction(write=True):
+            record=self._current(conclusion); _,meta=self.object(conclusion)
+            require(meta['type']=='conclusion' and meta.get('witness_contract')=='ordered-read-path-v1',
+                    'necessity requires witnessed conclusion')
+            row=self.db.execute('SELECT body,sha FROM dialogue_runs_v1 WHERE run=? AND scope=? AND session=?',
+                                (meta['run'],self.scope,self.session)).fetchone()
+            require(row is not None,'necessity baseline receipt missing')
+            baseline=json.loads(row[0])
+            require(pin(baseline)==row[1] and baseline['record']==conclusion and
+                    baseline['query']==list(record.values) and baseline['witness']==meta['witness'] and
+                    baseline['environment']['status']=='OK' and not baseline['environment']['faults'],
+                    'necessity baseline receipt binding')
+            query=pair(*record.values); axioms=self._axioms(); epoch=self._epoch(axioms)
+            ids=tuple(sorted(x.id for x in axioms))
+            require(record.parents==tuple(sorted((*ids,epoch))) and self._verify(query,axioms),
+                    'necessity baseline premise binding')
+            key=self.prefix+':necessity:'+pin(assessment_id)[:32]
+            require(not self.db.execute('SELECT 1 FROM knowledge_heads_v1 WHERE scope=? AND key=?',
+                                        (self.scope,key)).fetchone(),'necessity duplicate assessment')
+            trials=[]
+            # Baseline rerun and one intervention per exact live revision.
+            # At most MAX_AXIOMS+1 bounded symbolic Environment runs.
+            for omit in (None,*ids):
+                subset=[x for x in axioms if x.id!=omit]
+                expected=self._verify(query,subset)
+                result,witness=self._environment(query,self.prefix+':axiom',lambda:expected,
+                                                 with_witness=True,omit=omit)
+                reads={x[2] for x in result['memory_trace'] if x[1]==int(Op.READ) and
+                       x[0]==self.access.expert and x[2] in x[4]}
+                subset_ids={x.id for x in subset}
+                require(not result['faults'] and result['status']==('OK' if expected else 'STAGNATION') and
+                        reads==subset_ids and any(set(v['records'])==subset_ids and v['expert']==self.access.expert
+                        for v in result['memory_forward_views']), 'necessity inconclusive execution')
+                if expected:self._verify_witness(query,subset,witness)
+                else:require(not witness and result['value'] is None,'necessity unexpected witness')
+                trials.append({'omitted':omit,'entails':expected,'witness':list(witness),
+                               'environment':result})
+            require(trials[0]['entails'],'necessity baseline failed')
+            necessary=[x['omitted'] for x in trials[1:] if not x['entails']]
+            body={'type':'formal-necessity-assessment','assessment_id':assessment_id,
+                  'necessity_contract':'single-premise-withholding-v1','conclusion':conclusion,
+                  'baseline_receipt_sha256':row[1],'query':list(query),'premises':list(ids),
+                  'necessary':necessary,'trials':trials,'validity':'formal-session-only'}
+            evidence=self._append(key=key,topic=self.prefix+':necessity',values=tuple(bytes.fromhex(pin(body))),
+                                  kind='episodic',status='VERIFIED',expected=None,parents=(conclusion,),metadata=body)
+            self._current(evidence.id)
+            # Scope and domain explicitly restrict these events to conditional
+            # formal entailment. No empirical, neural or general truth credit.
+            for rid in necessary:
+                self.ledger.experience._append_locked(self.access,ExperienceEvent(
+                    'necessity:'+pin([self.scope,self.session,assessment_id,rid]),rid,
+                    'necessity:'+pin([self.scope,self.session,assessment_id]),self.access.expert,
+                    'dialogue-formal-reference-v1','causal','dialogue.formal-necessity-v1',
+                    evidence_revision=evidence.id,
+                    evidence_group='formal:'+pin([self.scope,self.session,epoch,list(query)]),
+                    verifier='independent-warshall-v1'))
+            return json.loads(canonical({'record':evidence.id,**body}))
 
     def recall(self, a, b):
         """Only a typed query and current scoped knowledge enter Environment."""
