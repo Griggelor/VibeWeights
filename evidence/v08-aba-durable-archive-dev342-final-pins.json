@@ -1,0 +1,41 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-10",
+  "target": "725c985dc8d08000566acfd9065259f483b4edae",
+  "draft": true,
+  "scope": "Exact dev342 final and pre-cold ZIPs including all three learned weight arrays and original negative result. Every member pinned; saved-record and material audit separate. No scientific promotion.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev342-final",
+      "artifacts": [
+        {
+          "dev": 342,
+          "run": 48494084381,
+          "id": 16375743334,
+          "bytes": 2413555,
+          "sha256": "13c7b3707a66fb4d3d77096a11cd489ef3e3d4ef9884ccc60f2edf55a76d8a22",
+          "name": "dev342-artifact-16375743334.zip",
+          "member_sha256": {
+            "preheld.json": "c33a0085d05696057d48a690d67d97a08270d76516d91f1f7c98b0a4a63eba92",
+            "report.json": "c6299b0cbd2e5af8f0567cf12658755e62f080f6518ef4a02c6d46a56b8b7de9",
+            "field_metrics.safetensors": "c3fdae9dd07020e38c289bc5d51dc8c52c97daf51f4625efa375471b4948c246",
+            "cold.json": "516211e92e8683d0dca6d295c039949416ca1636bb4432df68360089b72d76a3"
+          }
+        },
+        {
+          "dev": 342,
+          "run": 48494084381,
+          "id": 16375438560,
+          "bytes": 2368222,
+          "sha256": "fc8d46194b3898207bef716e8b1604068b365017022442259476b66f8ad12ec0",
+          "name": "dev342-artifact-16375438560.zip",
+          "member_sha256": {
+            "preheld.json": "c33a0085d05696057d48a690d67d97a08270d76516d91f1f7c98b0a4a63eba92",
+            "report.json": "c6299b0cbd2e5af8f0567cf12658755e62f080f6518ef4a02c6d46a56b8b7de9",
+            "field_metrics.safetensors": "c3fdae9dd07020e38c289bc5d51dc8c52c97daf51f4625efa375471b4948c246"
+          }
+        }
+      ]
+    }
+  }
+}

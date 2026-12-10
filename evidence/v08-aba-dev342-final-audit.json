@@ -1,0 +1,184 @@
+{
+  "contract": "dev342-independent-saved-record-audit-v1",
+  "head": "725c985dc8d08000566acfd9065259f483b4edae",
+  "run": 48494084381,
+  "source_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+  "cohort": "ff19a0e6610511b15d615ef4a94f6c11779878dc7c8d9ae1e1b3ec08aa746a9a",
+  "artifacts": [
+    {
+      "dev": 342,
+      "run": 48494084381,
+      "id": 16375743334,
+      "bytes": 2413555,
+      "sha256": "13c7b3707a66fb4d3d77096a11cd489ef3e3d4ef9884ccc60f2edf55a76d8a22",
+      "name": "dev342-artifact-16375743334.zip",
+      "member_sha256": {
+        "preheld.json": "c33a0085d05696057d48a690d67d97a08270d76516d91f1f7c98b0a4a63eba92",
+        "report.json": "c6299b0cbd2e5af8f0567cf12658755e62f080f6518ef4a02c6d46a56b8b7de9",
+        "field_metrics.safetensors": "c3fdae9dd07020e38c289bc5d51dc8c52c97daf51f4625efa375471b4948c246",
+        "cold.json": "516211e92e8683d0dca6d295c039949416ca1636bb4432df68360089b72d76a3"
+      }
+    },
+    {
+      "dev": 342,
+      "run": 48494084381,
+      "id": 16375438560,
+      "bytes": 2368222,
+      "sha256": "fc8d46194b3898207bef716e8b1604068b365017022442259476b66f8ad12ec0",
+      "name": "dev342-artifact-16375438560.zip",
+      "member_sha256": {
+        "preheld.json": "c33a0085d05696057d48a690d67d97a08270d76516d91f1f7c98b0a4a63eba92",
+        "report.json": "c6299b0cbd2e5af8f0567cf12658755e62f080f6518ef4a02c6d46a56b8b7de9",
+        "field_metrics.safetensors": "c3fdae9dd07020e38c289bc5d51dc8c52c97daf51f4625efa375471b4948c246"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "preheld_and_precold_members_exact": true,
+  "cold_saved_held_exact": true,
+  "features": 288,
+  "comparisons": 1152,
+  "training_steps": 360,
+  "material_tensors_verified": 3,
+  "parameters_per_arm": 196608,
+  "shared_initial_hash": true,
+  "checked": [
+    "all feature identifiers, text uniqueness, name/phrase separation, token index bounds and hash format",
+    "all query-record Cartesian pairs and labels from saved row identities",
+    "literal and lexical scores; finite bounded saved cosine scores",
+    "all validation threshold grid selections, field counts and complete group/family counts",
+    "three actual float32 material arrays: shape, finite values, raw bytes and tensor SHA256 against training logs",
+    "all 360 finite nonnegative loss values, shared initialization, changed final hashes",
+    "original absolute and relative group gates on both splits, exact cold and preheld identity"
+  ],
+  "limitations": [
+    "No local rerun of native model, tokenizer, optimizer or tensor-state rehash of original source",
+    "No recomputation of cosine values from native feature arrays because only hashes stored",
+    "No independent full authored cohort hash reconstruction"
+  ],
+  "metric_order": [
+    "exact_group",
+    "alias_group",
+    "exact_field",
+    "alias_field"
+  ],
+  "validation": {
+    "native": [
+      8,
+      3,
+      99,
+      77
+    ],
+    "embedding_control": [
+      16,
+      0,
+      128,
+      64
+    ],
+    "shuffled_control": [
+      0,
+      0,
+      76,
+      68
+    ],
+    "direct_middle": [
+      0,
+      0,
+      82,
+      75
+    ],
+    "direct_embedding": [
+      16,
+      0,
+      128,
+      64
+    ],
+    "literal": [
+      16,
+      0,
+      128,
+      64
+    ],
+    "lexical": [
+      16,
+      0,
+      128,
+      64
+    ]
+  },
+  "held": {
+    "native": [
+      7,
+      5,
+      140,
+      126
+    ],
+    "embedding_control": [
+      19,
+      0,
+      192,
+      96
+    ],
+    "shuffled_control": [
+      0,
+      0,
+      102,
+      97
+    ],
+    "direct_middle": [
+      1,
+      0,
+      125,
+      114
+    ],
+    "direct_embedding": [
+      19,
+      0,
+      192,
+      96
+    ],
+    "literal": [
+      19,
+      0,
+      192,
+      96
+    ],
+    "lexical": [
+      19,
+      0,
+      192,
+      96
+    ]
+  },
+  "denominators": {
+    "validation": [
+      16,
+      16,
+      128,
+      128
+    ],
+    "held": [
+      24,
+      24,
+      192,
+      192
+    ]
+  },
+  "loss": {
+    "native": [
+      2.1662535667419434,
+      0.0029789607506245375
+    ],
+    "embedding_control": [
+      2.6980268955230713,
+      0.015454009175300598
+    ],
+    "shuffled_control": [
+      2.2335708141326904,
+      0.40123477578163147
+    ]
+  },
+  "diagnostic_pass": false,
+  "admission": false,
+  "dev337_gate_waiver": false
+}
