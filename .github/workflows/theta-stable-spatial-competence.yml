@@ -1,0 +1,112 @@
+name: ABA dev360 Theta stable spatial competence
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_theta_stable_spatial_competence.py'
+      - 'tests/test_theta_stable_spatial_competence.py'
+      - '.github/workflows/theta-stable-spatial-competence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 safetensors==0.8.0
+          python -m unittest discover -s tests -p test_theta_stable_spatial_competence.py -v
+      - run: python scripts/probe_theta_stable_spatial_competence.py --phase train --output source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta-stable-spatial-source
+          path: source/
+          if-no-files-found: warn
+  reconstruct:
+    needs: source
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ['3B', '200M']
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: weightspacelabs/theta
+          ref: 7953fb4206bb00522661e397c56a4da22c9bd74d
+          path: theta-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C theta-upstream rev-parse HEAD)" = 7953fb4206bb00522661e397c56a4da22c9bd74d
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 transformers==5.20.2 diffusers==0.41.0 huggingface-hub==1.33.0 safetensors==0.8.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-stable-spatial-source
+          path: source
+      - run: python scripts/probe_theta_size_reconstruction.py --phase prepare --variant "${{ matrix.variant }}" --snapshot-file snapshot.json
+      - name: Native reconstruction offline
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          PYTHONPATH: theta-upstream/src
+        run: python scripts/probe_theta_stable_spatial_competence.py --phase run --variant "${{ matrix.variant }}" --snapshot-file snapshot.json --prior source --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theta-stable-spatial-${{ matrix.variant }}-pre-cold
+          path: result/
+      - name: Exact offline cold
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          PYTHONPATH: theta-upstream/src
+        run: python scripts/probe_theta_stable_spatial_competence.py --phase cold --variant "${{ matrix.variant }}" --snapshot-file snapshot.json --prior source --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta-stable-spatial-${{ matrix.variant }}
+          path: result/
+          if-no-files-found: warn
+  compare:
+    needs: reconstruct
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-stable-spatial-200M
+          path: small
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-stable-spatial-3B
+          path: large
+      - run: python scripts/probe_theta_stable_spatial_competence.py --phase compare --small small --large large --output comparison
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theta-stable-spatial-comparison
+          path: comparison/
