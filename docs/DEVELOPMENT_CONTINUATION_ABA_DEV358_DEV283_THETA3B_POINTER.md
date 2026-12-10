@@ -18,3 +18,7 @@ User requested considering large Theta directly (not mandatory 1B intermediate).
 - Next: final dev356/358 actual audit and archive, assess dev357 local full gradient (or explicit qualified compute); actual dev344 audit before new native learning objective. After local LAPE screen qualifies, apply 3B to actual native adapters with fresh behavioral tests. Preserve all negative results, no central router, no new Environment, no dev337 waiver. Read binding Vision/ABA/K-L/DL docs; prior pointers handoff-dev281-aba-dev353-theta and handoff-dev279-aba-dev350-theta for detailed history. 
 This is a handoff pointer only; check all live Actions and refs.
 
+
+## Latest completion addendum
+- dev356 actual48656884310 **both sizes SUCCESS**, final 3B artifact16460757512 ZIP SHA48d270cc566ab519a8107bfe4534296db97fa3eca117d1553f7f2acdbbb57ab6 independently downloaded; exact member/report/cold bindings, pre-cold byte identity and CRC. PR380 archive-dev356-final head5713c82a5242eab770ffc80ce7ab69227be29e5c has all four originals and audit. CPU/archive pending. No new scientific qualification on exposed data.
+- dev358 first run48658272444 downloaded exact final artifacts but stopped before readout due to missing NumPy; fixed only workflow dependency pin numpy2.3.5 and torch.numpy preflight at head be620f9927fcffddac3aa88c7038c84406c072c5. Corrected actual48658568202 and CPU48658568273 running. Same cohorts, gates, material. No fresh result yet at this check. dev354 CPU48656194623 PASS. Main dev283 combined CPU still pending. Recheck live results.
