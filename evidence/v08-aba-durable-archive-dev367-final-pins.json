@@ -1,0 +1,37 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-11",
+  "target": "8a76285103933ccc1c5926f980d2dbce6754ef1e",
+  "draft": true,
+  "scope": "Exact actual Phi adapter raw multiwindow codec, no Theta execution or LAPE.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev367-final",
+      "artifacts": [
+        {
+          "dev": 367,
+          "run": 48669917114,
+          "id": 16467516954,
+          "bytes": 2610,
+          "sha256": "dd54e7ffba447d4734e4b15ca4cd4c15c1fcc58a9e8b7d191f1d9baeb8fbe8c8",
+          "name": "dev367-artifact-16467516954.zip",
+          "member_sha256": {
+            "report.json": "d4596e5a9f671ac19ad7156d015f758b27e7c615fd286ba27a922fae163c4956"
+          }
+        },
+        {
+          "dev": 367,
+          "run": 48669917114,
+          "id": 16466188086,
+          "bytes": 5296,
+          "sha256": "fc22a0c04a5913fdc2715840c6d596d44938251ee388a44a9e6ea3690cad72bb",
+          "name": "dev367-artifact-16466188086.zip",
+          "member_sha256": {
+            "report.json": "d4596e5a9f671ac19ad7156d015f758b27e7c615fd286ba27a922fae163c4956",
+            "cold.json": "4572c148c238535e2cecda59e55c6c66f713d33c873a2902371ece3884ca41a5"
+          }
+        }
+      ]
+    }
+  }
+}
