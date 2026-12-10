@@ -1,0 +1,63 @@
+{
+  "contract": "dev365-independent-saved-vector-audit-v1",
+  "head": "087ea76866c095502e75f71f51897717d68ab756",
+  "run": 48667939844,
+  "artifacts": [
+    {
+      "dev": 365,
+      "run": 48667939844,
+      "id": 16466527243,
+      "bytes": 104799,
+      "sha256": "81a57f4abae1c3820014124469ae9734ef51080ed7bb8e21bc36e8f2ee8fd37e",
+      "name": "dev365-artifact-16466527243.zip",
+      "member_sha256": {
+        "report.json": "3460e1210c48fe4a312c0041941febd669492fc4cdd700a65fb92a12fd8952a4",
+        "reference-vectors.safetensors": "1170d15456b9c91ee418586a8ac75ecf753788e8743e8f34468c57109ae2061d",
+        "warmup-vectors.safetensors": "11e4498630b53326e1f0b8eaa98ef58fd0988efff66fab4a5eeb01a7bbd5fa7c",
+        "warmup.json": "a1b6d9bd60e3743921f8436e3f9398e8dad0bd44ee623b1f323d97a5d02728ae"
+      }
+    },
+    {
+      "dev": 365,
+      "run": 48667939844,
+      "id": 16466618143,
+      "bytes": 210013,
+      "sha256": "58c11be76371da680b5b2c529720c27a914c87d31f8c368309ba423eb98b493f",
+      "name": "dev365-artifact-16466618143.zip",
+      "member_sha256": {
+        "report.json": "3460e1210c48fe4a312c0041941febd669492fc4cdd700a65fb92a12fd8952a4",
+        "reference-vectors.safetensors": "1170d15456b9c91ee418586a8ac75ecf753788e8743e8f34468c57109ae2061d",
+        "warmup-vectors.safetensors": "11e4498630b53326e1f0b8eaa98ef58fd0988efff66fab4a5eeb01a7bbd5fa7c",
+        "warmup.json": "a1b6d9bd60e3743921f8436e3f9398e8dad0bd44ee623b1f323d97a5d02728ae",
+        "cold-reference-vectors.safetensors": "1170d15456b9c91ee418586a8ac75ecf753788e8743e8f34468c57109ae2061d",
+        "cold-warmup.json": "a1b6d9bd60e3743921f8436e3f9398e8dad0bd44ee623b1f323d97a5d02728ae",
+        "cold-warmup-vectors.safetensors": "11e4498630b53326e1f0b8eaa98ef58fd0988efff66fab4a5eeb01a7bbd5fa7c",
+        "cold.json": "28192901cfb2e824124e2c521354e0438c2b5a8de270a6adfb727f76be473d15"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "all_outer_and_member_sha256_verified": true,
+  "pre_cold_members_byte_identical": true,
+  "cold_actual_equals_report": true,
+  "cold_report_sha256_verified": true,
+  "local_torch": "2.10.0+cpu",
+  "raw_scored_vectors_exact_cold": 7,
+  "normalization_exact": true,
+  "all_49_similarity_values_recomputed_max_abs_diff": 0,
+  "all_398_source_tensor_digest_aggregate_verified": true,
+  "source_state_sha256": "f533fe993f67829862c5375c7e3d3027d0a28025adfb6bbd461973651194b4dd",
+  "reference_min_cosine": 0.9996381935528119,
+  "reference_max_cosine": 0.9998222135979409,
+  "minimum_match_margin": 0.18678309612384214,
+  "all_reference_screens_pass": true,
+  "all_four_priming_vectors_equal_first_scored": true,
+  "all_priming_and_scored_material_hashes_verified": true,
+  "cold_raw_max_abs_diff": 0,
+  "limitations": [
+    "Independent saved-vector/hash audit, not a local full Qwen rerun or direct original checkpoint tensor reread.",
+    "Fixed priming execution passed exactly; precise cause of old dev363 first-vector difference unproven.",
+    "Bounded seven-reference screen, no full-resident Qwen parity, hosted-provider equivalence, custom decoder or behavioral qualification."
+  ],
+  "admission": false
+}
