@@ -1,0 +1,3 @@
+# dev220 sequential integration candidate — 08.12.2026
+
+Original measured head8f94def8090f286b9b22f642e09dd287a7e639bc, original 5/5 workflows success (actual reusable continuation run47715145511). dev219 merged PR223 as28386a5b8a23a8fac79f8f23ffb89048225017eb, all13 exact measured blobs retained. Compared dev220 nine-file delta against main since dev219 measured parent31eaff201220217a4d28187ec0828b46a9177867: main ahead with no overlap. PR225 retargeted to main to run combined-base CI; documentation-only marker, preserve all original measured code. Do not merge before main push CPU and exact-head combined-base CI pass. Latest main research docs/evidence additions must be preserved. No new science, no package release.
