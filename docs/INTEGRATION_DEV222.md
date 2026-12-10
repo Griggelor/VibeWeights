@@ -1,0 +1,3 @@
+# dev222 sequential integration candidate — 08.12.2026
+
+Exact measured head ec0b21ce78ba30c0160057afbbd3b617644f7bf1, original three workflows success (actual47716026846). dev221 merged as103c714cde3f640c550ab8be02aabce2c5a2face with all5 exact measured delta blobs. Eight changed files relative to exact dev221 measured parent21f56fdf925ce879058b11384301d6c5d1a430a0; one identical evidence overlap v08-dev220-continuation-actual.json blob bc569623851acc54f40161c0338b26bcf9d91071. PR228 retargeted to main; documentation-only marker, combined-base checks required before merge. Preserve all main docs/evidence and original semantics; no new numerical research.

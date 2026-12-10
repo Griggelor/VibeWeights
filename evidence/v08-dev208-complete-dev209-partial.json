@@ -1,0 +1,1447 @@
+{
+  "dev208": {
+    "head": "7b237a8e71cfcc4b94b3d0aed226caa039c2e6ac",
+    "run_id": 47661655456,
+    "aggregate_job_id": 146127157925,
+    "artifact_id": 15993789604,
+    "artifact_sha256": "69d099bec0da7701cc94a94a02baef717f686c2c09e6f0aeecb1d0be41293a83",
+    "summary": {
+      "contract": "persistent-continuation-probe-v1",
+      "status": "COMPLETED",
+      "continuation_pass": true,
+      "arms": 8,
+      "gates_passed": 152,
+      "committed_native_episodes": 16,
+      "aborted_native_attempts": 8,
+      "prior_replayed": 896,
+      "learning_authorized": false
+    },
+    "last_arm_job_id": 146120327315,
+    "last_arm_report": {
+      "contract": "persistent-continuation-probe-arm-v1",
+      "status": "COMPLETED",
+      "source": "swapped-redundant-archive-a",
+      "arm": "clone-trained",
+      "continuation": {
+        "contract": "serial-persistent-frozen-continuation-v1",
+        "session": "swapped-redundant",
+        "transition_sha256": "63cb960de2664b2f29c2f3d718c901722e2f93d4f6ec6c2cf63d96dc62861865",
+        "population_sha256": "b6b0c56ffc1ed3358c769894cc52d1ef3dc311aab6434af956c91db100624c05",
+        "prior_checkpoint_sha256": "778343008050c62f25ac647cd642bf212b3a9bf337de779a3a740d82964db3f2",
+        "prior_checkpoint_journal_sha256": "485d3ef69e87ed7f47992ab98285ae5838ad20b83dfc0ca152833502dbd97add",
+        "prior_boundary": {
+          "population_sha256": "b6b0c56ffc1ed3358c769894cc52d1ef3dc311aab6434af956c91db100624c05",
+          "event_sha256": "63cb960de2664b2f29c2f3d718c901722e2f93d4f6ec6c2cf63d96dc62861865",
+          "original_guard": {
+            "bytes": 18684910,
+            "rows": 8013,
+            "sha256": "cc97df96992124a46fda436e6ee01731ea80b7c6eda8a9a2a5873a9de9a96c8e"
+          },
+          "head_bases_sha256": "ceb92cc05ad2d48d552a5dc8d78df4526b6421a03bf51a80d94790c365833e61",
+          "historical_episodes": 890,
+          "new_episodes": 112,
+          "episode_suffix_sha256": "aef8fc19f16c0b2cc3f371970d3600178037740e4140a28e335f6ac4e75ead45",
+          "workspace_suffix_sha256": "0b9e6f69564d476ab34e2d79269bd925e20165179ee7498318683c13707a7e6a",
+          "new_workspaces": 464
+        },
+        "prior_grant": {
+          "authority_sha256": "c199ed061b204265be4c4f652d61cc12d1a9f578994425f9d987bd367e9a656b",
+          "authorize_frozen_execution": true,
+          "authorize_learning": false,
+          "contract": "serial-persistent-frozen-execution-grant-v1",
+          "event_sha256": "63cb960de2664b2f29c2f3d718c901722e2f93d4f6ec6c2cf63d96dc62861865",
+          "max_new_episodes": 112,
+          "oracle_id": "persistent207",
+          "population_sha256": "b6b0c56ffc1ed3358c769894cc52d1ef3dc311aab6434af956c91db100624c05",
+          "session": "swapped-redundant",
+          "verifier_sha256": "908447a73f30cc5262d32b879271f08f75f3db3112daff4471f58357220c855e"
+        },
+        "prior_grant_sha256": "be7bbea2dae386af4dadc74cc04e53dfac75005f3908c24572f00fed0e5b3e4c",
+        "grant": {
+          "contract": "serial-persistent-frozen-execution-grant-v1",
+          "session": "swapped-redundant",
+          "event_sha256": "63cb960de2664b2f29c2f3d718c901722e2f93d4f6ec6c2cf63d96dc62861865",
+          "population_sha256": "b6b0c56ffc1ed3358c769894cc52d1ef3dc311aab6434af956c91db100624c05",
+          "authority_sha256": "1a386b7c130db99eda61d4f17d2f20c520c27255658a3c478ef49b7c2dc11047",
+          "verifier_sha256": "ed7889125c2763832f623e04182e10bb63d0e4f443491456907d4d3e500ca70a",
+          "oracle_id": "persistent208",
+          "max_new_episodes": 2,
+          "authorize_frozen_execution": true,
+          "authorize_learning": false
+        },
+        "grant_sha256": "b88799d59d62193d6d7531f9010ad18807598972e6b06c89c6094a4546737a57",
+        "weight_budget_bytes": 792212,
+        "learning_authorized": false
+      },
+      "continuation_sha256": "1d775d5520eb266c08f68db2de5c3669b07638e3af58acd4e5fc1068543ec939",
+      "genesis_checkpoint": "55722c6395892df8296542ce11e5f4bfc6dd052d52ac296dcfa7afdb198e67fa",
+      "final_checkpoint": "735e7d0b7c812ab7a06fea14e29671a8196b5bd6f25e88e1f125a92637341c94",
+      "boundary": {
+        "population_sha256": "b6b0c56ffc1ed3358c769894cc52d1ef3dc311aab6434af956c91db100624c05",
+        "event_sha256": "63cb960de2664b2f29c2f3d718c901722e2f93d4f6ec6c2cf63d96dc62861865",
+        "original_guard": {
+          "bytes": 18684910,
+          "rows": 8013,
+          "sha256": "cc97df96992124a46fda436e6ee01731ea80b7c6eda8a9a2a5873a9de9a96c8e"
+        },
+        "head_bases_sha256": "ceb92cc05ad2d48d552a5dc8d78df4526b6421a03bf51a80d94790c365833e61",
+        "historical_episodes": 890,
+        "new_episodes": 114,
+        "episode_suffix_sha256": "8f7465e56e562c2786bee99376bc54f7be2b4928ff2bbdbe9c230037d561247a",
+        "workspace_suffix_sha256": "e22f52af53b54fe5be677406a4aa6da73c5be70e1b95db9af755a2ca42f12969",
+        "new_workspaces": 470
+      },
+      "records": [
+        {
+          "episode": "dev208-0",
+          "receipt_sha256": "b717c6c7f8e49045b67271bcddefa5a96cc5d52f045f7ac8f3a0fee2c6950a36",
+          "family": "23",
+          "structure": "26c32c4d11debe91cb888c9e04fb20ad94998518e5fa80fddd29f3eee9b40e69",
+          "expected": 1,
+          "released": [
+            1
+          ],
+          "verified": true,
+          "members": [
+            "learned"
+          ],
+          "self_activated": [
+            "learned"
+          ],
+          "learned_independent": true,
+          "learned_causal": 1,
+          "actual": {
+            "subsets": 2,
+            "owner_steps": 1,
+            "native_forwards": 1,
+            "buffer_bytes": 30132,
+            "activation_bytes": 0,
+            "events": 0,
+            "oracle_calls": 2
+          }
+        },
+        {
+          "episode": "dev208-1",
+          "receipt_sha256": "9673a226c8f1442980a9d11d866181573786b61100c4e27c81c6562fb9828721",
+          "family": "21",
+          "structure": "24bb58cfde310285b8f373d8f7dbd7e0a3c58ef36cf3c9e005f7c388a230e07e",
+          "expected": -1,
+          "released": [
+            -1
+          ],
+          "verified": true,
+          "members": [
+            "g",
+            "z"
+          ],
+          "self_activated": [
+            "g",
+            "z"
+          ],
+          "learned_independent": false,
+          "learned_causal": 0,
+          "actual": {
+            "subsets": 4,
+            "owner_steps": 4,
+            "native_forwards": 4,
+            "buffer_bytes": 62376,
+            "activation_bytes": 64,
+            "events": 6,
+            "oracle_calls": 4
+          }
+        }
+      ],
+      "gates": {
+        "explicit_grant": true,
+        "old_grant_refused": true,
+        "second_rollover_refused": true,
+        "rollback": true,
+        "stale_refused": true,
+        "wrong_intent_refused": true,
+        "recovery": true,
+        "recovered_replay": true,
+        "exhausted": true,
+        "all_112_prior_replayed": true,
+        "original_replay": true,
+        "new_replay": true,
+        "multi_step_recovery_refused": true,
+        "head_bases_exact": true,
+        "same_session_114": true,
+        "source_audit_measured_immutable": true,
+        "diagnostic_correct": true,
+        "cold_final": true,
+        "atomic_checkpoints": true
+      },
+      "continuation_pass": true,
+      "committed_native_episodes": 2,
+      "aborted_native_attempts": 1,
+      "prior_episodes": 112,
+      "learning_authorized": false
+    }
+  },
+  "dev209": {
+    "pilot_head": "07ab4663c6922cbcde190d02a4ae43aec5ce751c",
+    "pilot_run": 47663544266,
+    "full_matrix_head": "d0e15b0901839bef9043f3ebc22c2c88f57ce823",
+    "full_matrix_run": 47677869180,
+    "full_matrix_confirmed_arms": 2,
+    "full_matrix_planned_arms": 8,
+    "reports": [
+      {
+        "job_id": 146126286832,
+        "report": {
+          "contract": "persistent-online-learning-probe-arm-v1",
+          "status": "COMPLETED",
+          "source": "paired-redundant-archive-a",
+          "arm": "clone-trained",
+          "learning": {
+            "contract": "serial-persistent-online-head-learning-v1",
+            "session": "paired-redundant",
+            "transition_sha256": "bc206a02109b25e605a23c45f2e5ebb2625bf4ca6e03021eb2c805f4b732c7fa",
+            "population_sha256": "ff81e8864e6ad8f208ad0ce9ef477e76c462c7163997bfb67c703eb214fcd62a",
+            "prior_continuation_sha256": "6ce1a625c68be6a442bfe6e15eace9e7360c35696efe72f60e4afeae45474abd",
+            "prior_checkpoint_sha256": "257c942024e404ec9e6e482edf60e3d20840ad29346b4cf97abb5ff80569ec3e",
+            "prior_boundary": {
+              "population_sha256": "ff81e8864e6ad8f208ad0ce9ef477e76c462c7163997bfb67c703eb214fcd62a",
+              "event_sha256": "bc206a02109b25e605a23c45f2e5ebb2625bf4ca6e03021eb2c805f4b732c7fa",
+              "original_guard": {
+                "bytes": 18623082,
+                "rows": 7981,
+                "sha256": "2d6001aa9ba72b297cbbb68ec68750e6a0305b28c166d385d1be2f0ec49eb988"
+              },
+              "head_bases_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+              "historical_episodes": 890,
+              "new_episodes": 114,
+              "episode_suffix_sha256": "88d43a000d25b2fab89baea3d59976a52def3f977af14960c8efcf313b23e148",
+              "workspace_suffix_sha256": "eed0fe6ebaa55732286576552e701b110821ba6c65a2be7cfbc56676c6650b2b",
+              "new_workspaces": 474
+            },
+            "baseline_guard": {
+              "sha256": "618452f4761a87b86a409346429c314b76a4f37c5ce60c14ed8e093391e71fb7",
+              "rows": 8579,
+              "bytes": 20220330
+            },
+            "base_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+            "authority_sha256": "98770e28d18652cbc35122a0a13ee008404dbeb3ce6e74c3b20d4cafce505ab7",
+            "verifier_sha256": "e5ffd22af17722b7f8e2d6f1464b7f8044a74b0a2c0d49042e705365cbd047d0",
+            "oracle_id": "persistent209",
+            "schedule": [
+              {
+                "episode": "dev209-0",
+                "payload_sha256": "2b2ea9f5926783769a1e0a5569718d6864b650028c1c7e5c3127b4defd7e7a06",
+                "learn": true,
+                "seed": 209100
+              },
+              {
+                "episode": "dev209-1",
+                "payload_sha256": "2a48919b23485d55b8f7401f8f6cbee9154cd74c120a2e9f1e41bab08b9a457e",
+                "learn": true,
+                "seed": 209101
+              },
+              {
+                "episode": "dev209-2",
+                "payload_sha256": "37d40101245ffce3035c81d0942611fb70710d5abe6c42d313a3e512991e773e",
+                "learn": false,
+                "seed": 209102
+              },
+              {
+                "episode": "dev209-3",
+                "payload_sha256": "e5e191c4af8a004d64a0e7e6141f866de103d18f23f4d778cabbe2447ef464b1",
+                "learn": false,
+                "seed": 209103
+              },
+              {
+                "episode": "dev209-4",
+                "payload_sha256": "8bfed30578a20d2cf568d725f26f1ada3cf2887ddab85a8ef2b649300e46e79e",
+                "learn": false,
+                "seed": 209104
+              },
+              {
+                "episode": "dev209-5",
+                "payload_sha256": "8ca56e578f1d84a3c520b36dd242a117be16c18dd41076a54582e191dff88b3b",
+                "learn": false,
+                "seed": 209105
+              }
+            ],
+            "max_learning_episodes": 2,
+            "max_new_episodes": 6,
+            "max_head_updates": 10,
+            "mutable_owners": [
+              "learned"
+            ],
+            "weight_budget_bytes": 792212,
+            "episode_budget": {
+              "activation_bytes": 4096,
+              "buffer_bytes": 16777216,
+              "contract": "serial-causal-logical-budget-v1",
+              "events": 256,
+              "native_forwards": 112,
+              "oracle_calls": 32,
+              "owner_steps": 80,
+              "subsets": 32
+            },
+            "authorize_learning": true,
+            "authorize_material_changes": false
+          },
+          "learning_sha256": "0a36e1d979d8be05fa4c3b7e5fc78f6bd3e031d3fbeb7bf2060075e483193e06",
+          "genesis_checkpoint": "b66ebcb646a2860e06dfbb349d9a34c1e4e2ea72cbc916896d11fcc57c920536",
+          "final_checkpoint": "0d2893da17a00d3d8648dd45715eb0ff78a45260aef5ab8d14b5382b671a1e81",
+          "boundary": {
+            "prior_boundary": {
+              "episode_suffix_sha256": "88d43a000d25b2fab89baea3d59976a52def3f977af14960c8efcf313b23e148",
+              "event_sha256": "bc206a02109b25e605a23c45f2e5ebb2625bf4ca6e03021eb2c805f4b732c7fa",
+              "head_bases_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+              "historical_episodes": 890,
+              "new_episodes": 114,
+              "new_workspaces": 474,
+              "original_guard": {
+                "bytes": 18623082,
+                "rows": 7981,
+                "sha256": "2d6001aa9ba72b297cbbb68ec68750e6a0305b28c166d385d1be2f0ec49eb988"
+              },
+              "population_sha256": "ff81e8864e6ad8f208ad0ce9ef477e76c462c7163997bfb67c703eb214fcd62a",
+              "workspace_suffix_sha256": "eed0fe6ebaa55732286576552e701b110821ba6c65a2be7cfbc56676c6650b2b"
+            },
+            "base_heads_sha256": "62b73393a8be2dd05041753c3343fb616eb99ebbea081b1e43910bb5a823cce9",
+            "current_heads_sha256": "145e7f60aa255ce3d5b8b5e7f166545b317383f4229c6d484b54736edcd2499b",
+            "new_episodes": 6,
+            "learning_episodes": 2,
+            "head_updates": 2,
+            "episode_suffix_sha256": "aa966006ed01cb9d976faa1d54bc86a29e0bd08a2e046423314b4ec31207c4c2",
+            "workspace_suffix_sha256": "10878f869b8eff1d7e746b7adca856264382018895f96a04d5d6ff60c9b668e6",
+            "head_suffix_sha256": "10fbc39439697f40adbface2cbaf30226304ef3fe20d133b9d1e477f66f2544a"
+          },
+          "records": [
+            {
+              "episode": "dev209-0",
+              "receipt_sha256": "a6fd7895907e53ef63b73757b3734152281bc67ef4068f16ddb84944d864764f",
+              "updates": [
+                {
+                  "owner": "learned",
+                  "peer": "",
+                  "revision": 115,
+                  "sha256": "e146511c1c9a0a81db0954265502e695be44c02c82a29c5a732fe18d65472257",
+                  "reward": 1,
+                  "before": 0.9966141581535339,
+                  "after": 0.997122049331665
+                }
+              ],
+              "released": [
+                1
+              ],
+              "expected": 1,
+              "family": "23",
+              "actual": {
+                "subsets": 2,
+                "owner_steps": 1,
+                "native_forwards": 1,
+                "buffer_bytes": 30132,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 2
+              }
+            },
+            {
+              "episode": "dev209-1",
+              "receipt_sha256": "33b37c5ebcbb2ebf676550da973ec1ce1b5e8c98a0f5bfedfdf9d29d71b47c67",
+              "updates": [
+                {
+                  "owner": "learned",
+                  "peer": "",
+                  "revision": 116,
+                  "sha256": "6c93b423d3a323b0c7d41210e8b14346fc3a46d399985bce8a522ba3d6b4835c",
+                  "reward": 1,
+                  "before": 0.997122049331665,
+                  "after": 0.9975537657737732
+                }
+              ],
+              "released": [
+                1
+              ],
+              "expected": 1,
+              "family": "23",
+              "actual": {
+                "subsets": 2,
+                "owner_steps": 1,
+                "native_forwards": 1,
+                "buffer_bytes": 30132,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 2
+              },
+              "members": [
+                "learned"
+              ]
+            },
+            {
+              "episode": "dev209-2",
+              "receipt_sha256": "5de12b81c4238b45cfa4c8f4801d2ad009dae8d1bb2de26b85a0c072ae7ec97b",
+              "updates": [],
+              "released": [
+                -1
+              ],
+              "expected": -1,
+              "family": "21",
+              "actual": {
+                "subsets": 8,
+                "owner_steps": 12,
+                "native_forwards": 10,
+                "buffer_bytes": 127888,
+                "activation_bytes": 128,
+                "events": 18,
+                "oracle_calls": 8
+              },
+              "members": [
+                "a",
+                "b",
+                "g"
+              ]
+            },
+            {
+              "episode": "dev209-3",
+              "receipt_sha256": "de1f3427a5580329f644b6111cfe9f000a9df00834c83970d24592c2d33f4c18",
+              "updates": [],
+              "released": [
+                1
+              ],
+              "expected": 1,
+              "family": "22",
+              "actual": {
+                "subsets": 4,
+                "owner_steps": 4,
+                "native_forwards": 4,
+                "buffer_bytes": 63056,
+                "activation_bytes": 72,
+                "events": 6,
+                "oracle_calls": 4
+              },
+              "members": [
+                "g",
+                "z"
+              ]
+            },
+            {
+              "episode": "dev209-4",
+              "receipt_sha256": "59b99ffd403ee981a3d12d1b439ec77f6031415e9129d6c6ac9b2d319f79f0ff",
+              "updates": [],
+              "released": [
+                -1
+              ],
+              "expected": -1,
+              "family": "23",
+              "actual": {
+                "subsets": 2,
+                "owner_steps": 1,
+                "native_forwards": 1,
+                "buffer_bytes": 30132,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 2
+              },
+              "members": [
+                "learned"
+              ]
+            },
+            {
+              "episode": "dev209-5",
+              "receipt_sha256": "1be811a8c1f71fd7f5bbaf9296fd43f35498793a8ed5a097bc29f2cd42b62da1",
+              "updates": [],
+              "released": null,
+              "expected": null,
+              "family": "opaque",
+              "actual": {
+                "subsets": 1,
+                "owner_steps": 0,
+                "native_forwards": 0,
+                "buffer_bytes": 0,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 1
+              },
+              "members": []
+            }
+          ],
+          "steps": [
+            {
+              "after": 0.997122049331665,
+              "base_origin": "independent-audit",
+              "base_sha256": "7a192fe43186a22887ecfeffe1d92f33f24b622b43c92b28753f9a0f6705acd1",
+              "base_weights_sha256": "ed0c130c47224b71a37cff9deb01d2b7fbe885da07664db79f2b10e5737c479a",
+              "before": 0.9966141581535339,
+              "contract": "serial-persistent-head-step-v1",
+              "episode": "dev209-0",
+              "impulse_sha256": "918adbf0afcec881f8c8f19a8126f1c6531a3f087e7134e228292c8cc871bc1c",
+              "learning_sha256": "0a36e1d979d8be05fa4c3b7e5fc78f6bd3e031d3fbeb7bf2060075e483193e06",
+              "lr": 0.15,
+              "owner": "learned",
+              "peer": "",
+              "previous_checkpoint_sha256": "b66ebcb646a2860e06dfbb349d9a34c1e4e2ea72cbc916896d11fcc57c920536",
+              "previous_sha256": "7a192fe43186a22887ecfeffe1d92f33f24b622b43c92b28753f9a0f6705acd1",
+              "revision": 115,
+              "reward": 1,
+              "session": "paired-redundant",
+              "transition_sha256": "bc206a02109b25e605a23c45f2e5ebb2625bf4ca6e03021eb2c805f4b732c7fa",
+              "weights": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.997122049331665,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "after": 0.9975537657737732,
+              "base_origin": "independent-audit",
+              "base_sha256": "7a192fe43186a22887ecfeffe1d92f33f24b622b43c92b28753f9a0f6705acd1",
+              "base_weights_sha256": "ed0c130c47224b71a37cff9deb01d2b7fbe885da07664db79f2b10e5737c479a",
+              "before": 0.997122049331665,
+              "contract": "serial-persistent-head-step-v1",
+              "episode": "dev209-1",
+              "impulse_sha256": "918adbf0afcec881f8c8f19a8126f1c6531a3f087e7134e228292c8cc871bc1c",
+              "learning_sha256": "0a36e1d979d8be05fa4c3b7e5fc78f6bd3e031d3fbeb7bf2060075e483193e06",
+              "lr": 0.15,
+              "owner": "learned",
+              "peer": "",
+              "previous_checkpoint_sha256": "e3ea4861fda28df304241a9752d1be83e5e706c8fbd45b978e9c0c6ed6677005",
+              "previous_sha256": "e146511c1c9a0a81db0954265502e695be44c02c82a29c5a732fe18d65472257",
+              "revision": 116,
+              "reward": 1,
+              "session": "paired-redundant",
+              "transition_sha256": "bc206a02109b25e605a23c45f2e5ebb2625bf4ca6e03021eb2c805f4b732c7fa",
+              "weights": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.9975537657737732,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "gates": {
+            "explicit_grant": true,
+            "cold": true,
+            "unprepared_refused": true,
+            "wrong_mode_refused": true,
+            "wrong_payload_refused": true,
+            "rollback": true,
+            "stale_refused": true,
+            "wrong_intent_refused": true,
+            "one_commit_recovery": true,
+            "restart_heads_exact": true,
+            "actual_weight_change": true,
+            "old_heads_exact": true,
+            "distinct_lineage": true,
+            "held_heads_frozen": true,
+            "prior_replay": true,
+            "new_replay": true,
+            "multi_recovery_refused": true,
+            "exhausted": true,
+            "actual_six": true,
+            "diagnostic_correct": true,
+            "cold_final": true,
+            "atomic_checkpoints": true,
+            "prior_1004_immutable": true
+          },
+          "learning_pass": true,
+          "committed_native_episodes": 6,
+          "aborted_native_attempts": 1,
+          "learning_episodes": 2,
+          "head_updates": 2,
+          "fresh_scientific_holdout_pass": false,
+          "material_training_authorized": false
+        }
+      },
+      {
+        "job_id": 146171756020,
+        "report": {
+          "contract": "persistent-online-learning-probe-arm-v1",
+          "status": "COMPLETED",
+          "source": "swapped-redundant-archive-a",
+          "arm": "mutation-trained",
+          "learning": {
+            "contract": "serial-persistent-online-head-learning-v1",
+            "session": "swapped-redundant",
+            "transition_sha256": "2fb0a75d7980150db0665ef5f463521675e8b8ac3e11256259ca7edf6ec336c7",
+            "population_sha256": "47e57e1948c89ca0322fbf16d22eca7dab3d3ca406b43d542031861716acf55b",
+            "prior_continuation_sha256": "44941a8ad5f6b6034e0fe92cf8b95236ce361d369c8fad40155c46a715b83b25",
+            "prior_checkpoint_sha256": "2c97c7318844e2b70555af39ffcafb80ad969859dbc381fa8958ca75da76dc4f",
+            "prior_boundary": {
+              "population_sha256": "47e57e1948c89ca0322fbf16d22eca7dab3d3ca406b43d542031861716acf55b",
+              "event_sha256": "2fb0a75d7980150db0665ef5f463521675e8b8ac3e11256259ca7edf6ec336c7",
+              "original_guard": {
+                "bytes": 18684910,
+                "rows": 8013,
+                "sha256": "cc97df96992124a46fda436e6ee01731ea80b7c6eda8a9a2a5873a9de9a96c8e"
+              },
+              "head_bases_sha256": "ceb92cc05ad2d48d552a5dc8d78df4526b6421a03bf51a80d94790c365833e61",
+              "historical_episodes": 890,
+              "new_episodes": 114,
+              "episode_suffix_sha256": "b377d5d3e438843f00383c8e53073f90d4b707e688815d6201260f1367476065",
+              "workspace_suffix_sha256": "11f034ff2927d4af1352dd239a70484919c58e9a14913d1384bba9d139c0781b",
+              "new_workspaces": 470
+            },
+            "baseline_guard": {
+              "sha256": "a9eb1850cfdd0307ab71061acb52d4044f4fa95e5595ea6eb47c582894750137",
+              "rows": 8607,
+              "bytes": 20268865
+            },
+            "base_heads_sha256": "ceb92cc05ad2d48d552a5dc8d78df4526b6421a03bf51a80d94790c365833e61",
+            "authority_sha256": "b1bde6a770a6059c6eb1790e1e950ed426d2f9b48db1c088878ab2f7cf0fc312",
+            "verifier_sha256": "e5ffd22af17722b7f8e2d6f1464b7f8044a74b0a2c0d49042e705365cbd047d0",
+            "oracle_id": "persistent209",
+            "schedule": [
+              {
+                "episode": "dev209-0",
+                "payload_sha256": "2b2ea9f5926783769a1e0a5569718d6864b650028c1c7e5c3127b4defd7e7a06",
+                "learn": true,
+                "seed": 209100
+              },
+              {
+                "episode": "dev209-1",
+                "payload_sha256": "2a48919b23485d55b8f7401f8f6cbee9154cd74c120a2e9f1e41bab08b9a457e",
+                "learn": true,
+                "seed": 209101
+              },
+              {
+                "episode": "dev209-2",
+                "payload_sha256": "37d40101245ffce3035c81d0942611fb70710d5abe6c42d313a3e512991e773e",
+                "learn": false,
+                "seed": 209102
+              },
+              {
+                "episode": "dev209-3",
+                "payload_sha256": "e5e191c4af8a004d64a0e7e6141f866de103d18f23f4d778cabbe2447ef464b1",
+                "learn": false,
+                "seed": 209103
+              },
+              {
+                "episode": "dev209-4",
+                "payload_sha256": "8bfed30578a20d2cf568d725f26f1ada3cf2887ddab85a8ef2b649300e46e79e",
+                "learn": false,
+                "seed": 209104
+              },
+              {
+                "episode": "dev209-5",
+                "payload_sha256": "8ca56e578f1d84a3c520b36dd242a117be16c18dd41076a54582e191dff88b3b",
+                "learn": false,
+                "seed": 209105
+              }
+            ],
+            "max_learning_episodes": 2,
+            "max_new_episodes": 6,
+            "max_head_updates": 10,
+            "mutable_owners": [
+              "learned"
+            ],
+            "weight_budget_bytes": 792212,
+            "episode_budget": {
+              "activation_bytes": 4096,
+              "buffer_bytes": 16777216,
+              "contract": "serial-causal-logical-budget-v1",
+              "events": 256,
+              "native_forwards": 112,
+              "oracle_calls": 32,
+              "owner_steps": 80,
+              "subsets": 32
+            },
+            "authorize_learning": true,
+            "authorize_material_changes": false
+          },
+          "learning_sha256": "4bc2046a81fcbd22bfbdbe76e10b02d3a0a91227a91cd763ce41c6c14cc9e62a",
+          "genesis_checkpoint": "e84ebcff959eaad32571b09a386f370c59b52f0c4978def0e3c9c69175e586fc",
+          "final_checkpoint": "3475d206117ec54313df474242fb791a977c5bbe33d5a078b4b84c388309e9cf",
+          "boundary": {
+            "prior_boundary": {
+              "episode_suffix_sha256": "b377d5d3e438843f00383c8e53073f90d4b707e688815d6201260f1367476065",
+              "event_sha256": "2fb0a75d7980150db0665ef5f463521675e8b8ac3e11256259ca7edf6ec336c7",
+              "head_bases_sha256": "ceb92cc05ad2d48d552a5dc8d78df4526b6421a03bf51a80d94790c365833e61",
+              "historical_episodes": 890,
+              "new_episodes": 114,
+              "new_workspaces": 470,
+              "original_guard": {
+                "bytes": 18684910,
+                "rows": 8013,
+                "sha256": "cc97df96992124a46fda436e6ee01731ea80b7c6eda8a9a2a5873a9de9a96c8e"
+              },
+              "population_sha256": "47e57e1948c89ca0322fbf16d22eca7dab3d3ca406b43d542031861716acf55b",
+              "workspace_suffix_sha256": "11f034ff2927d4af1352dd239a70484919c58e9a14913d1384bba9d139c0781b"
+            },
+            "base_heads_sha256": "ceb92cc05ad2d48d552a5dc8d78df4526b6421a03bf51a80d94790c365833e61",
+            "current_heads_sha256": "8ca39a6c3ef4c9e1c4b062947517b3c8a40aaf0486e7e430210866a5cd553071",
+            "new_episodes": 6,
+            "learning_episodes": 2,
+            "head_updates": 2,
+            "episode_suffix_sha256": "fdbb5abfc7ff93de84d59776e398ef344f1c6ee86fcad2139dd667b3e406af2b",
+            "workspace_suffix_sha256": "c67730fb37b62ed99aaf75f5bcc6fd5469bf434047ae19de282998c0bcc89282",
+            "head_suffix_sha256": "d3eaa69f76a5cbeba77e801891d7e59956b227c230afadd99edbd4ccbf968961"
+          },
+          "records": [
+            {
+              "episode": "dev209-0",
+              "receipt_sha256": "3aa1cdddc64a36c52ede86251c36c4ba4993aaa83789d748e628761b0fdcc3a1",
+              "updates": [
+                {
+                  "owner": "learned",
+                  "peer": "",
+                  "revision": 112,
+                  "sha256": "f43a76b692c85740e397109c5f3ff5ec9796399f2e14f5f63c5d42c5d88f7adc",
+                  "reward": 1,
+                  "before": 0.9966141581535339,
+                  "after": 0.997122049331665
+                }
+              ],
+              "released": [
+                1
+              ],
+              "expected": 1,
+              "family": "23",
+              "actual": {
+                "subsets": 2,
+                "owner_steps": 1,
+                "native_forwards": 1,
+                "buffer_bytes": 30132,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 2
+              }
+            },
+            {
+              "episode": "dev209-1",
+              "receipt_sha256": "49092dcee24c3d92cdcb1daadf4ae87b9ebf41c974bb6f071e0ec1c25591184f",
+              "updates": [
+                {
+                  "owner": "learned",
+                  "peer": "",
+                  "revision": 113,
+                  "sha256": "f78894e12a3f5144983ee98006877abb716c43c51d5c4496f99a34fec05ef2f8",
+                  "reward": 1,
+                  "before": 0.997122049331665,
+                  "after": 0.9975537657737732
+                }
+              ],
+              "released": [
+                1
+              ],
+              "expected": 1,
+              "family": "23",
+              "actual": {
+                "subsets": 2,
+                "owner_steps": 1,
+                "native_forwards": 1,
+                "buffer_bytes": 30132,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 2
+              },
+              "members": [
+                "learned"
+              ]
+            },
+            {
+              "episode": "dev209-2",
+              "receipt_sha256": "de121f1135c699354cab70e3485ca6a77d18c77ae90d5e4f4473cb5e9da66748",
+              "updates": [],
+              "released": [
+                -1
+              ],
+              "expected": -1,
+              "family": "21",
+              "actual": {
+                "subsets": 4,
+                "owner_steps": 4,
+                "native_forwards": 4,
+                "buffer_bytes": 62376,
+                "activation_bytes": 64,
+                "events": 6,
+                "oracle_calls": 4
+              },
+              "members": [
+                "g",
+                "z"
+              ]
+            },
+            {
+              "episode": "dev209-3",
+              "receipt_sha256": "f6b4f4a8f7ab3a6504f42fe5e3965b8cad21d8f1a3b7383d8072e39b2657da02",
+              "updates": [],
+              "released": [
+                1
+              ],
+              "expected": 1,
+              "family": "22",
+              "actual": {
+                "subsets": 8,
+                "owner_steps": 12,
+                "native_forwards": 10,
+                "buffer_bytes": 129928,
+                "activation_bytes": 144,
+                "events": 18,
+                "oracle_calls": 8
+              },
+              "members": [
+                "a",
+                "b",
+                "g"
+              ]
+            },
+            {
+              "episode": "dev209-4",
+              "receipt_sha256": "62206c674a03d4c8388b1e0f04b8f41b13c83eb87bce2fdd93eae65f2add87cd",
+              "updates": [],
+              "released": [
+                -1
+              ],
+              "expected": -1,
+              "family": "23",
+              "actual": {
+                "subsets": 2,
+                "owner_steps": 1,
+                "native_forwards": 1,
+                "buffer_bytes": 30132,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 2
+              },
+              "members": [
+                "learned"
+              ]
+            },
+            {
+              "episode": "dev209-5",
+              "receipt_sha256": "00472efe495a40c791057b49abfeea414001d9bb2f6a2b6953d0b5aaff89f834",
+              "updates": [],
+              "released": null,
+              "expected": null,
+              "family": "opaque",
+              "actual": {
+                "subsets": 1,
+                "owner_steps": 0,
+                "native_forwards": 0,
+                "buffer_bytes": 0,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 1
+              },
+              "members": []
+            }
+          ],
+          "steps": [
+            {
+              "after": 0.997122049331665,
+              "base_origin": "independent-audit",
+              "base_sha256": "3bbbb1530abcd4d95a42d95665860d8a8d59d6927fe8c3fd34510de43bff1340",
+              "base_weights_sha256": "ed0c130c47224b71a37cff9deb01d2b7fbe885da07664db79f2b10e5737c479a",
+              "before": 0.9966141581535339,
+              "contract": "serial-persistent-head-step-v1",
+              "episode": "dev209-0",
+              "impulse_sha256": "918adbf0afcec881f8c8f19a8126f1c6531a3f087e7134e228292c8cc871bc1c",
+              "learning_sha256": "4bc2046a81fcbd22bfbdbe76e10b02d3a0a91227a91cd763ce41c6c14cc9e62a",
+              "lr": 0.15,
+              "owner": "learned",
+              "peer": "",
+              "previous_checkpoint_sha256": "e84ebcff959eaad32571b09a386f370c59b52f0c4978def0e3c9c69175e586fc",
+              "previous_sha256": "3bbbb1530abcd4d95a42d95665860d8a8d59d6927fe8c3fd34510de43bff1340",
+              "revision": 112,
+              "reward": 1,
+              "session": "swapped-redundant",
+              "transition_sha256": "2fb0a75d7980150db0665ef5f463521675e8b8ac3e11256259ca7edf6ec336c7",
+              "weights": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.997122049331665,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "after": 0.9975537657737732,
+              "base_origin": "independent-audit",
+              "base_sha256": "3bbbb1530abcd4d95a42d95665860d8a8d59d6927fe8c3fd34510de43bff1340",
+              "base_weights_sha256": "ed0c130c47224b71a37cff9deb01d2b7fbe885da07664db79f2b10e5737c479a",
+              "before": 0.997122049331665,
+              "contract": "serial-persistent-head-step-v1",
+              "episode": "dev209-1",
+              "impulse_sha256": "918adbf0afcec881f8c8f19a8126f1c6531a3f087e7134e228292c8cc871bc1c",
+              "learning_sha256": "4bc2046a81fcbd22bfbdbe76e10b02d3a0a91227a91cd763ce41c6c14cc9e62a",
+              "lr": 0.15,
+              "owner": "learned",
+              "peer": "",
+              "previous_checkpoint_sha256": "6ba4e2d990a64082471a77eaffec261dba369df4b4119f4289b5c661ad4318e7",
+              "previous_sha256": "f43a76b692c85740e397109c5f3ff5ec9796399f2e14f5f63c5d42c5d88f7adc",
+              "revision": 113,
+              "reward": 1,
+              "session": "swapped-redundant",
+              "transition_sha256": "2fb0a75d7980150db0665ef5f463521675e8b8ac3e11256259ca7edf6ec336c7",
+              "weights": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.9975537657737732,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "gates": {
+            "explicit_grant": true,
+            "cold": true,
+            "unprepared_refused": true,
+            "wrong_mode_refused": true,
+            "wrong_payload_refused": true,
+            "rollback": true,
+            "stale_refused": true,
+            "wrong_intent_refused": true,
+            "one_commit_recovery": true,
+            "restart_heads_exact": true,
+            "actual_weight_change": true,
+            "old_heads_exact": true,
+            "distinct_lineage": true,
+            "held_heads_frozen": true,
+            "prior_replay": true,
+            "new_replay": true,
+            "multi_recovery_refused": true,
+            "exhausted": true,
+            "actual_six": true,
+            "diagnostic_correct": true,
+            "cold_final": true,
+            "atomic_checkpoints": true,
+            "prior_1004_immutable": true
+          },
+          "learning_pass": true,
+          "committed_native_episodes": 6,
+          "aborted_native_attempts": 1,
+          "learning_episodes": 2,
+          "head_updates": 2,
+          "fresh_scientific_holdout_pass": false,
+          "material_training_authorized": false
+        }
+      },
+      {
+        "job_id": 146171756349,
+        "report": {
+          "contract": "persistent-online-learning-probe-arm-v1",
+          "status": "COMPLETED",
+          "source": "swapped-redundant-archive-a",
+          "arm": "clone-trained",
+          "learning": {
+            "contract": "serial-persistent-online-head-learning-v1",
+            "session": "swapped-redundant",
+            "transition_sha256": "63cb960de2664b2f29c2f3d718c901722e2f93d4f6ec6c2cf63d96dc62861865",
+            "population_sha256": "b6b0c56ffc1ed3358c769894cc52d1ef3dc311aab6434af956c91db100624c05",
+            "prior_continuation_sha256": "1d775d5520eb266c08f68db2de5c3669b07638e3af58acd4e5fc1068543ec939",
+            "prior_checkpoint_sha256": "735e7d0b7c812ab7a06fea14e29671a8196b5bd6f25e88e1f125a92637341c94",
+            "prior_boundary": {
+              "population_sha256": "b6b0c56ffc1ed3358c769894cc52d1ef3dc311aab6434af956c91db100624c05",
+              "event_sha256": "63cb960de2664b2f29c2f3d718c901722e2f93d4f6ec6c2cf63d96dc62861865",
+              "original_guard": {
+                "bytes": 18684910,
+                "rows": 8013,
+                "sha256": "cc97df96992124a46fda436e6ee01731ea80b7c6eda8a9a2a5873a9de9a96c8e"
+              },
+              "head_bases_sha256": "ceb92cc05ad2d48d552a5dc8d78df4526b6421a03bf51a80d94790c365833e61",
+              "historical_episodes": 890,
+              "new_episodes": 114,
+              "episode_suffix_sha256": "8f7465e56e562c2786bee99376bc54f7be2b4928ff2bbdbe9c230037d561247a",
+              "workspace_suffix_sha256": "e22f52af53b54fe5be677406a4aa6da73c5be70e1b95db9af755a2ca42f12969",
+              "new_workspaces": 470
+            },
+            "baseline_guard": {
+              "sha256": "63557cba0f26ca8cd792ec0c6a4859b72b7d75436a0b84b733bedbe6c4ba5a43",
+              "rows": 8607,
+              "bytes": 20268862
+            },
+            "base_heads_sha256": "ceb92cc05ad2d48d552a5dc8d78df4526b6421a03bf51a80d94790c365833e61",
+            "authority_sha256": "af35a0a4e492a9c419c893b09e37d9a9b9f493f26f89fe7654ad8971394ac30b",
+            "verifier_sha256": "e5ffd22af17722b7f8e2d6f1464b7f8044a74b0a2c0d49042e705365cbd047d0",
+            "oracle_id": "persistent209",
+            "schedule": [
+              {
+                "episode": "dev209-0",
+                "payload_sha256": "2b2ea9f5926783769a1e0a5569718d6864b650028c1c7e5c3127b4defd7e7a06",
+                "learn": true,
+                "seed": 209100
+              },
+              {
+                "episode": "dev209-1",
+                "payload_sha256": "2a48919b23485d55b8f7401f8f6cbee9154cd74c120a2e9f1e41bab08b9a457e",
+                "learn": true,
+                "seed": 209101
+              },
+              {
+                "episode": "dev209-2",
+                "payload_sha256": "37d40101245ffce3035c81d0942611fb70710d5abe6c42d313a3e512991e773e",
+                "learn": false,
+                "seed": 209102
+              },
+              {
+                "episode": "dev209-3",
+                "payload_sha256": "e5e191c4af8a004d64a0e7e6141f866de103d18f23f4d778cabbe2447ef464b1",
+                "learn": false,
+                "seed": 209103
+              },
+              {
+                "episode": "dev209-4",
+                "payload_sha256": "8bfed30578a20d2cf568d725f26f1ada3cf2887ddab85a8ef2b649300e46e79e",
+                "learn": false,
+                "seed": 209104
+              },
+              {
+                "episode": "dev209-5",
+                "payload_sha256": "8ca56e578f1d84a3c520b36dd242a117be16c18dd41076a54582e191dff88b3b",
+                "learn": false,
+                "seed": 209105
+              }
+            ],
+            "max_learning_episodes": 2,
+            "max_new_episodes": 6,
+            "max_head_updates": 10,
+            "mutable_owners": [
+              "learned"
+            ],
+            "weight_budget_bytes": 792212,
+            "episode_budget": {
+              "activation_bytes": 4096,
+              "buffer_bytes": 16777216,
+              "contract": "serial-causal-logical-budget-v1",
+              "events": 256,
+              "native_forwards": 112,
+              "oracle_calls": 32,
+              "owner_steps": 80,
+              "subsets": 32
+            },
+            "authorize_learning": true,
+            "authorize_material_changes": false
+          },
+          "learning_sha256": "da25ad6a851e3905a958cd62964ea95cc5b21260ac1e2bf99b51613675e37cc7",
+          "genesis_checkpoint": "d80172b56915f1ab9ba6fefcc2d2ef406eaafee2dea397bf62c0bba5668cb759",
+          "final_checkpoint": "1fd5f732f8e9497c3fce0169612545d475854b959b898354d3eb0f548b7eb662",
+          "boundary": {
+            "prior_boundary": {
+              "episode_suffix_sha256": "8f7465e56e562c2786bee99376bc54f7be2b4928ff2bbdbe9c230037d561247a",
+              "event_sha256": "63cb960de2664b2f29c2f3d718c901722e2f93d4f6ec6c2cf63d96dc62861865",
+              "head_bases_sha256": "ceb92cc05ad2d48d552a5dc8d78df4526b6421a03bf51a80d94790c365833e61",
+              "historical_episodes": 890,
+              "new_episodes": 114,
+              "new_workspaces": 470,
+              "original_guard": {
+                "bytes": 18684910,
+                "rows": 8013,
+                "sha256": "cc97df96992124a46fda436e6ee01731ea80b7c6eda8a9a2a5873a9de9a96c8e"
+              },
+              "population_sha256": "b6b0c56ffc1ed3358c769894cc52d1ef3dc311aab6434af956c91db100624c05",
+              "workspace_suffix_sha256": "e22f52af53b54fe5be677406a4aa6da73c5be70e1b95db9af755a2ca42f12969"
+            },
+            "base_heads_sha256": "ceb92cc05ad2d48d552a5dc8d78df4526b6421a03bf51a80d94790c365833e61",
+            "current_heads_sha256": "86f010491112fde99687b0c371cdd527e363957d6340beecdc1b08fe3cc05943",
+            "new_episodes": 6,
+            "learning_episodes": 2,
+            "head_updates": 2,
+            "episode_suffix_sha256": "f0cecd9be46c259c4af4ab39981ff8dd8ff795ac184bbc06142b4ddad4886712",
+            "workspace_suffix_sha256": "1595d3cb70bc26a187be6805b1237f8a5e982f52a179893d63d453a708dd6c71",
+            "head_suffix_sha256": "52facce5fba1ce2606b745e6acf6c53b73b6c810218f5d348cdbda82ff1cf75b"
+          },
+          "records": [
+            {
+              "episode": "dev209-0",
+              "receipt_sha256": "7aab31253a3d323a16edfc96260f068a44134cf35c41edf5cbdd491e256d34ec",
+              "updates": [
+                {
+                  "owner": "learned",
+                  "peer": "",
+                  "revision": 112,
+                  "sha256": "21b5ebad903847332b418ee5eb52ab6b706eb3623cc6b3c27b9bc30da2fa357b",
+                  "reward": 1,
+                  "before": 0.9966141581535339,
+                  "after": 0.997122049331665
+                }
+              ],
+              "released": [
+                1
+              ],
+              "expected": 1,
+              "family": "23",
+              "actual": {
+                "subsets": 2,
+                "owner_steps": 1,
+                "native_forwards": 1,
+                "buffer_bytes": 30132,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 2
+              }
+            },
+            {
+              "episode": "dev209-1",
+              "receipt_sha256": "da7bd32c632ff389a52f72ec520bd3ea05149bf099f8ef3915aec532d7df7794",
+              "updates": [
+                {
+                  "owner": "learned",
+                  "peer": "",
+                  "revision": 113,
+                  "sha256": "69233b9134982f324ed226214f000d224dbc8c972b9e7017ede119beb5f32710",
+                  "reward": 1,
+                  "before": 0.997122049331665,
+                  "after": 0.9975537657737732
+                }
+              ],
+              "released": [
+                1
+              ],
+              "expected": 1,
+              "family": "23",
+              "actual": {
+                "subsets": 2,
+                "owner_steps": 1,
+                "native_forwards": 1,
+                "buffer_bytes": 30132,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 2
+              },
+              "members": [
+                "learned"
+              ]
+            },
+            {
+              "episode": "dev209-2",
+              "receipt_sha256": "9df40e1ff06d6e20204688069052f27ab7d78d63d81814ecd3975971bcc2d664",
+              "updates": [],
+              "released": [
+                -1
+              ],
+              "expected": -1,
+              "family": "21",
+              "actual": {
+                "subsets": 4,
+                "owner_steps": 4,
+                "native_forwards": 4,
+                "buffer_bytes": 62376,
+                "activation_bytes": 64,
+                "events": 6,
+                "oracle_calls": 4
+              },
+              "members": [
+                "g",
+                "z"
+              ]
+            },
+            {
+              "episode": "dev209-3",
+              "receipt_sha256": "13e83c23b0f6755a3397685363e466005fc5b8157e3dd0b57f01cab823b168cf",
+              "updates": [],
+              "released": [
+                1
+              ],
+              "expected": 1,
+              "family": "22",
+              "actual": {
+                "subsets": 8,
+                "owner_steps": 12,
+                "native_forwards": 10,
+                "buffer_bytes": 129928,
+                "activation_bytes": 144,
+                "events": 18,
+                "oracle_calls": 8
+              },
+              "members": [
+                "a",
+                "b",
+                "g"
+              ]
+            },
+            {
+              "episode": "dev209-4",
+              "receipt_sha256": "6129c78b4cd8651e5d78de2dd148adb4647b3c08b5260afa96fd8b12b8191b68",
+              "updates": [],
+              "released": [
+                -1
+              ],
+              "expected": -1,
+              "family": "23",
+              "actual": {
+                "subsets": 2,
+                "owner_steps": 1,
+                "native_forwards": 1,
+                "buffer_bytes": 30132,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 2
+              },
+              "members": [
+                "learned"
+              ]
+            },
+            {
+              "episode": "dev209-5",
+              "receipt_sha256": "6e9114c950d5ec90f213ae3304778a3914ee1e392ea2b4f76eee3e94dbb6d4b8",
+              "updates": [],
+              "released": null,
+              "expected": null,
+              "family": "opaque",
+              "actual": {
+                "subsets": 1,
+                "owner_steps": 0,
+                "native_forwards": 0,
+                "buffer_bytes": 0,
+                "activation_bytes": 0,
+                "events": 0,
+                "oracle_calls": 1
+              },
+              "members": []
+            }
+          ],
+          "steps": [
+            {
+              "after": 0.997122049331665,
+              "base_origin": "independent-audit",
+              "base_sha256": "3bbbb1530abcd4d95a42d95665860d8a8d59d6927fe8c3fd34510de43bff1340",
+              "base_weights_sha256": "ed0c130c47224b71a37cff9deb01d2b7fbe885da07664db79f2b10e5737c479a",
+              "before": 0.9966141581535339,
+              "contract": "serial-persistent-head-step-v1",
+              "episode": "dev209-0",
+              "impulse_sha256": "918adbf0afcec881f8c8f19a8126f1c6531a3f087e7134e228292c8cc871bc1c",
+              "learning_sha256": "da25ad6a851e3905a958cd62964ea95cc5b21260ac1e2bf99b51613675e37cc7",
+              "lr": 0.15,
+              "owner": "learned",
+              "peer": "",
+              "previous_checkpoint_sha256": "d80172b56915f1ab9ba6fefcc2d2ef406eaafee2dea397bf62c0bba5668cb759",
+              "previous_sha256": "3bbbb1530abcd4d95a42d95665860d8a8d59d6927fe8c3fd34510de43bff1340",
+              "revision": 112,
+              "reward": 1,
+              "session": "swapped-redundant",
+              "transition_sha256": "63cb960de2664b2f29c2f3d718c901722e2f93d4f6ec6c2cf63d96dc62861865",
+              "weights": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.997122049331665,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "after": 0.9975537657737732,
+              "base_origin": "independent-audit",
+              "base_sha256": "3bbbb1530abcd4d95a42d95665860d8a8d59d6927fe8c3fd34510de43bff1340",
+              "base_weights_sha256": "ed0c130c47224b71a37cff9deb01d2b7fbe885da07664db79f2b10e5737c479a",
+              "before": 0.997122049331665,
+              "contract": "serial-persistent-head-step-v1",
+              "episode": "dev209-1",
+              "impulse_sha256": "918adbf0afcec881f8c8f19a8126f1c6531a3f087e7134e228292c8cc871bc1c",
+              "learning_sha256": "da25ad6a851e3905a958cd62964ea95cc5b21260ac1e2bf99b51613675e37cc7",
+              "lr": 0.15,
+              "owner": "learned",
+              "peer": "",
+              "previous_checkpoint_sha256": "72ac73f8dfe575809ecaddbcb54ff51692fdb64c4900be89e60eaf3a89e2c64b",
+              "previous_sha256": "21b5ebad903847332b418ee5eb52ab6b706eb3623cc6b3c27b9bc30da2fa357b",
+              "revision": 113,
+              "reward": 1,
+              "session": "swapped-redundant",
+              "transition_sha256": "63cb960de2664b2f29c2f3d718c901722e2f93d4f6ec6c2cf63d96dc62861865",
+              "weights": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0.9975537657737732,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "gates": {
+            "explicit_grant": true,
+            "cold": true,
+            "unprepared_refused": true,
+            "wrong_mode_refused": true,
+            "wrong_payload_refused": true,
+            "rollback": true,
+            "stale_refused": true,
+            "wrong_intent_refused": true,
+            "one_commit_recovery": true,
+            "restart_heads_exact": true,
+            "actual_weight_change": true,
+            "old_heads_exact": true,
+            "distinct_lineage": true,
+            "held_heads_frozen": true,
+            "prior_replay": true,
+            "new_replay": true,
+            "multi_recovery_refused": true,
+            "exhausted": true,
+            "actual_six": true,
+            "diagnostic_correct": true,
+            "cold_final": true,
+            "atomic_checkpoints": true,
+            "prior_1004_immutable": true
+          },
+          "learning_pass": true,
+          "committed_native_episodes": 6,
+          "aborted_native_attempts": 1,
+          "learning_episodes": 2,
+          "head_updates": 2,
+          "fresh_scientific_holdout_pass": false,
+          "material_training_authorized": false
+        }
+      }
+    ]
+  },
+  "extraction": "actual decoded job logs"
+}

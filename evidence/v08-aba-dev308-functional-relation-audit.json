@@ -1,0 +1,112 @@
+{
+  "contract": "aba-dev308-functional-relation-actual-audit-v1",
+  "date": "2026-12-08",
+  "head": "d39d811305b426214bb728bd6d6fa4123ac7f06d",
+  "run": 48131124295,
+  "job": 147707248135,
+  "artifact": 16203250758,
+  "zip_sha256": "9f73a345f4cd621f2acb6f46ca7cdc33da2e13223734dca9105df3feabb6dea1",
+  "report_sha256": "b35083aa133e66d7c57785e454fc588cbc27599db2753046b5af95653e0291b2",
+  "cold_sha256": "5fdd94672e6858e3705f3f2a459254728cc56a364cd5af51df6ca12c40050f72",
+  "preheld_sha256": "716d2abd2bc237ef493bb336652bc968f6b7a1b585ecde96fc58155a47c697f2",
+  "validation_sha256": "5ee447f987f633d4fc83492307bfe013681110c1093c51380cac274a66e29eb1",
+  "cohort": "3f3b1b496c83e1bc9ad9ad4f6d78eed3c98edadb83f8a25069e6aef9badd5eee",
+  "source_state_before": "e49a5de2cd13b4ae8bf6b5f4ba81851c4ebdddf12c9d28a0f426f8bbdf3668b7",
+  "source_unchanged": true,
+  "optimizer_steps": 288,
+  "teacher_calls": 32,
+  "held_skill": 16,
+  "held_neutral": 4,
+  "held_arm_rows": 140,
+  "generated_tokens": 609,
+  "validation_equal": true,
+  "preheld_equal": true,
+  "cold_exact": true,
+  "all_three_material_file_and_state_hashes_verified": true,
+  "validation_correct": {
+    "base": 6,
+    "teacher": 7,
+    "format-demo": 5
+  },
+  "teacher_validation_gate": true,
+  "teacher_held_gate": true,
+  "forced_gain_gate": true,
+  "option_preference_gate": false,
+  "distillation_gate": false,
+  "source_specific_gate": false,
+  "bounded_forced_competence_gate": false,
+  "summary": {
+    "base": [
+      4,
+      8,
+      7,
+      2,
+      4
+    ],
+    "teacher": [
+      15,
+      12,
+      15,
+      7,
+      2
+    ],
+    "format-demo": [
+      13,
+      11,
+      13,
+      5,
+      3
+    ],
+    "ce": [
+      13,
+      12,
+      13,
+      6,
+      1
+    ],
+    "distill": [
+      12,
+      10,
+      12,
+      5,
+      2
+    ],
+    "self-distill": [
+      12,
+      10,
+      12,
+      5,
+      2
+    ],
+    "shuffle": [
+      13,
+      10,
+      13,
+      6,
+      2
+    ]
+  },
+  "summary_order": [
+    "bounded_correct",
+    "option_mean_correct",
+    "option_sum_correct",
+    "both_orders",
+    "neutral_exact"
+  ],
+  "ce": {
+    "file": "d7ee88394e82df77ffbc71d723651473ac66cd180589c3ba1624baf50207b175",
+    "state": "3bd489582b9b43a064eb53c3a127488b0c7b30b6c8c847676da056d19481412e"
+  },
+  "distill": {
+    "file": "3a51cc03a3e12207face6c2b619991929a1332f57f218806230c8098198985f9",
+    "state": "615870f3da6521eeb26197f9d628329218417b72adb50f91ec35ecb3d68e3edc"
+  },
+  "self-distill": {
+    "file": "743449292d882f6ec2bea57acd9613af24f72354fe6298e0ec4e2c853ec5be5e",
+    "state": "70cdd9794f3c2fe9cd169c0ce28f51008fd00caab8ce334950808fd8ff4d3416"
+  },
+  "shuffle_applies_to": "distill",
+  "admission": false,
+  "scope": "Local ZIP and SHA verification, all three safetensors tensor state hashes independently reconstructed from headers/data, validation/preheld and cold row equality, per-arm bounded correctness/mean preference/neutral exact counts verified. No independent full model rerun locally. Strict baseline grammar rejects some semantically correct English explanations. CE has no matched direct self or own shuffle control in dev308. Distill and self-distill outputs equal in bounded scores, not identical weights. No retrospective rescoring.",
+  "raw_expiry": "2027-03-08"
+}
