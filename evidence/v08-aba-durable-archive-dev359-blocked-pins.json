@@ -1,0 +1,30 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-10",
+  "target": "f90f2b2dca77547427ec71bd8cb42cde35d16539",
+  "draft": true,
+  "scope": "Exact dev359 blocked source training, no Theta execution.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev359-blocked",
+      "artifacts": [
+        {
+          "dev": 359,
+          "run": 48660005340,
+          "id": 16462392850,
+          "bytes": 275149,
+          "sha256": "a8da324df235f049dd7e96fe7956d6049fb43495a5159e78eb08eafeb6a37d30",
+          "name": "dev359-artifact-16462392850.zip",
+          "member_sha256": {
+            "35911-initial.safetensors": "4391ddd00bd48ca2c55bf09dfbb091de89ae92c4399f215a22c387de43837b9a",
+            "35911-original.safetensors": "0ffd6ee4175fa76d0f536f408bffbdde7fbb5dcff8514441ff9b70116193613c",
+            "35912-initial.safetensors": "f495c858080d1cd0fe3afa45a843d6452d9dfc57fbb4adb1ec64f9c91e13953a",
+            "35912-original.safetensors": "347075df89b73819b72e3b36c9f545451878d72c8ed6baf7ee08d7387128af18",
+            "prevalidation.json": "b61b2c7c8a6cd2c2c919786b20be982942b59bb2c50fac838ed50bce73576124",
+            "report.json": "9afaf7f10186ea4da639243abdfbc37d7cb7a6c10b1c13a2f0fc15db5e64e0f9"
+          }
+        }
+      ]
+    }
+  }
+}
