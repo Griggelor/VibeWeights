@@ -106,6 +106,7 @@ class _MemoryExpert:
     def __init__(self, owner, scope, topic, goal, query, *, recall=False):
         self.id, self.scope, self.topic, self.goal, self.query = owner, scope, topic, goal, query
         self.recall = recall
+        self.witness = ()
 
     def relevant(self, snapshot):
         return Signal(self.scope, self.goal + ':query', self.query) in snapshot
@@ -124,14 +125,20 @@ class _MemoryExpert:
             if len(view.records) == 1 and view.records[0].values == self.query:
                 return (Signal(self.scope, self.goal, self.query),)
             return ()
-        pending = [self.query[0]]; seen = set()
+        # Carry the actual traversed revision path, not a reconstruction
+        # from a second reasoner or the set of all loaded assumptions.
+        self.witness = ()
+        pending = [(self.query[0],())]; seen = set()
         while pending:
-            u = pending.pop()
+            u, path = pending.pop()
             if u in seen:
                 continue
             seen.add(u)
-            pending.extend(r.values[1] for r in view.records if r.values[0] == u)
-        return (Signal(self.scope, self.goal, self.query),) if self.query[1] in seen else ()
+            if u == self.query[1]:
+                self.witness = path
+                return (Signal(self.scope, self.goal, self.query),)
+            pending.extend((r.values[1],path+(r.id,)) for r in view.records if r.values[0] == u)
+        return ()
 
 
 class DialogueLearning:
@@ -356,14 +363,27 @@ class DialogueLearning:
             reach |= {(i,j) for i in range(1,65) for j in range(1,65) if (i,k) in reach and (k,j) in reach}
         return not any((i,i) in reach for i in range(1,65)) and query in reach
 
-    def _environment(self, query, topic, validate, *, recall=False):
+    @staticmethod
+    def _verify_witness(query, records, witness):
+        """Independent ordered path check; never selects a replacement path."""
+        by_id={r.id:r for r in records}
+        require(type(witness) is tuple and 1<=len(witness)<=MAX_AXIOMS and len(set(witness))==len(witness), 'dialogue witness shape')
+        u=query[0]; seen={u}
+        for rid in witness:
+            require(type(rid) is int and rid in by_id, 'dialogue witness source')
+            a,b=by_id[rid].values
+            require(a==u and b not in seen, 'dialogue witness discontinuity')
+            u=b; seen.add(u)
+        require(u==query[1], 'dialogue witness target')
+
+    def _environment(self, query, topic, validate, *, recall=False, with_witness=False):
         goal = self.prefix + ':result'
         e = _MemoryExpert(self.access.expert, self.scope, topic, goal, query, recall=recall)
         result = Environment([e], {(self.scope,goal):lambda _, v: v == query and validate()}).run(
             [Signal(self.scope,goal+':query',query)], (self.scope,goal), knowledge=self.ledger,
             access={e.id:self.access}, limits=Limits(steps=4,rounds=MAX_AXIOMS+4,signals=8),
             context_limits=ContextLimits(actions=MAX_AXIOMS+2,records=MAX_AXIOMS,components=2*MAX_AXIOMS,hits=MAX_AXIOMS+1))
-        return result
+        return (result,e.witness) if with_witness else result
 
     def _topic(self, query):
         return self.prefix + ':before:' + ':'.join(map(str,query))
@@ -375,17 +395,22 @@ class DialogueLearning:
             axioms = self._axioms(); verified = self._verify(query, axioms)
             epoch = self._epoch(axioms) if axioms else None
             # The verifier checks a proposal, never sends its answer to the expert.
-            result = self._environment(query,self.prefix+':axiom',lambda:verified)
+            result, witness = self._environment(query,self.prefix+':axiom',lambda:verified,with_witness=True)
             rid = None
             if result['status']=='OK' and not result['faults'] and verified:
                 loaded = {i for entry in result['memory_trace'] for i in entry[4]}
                 require(loaded == {r.id for r in axioms}, 'dialogue exact proof sources')
+                actual_reads={entry[2] for entry in result['memory_trace'] if entry[1]==int(Op.READ) and entry[2] in entry[4] and entry[0]==self.access.expert}
+                require(set(witness)<=actual_reads, 'dialogue witness requires actual reads')
+                self._verify_witness(query,axioms,witness)
                 r = self._append(key=topic,topic=topic,values=query,kind='semantic',status='VERIFIED',expected=expected,
                     parents=tuple(sorted(loaded | {epoch})),metadata={'type':'conclusion','relation':'strict-before',
                     'rule':'transitive-closure','verifier':'independent-warshall-v1','run':run_id,
+                    'witness_contract':'ordered-read-path-v1','witness':list(witness),
                     'validity':'formal-session-only','usage':'scoped-memory-only'})
                 rid = r.id
             receipt = {'contract':CONTRACT,'run':run_id,'query':query,'record':rid,'environment':result}
+            if rid is not None:receipt.update(witness_contract='ordered-read-path-v1',witness=list(witness))
             self.db.execute('INSERT INTO dialogue_runs_v1 VALUES(?,?,?,?,?)',(run_id,self.scope,self.session,canonical(receipt),pin(receipt)))
             return json.loads(canonical(receipt))
 

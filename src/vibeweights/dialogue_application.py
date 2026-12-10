@@ -32,8 +32,9 @@ class DialogueMode:
         """Attribute successful actual READs, not SEARCH hits or model guesses.
 
         Called inside the same application transaction. A formal derivation
-        may load irrelevant premises, so only exact conditional recall gets
-        a 'used' event. Neither retrieval nor use establishes truth/causality.
+        may load irrelevant premises, so derivation credits only its checked
+        actual witness. Recall credits only the exact retrieved conclusion.
+        Neither retrieval nor use establishes truth/causality.
         """
         environment = result.get('environment')
         if environment is None:
@@ -50,10 +51,19 @@ class DialogueMode:
             self.ledger.experience._append_locked(self.access,ExperienceEvent(
                 uid+':retrieved:'+str(rid),rid,uid,self.access.expert,
                 'dialogue-formal-reference-v1','retrieved','dialogue.formal-precedence'))
-        if result['action']=='recall' and result['verified']:
-            rid = result['record']
-            require(rid in loaded and environment['status']=='OK' and not environment['faults'],
+        used=()
+        if result['verified'] and result['action'] in ('derive','recall'):
+            require(environment['status']=='OK' and not environment['faults'],
                     'dialogue used record must have actual successful read')
+            if result['action']=='recall':
+                used=(result['record'],)
+            else:
+                require(result.get('witness_contract')=='ordered-read-path-v1',
+                        'dialogue successful derivation requires checked witness')
+                used=tuple(result['witness'])
+                require(used and len(set(used))==len(used), 'dialogue used witness shape')
+            require(set(used)<=loaded,'dialogue used record must have actual successful read')
+        for rid in used:
             self.ledger.experience._append_locked(self.access,ExperienceEvent(
                 uid+':used:'+str(rid),rid,uid,self.access.expert,
                 'dialogue-formal-reference-v1','used','dialogue.formal-precedence'))
@@ -94,6 +104,7 @@ class DialogueMode:
                 proof=d.derive(uid+'-proof',*extracted,expected=expected)
                 rid=proof['record'];result.update(record=rid,environment=proof['environment'])
                 if rid is not None:
+                    result.update(witness_contract=proof['witness_contract'],witness=proof['witness'])
                     result.update(status='VERIFIED_CONDITIONAL',verified=True,output=verbalize_recall({'status':'VERIFIED_CONDITIONAL','record':rid,'values':list(extracted)}))
                 else:result['output']='Unter den aktuellen formalen Annahmen nicht ableitbar.'
             elif action=='recall' and extracted is not None:
