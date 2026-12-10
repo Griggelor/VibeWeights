@@ -1,0 +1,226 @@
+{
+  "contract": "v08-sequential-integration-receipt-dev275-v1",
+  "date": "2026-12-10",
+  "previous_receipt": "v08-integration-dev274-receipt.json",
+  "stage": {
+    "dev": 275,
+    "pr": 281,
+    "head": "becfbe6576f6fc0510273c319897ff059f623ce1",
+    "base": "fb5bc1b741ddf38b6384ca8a395c124ba8735a07",
+    "merge": "7ba030a5b882f9312463fccc70d38ea4b68f9649",
+    "tree": "c5bce224dd77f06bb3955245546efd50f86c53f6",
+    "prior_main_cpu": 48486418259,
+    "runs": [
+      48399932176,
+      48399932181
+    ],
+    "main_cpu": 48493086415,
+    "main_cpu_status": "in_progress_3_of_4_success_at_snapshot",
+    "scientific_gate": false
+  },
+  "final_main": "7ba030a5b882f9312463fccc70d38ea4b68f9649",
+  "dev302_310_success_runs": [
+    48485518881,
+    48485518946,
+    48485532939,
+    48485532901,
+    48485585529,
+    48485585515,
+    48485599670,
+    48485599564,
+    48485599692,
+    48485644529,
+    48485644546,
+    48485658909,
+    48485658920,
+    48485705766,
+    48485705869,
+    48485722096,
+    48485722149,
+    48485763377,
+    48485763392
+  ],
+  "archive_dev340": {
+    "pr": 352,
+    "head": "72c46ce5e27751b6e6279f1393706446c07e42df",
+    "runs": [
+      48486035882,
+      48486035981
+    ],
+    "all_success": true,
+    "durable": false
+  },
+  "prospective": [
+    {
+      "dev": 311,
+      "pr": 317,
+      "original": "f50665b20c9868b5cfd40e116a28932caf3f0f79",
+      "base": "72c46ce5e27751b6e6279f1393706446c07e42df",
+      "head": "c0f6324086918eaa9abc06aa99042dd074cac2f0",
+      "tree": "167e3acba75786ca979fdffbf68d6b9bed013173",
+      "runs": [
+        48493302354,
+        48493302291,
+        48493302366
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 312,
+      "pr": 318,
+      "original": "7608ddac1c94ee7a31257ba544979af8917e12b4",
+      "base": "c0f6324086918eaa9abc06aa99042dd074cac2f0",
+      "head": "3feb919c692404f6fda4c1c241fa48d8ba035c19",
+      "tree": "d0a408939b22d480e97f101fe606963890fa1ded",
+      "runs": [
+        48493315209,
+        48493315158,
+        48493315157
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 313,
+      "pr": 319,
+      "original": "28d1f394c5237bcc4b4b4b8cf3490ed65518e467",
+      "base": "3feb919c692404f6fda4c1c241fa48d8ba035c19",
+      "head": "4fccf95a247da665f4b925f95064e494dffb1bb3",
+      "tree": "cb711a041e97b156c163ee9dfe05796fb67259ba",
+      "runs": [
+        48493461213,
+        48493461164
+      ],
+      "delta": 3,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 314,
+      "pr": 320,
+      "original": "0c155154004e17e9e9fe17106c7272d080c85070",
+      "base": "4fccf95a247da665f4b925f95064e494dffb1bb3",
+      "head": "492f2590fbcc034b1cb1f9996c9fb0a10b505a3f",
+      "tree": "03da92dc1e832df5da493280cfddf983d60b1437",
+      "runs": [
+        48493472341,
+        48493472347,
+        48493472356,
+        48493472420
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 315,
+      "pr": 321,
+      "original": "b1f99e7ec2b9fb8dd083a9969ecf653caae3ab63",
+      "base": "492f2590fbcc034b1cb1f9996c9fb0a10b505a3f",
+      "head": "a472996829fde563fd0099fc33ddd8cb1657ef06",
+      "tree": "b8a06cfeb1786537b70acd50ccd78af3fa3a78e7",
+      "runs": [
+        48493519451,
+        48493519500,
+        48493519509
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 316,
+      "pr": 322,
+      "original": "5edcdcdc4d004d733b32a395468a9d63d28c3bd4",
+      "base": "a472996829fde563fd0099fc33ddd8cb1657ef06",
+      "head": "1acca236e481170a44c2a85904b0f96c35a47d37",
+      "tree": "8287d1e791d00c28be5ca9239921a9193d272053",
+      "runs": [
+        48493533881,
+        48493533863,
+        48493533850
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 317,
+      "pr": 323,
+      "original": "f77b19f2e3c32590e2dd2c604bf4709680a2198c",
+      "base": "1acca236e481170a44c2a85904b0f96c35a47d37",
+      "head": "4e0fbf3a846ea55916fc2eb8be026b49e6705818",
+      "tree": "f05889574fbc6753c22e959c35b56f3f606f1bc9",
+      "runs": [
+        48493589367,
+        48493589440,
+        48493589495
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 318,
+      "pr": 324,
+      "original": "9f3c86f6ec708501c6735141aaa0959fc39f4340",
+      "base": "4e0fbf3a846ea55916fc2eb8be026b49e6705818",
+      "head": "ada2a6910b11ed4c80747c3fe66d6d8ef4bfd9c0",
+      "tree": "2fed9e2e6f56cea760e9f36c3a511284d1cd1e75",
+      "runs": [
+        48493606736,
+        48493606706
+      ],
+      "delta": 3,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    }
+  ],
+  "archive_dev341": {
+    "pr": 354,
+    "head": "70d758a8ed6d7c6b456e58d33d7c8c8db22e4ba1",
+    "tree": "3e9b5fa7b0a29c6a22f394c803891fa91ab27fa9",
+    "runs": [
+      48493742907,
+      48493743021
+    ],
+    "original_zips": 2,
+    "stage_after": 318,
+    "durable": false
+  },
+  "aba": {
+    "dev341": {
+      "run": 48486308861,
+      "cpu": 48486308523,
+      "diagnostic_pass": false,
+      "cold_saved_exact": true,
+      "counts": {
+        "forwards": 160,
+        "comparisons": 640
+      },
+      "audit": "archive-dev341-final/evidence/v08-aba-dev341-final-audit.json"
+    },
+    "dev342": {
+      "pr": 355,
+      "head": "725c985dc8d08000566acfd9065259f483b4edae",
+      "tree": "d222e22a881fe9263f1f369a4d7bc607f61ef1d3",
+      "runs": [
+        48494084117,
+        48494084381
+      ],
+      "status": "queued_at_snapshot",
+      "historical_startup_failures": [
+        48494081037,
+        48494079323,
+        48494077328,
+        48494075737
+      ],
+      "planned_local_training_steps": 360,
+      "dev337_blocked": true,
+      "admission": false
+    }
+  }
+}
