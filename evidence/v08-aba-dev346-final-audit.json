@@ -1,0 +1,115 @@
+{
+  "contract": "dev346-independent-saved-record-audit-v1",
+  "head": "7b72ce29308472bbcd8484ebfd38a8d432e2e9df",
+  "run": 48635703774,
+  "artifacts": [
+    {
+      "dev": 346,
+      "run": 48635703774,
+      "id": 16455166813,
+      "bytes": 65317,
+      "sha256": "7f093a6218524d0049d49c61a3fd624a65401dfcdc9274f27a950598e0b56de5",
+      "name": "dev346-artifact-16455166813.zip",
+      "member_sha256": {
+        "report.json": "09b75a9e180953f97a844f4d6fb8653d3cdaf865ab16f61ecf1e53d6396df03d",
+        "cold.json": "24349a08533764f34663a2e5a8da10da7923de44411014f207b4170650425809"
+      }
+    },
+    {
+      "dev": 346,
+      "run": 48635703774,
+      "id": 16452822671,
+      "bytes": 32484,
+      "sha256": "b8b4792201dad651ecbe7f6e66969c5911072674916af1929390b2eb17b4f621",
+      "name": "dev346-artifact-16452822671.zip",
+      "member_sha256": {
+        "report.json": "09b75a9e180953f97a844f4d6fb8653d3cdaf865ab16f61ecf1e53d6396df03d"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "pre_cold_report_byte_identical": true,
+  "cold_actual_equals_report": true,
+  "cold_report_sha256_verified": true,
+  "source_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+  "training_steps": 0,
+  "rows": 16,
+  "arms": 14,
+  "forwards": 224,
+  "summary_components_recomputed": 54,
+  "base_zero_first_tokens_equal": 16,
+  "base_zero_max_logit_delta": 0,
+  "unit_gain_first_tokens_match_dev345": 64,
+  "all_realized_cap_bounds_pass": true,
+  "gains": [
+    {
+      "gain": 1,
+      "learned_mean_last_realized": 0.07414924813679237,
+      "control_mean_last_realized": 0.07412156642336742,
+      "learned_max_prefix": 0.10761878884298887,
+      "control_max_prefix": 0.10801168585460394,
+      "learned_logit_rms": 0.11570398429453961,
+      "control_logit_rms": 0.11736307661993564,
+      "paired_lower": [
+        0,
+        0
+      ],
+      "paired_capital": [
+        0,
+        0
+      ],
+      "greedy_equal": [
+        32,
+        32
+      ]
+    },
+    {
+      "gain": 4,
+      "learned_mean_last_realized": 0.2960347703825513,
+      "control_mean_last_realized": 0.295871686250649,
+      "learned_max_prefix": 0.42962073110994226,
+      "control_max_prefix": 0.4315417125893756,
+      "learned_logit_rms": 0.36881898154208803,
+      "control_logit_rms": 0.3655943327401253,
+      "paired_lower": [
+        0,
+        0
+      ],
+      "paired_capital": [
+        0,
+        0
+      ],
+      "greedy_equal": [
+        30,
+        30
+      ]
+    },
+    {
+      "gain": 8,
+      "learned_mean_last_realized": 0.5921733003261963,
+      "control_mean_last_realized": 0.5919074198920176,
+      "learned_max_prefix": 0.8591936758359331,
+      "control_max_prefix": 0.8623718545107931,
+      "learned_logit_rms": 0.6523622971576889,
+      "control_logit_rms": 0.6533574476670905,
+      "paired_lower": [
+        1,
+        1
+      ],
+      "paired_capital": [
+        0,
+        0
+      ],
+      "greedy_equal": [
+        30,
+        30
+      ]
+    }
+  ],
+  "limitations": [
+    "Saved-record audit, not a local Phi replay",
+    "Only first-token preference on previously exposed prompts; not full target sequence or fresh transfer",
+    "No evidence of useful gain selection; dev344 full likelihood still pending"
+  ],
+  "admission": false
+}
