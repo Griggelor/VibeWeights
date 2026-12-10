@@ -1,0 +1,46 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-11",
+  "target": "087ea76866c095502e75f71f51897717d68ab756",
+  "draft": true,
+  "scope": "Exact fixed-preconditioned Qwen 8B LAPE reference, no custom LAPE or provider equivalence.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev365-final",
+      "artifacts": [
+        {
+          "dev": 365,
+          "run": 48667939844,
+          "id": 16466527243,
+          "bytes": 104799,
+          "sha256": "81a57f4abae1c3820014124469ae9734ef51080ed7bb8e21bc36e8f2ee8fd37e",
+          "name": "dev365-artifact-16466527243.zip",
+          "member_sha256": {
+            "report.json": "3460e1210c48fe4a312c0041941febd669492fc4cdd700a65fb92a12fd8952a4",
+            "reference-vectors.safetensors": "1170d15456b9c91ee418586a8ac75ecf753788e8743e8f34468c57109ae2061d",
+            "warmup-vectors.safetensors": "11e4498630b53326e1f0b8eaa98ef58fd0988efff66fab4a5eeb01a7bbd5fa7c",
+            "warmup.json": "a1b6d9bd60e3743921f8436e3f9398e8dad0bd44ee623b1f323d97a5d02728ae"
+          }
+        },
+        {
+          "dev": 365,
+          "run": 48667939844,
+          "id": 16466618143,
+          "bytes": 210013,
+          "sha256": "58c11be76371da680b5b2c529720c27a914c87d31f8c368309ba423eb98b493f",
+          "name": "dev365-artifact-16466618143.zip",
+          "member_sha256": {
+            "report.json": "3460e1210c48fe4a312c0041941febd669492fc4cdd700a65fb92a12fd8952a4",
+            "reference-vectors.safetensors": "1170d15456b9c91ee418586a8ac75ecf753788e8743e8f34468c57109ae2061d",
+            "warmup-vectors.safetensors": "11e4498630b53326e1f0b8eaa98ef58fd0988efff66fab4a5eeb01a7bbd5fa7c",
+            "warmup.json": "a1b6d9bd60e3743921f8436e3f9398e8dad0bd44ee623b1f323d97a5d02728ae",
+            "cold-reference-vectors.safetensors": "1170d15456b9c91ee418586a8ac75ecf753788e8743e8f34468c57109ae2061d",
+            "cold-warmup.json": "a1b6d9bd60e3743921f8436e3f9398e8dad0bd44ee623b1f323d97a5d02728ae",
+            "cold-warmup-vectors.safetensors": "11e4498630b53326e1f0b8eaa98ef58fd0988efff66fab4a5eeb01a7bbd5fa7c",
+            "cold.json": "28192901cfb2e824124e2c521354e0438c2b5a8de270a6adfb727f76be473d15"
+          }
+        }
+      ]
+    }
+  }
+}
