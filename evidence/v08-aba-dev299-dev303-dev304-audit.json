@@ -1,0 +1,145 @@
+{
+  "contract": "aba-dev299-303-304-artifact-audit-v1",
+  "date": "2026-12-08",
+  "scope": "Downloaded archives: SHA256, all13 safetensors file and state hashes, preheld manifests, report rows and cold equality checked. No independent full model rerun locally.",
+  "dev299": {
+    "head": "9779e95664fe37c033e75d75a1fe1b921090017e",
+    "run": 48110160932,
+    "job": 147632677919,
+    "artifact": 16195305396,
+    "zip_sha256": "1a4bb9049b2b4f7923627d05bed503b31eb42b4d9a1e6df49780498a831f3974",
+    "report_sha256": "f8bdd0265d4a4325ff0edc3fd173cad78cf073e4f35cf045ae69a49a13fa47d3",
+    "cold_sha256": "027d0836072ddc01a1ea22bd562564c2baf8f72c977bbb9ed5147acf41e287b9",
+    "cohort": "0783723e4ccaeda522df6d2f8ff51f4b24d771c727d7ff84d34c54942c279941",
+    "optimizer_steps": 512,
+    "training_positions": 210,
+    "training_prompts": 72,
+    "first_arm_rows": 96,
+    "final_arm_rows": 192,
+    "final_generated_tokens": 951,
+    "cold_exact": true,
+    "source_unchanged": true,
+    "correct": {
+      "base": [
+        6,
+        5
+      ],
+      "learned": [
+        5,
+        3
+      ],
+      "self": [
+        4,
+        4
+      ],
+      "shuffle": [
+        6,
+        1
+      ],
+      "remove_first": [
+        6,
+        3
+      ],
+      "remove_second": [
+        5,
+        5
+      ]
+    },
+    "rule_order": [
+      "MIRAL",
+      "KOVEN"
+    ],
+    "neutral_exact": 1,
+    "neutral_active": 8,
+    "neutral_total": 8,
+    "first_rule_retained": true,
+    "all_science_gates": false
+  },
+  "dev303": {
+    "head": "3f64838c6fda3ba51e3f8291b641b7d376bbd827",
+    "run": 48114049812,
+    "job": 147646513620,
+    "artifact": 16193575692,
+    "zip_sha256": "f3d518c42ce1277f501ffc94006184b7870ea9a13d0e0449d2bba29eff749326",
+    "report_sha256": "759723b86f703735c534a4c49ceec2fae23f981a8525731c7f6ee0ea1a4a1a89",
+    "cold_sha256": "cf72a7b530506d19544630431e56bb6747ccd6207ef8d98779a72d11fef22d2d",
+    "preheld_sha256": "ef34ff99b3387d0f3b178900eddfe18412df54809865b295f0baf6406b3af59d",
+    "cohort": "b5dc3a01b2d92430bdbdbc6ea493cd144ff7ab6288e91341c6a6cec1594fa520",
+    "optimizer_steps": 144,
+    "native_gradient_steps": 96,
+    "rows": 12,
+    "cold_exact": true,
+    "source_unchanged": true,
+    "summary": {
+      "skip": [
+        0.46071632645459015,
+        1,
+        7
+      ],
+      "structural": [
+        0.6274852246781489,
+        0.7091037581364313,
+        8
+      ],
+      "functional": [
+        0.5167948834935453,
+        0.999586284160614,
+        6
+      ],
+      "self-functional": [
+        0.6127985118988548,
+        0.827213242650032,
+        6
+      ],
+      "shuffle": [
+        0.4770652642672968,
+        1.0003072718779247,
+        7
+      ]
+    },
+    "metric_order": [
+      "kl",
+      "residual_error",
+      "top1_matches"
+    ],
+    "pair_kl": {
+      "11-20": {
+        "skip": 0.505129961625839,
+        "structural": 0.8200728423869839,
+        "functional": 0.653496147970916,
+        "self-functional": 0.7550495696169176,
+        "shuffle": 0.5230100292614787
+      },
+      "17-22": {
+        "skip": 0.4163026912833414,
+        "structural": 0.43489760696931407,
+        "functional": 0.3800936190161746,
+        "self-functional": 0.4705474541807921,
+        "shuffle": 0.431120499273115
+      }
+    },
+    "functional_objective_gate": true,
+    "source_specific_gate": false,
+    "top1_retention_gate": false,
+    "bounded_functional_gate": false
+  },
+  "dev304": {
+    "original_head": "3d963f3c58ad8aa8f6479a9f8d96a929270eb993",
+    "original_run": 48114493719,
+    "job": 147648094687,
+    "artifact": 16192915983,
+    "zip_sha256": "1a50b7ed99a04527a20c4df134f4806d1fcea67c172c74b286af368be04dba5b",
+    "report_sha256": "293ccf0edf431cff8941480102fcfa3aa51ff9b8d44affd07f6b7baf1da33e8c",
+    "preheld_sha256": "a06c870235bc571bd8d24ecb1b3ce5a8893b54e2cba6a0f4267ba8df3aa84049",
+    "cohort": "8282c171982fbdeb8f9e470b57a6bb8690c1b616da8e985967d3fcaabb236148",
+    "optimizer_steps": 192,
+    "native_gradient_steps": 192,
+    "error": "RuntimeError: prompt budget",
+    "science_result": null,
+    "corrected_head": "f79eafc0aa5f894c37be85ab5ce07fc027842aa5",
+    "resume_run": 48123129023,
+    "resume_optimizer_steps_planned": 0
+  },
+  "promotion": false,
+  "raw_expiry": "2027-03-08"
+}

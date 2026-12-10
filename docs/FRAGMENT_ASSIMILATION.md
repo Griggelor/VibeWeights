@@ -1,5 +1,7 @@
 # Multi-Scale Fragment Assimilation — Forschungsziel 3
 
+**Neue primäre Forschungsstrategie (08.12.2026, Nutzerentscheidung):** [Adaptive Bootstrap Assimilation (ABA)](ADAPTIVE_BOOTSTRAP_ASSIMILATION.md): vollständiger Granite 1B-MoE als eigener semantischer Kern, adaptive dezentrale Erweiterung, anschließend Granite 3B und Phi-tiny als externe latente Quellen; selbstlernende Adapter-Konstruktion als konvergierender Pfad zurück zur ursprünglichen Fragmentarchitektur. Die fünf Ziele bleiben erhalten. Dies ist ein Zielvertrag, noch keine nachgewiesene Kompetenzassimilation.
+
 Status: verbindlich aufgenommenes **Forschungsvorhaben**, keine Implementierung der Modellzerlegung und kein Assimilationsnachweis. Ergänzt die fünf bestehenden Entwicklungsziele, insbesondere Ziel 3 (Assimilation), ohne sie zu ersetzen. Entscheidung vom 28.11.2026: neben Behavioral Assimilation und Weight-Space Assimilation einen strukturellen Importpfad untersuchen. Ausgangsidee: ein Open-Weights-Modell mehrfach zunächst blind in unterschiedlich große Stücke zerlegen, jedes ausführbare Fragment mit VibeWeights-Köpfen und Adaptern versehen, additiv aufnehmen, selbstorganisierte Kooperation erproben und unabhängig evaluieren. Mehrfache Abdeckung darf zunächst mehr Parameter beanspruchen; Effizienz wird danach gemessen, nicht erzwungen.
 
 ![Multi-Scale-Schnitte und überlappende Gruppen](assets/fragment_assimilation.svg)
