@@ -1,0 +1,152 @@
+{
+  "contract": "dev340-independent-saved-record-audit-v1",
+  "head": "8893326d99dbdf1762fbdaf0ae55c49d23e2b568",
+  "run": 48399208589,
+  "source_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+  "cohort": "96d0cf46d45882a5ad94d6e114e7599f66b86042dce95260879aea49fcd0a3a9",
+  "artifacts": [
+    {
+      "dev": 340,
+      "run": 48399208589,
+      "id": 16349205928,
+      "bytes": 235542,
+      "sha256": "affea9a09d34195aac24614b61e79cfe36bea32233445af8db4f73bc62e096d3",
+      "name": "dev340-artifact-16349205928.zip",
+      "member_sha256": {
+        "preheld.json": "3956615207f317834227062ef7574f42bcb1f220f20183a9cf94411bbf5e21f7",
+        "report.json": "62972bafb4124206201d01aeea630a6c0d98e3972b26cf37f0de66df30ef0ac6",
+        "cold.json": "b2574b1e881fa7b0f411d675001c4f6ccc6fbebd489817f9a6c6613b324239d0"
+      }
+    },
+    {
+      "dev": 340,
+      "run": 48399208589,
+      "id": 16341837544,
+      "bytes": 164340,
+      "sha256": "f0bed6f5ad07219a8a0f5fbfa666e853ece3454e90e89549e2b9a26ac03d69ce",
+      "name": "dev340-artifact-16341837544.zip",
+      "member_sha256": {
+        "preheld.json": "3956615207f317834227062ef7574f42bcb1f220f20183a9cf94411bbf5e21f7",
+        "report.json": "62972bafb4124206201d01aeea630a6c0d98e3972b26cf37f0de66df30ef0ac6"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "preheld_and_precold_members_exact": true,
+  "cold_saved_held_exact": true,
+  "generations": 455,
+  "terminated": 455,
+  "likelihoods": 1400,
+  "checked": [
+    "record tuples from arm and row fields",
+    "expected answer independently derived",
+    "prompt record/request suffix binding",
+    "saved output EOS and strict/whole-answer grammar",
+    "likelihood token count EOS finite logprobs sum mean rank",
+    "all original paired summary counts and family/group gates",
+    "source identity and zero updates"
+  ],
+  "limitations": [
+    "No independent model execution, tokenizer decode or original model-state rehash",
+    "Cohort separation checked from saved rows, not independent full cohort hash reconstruction",
+    "Processed token arithmetic checked for consistency, not retokenized"
+  ],
+  "metric_order": [
+    "match",
+    "wrong_field",
+    "wrong_entity",
+    "base"
+  ],
+  "validation": {
+    "value": {
+      "free": [
+        8,
+        4,
+        6,
+        8
+      ],
+      "score": [
+        8,
+        5,
+        7,
+        8
+      ]
+    },
+    "field_read": {
+      "free": [
+        1,
+        2,
+        0,
+        8
+      ],
+      "score": [
+        8,
+        4,
+        0,
+        8
+      ]
+    },
+    "scope_check": {
+      "free": [
+        8,
+        4,
+        8,
+        8
+      ],
+      "score": [
+        8,
+        4,
+        8,
+        8
+      ]
+    }
+  },
+  "held": {
+    "value": {
+      "free": [
+        12,
+        6,
+        9,
+        12
+      ],
+      "score": [
+        12,
+        6,
+        8,
+        12
+      ]
+    },
+    "field_read": {
+      "free": [
+        5,
+        4,
+        2,
+        12
+      ],
+      "score": [
+        12,
+        4,
+        3,
+        12
+      ]
+    },
+    "scope_check": {
+      "free": [
+        9,
+        8,
+        10,
+        12
+      ],
+      "score": [
+        11,
+        8,
+        10,
+        12
+      ]
+    }
+  },
+  "all_six_scientific_gates": false,
+  "training_steps": 0,
+  "admission": false,
+  "dev337_gate_waiver": false
+}

@@ -1,0 +1,39 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-10",
+  "target": "8893326d99dbdf1762fbdaf0ae55c49d23e2b568",
+  "draft": true,
+  "scope": "Exact dev340 final and pre-cold ZIPs. All members pinned; saved cold and preheld semantics independently audited separately. No scientific promotion.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev340-final",
+      "artifacts": [
+        {
+          "dev": 340,
+          "run": 48399208589,
+          "id": 16349205928,
+          "bytes": 235542,
+          "sha256": "affea9a09d34195aac24614b61e79cfe36bea32233445af8db4f73bc62e096d3",
+          "name": "dev340-artifact-16349205928.zip",
+          "member_sha256": {
+            "preheld.json": "3956615207f317834227062ef7574f42bcb1f220f20183a9cf94411bbf5e21f7",
+            "report.json": "62972bafb4124206201d01aeea630a6c0d98e3972b26cf37f0de66df30ef0ac6",
+            "cold.json": "b2574b1e881fa7b0f411d675001c4f6ccc6fbebd489817f9a6c6613b324239d0"
+          }
+        },
+        {
+          "dev": 340,
+          "run": 48399208589,
+          "id": 16341837544,
+          "bytes": 164340,
+          "sha256": "f0bed6f5ad07219a8a0f5fbfa666e853ece3454e90e89549e2b9a26ac03d69ce",
+          "name": "dev340-artifact-16341837544.zip",
+          "member_sha256": {
+            "preheld.json": "3956615207f317834227062ef7574f42bcb1f220f20183a9cf94411bbf5e21f7",
+            "report.json": "62972bafb4124206201d01aeea630a6c0d98e3972b26cf37f0de66df30ef0ac6"
+          }
+        }
+      ]
+    }
+  }
+}

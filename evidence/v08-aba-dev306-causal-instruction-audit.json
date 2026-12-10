@@ -1,0 +1,71 @@
+{
+  "contract": "aba-dev306-causal-instruction-actual-audit-v1",
+  "date": "2026-12-08",
+  "head": "cf6379f5d10fbb02bd644e6ad858994b90d75639",
+  "run": 48126916637,
+  "job": 147692310511,
+  "artifact": 16198714317,
+  "zip_sha256": "979f2e2ec08f34a0f2a8e9664fb918decaf3883184492a721619353e5ad787c0",
+  "report_sha256": "536807f4e2e8e4ffee3668953624e221efaa7636ce22d5021fad13b3236f7fdf",
+  "cold_sha256": "f626c9598d727b2018c96f820b668e05dc268d81275c232f12f1b62a845351a9",
+  "preheld_sha256": "1da3566c919ae175b53c60b9ce74b8fc2c68643326ef54ac97d53999523ef985",
+  "cohort": "3cd4f317b5973131f8b447cb40477d6e8813d4bd9aee2abb819db70127640ed7",
+  "source_state_before": "e49a5de2cd13b4ae8bf6b5f4ba81851c4ebdddf12c9d28a0f426f8bbdf3668b7",
+  "source_unchanged": true,
+  "optimizer_steps": 144,
+  "teacher_calls": 32,
+  "parameters_per_adapter": 270464,
+  "held_skill": 16,
+  "held_neutral": 4,
+  "held_arm_rows": 120,
+  "generated_tokens": 596,
+  "cold_exact": true,
+  "preheld_equal": true,
+  "all_three_material_file_and_state_hashes_verified": true,
+  "summary": {
+    "base": {
+      "correct": 2,
+      "both_orders": 1,
+      "neutral_exact": 4
+    },
+    "instructed": {
+      "correct": 2,
+      "both_orders": 1,
+      "neutral_exact": 4
+    },
+    "ce": {
+      "correct": 10,
+      "both_orders": 3,
+      "neutral_exact": 1
+    },
+    "distill": {
+      "correct": 4,
+      "both_orders": 1,
+      "neutral_exact": 1
+    },
+    "self-distill": {
+      "correct": 4,
+      "both_orders": 1,
+      "neutral_exact": 1
+    },
+    "shuffle": {
+      "correct": 5,
+      "both_orders": 1,
+      "neutral_exact": 1
+    }
+  },
+  "ce": {
+    "file": "ac6186fa1881d969139012f62c44a720490e077f7fd705270cce72b2cba78f61",
+    "state": "dec7ae1d653904be8c3cc6d65eb80b83d3c13a9fc5ee34b5d4f82dfead029511"
+  },
+  "shuffle_applies_to": "distill",
+  "bounded_forced_competence_gate": false,
+  "explicit_instruction_gate": false,
+  "forced_gain_gate": false,
+  "distillation_gate": false,
+  "source_specific_gate": false,
+  "local_activation_pass": false,
+  "admission": false,
+  "scope": "Local ZIP and file SHA, exact tensor-state digest independently recomputed from all three safetensors headers/data, original finite answer scoring and all120 held arm rows verified, exact preheld and cold equality. No independent full model rerun. Source unchanged per actual report. CE result is partial diagnostic not a qualified causal semantic gain; no matched CE self-source or CE shuffle in dev306.",
+  "raw_expiry": "2027-03-08"
+}
