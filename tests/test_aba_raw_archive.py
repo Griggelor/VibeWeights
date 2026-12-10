@@ -75,6 +75,25 @@ class ArchiveTests(unittest.TestCase):
             p,pin=self.make(d,files);pin['transport_cold']=True
             with self.assertRaises(ValueError):m.verify(p,pin)
 
+    def test_readout_only_cold_exact_contract(self):
+        with tempfile.TemporaryDirectory() as t:
+            d=Path(t)
+            r=dict(status='COMPLETED',training_steps=0,admission=False,frozen_material=True,
+                   theta_executed=False,teacher_used_in_candidate_inference=False,bounded_gate=False)
+            raw=json.dumps(r)
+            c=dict(cold_exact=True,training_steps=0,actual=r,report_sha256=hashlib.sha256(raw.encode()).hexdigest())
+            files={'report.json':raw,'cold.json':json.dumps(c)}
+            p,pin=self.make(d,files);pin['readout_cold']=True
+            self.assertEqual(len(m.verify(p,pin)['members']),2)
+            pin['final_cold']=True
+            with self.assertRaises(ValueError):m.verify(p,pin)
+            for changed in (dict(c,actual={}),dict(c,report_sha256='0'*64),dict(c,training_steps=1)):
+                p,pin=self.make(d,dict(files,**{'cold.json':json.dumps(changed)}))
+                pin['readout_cold']=True
+                with self.assertRaises(ValueError):m.verify(p,pin)
+            p,pin=self.make(d,dict(files,**{'preheld.json':'{}'}));pin['readout_cold']=True
+            with self.assertRaises(ValueError):m.verify(p,pin)
+
 
 if __name__=='__main__':
     unittest.main()

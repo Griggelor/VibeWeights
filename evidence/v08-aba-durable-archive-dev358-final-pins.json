@@ -1,0 +1,38 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-10",
+  "target": "be620f9927fcffddac3aa88c7038c84406c072c5",
+  "draft": true,
+  "scope": "Exact dev358 fresh bounded teacher-free retention results, no admission.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev358-final",
+      "artifacts": [
+        {
+          "dev": 358,
+          "run": 48658568202,
+          "id": 16461467450,
+          "bytes": 8507,
+          "sha256": "497c8e29b386da68856f0d9694a6a19b1575d133b2491d12ec34d7aa66465f18",
+          "name": "dev358-artifact-16461467450.zip",
+          "member_sha256": {
+            "report.json": "0d14252112d7f14be4c1d84b592e0df84bfef8b54ef91d8324f182b307ee69f7",
+            "cold.json": "99134e554eb0844d1be8f3a35d8889ec12bb32fae8d53a9661fa2ba1c2c0249a"
+          },
+          "readout_cold": true
+        },
+        {
+          "dev": 358,
+          "run": 48658568202,
+          "id": 16462282129,
+          "bytes": 4164,
+          "sha256": "c15054f2506ca470394d916ae5bbe47dc2362fe4f4781c142a22cf3cd2179038",
+          "name": "dev358-artifact-16462282129.zip",
+          "member_sha256": {
+            "report.json": "0d14252112d7f14be4c1d84b592e0df84bfef8b54ef91d8324f182b307ee69f7"
+          }
+        }
+      ]
+    }
+  }
+}

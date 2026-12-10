@@ -61,6 +61,19 @@ def verify(path,pin):
                     'pinned member set')
             require(all(files[name]['sha256']==digest for name,digest in pin['member_sha256'].items()),
                     'pinned member digest')
+        if pin.get('readout_cold'):
+            require(not pin.get('transport_cold') and not pin.get('final_cold')
+                    and set(files)=={'report.json','cold.json'},
+                    'frozen readout-only cold evidence')
+            require(files['report.json']['bytes']<=32*1024**2 and files['cold.json']['bytes']<=32*1024**2,
+                    'readout report size bound')
+            report=json.loads(z.read('report.json'));cold=json.loads(z.read('cold.json'))
+            require(report['status']=='COMPLETED' and report['training_steps']==0
+                    and report['admission'] is False and report['frozen_material'] is True
+                    and report['theta_executed'] is False and report['teacher_used_in_candidate_inference'] is False
+                    and cold['cold_exact'] is True and cold['training_steps']==0
+                    and cold['actual']==report and cold['report_sha256']==files['report.json']['sha256'],
+                    'frozen readout exact cold contract')
         if pin.get('transport_cold'):
             require(not pin.get('final_cold') and 'report.json' in files and 'cold.json' in files,
                     'transport cold evidence')
