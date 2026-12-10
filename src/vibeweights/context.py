@@ -57,10 +57,10 @@ class WorkingContext:
             remember=True
         elif action.op==Op.SEARCH:
             if action.record is not None or action.relation is not None: raise ContractError('search arguments')
-            hits=self.ledger.search(access,topic=action.topic,space=action.space,query=action.query,limit=min(integer(action.limit,1,128),self.limits.hits),scan_limit=self.limits.scan)
+            hits=self.ledger.search(access,topic=action.topic,space=action.space,query=action.query,limit=min(integer(action.limit,1,128),self.limits.hits),scan_limit=self.limits.scan,live=True)
         elif action.op==Op.RELATED:
             if any(v is not None for v in (action.topic,action.space,action.query)): raise ContractError('related arguments')
-            hits=self.ledger.related(access,action.record,action.relation,limit=min(integer(action.limit,1,128),self.limits.hits))
+            hits=self.ledger.related(access,action.record,action.relation,limit=min(integer(action.limit,1,128),self.limits.hits),live=True,scan_limit=self.limits.scan)
         elif action.op in (Op.READ,Op.EVICT):
             if any(v is not None for v in (action.topic,action.relation,action.space,action.query)): raise ContractError('record arguments')
             rid=integer(action.record)

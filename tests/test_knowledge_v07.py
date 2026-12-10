@@ -222,3 +222,46 @@ def test_remembered_fact_reused_after_restart_with_distractors(tmp_path):
             assert r['status']=='OK' and r['value']==[26]
             assert r['memory_trace'][1][2]==first['remembered']['id']
         finally: cat.close()
+
+
+def test_live_search_filters_stale_dependencies_before_top_k(tmp_path):
+    with KnowledgeLedger(tmp_path/'k') as l:
+        base=put(l,'base',topic='premise')
+        valid=put(l,'older-valid',topic='derived',space='embedding.v1',embedding=(0,1))
+        stale=put(l,'newer-stale',topic='derived',parents=(base.id,),space='embedding.v1',embedding=(1,0))
+        assert l.search(A,topic='derived',limit=1,live=True)==(stale.id,)
+        put(l,'base',(2,),topic='premise',expected=base.id)
+        assert l.search(A,topic='derived',limit=1)==(stale.id,)
+        assert l.search(A,topic='derived',limit=1,live=True)==(valid.id,)
+        assert l.search(A,space='embedding.v1',query=(1,0),limit=1,live=True)==(valid.id,)
+        assert l.read(stale.id,A).status=='VERIFIED' # immutable historical status
+        with pytest.raises(ContractError,match='live knowledge scan budget'):
+            l.search(A,topic='derived',limit=1,live=True,scan_limit=1)
+        with pytest.raises(ContractError,match='verified status'):
+            l.search(A,status=None,live=True)
+        w=WorkingContext(l,{A.expert:A})
+        assert w.apply(A.expert,Action(Op.SEARCH,topic='derived',limit=1))
+        assert w.view(A.expert).hits==(valid.id,)
+        assert w.apply(A.expert,Action(Op.READ,record=valid.id))
+        with pytest.raises(ContractError):w.apply(A.expert,Action(Op.READ,record=stale.id))
+
+
+def test_live_related_skips_stale_and_hypothetical_destinations(tmp_path):
+    with KnowledgeLedger(tmp_path/'k') as l:
+        origin=put(l,'origin'); base=put(l,'base')
+        stale=put(l,'stale',parents=(base.id,))
+        hypothesis=put(l,'hypothesis',status='HYPOTHESIS')
+        valid=put(l,'valid')
+        for record in (stale,hypothesis,valid):l.link(A,origin.id,'supports',record.id)
+        put(l,'base',(2,),expected=base.id)
+        assert l.related(A,origin.id,'supports',limit=1)==(stale.id,)
+        assert l.related(A,origin.id,'supports',limit=1,live=True)==(valid.id,)
+        with pytest.raises(ContractError,match='live knowledge scan budget'):
+            l.related(A,origin.id,'supports',limit=1,live=True,scan_limit=2)
+        w=WorkingContext(l,{A.expert:A})
+        assert w.apply(A.expert,Action(Op.RELATED,record=origin.id,relation='supports',limit=1))
+        assert w.view(A.expert).hits==(valid.id,)
+        put(l,'origin',(2,),expected=origin.id)
+        with pytest.raises(ContractError):
+            l.related(A,origin.id,'supports',live=True)
+        assert l.related(A,origin.id,'supports')==(stale.id,hypothesis.id,valid.id)
