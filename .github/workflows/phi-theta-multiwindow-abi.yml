@@ -1,0 +1,57 @@
+name: ABA dev367 Phi Theta exact multiwindow codec
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_phi_theta_multiwindow_abi.py'
+      - 'tests/test_phi_theta_multiwindow_abi.py'
+      - '.github/workflows/phi-theta-multiwindow-abi.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      PYTHONPATH: theta-upstream/src:src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: weightspacelabs/theta
+          ref: 7953fb4206bb00522661e397c56a4da22c9bd74d
+          path: theta-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C theta-upstream rev-parse HEAD)" = 7953fb4206bb00522661e397c56a4da22c9bd74d
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 transformers==5.20.2 diffusers==0.41.0 huggingface-hub==1.33.0 safetensors==0.8.0
+          python -m unittest discover -s tests -p test_phi_theta_multiwindow_abi.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-rule-acquisition
+          path: prior
+          run-id: 48553117763
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_theta_multiwindow_abi.py --phase run --prior prior --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-theta-multiwindow-abi-pre-cold
+          path: result/
+      - run: python scripts/probe_phi_theta_multiwindow_abi.py --phase cold --prior prior --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phi-theta-multiwindow-abi
+          path: result/
+          if-no-files-found: warn
