@@ -1,0 +1,78 @@
+name: ABA dev361 Theta 3B compact weight refinement
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_theta3b_compact_latent_refinement.py'
+      - 'tests/test_theta3b_compact_latent_refinement.py'
+      - '.github/workflows/theta3b-compact-latent-refinement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: weightspacelabs/theta
+          ref: 7953fb4206bb00522661e397c56a4da22c9bd74d
+          path: theta-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned environment and fixtures
+        run: |
+          test "$(git -C theta-upstream rev-parse HEAD)" = 7953fb4206bb00522661e397c56a4da22c9bd74d
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 transformers==5.20.2 diffusers==0.41.0 huggingface-hub==1.33.0 safetensors==0.8.0
+          python -m unittest discover -s tests -p test_theta3b_compact_latent_refinement.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-trained-reference-retention
+          path: prior
+          run-id: 48647180716
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-size-3B
+          path: full
+          run-id: 48656884310
+          github-token: ${{ github.token }}
+      - name: Record resource budget and verify exact 3B checkpoint
+        run: |
+          df -h .
+          free -h
+          python scripts/probe_theta_size_reconstruction.py --phase prepare --variant 3B --snapshot-file snapshot.json
+      - name: Compact frozen Theta-3B refinement offline
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          PYTHONPATH: theta-upstream/src
+        run: python scripts/probe_theta3b_compact_latent_refinement.py --phase run --snapshot-file snapshot.json --prior prior --full full --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theta3b-compact-latent-refinement-pre-cold
+          path: result/
+      - name: Exact offline compact cold
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          PYTHONPATH: theta-upstream/src
+        run: python scripts/probe_theta3b_compact_latent_refinement.py --phase cold --snapshot-file snapshot.json --prior prior --full full --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta3b-compact-latent-refinement
+          path: result/
+          if-no-files-found: warn
