@@ -23,6 +23,6 @@ class BaselineTest(unittest.TestCase):
         self.assertEqual(p.target_tokens(Tokenizer(),{'eos':[9]}),{'red':[1,9],'blue':[2,9]})
         class Wrong(Tokenizer):
             def encode(self,w,add_special_tokens=False):return [1] if w=='red' else [2,3]
-        with self.assertRaises(ValueError):p.target_tokens(Wrong(),{'eos':[9]})
+        with self.assertRaises(RuntimeError):p.target_tokens(Wrong(),{'eos':[9]})
 
 if __name__=='__main__':unittest.main()
