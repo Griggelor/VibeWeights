@@ -1,0 +1,233 @@
+{
+  "contract": "v08-sequential-integration-receipt-dev274-v1",
+  "date": "2026-12-10",
+  "previous_receipt": "v08-integration-dev272-receipt.json",
+  "stages": [
+    {
+      "dev": 273,
+      "pr": 279,
+      "head": "1e399fece4b041aedf3fe00420458b9785d118fa",
+      "base": "93fbfea7621d016401da640429e207728e9a8b5f",
+      "merge": "76724e36151babd211af5d5528dd269f87cdee6f",
+      "tree": "115082f0a6adfb5111375593f0f1009abb24f47c",
+      "prior_main_cpu": 48417473717,
+      "runs": [
+        48399653655,
+        48399653339
+      ],
+      "main_cpu": 48485264709,
+      "main_cpu_status": "success",
+      "scientific_gate": false
+    },
+    {
+      "dev": 274,
+      "pr": 280,
+      "head": "ae00def6c1a396f3b07e645856e83a91d25b00ad",
+      "base": "76724e36151babd211af5d5528dd269f87cdee6f",
+      "merge": "fb5bc1b741ddf38b6384ca8a395c124ba8735a07",
+      "tree": "786f5b09a0b572aa8c7548076e6880edfeb58a3a",
+      "prior_main_cpu": 48485264709,
+      "runs": [
+        48399821259
+      ],
+      "main_cpu": 48486418259,
+      "main_cpu_status": "queued_at_snapshot",
+      "scientific_gate": null
+    }
+  ],
+  "final_main": "fb5bc1b741ddf38b6384ca8a395c124ba8735a07",
+  "dev296_301_success_runs": [
+    48417726116,
+    48417726095,
+    48417751187,
+    48417751189,
+    48417897494,
+    48417897412,
+    48417908220,
+    48417908163,
+    48417971963,
+    48417971971,
+    48417987014
+  ],
+  "prospective": [
+    {
+      "dev": 302,
+      "pr": 308,
+      "original": "9bf5692d99502685378e9f60c15933dd56d79b9b",
+      "base": "fd0ed32dcd9d17d39affa13e61a7fe6793c6ff45",
+      "head": "b4998b8e6e1169821b217a5df5e1f65f530624d1",
+      "tree": "ba6c741fff8de79c0ece98b4bb2e4040cc307252",
+      "runs": [
+        48485518881,
+        48485518946
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 303,
+      "pr": 309,
+      "original": "3f64838c6fda3ba51e3f8291b641b7d376bbd827",
+      "base": "b4998b8e6e1169821b217a5df5e1f65f530624d1",
+      "head": "b049872906d461153f7e57d2ec0f26387cbf186f",
+      "tree": "a33f4d20bf2cbd031eb5e68bf92d1e0ab9b9e898",
+      "runs": [
+        48485532939,
+        48485532901
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 304,
+      "pr": 310,
+      "original": "f79eafc0aa5f894c37be85ab5ce07fc027842aa5",
+      "base": "b049872906d461153f7e57d2ec0f26387cbf186f",
+      "head": "afb7d473bc9f1bcf121c90fa7004bbd981ad63de",
+      "tree": "4524644f8ee1cb9a5846fd361dbeab66ca826166",
+      "runs": [
+        48485585529,
+        48485585515
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 305,
+      "pr": 311,
+      "original": "1b581de55610e56edef7df77d651727f4e249238",
+      "base": "afb7d473bc9f1bcf121c90fa7004bbd981ad63de",
+      "head": "b13e503eaa6e55cbd205c83c57de6197a54ab383",
+      "tree": "ebc4ce38622bb086cbcac39becba7afce02e1e0e",
+      "runs": [
+        48485599670,
+        48485599564,
+        48485599692
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 306,
+      "pr": 312,
+      "original": "cf6379f5d10fbb02bd644e6ad858994b90d75639",
+      "base": "b13e503eaa6e55cbd205c83c57de6197a54ab383",
+      "head": "82ff31057eb711c903119d2f2603679cd7219256",
+      "tree": "2ce4253e6977fadb90896fd3531c68a9d98a65bd",
+      "runs": [
+        48485644529,
+        48485644546
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 307,
+      "pr": 313,
+      "original": "3b0141528726139f8e068a84188c90572b720279",
+      "base": "82ff31057eb711c903119d2f2603679cd7219256",
+      "head": "2f4796d387ad5c8e1f526a131ec1190eb6d03e85",
+      "tree": "748e63edb24d2f1635816fa86e114122d7268989",
+      "runs": [
+        48485658909,
+        48485658920
+      ],
+      "delta": 3,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 308,
+      "pr": 314,
+      "original": "d39d811305b426214bb728bd6d6fa4123ac7f06d",
+      "base": "2f4796d387ad5c8e1f526a131ec1190eb6d03e85",
+      "head": "e2903b41ef007860b95e19bc6b9817bc56a53b12",
+      "tree": "c04c75de3add2f58c8bc06de8daa9ac4e36387b3",
+      "runs": [
+        48485705766,
+        48485705869
+      ],
+      "delta": 3,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 309,
+      "pr": 315,
+      "original": "404a5420a89d338c71f13a9e01e4352812c7fedc",
+      "base": "e2903b41ef007860b95e19bc6b9817bc56a53b12",
+      "head": "f18975339babd225269056fdf8a93ba6bc8e987c",
+      "tree": "b8dd5d2852c123e7c691c7e4c4660316bd3ce55f",
+      "runs": [
+        48485722096,
+        48485722149
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 310,
+      "pr": 316,
+      "original": "5cecb089a76b21c2e47587f7172b9fe7676987ee",
+      "base": "f18975339babd225269056fdf8a93ba6bc8e987c",
+      "head": "75812348a54c81270b501a0fd933c625bcd5397e",
+      "tree": "2ed10bb20f68f486e525dfd5a5567a53918da53d",
+      "runs": [
+        48485763377,
+        48485763392
+      ],
+      "delta": 3,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    }
+  ],
+  "archive_dev340": {
+    "pr": 352,
+    "head": "72c46ce5e27751b6e6279f1393706446c07e42df",
+    "tree": "5358b746de6294ef626589239771858ca8182d91",
+    "runs": [
+      48486035882,
+      48486035981
+    ],
+    "original_zips": 2,
+    "stage_after": 310,
+    "durable": false
+  },
+  "aba": {
+    "dev340": {
+      "run": 48399208589,
+      "all_six_scientific_gates": false,
+      "cold_saved_exact": true,
+      "counts": {
+        "generations": 455,
+        "likelihoods": 1400
+      },
+      "audit": "archive-dev340-final/evidence/v08-aba-dev340-final-audit.json"
+    },
+    "dev341": {
+      "pr": 353,
+      "head": "8e0001764bf8b6c6cb980fd7d97495c40a776a5f",
+      "tree": "cc78f46f52ec4769bcb8e77c84073895f6d3c3e0",
+      "runs": [
+        48486308523,
+        48486308861
+      ],
+      "status": "queued_at_snapshot",
+      "historical_startup_failures": [
+        48486306239,
+        48486303300,
+        48486304791,
+        48486301727
+      ],
+      "training_steps": 0,
+      "dev337_blocked": true,
+      "admission": false
+    }
+  }
+}
