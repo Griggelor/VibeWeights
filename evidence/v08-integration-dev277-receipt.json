@@ -1,0 +1,248 @@
+{
+  "contract": "v08-sequential-integration-receipt-dev277-v1",
+  "date": "2026-12-10",
+  "previous_receipt": "v08-integration-dev275-receipt.json",
+  "stages": [
+    {
+      "dev": 276,
+      "pr": 282,
+      "head": "df0216b8747bd8732695c7f6625501ea2fc26b03",
+      "base": "7ba030a5b882f9312463fccc70d38ea4b68f9649",
+      "merge": "a79b7c9951ba46c5836f238b056c6701ba92dcc4",
+      "tree": "2f8f8c3d78497dde54bf35bec333b44bb6d09908",
+      "prior_main_cpu": 48493086415,
+      "runs": [
+        48399992882
+      ],
+      "main_cpu": 48551402052,
+      "main_cpu_status": "success",
+      "scientific_gate": null
+    },
+    {
+      "dev": 277,
+      "pr": 283,
+      "head": "97adbad7827cb80d0a9dff9fa8aec32ac70e4574",
+      "base": "a79b7c9951ba46c5836f238b056c6701ba92dcc4",
+      "merge": "8d028ee6e132f142f399a057576370685af41fa0",
+      "tree": "2220e6601f3e0246f41272f1288394e8a57b4cbe",
+      "prior_main_cpu": 48551402052,
+      "runs": [
+        48400057752,
+        48400057832
+      ],
+      "main_cpu": 48553294745,
+      "main_cpu_status": "queued_at_snapshot",
+      "scientific_gate": false
+    }
+  ],
+  "final_main": "8d028ee6e132f142f399a057576370685af41fa0",
+  "dev311_318_success_runs": [
+    48493302354,
+    48493302291,
+    48493302366,
+    48493315209,
+    48493315158,
+    48493315157,
+    48493461213,
+    48493461164,
+    48493472341,
+    48493472347,
+    48493472356,
+    48493472420,
+    48493519451,
+    48493519500,
+    48493519509,
+    48493533881,
+    48493533863,
+    48493533850,
+    48493589367,
+    48493589440,
+    48493589495,
+    48493606736,
+    48493606706
+  ],
+  "archive_dev341_runs_success": [
+    48493742907,
+    48493743021
+  ],
+  "prospective": [
+    {
+      "dev": 319,
+      "pr": 325,
+      "original": "b14d73a806f091026fe28e6415b8765ce6d8debb",
+      "base": "70d758a8ed6d7c6b456e58d33d7c8c8db22e4ba1",
+      "head": "ab389bd100dbc202ecb74868b718b76edd3a3ec7",
+      "tree": "bb90e1d19ee14ec5670fe79dd9b53db37d732653",
+      "runs": [
+        48551866744,
+        48551866696,
+        48551867005
+      ],
+      "delta": 3,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 320,
+      "pr": 326,
+      "original": "748065a889a368bef5d03966503f8552dc515fb7",
+      "base": "ab389bd100dbc202ecb74868b718b76edd3a3ec7",
+      "head": "14445110ba2c9f5c8ba3a8b338fc478390736a91",
+      "tree": "9cf6b11343796959e27db8d46197332a89eedcea",
+      "runs": [
+        48551893459,
+        48551893410,
+        48551893240
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 321,
+      "pr": 327,
+      "original": "4e9371d5632ba38ed4b12e2dc06469595c659900",
+      "base": "14445110ba2c9f5c8ba3a8b338fc478390736a91",
+      "head": "b39d70c360445a82df1b9b6911cb44c21c4a0e20",
+      "tree": "1ec8cd24b91b16cd475dc1235769c08db177e3f4",
+      "runs": [
+        48551957871,
+        48551958472,
+        48551958047
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 322,
+      "pr": 328,
+      "original": "c0ae3fec03171b52b94be9905c4a043a25d32c0e",
+      "base": "b39d70c360445a82df1b9b6911cb44c21c4a0e20",
+      "head": "3a30ae0a709e863341427f13b620ef430dbc8db1",
+      "tree": "221a9ebf914c288e384f7d13d0ca8854803b8d1c",
+      "runs": [
+        48551982345,
+        48551982355
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 323,
+      "pr": 329,
+      "original": "f400d8b4155772f6b34f44a54fd000cfdb92e812",
+      "base": "3a30ae0a709e863341427f13b620ef430dbc8db1",
+      "head": "4818e1c2d94699d26e68dbb48ce06266b0fb8da9",
+      "tree": "417b7963734d6677782fbdb2093e165668d79017",
+      "runs": [
+        48552050578,
+        48552050302
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 324,
+      "pr": 330,
+      "original": "e256447cbc339d6386c93814803e930d02852931",
+      "base": "4818e1c2d94699d26e68dbb48ce06266b0fb8da9",
+      "head": "74d1972ccba33a15887b11bada8fb85a5311b457",
+      "tree": "e7147e274849889a3dd7aecd6296d4ac91340885",
+      "runs": [
+        48552071117,
+        48552071135,
+        48552071196
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 325,
+      "pr": 331,
+      "original": "ebb690ca2dc553de0c730a150bd262426c7a4ca1",
+      "base": "74d1972ccba33a15887b11bada8fb85a5311b457",
+      "head": "d418dd2106ad0aed21a27fe25cd0742225190274",
+      "tree": "5c3368f09317af6557fe12d1ae50030ec40cb8a1",
+      "runs": [
+        48552339718,
+        48552339749,
+        48552339723
+      ],
+      "delta": 5,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    },
+    {
+      "dev": 326,
+      "pr": 332,
+      "original": "a1c481d67454593cce1ac5557fda5071c7065166",
+      "base": "d418dd2106ad0aed21a27fe25cd0742225190274",
+      "head": "ef5aa2bc4bd444de6a4620011147069ea7e67c9d",
+      "tree": "d7a684d61aaa949263581573fc5f7bb9bf363319",
+      "runs": [
+        48552361879,
+        48552361444
+      ],
+      "delta": 3,
+      "exact_delta_and_full_tree_verified": true,
+      "merged": false
+    }
+  ],
+  "archive_dev342": {
+    "pr": 356,
+    "head": "b4567a7a07ea13aaf5c291ec480be649f632e373",
+    "tree": "b5648e6780c47ab5c130dd1400cf0b4bb61f7e51",
+    "runs": [
+      48552554562,
+      48552555322
+    ],
+    "original_zips": 2,
+    "stage_after": 326,
+    "durable": false
+  },
+  "read_only_preflight": {
+    "from": 327,
+    "to": 340,
+    "conflicts": [],
+    "not_pushed": true
+  },
+  "aba": {
+    "dev342": {
+      "run": 48494084381,
+      "diagnostic_pass": false,
+      "cold_saved_exact": true,
+      "counts": {
+        "features": 288,
+        "comparisons": 1152,
+        "training_steps": 360,
+        "material_tensors_verified": 3
+      },
+      "audit": "archive-dev342-final/evidence/v08-aba-dev342-final-audit.json"
+    },
+    "dev343": {
+      "pr": 357,
+      "head": "4f365fa1833499040082a25b6e59f2155b8eb533",
+      "tree": "5d7b13e57f212bac4adadf960eabfb1da1cc9233",
+      "runs": [
+        48553117499,
+        48553117763
+      ],
+      "fixture": "success",
+      "native_status": "in_progress_at_snapshot",
+      "historical_startup_failures": [
+        48553107447,
+        48553110005,
+        48553105163,
+        48553102529
+      ],
+      "training_steps_planned_max": 192,
+      "actual_training_unverified": true,
+      "dev337_blocked": true,
+      "admission": false
+    }
+  }
+}
