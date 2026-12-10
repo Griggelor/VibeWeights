@@ -182,10 +182,11 @@ class Environment:
                 try:
                     fields=dict(scope=goal[0],key='result:'+run_id,topic=goal[1],values=facts[goal],source='run:'+run_id,status='VERIFIED',parents=parents)
                     actor=context.access.get(requested[0],Access(requested[0]))
-                    rec=knowledge.store(actor,**fields) if _remember_writer is None else _remember_writer(result,actor,**fields)
+                    rec=context.commit_verified_result(result,actor,**fields) if _remember_writer is None else _remember_writer(result,actor,**fields)
                     result['remembered']={'id':rec.id,'experts':requested,'parents':rec.parents}
                 except Exception as exc:
                     if _remember_writer is not None: raise
                     result['memory_commit_error']=str(exc)[:160]
+                    result['status']='INVALID'; result['value']=None
         if self.ledger: result['run_id']=self.ledger.save(result,run_id)
         return result

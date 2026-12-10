@@ -70,6 +70,7 @@ class MemoryRunTransaction:
             l.knowledge.current_verified(rid,access)
         fields['parents'] = tuple(sorted(roots))
         record = l.knowledge._store_locked(access,**fields)
+        l.knowledge.current_verified(record.id,access)
         # Preserve the exact core provenance in the historical run receipt.
         result['memory_core_provenance'] = sorted(bindings,key=lambda x:x['expert'])
         return record
