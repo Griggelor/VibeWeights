@@ -45,6 +45,26 @@ def _native_residual(h, delta, max_fraction):
     return y
 
 
+def _residual_observation(h, delta, y, fraction, offset):
+    """Detached per-token physical observation. No control or selection."""
+    native=h.double()
+    requested=delta.double()
+    actual=y.double()-native
+    hn=native.norm(dim=-1)
+    dn=requested.norm(dim=-1)
+    an=actual.norm(dim=-1)
+    rn=(actual-requested).norm(dim=-1)
+    changed=(actual!=0).sum(dim=-1)
+    suppressed=((requested!=0)&(actual==0)).sum(dim=-1)
+    requested_nonzero=(requested!=0).sum(dim=-1)
+    def numbers(t):
+        return t.detach().cpu().tolist()
+    return dict(offset=offset,shape=list(h.shape),max_fraction=fraction,
+        target_norm=numbers(hn),requested_norm=numbers(dn),realized_norm=numbers(an),
+        rounding_error_norm=numbers(rn),changed_components=numbers(changed),
+        suppressed_components=numbers(suppressed),requested_nonzero_components=numbers(requested_nonzero))
+
+
 class CachedNativeGenerator:
     def __init__(self,model,*,source_layer,target_layer,vocab_size,eos_ids,
                  adapter=None,mode='midpoint',prefix_limit=MAX_PREFIX,
@@ -82,20 +102,23 @@ class CachedNativeGenerator:
         return self.generate(tokens,output_limit)[0]
 
     @torch.no_grad()
-    def generate(self,tokens,output_limit,*,observe=None):
+    def generate(self,tokens,output_limit,*,observe=None,observe_residual=None):
         """Return (generated token tuple, total processed-input count).
 
         Full-prefix is an explicitly selected reference strategy, not an
         automatic fallback. Cached remains the default.
 
-        Observer receives detached copies of native logits. No partial
+        Observer receives detached copies of native logits. Optional residual
+        observer receives detached scalar records after the native forward;
+        it requires an explicitly supplied adapter. No partial
         answer is returned on failures. Hooks and caches always released.
         """
         if (type(tokens) is not tuple or not tokens
                 or any(type(t) is not int or not 0<=t<self._vocab for t in tokens)
                 or type(output_limit) is not int or not 1<=output_limit<=self._limit
                 or len(tokens)+output_limit-1>self._limit
-                or (observe is not None and not callable(observe))):
+                or (observe is not None and not callable(observe))
+                or (observe_residual is not None and (not callable(observe_residual) or self._adapter is None))):
             raise ContractError('cached generator token budget')
         if not self._lock.acquire(blocking=False):raise ContractError('cached generator busy')
         handles=[];session=None;past=None
@@ -118,6 +141,8 @@ class CachedNativeGenerator:
                 if self._mode=='shuffle':s=s.roll(31,dims=-1)
                 d=self._adapter(s,h.float()) if full_prefix else session.step(s,h.float(),offset=offset)
                 y=_native_residual(h,d,self._adapter.max_fraction)
+                if observe_residual is not None:
+                    state['residual_observation']=_residual_observation(h,d,y,self._adapter.max_fraction,offset)
                 return (y,*out[1:]) if isinstance(out,tuple) else y
             if self._adapter is not None:
                 handles.append(self._layers[self._source].register_forward_hook(read))
@@ -152,6 +177,8 @@ class CachedNativeGenerator:
                 scores=logits[0,-1].float()
                 token=int(scores.argmax());tail.append(token);offset=n
                 if observe is not None:observe(scores.detach().clone())
+                if observe_residual is not None:
+                    observe_residual(state.pop('residual_observation'))
                 if token in self._eos:break
                 chunk=(token,)
             return tuple(tail),processed
