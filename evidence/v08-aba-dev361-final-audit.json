@@ -1,0 +1,108 @@
+{
+  "contract": "dev361-independent-saved-material-audit-v1",
+  "head": "f57c5892240911f089d39ac07ea2fe447b9fe315",
+  "run": 48661010973,
+  "artifacts": [
+    {
+      "dev": 361,
+      "run": 48661010973,
+      "id": 16463676561,
+      "bytes": 155802,
+      "sha256": "30f80f3a326710b74f764454e071ad4515f1563ac656de1520a78a6e7c5f22f3",
+      "name": "dev361-artifact-16463676561.zip",
+      "member_sha256": {
+        "initial-latent.safetensors": "2bb96680a7a818b65e49e14d0d9c632efec5cacc8b983a5197c56577d285929c",
+        "initial.safetensors": "040d1db2c51072b3326195fd34cfd0bd786179da0672215905a206d028d4815c",
+        "preheld.json": "7333a624800130cf3e4d8aaaf455d43f43f153694ed2e53283171c1b221c8b45",
+        "refined-latent.safetensors": "a5619fead6eab3f5b6fb799e8c558ac04915185616d1f2c2d51e0374077cd253",
+        "refined.safetensors": "94093e69a6f1d63649f7e3a27fbfa89af2ce82977b3118a0a5c876bd02c18251",
+        "report.json": "722cd32078614dca9fcce6259d8ad8f3b1ba8644e36b5849ccc05af6b8033c50",
+        "cold.json": "69c8a0d90545847c9bf4f82a61b190091f2bce616d899d2763791b93e1410e49"
+      },
+      "final_cold": true
+    },
+    {
+      "dev": 361,
+      "run": 48661010973,
+      "id": 16463561371,
+      "bytes": 151149,
+      "sha256": "344801a878a2a6281b74ae0e0ad3790d48613d8113ffacec4984b71327a7690a",
+      "name": "dev361-artifact-16463561371.zip",
+      "member_sha256": {
+        "initial-latent.safetensors": "2bb96680a7a818b65e49e14d0d9c632efec5cacc8b983a5197c56577d285929c",
+        "initial.safetensors": "040d1db2c51072b3326195fd34cfd0bd786179da0672215905a206d028d4815c",
+        "preheld.json": "7333a624800130cf3e4d8aaaf455d43f43f153694ed2e53283171c1b221c8b45",
+        "refined-latent.safetensors": "a5619fead6eab3f5b6fb799e8c558ac04915185616d1f2c2d51e0374077cd253",
+        "refined.safetensors": "94093e69a6f1d63649f7e3a27fbfa89af2ce82977b3118a0a5c876bd02c18251",
+        "report.json": "722cd32078614dca9fcce6259d8ad8f3b1ba8644e36b5849ccc05af6b8033c50"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "all_outer_and_member_sha256_verified": true,
+  "pre_cold_members_byte_identical": true,
+  "cold_actual_fields_equal_report": true,
+  "cold_report_sha256_verified": true,
+  "preheld_and_material_file_hashes_verified": true,
+  "all_four_model_state_hashes_verified": true,
+  "both_latent_hashes_verified": true,
+  "all_ten_step_hash_chain_verified": true,
+  "local_torch": "2.10.0+cpu",
+  "locally_recomputed_predictions_exact": 2400,
+  "locally_recomputed_logit_hashes_exact": 8,
+  "local_max_abs_loss_difference": 0,
+  "all_per_class_counts_exact": true,
+  "full_rows": 2048,
+  "compact_rows": 126,
+  "theta_parameters": 3267324544,
+  "training_steps": 10,
+  "initial_weight_objective": 0.091009721159935,
+  "refined_weight_objective": 0.04235735908150673,
+  "relative_objective_reduction": 0.5345842340614311,
+  "counts": {
+    "validation": {
+      "original": [
+        300,
+        300
+      ],
+      "full_window": [
+        292,
+        300
+      ],
+      "compact_initial": [
+        296,
+        300
+      ],
+      "compact_refined": [
+        300,
+        300
+      ]
+    },
+    "held": {
+      "original": [
+        296,
+        300
+      ],
+      "full_window": [
+        286,
+        300
+      ],
+      "compact_initial": [
+        288,
+        300
+      ],
+      "compact_refined": [
+        292,
+        300
+      ]
+    }
+  },
+  "all_five_gates": true,
+  "limitations": [
+    "Independent local native classifier replay from saved weights, not full Theta decoder or optimizer rerun.",
+    "Masked token objective reported by CI, not independently recomputed without original decoder.",
+    "One synthetic task, one source; no matched direct optimization or unrelated target control in dev361.",
+    "No measured peak memory advantage or physical GPU qualification."
+  ],
+  "admission": false
+}
