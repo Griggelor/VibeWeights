@@ -1,0 +1,155 @@
+{
+  "contract": "dev356-independent-saved-material-audit-v1",
+  "head": "6db8c9e62a6f9a8a054b5b56de39bdb3533b0aa9",
+  "run": 48656884310,
+  "artifacts": [
+    {
+      "dev": 356,
+      "run": 48656884310,
+      "id": 16460873127,
+      "bytes": 454463,
+      "sha256": "acf49677ec8576e41f102b26f7a7f49da12eaa56b6855aabeb0f5c207547896b",
+      "name": "dev356-artifact-16460873127.zip",
+      "member_sha256": {
+        "latents.safetensors": "6c92894ab72d2fa1836d1e3d8b3172415efc85adb3952f3bacaa334d6d77072a",
+        "reconstructed.safetensors": "506953682d28eb09778cf925a511652cacd70f1b0ccf1f585e243f83d45d15a8",
+        "report.json": "e3ae97a0b16b205db218d4757f1e5a6a4a8e94f6384c1cf82a2ec7aabbfc5412",
+        "timing.json": "97d7c07e7484390d3c3db8c06b6db81e6b65215fcfa21308dadda7963730b2bd",
+        "cold.json": "9f04b1b4575b8200e9e575872c09f88947790ca221d538c6b31b6f012a256206",
+        "cold-timing.json": "da28f5eb65c51b3909b319e00906c9b3a199db9e4c3a45a70a6a1b7e95d498d2"
+      }
+    },
+    {
+      "dev": 356,
+      "run": 48656884310,
+      "id": 16460428516,
+      "bytes": 448001,
+      "sha256": "d59e87b3201305ca2eedeeae535eb29161d853a7ee8456b8c88028d3fafa32a0",
+      "name": "dev356-artifact-16460428516.zip",
+      "member_sha256": {
+        "latents.safetensors": "6c92894ab72d2fa1836d1e3d8b3172415efc85adb3952f3bacaa334d6d77072a",
+        "reconstructed.safetensors": "506953682d28eb09778cf925a511652cacd70f1b0ccf1f585e243f83d45d15a8",
+        "report.json": "e3ae97a0b16b205db218d4757f1e5a6a4a8e94f6384c1cf82a2ec7aabbfc5412",
+        "timing.json": "97d7c07e7484390d3c3db8c06b6db81e6b65215fcfa21308dadda7963730b2bd"
+      }
+    },
+    {
+      "dev": 356,
+      "run": 48656884310,
+      "id": 16460757512,
+      "bytes": 453465,
+      "sha256": "48d270cc566ab519a8107bfe4534296db97fa3eca117d1553f7f2acdbbb57ab6",
+      "name": "dev356-artifact-16460757512.zip",
+      "member_sha256": {
+        "latents.safetensors": "73a7e5439f23c0e30566b34b7f6b47567048a83374a5abd3adea597996efcb85",
+        "reconstructed.safetensors": "e35492effc8d1d6aac1bdca27b0b71f57ca6e94f55414e39dfd5dd7b25caf489",
+        "report.json": "1d50ea8769dd13220a351070879b57165d644ac6da4ec0b6f0c2ad27c59b150a",
+        "timing.json": "9ed83d6c979d2f144cb508c2d85a83d9b47caec70133b7c432f7d4d90ec33b41",
+        "cold.json": "3da05a872600a6b12ce4028f1ddbdb6f15cf1de99e754745f4ececb458e5c09c",
+        "cold-timing.json": "e96a7a727b7ce0dd96f6258b305a4a55bee56369418fa02f8542acf5486ba02b"
+      }
+    },
+    {
+      "dev": 356,
+      "run": 48656884310,
+      "id": 16461172121,
+      "bytes": 447232,
+      "sha256": "4e042b25fdf040e86e3da70908ac1078612b448f499bd30476d3901726d29a2d",
+      "name": "dev356-artifact-16461172121.zip",
+      "member_sha256": {
+        "latents.safetensors": "73a7e5439f23c0e30566b34b7f6b47567048a83374a5abd3adea597996efcb85",
+        "reconstructed.safetensors": "e35492effc8d1d6aac1bdca27b0b71f57ca6e94f55414e39dfd5dd7b25caf489",
+        "report.json": "1d50ea8769dd13220a351070879b57165d644ac6da4ec0b6f0c2ad27c59b150a",
+        "timing.json": "9ed83d6c979d2f144cb508c2d85a83d9b47caec70133b7c432f7d4d90ec33b41"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "all_outer_and_member_sha256_verified": true,
+  "pre_cold_members_byte_identical_both": true,
+  "cold_actual_matches_report_both": true,
+  "cold_report_sha256_verified_both": true,
+  "source_state_sha256": "6878bb9a731b81aa5936cf675f8a6e7022e9769c831ec2ce5cc3faa64f7be8af",
+  "all_material_state_hashes_verified": true,
+  "locally_recomputed_input_label_hashes_exact": true,
+  "locally_recomputed_class_predictions_exact": 8320,
+  "local_torch": "2.10.0+cpu",
+  "locally_recomputed_logit_hashes_exact_arms": {
+    "small": 3,
+    "large": 3,
+    "total_per_variant": 12
+  },
+  "local_max_abs_loss_difference": {
+    "small": 2.9802322387695312e-8,
+    "large": 5.21540641784668e-8
+  },
+  "counts": {
+    "practice": {
+      "original": [
+        640,
+        640
+      ],
+      "small": [
+        594,
+        640
+      ],
+      "large": [
+        633,
+        640
+      ]
+    },
+    "validation": {
+      "original": [
+        200,
+        200
+      ],
+      "small": [
+        188,
+        200
+      ],
+      "large": [
+        198,
+        200
+      ]
+    },
+    "held": {
+      "original": [
+        199,
+        200
+      ],
+      "small": [
+        178,
+        200
+      ],
+      "large": [
+        196,
+        200
+      ]
+    }
+  },
+  "parameters": {
+    "small": 216198784,
+    "large": 3267324544
+  },
+  "timing_run": {
+    "small": {
+      "encode": 2.023024949,
+      "decode": 2.119852928,
+      "peak_rss_kib": 2047400
+    },
+    "large": {
+      "encode": 13.035295965,
+      "decode": 14.46393492,
+      "peak_rss_kib": 15119384
+    }
+  },
+  "retrospective_retention_small": false,
+  "retrospective_retention_large": true,
+  "limitations": [
+    "Both same-backend cold exact in Actions; no independent local full Theta checkpoint, encoder/decoder replay",
+    "Independent local classifier replay prediction-exact, not cross-runtime logit bit-exact for nine nonzero arms each",
+    "Previously exposed synthetic cohorts, not fresh qualification",
+    "Timing separate jobs, no controlled hardware speed or GPU claim"
+  ],
+  "admission": false
+}
