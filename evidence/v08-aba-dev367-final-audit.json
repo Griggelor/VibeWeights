@@ -1,0 +1,70 @@
+{
+  "contract": "dev367-independent-multiwindow-audit-v1",
+  "head": "8a76285103933ccc1c5926f980d2dbce6754ef1e",
+  "run": 48669917114,
+  "artifacts": [
+    {
+      "dev": 367,
+      "run": 48669917114,
+      "id": 16467516954,
+      "bytes": 2610,
+      "sha256": "dd54e7ffba447d4734e4b15ca4cd4c15c1fcc58a9e8b7d191f1d9baeb8fbe8c8",
+      "name": "dev367-artifact-16467516954.zip",
+      "member_sha256": {
+        "report.json": "d4596e5a9f671ac19ad7156d015f758b27e7c615fd286ba27a922fae163c4956"
+      }
+    },
+    {
+      "dev": 367,
+      "run": 48669917114,
+      "id": 16466188086,
+      "bytes": 5296,
+      "sha256": "fc22a0c04a5913fdc2715840c6d596d44938251ee388a44a9e6ea3690cad72bb",
+      "name": "dev367-artifact-16466188086.zip",
+      "member_sha256": {
+        "report.json": "d4596e5a9f671ac19ad7156d015f758b27e7c615fd286ba27a922fae163c4956",
+        "cold.json": "4572c148c238535e2cecda59e55c6c66f713d33c873a2902371ece3884ca41a5"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "all_outer_and_member_sha256_verified": true,
+  "pre_cold_report_byte_identical": true,
+  "cold_actual_equals_report": true,
+  "cold_report_sha256_verified": true,
+  "local_torch": "2.10.0+cpu",
+  "original_source_zip_sha256": "562406cc83d6b81b71bb38bd3848bb1f495e70a9287a2f5833f9054d9d64bfdf",
+  "original_file_hashes_verified": 4,
+  "canonical_order": [
+    "instruction",
+    "query.weight",
+    "key.weight",
+    "value.weight",
+    "mix.weight",
+    "mix.bias",
+    "output.weight"
+  ],
+  "valid_weights_per_arm": 794752,
+  "valid_rows": [
+    2048,
+    2048,
+    1346
+  ],
+  "valid_weights_by_window": [
+    524096,
+    184512,
+    86144
+  ],
+  "all_four_state_hashes_verified": true,
+  "independently_recomputed_window_token_hashes": 12,
+  "independently_recomputed_window_position_hashes": 12,
+  "independently_recomputed_window_mask_hashes": 12,
+  "independently_recomputed_expected_gradient_mask_hashes": 12,
+  "independently_reconstructed_original_states_exact": 4,
+  "limitations": [
+    "Independent local implementation of tensor slicing/stitching and expected gradient masks, not a local rerun of upstream Theta tokenizer autograd.",
+    "Actual CI ran original upstream tokenizer and detokenization differentiation with exact cold, no Theta checkpoint or learned latent.",
+    "Historical dev343 semantic gate negative; no admission."
+  ],
+  "admission": false
+}
