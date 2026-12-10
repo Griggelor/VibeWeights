@@ -1,0 +1,77 @@
+name: ABA dev356 Theta 3B native reconstruction
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_theta_size_reconstruction.py'
+      - 'tests/test_theta_size_reconstruction.py'
+      - 'evidence/v08-aba-theta3b-pins.json'
+      - '.github/workflows/theta-size-reconstruction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ['3B', '200M']
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: weightspacelabs/theta
+          ref: 7953fb4206bb00522661e397c56a4da22c9bd74d
+          path: theta-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated pinned environment
+        run: |
+          test "$(git -C theta-upstream rev-parse HEAD)" = 7953fb4206bb00522661e397c56a4da22c9bd74d
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==5.20.2 diffusers==0.41.0 huggingface-hub==1.33.0 safetensors==0.8.0
+          python -m unittest discover -s tests -p test_theta_size_reconstruction.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-trained-reference-retention
+          path: prior
+          run-id: 48647180716
+          github-token: ${{ github.token }}
+      - name: Record resource budget and verify exact checkpoint
+        run: |
+          df -h .
+          free -h
+          python scripts/probe_theta_size_reconstruction.py --phase prepare --variant "${{ matrix.variant }}" --snapshot-file snapshot.json
+      - name: Frozen native BF16 reconstruction offline
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          PYTHONPATH: theta-upstream/src
+        run: python scripts/probe_theta_size_reconstruction.py --phase run --variant "${{ matrix.variant }}" --precision bf16 --device cpu --snapshot-file snapshot.json --prior prior --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theta-size-${{ matrix.variant }}-pre-cold
+          path: result/
+      - name: Exact offline cold and saved latent replay
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          PYTHONPATH: theta-upstream/src
+        run: python scripts/probe_theta_size_reconstruction.py --phase cold --variant "${{ matrix.variant }}" --precision bf16 --device cpu --snapshot-file snapshot.json --prior prior --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta-size-${{ matrix.variant }}
+          path: result/
+          if-no-files-found: warn
