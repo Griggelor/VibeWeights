@@ -102,6 +102,35 @@ class MemoryRunTransaction:
         # Neither the goal topic nor loaded values are copied into experience.
         result['memory_read_experience'] = events
 
+    def _record_exposures(self, result, run_id, accesses):
+        """A loaded revision was available at an actual invocation, not proof of use."""
+        l = self.learning
+        reads = {(e['expert'],e['revision']):e for e in result['memory_read_experience']}
+        seen = set()
+        events = []
+        last_step = 0
+        for view in result['memory_forward_views']:
+            step, expert = view['step'], view['expert']
+            if type(step) is not int or not last_step < step <= result['steps']:
+                raise ContractError('memory exposure invocation binding')
+            last_step = step
+            for rid in view['records']:
+                key = (expert,rid)
+                if key not in reads:
+                    raise ContractError('memory exposure requires successful read')
+                if key in seen:
+                    continue
+                actor = accesses.get(expert,Access(expert))
+                l.knowledge.current_verified(rid,actor)
+                event = ExperienceEvent('memory-exposure:'+_hash([run_id,expert,rid]),
+                    rid,run_id,expert,reads[key]['material'],
+                    'opportunity','memory.runtime-read-v1')
+                l.knowledge.experience._append_locked(actor,event)
+                events.append({'event_id':event.event_id,'revision':rid,'expert':expert,
+                               'material':event.material,'first_step':step})
+                seen.add(key)
+        result['memory_exposure_experience'] = events
+
     def save(self, result, run_id):
         """Environment ledger protocol; no independent commit."""
         receipt = dict(result,run_id=run_id)
@@ -127,9 +156,10 @@ class MemoryRunTransaction:
         class ReceiptWriter:
             def save(self, result, identity):
                 transaction._record_reads(result,identity,accesses,expert_ids)
+                transaction._record_exposures(result,identity,accesses)
                 return transaction.save(result,identity)
         result = Environment(experts,validators,ReceiptWriter()).run(inputs,goal,
-            _remember_writer=self._write,_run_id=run_id,**options)
+            _remember_writer=self._write,_run_id=run_id,_trace_memory_forward_views=True,**options)
         # One commit contains the verified record, head, index events, and receipt.
         # Any exception before it is rolled back by the outer source guard.
         self.db.commit()

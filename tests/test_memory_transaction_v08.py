@@ -275,3 +275,57 @@ def test_read_only_access_denial_and_atomic_receipt_failure(tmp_path,monkeypatch
     assert read_only(p,k,d)['status']=='OK'
     assert k.experience.projection(a,rid)['event_counts']['retrieved']==1
     close(c,p,k)
+
+
+def test_runtime_exposure_separate_from_read_and_use(tmp_path):
+    c,p,k,a,l,d,rid=setup_chain(tmp_path)
+    unused=k.store(a,scope='global',key='evicted',topic='extra',values=(8,),source='fixture',status='VERIFIED')
+    e=p._resident['second']
+    actions=[Action(Op.READ,record=unused.id),Action(Op.EVICT,record=unused.id),
+             Action(Op.READ,record=rid)]
+    e.memory_action=lambda snapshot,view:actions.pop(0) if actions and any(s.topic=='learned:answer' for s in snapshot) else None
+    result=read_only(p,k,d)
+    assert result['status']=='OK' and 'remembered' not in result
+    assert {x['revision'] for x in result['memory_read_experience']}=={rid,unused.id}
+    events=result['memory_exposure_experience']
+    assert len(events)==1 and events[0]['revision']==rid and events[0]['expert']=='second'
+    assert any(v['step']==events[0]['first_step'] and rid in v['records'] for v in result['memory_forward_views'])
+    assert all(unused.id not in v['records'] for v in result['memory_forward_views'])
+    for revision,expected in ((rid,1),(unused.id,0)):
+        counts=k.experience.projection(a,revision)['event_counts']
+        assert counts['retrieved']==1 and counts['opportunity']==expected
+        assert counts['used']==counts['causal']==counts['verified_success']==0
+    assert l.memory_runs.receipt('read-only')==json.loads(json.dumps(result))
+    close(c,p,k)
+
+
+def test_failed_forward_exposure_is_only_opportunity(tmp_path,monkeypatch):
+    c,p,k,a,l,d,rid=setup_chain(tmp_path)
+    e=p._resident['second']
+    attach_one_read(p,rid)
+    def fail(snapshot,view):
+        if view.records:raise RuntimeError('failed forward')
+        return e.forward(snapshot)
+    e.forward_with_memory=fail
+    result=read_only(p,k,d)
+    assert result['status']=='INVALID'
+    assert len(result['memory_exposure_experience'])==1
+    counts=k.experience.projection(a,rid)['event_counts']
+    assert counts['retrieved']==counts['opportunity']==1
+    assert counts['used']==counts['causal']==counts['verified_success']==0
+    close(c,p,k)
+
+
+def test_exposure_requires_successful_read_binding_and_rolls_back(tmp_path,monkeypatch):
+    c,p,k,a,l,d,rid=setup_chain(tmp_path)
+    attach_one_read(p,rid)
+    original=l.memory_runs._record_exposures
+    def corrupt(result,run_id,accesses):
+        result['memory_forward_views']=[{'step':1,'round':0,'expert':'second','records':(999999,)}]
+        original(result,run_id,accesses)
+    with monkeypatch.context() as m:
+        m.setattr(l.memory_runs,'_record_exposures',corrupt)
+        with pytest.raises(ContractError,match='requires successful read'):read_only(p,k,d)
+    assert k.experience.projection(a,rid)['event_counts']['retrieved']==0
+    with pytest.raises(ContractError):l.memory_runs.receipt('read-only')
+    close(c,p,k)
