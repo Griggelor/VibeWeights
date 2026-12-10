@@ -1,0 +1,153 @@
+{
+  "contract": "dev360-independent-saved-material-audit-v1",
+  "head": "2a8458d4376ebad2b63c23e3dc591303c8432038",
+  "run": 48660586397,
+  "artifacts": [
+    {
+      "dev": 360,
+      "run": 48660586397,
+      "id": 16460974493,
+      "bytes": 372960,
+      "sha256": "05770705d4f5dccba355780e4b262ddc94e077f1a6bae8d6003b143efa9a3da7",
+      "name": "dev360-artifact-16460974493.zip",
+      "member_sha256": {
+        "36011-initial.safetensors": "c877ca3b95dabfa79b268c5588bf423711ffdf267b32918b76980e13b6afec9d",
+        "36011-original.safetensors": "e426db64cacc77dee08647389e75fb75f4f9100604bcc92912dcf3701cf8e1c9",
+        "36012-initial.safetensors": "2fdf15795a67e27a3b2c55c1676b986f34e31639b603e7a942344380f5940fbb",
+        "36012-original.safetensors": "53429e5001a037c849157a0c0176b5a5e9b8fa9ba1d10656b644021ae9674895",
+        "prevalidation.json": "80241b753ba2866aa1271553444a498fb036025995bed2ca87c3f5f7f07c37c8",
+        "report.json": "45eb14aae8e9a6fce7c25bce3a6f30ad0c231e768c99a6a9ec07ec00063639bb"
+      }
+    },
+    {
+      "dev": 360,
+      "run": 48660586397,
+      "id": 16462730427,
+      "bytes": 891539,
+      "sha256": "953f0c95f8b04ffa5834f8267eddb7785f793f182489836b6d09d388699c7aec",
+      "name": "dev360-artifact-16462730427.zip",
+      "member_sha256": {
+        "36011-latent.safetensors": "dd23386ee6e76574f68abb05f3a40b4189508fc2bcbc2348bd8e8b7cc74a7ed5",
+        "36011-reconstructed.safetensors": "9a5ac9dde180f41991368ab89c38f1e3b051d22caea1c0c10ffcc7c36ce2596a",
+        "36012-latent.safetensors": "cc30ad65b3f172ef017bce0f52806f7c48c02c261bc4955798b14ea6addcaae3",
+        "36012-reconstructed.safetensors": "3a33c093c12b31dd70562d8650af6179262bef22148b553f3c5b3b58c52545c7",
+        "preheld.json": "8cdbfc9600b3316eccedc36198fb7e3bb4ed2222f342132a210e0980f690e300",
+        "report.json": "fc3c913b2565c8b1bd152de365567df230a19f28cde2f8a05f84ea2d82a5c612"
+      }
+    },
+    {
+      "dev": 360,
+      "run": 48660586397,
+      "id": 16461853269,
+      "bytes": 897410,
+      "sha256": "252e6c20f72cc0719ddd09dbff1fbd2fbe868fff0dd4426899561619344ea8b5",
+      "name": "dev360-artifact-16461853269.zip",
+      "member_sha256": {
+        "36011-latent.safetensors": "dd23386ee6e76574f68abb05f3a40b4189508fc2bcbc2348bd8e8b7cc74a7ed5",
+        "36011-reconstructed.safetensors": "9a5ac9dde180f41991368ab89c38f1e3b051d22caea1c0c10ffcc7c36ce2596a",
+        "36012-latent.safetensors": "cc30ad65b3f172ef017bce0f52806f7c48c02c261bc4955798b14ea6addcaae3",
+        "36012-reconstructed.safetensors": "3a33c093c12b31dd70562d8650af6179262bef22148b553f3c5b3b58c52545c7",
+        "preheld.json": "8cdbfc9600b3316eccedc36198fb7e3bb4ed2222f342132a210e0980f690e300",
+        "report.json": "fc3c913b2565c8b1bd152de365567df230a19f28cde2f8a05f84ea2d82a5c612",
+        "cold.json": "a3f462c71dc71798b40e68bc4ef122dfe939f5a360656f4e560c4694ea3feb83"
+      }
+    },
+    {
+      "dev": 360,
+      "run": 48660586397,
+      "id": 16465011134,
+      "bytes": 889419,
+      "sha256": "9d6d38c1b7cea968a861969a768d7a9121461eb92b44d361112e4dbcdc69998a",
+      "name": "dev360-artifact-16465011134.zip",
+      "member_sha256": {
+        "36011-latent.safetensors": "6e59091e2554cc438b4fbf0f850b8c2307ca673076c296754fc2ecb73af841d4",
+        "36012-latent.safetensors": "a1b79b21e12d5b8828f000d99123af050031b646edaee32ba1fb34213869b732",
+        "36011-reconstructed.safetensors": "3c09ae737bc000a9a2dd4e8498de8ea13e705cebda62c1d0359624144f6b69c6",
+        "36012-reconstructed.safetensors": "78afac88813ede34408f9c0f2e92ba01e2c2632e782befa0ffc881cfd9a5213b",
+        "preheld.json": "315e070b8ebf043b245ddb3a314289609d4cbf4a3083b2745beacf3dfc47fb42",
+        "report.json": "4b4bc20f8dc3ebd50c0711c1a8df1d8fd56537a2b3c7bd0fcb9c0a4ebb3f97e4"
+      }
+    },
+    {
+      "dev": 360,
+      "run": 48660586397,
+      "id": 16466219016,
+      "bytes": 895203,
+      "sha256": "15eda7fbe340e375531d559908f753990e9c8774f79135ff74d1f9ff43fd26e9",
+      "name": "dev360-artifact-16466219016.zip",
+      "member_sha256": {
+        "36011-latent.safetensors": "6e59091e2554cc438b4fbf0f850b8c2307ca673076c296754fc2ecb73af841d4",
+        "36012-latent.safetensors": "a1b79b21e12d5b8828f000d99123af050031b646edaee32ba1fb34213869b732",
+        "36011-reconstructed.safetensors": "3c09ae737bc000a9a2dd4e8498de8ea13e705cebda62c1d0359624144f6b69c6",
+        "36012-reconstructed.safetensors": "78afac88813ede34408f9c0f2e92ba01e2c2632e782befa0ffc881cfd9a5213b",
+        "preheld.json": "315e070b8ebf043b245ddb3a314289609d4cbf4a3083b2745beacf3dfc47fb42",
+        "report.json": "4b4bc20f8dc3ebd50c0711c1a8df1d8fd56537a2b3c7bd0fcb9c0a4ebb3f97e4",
+        "cold.json": "e1be4bdfe728e22a6bcaefdd5ec375b9d1ccf2196da1eab07174e96c051176d7"
+      }
+    },
+    {
+      "dev": 360,
+      "run": 48660586397,
+      "id": 16467785716,
+      "bytes": 535,
+      "sha256": "cde6e41a36e38b1d381a09c2290e32da7896cc0d13191bf16efd7e0da8f21bed",
+      "name": "dev360-artifact-16467785716.zip",
+      "member_sha256": {
+        "report.json": "97379ffc1266df2748f6652306954d44e328896549e45ef6a836ec1e36014064"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "all_outer_and_member_sha256_verified": true,
+  "source_prevalidation_material_bindings_verified": true,
+  "pre_cold_members_byte_identical_both_sizes": true,
+  "cold_actual_equals_report_both_sizes": true,
+  "preheld_and_material_file_hashes_verified_both_sizes": true,
+  "all_recorded_predictions_recounted": 9600,
+  "all_per_class_counts_exact": true,
+  "comparison_report_independently_recomputed": true,
+  "previous_local_prediction_replay_exact": 6000,
+  "previous_local_exact_logit_hashes": 4,
+  "previous_local_logit_hashes_total": 20,
+  "previous_local_max_abs_loss_difference": 5.960464477539063e-8,
+  "source_training_steps": 2048,
+  "reconstruction_training_steps": 0,
+  "counts": {
+    "validation": {
+      "36011": {
+        "original": 300,
+        "small": 287,
+        "large": 299
+      },
+      "36012": {
+        "original": 300,
+        "small": 300,
+        "large": 300
+      }
+    },
+    "held": {
+      "36011": {
+        "original": 300,
+        "small": 270,
+        "large": 299
+      },
+      "36012": {
+        "original": 300,
+        "small": 299,
+        "large": 297
+      }
+    }
+  },
+  "gates": {
+    "3B_all_sources": true,
+    "200M_all_sources": false,
+    "3B_noninferior_all": false,
+    "3B_advantage_5pp_all": false
+  },
+  "limitations": [
+    "Local replay previously performed from exact pre-cold weights; final material byte-identical. Not full Theta rerun or source training rerun.",
+    "Cross-runtime nonzero logits not bit-exact; precise cause unisolated.",
+    "Two independently trained networks on one new synthetic task; no general assimilation or universal size superiority."
+  ],
+  "admission": false
+}
