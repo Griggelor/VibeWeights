@@ -1,0 +1,144 @@
+{
+  "contract": "dev362-independent-saved-material-audit-v1",
+  "head": "0df77ff12d579276fc1191221e264926537b72cc",
+  "run": 48665054032,
+  "artifacts": [
+    {
+      "dev": 362,
+      "run": 48665054032,
+      "id": 16465355106,
+      "bytes": 92823,
+      "sha256": "184d8e9c4942ffdf208cc4743203ef43f863ae770186eb295e92308af9d9b814",
+      "name": "dev362-artifact-16465355106.zip",
+      "member_sha256": {
+        "latents.safetensors": "1537a20b59b9a8347d4c323064e4cfc72cbc7f4521e83b7e6714caaf8c0897c8",
+        "manifest.json": "ebc284547a87fd1ac2e7c4fae4e700092c17ff46fdfbf01ae00dfda42321ddab"
+      }
+    },
+    {
+      "dev": 362,
+      "run": 48665054032,
+      "id": 16463699510,
+      "bytes": 82325,
+      "sha256": "5c176edb86076a310ec6a24ceb56db8747a6061834b2ac810eac3c933a27154c",
+      "name": "dev362-artifact-16463699510.zip",
+      "member_sha256": {
+        "initial.safetensors": "0d3e048d1caa004caf09c6cd4ee5abfc05ebf0e2d52c137a240ff84131bee906",
+        "refined.safetensors": "bffa9ffe81882ba2c130db1be32c9359410efee7669652d8cd0e2e23476d7085",
+        "report.json": "abbdea294438a5f78bee7b2669a8e56f63ce97410f48d2cf77f0116eaae0f25c",
+        "zero_latent.safetensors": "5852f72f150b8f48e83d65c17417535bb3f15e23e7404f6e3373fe9afa476f96"
+      }
+    },
+    {
+      "dev": 362,
+      "run": 48665054032,
+      "id": 16465835222,
+      "bytes": 83125,
+      "sha256": "7f9e2177f806182d493f8f611fc9efc89e10a78a9dce1951cb82ff9f56673074",
+      "name": "dev362-artifact-16465835222.zip",
+      "member_sha256": {
+        "initial.safetensors": "0d3e048d1caa004caf09c6cd4ee5abfc05ebf0e2d52c137a240ff84131bee906",
+        "refined.safetensors": "bffa9ffe81882ba2c130db1be32c9359410efee7669652d8cd0e2e23476d7085",
+        "report.json": "abbdea294438a5f78bee7b2669a8e56f63ce97410f48d2cf77f0116eaae0f25c",
+        "zero_latent.safetensors": "5852f72f150b8f48e83d65c17417535bb3f15e23e7404f6e3373fe9afa476f96",
+        "cold.json": "36b52779f75272782ea88336d0b5f35f3030ba7ec3599262aebf693a1415de0f"
+      }
+    },
+    {
+      "dev": 362,
+      "run": 48665054032,
+      "id": 16465940315,
+      "bytes": 2930,
+      "sha256": "af73eee7029c0a70a8dc5a3bbd8e2495cee68a139217a66ed1724c8020a0b1a4",
+      "name": "dev362-artifact-16465940315.zip",
+      "member_sha256": {
+        "report.json": "ab7d6407d59b2177804b34665244c0e2a6a0eeae02f9bc73a0a31fed673f3cdd"
+      }
+    },
+    {
+      "dev": 362,
+      "run": 48665054032,
+      "id": 16465616679,
+      "bytes": 6032,
+      "sha256": "ce8d3de0fc10401816d9bdf2d6c14f1fec13a63a3aaf033aa74c55a91dd71a0b",
+      "name": "dev362-artifact-16465616679.zip",
+      "member_sha256": {
+        "report.json": "ab7d6407d59b2177804b34665244c0e2a6a0eeae02f9bc73a0a31fed673f3cdd",
+        "cold.json": "df27066e2a18d6215ee88b84eb51721ddd25f6bcf02624d15c8b92a62558ffc7"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "all_outer_and_member_sha256_verified": true,
+  "pre_cold_members_byte_identical": true,
+  "restore_cold_actual_equals_report": true,
+  "readout_cold_actual_equals_report": true,
+  "latent_bundle_tensors_equal_dev361": true,
+  "original_weights_in_bundle": false,
+  "decoded_weights_in_bundle": false,
+  "restored_state_and_file_hashes_verified": true,
+  "historical_state_exact": false,
+  "historical_relative_l2": {
+    "initial": 0.006388248156865771,
+    "refined": 0.0067928523633482545
+  },
+  "historical_max_abs_diff": {
+    "initial": 0.00390625,
+    "refined": 0.00390625
+  },
+  "historical_nonzero_weight_differences": {
+    "initial": 10877,
+    "refined": 11079,
+    "total_elements": 14666
+  },
+  "local_torch": "2.10.0+cpu",
+  "locally_recomputed_predictions_exact": 1800,
+  "locally_recomputed_logit_hashes_exact": 6,
+  "local_max_abs_loss_difference": 0,
+  "counts": {
+    "validation": {
+      "initial": [
+        296,
+        300
+      ],
+      "refined": [
+        300,
+        300
+      ],
+      "zero_latent": [
+        30,
+        300
+      ]
+    },
+    "held": {
+      "initial": [
+        289,
+        300
+      ],
+      "refined": [
+        291,
+        300
+      ],
+      "zero_latent": [
+        30,
+        300
+      ]
+    }
+  },
+  "historical_prediction_disagreements": {
+    "validation": {
+      "initial": 0,
+      "refined": 0
+    },
+    "held": {
+      "initial": 3,
+      "refined": 1
+    }
+  },
+  "limitations": [
+    "Template invariance and exact restore cold are reported by CI, no independent full Theta rerun.",
+    "Cross-run weight and prediction identity fail; cause not isolated.",
+    "One retrospective synthetic task; no new held qualification or compression claim."
+  ],
+  "admission": false
+}
