@@ -1,0 +1,50 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-10",
+  "target": "2ed1d8551a102f8b222977410b2a6b522ba98eee",
+  "draft": true,
+  "scope": "Exact trained reference retention dev352 final and pre-cold, bounded retention FAIL, no admission.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev352-final",
+      "artifacts": [
+        {
+          "dev": 352,
+          "run": 48647180716,
+          "id": 16455924987,
+          "bytes": 1117745,
+          "sha256": "5658a013303685e2e534a20638cda06636ec06ff34387bf29ba9565b9d7fd1f9",
+          "name": "dev352-artifact-16455924987.zip",
+          "member_sha256": {
+            "latents.safetensors": "743f143285816b2966efa648d01419c4b4e0afd1e852669a6173ca1e387480d6",
+            "lape.safetensors": "311681602019e86aedefc51ff577991faa9180fbc15d302b4cb94ff650c4eede",
+            "original.safetensors": "7c8d84a056b55608a777fbc143c804521a6f3632b004b3289060a04fe5863bd3",
+            "preheld.json": "d16c2ff3d3878617f6a050e2aef91b538b94fe4cf07765569ca66eda2a1bbf79",
+            "reconstructed.safetensors": "39f5a4eb4d198f0ba4d99626b7ba6abe95da6dc9e6964100ed431c8abd52b257",
+            "report.json": "247e3b99c5eba2a71d89536bbad0650d5d0a81d1730bfeea74f1312602c51b5f",
+            "training.json": "43b918610cc9d24616f04e4262fd98ae1426a83a46a721d7d32947cfc6230f2a",
+            "cold.json": "3f59d62c77934086524d55bd6c2a1fd808ae4f6e69b063f8c82b84c2678e3238"
+          },
+          "final_cold": true
+        },
+        {
+          "dev": 352,
+          "run": 48647180716,
+          "id": 16455543137,
+          "bytes": 1111799,
+          "sha256": "adfb962659b3170d8cbae1ad04f7ca6b24fa514b50179f3a39931cb8627d7a9f",
+          "name": "dev352-artifact-16455543137.zip",
+          "member_sha256": {
+            "latents.safetensors": "743f143285816b2966efa648d01419c4b4e0afd1e852669a6173ca1e387480d6",
+            "lape.safetensors": "311681602019e86aedefc51ff577991faa9180fbc15d302b4cb94ff650c4eede",
+            "original.safetensors": "7c8d84a056b55608a777fbc143c804521a6f3632b004b3289060a04fe5863bd3",
+            "preheld.json": "d16c2ff3d3878617f6a050e2aef91b538b94fe4cf07765569ca66eda2a1bbf79",
+            "reconstructed.safetensors": "39f5a4eb4d198f0ba4d99626b7ba6abe95da6dc9e6964100ed431c8abd52b257",
+            "report.json": "247e3b99c5eba2a71d89536bbad0650d5d0a81d1730bfeea74f1312602c51b5f",
+            "training.json": "43b918610cc9d24616f04e4262fd98ae1426a83a46a721d7d32947cfc6230f2a"
+          }
+        }
+      ]
+    }
+  }
+}
