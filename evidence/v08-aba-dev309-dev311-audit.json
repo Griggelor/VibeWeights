@@ -1,0 +1,147 @@
+{
+  "contract": "aba-dev309-dev311-actual-audit-v1",
+  "date": "2026-12-08",
+  "scope": "Local ZIP and SHA verification, all five material file hashes and independently reconstructed tensor-state hashes, dev309 preheld and 144 arm scoring rows including order and neutral counts and option mean/sum comparison, dev311 parity/processed-token/timing ratio recomputation in both processes, both cold row equalities. No independent full model execution locally; source unchanged per reports.",
+  "dev309": {
+    "head": "404a5420a89d338c71f13a9e01e4352812c7fedc",
+    "run": 48135318021,
+    "job": 147722119554,
+    "artifact": 16206208718,
+    "zip_sha256": "d282fc0d30b8609339c2198f57928974cafed6f653f9b82bac35f6679b2eaa70",
+    "report_sha256": "32ac0a2328ece2f613dc40baebf79fc61ab365e092eb6f61eb1ba94594724e95",
+    "cold_sha256": "461ffcda2ac74e95cad15dae49267e9fdea22d21f339128a096fc8f7b6b95c39",
+    "preheld_sha256": "fdc54a30833da9f26684350dfeb1daed9e2b58a5ec8f83bd74fa3be840844fdb",
+    "cohort": "cf31969aeb144cc751a77cb08c659aac7777466e883b2d7fffd9fd42101707e1",
+    "optimizer_steps": 144,
+    "native_gradient_forwards": 288,
+    "held_skill": 16,
+    "held_neutral": 8,
+    "held_arm_rows": 144,
+    "source_and_prior_unchanged": true,
+    "cold_exact": true,
+    "preheld_equal": true,
+    "summary": {
+      "base": [
+        0,
+        0,
+        12,
+        7,
+        8
+      ],
+      "prior": [
+        1,
+        0,
+        12,
+        9,
+        1
+      ],
+      "ce": [
+        2,
+        1,
+        12,
+        9,
+        2
+      ],
+      "contrastive": [
+        2,
+        1,
+        14,
+        10,
+        2
+      ],
+      "retentive": [
+        1,
+        0,
+        13,
+        9,
+        4
+      ],
+      "shuffle": [
+        2,
+        0,
+        14,
+        10,
+        3
+      ]
+    },
+    "metric_order": [
+      "correct",
+      "both_orders",
+      "option_mean_correct",
+      "option_sum_correct",
+      "neutral_exact"
+    ],
+    "materials": {
+      "prior": {
+        "file": "ac6186fa1881d969139012f62c44a720490e077f7fd705270cce72b2cba78f61",
+        "state": "dec7ae1d653904be8c3cc6d65eb80b83d3c13a9fc5ee34b5d4f82dfead029511"
+      },
+      "ce": {
+        "file": "8a9023af8ebad31c78142a7365932b443d97275cf03b447ec9e4510d4e287a6c",
+        "state": "4ee1e555e9bb4f5f7df301eeb6ae2724f36a7811567e4dad5cfd589de3de3597"
+      },
+      "contrastive": {
+        "file": "acacfe23cd153a3c3c4440a81f1d348a9a24cbc163cf1bf3df552017e68254fc",
+        "state": "40b9b44ac23884386d4c3fbf35c4913acdb4a07378dbb41b2b0d7810f0638fb4"
+      },
+      "retentive": {
+        "file": "929b58a1e306065726f0c90dd97fb0f887f7b73fe6af617e26d9f2e2f9d5e262",
+        "state": "176a65314f5b6821df0bedb5f5d1874170bc0b236d5023f18ce29ab641432f4a"
+      }
+    },
+    "forced_gain_gate": false,
+    "order_gate": false,
+    "option_preference_gate": true,
+    "retention_gate": false,
+    "source_shuffle_gate": false,
+    "bounded_continuation_gate": false,
+    "notes": "Option preference is restricted teacher-forced candidate content likelihood and length sensitive, not unconstrained answer. Unknown DORVEN name frequently triggers long invented meanings/instructions. Strict whole-answer scoring preserved; no retrospective rescoring. Poor transfer of dev306 prior across new prompts."
+  },
+  "dev311": {
+    "head": "f50665b20c9868b5cfd40e116a28932caf3f0f79",
+    "run": 48144239250,
+    "job": 147753755680,
+    "artifact": 16205659141,
+    "zip_sha256": "ff2d0eb1619feedb0a6358bc05ce83b876781aa0f72da520c404ba9b10a7bb2d",
+    "report_sha256": "0802480ef0144f33f10565ad90cbcf657eca6ae5b067f916462db31dff9cac74",
+    "cold_sha256": "6cc91a878e3e83db461dd4d6b3bf7675b1cb4d2fc11ac6c3bc4a30e43b176397",
+    "cohort": "1d28fd1c32024143a8d6e577f1fbdde7786abb1e134d9ab2a0c39436d2e917c6",
+    "prior_file": "d7ee88394e82df77ffbc71d723651473ac66cd180589c3ba1624baf50207b175",
+    "prior_state": "3bd489582b9b43a064eb53c3a127488b0c7b30b6c8c847676da056d19481412e",
+    "training_steps": 0,
+    "source_and_adapter_unchanged": true,
+    "cold_exact": true,
+    "technical_cache_gate": true,
+    "max_abs_error_gate": 0.002,
+    "max_kl_gate": 0.00001,
+    "summary": {
+      "base": {
+        "parity": 6,
+        "cases": 6,
+        "max_abs_error": 0.0000324249267578125,
+        "max_kl": 1.2589255504735775e-7,
+        "full_processed_tokens": 3169,
+        "cached_processed_tokens": 369,
+        "full_seconds": 46.48389587099999,
+        "cached_seconds": 10.984257885999995,
+        "observed_speed_ratio": 4.23186494285118,
+        "cold_speed_ratio": 4.198439321386152
+      },
+      "adapter": {
+        "parity": 6,
+        "cases": 6,
+        "max_abs_error": 0.00006866455078125,
+        "max_kl": 1.1155162127352014e-7,
+        "full_processed_tokens": 2629,
+        "cached_processed_tokens": 360,
+        "full_seconds": 38.65468244899998,
+        "cached_seconds": 9.946870900000022,
+        "observed_speed_ratio": 3.8861148232053453,
+        "cold_speed_ratio": 3.8435593278448987
+      }
+    },
+    "notes": "Small FP32 CPU timing sample, no GPU or production speed claim. Cross-method logits numerically close, not bit-identical; exact cold within each method."
+  },
+  "admission": false,
+  "raw_expiry": "2027-03-08"
+}

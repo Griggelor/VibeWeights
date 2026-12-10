@@ -1,0 +1,253 @@
+{
+  "contract": "dev341-saved-record-audit-v1",
+  "head": "8e0001764bf8b6c6cb980fd7d97495c40a776a5f",
+  "cohort": "6da61ad432064dbed48e58819bb6fa1973f3da244de7b9bba639d97f3b620884",
+  "source_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+  "artifacts": [
+    {
+      "dev": 341,
+      "run": 48486308861,
+      "id": 16373536747,
+      "bytes": 180194,
+      "sha256": "be0fb21b29bad70b73bd51a4729d3ffcb5c5c751e9dea879c03abff6a3298711",
+      "name": "dev341-artifact-16373536747.zip",
+      "member_sha256": {
+        "preheld.json": "bdaccdb4cab8cf301667fe359f3e647bf15f2f628c961e687fc6661326e29c98",
+        "report.json": "c78d631803a6b0fdf7eb3ff29341174d664aefb1ea54b186a074ab004ed49ff6",
+        "cold.json": "d2f9f1104d09713c57f19b9d28c96af4db1b9ce5219455994e348fe4dc1615aa"
+      }
+    },
+    {
+      "dev": 341,
+      "run": 48486308861,
+      "id": 16374425180,
+      "bytes": 126663,
+      "sha256": "8389be13e4bc859c3fcac8803c8d14d52929388152cd8437b83b45f9b7cbc452",
+      "name": "dev341-artifact-16374425180.zip",
+      "member_sha256": {
+        "preheld.json": "bdaccdb4cab8cf301667fe359f3e647bf15f2f628c961e687fc6661326e29c98",
+        "report.json": "c78d631803a6b0fdf7eb3ff29341174d664aefb1ea54b186a074ab004ed49ff6"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "cold_saved_exact": true,
+  "pre_cold_members_exact": true,
+  "counts": {
+    "validation": {
+      "forwards": 64,
+      "pairs": 256,
+      "gate": false
+    },
+    "held": {
+      "forwards": 96,
+      "pairs": 384,
+      "gate": false
+    }
+  },
+  "selected": "middle",
+  "thresholds": {
+    "literal": {
+      "entity": 0.999,
+      "field": 0.999
+    },
+    "lexical": {
+      "entity": 0.999,
+      "field": 0.999
+    },
+    "embedding": {
+      "entity": 0.999,
+      "field": 0.999
+    },
+    "middle": {
+      "entity": 0.85,
+      "field": 0.85
+    },
+    "late": {
+      "entity": 0.95,
+      "field": 0.75
+    },
+    "final_state": {
+      "entity": 0.9,
+      "field": 0.9
+    }
+  },
+  "validation": {
+    "literal": [
+      [
+        16,
+        16
+      ],
+      [
+        0,
+        16
+      ]
+    ],
+    "lexical": [
+      [
+        16,
+        16
+      ],
+      [
+        0,
+        16
+      ]
+    ],
+    "embedding": [
+      [
+        16,
+        16
+      ],
+      [
+        0,
+        16
+      ]
+    ],
+    "middle": [
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        16
+      ]
+    ],
+    "late": [
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        16
+      ]
+    ],
+    "final_state": [
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        16
+      ]
+    ]
+  },
+  "held": {
+    "literal": [
+      [
+        24,
+        24
+      ],
+      [
+        0,
+        24
+      ]
+    ],
+    "lexical": [
+      [
+        24,
+        24
+      ],
+      [
+        0,
+        24
+      ]
+    ],
+    "embedding": [
+      [
+        24,
+        24
+      ],
+      [
+        0,
+        24
+      ]
+    ],
+    "middle": [
+      [
+        7,
+        24
+      ],
+      [
+        1,
+        24
+      ]
+    ],
+    "late": [
+      [
+        0,
+        24
+      ],
+      [
+        0,
+        24
+      ]
+    ],
+    "final_state": [
+      [
+        0,
+        24
+      ],
+      [
+        0,
+        24
+      ]
+    ]
+  },
+  "group_order": [
+    "exact",
+    "alias"
+  ],
+  "selected_operand_accuracy": {
+    "validation": {
+      "entity_exact": [
+        128,
+        128
+      ],
+      "entity_alias": [
+        128,
+        128
+      ],
+      "field_exact": [
+        82,
+        128
+      ],
+      "field_alias": [
+        87,
+        128
+      ]
+    },
+    "held": {
+      "entity_exact": [
+        192,
+        192
+      ],
+      "entity_alias": [
+        192,
+        192
+      ],
+      "field_exact": [
+        141,
+        192
+      ],
+      "field_alias": [
+        109,
+        192
+      ]
+    }
+  },
+  "checked": [
+    "unique feature and pair identities, split name/phrase/text disjointness, position bounds and disjointness, hash syntax",
+    "labels reconstructed from saved feature identities, lexical/literal recalculated, finite cosine bounds",
+    "validation balanced accuracy thresholds and selection recalculated, all paired groups and family gate counts recomputed"
+  ],
+  "diagnostic_pass": false,
+  "training_steps": 0,
+  "admission": false,
+  "limitations": [
+    "No native inference, re-tokenization, original model-state rehash or vector cosine recomputation; vectors are represented only by hashes.",
+    "Saved cohort split disjointness independently checked, not full cohort digest reconstruction."
+  ]
+}
