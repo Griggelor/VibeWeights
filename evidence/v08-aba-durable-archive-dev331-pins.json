@@ -1,0 +1,32 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-09",
+  "target": "77938f68d193ff649e17fe37b14fba76a1e29468",
+  "draft": true,
+  "scope": "Exact final original Actions ZIPs dev330 and dev331, including failed scientific gates; not a model or application release. Extends separate archived 39 ZIPs through dev329.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev330-331",
+      "artifacts": [
+        {
+          "dev": 330,
+          "run": 48314610663,
+          "id": 16292216537,
+          "bytes": 6367635,
+          "sha256": "86907e9084828377983921071515ffc7dc1accf3037cc072ce09c5639138fc9c",
+          "name": "dev330-artifact-16292216537.zip",
+          "final_cold": true
+        },
+        {
+          "dev": 331,
+          "run": 48317807476,
+          "id": 16303086064,
+          "bytes": 588398,
+          "sha256": "5ffd66e7a3cd2752f20b62f2e99cde743740b5fb0b884e904b4f8afbcfc14a36",
+          "name": "dev331-artifact-16303086064.zip",
+          "final_cold": true
+        }
+      ]
+    }
+  }
+}
