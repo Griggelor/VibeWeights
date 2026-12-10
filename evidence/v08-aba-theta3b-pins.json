@@ -1,0 +1,40 @@
+{
+  "contract": "dev356-theta3b-immutable-pins-v1",
+  "repo": "weightspacelabs/theta-3B",
+  "revision": "c77103ee498173e4edc96278fc4fcf2957be4cb4",
+  "code_revision": "7953fb4206bb00522661e397c56a4da22c9bd74d",
+  "discovery_run": 48656384174,
+  "discovery_artifact": 16460467458,
+  "discovery_zip_sha256": "e87b74852a1f976e593ed3f4615908336d8b8fd517e19f36243658d60cdd3fbc",
+  "discovery_report_sha256": "1b77cbaa14a20c2819644f4e22cc8e1979e97869e81089080b26494a93f9ab29",
+  "config": {
+    "d_model": 3072,
+    "num_layers": 14
+  },
+  "files": {
+    "config.json": {
+      "bytes": 110,
+      "sha256": "2a89eb34d448f22d9832545ac3268d98dccdc65919d43df2cb0ad271b8699b59"
+    },
+    "model/config.json": {
+      "bytes": 42,
+      "sha256": "357f952854079065e8031fdb3b084a30ddb275560c16898c6b660f334b2e7e68"
+    },
+    "model/model.safetensors": {
+      "bytes": 13069345312,
+      "sha256": "648278f7303f30085f74d9a8131416c2c0d782ba0c32cb8c626ab05d648dce8b"
+    },
+    "preprocessing/lape_config.json": {
+      "bytes": 440,
+      "sha256": "4329e20491cbc5316718cf5aefb74ee56d650403607564e90349a0e015e15170"
+    },
+    "preprocessing/lape_index.json": {
+      "bytes": 117610114,
+      "sha256": "b654ac413a57ae8324119bc1677ed066efb83c6dc8bc9f43325d25a91784d535"
+    },
+    "preprocessing/lape.safetensors": {
+      "bytes": 1628102752,
+      "sha256": "cec11468762c75ee42fb50ecc1a275e3705b546671613ec472113d44dc173178"
+    }
+  }
+}
