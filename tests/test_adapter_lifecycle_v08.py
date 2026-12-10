@@ -64,3 +64,14 @@ def test_tamper_and_policy_drift(tmp_path):
     with c.db:c.db.execute('UPDATE adapter_construction_events_v1 SET record=?',(json.dumps(value),))
     with pytest.raises(ContractError,match='integrity'):l.history('cycle')
     c.close()
+
+
+def test_realistic_template_split_budget():
+    from vibeweights.adapter_lifecycle import _data,MAX_SPLIT_TOKENS
+    g=torch.Generator().manual_seed(302)
+    xs=[torch.randn(1,128,32,generator=g) for _ in range(9)]
+    valid=[(x,x.clone(),x*.01) for x in xs[:8]]
+    _,meta=_data(valid)
+    assert meta['tokens']==MAX_SPLIT_TOKENS==1024
+    with pytest.raises(ContractError,match='token budget'):
+        _data(valid+[(xs[8],xs[8].clone(),xs[8]*.01)])
