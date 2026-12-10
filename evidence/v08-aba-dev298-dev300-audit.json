@@ -1,0 +1,139 @@
+{
+  "contract": "aba-dev298-dev300-actual-artifact-audit-v1",
+  "date": "2026-12-08",
+  "scope": "Downloaded ZIP integrity, exact file and safetensors tensor-state SHA checks, report-row metric recomputation; no independent original model inference performed locally.",
+  "dev298": {
+    "head": "81927511d090f2d2248a8de8033cbaf95e0f0ab6",
+    "run": 48102260028,
+    "job": 147604452413,
+    "artifact": 16187951378,
+    "zip_sha256": "2c8dda1f39047d2d6738bed2e314ede51f3274561ce4f8baac84b0cc48205805",
+    "report_sha256": "2dd6267d15fb6b1d3488f8c424ddda192fab9c11219bd71c046a4eb8e6e3d121",
+    "cold_sha256": "6743212926530f687d55547ae03c064bf0f5e6c703ba2e58092846386d952374",
+    "cohort": "3bb6d62da3494a14f44a92915731c9759e18396581b44dde827864cd8ec1f39b",
+    "optimizer_steps": 384,
+    "all_four_material_state_and_file_hashes_verified": true,
+    "cold_exact": true,
+    "cold_rows_equal": true,
+    "source_unchanged": true,
+    "head_parity_max_error": 0.000014781951904296875,
+    "correct": {
+      "baseline": [
+        3,
+        5
+      ],
+      "learned": [
+        5,
+        5
+      ],
+      "self_only": [
+        6,
+        6
+      ],
+      "shuffle": [
+        6,
+        6
+      ],
+      "remove_first": [
+        3,
+        5
+      ],
+      "remove_second": [
+        5,
+        5
+      ]
+    },
+    "rule_order": [
+      "TAVIK",
+      "NELUM"
+    ],
+    "held_per_rule": 12,
+    "neutral_retained": 8,
+    "learned_local_activation": [
+      7,
+      10
+    ],
+    "neutral_active": 0,
+    "bounded_gain_gate": false,
+    "retention_gate": true,
+    "local_activation_gate": false,
+    "causal_removal_gate": false,
+    "source_specific_gate": false,
+    "a3_bounded_gate": false
+  },
+  "dev300": {
+    "head": "bda7ea1ba6c9c1fc75a89e4f0ab07ed6dbf1c89d",
+    "run": 48110678674,
+    "job": 147634526689,
+    "artifact": 16188444347,
+    "zip_sha256": "1de96d0b868bc0628df43757558943895753010943f3c409496e48fcea8d07f6",
+    "report_sha256": "d44d55b2d8a6de681d404d7dde1c6d18f6b6ed1f60065c6299841b0bcdee3720",
+    "cohort": "abcca89ef68994f08feb98ca81e5de1c0c8387007a9082477dcdad42755a4116",
+    "preheld_sha256": "237e431e6b0fc4d6aeb7a61d23f77ac4744088761613a8be6052d73c6550ba52",
+    "preheld_decisions_equal": true,
+    "constructor_file_sha256": "beaa68e4259d67693e0e1c558b8d28324266aee62e1fc64066469a4699892935",
+    "constructor_state_sha256": "ec4092858833dd240799c2e354b102a5dae1ba489f0ea9f0b63a014fc746d596",
+    "all_five_material_file_state_hashes_verified": true,
+    "practice_opportunities": 13,
+    "new_opportunities": 6,
+    "native_capture_calls": 26,
+    "steps": {
+      "prior_candidates": 1872,
+      "new_candidates": 864,
+      "constructor": 400,
+      "total": 3136
+    },
+    "selected_actions": [
+      "raw8",
+      "raw32",
+      "raw32",
+      "rms32",
+      "skip",
+      "skip"
+    ],
+    "new_pairs": [
+      [
+        2,
+        6
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        14,
+        22
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        18,
+        18
+      ]
+    ],
+    "mean_selected_utility": 0.34674343211783304,
+    "fixed_utilities": {
+      "skip": 0.6666666666666666,
+      "raw8": 0.4467844408750534,
+      "raw32": 0.30430795658793713,
+      "rms32": 0.5120788358648618
+    },
+    "uniform_expected_utility": 0.48245947499862973,
+    "oracle_utility": 0.2725267949948708,
+    "no_unnecessary_growth_gate": true,
+    "useful_construction_gate": true,
+    "transfer_selection_gate": false,
+    "reload_exact": true,
+    "source_unchanged": true,
+    "full_a4_pass": false,
+    "semantic_gain_pass": false
+  },
+  "promotion": false,
+  "raw_artifact_expiry": "2027-03-08"
+}

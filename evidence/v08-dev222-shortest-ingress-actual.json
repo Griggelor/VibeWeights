@@ -1,0 +1,459 @@
+{
+  "contract": "serial-shortest-ingress-proposal-v1",
+  "inputs_sha256": "f71c3abefee325d5206e00b0269aae80457cda864e3efff5016c7fb16cf4bda4",
+  "outcome": "PROPOSED_ONLY",
+  "observations": [
+    {
+      "index": 0,
+      "context": 26,
+      "payload_sha256": "5a9519d3a6cec479969b97674e95fa271dafb32f5be9ea399551c228085d872e",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "7e4985c23cf182d22d6824877b0a16f2f6690d3e47f63041bcc9860eb7670bb2",
+      "native_episode": false
+    },
+    {
+      "index": 1,
+      "context": 26,
+      "payload_sha256": "69437d0a976e31768bfde264afd326a703cf5558329ad1c235ca5dc6604faa8d",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "6ed90b2b3c776f17c8a4659b5ce4da326e1855cccc7326b58aa6b13e7a0a18b1",
+      "native_episode": false
+    },
+    {
+      "index": 2,
+      "context": 26,
+      "payload_sha256": "368277fc1ada7d90a152f0c0e0f07febaebc7dfb1b700106078abad118a3aaf0",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "fd0cdee717b52264903c2f8005e98c4324ec673e3fd186963eedc6e950853ed8",
+      "native_episode": false
+    },
+    {
+      "index": 3,
+      "context": 26,
+      "payload_sha256": "3ef474460ab20be89150e0ee6b3b136dae2cc3479d51b9e6d75143a60012933d",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "f0987c359a1e0a06d8067847a4152dd5d4490b8d49cfe1f10aad3bf01d03e682",
+      "native_episode": false
+    },
+    {
+      "index": 4,
+      "context": 26,
+      "payload_sha256": "1d3527df844fd5b340ba612ad1d891622f61ed1f9eb73bbf4c40029ef193b763",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "98998d8269d641dc3f125867b150a061545cf67941294e34313db8da093cf94e",
+      "native_episode": false
+    },
+    {
+      "index": 5,
+      "context": 26,
+      "payload_sha256": "ab08494135a4c2abc33beff2cec6822b45a2302a1aedf974ceb89a63d3434866",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "72a5f7ce1c998bf1c67b6d22c308b2b3be65b23484977bc58e6466ddfcf17aff",
+      "native_episode": false
+    },
+    {
+      "index": 6,
+      "context": 26,
+      "payload_sha256": "f079de985406c46baea0e065760929f05e1b9e2ba1c426638d4e3a1552f83524",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "371c47f1b579e4b12a9c2e9606a47b20f8c91864d644e8aecfa4eda19043ae1c",
+      "native_episode": false
+    },
+    {
+      "index": 7,
+      "context": 26,
+      "payload_sha256": "93fe5bbb3a3aea1e7af8efabd33fa6fb674f0f42cc22cebf48097e6df9e059eb",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "7e4985c23cf182d22d6824877b0a16f2f6690d3e47f63041bcc9860eb7670bb2",
+      "native_episode": false
+    },
+    {
+      "index": 8,
+      "context": 26,
+      "payload_sha256": "c0a2aaab5a334a3a669e0035751a82d8eac67f7d8a2f2de913865e125567c661",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "ee1bf67302a995287953b8c6e1b334afe80b67f51acd80204cab921fbbbf525d",
+      "native_episode": false
+    },
+    {
+      "index": 9,
+      "context": 26,
+      "payload_sha256": "fde68276329f976ae9b682a8a4e6e1d4eb16ef9ebd569f1096421a2f02619083",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "ee2791769d587a52a349acd426a40822abddb5f9eefff8f052cb334a620a8d92",
+      "native_episode": false
+    },
+    {
+      "index": 10,
+      "context": 26,
+      "payload_sha256": "8fa3e407bb83a15f456f771c80416ae4b14383245375dd5bdc7cbf7c608852a2",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "c5ca5b34ddc4f926543d8072ae08a3ee273605320536f26e70b257ea7aea3bcd",
+      "native_episode": false
+    },
+    {
+      "index": 11,
+      "context": 26,
+      "payload_sha256": "f6c7fd7b7e40cf6368490705ec2a939a8ef7705fcf5e1def1e142a4d3832212f",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "873eb376f55349d2e011f84e5c9463986dad4a74724191011e61a7023f69831e",
+      "native_episode": false
+    },
+    {
+      "index": 12,
+      "context": 26,
+      "payload_sha256": "0a63f4555dacd51fbd027d041054607485965ac38141059480880af3248e5892",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "4d0670e9ee5d7c8e90ef876d716ade80fa08b7f143d62fe478a047cbc7ecde5c",
+      "native_episode": false
+    },
+    {
+      "index": 13,
+      "context": 26,
+      "payload_sha256": "0b82929c2ebf4b23ee5423eeef75dce1f758180592a7d844d4087c723bff3f0a",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "41c9909ceaa69b310f61e46d459898ba55b806460a882ea3f0bb331a2497e2c5",
+      "native_episode": false
+    },
+    {
+      "index": 14,
+      "context": 26,
+      "payload_sha256": "707a06111628144493f22d440a06d85e376af7e8f1aad8432f34f6754344a0e7",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "f1a50ee8506b3ff9e88141bb50d8968a1a8fec9f57b486f7218ab0f2c15403b5",
+      "native_episode": false
+    },
+    {
+      "index": 15,
+      "context": 26,
+      "payload_sha256": "47b65fa3dc14771497c285c994354442b32c4e5d0ae944de6ee4a113ac08c4e7",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "302ef0b3b7d0b761bc98e29563607bece8716090e06e4a9235becd9c2c62cae8",
+      "native_episode": false
+    },
+    {
+      "index": 16,
+      "context": 26,
+      "payload_sha256": "f74bb520dc22b8511b63e8034bbdab2ca57928b8056eed515486d4cd39d10048",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "f0987c359a1e0a06d8067847a4152dd5d4490b8d49cfe1f10aad3bf01d03e682",
+      "native_episode": false
+    },
+    {
+      "index": 17,
+      "context": 26,
+      "payload_sha256": "41879a1e96d159f91d8881b1686182b849e3958b288fa08cacc736712727b2ed",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "532c613072d9ac4adade055ad5a633163c64c84f66099a2ebc18fcf292b38fb1",
+      "native_episode": false
+    },
+    {
+      "index": 18,
+      "context": 26,
+      "payload_sha256": "ce1d10923b9f87e6418a0db188e40ba70ffee1e2e8eae47c531519454c6c6e9f",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "54774cdfea4c876b36d7f2ea44e7c472eb9c9dc40b904d07aa21e1772ff5020a",
+      "native_episode": false
+    },
+    {
+      "index": 19,
+      "context": 26,
+      "payload_sha256": "73cee5ce81e0b9fd894ad6e7d7b5aa4d87f908c7f3fd6c369e11662e974cd578",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "371c47f1b579e4b12a9c2e9606a47b20f8c91864d644e8aecfa4eda19043ae1c",
+      "native_episode": false
+    },
+    {
+      "index": 20,
+      "context": 26,
+      "payload_sha256": "48446abe64da33ea0412bf0d7793a32400285778904b3e2b0d02855ad20f4d8f",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "290471054282ecba2034bb330575e538fd5d0b0d4ea864fa7c291455914bccbd",
+      "native_episode": false
+    },
+    {
+      "index": 21,
+      "context": 26,
+      "payload_sha256": "11e2ccfcfdc6d23323d6482eb80514d2740601dec3330a7853e97e815a91ed26",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "9093530b8f2bb3e58c0999254bd5431364a41a5c796f5ec1f530ac987d706e6a",
+      "native_episode": false
+    },
+    {
+      "index": 22,
+      "context": 26,
+      "payload_sha256": "0177a01089296451d4d545771d9b0b06c4c0ff302be13110aab3bbcc69a985b3",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "ea79575baa4713cddf461fc01b9145f7deeb275ea95ed57068f31a4b051241eb",
+      "native_episode": false
+    },
+    {
+      "index": 23,
+      "context": 26,
+      "payload_sha256": "b5fce98a07850878f8bd80a632305bf00992e901a2a9b8d15616f6b8d76182d8",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "308b42894769023c0ae9a6cb6a69b8034120f1d542117e1ac437c0ca6331ac36",
+      "native_episode": false
+    },
+    {
+      "index": 24,
+      "context": 26,
+      "payload_sha256": "46fb7e4f0f21b0ac9d52a37600115c9df4f8a255cb1333a024f50fe4603c61ad",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "72a5f7ce1c998bf1c67b6d22c308b2b3be65b23484977bc58e6466ddfcf17aff",
+      "native_episode": false
+    },
+    {
+      "index": 25,
+      "context": 26,
+      "payload_sha256": "ac3ddbeb6ff237120b4b4324e8f295b26fabdafd691f36ba3bc0402c1310bd55",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "1242b688308a8d07be983dfedd97d5088460f9bd4eb430f4d97b5d9b8ec898d2",
+      "native_episode": false
+    },
+    {
+      "index": 26,
+      "context": 26,
+      "payload_sha256": "cf61dc1f0ea5c856a1c65eae09f38027f7ecbc45fa12c0b766ff3a2df89418d2",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "308b42894769023c0ae9a6cb6a69b8034120f1d542117e1ac437c0ca6331ac36",
+      "native_episode": false
+    },
+    {
+      "index": 27,
+      "context": 26,
+      "payload_sha256": "1555e9e9ca1fafd1a737f3fc93cc526f2abfb6b11481afeefbd8fb05dd3bc21d",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "1242b688308a8d07be983dfedd97d5088460f9bd4eb430f4d97b5d9b8ec898d2",
+      "native_episode": false
+    },
+    {
+      "index": 28,
+      "context": 26,
+      "payload_sha256": "38b9ca6833c08c4e4a7862c7e6c63029f594b92922a6032927baa3ba1408acc4",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "2b31b161ef41270204360b4cdf61b203a4491e7cd86b3ca5778771a004baaf0c",
+      "native_episode": false
+    },
+    {
+      "index": 29,
+      "context": 26,
+      "payload_sha256": "7c79efcfa529138b1d518ddc37803936c445b5ff904143efc52f4c140f4f0554",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "6ed90b2b3c776f17c8a4659b5ce4da326e1855cccc7326b58aa6b13e7a0a18b1",
+      "native_episode": false
+    },
+    {
+      "index": 30,
+      "context": 26,
+      "payload_sha256": "3baf55a0aa1967e83e40bf62b727d462e27db88cdfdf5c04b5591d60b752da63",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "54774cdfea4c876b36d7f2ea44e7c472eb9c9dc40b904d07aa21e1772ff5020a",
+      "native_episode": false
+    },
+    {
+      "index": 31,
+      "context": 26,
+      "payload_sha256": "20e3c43d22c06c34d6cdac2515a930c579ddff82b75c8bf641ec5a42211098ec",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "41c9909ceaa69b310f61e46d459898ba55b806460a882ea3f0bb331a2497e2c5",
+      "native_episode": false
+    },
+    {
+      "index": 32,
+      "context": 26,
+      "payload_sha256": "ba7f6fdd2db4ad50e0c48816cc55e68173179c57cb1ca027c1df8c5ae6a84b14",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "d4160fb45e98f7e11c772dd236c2defb9cab3dd7138a337c7cd23889c71a9bf8",
+      "native_episode": false
+    },
+    {
+      "index": 33,
+      "context": 26,
+      "payload_sha256": "6e303fc8b9fce316d26d3f7eb3a154ebff2d043553c473d3169749b25d1c8468",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "2b31b161ef41270204360b4cdf61b203a4491e7cd86b3ca5778771a004baaf0c",
+      "native_episode": false
+    },
+    {
+      "index": 34,
+      "context": 26,
+      "payload_sha256": "44c8bbb8f23d7311a7ffcd689f9399d365e86ad5592b556fb9a7a4a3a97153ad",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "c5ca5b34ddc4f926543d8072ae08a3ee273605320536f26e70b257ea7aea3bcd",
+      "native_episode": false
+    },
+    {
+      "index": 35,
+      "context": 26,
+      "payload_sha256": "76fa32e384e6e9c39ce42f4e6db71b291cc94e4c3781098da556f005894eb8e1",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "4d0670e9ee5d7c8e90ef876d716ade80fa08b7f143d62fe478a047cbc7ecde5c",
+      "native_episode": false
+    },
+    {
+      "index": 36,
+      "context": 26,
+      "payload_sha256": "60bd51b26440ecee5543ae68b0f337d1b07bf5cc9b92799ec9f6b92466160fa8",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "f1a50ee8506b3ff9e88141bb50d8968a1a8fec9f57b486f7218ab0f2c15403b5",
+      "native_episode": false
+    },
+    {
+      "index": 37,
+      "context": 26,
+      "payload_sha256": "f4118136abafeaed1ab1578e2cb28cbff61cbe01dc492ad46aba5f4f5d8eb22e",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "ee1bf67302a995287953b8c6e1b334afe80b67f51acd80204cab921fbbbf525d",
+      "native_episode": false
+    },
+    {
+      "index": 38,
+      "context": 26,
+      "payload_sha256": "c4fa6c9154b26895e303334587dc3fcd4ee6959c1b749c02bf16f879638c3e62",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "290471054282ecba2034bb330575e538fd5d0b0d4ea864fa7c291455914bccbd",
+      "native_episode": false
+    },
+    {
+      "index": 39,
+      "context": 26,
+      "payload_sha256": "194741ddc8b99bea5c614a72afe66a6310898c370dbe97b1f98c9752dea5d1a8",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "302ef0b3b7d0b761bc98e29563607bece8716090e06e4a9235becd9c2c62cae8",
+      "native_episode": false
+    },
+    {
+      "index": 40,
+      "context": 26,
+      "payload_sha256": "84848a1d99024f5af47d499aec15789e0d098d300ad33d8c334bad832ad0fdc8",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "873eb376f55349d2e011f84e5c9463986dad4a74724191011e61a7023f69831e",
+      "native_episode": false
+    },
+    {
+      "index": 41,
+      "context": 26,
+      "payload_sha256": "e29392fae82ef01cda918b1baacb26d4f498c742a27a9ecff4b4f2f69e7ec766",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "9093530b8f2bb3e58c0999254bd5431364a41a5c796f5ec1f530ac987d706e6a",
+      "native_episode": false
+    },
+    {
+      "index": 42,
+      "context": 26,
+      "payload_sha256": "1394ec3377f9b913f8e3dc25129bf8bd718578e7e772cab99f438180b5d4c2d2",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "ee2791769d587a52a349acd426a40822abddb5f9eefff8f052cb334a620a8d92",
+      "native_episode": false
+    },
+    {
+      "index": 43,
+      "context": 26,
+      "payload_sha256": "734475f0b8cfd09ba795a1acc12f47b5e0330d19394bc0954b1cfbdb9709a8fa",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "98998d8269d641dc3f125867b150a061545cf67941294e34313db8da093cf94e",
+      "native_episode": false
+    },
+    {
+      "index": 44,
+      "context": 26,
+      "payload_sha256": "9a271dce9c9a954a51b6816edb1f4d4bd4ec95b3ec8e099e8625a7c37608cd3e",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "ea79575baa4713cddf461fc01b9145f7deeb275ea95ed57068f31a4b051241eb",
+      "native_episode": false
+    },
+    {
+      "index": 45,
+      "context": 26,
+      "payload_sha256": "0ef2420f3d9a53e17dee69702a20726a992b2569ca6fc149c25024e04732259c",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "fd0cdee717b52264903c2f8005e98c4324ec673e3fd186963eedc6e950853ed8",
+      "native_episode": false
+    },
+    {
+      "index": 46,
+      "context": 26,
+      "payload_sha256": "06fb11ceb9962052daee3203f47b722b9dbe02e0788ca8b0bf63c92684cee019",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "532c613072d9ac4adade055ad5a633163c64c84f66099a2ebc18fcf292b38fb1",
+      "native_episode": false
+    },
+    {
+      "index": 47,
+      "context": 26,
+      "payload_sha256": "0e3dd8fd1ecd12e1f5e8f5f47d56310ce57a8340b87cdc4c0ee796b5ad162055",
+      "status": "UNKNOWN_REFUSED",
+      "structure": "d4160fb45e98f7e11c772dd236c2defb9cab3dd7138a337c7cd23889c71a9bf8",
+      "native_episode": false
+    }
+  ],
+  "known_observations": 0,
+  "contexts": [
+    {
+      "context": 26,
+      "observations": 48,
+      "distinct_payloads": 48,
+      "distinct_compatible_structures": 24,
+      "opaque_observations": 0,
+      "evidence_sha256": "2197f2bfea197327545b22c9c9c8e41f0618f01238c715d23a3bda5efe4c20b4",
+      "candidate_for_perception_proposal": true
+    }
+  ],
+  "original_registry": {
+    "21": 28,
+    "22": 10,
+    "23": 11,
+    "24": 16,
+    "77": 1,
+    "98": 29,
+    "99": 30
+  },
+  "proposed_registry": {
+    "21": 28,
+    "22": 10,
+    "23": 11,
+    "24": 16,
+    "26": 17,
+    "77": 1,
+    "98": 29,
+    "99": 30
+  },
+  "proposed_impulse_sha256": "39e522d247f45f0e98bcd2cb805c8844b52c9f5ca73e19d9a32304d0d1ba4af0",
+  "proposals": [
+    {
+      "context": 26,
+      "slot": 17,
+      "evidence_sha256": "2197f2bfea197327545b22c9c9c8e41f0618f01238c715d23a3bda5efe4c20b4",
+      "neutral_in_all_heads": true,
+      "status": "PROPOSED_ONLY"
+    }
+  ],
+  "heads_sha256": "617466b0f827b4c6660794c9d92fc132e5efba1d9a828613329ba0e8073098d5",
+  "native_episodes": 0,
+  "native_allocations": 0,
+  "learning_authorized": false,
+  "runtime_changed": false,
+  "admission_authorized": false,
+  "native_execution_authorized": false,
+  "perception_revision_authorized": false,
+  "competence_deficit_established": false,
+  "new_skill_claimed": false,
+  "session": "paired-redundant",
+  "checkpoint_sha256": "2b1ec33190781e78976c897af8bb8826c8182f22108c3baeefda1734b9c541a0",
+  "continuation_report_sha256": "c6bdd52c41018ca777d776541b54fbe6c41766b6f97d905157565355628b61e4",
+  "cohort_sha256": "4923278a626ee03f5ab4659fbce87b178d72c72a68119daee7b05618be403c79",
+  "teacher_sha256": "b5236940417b864d4927f161a54739567d91ce1f535bda90ea814584db92fafb",
+  "population_sha256": "593ab008612199f694f655d24a4c328035ebb73433cb525af02103284341b7ff",
+  "source_guard": {
+    "sha256": "07a79d6d88c39b73236832f5d69ebfc860d4b7a38bdea21dd6c62a7dedcaa941",
+    "rows": 10551,
+    "bytes": 24703338
+  },
+  "source_unchanged": true,
+  "actual_segment_files_sha256": [
+    "d769a2323699d86a63920b3940b604001545c298db4f10020e5ab0d6b3de49f4",
+    "18d16bdea045ee7016f0763143a5194aa8841f3490c81f591647b9c12744aa58"
+  ],
+  "actual_segment_stores_unchanged": true
+}
