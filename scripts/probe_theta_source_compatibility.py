@@ -151,7 +151,11 @@ def discover(prior,out):
         dest.write_bytes(path.read_bytes())
     index=index_rows(read(out/'metadata/preprocessing/lape_index.json'))
     lape=read(out/'metadata/preprocessing/lape_config.json')
-    require(lape.get('string_format')=='lape-v1' and lape.get('dim')==512,'upstream LAPE ABI')
+    # Preserve exact discovered evidence before enforcing the source ABI.
+    # Do not silently substitute upstream code defaults for checkpoint metadata.
+    abi_ok=lape.get('string_format')=='lape-v1' and lape.get('dim')==512
+    dump(out/'metadata-binding.json',dict(repo=REPO,revision=info.sha,code_revision=CODE,files=files,metadata_sha256=metadata,lape_abi_ok=abi_ok,lape_config=lape))
+    require(abi_ok,'upstream LAPE ABI; inspect preserved metadata-binding.json')
     if 'model/model.safetensors.index.json' in metadata:
         weightmap=read(out/'metadata/model/model.safetensors.index.json')['weight_map']
         require(set('model/'+v for v in weightmap.values())=={n for n in files if n.startswith('model/') and n.endswith('.safetensors')},'shard map')
