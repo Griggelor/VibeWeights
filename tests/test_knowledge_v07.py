@@ -265,3 +265,79 @@ def test_live_related_skips_stale_and_hypothetical_destinations(tmp_path):
         with pytest.raises(ContractError):
             l.related(A,origin.id,'supports',live=True)
         assert l.related(A,origin.id,'supports')==(stale.id,hypothesis.id,valid.id)
+
+
+def test_loaded_revision_revalidated_after_other_expert_correction(tmp_path):
+    path=tmp_path/'k'
+    with KnowledgeLedger(path) as l, KnowledgeLedger(path) as writer:
+        base=put(l,'premise')
+        derived=put(l,'derived',(7,),parents=(base.id,))
+        calls=[]
+        class Reader:
+            id='a-reader'
+            def relevant(self,s):return True
+            def memory_action(self,s,view):
+                calls.append(('action',tuple(r.id for r in view.records)))
+                return None if view.records else Action(Op.READ,record=derived.id)
+            def forward_with_memory(self,s,view):
+                calls.append(('forward',tuple(r.id for r in view.records)))
+                return [Signal('global','result',view.records[0].values)]
+        class Corrector:
+            id='z-writer'
+            def relevant(self,s):return True
+            def forward(self,s):
+                put(writer,'premise',(2,),expected=base.id)
+                return []
+        r=Environment([Reader(),Corrector()],{('global','result'):lambda s,v:True}).run(
+            [],('global','result'),knowledge=l)
+        assert r['status']=='INVALID' and r['value'] is None
+        assert calls==[('action',())]
+        assert any(t[:2]==('memory','release') for t in r['faults'])
+        assert l.read(derived.id,A).values==(7,)
+
+
+def test_memory_action_correction_cannot_pass_stale_view_to_forward(tmp_path):
+    path=tmp_path/'k'
+    with KnowledgeLedger(path) as l, KnowledgeLedger(path) as writer:
+        rec=put(l,'source',(7,)); forwards=[]
+        class Reader:
+            id='reader'
+            def relevant(self,s):return True
+            def memory_action(self,s,view):
+                if not view.records:return Action(Op.READ,record=rec.id)
+                put(writer,'source',(8,),expected=rec.id)
+                return None
+            def forward_with_memory(self,s,view):
+                forwards.append(view)
+                return [Signal('global','result',(7,))]
+        r=Environment([Reader()],{('global','result'):lambda s,v:True}).run(
+            [],('global','result'),knowledge=l,_trace_memory_forward_views=True)
+        assert r['status']=='INVALID' and r['value'] is None
+        assert forwards==[] and r['memory_forward_views']==[]
+
+
+def test_evicted_source_still_checked_at_release_and_remember(tmp_path):
+    path=tmp_path/'k'
+    with KnowledgeLedger(path) as l, KnowledgeLedger(path) as writer:
+        rec=put(l,'source',(7,))
+        class Reader:
+            id='reader'
+            def __init__(self):self.loaded=False; self.evicted=False
+            def relevant(self,s):return True
+            def memory_action(self,s,view):
+                if not self.loaded:
+                    self.loaded=True; return Action(Op.READ,record=rec.id)
+                if view.records and any(x.topic=='result' for x in s):
+                    self.evicted=True; return Action(Op.EVICT,record=rec.id)
+                if self.evicted and not view.remember:
+                    put(writer,'source',(8,),expected=rec.id)
+                    return Action(Op.REMEMBER)
+                return None
+            def forward_with_memory(self,s,view):
+                return [Signal('global','result',(7,))] if view.records else []
+        r=Environment([Reader()],{('global','result'):lambda s,v:v==(7,)}).run(
+            [],('global','result'),knowledge=l,remember_experts=('reader',))
+        assert r['status']=='INVALID' and r['value'] is None
+        assert 'remembered' not in r and l.search(A,topic='result',status=None)==()
+        assert [x[1] for x in r['memory_trace']]==[Op.READ,Op.EVICT,Op.REMEMBER]
+        assert any(t[:2]==('memory','release') for t in r['faults'])

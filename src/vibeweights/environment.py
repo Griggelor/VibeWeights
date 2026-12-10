@@ -95,7 +95,7 @@ class Environment:
                     faults.append((expert.id,'memory','UNAVAILABLE')); continue
                 if uses_memory:
                     try:
-                        action=expert.memory_action(own_snapshot,context.view(expert.id))
+                        action=expert.memory_action(own_snapshot,context.validate_view(expert.id))
                         if action is not None:
                             memory_changed |= context.apply(expert.id,action,allow_remember=expert.id in remember_experts and goal in facts and (expert.id,facts[goal]) in hypotheses[goal])
                             continue
@@ -107,7 +107,7 @@ class Environment:
                 seen.add(signature); steps+=1
                 try:
                     if uses_memory:
-                        view=context.view(expert.id)
+                        view=context.validate_view(expert.id)
                         if _trace_memory_forward_views:
                             memory_forward_views.append({'step':steps,'round':round_no,'expert':expert.id,
                                                          'records':tuple(r.id for r in view.records)})
@@ -166,6 +166,11 @@ class Environment:
             result['memory_trace']=context.trace
         if _trace_memory_forward_views:
             result['memory_forward_views']=memory_forward_views
+        if context is not None:
+            try:context.validate_reads()
+            except Exception as exc:
+                faults.append(('memory','release',str(exc)[:160]))
+                status='INVALID'; result['status']=status; result['value']=None
         if _remember_writer is not None and faults:
             status='INVALID'; result['status']=status; result['value']=None
         if context is not None and status=='OK':

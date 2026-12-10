@@ -46,6 +46,24 @@ class WorkingContext:
         if any(k!=v.expert for k,v in self.access.items()): raise ContractError('access identity mismatch')
         self.views={}; self.actions=0; self.trace=[]
     def view(self,expert): return self.views.get(expert,View())
+    def validate_view(self,expert):
+        """Recheck exact loaded revisions before handing a view to an expert."""
+        access=self.access.get(expert,Access(expert)); view=self.view(expert)
+        for rec in view.records:
+            if self.ledger.current_verified(rec.id,access)!=rec:
+                raise ContractError('loaded knowledge revision changed')
+        return view
+
+    def validate_reads(self):
+        """Conservative release check, including successful reads since evicted."""
+        checked=set()
+        for expert,op,rid,_,records in self.trace:
+            if op!=int(Op.READ):continue
+            if rid not in records:raise ContractError('memory read trace binding')
+            if (expert,rid) in checked:continue
+            self.ledger.current_verified(rid,self.access.get(expert,Access(expert)))
+            checked.add((expert,rid))
+
     def apply(self,expert,action,*,allow_remember=False):
         if self.actions>=self.limits.actions: raise ContractError('memory action budget exhausted')
         self.actions+=1
