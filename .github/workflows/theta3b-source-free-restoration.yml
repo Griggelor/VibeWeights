@@ -23,7 +23,7 @@ jobs:
           python-version: '3.12'
       - run: |
           python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install numpy==2.3.5 safetensors==0.7.0
+          python -m pip install numpy==2.3.5 safetensors==0.7.0 packaging==25.0
           python -m unittest discover -s tests -p test_theta3b_source_free_restoration.py -v
       - uses: actions/download-artifact@v4
         with:
@@ -99,7 +99,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
-      - run: python -m pip install numpy==2.3.5 safetensors==0.7.0
+      - run: python -m pip install numpy==2.3.5 safetensors==0.7.0 packaging==25.0
       - uses: actions/download-artifact@v4
         with:
           name: theta3b-latent-only-bundle
