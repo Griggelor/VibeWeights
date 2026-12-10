@@ -1,0 +1,42 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-10",
+  "target": "301919e52a4bae68a528f83191a2fecec0e38d0c",
+  "draft": true,
+  "scope": "Exact dev351 final and pre-cold, bounded latent functional learning; no admission.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev351-final",
+      "artifacts": [
+        {
+          "dev": 351,
+          "run": 48646322730,
+          "id": 16455472495,
+          "bytes": 1049560,
+          "sha256": "abb94fdd55667f404914b24327748887ea307d4d24b2471fc3cb2f443c710ef3",
+          "name": "dev351-artifact-16455472495.zip",
+          "member_sha256": {
+            "material.safetensors": "38bc993061514a48c55e753da0ca720ae1671748df64cb7857f4a91c9b6380dc",
+            "preheld.json": "06392ce34f0d76d474b4100f7d2f55a68940727e8986209e9d114f544116f5ce",
+            "report.json": "882a322006d321ec30cd190bc80e96c4f9c807adf14f826b518c0bc960ee2113",
+            "cold.json": "8b598c3d7ae127afd09068981dd03acfc217d8fa4677718ebd902151fbceeeef"
+          },
+          "final_cold": true
+        },
+        {
+          "dev": 351,
+          "run": 48646322730,
+          "id": 16454288770,
+          "bytes": 1047628,
+          "sha256": "d1cb28328567464a6dd182f485ddf6abba9d61147cf0d9815a31e0b9ad369d40",
+          "name": "dev351-artifact-16454288770.zip",
+          "member_sha256": {
+            "material.safetensors": "38bc993061514a48c55e753da0ca720ae1671748df64cb7857f4a91c9b6380dc",
+            "preheld.json": "06392ce34f0d76d474b4100f7d2f55a68940727e8986209e9d114f544116f5ce",
+            "report.json": "882a322006d321ec30cd190bc80e96c4f9c807adf14f826b518c0bc960ee2113"
+          }
+        }
+      ]
+    }
+  }
+}
