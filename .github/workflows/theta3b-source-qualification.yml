@@ -1,0 +1,35 @@
+name: ABA dev355 Theta 3B source qualification
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_theta3b_source_qualification.py'
+      - 'tests/test_theta3b_source_qualification.py'
+      - '.github/workflows/theta3b-source-qualification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_theta3b_source_qualification.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-rule-acquisition
+          path: prior
+          run-id: 48553117763
+          github-token: ${{ github.token }}
+      - run: python -m pip install huggingface-hub==1.33.0
+      - run: python scripts/probe_theta3b_source_qualification.py --prior prior --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta3b-source-qualification
+          path: result/
+          if-no-files-found: warn
