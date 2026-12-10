@@ -1,0 +1,60 @@
+name: ABA dev358 Theta 3B fresh native retention
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_theta3b_fresh_retention.py'
+      - 'tests/test_theta3b_fresh_retention.py'
+      - '.github/workflows/theta3b-fresh-retention.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 safetensors==0.7.0 pytest==8.4.2
+          python -c "import torch,numpy; print(torch.ones(1).numpy(), numpy.__version__)"
+          python -m pytest -q tests/test_theta3b_fresh_retention.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-trained-reference-retention
+          path: original
+          run-id: 48647180716
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-size-200M
+          path: small
+          run-id: 48656884310
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-size-3B
+          path: large
+          run-id: 48656884310
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_theta3b_fresh_retention.py --phase run --original original --small small --large large --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theta3b-fresh-retention-pre-cold
+          path: result/
+      - run: python scripts/probe_theta3b_fresh_retention.py --phase cold --original original --small small --large large --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta3b-fresh-retention
+          path: result/
+          if-no-files-found: warn
