@@ -51,6 +51,17 @@ class DialogueMode:
             self.ledger.experience._append_locked(self.access,ExperienceEvent(
                 uid+':retrieved:'+str(rid),rid,uid,self.access.expert,
                 'dialogue-formal-reference-v1','retrieved','dialogue.formal-precedence'))
+        exposed=set(); previous_step=0
+        for view in environment['memory_forward_views']:
+            step=view['step']
+            require(view['expert']==self.access.expert and type(step) is int
+                    and previous_step<step<=environment['steps'] and set(view['records'])<=loaded,
+                    'dialogue actual invocation view binding')
+            previous_step=step; exposed.update(view['records'])
+        for rid in sorted(exposed):
+            self.ledger.experience._append_locked(self.access,ExperienceEvent(
+                uid+':opportunity:'+str(rid),rid,uid,self.access.expert,
+                'dialogue-formal-reference-v1','opportunity','dialogue.formal-precedence'))
         used=()
         if result['verified'] and result['action'] in ('derive','recall'):
             require(environment['status']=='OK' and not environment['faults'],
@@ -62,7 +73,8 @@ class DialogueMode:
                         'dialogue successful derivation requires checked witness')
                 used=tuple(result['witness'])
                 require(used and len(set(used))==len(used), 'dialogue used witness shape')
-            require(set(used)<=loaded,'dialogue used record must have actual successful read')
+            require(set(used)<=exposed and any(set(used)<=set(v['records']) for v in environment['memory_forward_views']),
+                    'dialogue used records require actual invocation view')
         for rid in used:
             self.ledger.experience._append_locked(self.access,ExperienceEvent(
                 uid+':used:'+str(rid),rid,uid,self.access.expert,
