@@ -1,0 +1,76 @@
+{
+  "contract": "dev248-prefix-bridge-transfer-actual-audit-v1",
+  "measured_head": "9a8b7f49bd6c8759a034a58ad28c24cd3bde2de4",
+  "workflow_run": 47934572780,
+  "workflow_execution": "SUCCESS",
+  "cohort_hash": "79387da07a490e5990c86eb6f63b9ec7f66a3f617e9eb78c78ddc1ab0fff4dd5",
+  "anchor_count": 96,
+  "train_count": 48,
+  "held_count_per_direction": 48,
+  "original_weight_updates": 0,
+  "exact_prefix_reference_cases": 8,
+  "structural_prefix_reproduction_pass": true,
+  "bounded_transfer_pass": false,
+  "full_assimilation_pass": false,
+  "full_dl1_pass": false,
+  "gate": "source >=36/48 and bridge >=36/48 and bridge >= shuffled+8 and exact environment agreement",
+  "prefixes": {
+    "qwen": {
+      "parameters": 218506240,
+      "sha256": "e0298bf735db79fc7ee92579672ad8bdf7721dd28bddab84eb831b1fea3af50b",
+      "revision": "4aaff58b290d29a4bedaa6dc2a60f87b16e3da30"
+    },
+    "smol": {
+      "parameters": 86515200,
+      "sha256": "8c1599934f0277a84263ea2443681b77aea5e8dcfbd796c6acc48fdbafee6772",
+      "revision": "a10cc1512eabd3dde888204e902eca88bddb4951"
+    }
+  },
+  "directions": [
+    {
+      "donor": "qwen",
+      "receiver": "smol",
+      "donor_own": 48,
+      "transferred": 24,
+      "shuffled": 19,
+      "receiver_supervised": 45,
+      "constant": 24,
+      "environment_ok": 24,
+      "environment_stagnation": 24,
+      "environment_agreement": true,
+      "artifact": 16109933401,
+      "artifact_sha256": "eefe9424262c7055640203b352dd61495a80553bc2543c2c6e259b30720679cb",
+      "report_sha256": "a08fbb7bb29aea02b852777607446c804f2990007acd6a19b00697882b518be9",
+      "learned_file_sha256": "33577c7095285337a666c32bda3509e28251959b63af24fa69836acb4b266ca4",
+      "bridge_weight_shape": [
+        960,
+        1024
+      ],
+      "source_receiver_unchanged": true
+    },
+    {
+      "donor": "smol",
+      "receiver": "qwen",
+      "donor_own": 45,
+      "transferred": 24,
+      "shuffled": 24,
+      "receiver_supervised": 48,
+      "constant": 24,
+      "environment_ok": 24,
+      "environment_stagnation": 24,
+      "environment_agreement": true,
+      "artifact": 16110537532,
+      "artifact_sha256": "9cd2d2a6c9531349d4f9eb74b993fb469bae8e5fb7101c59e654d82c9f3d3401",
+      "report_sha256": "f2d572c860351657fce6db6c7a3cdd308d1c2d893da7e1782831873345b97f56",
+      "learned_file_sha256": "f83f8492311b3eeb43b785b17060d5836550d0737bf101f2af9b9cd22424f294",
+      "bridge_weight_shape": [
+        1024,
+        960
+      ],
+      "source_receiver_unchanged": true
+    }
+  ],
+  "audit": "Downloaded both artifact ZIPs; verified SHA256 against GitHub and CRC; independently recomputed all held accuracies from recorded scores/labels, Environment OK counts, learned safetensors SHA256 and matrix shapes. No re-inference or independent checkpoint cold replay performed.",
+  "interpretation": "Exact four-layer prefix reconstruction and own supervised readouts positive, cross-family latent transfer negative in both directions. 24/48 equals constant baseline, Qwen donor +5 versus shuffle below preregistered +8 and accuracy threshold. Smol donor zero improvement. No promotion. Do not equate exact interface reconstruction or separate supervised readout with assimilation.",
+  "next_hypothesis": "Before further bridge training, test representation and tokenization mismatch, domain coverage of unlabeled anchors and pooling/layer dependence on a fresh preregistered cohort. Separate task-independent alignment from task-labeled transfer, report negative controls and preserve all artifacts. No post-hoc tuning of this cohort."
+}

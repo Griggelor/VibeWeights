@@ -1,0 +1,20 @@
+# Current continuation — dev279, 08.12.2026
+
+**Integrated runtime: dev228. Latest completed research: dev279 (both scientific gates FAIL). Latest production candidate: dev278 (CPU PASS).** Previous [dev278 pointer](DEVELOPMENT_CONTINUATION_DEV278_POINTER.md). No release, general assimilation, native population admission or full DL1 claim.
+
+## Integration
+dev228 PR234 merged as781bbac329c547b6bbc4f290ec0d76b0bdfec436 after both combined-base workflows48068976670/48068976672 and current main CPU48069152619 SUCCESS; all4 original measured delta blobs unchanged. [Integration record](INTEGRATION_DEV228_ACTUAL.md). dev229 PR235 retargeted to main, measured head add10545dd94b3a8d5667f655ba509a1fdf62ab8, marker6ed6fbc2e1058f151fef885ec82c2aaab0a9234a. Original CPU47874211236 and managed47874211396 SUCCESS; six-file delta relative to exact measured dev228 head d4c96ccfa21ae0d4879e0a1f6a9e6a06641211fe, no independent main delta overlap. Combined-base checks requested, not yet accepted. Check exact-head/current main CI before merging; verify all six measured blobs afterward. No bulk merge or renewed numerical science.
+
+## dev278 technical acceptance
+Exact head aa102d649b980b71c79c8e3a5c80f2315cc79705, CPU48068638748 SUCCESS all4 OS/Python jobs. Actual ordered graph-walk witness independently checked against exact successful reads and formal closure, stored in conclusion metadata and hashed receipt, usage attribution only to actual path. Conservative all-axiom/epoch dependencies and historical recall unchanged; no causal/empirical truth or confidence credit. This is bounded technical acceptance, not full K1/K2/DL1.
+
+## dev279 actual counterfactual relation experiment
+[PR285](https://github.com/Griggelor/VibeWeights/pull/285), exact head70a61781107cedcdf68a854c6e33ed30e10f3302. Actual48071119922 SUCCESS both models; CPU48071119585 in progress at snapshot. [Audit](../evidence/v08-dev279-counterfactual-relation-actual.json). Fixed Qwen12/Smol24 last-state head architecture, identical examples/initialization/160 optimizer steps, paired ID-substitution invariance plus semantic margin loss vs matched CE and cardinality-stratified shuffled CE. 64 train groups256 texts,24 held groups96 texts,8 stress groups32 texts, disjoint literal train/held IDs and no duplicate texts. Qwen paired52/96=CE52, shuffle23; stress16/32=CE16; fully correct held groups6/24=CE6. Smol paired35/96 vs CE34, shuffle19; stress12/32 vs CE10; fully correct held groups4/24 vs3. Qwen negative24/24 held,8/8 stress; Smol18/24,4/8. No stress correction solved by paired arms. Invariance can coexist with incorrect classification (Smol shuffled22/24 invariant groups). Both gates FAIL, no qualification. 256 actual held/stress prefix forwards,64 training batch forwards,768 argmax predictions/256 Environment agreements/72 aggregate checks verified from actual artifacts, CRC/SHA/head files and disjoint literal IDs checked. Source/head unchanged. No new local model inference or full DL1 claim.
+
+## Next
+1. Retrieve dev279 CPU and dev229 combined-base checks; sequential integration only after main CI accepted.
+2. Do not retune dev279 held cases or repeat final-state head, projection, or minor objective sweeps. Several distinct perception hypotheses now failed bounded qualification. Preserve negative evidence; pursue materially different native perception/teacher hypothesis only when independent feasible evidence supports it. Relevance teacher dev272 larger cancelled; dev258/263 unresolved. No substitute measurements or automatic promotion.
+3. Prioritize remaining K1/K2 production gaps: inspect actual trusted formal relation derivation and other direct store callsites, preserve all independent proof-parent lineage, guard unverified proposals and atomic evidence experience. No blanket conversion or empirical truth claim. Full K1/K2, DL1–4, general assimilation and physical target GPU/UMA still open.
+4. Fresh independent end-to-end cold dialogue integration only after qualified semantic competence; keep explicit typed paths operational. 
+
+All actual model inference on Actions; local artifact integrity/count audit only. No package release.
