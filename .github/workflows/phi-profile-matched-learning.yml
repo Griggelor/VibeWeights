@@ -1,0 +1,187 @@
+name: ABA dev392 prospective profile matched native learning
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_phi_profile_matched_learning.py'
+      - 'tests/test_phi_profile_matched_learning.py'
+      - 'evidence/v08-dev392-profile-learning-prerequisites.json'
+      - '.github/workflows/phi-profile-matched-learning.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      qualified: ${{ steps.gate.outputs.qualified }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m unittest discover -s tests -p test_phi_profile_matched_learning.py -v
+      - id: gate
+        run: python scripts/probe_phi_profile_matched_learning.py --phase check >> "$GITHUB_OUTPUT"
+  train:
+    needs: fixture
+    if: needs.fixture.outputs.qualified == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [ce, contrastive]
+        arm: [a, b, a-control, b-control]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      METHOD: ${{ matrix.method }}
+      ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0 packaging==25.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-format-bound-semantic-baseline
+          path: baseline/historical
+          run-id: 48751125572
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: baseline/one
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: two
+          path: baseline/two
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-profile-semantic-baseline
+          path: baseline/aggregate
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-avx2-cross-cpu-confirmation
+          path: diagnostic
+          run-id: 48802329699
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_profile_matched_learning.py --phase prepare --baseline baseline --transport transport
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_phi_profile_matched_learning.py --phase train --baseline baseline --diagnostic diagnostic --transport transport --method "$METHOD" --arm "$ARM" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trained-${{ matrix.method }}-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
+  assess:
+    needs: [fixture,train]
+    if: needs.fixture.outputs.qualified == 'true' && needs.train.result == 'success'
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [ce, contrastive]
+        split: [validation, held]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      METHOD: ${{ matrix.method }}
+      SPLIT: ${{ matrix.split }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0 packaging==25.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-format-bound-semantic-baseline
+          path: baseline/historical
+          run-id: 48751125572
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: baseline/one
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: two
+          path: baseline/two
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-profile-semantic-baseline
+          path: baseline/aggregate
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-avx2-cross-cpu-confirmation
+          path: diagnostic
+          run-id: 48802329699
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: trained-${{ matrix.method }}-*
+          path: materials
+          merge-multiple: false
+      - run: python scripts/probe_phi_profile_matched_learning.py --phase prepare --baseline baseline --transport transport
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_phi_profile_matched_learning.py --phase evaluate --baseline baseline --diagnostic diagnostic --transport transport --method "$METHOD" --split "$SPLIT" --materials materials --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matched-${{ matrix.method }}-${{ matrix.split }}-pre-cold
+          path: result/
+          if-no-files-found: warn
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_phi_profile_matched_learning.py --phase cold --baseline baseline --diagnostic diagnostic --transport transport --method "$METHOD" --split "$SPLIT" --materials materials --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matched-${{ matrix.method }}-${{ matrix.split }}
+          path: result/
+          if-no-files-found: warn
