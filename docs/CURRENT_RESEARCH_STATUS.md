@@ -1,5 +1,7 @@
 # Current research status — dev279 measured, dev290 candidate, DL1 open, 08.12.2026
 
+**Current continuation (11.12.2026 snapshot):** [main dev303, ABA dev398](DEVELOPMENT_CONTINUATION_ABA_DEV398_POINTER.md). dev394 native fidelity partial gain but strict FAIL, dev395 first discrepancy before attention output projection, dev396 A native-only PASS, dev398 actual SDPA isolation active. dev392 real training active, no frozen preheld artifacts yet. dev306/307 combined actuals audited. No admission.
+
 **Current continuation (11.12.2026 snapshot):** [main dev303, ABA dev397](DEVELOPMENT_CONTINUATION_ABA_DEV397_POINTER.md). dev392 actual training active, exact active CPU PASS; dev393 A exact across AMD CPUs, B/A-control FAIL; dev394/395/396 real tests and dev397 independent audit tooling pending. dev304–309 stacked integration candidates. No admission.
 
 **Current continuation (09.12.2026):** [Phi bootstrap through dev336, integrated main dev262](DEVELOPMENT_CONTINUATION_ABA_DEV336_POINTER.md). Dev333 semantic measurement running, dev334 cache parity FAIL preliminary, dev335 local training infrastructure fixture-tested, dev336 explicit full-prefix candidate. No admission. Earlier status pointers are historical.
