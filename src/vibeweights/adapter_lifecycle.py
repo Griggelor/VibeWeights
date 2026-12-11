@@ -18,6 +18,9 @@ from .adapter_constructor import ACTIONS,AdapterConstructor,signature,propose,ma
 CONTRACT='adapter-construction-cycle-v1'
 TABLE='adapter_construction_events_v1'
 MAX_BYTES=2*1024*1024
+# Eight real Granite chat-template prompts can occupy up to 1024 tokens.
+# Still bounded: three FP32 input tensors at max width4096 = 48 MiB.
+MAX_SPLIT_TOKENS=1024
 
 
 def _json(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False)
@@ -47,7 +50,7 @@ def _data(pairs):
         if dim is None:dim=s.shape[-1]
         if dim!=s.shape[-1]:raise ContractError('construction width')
         tokens+=s.shape[1]
-        if tokens>512:raise ContractError('construction token budget')
+        if tokens>MAX_SPLIT_TOKENS:raise ContractError('construction token budget')
         copy=tuple(x.detach().contiguous().clone() for x in row)
         a,b,c=map(_tensor,copy);inputs.append(_hash([a,b]));hashes.append(_hash([a,b,c]));result.append(copy)
     if len(set(inputs))!=len(inputs):raise ContractError('duplicate construction inputs')
