@@ -1,5 +1,7 @@
 # VibeWeights
 
+**Current continuation (11.12.2026 snapshot):** [main dev296, ABA dev387](docs/DEVELOPMENT_CONTINUATION_ABA_DEV387_POINTER.md). dev384 historical exact replay FAIL in completed shards; dev385 fixture PASS; dev386 partial AVX2 exact first logits across two CPUs; dev387 actual read-only gradient pending. dev376 blocked by dev371. No admission.
+
 **Current continuation (09.12.2026):** [Phi bootstrap through dev336, integrated main dev262](docs/DEVELOPMENT_CONTINUATION_ABA_DEV336_POINTER.md). Dev333 semantic measurement running, dev334 cache parity FAIL preliminary, dev335 local training infrastructure fixture-tested, dev336 explicit full-prefix candidate. No admission. Earlier status pointers are historical.
 
 **Current pointer (09.12.2026):** dev247 integrated; dev331 exact cold, failed semantic judgment and utility (all368 relative label preferences select relevant-defined label; six-token cap limits free output). Dev332 corrective native factual binding diagnostic started. 39 original ABA ZIPs durably archived through dev329; dev330–331 archival initiated. [Current continuation](docs/DEVELOPMENT_CONTINUATION_ABA_DEV332.md). Formal reference and bounded DL/K components integrated; no general semantic, autonomous growth, foreign assimilation, physical GPU or ABA admission claim. Earlier pointers below historical.
