@@ -1,0 +1,97 @@
+name: ABA dev403 fixed-order native readout reference
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_theta_fixed_order_readout.py'
+      - 'tests/test_theta_fixed_order_readout.py'
+      - '.github/workflows/theta-fixed-order-readout.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  trace:
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [one, two]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MKL_CBWR: AVX2
+      MKL_DYNAMIC: 'FALSE'
+      OMP_DYNAMIC: 'FALSE'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      REPLICA: ${{ matrix.replica }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . numpy==2.3.5 safetensors==0.8.0
+      - run: python -m unittest discover -s tests -p test_theta_fixed_order_readout.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: material/one
+          run-id: 48873303956
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: two
+          path: material/two
+          run-id: 48873303956
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-native-readout-trace
+          path: material/aggregate
+          run-id: 48873303956
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: weights
+          run-id: 48855254218
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_theta_fixed_order_readout.py --phase run --material material --weights weights --replica "$REPLICA" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.replica }}
+          path: result/
+          if-no-files-found: warn
+  aggregate:
+    needs: trace
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . numpy==2.3.5 safetensors==0.8.0
+      - uses: actions/download-artifact@v4
+        with:
+          path: material
+      - run: python scripts/probe_theta_fixed_order_readout.py --phase aggregate --material material --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta-fixed-order-readout
+          path: result/
+          if-no-files-found: warn
