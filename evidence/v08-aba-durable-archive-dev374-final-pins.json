@@ -1,0 +1,37 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-11",
+  "target": "5322646ada45bf79ff1b4a95695ff95c532dc35c",
+  "draft": true,
+  "scope": "Exact dev374 positive-control baseline originals; not learning admission.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev374-final",
+      "artifacts": [
+        {
+          "dev": 374,
+          "run": 48751125572,
+          "id": 16502854270,
+          "bytes": 4202,
+          "sha256": "81b556ca5500976ce1eb6dd1c9f2886ceb325df1aa582316141bef72d18e116b",
+          "name": "dev374-artifact-16502854270.zip",
+          "member_sha256": {
+            "report.json": "261caa642bd0dcb70a95ce7d9af4cbf92624b0eae53b07dd19d09964bd124f0c"
+          }
+        },
+        {
+          "dev": 374,
+          "run": 48751125572,
+          "id": 16503881486,
+          "bytes": 8585,
+          "sha256": "ee87f9df5138f8c6a272ef6aa0617bc223f915300a35761d9388dca1cf46a3f9",
+          "name": "dev374-artifact-16503881486.zip",
+          "member_sha256": {
+            "cold.json": "ab543eb4fc67e1747c1e4a9de83b944f080b5cdfd70192b048254823f147aeb5",
+            "report.json": "261caa642bd0dcb70a95ce7d9af4cbf92624b0eae53b07dd19d09964bd124f0c"
+          }
+        }
+      ]
+    }
+  }
+}
