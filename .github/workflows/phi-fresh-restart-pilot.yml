@@ -1,0 +1,102 @@
+name: ABA dev414 fresh same-host restart pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_phi_fresh_restart_pilot.py'
+      - 'tests/test_phi_fresh_restart_pilot.py'
+      - '.github/workflows/phi-fresh-restart-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pilot:
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [ce, contrastive]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      METHOD: ${{ matrix.method }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0 packaging==25.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-format-bound-semantic-baseline
+          path: baseline/historical
+          run-id: 48751125572
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: baseline/one
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: two
+          path: baseline/two
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-profile-semantic-baseline
+          path: baseline/aggregate
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-avx2-cross-cpu-confirmation
+          path: diagnostic
+          run-id: 48802329699
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_profile_matched_learning.py --phase prepare --baseline baseline --transport transport
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-step17-gradient-trace
+          path: failed
+          run-id: 48897971686
+          github-token: ${{ github.token }}
+      - run: python -m unittest discover -s tests -p test_phi_fresh_restart_pilot.py -v
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_phi_fresh_restart_pilot.py --phase live --method "$METHOD" --baseline baseline --diagnostic diagnostic --transport transport --failed failed --output live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.method }}-live
+          path: live/
+          if-no-files-found: warn
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_phi_fresh_restart_pilot.py --phase resume --method "$METHOD" --baseline baseline --diagnostic diagnostic --transport transport --failed failed --checkpoint live/step-1 --output resume
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.method }}-resume
+          path: resume/
+          if-no-files-found: warn
+      - run: python scripts/probe_phi_fresh_restart_pilot.py --phase aggregate --method "$METHOD" --live live --resume resume --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.method }}-restart-report
+          path: result/
+          if-no-files-found: warn
