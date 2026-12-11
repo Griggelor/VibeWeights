@@ -1,15 +1,28 @@
 """Bounded native cached language generation on an explicit frozen decoder.
 
 Research-only host binding, no model loading, training, semantic selection
-or admission. Use a single shared generator instance per model and do not
-call the underlying model concurrently outside this trusted boundary.
+or admission. All CachedNativeGenerator instances on the same model share one lease.
+Do not call the underlying model concurrently outside this trusted boundary.
 """
 from threading import Lock
+from weakref import WeakKeyDictionary
 import torch
 from torch import nn
 from .abi import ContractError
 from .causal_instruction import CausalInstructionAdapter,MAX_PREFIX
 from .causal_session import CausalAdapterSession
+
+# Weak keys avoid retaining a released native model just to keep its lease.
+# This is a technical concurrency guard, not a cognitive router.
+_model_leases=WeakKeyDictionary()
+_lease_registry_lock=Lock()
+
+def _model_lease(model):
+    with _lease_registry_lock:
+        lease=_model_leases.get(model)
+        if lease is None:
+            lease=Lock();_model_leases[model]=lease
+        return lease
 
 def _hidden(out):
     h=out[0] if isinstance(out,tuple) and out else out
@@ -42,7 +55,7 @@ class CachedNativeGenerator:
             CausalAdapterSession(adapter).close()
         self._model=model;self._layers=layers;self._source=source_layer;self._target=target_layer
         self._vocab=vocab_size;self._eos=frozenset(eos_ids);self._adapter=adapter
-        self._mode=mode;self._limit=prefix_limit;self._lock=Lock()
+        self._mode=mode;self._limit=prefix_limit;self._lock=_model_lease(model)
 
     def __call__(self,tokens,output_limit):
         return self.generate(tokens,output_limit)[0]
