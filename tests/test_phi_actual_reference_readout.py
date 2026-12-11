@@ -20,3 +20,16 @@ class ActualReferenceTest(unittest.TestCase):
     def test_zero_effect(self):
         import torch
         m=p.error(torch.zeros(2),torch.zeros(2));self.assertTrue(m['exact']);self.assertIsNone(m['relative_l2'])
+
+    def test_exact_two_call_binding(self):
+        import torch
+        x=torch.tensor([[1.,2.]])
+        y=torch.tensor([[3.,4.]])
+        d=torch.tensor([[5.,6.]])
+        record=dict(source=x.clone(),target=y.clone(),native_delta=d.clone(),reference_delta=d.clone())
+        self.assertIs(p.bind_actual_calls([(x,y,d)],[record]),record)
+        for k in ('source','target','native_delta'):
+            changed=dict(record);changed[k]=record[k]+1
+            with self.assertRaises(RuntimeError):p.bind_actual_calls([(x,y,d)],[changed])
+        with self.assertRaises(RuntimeError):p.bind_actual_calls([], [record])
+        with self.assertRaises(RuntimeError):p.bind_actual_calls([(x,y,d)], [])
