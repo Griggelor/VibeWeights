@@ -1,0 +1,100 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-11",
+  "target": "25b70a1583cc3e0cabd940337eb72368328fddb3",
+  "draft": true,
+  "scope": "Exact dev344 interrupted diagnostic, dev368 negative baseline, dev369 technical LAPE candidate originals.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev344-dev368-dev369",
+      "artifacts": [
+        {
+          "dev": 344,
+          "run": 48633080805,
+          "id": 16464073836,
+          "bytes": 40728,
+          "sha256": "a515b8b33bec93e84b547cd5a545449f930cea6b148ce0da8ff253e274cab834",
+          "name": "dev344-artifact-16464073836.zip",
+          "member_sha256": {
+            "report.json": "cb61846a9881adfb63966a2556c640c499ea1dc41bfaa7e0e3c75900b1357183"
+          }
+        },
+        {
+          "dev": 344,
+          "run": 48633080805,
+          "id": 16473518228,
+          "bytes": 40728,
+          "sha256": "a515b8b33bec93e84b547cd5a545449f930cea6b148ce0da8ff253e274cab834",
+          "name": "dev344-artifact-16473518228.zip",
+          "member_sha256": {
+            "report.json": "cb61846a9881adfb63966a2556c640c499ea1dc41bfaa7e0e3c75900b1357183"
+          }
+        },
+        {
+          "dev": 368,
+          "run": 48671507756,
+          "id": 16470687476,
+          "bytes": 4205,
+          "sha256": "8a88ab38cce4962d5dde8ca19d20021ba306480d9f080a96af3052b85f3f8e55",
+          "name": "dev368-artifact-16470687476.zip",
+          "member_sha256": {
+            "report.json": "76caefde9cdc41065f47566b72b6342cd8259531364e0601ed86a04dcc1cd363"
+          }
+        },
+        {
+          "dev": 368,
+          "run": 48671507756,
+          "id": 16475091099,
+          "bytes": 8570,
+          "sha256": "8bee1d30f323acfef073a95931bdd504b14222457bf61c89dca3f5e2b7dc8647",
+          "name": "dev368-artifact-16475091099.zip",
+          "member_sha256": {
+            "report.json": "76caefde9cdc41065f47566b72b6342cd8259531364e0601ed86a04dcc1cd363",
+            "cold.json": "8b2032d913509498e5830e6297d251d5e4b0fd3c22369f15643cfe436c376b99"
+          }
+        },
+        {
+          "dev": 369,
+          "run": 48671372454,
+          "id": 16469565449,
+          "bytes": 170685,
+          "sha256": "e9e20a644aa930ed46c9e654cc4db9733c5fe4e1927b8838bddac4021e886f8b",
+          "name": "dev369-artifact-16469565449.zip",
+          "member_sha256": {
+            "custom-raw.safetensors": "443626c34e6ce60fbeb3589ddc7bfb3a872a10f41724958801fc428a23e5b562",
+            "custom-lape.safetensors": "fc18de74fa6102899a4929ea1a1e7d0007d69a7ab69f4ed16087c404a0075b18",
+            "reference-vectors.safetensors": "1170d15456b9c91ee418586a8ac75ecf753788e8743e8f34468c57109ae2061d",
+            "reference-screen.json": "a80f5fd7634406c2ae36e102bb8bc9e49de2015eff67cefee3ef041f975d1418",
+            "report.json": "2fee85ba72ce5f68dc732acc1d745d3f9d2b71bf7d107abfe929a9c8698b81b2",
+            "warmup-vectors.safetensors": "11e4498630b53326e1f0b8eaa98ef58fd0988efff66fab4a5eeb01a7bbd5fa7c",
+            "warmup.json": "5d97871487ea804bbb3ac3204f151dbf00a6fdd853a0215a8c17713f02e90d0c"
+          }
+        },
+        {
+          "dev": 369,
+          "run": 48671372454,
+          "id": 16468583523,
+          "bytes": 341566,
+          "sha256": "a7f020f666e6341c5b618b13a0472a8adc1a63b0cefb29e894f650ee30895f4e",
+          "name": "dev369-artifact-16468583523.zip",
+          "member_sha256": {
+            "custom-raw.safetensors": "443626c34e6ce60fbeb3589ddc7bfb3a872a10f41724958801fc428a23e5b562",
+            "custom-lape.safetensors": "fc18de74fa6102899a4929ea1a1e7d0007d69a7ab69f4ed16087c404a0075b18",
+            "reference-vectors.safetensors": "1170d15456b9c91ee418586a8ac75ecf753788e8743e8f34468c57109ae2061d",
+            "reference-screen.json": "a80f5fd7634406c2ae36e102bb8bc9e49de2015eff67cefee3ef041f975d1418",
+            "report.json": "2fee85ba72ce5f68dc732acc1d745d3f9d2b71bf7d107abfe929a9c8698b81b2",
+            "warmup-vectors.safetensors": "11e4498630b53326e1f0b8eaa98ef58fd0988efff66fab4a5eeb01a7bbd5fa7c",
+            "warmup.json": "5d97871487ea804bbb3ac3204f151dbf00a6fdd853a0215a8c17713f02e90d0c",
+            "cold-custom-raw.safetensors": "443626c34e6ce60fbeb3589ddc7bfb3a872a10f41724958801fc428a23e5b562",
+            "cold-custom-lape.safetensors": "fc18de74fa6102899a4929ea1a1e7d0007d69a7ab69f4ed16087c404a0075b18",
+            "cold-reference-vectors.safetensors": "1170d15456b9c91ee418586a8ac75ecf753788e8743e8f34468c57109ae2061d",
+            "cold-reference-screen.json": "a80f5fd7634406c2ae36e102bb8bc9e49de2015eff67cefee3ef041f975d1418",
+            "cold-warmup-vectors.safetensors": "11e4498630b53326e1f0b8eaa98ef58fd0988efff66fab4a5eeb01a7bbd5fa7c",
+            "cold-warmup.json": "5d97871487ea804bbb3ac3204f151dbf00a6fdd853a0215a8c17713f02e90d0c",
+            "cold.json": "c3d858de5e7577030518643127de8ed3537cfdf3914a8b1f0acacbd28a8e9460"
+          }
+        }
+      ]
+    }
+  }
+}
