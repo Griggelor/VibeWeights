@@ -1,0 +1,99 @@
+name: ABA dev394 Phi portable native fidelity
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_phi_portable_native_fidelity.py'
+      - 'tests/test_phi_portable_native_fidelity.py'
+      - '.github/workflows/phi-portable-native-fidelity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [b-control]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0 packaging==25.0
+          python -m unittest discover -s tests -p test_phi_portable_native_fidelity.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-rule-acquisition
+          path: prior
+          run-id: 48553117763
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta3b-phi-scale-normalization-${{ matrix.arm }}
+          path: recon
+          run-id: 48750905333
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: restored
+          run-id: 48782132175
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-avx2-decoder-parity
+          path: qualification/aggregate
+          run-id: 48782132175
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-avx2-native-only
+          path: qualification/native
+          run-id: 48782132175
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_portable_native_fidelity.py --phase prepare --prior prior --transport transport --recon recon --restored restored --qualification qualification --arm b-control --output result
+      - name: Native pilot
+        env:
+          ARM: ${{ matrix.arm }}
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python scripts/probe_phi_portable_native_fidelity.py --phase run --prior prior --transport transport --recon recon --restored restored --qualification qualification --arm "$ARM" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phi-portable-native-fidelity-${{ matrix.arm }}-pre-cold
+          path: result/
+          if-no-files-found: warn
+      - name: Exact offline cold
+        env:
+          ARM: ${{ matrix.arm }}
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python scripts/probe_phi_portable_native_fidelity.py --phase cold --prior prior --transport transport --recon recon --restored restored --qualification qualification --arm "$ARM" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phi-portable-native-fidelity-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
