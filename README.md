@@ -1,6 +1,6 @@
 # VibeWeights
 
-**Current continuation (11.12.2026 snapshot):** [main dev301, ABA dev395](docs/DEVELOPMENT_CONTINUATION_ABA_DEV395_POINTER.md). dev391 cross-CPU Phi profile PASS, dev392 real learning activated/all eight train jobs active; dev393 decoder cross-host mismatch on b/a-control, dev394 native fidelity and dev395 module diagnosis running. Historical dev376 stays unqualified. dev302–305 CI/actual audited, sequential merges pending. No admission.
+**Current continuation (11.12.2026 snapshot):** [main dev302, ABA dev395](docs/DEVELOPMENT_CONTINUATION_ABA_DEV395_POINTER.md). dev391 cross-CPU Phi profile PASS, dev392 real learning activated/all eight train jobs active; dev393 decoder cross-host mismatch on b/a-control, dev394 native fidelity and dev395 module diagnosis running. Historical dev376 stays unqualified. dev302 integrated; dev303–305 CI/actual audited, sequential merges pending. No admission.
 
 **Current continuation (09.12.2026):** [Phi bootstrap through dev336, integrated main dev262](docs/DEVELOPMENT_CONTINUATION_ABA_DEV336_POINTER.md). Dev333 semantic measurement running, dev334 cache parity FAIL preliminary, dev335 local training infrastructure fixture-tested, dev336 explicit full-prefix candidate. No admission. Earlier status pointers are historical.
 
