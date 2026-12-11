@@ -30,6 +30,10 @@ def test_hold_and_relearn_preserves_old_competence(tmp_path,monkeypatch,method):
     c,p,k,a,l,d,t,e=conflict(tmp_path,monkeypatch); f=ConflictLearning(t)
     r=f.case('conflict')['receipt']; old=r['prior_id']; uncertain=r['uncertain_id']
     assert r['contract']=='conflict-hold-v2'
+    domain='knowledge.conflict-epistemic-v1'
+    experience=k.experience.projection(a,old,domain=domain)['event_counts']
+    assert experience['clarification_open']==1 and experience['clarification_resolved']==0
+    assert experience['contradiction']==experience['refutation']==0
     assert k.read(old,a).status=='VERIFIED' and k.read(uncertain,a).status=='OBSERVED'
     assert old in k.search(a,topic=d.topic) and k.current_verified(old,a).id==old
     # Verified memory and executable learning authority are different.
@@ -41,6 +45,9 @@ def test_hold_and_relearn_preserves_old_competence(tmp_path,monkeypatch,method):
     truth={0:1,2:0}.get  # independent new evidence corrects both competing labels
     assert f.stage('conflict',**args(truth,method=method))['state']=='STAGED'
     resolved=f.case('conflict')['resolution']
+    experience=k.experience.projection(a,old,domain=domain)['event_counts']
+    assert experience['clarification_open']==experience['clarification_resolved']==1
+    assert not f.case('conflict')['closed'] # epistemic resolution is not weight admission
     assert k.current_verified(resolved['new_head'],a).parents==(resolved['guarded']['evidence'],)
     assert k.read(resolved['guarded']['claim'],a).status=='HYPOTHESIS'
     with pytest.raises(ContractError): k.current_verified(old,a)
@@ -52,6 +59,7 @@ def test_hold_and_relearn_preserves_old_competence(tmp_path,monkeypatch,method):
     assert all(c.manifest(i)['sha256']==h and c.manifest(i)['state']=='QUARANTINED' for i,h in hashes.items())
     assert f.case('conflict')['resolution']['pending_reconstruction']==[]
     assert len(l.intakes())==2 and f.promote('conflict',truth,oracle_id='proof')
+    assert k.experience.projection(a,old,domain=domain)['event_counts']==experience
     close(c,p,k)
 
 
@@ -144,10 +152,14 @@ def test_unverified_conflict_without_canonical_fact(tmp_path,monkeypatch):
         assert t.observe('missing-fact',d,3)['outcome']=='CONFLICT'
     case=f.case('missing-fact')['receipt']
     assert case['prior_id'] is None and k.read(case['uncertain_id'],a).status=='OBSERVED'
+    counts=k.experience.projection(a,case['uncertain_id'],domain='knowledge.conflict-epistemic-v1')['event_counts']
+    assert counts['clarification_open']==1 and counts['clarification_resolved']==0
     assert not k.db.execute("SELECT id FROM knowledge_heads_v1 WHERE scope='global' AND key=?",(d.topic+':entity:3',)).fetchone()
     assert not p.resident_ids()
     truth={0:1,1:2,3:0}.get
     assert f.stage('missing-fact',**args(truth,method='DIRECT'))['state']=='STAGED'
+    counts=k.experience.projection(a,case['uncertain_id'],domain='knowledge.conflict-epistemic-v1')['event_counts']
+    assert counts['clarification_open']==counts['clarification_resolved']==1
     assert f.promote('missing-fact',truth,oracle_id='proof')
     assert t.observe('resolved',d,3)['answer']==0
     close(c,p,k)
@@ -172,4 +184,28 @@ def test_failed_independent_review_leaves_verified_head_and_hold(tmp_path,monkey
             source='review',kind=proof.kind,status='INVALIDATED',expected=proof.id)
     with pytest.raises(ContractError):
         f.promote('conflict',truth,oracle_id='proof')
+    p1=k.experience.projection(a,old,domain='knowledge.conflict-epistemic-v1')
+    assert p1['event_counts']['clarification_resolved']==1
+    assert p1['live_verified_evidence_group_counts']['clarification_resolved']==0
+    close(c,p,k)
+
+
+def test_clarification_is_durable_and_not_backfilled(tmp_path,monkeypatch):
+    c,p,k,a,l,d,t,e=conflict(tmp_path,monkeypatch);f=ConflictLearning(t)
+    old=f.case('conflict')['receipt']['prior_id']
+    domain='knowledge.conflict-epistemic-v1'
+    before=k.experience.projection(a,old,domain=domain)
+    assert before['event_counts']['clarification_open']==1
+    close(c,p,k);c,p,k,a,l=fixture(tmp_path);t=TaskLearning(l);f=ConflictLearning(t)
+    assert k.experience.projection(a,old,domain=domain)==before
+    assert t.observe('still-held',d,2)['answer'] is None
+    assert k.experience.projection(a,old,domain=domain)==before
+    # Construct legacy fixture by removing only the new event before repair.
+    # This emulates a v2 database from before this append-only event existed.
+    k.db.execute('DROP TRIGGER knowledge_experience_no_delete_v1')
+    with k.db:
+        k.db.execute("DELETE FROM knowledge_experience_v1 WHERE event_id LIKE 'clarification-open:%'")
+    assert f.stage('conflict',**args({0:1,2:0}.get,method='DIRECT'))['state']=='STAGED'
+    counts=k.experience.projection(a,old,domain=domain)['event_counts']
+    assert counts['clarification_open']==counts['clarification_resolved']==0
     close(c,p,k)
