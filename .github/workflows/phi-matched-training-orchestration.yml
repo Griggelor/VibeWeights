@@ -1,0 +1,27 @@
+name: ABA dev385 matched training orchestration fixture
+on:
+  pull_request:
+    paths:
+      - 'tests/test_phi_matched_training_orchestration.py'
+      - '.github/workflows/phi-matched-training-orchestration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . pytest safetensors==0.7.0 packaging==25.0
+      - run: python -m unittest discover -s tests -p test_phi_matched_training_orchestration.py -v
