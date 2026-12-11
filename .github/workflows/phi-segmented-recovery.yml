@@ -1,0 +1,169 @@
+name: ABA dev401 segmented Phi control recovery
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_phi_segmented_recovery.py'
+      - 'tests/test_phi_segmented_recovery.py'
+      - '.github/workflows/phi-segmented-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_phi_segmented_recovery.py -v
+  one:
+    needs: fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 250
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0 packaging==25.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-format-bound-semantic-baseline
+          path: baseline/historical
+          run-id: 48751125572
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: baseline/one
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: two
+          path: baseline/two
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-profile-semantic-baseline
+          path: baseline/aggregate
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-avx2-cross-cpu-confirmation
+          path: diagnostic
+          run-id: 48802329699
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_profile_matched_learning.py --phase prepare --baseline baseline --transport transport
+      - uses: actions/download-artifact@v4
+        with:
+          name: trained-contrastive-b-control
+          path: interrupted
+          run-id: 48810880780
+          github-token: ${{ github.token }}
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_phi_segmented_recovery.py --segment one --baseline baseline --diagnostic diagnostic --transport transport --interrupted interrupted --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovered-control-checkpoint
+          path: result/
+          if-no-files-found: warn
+  two:
+    needs: one
+    runs-on: ubuntu-latest
+    timeout-minutes: 250
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0 packaging==25.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-format-bound-semantic-baseline
+          path: baseline/historical
+          run-id: 48751125572
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: baseline/one
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: two
+          path: baseline/two
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-profile-semantic-baseline
+          path: baseline/aggregate
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-avx2-cross-cpu-confirmation
+          path: diagnostic
+          run-id: 48802329699
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_profile_matched_learning.py --phase prepare --baseline baseline --transport transport
+      - uses: actions/download-artifact@v4
+        with:
+          name: trained-contrastive-b-control
+          path: interrupted
+          run-id: 48810880780
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovered-control-checkpoint
+          path: checkpoint
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_phi_segmented_recovery.py --segment two --baseline baseline --diagnostic diagnostic --transport transport --interrupted interrupted --checkpoint checkpoint --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovered-contrastive-b-control
+          path: result/
+          if-no-files-found: warn
