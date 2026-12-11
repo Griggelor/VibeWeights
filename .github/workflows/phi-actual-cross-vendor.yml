@@ -1,0 +1,100 @@
+name: ABA dev409 actual Phi cross-vendor confirmation
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_phi_actual_cross_vendor.py'
+      - 'tests/test_phi_actual_cross_vendor.py'
+      - '.github/workflows/phi-actual-cross-vendor.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [r1, r2, r3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      REPLICA: ${{ matrix.replica }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0 packaging==25.0
+          python -m unittest discover -s tests -p test_phi_actual_cross_vendor.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: weights
+          run-id: 48855254218
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-cross-vendor-readout
+          path: qualified
+          run-id: 48876662365
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_actual_cross_vendor.py --phase prepare --transport transport
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_phi_actual_cross_vendor.py --phase run --transport transport --weights weights --qualified qualified --replica "$REPLICA" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.replica }}
+          path: result/
+          if-no-files-found: warn
+  aggregate:
+    needs: assess
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0 packaging==25.0
+      - uses: actions/download-artifact@v4
+        with:
+          path: material
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: prior/one
+          run-id: 48881048885
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-actual-reference-readout
+          path: prior/aggregate
+          run-id: 48881048885
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_actual_cross_vendor.py --phase aggregate --material material --prior prior --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phi-actual-cross-vendor
+          path: result/
+          if-no-files-found: warn
