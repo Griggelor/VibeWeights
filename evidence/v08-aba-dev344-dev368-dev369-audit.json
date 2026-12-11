@@ -1,0 +1,65 @@
+{
+  "contract": "v08-aba-dev344-dev368-dev369-independent-saved-record-audit-v1",
+  "scope": "Downloaded original ZIPs, CRC, exact SHA256 member and report/cold binding; independently recomputed saved results and vector metrics, no full model rerun",
+  "dev344": {
+    "run": 48633080805,
+    "artifacts": [
+      16464073836,
+      16473518228
+    ],
+    "zip_equal": true,
+    "cold_present": false,
+    "paired_free": [
+      0,
+      0,
+      0
+    ],
+    "paired_likelihood": [
+      0,
+      1,
+      0
+    ],
+    "rows": [
+      24,
+      8,
+      8
+    ]
+  },
+  "dev368": {
+    "run": 48671507756,
+    "artifacts": [
+      16470687476,
+      16475091099
+    ],
+    "pre_cold_report_exact": true,
+    "cold_exact": true,
+    "paired_explicit": 0,
+    "rule_rows": 12,
+    "text_correct": 3,
+    "text_rows": 4,
+    "base_zero_exact": true,
+    "positive_control_gate": false,
+    "training_steps": 0,
+    "held_model_read": false
+  },
+  "dev369": {
+    "run": 48671372454,
+    "artifacts": [
+      16469565449,
+      16468583523
+    ],
+    "pre_cold_members_exact": true,
+    "cold_members_exact": true,
+    "cold_exact": true,
+    "raw_and_normalized_vector_digest_exact": 7,
+    "distinct_lape_candidates": 7,
+    "reference_cosine_values_recomputed": 49,
+    "max_cosine_abs_difference": 1.635561548418707e-7,
+    "min_reference_match": 0.999638128234991,
+    "min_reference_margin": 0.18678306675021672,
+    "custom_lape_behavior_qualified": false,
+    "provider_equivalence_qualified": false,
+    "admission": false
+  },
+  "no_scientific_promotion": true
+}
