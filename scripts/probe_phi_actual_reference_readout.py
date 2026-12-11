@@ -1,4 +1,4 @@
-"""dev405: bridge qualified reference arithmetic to actual native Phi hidden states."""
+"""dev406: corrected bridge qualified reference arithmetic to actual native Phi hidden states."""
 import argparse,math,os
 from pathlib import Path
 import probe_theta_cross_vendor_readout as cross
@@ -7,7 +7,7 @@ import probe_phi_avx2_sequence_gradient_parity as profile
 from probe_native_bootstrap_comparison import load_candidate,model_hash,require,sha_file,dump,read,tensor_hash
 from probe_phi_local_fact_acquisition import verify_transport,encode,model_args
 old=fixed.old
-CONTRACT='dev405-phi-actual-reference-readout-v1'
+CONTRACT='dev406-phi-actual-reference-readout-v1'
 CROSS='36c1faad79fa1bf40b3fc859c44e732261a9ef1856fde054fa0a235d847a8873'
 CROSS_CORE='aa588bfcaf1d959a63bc4c695289fa8b51d7259f'
 PROMPTS=('Give the first month of the year.','What is the opposite of shallow?','Name a common kitchen utensil.','Complete the sequence: 5, 10, 15,')
@@ -39,6 +39,15 @@ def reference_hook(adapter,args,native,records):
     records.append(dict(source=source.detach().clone(),target=target.detach().clone(),
         native_delta=native.detach().clone(),reference_delta=reference.detach().clone()))
     return reference
+def bind_actual_calls(native,reference):
+    import torch
+    require(len(native)==len(reference)==1 and len(native[0])==3,'both actual adapter calls')
+    p=reference[0]
+    require(set(p)==set(FIELDS),'exact reference record fields')
+    require(all(torch.equal(v,p[k]) for v,k in zip(native[0],('source','target','native_delta'))),
+        'same actual source and native readout in both arms')
+    return p
+
 def prepare(transport):
     from huggingface_hub import snapshot_download
     s=verify_transport(transport)
@@ -89,9 +98,7 @@ def execute(transport,weights,qualified,replica,out):
                 raw[f'{i}.logits.{k}']=logits[k].cpu().contiguous().clone()
                 arms[k]=dict(token=tokens[0],processed=count,sha256=old.vector(logits[k]))
             require(torch.equal(logits['base'],logits['zero']) and arms['base']==arms['zero'],'exact zero baseline')
-            require(len(native)==len(reference)==1,'both actual adapter calls')
-            p=reference[0]
-            require(all(torch.equal(v,p[k]) for v,k in zip(native,('source','target','native_delta'))),'same actual source and native readout in both arms')
+            p=bind_actual_calls(native,reference)
             for k,v in p.items():raw[f'{i}.{k}']=v.cpu().contiguous().clone()
             rows.append(dict(id=i,prompt=prompt,input_tokens=list(ids),arms=arms,
                 hashes={k:old.vector(v) for k,v in p.items()},readout_error=error(p['native_delta'],p['reference_delta']),
@@ -152,6 +159,12 @@ def main():
     for k in ('transport','weights','qualified','material','output'):p.add_argument('--'+k,type=Path)
     p.add_argument('--replica',choices=REPLICAS);a=p.parse_args()
     if a.phase=='prepare':prepare(a.transport)
-    elif a.phase=='run':execute(a.transport,a.weights,a.qualified,a.replica,a.output)
+    elif a.phase=='run':
+        try:execute(a.transport,a.weights,a.qualified,a.replica,a.output)
+        except Exception as exc:
+            a.output.mkdir(parents=True,exist_ok=True)
+            dump(a.output/'failure.json',dict(contract=CONTRACT,status='FAILED',replica=a.replica,
+                error_type=type(exc).__name__,error=str(exc),training_steps=0,admission=False))
+            raise
     else:aggregate(a.material,a.output)
 if __name__=='__main__':main()
