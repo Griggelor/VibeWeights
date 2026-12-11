@@ -1,0 +1,75 @@
+name: ABA dev375 Phi hybrid native pilot
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_phi_hybrid_native_pilot.py'
+      - 'tests/test_phi_hybrid_native_pilot.py'
+      - '.github/workflows/phi-hybrid-native-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [a, a-control]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+          python -m unittest discover -s tests -p test_phi_hybrid_native_pilot.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-rule-acquisition
+          path: prior
+          run-id: 48553117763
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta3b-phi-reconstruction-${{ matrix.arm }}
+          path: recon
+          run-id: 48746428948
+          github-token: ${{ github.token }}
+      - name: Native pilot
+        env:
+          ARM: ${{ matrix.arm }}
+        run: python scripts/probe_phi_hybrid_native_pilot.py --phase run --prior prior --transport transport --recon recon --arm "$ARM" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phi-hybrid-native-pilot-${{ matrix.arm }}-pre-cold
+          path: result/
+          if-no-files-found: warn
+      - name: Exact offline cold
+        env:
+          ARM: ${{ matrix.arm }}
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python scripts/probe_phi_hybrid_native_pilot.py --phase cold --prior prior --transport transport --recon recon --arm "$ARM" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phi-hybrid-native-pilot-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
