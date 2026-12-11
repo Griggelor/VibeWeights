@@ -1,0 +1,97 @@
+name: ABA dev378 Theta 3B Phi learned delta
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_theta3b_phi_learned_delta.py'
+      - 'tests/test_theta3b_phi_learned_delta.py'
+      - '.github/workflows/theta3b-phi-learned-delta.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [a, b, a-control, b-control]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+      PYTHONPATH: theta-upstream/src:src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: weightspacelabs/theta
+          ref: 7953fb4206bb00522661e397c56a4da22c9bd74d
+          path: theta-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned environment and fixtures
+        run: |
+          test "$(git -C theta-upstream rev-parse HEAD)" = 7953fb4206bb00522661e397c56a4da22c9bd74d
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 transformers==5.20.2 diffusers==0.41.0 huggingface-hub==1.33.0 safetensors==0.8.0
+          python -m unittest discover -s tests -p test_theta3b_phi_learned_delta.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-rule-acquisition
+          path: prior
+          run-id: 48553117763
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-theta-multiwindow-abi
+          path: codec
+          run-id: 48669917114
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-preconditioned-custom-lape
+          path: lape
+          run-id: 48671372454
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta3b-phi-scale-normalization-${{ matrix.arm }}
+          path: full
+          run-id: 48750905333
+          github-token: ${{ github.token }}
+      - name: Verify pinned 3B checkpoint
+        run: |
+          df -h .
+          free -h
+          python scripts/probe_theta_size_reconstruction.py --phase prepare --variant 3B --snapshot-file snapshot.json
+      - name: Actual native full-window reconstruction
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          ARM: ${{ matrix.arm }}
+        run: python scripts/probe_theta3b_phi_learned_delta.py --phase run --snapshot-file snapshot.json --prior prior --codec codec --lape lape --full full --arm "$ARM" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta3b-phi-learned-delta-${{ matrix.arm }}-pre-cold
+          path: result/
+          if-no-files-found: warn
+      - name: Exact offline cold with sentinel template
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          ARM: ${{ matrix.arm }}
+        run: python scripts/probe_theta3b_phi_learned_delta.py --phase cold --snapshot-file snapshot.json --prior prior --codec codec --lape lape --full full --arm "$ARM" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta3b-phi-learned-delta-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
