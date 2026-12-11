@@ -9,7 +9,14 @@ class ShardTest(unittest.TestCase):
             self.assertTrue(all(len(x)==n for x in parts))
             self.assertEqual(sum(parts,[]),p.old.task.cohort(split))
     def test_unqualified(self):
-        self.assertIsNone(p.gate())
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            q=Path(d);m=q/'manifest.json'
+            m.write_text(json.dumps(dict(contract='dev408-assessment-prerequisites-v1',qualified=False,
+                original_run=p.recovery.ORIGINAL_RUN,recovery_run=p.recovery.RECOVERY_RUN,audit_sha256=None)))
+            self.assertIsNone(p.gate(m,q/'audit.json'))
+            (q/'audit.json').write_text('{}')
+            with self.assertRaises(RuntimeError):p.gate(m,q/'audit.json')
     def test_projection(self):
         rows=[]
         for w in p.old.task.cohort('validation'):
