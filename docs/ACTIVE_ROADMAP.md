@@ -1,5 +1,7 @@
 # Aktive Forschungs- und Entwicklungsroadmap — dev290 Kandidat, DL1 offen, 08.12.2026
 
+**Current continuation (11.12.2026 snapshot):** [main dev305, ABA dev400](DEVELOPMENT_CONTINUATION_ABA_DEV400_POINTER.md). dev392 seven frozen arms/224 verified updates, last control pending; dev398 native SDPA discrepancy confirmed, dev399 exact BF16 fixed-input reference, dev400 full decoder prospectively testing. dev306–309 actual audited; dev310–312 stacked. No admission.
+
 **Current continuation (11.12.2026 snapshot):** [main dev303, ABA dev398](DEVELOPMENT_CONTINUATION_ABA_DEV398_POINTER.md). dev394 native fidelity partial gain but strict FAIL, dev395 first discrepancy before attention output projection, dev396 A native-only PASS, dev398 actual SDPA isolation active. dev392 real training active, no frozen preheld artifacts yet. dev306/307 combined actuals audited. No admission.
 
 **Current continuation (11.12.2026 snapshot):** [main dev303, ABA dev397](DEVELOPMENT_CONTINUATION_ABA_DEV397_POINTER.md). dev392 actual training active, exact active CPU PASS; dev393 A exact across AMD CPUs, B/A-control FAIL; dev394/395/396 real tests and dev397 independent audit tooling pending. dev304–309 stacked integration candidates. No admission.
