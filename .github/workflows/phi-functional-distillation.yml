@@ -1,0 +1,114 @@
+name: ABA dev383 functional distillation
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_phi_functional_distillation.py'
+      - 'tests/test_phi_functional_distillation.py'
+      - '.github/workflows/phi-functional-distillation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [a, b, a-control, b-control]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . safetensors==0.7.0 packaging==25.0
+          python -c "from safetensors.torch import load_file, save_file"
+          python -m unittest discover -s tests -p test_phi_functional_distillation.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-rule-acquisition
+          path: prior
+          run-id: 48553117763
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta3b-phi-scale-normalization-${{ matrix.arm }}
+          path: history
+          run-id: 48750905333
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: function-guided-held-${{ matrix.arm }}
+          path: negative
+          run-id: 48772346258
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_functional_distillation.py --phase fit --prior prior --history history --negative negative --arm "$ARM" --output material
+      - uses: actions/upload-artifact@v4
+        with:
+          name: functional-distillation-preheld-${{ matrix.arm }}
+          path: material/
+          if-no-files-found: error
+  held:
+    needs: fit
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [a, b, a-control, b-control]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . safetensors==0.7.0 packaging==25.0
+          python -c "from safetensors.torch import load_file, save_file"
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-rule-acquisition
+          path: prior
+          run-id: 48553117763
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta3b-phi-scale-normalization-${{ matrix.arm }}
+          path: history
+          run-id: 48750905333
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: functional-distillation-preheld-${{ matrix.arm }}
+          path: material
+      - uses: actions/download-artifact@v4
+        with:
+          name: function-guided-held-${{ matrix.arm }}
+          path: negative
+          run-id: 48772346258
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_functional_distillation.py --phase held --prior prior --history history --negative negative --material material --arm "$ARM" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: functional-distillation-held-${{ matrix.arm }}-pre-cold
+          path: result/
+          if-no-files-found: warn
+      - run: python scripts/probe_phi_functional_distillation.py --phase cold --prior prior --history history --negative negative --material material --arm "$ARM" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: functional-distillation-held-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
