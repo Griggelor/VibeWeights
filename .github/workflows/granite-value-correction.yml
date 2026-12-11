@@ -1,0 +1,46 @@
+name: Granite frozen value correction
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_granite_value_correction.py'
+      - 'src/vibeweights/native_value_correction.py'
+      - '.github/workflows/granite-value-correction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: granite-contrastive-span
+          path: prior
+          run-id: 48164005544
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - run: python scripts/probe_granite_value_correction.py --phase run --prior prior --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: granite-value-correction-pre-cold
+          path: result/
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_granite_value_correction.py --phase cold --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: granite-value-correction
+          path: result/
+          if-no-files-found: warn
