@@ -1,0 +1,115 @@
+name: ABA dev400 Theta FP64 attention decoder
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_theta_fp64_attention_decoder.py'
+      - 'tests/test_theta_fp64_attention_decoder.py'
+      - '.github/workflows/theta-fp64-attention-decoder.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  decode:
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [one, two]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MKL_CBWR: AVX2
+      MKL_DYNAMIC: 'FALSE'
+      OMP_DYNAMIC: 'FALSE'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: theta-upstream/src:src
+      REPLICA: ${{ matrix.replica }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: weightspacelabs/theta
+          ref: 7953fb4206bb00522661e397c56a4da22c9bd74d
+          path: theta-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C theta-upstream rev-parse HEAD)" = 7953fb4206bb00522661e397c56a4da22c9bd74d
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 transformers==5.20.2 diffusers==0.41.0 huggingface-hub==1.33.0 safetensors==0.8.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-phi-latent-bundle-b
+          path: bundle
+          run-id: 48763269423
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-avx2-decoder-parity
+          path: prior/aggregate
+          run-id: 48782132175
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-avx2-native-only
+          path: prior/native
+          run-id: 48782132175
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-sdpa-reference-arithmetic
+          path: reference/aggregate
+          run-id: 48853839853
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: reference/one
+          run-id: 48853839853
+          github-token: ${{ github.token }}
+      - name: Retain reference receipt only
+        run: rm reference/one/reference.safetensors
+      - run: python -m unittest discover -s tests -p test_theta_fp64_attention_decoder.py -v
+      - run: python scripts/probe_theta_size_reconstruction.py --phase prepare --variant 3B --snapshot-file snapshot.json
+      - name: Actual source-free decoder with explicit FP64 attention
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python scripts/probe_theta_fp64_attention_decoder.py --phase decode --snapshot-file snapshot.json --bundle bundle --qualified prior --reference reference --replica "$REPLICA" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.replica }}
+          path: result/
+          if-no-files-found: warn
+  aggregate:
+    needs: decode
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . safetensors==0.8.0 packaging==25.0
+      - uses: actions/download-artifact@v4
+        with:
+          path: material
+      - run: python scripts/probe_theta_fp64_attention_decoder.py --phase aggregate --material material --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta-fp64-attention-decoder
+          path: result/
+          if-no-files-found: warn
