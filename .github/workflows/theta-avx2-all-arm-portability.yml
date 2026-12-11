@@ -1,0 +1,147 @@
+name: ABA dev393 Theta AVX2 remaining arm portability
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_theta_avx2_all_arm_portability.py'
+      - '.github/workflows/theta-avx2-all-arm-portability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  decode:
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [one, two]
+        arm: [a, b, a-control]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: theta-upstream/src:src
+      REPLICA: ${{ matrix.replica }}
+      ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: weightspacelabs/theta
+          ref: 7953fb4206bb00522661e397c56a4da22c9bd74d
+          path: theta-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C theta-upstream rev-parse HEAD)" = 7953fb4206bb00522661e397c56a4da22c9bd74d
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 transformers==5.20.2 diffusers==0.41.0 huggingface-hub==1.33.0 safetensors==0.8.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-phi-latent-bundle-${{ matrix.arm }}
+          path: bundle
+          run-id: 48763269423
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-avx2-decoder-parity
+          path: diagnostic/aggregate
+          run-id: 48782132175
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-avx2-native-only
+          path: diagnostic/native
+          run-id: 48782132175
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_theta_size_reconstruction.py --phase prepare --variant 3B --snapshot-file snapshot.json
+      - name: Source-free decoder only, exact AVX2 profile
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python scripts/probe_theta_avx2_all_arm_portability.py --phase decode --snapshot-file snapshot.json --bundle bundle --negative diagnostic --replica "$REPLICA" --arm "$ARM" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.arm }}-${{ matrix.replica }}
+          path: result/
+          if-no-files-found: warn
+  aggregate:
+    needs: decode
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [a, b, a-control]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . safetensors==0.8.0 packaging==25.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ matrix.arm }}-*
+          path: downloaded
+          merge-multiple: false
+      - run: |
+          mkdir material
+          mv "downloaded/${{ matrix.arm }}-one" material/one
+          mv "downloaded/${{ matrix.arm }}-two" material/two
+          python scripts/probe_theta_avx2_all_arm_portability.py --phase aggregate --material material --arm "${{ matrix.arm }}" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta-avx2-decoder-parity-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
+  native:
+    needs: aggregate
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [a, b, a-control]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . safetensors==0.8.0 packaging==25.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.arm }}-one
+          path: restored
+      - uses: actions/download-artifact@v4
+        with:
+          name: theta-avx2-decoder-parity-${{ matrix.arm }}
+          path: aggregate
+      - run: python scripts/probe_theta_avx2_all_arm_portability.py --phase native --restored restored --aggregate aggregate --arm "${{ matrix.arm }}" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta-avx2-native-only-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
