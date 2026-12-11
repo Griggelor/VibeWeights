@@ -1,6 +1,6 @@
 {
   "contract": "dev392-profile-learning-prerequisites-v1",
-  "qualified": false,
+  "qualified": true,
   "profile": {
     "ATEN_CPU_CAPABILITY": "avx2",
     "ONEDNN_MAX_CPU_ISA": "AVX2",
@@ -32,7 +32,7 @@
   },
   "confirmation": {
     "run": 48802329699,
-    "artifact_id": null,
-    "report_sha256": null
+    "artifact_id": 16536955932,
+    "report_sha256": "6b8e49e1d29c0e5afba79a37576e746d19ccdb15a88a1b142bd2ab6b1c91fee3"
   }
 }
