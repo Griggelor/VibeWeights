@@ -1,0 +1,23 @@
+{
+  "contract": "dev376-training-prerequisites-v1",
+  "qualified": false,
+  "baseline": {
+    "run": 48751125572,
+    "report_sha256": "261caa642bd0dcb70a95ce7d9af4cbf92624b0eae53b07dd19d09964bd124f0c",
+    "cold_sha256": null,
+    "artifact_id": null
+  },
+  "diagnostic": {
+    "run": 48746680672,
+    "report_sha256": "cb61846a9881adfb63966a2556c640c499ea1dc41bfaa7e0e3c75900b1357183",
+    "cold_sha256": null,
+    "artifact_id": null
+  },
+  "boundary": {
+    "head": "aae8fa736af34dca14586bd4582971bb4044e685",
+    "cpu_run": 48669385359,
+    "graph_run": 48669385368,
+    "source_blob": "888ffb83b82525eaa2f25b3bb21be159fb486029",
+    "test_blob": "fabe4278d6cdf2cb4a5fbf0090865b051c91bbc6"
+  }
+}
