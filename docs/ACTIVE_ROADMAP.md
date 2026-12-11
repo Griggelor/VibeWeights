@@ -1,5 +1,7 @@
 # Aktive Forschungs- und Entwicklungsroadmap — dev290 Kandidat, DL1 offen, 08.12.2026
 
+**Current continuation (11.12.2026 snapshot):** [main dev300, ABA dev393](DEVELOPMENT_CONTINUATION_ABA_DEV393_POINTER.md). dev389 bounded portable decoder/native PASS, dev390 cross-CPU semantic baseline PASS; dev388 same-CPU exact, dev391 distinct CPU confirmation pending, dev392 separate gated learner, dev393 remaining decoder packages. Historical dev376 stays unqualified. dev301–305 integration candidates. No admission.
+
 **Current continuation (09.12.2026):** [Phi bootstrap through dev336, integrated main dev262](DEVELOPMENT_CONTINUATION_ABA_DEV336_POINTER.md). Dev333 semantic measurement running, dev334 cache parity FAIL preliminary, dev335 local training infrastructure fixture-tested, dev336 explicit full-prefix candidate. No admission. Earlier status pointers are historical.
 
 **Current pointer (09.12.2026):** dev247 integrated; dev331 exact cold, failed semantic judgment and utility (all368 relative label preferences select relevant-defined label; six-token cap limits free output). Dev332 corrective native factual binding diagnostic started. 39 original ABA ZIPs durably archived through dev329; dev330–331 archival initiated. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV332.md). Formal reference and bounded DL/K components integrated; no general semantic, autonomous growth, foreign assimilation, physical GPU or ABA admission claim. Earlier pointers below historical.
