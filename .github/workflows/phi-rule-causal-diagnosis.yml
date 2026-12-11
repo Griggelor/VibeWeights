@@ -1,0 +1,66 @@
+name: ABA dev344 Phi frozen rule causal diagnosis
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_phi_rule_causal_diagnosis.py'
+      - '.github/workflows/phi-rule-causal-diagnosis.yml'
+      - 'tests/test_phi_rule_causal_diagnosis.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/probe_phi_rule_causal_diagnosis.py --phase check
+      - run: python -m unittest discover -s tests -p test_phi_rule_causal_diagnosis.py -v
+  assess:
+    needs: fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-rule-acquisition
+          path: prior
+          run-id: 48553117763
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - run: python scripts/probe_phi_rule_causal_diagnosis.py --phase run --prior prior --transport transport --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-rule-causal-diagnosis-pre-cold
+          path: result/
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_phi_rule_causal_diagnosis.py --phase cold --prior prior --transport transport --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phi-rule-causal-diagnosis
+          path: result/
+          if-no-files-found: warn
+
+
+
