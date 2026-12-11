@@ -1,0 +1,3 @@
+# Exact original evidence dev344 / dev368 / dev369
+
+Six original CI ZIPs downloaded and independently verified, including both identical report-only cancelled dev344 artifacts and the negative dev368 baseline. No release publication or scientific promotion. Raw ZIPs are pinned, verification workflow uses the existing archive verifier; durable draft archive creation and readback only on main after sequential qualification. See evidence/v08-aba-dev344-dev368-dev369-audit.json and the corresponding immutable pins. Dev369 actual custom LAPE technical pass only; dev370 will evaluate reconstruction separately.
