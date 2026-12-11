@@ -1,5 +1,7 @@
 # Current research status — dev279 measured, dev290 candidate, DL1 open, 08.12.2026
 
+**Current continuation (11.12.2026 snapshot):** [main dev289, ABA dev372](DEVELOPMENT_CONTINUATION_ABA_DEV372_POINTER.md). Dev290 reconciliation candidate; dev368 scientific FAIL; dev369 seven exact technical LAPE candidates; dev370 CPU PASS, actual four-arm Theta reconstruction running; dev371 exact interrupted cold recovery and dev372 fresh semantic baseline running. No admission. Earlier pointers below historical.
+
 **Current continuation (09.12.2026):** [Phi bootstrap through dev336, integrated main dev262](DEVELOPMENT_CONTINUATION_ABA_DEV336_POINTER.md). Dev333 semantic measurement running, dev334 cache parity FAIL preliminary, dev335 local training infrastructure fixture-tested, dev336 explicit full-prefix candidate. No admission. Earlier status pointers are historical.
 
 **Current pointer (09.12.2026):** dev247 integrated; dev331 exact cold, failed semantic judgment and utility (all368 relative label preferences select relevant-defined label; six-token cap limits free output). Dev332 corrective native factual binding diagnostic started. 39 original ABA ZIPs durably archived through dev329; dev330–331 archival initiated. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV332.md). Formal reference and bounded DL/K components integrated; no general semantic, autonomous growth, foreign assimilation, physical GPU or ABA admission claim. Earlier pointers below historical.
