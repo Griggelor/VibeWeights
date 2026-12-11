@@ -1,6 +1,6 @@
-# Current continuation — main dev309, ABA dev409 (2026-12-11)
+# Current continuation — main dev310, ABA dev409 (2026-12-11)
 
-**Latest status:** see final continuation addendum at bottom; dev309 integrated, dev316 audited, dev319 stacked, dev406 actual first-logit Intel parity, dev409 cross-vendor running, dev407/408 prepared but unactivated until dev401 recovery. Earlier text is historical.
+**Latest status:** see final continuation addendum at bottom; dev310 integrated, dev316 audited, dev319 stacked, dev406 actual first-logit Intel parity, dev409 cross-vendor running, dev407/408 prepared but unactivated until dev401 recovery. Earlier text is historical.
 
 Snapshot; re-query GitHub Actions/PRs. Original goals, decentralized Environment, immutable originals, technical/scientific/admission separation unchanged. No new competence admission. Prior detailed dev398 pointer remains historical. This pointer is stacked on the earlier documentation branch, not main yet.
 
@@ -114,3 +114,7 @@ Supersedes earlier status snapshots; all original scientific gates remain unchan
 ### Preservation and next
 - New local readback-verified supplement VibeWeights_Originalevidenz_dev316_392_406.zip,35126195 bytes,SHA256 cc6952b5fa3346afb6257f5eb21ec316bfb37b8fa18b5c0ae484e695948e29ea, manifest SHA256 1520a65fd4f6c3f7a56e3a463b64978f4e774d01f6fc416ca63d5af9c25e72e4. 13 original ZIPs: dev316, three dev406 originals, seven dev392 complete arms, interrupted original and exact baseline, plus audit_dev406_316.py/.json and audit_dev392_seven.py/.json. Exact original bytes verified after archive readback. Not permanent GitHub storage; HTTP403 remains.
 - Next: refresh main dev309 postmerge CPU, sequential dev310+; inspect dev317 actual and independent audit, dev409 actual/CPU, dev408 CPU. Inspect dev401 checkpoint/final; run independent dev407 exact all-eight audit before activating dev408. If dev409 fails exact actual first-logit gate, localize first raw difference, no historical waiver; if passes, only scoped actual first-logit cross-vendor, still need full sequence/cold and original functional fidelity under separate prospective design. Physical Strix Halo/GPU and general semantics/assimilation/autonomous growth open.
+
+
+### Final same-turn main advancement — dev310
+Main dev309 postmerge CPU48880898091 completed SUCCESS. PR463 exact head835f8621f86db592447f3d4e580d4a927f58340b, base57e32d55c1516eb2ab2c0992cc7bbcbc87890981, exact predecessor tree, original/combined CPU48854132241/actual48854132269 SUCCESS and independent original16562905252 audit recorded PR463. Merged as 59053faa9613ab7be2203df670ab6d6ad28bebb7. Postmerge candidate/main tree files=[]. Main postmerge CPU48883539822 queued. PR464 dev311 retargeted main after tree equality; exact head9e52a1ceb558784a1601263ab69d8b7bf0564ae0; mergeability initially recomputing, draft. Next requery main CPU, verify head/base/mergeability then sequential dev311+. No scientific promotion (dev310 format margin PASS, overall FAIL). This final advancement supersedes dev309 Main status above.
