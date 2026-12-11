@@ -1,0 +1,38 @@
+{
+  "contract": "dev392-profile-learning-prerequisites-v1",
+  "qualified": true,
+  "profile": {
+    "ATEN_CPU_CAPABILITY": "avx2",
+    "ONEDNN_MAX_CPU_ISA": "AVX2",
+    "DNNL_MAX_CPU_ISA": "AVX2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "baseline": {
+    "run": 48782915201,
+    "aggregate_artifact_id": 16524765703,
+    "aggregate_sha256": "890d3ba58066af394ca8ecbbd875c58012a0ef8731af95c676a5159e26964736",
+    "one_artifact_id": 16522982341,
+    "two_artifact_id": 16524920508,
+    "report_sha256": "1a66b62d6a79c0891b8e22774bbb0e16b34d20beae9133c5e3da5078eec21dff"
+  },
+  "core_blob": "27d37452eec743ade6288d58b695b1a6fc852cc8",
+  "boundary": {
+    "head": "aae8fa736af34dca14586bd4582971bb4044e685",
+    "cpu_run": 48669385359,
+    "graph_run": 48669385368,
+    "source_blob": "888ffb83b82525eaa2f25b3bb21be159fb486029",
+    "test_blob": "fabe4278d6cdf2cb4a5fbf0090865b051c91bbc6"
+  },
+  "historical": {
+    "dev376_activated": false,
+    "dev371_cancelled": true,
+    "dev384_exact_shards": 0,
+    "diagnostic_report_sha256": "cb61846a9881adfb63966a2556c640c499ea1dc41bfaa7e0e3c75900b1357183"
+  },
+  "confirmation": {
+    "run": 48802329699,
+    "artifact_id": 16536955932,
+    "report_sha256": "6b8e49e1d29c0e5afba79a37576e746d19ccdb15a88a1b142bd2ab6b1c91fee3"
+  }
+}
