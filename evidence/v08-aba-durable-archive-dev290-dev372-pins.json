@@ -1,0 +1,85 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-11",
+  "target": "e11aa61dba6625c653c2e4e356a0de63b4321482",
+  "draft": true,
+  "scope": "Exact original and reconciled dev290 native withholding plus dev372 negative semantic baseline.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev290-dev372",
+      "artifacts": [
+        {
+          "dev": 290,
+          "run": 48084722034,
+          "id": 16177388775,
+          "bytes": 13221,
+          "sha256": "a5deb28750c0ac5e27067143ef145accdae5cd0f5bde0552141c6b5513e7776a",
+          "name": "dev290-artifact-16177388775.zip",
+          "member_sha256": {
+            "knowledge.sqlite": "9478147aa5630c518a5ef6cd50c0f58d115a9bdc7d580850784d1a0bedfa1937",
+            "report.json": "b4d2de504a6692dea5a849447aa960a1e2117a1635cc8dc53317bf2f1a4bd57b"
+          }
+        },
+        {
+          "dev": 290,
+          "run": 48084722034,
+          "id": 16177628179,
+          "bytes": 13184,
+          "sha256": "76befb47f2fbce50a6c32fef2847ac2518e8aef7c98f6e68f934aa943d7f7c8d",
+          "name": "dev290-artifact-16177628179.zip",
+          "member_sha256": {
+            "knowledge.sqlite": "ddda3f2bf931e0831e97ef3a222e9f256b4cecab1649e03796690bc45ddd188d",
+            "report.json": "457577b253c78b146be173cfce169bf2736552db33813f9710050ecca33fe307"
+          }
+        },
+        {
+          "dev": 290,
+          "run": 48747339299,
+          "id": 16502426199,
+          "bytes": 13204,
+          "sha256": "a9851529a037e67c70e4174201e9dc3f879197f827aacc7df8558157db21ee78",
+          "name": "dev290-artifact-16502426199.zip",
+          "member_sha256": {
+            "knowledge.sqlite": "18011d9a5194ff6b246d2185fb612f993749aa2e1dd9be27117a4be6f8b86927",
+            "report.json": "1eb383f535c97f77fcaa13eab0e75c9e03b5f8dcb52daa23d72e174b64bf5d15"
+          }
+        },
+        {
+          "dev": 290,
+          "run": 48747339299,
+          "id": 16502057125,
+          "bytes": 13212,
+          "sha256": "5546874c04457e7a63fde96e61916c226e20a6779652c07fd40216fe91501527",
+          "name": "dev290-artifact-16502057125.zip",
+          "member_sha256": {
+            "knowledge.sqlite": "0ffea04afcfab8131c7069ab0762e3cad33c494f7aabb301a294306267198592",
+            "report.json": "c48d7863844f9a313387b255d5c574684ac9cfdd895f89ce02b18c913476759b"
+          }
+        },
+        {
+          "dev": 372,
+          "run": 48747718002,
+          "id": 16502551532,
+          "bytes": 4095,
+          "sha256": "2a505523f81fa851c7a3e3935633af8127bcfa94fde605745ba19d6ac617163a",
+          "name": "dev372-artifact-16502551532.zip",
+          "member_sha256": {
+            "report.json": "f194978ef4e0d8b88c9a5c10fef0d7304e1b3d15305f0ff2580e5b8db5460668"
+          }
+        },
+        {
+          "dev": 372,
+          "run": 48747718002,
+          "id": 16501682421,
+          "bytes": 8306,
+          "sha256": "ab3d2d01fab6e27d18e83a8f2a87857113035c1ca252e718e82bec213f9fea29",
+          "name": "dev372-artifact-16501682421.zip",
+          "member_sha256": {
+            "cold.json": "b6a20c0aacdad9578893351b9255f2bbf3a9ad0dac0e2e7f10834385f6b5eb9e",
+            "report.json": "f194978ef4e0d8b88c9a5c10fef0d7304e1b3d15305f0ff2580e5b8db5460668"
+          }
+        }
+      ]
+    }
+  }
+}

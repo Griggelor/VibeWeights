@@ -1,0 +1,59 @@
+{
+  "contract": "dev290-dev372-saved-evidence-audit-v1",
+  "scope": "Four dev290 original and reconciled ZIPs; two dev372 ZIPs, exact CRC/outer/member hashes and saved reports, no new model inference.",
+  "dev290": {
+    "original_run": 48084722034,
+    "reconciled_run": 48747339299,
+    "artifacts": [
+      16177388775,
+      16177628179,
+      16502426199,
+      16502057125
+    ],
+    "all_480_saved_predictions_argmax_and_oracle_correctly_recounted": true,
+    "all_4_sqlite_integrity_and_fk_checks_pass": true,
+    "zero_experience_events": true,
+    "original_and_reconciled_counts_equal": true,
+    "qwen": {
+      "full": 21,
+      "alternative": 21,
+      "positive_omission": 0,
+      "unknown_omission": 8,
+      "bounded_gate": false
+    },
+    "smol": {
+      "full": 22,
+      "alternative": 22,
+      "positive_omission": 8,
+      "unknown_omission": 0,
+      "bounded_gate": false
+    }
+  },
+  "dev372": {
+    "artifacts": [
+      16502551532,
+      16501682421
+    ],
+    "exact_pre_cold_and_final_report": true,
+    "cold_exact": true,
+    "explicit_paired": 12,
+    "rule_rows": 12,
+    "text_retained": 2,
+    "text_rows": 4,
+    "base_zero_exact": true,
+    "format_failures": [
+      {
+        "prompt": "Return the word meadow.",
+        "answer": "Sure, the word is \"meadow.\""
+      },
+      {
+        "prompt": "What is 9 minus 4? Return only the numeral.",
+        "answer": "9 minus 4 is 5."
+      }
+    ],
+    "positive_control_gate": false,
+    "training_steps": 0,
+    "held_model_read": false
+  },
+  "no_scientific_promotion": true
+}
