@@ -1,0 +1,44 @@
+name: Real native memory withholding
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_native_memory_withholding.py'
+      - '.github/workflows/native-memory-withholding.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen, smol]
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: cold-operation-${{ matrix.model }}
+          path: pinned-dev257
+          run-id: 48003947990
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_native_memory_withholding.py --model ${{ matrix.model }} --head pinned-dev257/heads.safetensors --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-memory-withholding-${{ matrix.model }}
+          path: result/
+          if-no-files-found: warn
