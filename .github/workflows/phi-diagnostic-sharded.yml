@@ -1,0 +1,93 @@
+name: ABA dev384 exact sharded diagnostic cold replay
+on:
+  pull_request:
+    paths:
+      - 'scripts/recover_phi_diagnostic_sharded.py'
+      - 'tests/test_phi_diagnostic_sharded.py'
+      - '.github/workflows/phi-diagnostic-sharded.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [practice-0, practice-1, practice-2, validation-0, held-0]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-rule-acquisition
+          path: prior
+          run-id: 48553117763
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-rule-causal-diagnosis-pre-cold
+          path: diagnostic
+          run-id: 48633080805
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+          python -m unittest discover -s tests -p test_phi_diagnostic_sharded.py -v
+      - run: python scripts/recover_phi_rule_diagnostic_cold.py --phase prepare --prior diagnostic --output prepared
+      - name: Exact original full-prefix diagnostic shard
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python scripts/recover_phi_diagnostic_sharded.py --phase replay --prior prior --transport transport --diagnostic diagnostic --shard "$SHARD" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.shard }}
+          path: result/
+          if-no-files-found: warn
+  assemble:
+    needs: replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          path: shards
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-rule-causal-diagnosis-pre-cold
+          path: diagnostic
+          run-id: 48633080805
+          github-token: ${{ github.token }}
+      - run: python scripts/recover_phi_diagnostic_sharded.py --phase assemble --diagnostic diagnostic --shards shards --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-rule-diagnostic-sharded-recovery
+          path: result/
+          if-no-files-found: error
