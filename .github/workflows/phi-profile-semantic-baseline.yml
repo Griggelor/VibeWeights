@@ -1,0 +1,97 @@
+name: ABA dev390 prospective AVX2 semantic baseline
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_phi_profile_semantic_baseline.py'
+      - '.github/workflows/phi-profile-semantic-baseline.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [one, two]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      REPLICA: ${{ matrix.replica }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0 packaging==25.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-semantic-rule-baseline
+          path: negative
+          run-id: 48747718002
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-format-bound-semantic-baseline
+          path: baseline
+          run-id: 48751125572
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-native-backend-diagnostic
+          path: profile
+          run-id: 48775546488
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-readonly-gradient-preflight
+          path: gradient
+          run-id: 48776292754
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_profile_semantic_baseline.py --phase prepare --baseline baseline --transport transport
+      - name: Complete offline semantic baseline under explicit AVX2 profile
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: python scripts/probe_phi_profile_semantic_baseline.py --phase run --negative negative --transport transport --baseline baseline --profile profile --gradient gradient --replica "$REPLICA" --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.replica }}
+          path: result/
+          if-no-files-found: warn
+  aggregate:
+    needs: assess
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          path: material
+      - run: python scripts/probe_phi_profile_semantic_baseline.py --phase aggregate --material material --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phi-profile-semantic-baseline
+          path: result/
+          if-no-files-found: warn
