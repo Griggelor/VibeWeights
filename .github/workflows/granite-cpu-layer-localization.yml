@@ -1,0 +1,73 @@
+name: ABA dev419 Granite native CPU layer localization
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_granite_cpu_layer_localization.py'
+      - 'tests/test_granite_cpu_layer_localization.py'
+      - '.github/workflows/granite-cpu-layer-localization.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  trace:
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [one, two]
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - run: python -m unittest discover -s tests -p test_granite_cpu_layer_localization.py -v
+      - run: python scripts/probe_granite_cpu_layer_localization.py --phase prepare
+      - run: |
+          env -u ATEN_CPU_CAPABILITY -u ONEDNN_MAX_CPU_ISA -u DNNL_MAX_CPU_ISA HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_granite_cpu_layer_localization.py --phase run --profile default --output result/default
+      - run: |
+          ATEN_CPU_CAPABILITY=avx2 ONEDNN_MAX_CPU_ISA=AVX2 DNNL_MAX_CPU_ISA=AVX2 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_granite_cpu_layer_localization.py --phase run --profile avx2 --output result/avx2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: granite-layer-${{ matrix.host }}
+          path: result/
+          if-no-files-found: warn
+  aggregate:
+    needs: trace
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install "numpy>=1.26,<3" safetensors==0.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: granite-layer-one
+          path: raw/one
+      - uses: actions/download-artifact@v4
+        with:
+          name: granite-layer-two
+          path: raw/two
+      - run: python scripts/probe_granite_cpu_layer_localization.py --phase aggregate --folder raw --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: granite-layer-localization
+          path: result/
+          if-no-files-found: warn
