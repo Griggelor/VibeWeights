@@ -1,2 +1,5 @@
 # dev426 — exact repository auditor execution
 Local independent audit verified all128 saved updates,896 tensors, all8 full chains. Run immutable dev423 auditor (blob6c65f1a799f0ceb0d221aa416bbbc84a3d7a9869) against authenticated completed dev417 run and all16 original ZIPs plus pinned baseline. Read-only token, no model execution, no held read, no training or activation. Publish exact JSON index and audit report plus SHA256 and chunked hex public synthetic evidence in logs for connector transfer. Separate explicit review and activation commit only after successful result and disabled dev425 fixture/CPU. No causal/semantic/admission claim.
+
+## First orchestration failure and correction
+Run48983166534 job150660500296 failed before API request: overly restrictive token-format assertion. No model or audit computation and no secret disclosure. Accept RFC6750 bearer alphabet including JWT separators, still exclude whitespace, quotes, backslashes and config injection. Read-only permissions unchanged. Scope is technical correction only, not a model retry or alteration of original evidence. Added positive/negative fixture.

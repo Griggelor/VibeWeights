@@ -14,10 +14,14 @@ BASE_ID=16522982341
 PREFIX='fresh-assessment-'
 def require(ok,msg):
     if not ok:raise RuntimeError(msg)
+def valid_bearer(token):
+    # RFC 6750 b64token, including JWT separators; excludes config metacharacters.
+    return isinstance(token,str) and re.fullmatch(r'[A-Za-z0-9._~+/\-]+=*',token) is not None
+
 def fetch(path,out):
     require(os.environ.get('GITHUB_REPOSITORY')==REPO and path.startswith('/repos/'+REPO+'/'),'exact repository API scope')
     token=os.environ.get('GH_TOKEN','')
-    require(re.fullmatch(r'[A-Za-z0-9_]+',token) is not None,'authenticated read-only artifact request')
+    require(valid_bearer(token),'authenticated read-only artifact request')
     config='header = "Authorization: Bearer '+token+'"\nheader = "Accept: application/vnd.github+json"\n'
     cmd=['curl','--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https',
          '--max-time','600','--config','-','https://api.github.com'+path]
