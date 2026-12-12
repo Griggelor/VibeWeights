@@ -1,0 +1,3 @@
+# Original numerical reachability and field metric evidence
+
+Nine original Actions ZIPs, all outer API metadata and inner member SHA-256 verified locally, including original dev342 negative and reconciled dev342 negative, dev339 read-only gradient, dev432 exact cold and independent conditional dev436. Both original strict audits dev433 actual49031128940 and dev434 actual49031311942 failed (jobs150815128322/150815721263); no original ZIPs, exact source and PR failure receipts preserved; no rerun or relabel. dev436 conditional consistency only. All historical dependency pins unchanged. Main-only unpublished draft transfer after exact sequential gates. No model replay, scientific promotion, admission or public release.
