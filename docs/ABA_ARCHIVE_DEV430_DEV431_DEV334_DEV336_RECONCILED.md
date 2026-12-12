@@ -1,0 +1,3 @@
+# Exact dev430/431 and reconciled dev334/336 evidence archive
+
+Nine original Actions ZIPs, all outer digest/size and every inner member SHA-256 verified locally, matched to live API. dev430 strict cold and independent dev431 PASS; dev334 exact historical report with negative cache gate; dev336 full-prefix within-host gate PASS, different cross-run cache/logit results; no historical substitution, portability, training, or admission. PR523/526/528/530 audits. Archive verification read-only, main-only unpublished draft transfer after qualified sequential integration. Prior PR524/525 archive scopes remain separate and unmodified.
