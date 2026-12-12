@@ -1,0 +1,66 @@
+name: ABA dev422 controlled same-host Granite replication
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_granite_controlled_replication.py'
+      - 'tests/test_granite_controlled_replication.py'
+      - '.github/workflows/granite-controlled-replication.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 270
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: granite-contrastive-span
+          path: old
+          run-id: 48164005544
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: granite-additive-association
+          path: growth
+          run-id: 48176101935
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: granite-unknown-rendering
+          path: unknown
+          run-id: 48170571686
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - run: python -m unittest discover -s tests -p test_granite_controlled_replication.py -v
+      - name: Fresh complete original experiment
+        timeout-minutes: 160
+        run: python scripts/probe_granite_controlled_replication.py --phase run --old old --growth growth --unknown unknown --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: granite-controlled-replication-pre-cold
+          path: result/
+      - name: Strict offline cold on same runner
+        timeout-minutes: 100
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_granite_controlled_replication.py --phase cold --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: granite-controlled-replication
+          path: result/
+          if-no-files-found: warn
