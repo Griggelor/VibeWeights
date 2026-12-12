@@ -7,12 +7,22 @@ a known value or an unknown value. No new weights or active admission.
 import torch
 from .abi import ContractError
 from .local_association_extension import LocalAssociationExtension
-from .native_unknown_renderer import NativeUnknownRenderer
+from .native_unknown_renderer import NativeUnknownRenderer, NativeDomainGate
+from .native_intent_attention import NativeIntentAttention
 from .native_entity_span import NativeEntitySpanLocator, whole_span_scores, span_posterior
 
 
 @torch.no_grad()
-def compose_located_memory(extension, unknown, locator, source, target, *, prompt_len):
+def compose_located_memory(extension, unknown, locator, source, target, *, prompt_len, intent_gate=None):
+    # The optional frozen candidate is a local learned module, not a host decision.
+    if type(unknown) is not NativeUnknownRenderer:
+        raise ContractError('located memory unknown binding')
+    gate = unknown.gate if intent_gate is None else intent_gate
+    if (type(gate) not in (NativeDomainGate, NativeIntentAttention) or gate.training
+            or any(p.requires_grad for p in gate.parameters()) or gate.dim != unknown.dim
+            or gate.threshold.device != unknown.gate.threshold.device
+            or not torch.isfinite(gate.threshold)):
+        raise ContractError('located intent binding')
     if (type(extension) is not LocalAssociationExtension
             or type(unknown) is not NativeUnknownRenderer
             or type(locator) is not NativeEntitySpanLocator
@@ -33,7 +43,7 @@ def compose_located_memory(extension, unknown, locator, source, target, *, promp
             or source.shape[1] != prompt_len
             or not torch.isfinite(source).all() or not torch.isfinite(target).all()):
         raise ContractError('located memory binding')
-    relevant = unknown.gate(target[:, :prompt_len]) >= unknown.gate.threshold
+    relevant = gate(target[:, :prompt_len]) >= gate.threshold
     if not bool(relevant[0]):
         return (torch.zeros_like(target), torch.zeros(1, dtype=torch.long, device=target.device),
                 torch.full((1,), extension.slots, dtype=torch.long, device=target.device),
