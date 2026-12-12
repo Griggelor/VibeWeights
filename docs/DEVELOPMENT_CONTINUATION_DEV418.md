@@ -1,0 +1,5 @@
+# dev418 — cold-only optional import boundary
+
+dev416 historical actual run 48947118250 failed strict cold equality despite exact frozen original members, 204/204 active/correct decisions and 340/340 token/text/parsed/decision outputs identical; all captured state and logit hashes differed, including baseline first logits. CPU 48947118199 failed independently due eager optional huggingface_hub import. Audit recorded in PR496 comment 7649346416.
+
+This separate technical successor moves native-model imports behind verified source-blob and member-set checks. Ordinary CPU fixture tests need only Python standard library. The actual original scorer, report/state pins, offline strict cold test and admission boundaries remain unchanged. The real recovery workflow is manual-only in this successor; fixture runs automatically. No uncontrolled repeat of historical failed actual, no recovery claim, no scientific gate waiver. A new prospective numeric diagnostic would require a separately defined profile and scope. No production integration proposed for this failed historical recovery branch.
