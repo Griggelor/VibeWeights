@@ -28,3 +28,9 @@ class StagingTest(unittest.TestCase):
                 else:
                     with self.assertRaises(RuntimeError):p.bind_shards(f,o)
                     self.assertFalse(o.exists())
+
+    def test_bearer_syntax_and_config_injection(self):
+        for value in ('ghs_abc123','abc.def.ghi','a-B_c.9~+/=='):
+            self.assertTrue(p.valid_bearer(value))
+        for value in ('','abc\nheader = "bad"','abc"def','abc\\def','abc def','a=b=c'):
+            self.assertFalse(p.valid_bearer(value))

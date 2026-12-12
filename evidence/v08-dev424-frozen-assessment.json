@@ -1,11 +1,11 @@
 {
   "contract": "dev424-frozen-assessment-plan-v1",
-  "qualified": false,
+  "qualified": true,
   "scope": "descriptive-frozen-material-only",
   "study_run": 48962961642,
   "study_head": "ac4d9390e44fd1d992573b3bbe44f74e3dc683b2",
-  "audit_sha256": null,
-  "index_sha256": null,
+  "audit_sha256": "68365da0a876e3e0f9a546875e562c7386b7e24223b14a355938a5f935e7bc37",
+  "index_sha256": "4f126af497f6b70995788534c416145c57246b67745a51a51fd644a3e1bcc500",
   "matched_causal_interpretation_authorized": false,
   "admission": false
 }

@@ -1,0 +1,32 @@
+name: ABA dev426 independent complete original Phi audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/run_phi_complete_original_audit.py'
+      - '.github/workflows/phi-complete-original-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Audit immutable original saved evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/run_phi_complete_original_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-complete-original-audit
+          path: complete-audit/
+          if-no-files-found: error
