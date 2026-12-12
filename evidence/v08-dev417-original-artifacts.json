@@ -1,0 +1,103 @@
+{
+  "artifacts": [
+    {
+      "digest": "sha256:b01ad6987fdb42fe81769766e6d5f462fe66e2a4aea9d970d45b605f5b8a2ce8",
+      "expired": false,
+      "id": 16612942203,
+      "name": "fresh-ce-a-control-first"
+    },
+    {
+      "digest": "sha256:43080c5044eb73d7189a87f3ca01ba31bd08626cb3ebc09dc9ad632e454f57dc",
+      "expired": false,
+      "id": 16614571106,
+      "name": "fresh-ce-a-control-second"
+    },
+    {
+      "digest": "sha256:e96c14da98be988f92c2c461ef4078bd29c4e6fe7e4d089e6109a3ef8642b339",
+      "expired": false,
+      "id": 16612503398,
+      "name": "fresh-ce-a-first"
+    },
+    {
+      "digest": "sha256:d8a7fe95a50a595843eb30db3a5740b58659318f935c30487f1352c22ab08cb5",
+      "expired": false,
+      "id": 16613518138,
+      "name": "fresh-ce-a-second"
+    },
+    {
+      "digest": "sha256:483b8719a2a184f9d7e4ab3adff50bed957f7bfb9ccb058dad4c9b4bb3ee3c1c",
+      "expired": false,
+      "id": 16613018701,
+      "name": "fresh-ce-b-control-first"
+    },
+    {
+      "digest": "sha256:bdee294174f5e8f4c9d97478d3a02bd62d84f4c7f0a3b5b9ee925869e1cc70da",
+      "expired": false,
+      "id": 16614731106,
+      "name": "fresh-ce-b-control-second"
+    },
+    {
+      "digest": "sha256:7e04dfe0fbb14fdc0b5ab64b836ed232d9d83621168732bfd85b9a3bf422c3ba",
+      "expired": false,
+      "id": 16614021230,
+      "name": "fresh-ce-b-first"
+    },
+    {
+      "digest": "sha256:14b0b42348e7fe7813bf7fc6acf9ca477d8698f26d76564c47931befec216676",
+      "expired": false,
+      "id": 16615780920,
+      "name": "fresh-ce-b-second"
+    },
+    {
+      "digest": "sha256:7c6d163cdea8593cf94106846ce86dacfa6a08b0fd6463ca62a23329a3ebd353",
+      "expired": false,
+      "id": 16614290033,
+      "name": "fresh-contrastive-a-control-first"
+    },
+    {
+      "digest": "sha256:558d7e7f25893c8c3ce991d1eebcbe0389390fb1c9090c9de1e11f578a1be192",
+      "expired": false,
+      "id": 16615765328,
+      "name": "fresh-contrastive-a-control-second"
+    },
+    {
+      "digest": "sha256:4d964736c4fe62529471e51f1435c72f7bf3294773aa9f25572d5c6d1f02919f",
+      "expired": false,
+      "id": 16613741387,
+      "name": "fresh-contrastive-a-first"
+    },
+    {
+      "digest": "sha256:c3ba303a5ddc7b622202dd1fa4fb940dcf63e9bcd96cb9a7391f9f1acd849b6e",
+      "expired": false,
+      "id": 16615313012,
+      "name": "fresh-contrastive-a-second"
+    },
+    {
+      "digest": "sha256:9c0a0b8a1cc0cbcbea08ae1ffbb748ac6ca735aef4d0cc652b7c29d2e959a481",
+      "expired": false,
+      "id": 16616285919,
+      "name": "fresh-contrastive-b-control-first"
+    },
+    {
+      "digest": "sha256:8d2dfccf66b6a8b82c792633edf0647d5e485ea9cac25858600e369500f80f58",
+      "expired": false,
+      "id": 16620221758,
+      "name": "fresh-contrastive-b-control-second"
+    },
+    {
+      "digest": "sha256:bca9a9ef2a5aaeecd59dfbe0fc44c0f716b46c0a04baeea752088407cfd1eadd",
+      "expired": false,
+      "id": 16614122875,
+      "name": "fresh-contrastive-b-first"
+    },
+    {
+      "digest": "sha256:6e4f7260d2585b14681ff52f31b6ec7005543916c165d100c8432fb969010846",
+      "expired": false,
+      "id": 16615649401,
+      "name": "fresh-contrastive-b-second"
+    }
+  ],
+  "conclusion": "success",
+  "head_sha": "ac4d9390e44fd1d992573b3bbe44f74e3dc683b2",
+  "run_id": 48962961642
+}
