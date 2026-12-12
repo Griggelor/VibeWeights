@@ -131,7 +131,11 @@ def evaluate(a):
     from probe_native_bootstrap_comparison import model_hash,load_candidate
     from probe_phi_bf16_native_transport import logit_dtype
     from vibeweights.native_cached_language import CachedNativeGenerator
+    require(os.environ.get('HF_HUB_OFFLINE')==os.environ.get('TRANSFORMERS_OFFLINE')=='1','offline frozen execution')
     torch.set_num_threads(2);torch.set_num_interop_threads(1);torch.manual_seed(old.task.SEED)
+    require(torch.backends.cpu.get_cpu_capability()=='AVX2' and torch.get_num_threads()==2
+        and torch.get_num_interop_threads()==1 and all(os.environ.get(k)==v for k,v in old.profile.PROFILE.items()),
+        'exact declared inference profile')
     b,pin=old.dependencies(a.baseline,a.diagnostic,a.transport)
     require(pin==independent.PROFILE,'exact original profile')
     review,_=g
@@ -160,7 +164,7 @@ def evaluate(a):
     env=dict(cpu_model=next(l.split(':',1)[1].strip()
         for l in Path('/proc/cpuinfo').read_text().splitlines() if l.startswith('model name')),
         torch=torch.__version__,threads=torch.get_num_threads(),interop_threads=torch.get_num_interop_threads(),
-        profile=old.profile.PROFILE,runner=os.environ.get('RUNNER_NAME'),
+        profile=old.profile.PROFILE,capability=torch.backends.cpu.get_cpu_capability(),runner=os.environ.get('RUNNER_NAME'),
         config_sha256=hashlib.sha256(torch.__config__.show().encode()).hexdigest())
     return dict(contract=CONTRACT,status='COMPLETED',scope=SCOPE,split=a.split,shard=a.shard,
         source=info,cohort=b['cohort'],audit_sha256=sha(AUDIT),index_sha256=sha(INDEX),material=pins,
