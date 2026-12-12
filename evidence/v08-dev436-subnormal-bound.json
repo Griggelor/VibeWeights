@@ -1,0 +1,33 @@
+{
+  "contract": "dev436-independent-subnormal-bound-v1",
+  "run": 49026120618,
+  "head": "7143fa3b50fb478bddb51906a56b21584d791b34",
+  "enabled": true,
+  "index": {
+    "run_id": 49026120618,
+    "head_sha": "7143fa3b50fb478bddb51906a56b21584d791b34",
+    "conclusion": "success",
+    "artifacts": [
+      {
+        "id": 16640259285,
+        "name": "phi-output-reachability",
+        "digest": "sha256:4edd2bae81d02a440eaefc6ae509cf8c23c1ceecad36fc03ef20eb2d459b2e68",
+        "expired": false
+      },
+      {
+        "id": 16639992541,
+        "name": "phi-output-reachability-pre-cold",
+        "digest": "sha256:e22dd65911de1263bd180efd68cd1fd156c486b73b1c5327300f9f9ff64e29d3",
+        "expired": false
+      }
+    ]
+  },
+  "original_audit_attempt": {
+    "run": 49031128940,
+    "head": "07457a80671becaa1edbfcad3cbfaa6c1b53d8ab",
+    "conclusion": "failure"
+  },
+  "model_reexecution": false,
+  "historical_gate_waived": false,
+  "admission": false
+}
