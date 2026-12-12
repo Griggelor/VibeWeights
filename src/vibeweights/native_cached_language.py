@@ -1,4 +1,4 @@
-"""Bounded native cached language generation on an explicit frozen decoder.
+"""Bounded native language generation on an explicit frozen decoder.
 
 Research-only host binding, no model loading, training, semantic selection
 or admission. All CachedNativeGenerator instances on the same model share one lease.
@@ -48,7 +48,7 @@ def _native_residual(h, delta, max_fraction):
 class CachedNativeGenerator:
     def __init__(self,model,*,source_layer,target_layer,vocab_size,eos_ids,
                  adapter=None,mode='midpoint',prefix_limit=MAX_PREFIX,
-                 native_dtype=torch.float32,logits_dtype=torch.float32):
+                 native_dtype=torch.float32,logits_dtype=torch.float32,execution='cached'):
         layers=getattr(getattr(model,'model',None),'layers',None)
         if (not isinstance(model,nn.Module) or model.training
                 or native_dtype not in (torch.float32,torch.bfloat16)
@@ -62,6 +62,7 @@ class CachedNativeGenerator:
                 or any(type(t) is not int or not 0<=t<vocab_size for t in eos_ids)
                 or type(prefix_limit) is not int or not 2<=prefix_limit<=MAX_PREFIX
                 or mode not in ('midpoint','self','shuffle')
+                or execution not in ('cached','full-prefix')
                 or (adapter is not None and type(adapter) is not CausalInstructionAdapter)):
             raise ContractError('cached generator configuration')
         params=tuple(model.parameters())
@@ -75,13 +76,17 @@ class CachedNativeGenerator:
         self._model=model;self._layers=layers;self._source=source_layer;self._target=target_layer
         self._vocab=vocab_size;self._eos=frozenset(eos_ids);self._adapter=adapter
         self._mode=mode;self._limit=prefix_limit;self._lock=_model_lease(model)
+        self._execution=execution
 
     def __call__(self,tokens,output_limit):
         return self.generate(tokens,output_limit)[0]
 
     @torch.no_grad()
     def generate(self,tokens,output_limit,*,observe=None):
-        """Return (generated token tuple, processed-input count).
+        """Return (generated token tuple, total processed-input count).
+
+        Full-prefix is an explicitly selected reference strategy, not an
+        automatic fallback. Cached remains the default.
 
         Observer receives detached copies of native logits. No partial
         answer is returned on failures. Hooks and caches always released.
@@ -99,30 +104,46 @@ class CachedNativeGenerator:
             if (model.training or getattr(model.model,'layers',None) is not self._layers
                     or any(p.requires_grad or p.dtype!=self._native_dtype or p.device!=self._device for p in model.parameters())):
                 raise ContractError('native frozen binding changed')
-            session=None if self._adapter is None else CausalAdapterSession(self._adapter)
-            state={};offset=0;calls=[0,0];tail=[]
+            full_prefix=self._execution=='full-prefix'
+            session=None if self._adapter is None or full_prefix else CausalAdapterSession(self._adapter)
+            if self._adapter is not None and full_prefix:
+                CausalAdapterSession(self._adapter).close()
+            local_versions=() if self._adapter is None else tuple((id(p),p._version) for p in self._adapter.parameters())
+            state={};offset=0;processed=0;calls=[0,0];tail=[]
             def read(_m,_args,out):
                 calls[0]+=1;state['source']=_hidden(out,self._native_dtype).detach().float()
             def write(_m,_args,out):
                 calls[1]+=1;h=_hidden(out,self._native_dtype)
                 s=h.detach().float() if self._mode=='self' else state['source']
                 if self._mode=='shuffle':s=s.roll(31,dims=-1)
-                d=session.step(s,h.float(),offset=offset)
+                d=self._adapter(s,h.float()) if full_prefix else session.step(s,h.float(),offset=offset)
                 y=_native_residual(h,d,self._adapter.max_fraction)
                 return (y,*out[1:]) if isinstance(out,tuple) else y
-            if session is not None:
+            if self._adapter is not None:
                 handles.append(self._layers[self._source].register_forward_hook(read))
                 handles.append(self._layers[self._target].register_forward_hook(write))
             chunk=tokens
             for _ in range(output_limit):
+                if full_prefix:
+                    chunk=tokens+tuple(tail)
+                    offset=0
+                if self._adapter is not None and full_prefix:
+                    a=self._adapter
+                    if a.training or any(p.requires_grad or p.dtype!=torch.float32 for p in a.parameters()) or tuple((id(p),p._version) for p in a.parameters())!=local_versions:
+                        raise ContractError('native full-prefix adapter changed')
                 x=torch.tensor([chunk],dtype=torch.long,device=self._device)
                 n=offset+len(chunk)
                 out=model(input_ids=x,attention_mask=torch.ones((1,n),dtype=torch.long,device=self._device),
-                    past_key_values=past,use_cache=True)
-                past=out.past_key_values
-                if past is None or not callable(getattr(past,'get_seq_length',None)) or past.get_seq_length()!=n:
-                    raise ContractError('native cache stream length')
-                if session is not None and (session.tokens!=n or calls!=[len(tail)+1]*2):
+                    past_key_values=past,use_cache=not full_prefix)
+                processed+=len(chunk)
+                if full_prefix:
+                    if getattr(out,'past_key_values',None) is not None:
+                        raise ContractError('native full-prefix unexpected cache')
+                else:
+                    past=out.past_key_values
+                    if past is None or not callable(getattr(past,'get_seq_length',None)) or past.get_seq_length()!=n:
+                        raise ContractError('native cache stream length')
+                if self._adapter is not None and (calls!=[len(tail)+1]*2 or (session is not None and session.tokens!=n)):
                     raise ContractError('native adapter stream binding')
                 logits=out.logits
                 if (not isinstance(logits,torch.Tensor) or logits.shape!=(1,len(chunk),self._vocab)
@@ -133,7 +154,7 @@ class CachedNativeGenerator:
                 if observe is not None:observe(scores.detach().clone())
                 if token in self._eos:break
                 chunk=(token,)
-            return tuple(tail),offset
+            return tuple(tail),processed
         finally:
             for h in handles:h.remove()
             if session is not None:session.close()
