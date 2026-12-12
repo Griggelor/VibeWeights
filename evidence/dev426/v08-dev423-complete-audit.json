@@ -1,0 +1,2013 @@
+{
+  "actual_saved_updates": 128,
+  "admission": false,
+  "all_arms_same_recorded_profile": false,
+  "all_matched_prefix_updates_exact": false,
+  "arms": {
+    "ce-a": {
+      "environment": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "interop_threads": 4,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      },
+      "final_state": "fd2c100a539e0a49e4fb35de6dd7de105c8c8c5801ed869a5642ce1c60481c6c",
+      "mean_loss_after": 5.371919184923172,
+      "mean_loss_before": 5.38693542778492,
+      "segments": [
+        {
+          "done_sha256": "53706399b363e106fae13039b61aaa235e9f9a2550889bc5b34f8e1bfec17d08",
+          "id": 16612503398,
+          "states": [
+            {
+              "file_sha256": "c4cd6bd2dc3d3a35d71fcd06c0d920c2642103c1a18f17ae61855b4a36934b4e",
+              "state_sha256": "c6a34ee1267e7f1f2783fcc8d4e9791df84f2088652722c0066bafcc123ea5d1",
+              "step": 1
+            },
+            {
+              "file_sha256": "e3961831a39cd02c979a9cef5c0f692c47ff7488df177f81d8bd79f99786fe8b",
+              "state_sha256": "4dd07f54da0239123673fcbcc0eff0b6c66102567a6ce3cbadc492004cd61db0",
+              "step": 2
+            },
+            {
+              "file_sha256": "959844ddf32e04fe5cb51b358927256581f6405afa3d7c1e5f4f3e1c347ab819",
+              "state_sha256": "a434b1aeb27eb9698d81d6bc129805d08ba6e448bfd32c9510fceb0b03b684f9",
+              "step": 3
+            },
+            {
+              "file_sha256": "634ef9bdc6fdb3c676f6184216b9588bfb483a740d40fff897aa1689a0b1ab12",
+              "state_sha256": "2f67854e1ef75af09822c5017854ee8a7658ec2258d52250d5650d18b4c6648d",
+              "step": 4
+            },
+            {
+              "file_sha256": "6e20ae3ef40a36e2eb2d82def9e53b8008c22c90824ec1d7c892dd4b520da502",
+              "state_sha256": "b7799e7482b2fc8824c0d1a55dee0a38e2f8e4ec9480c9e924147911a4522c2e",
+              "step": 5
+            },
+            {
+              "file_sha256": "b606dfb31a1d3190cf6c9f6841d40c81caaa1508efc910e1843c75744cd94039",
+              "state_sha256": "a27d15f9cf0ed3ad88616c79b34741566a8b60faf429728969e79aed67d2b47d",
+              "step": 6
+            },
+            {
+              "file_sha256": "fcdf65d681b211b52659642f5fe16531fa306a4725bd1d3195d97a0d7582dc66",
+              "state_sha256": "913138e9bdcf2c9437ed0447d47329c7334b9fae8ceb29b1344a292af9f714d6",
+              "step": 7
+            },
+            {
+              "file_sha256": "e66b6f1a28f325d78b01e55d1df81d4a911609776cadbe44400af4f498366d01",
+              "state_sha256": "865fa1cabb8e92f2121637a7bfebd358cecfbb61ab52bb2481ea9c9ba9feb9a1",
+              "step": 8
+            }
+          ],
+          "zip_sha256": "e96c14da98be988f92c2c461ef4078bd29c4e6fe7e4d089e6109a3ef8642b339"
+        },
+        {
+          "done_sha256": "63dbf5868768c5f46af8f85bae88071f6cb1ca35d503c57c027994c8df92dfb5",
+          "id": 16613518138,
+          "states": [
+            {
+              "file_sha256": "e09c8c0dbb8ba128e9628768a0e948c4cac7e48fd581de209d7ea4c14594b540",
+              "state_sha256": "3842954cecae32c2e552d9216062ec87553cfa43e6577f8feb4cbfebf35f467a",
+              "step": 9
+            },
+            {
+              "file_sha256": "0ff8e8f695e735b435ed01e63285d49e215812710fed4e3ccd916a6b941590cb",
+              "state_sha256": "009f6f557f3bad69d404a4ad582108706ee8d48e0c14c9d45f93108aa0c70f91",
+              "step": 10
+            },
+            {
+              "file_sha256": "3152292e945973eb791b18bd86705419a9592573ac09aa1c44d272d6489b7fb1",
+              "state_sha256": "5bf25de69118b741d04b6264c68145ce042f8afc6ac520879a56944bf0fcb594",
+              "step": 11
+            },
+            {
+              "file_sha256": "de0b9a1d6cdf0256d45b554fb80770ffa142b083e4c5f17e8a1fa118b7e4e057",
+              "state_sha256": "d94656e66fe72e2a33fbc02915013861215563b7fd24c821d93e3e25ce5b46ef",
+              "step": 12
+            },
+            {
+              "file_sha256": "dceeaccd2a3d4429f0a8343bd37a3e8855034358bcc39f8a2647791129a6afff",
+              "state_sha256": "2086710d827b299c6a3e9b17787a4e8cdc464d9ab08fc818701a5bb1570fcd1a",
+              "step": 13
+            },
+            {
+              "file_sha256": "cd54ec23466502f469e7c7580ceec9efd05c5760d8e74c360934be0aacfbafd9",
+              "state_sha256": "b6ce78bdbccf8b4e88782ec766c27eb7a69105178bf76bf4f3be08af6e52a31d",
+              "step": 14
+            },
+            {
+              "file_sha256": "095155674d118b61531fe83b9334e7f6ad7b8d0f835eaea2256f51a32088afd4",
+              "state_sha256": "4d794bfa87a185ec97c2ca109244b28e736a4d4d53af001b0d9cb1c0765c23fe",
+              "step": 15
+            },
+            {
+              "file_sha256": "2acbd60bdd20f7c2fb41bfda6765f1830301c91313d63326d1479eb04cb0ccc0",
+              "state_sha256": "fd2c100a539e0a49e4fb35de6dd7de105c8c8c5801ed869a5642ce1c60481c6c",
+              "step": 16
+            }
+          ],
+          "zip_sha256": "d8a7fe95a50a595843eb30db3a5740b58659318f935c30487f1352c22ab08cb5"
+        }
+      ],
+      "updates": 16
+    },
+    "ce-a-control": {
+      "environment": {
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "interop_threads": 4,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      },
+      "final_state": "80614e036a82f8e971c14cb14288b13da8ef03ae314f97b6518d88274f401e25",
+      "mean_loss_after": 5.615648448467255,
+      "mean_loss_before": 5.62843644618988,
+      "segments": [
+        {
+          "done_sha256": "4c9c00e06ed298f9b07b16c36db8f890801b6c771e588b3d9b8105ef070b5545",
+          "id": 16612942203,
+          "states": [
+            {
+              "file_sha256": "2dc95c83d1d42cff9dce0f51bdfaa200d9bd523219a95579a0bd71257e7ccbb6",
+              "state_sha256": "e2d8e684fc4c93c8696001e88e45e634320ec0a46b3f8dd5c91474d8754b0ed1",
+              "step": 1
+            },
+            {
+              "file_sha256": "abdab223e03858fe57ebc08647e8f0e5812bbf893840e2f79b348b8243bc49fc",
+              "state_sha256": "dff102d14e7eaa73402d85666ed9f913fe73194c3b228b5f5aa5e8027575d6bf",
+              "step": 2
+            },
+            {
+              "file_sha256": "44a585e2cdd7bcc27ba29320cd6ed4d3d3f60d3ecd7f974ac78f1f67128704fd",
+              "state_sha256": "ffc0e4d47dda0910abe368cd574c0389d50f5ad860a2a08b2689c6c9ef452590",
+              "step": 3
+            },
+            {
+              "file_sha256": "3968c889827f7946a312dd85375f2491a66432343ed6bd99faa6d752e27c3f6c",
+              "state_sha256": "f93a63d6bd628567688cb2f1ab1a6a8b00847614b3ade931875f3f20066590d8",
+              "step": 4
+            },
+            {
+              "file_sha256": "9ce93b76ba618b068682d5fae7c39161b9b197ffcc0846bf8fcfff99b177aee6",
+              "state_sha256": "b11a3c7c18d3c3b0e1c1c2504862ff8fa6f32c6c9e546d7c581c383ac69d290d",
+              "step": 5
+            },
+            {
+              "file_sha256": "830931483020cfdce180227cecfcb915814584d833183034c34799754d2c1635",
+              "state_sha256": "8e9fff328fde1de15c05641337bb1fd1c2ea626a5c77b9917dfc6bb7841f6f27",
+              "step": 6
+            },
+            {
+              "file_sha256": "b3159a9d5d8410618d831c0156c6a835d7429b4114f5f4f645b79d4313c2dced",
+              "state_sha256": "3a251453ee8b17d9b3faece8accfe365ac7084ecf0c650d79b65a9c2f7e9e15d",
+              "step": 7
+            },
+            {
+              "file_sha256": "c5c0cef18a058f8bca18d07e3d46cbccfa0a0e09734dd664334d24648b266a96",
+              "state_sha256": "8e070e2e607b1447fa81ed7c35056ee15e8364c9b96e530085b41b3d1676d602",
+              "step": 8
+            }
+          ],
+          "zip_sha256": "b01ad6987fdb42fe81769766e6d5f462fe66e2a4aea9d970d45b605f5b8a2ce8"
+        },
+        {
+          "done_sha256": "bc61839dce6d91cd81cf6b5bddafbc32a26d097a8b03dfa5c6433ef69cead5e1",
+          "id": 16614571106,
+          "states": [
+            {
+              "file_sha256": "26669a42ac600ad65647b763d4072011a902fe2a459cb7a9a5e73926a5628251",
+              "state_sha256": "cc113a1ec53c138be128fd06fdbcb89b0cdaea7bf11522b4cf61de05e1627c49",
+              "step": 9
+            },
+            {
+              "file_sha256": "ad0cab76e602da02e8e782d3dc1d249f1f138df5d056dd967f0921ed20f4ec91",
+              "state_sha256": "d671cea84dc0fac952b15ceaaaeca56ff928259ffb9ae8a925deaf3291cd7323",
+              "step": 10
+            },
+            {
+              "file_sha256": "e1b6c09226b485ca6024a5c77d35967e1a35880e4b351a10d2312a4cd9711576",
+              "state_sha256": "363813106ff43aad7453f936a2d1e8320ce1d36b2b7fff00b86c47c48238249a",
+              "step": 11
+            },
+            {
+              "file_sha256": "59baccfacb474f1635d6412e2cc6ce24bf7d9bc96b868a057c08ecb96dc47504",
+              "state_sha256": "0b467efdd34627a344b904ca863f8d25373621b8d453e2c9fe17585776d359a4",
+              "step": 12
+            },
+            {
+              "file_sha256": "35e2c4784002aa3f7887e7eb598e7868bf6db4a7c815b5d85c1ba81594a4af55",
+              "state_sha256": "15a1dbe45805cca3930c9d1b96b96ac4d93756c25935dccc0f3ce4f0168b6593",
+              "step": 13
+            },
+            {
+              "file_sha256": "e31ebec97820647cf997f181534c52c9dae630ca0098d90b56114aaf004bcbe0",
+              "state_sha256": "16af30c55949ce9b1fe4f4dbdfa9d27c7f7ca7ec71acb71d1740c653b23aa5a4",
+              "step": 14
+            },
+            {
+              "file_sha256": "0b63193df38e19998f14bd9de8ba866a927ac121c3dd6b1859f691796101d4a2",
+              "state_sha256": "845c4d17321b77cb14f8864b0d1ebd72c4d162626408100203351b8b5dc09441",
+              "step": 15
+            },
+            {
+              "file_sha256": "6a8dd3c05736a83feaac2b17591c160ca1c1a328ad38b886ec6f4ee673628078",
+              "state_sha256": "80614e036a82f8e971c14cb14288b13da8ef03ae314f97b6518d88274f401e25",
+              "step": 16
+            }
+          ],
+          "zip_sha256": "43080c5044eb73d7189a87f3ca01ba31bd08626cb3ebc09dc9ad632e454f57dc"
+        }
+      ],
+      "updates": 16
+    },
+    "ce-b": {
+      "environment": {
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "interop_threads": 2,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      },
+      "final_state": "0c8b0f0d0030861732e23064ccceaac825b40f6f357a4eb9187d299f634276cc",
+      "mean_loss_after": 5.934431970119476,
+      "mean_loss_before": 5.959935277700424,
+      "segments": [
+        {
+          "done_sha256": "f655a842d9cf0e5739081e23ecd7e53f58adee0c534382a2d9ac78fa702a449e",
+          "id": 16614021230,
+          "states": [
+            {
+              "file_sha256": "c2c57cf62a5f10aef74a7b42dff846f64be3b7fd5de2d0a116e22ca6ec7abfa1",
+              "state_sha256": "9bcc9da334173a56ad088df8212defbf0ea9ae9acf971ec922ba8fed465eb650",
+              "step": 1
+            },
+            {
+              "file_sha256": "4cfcfafe8f302af83c6e0544fc50ca4d9c4c996435b8febe5f6aae2b7eae103a",
+              "state_sha256": "4dc48f6bd938ec8169fceb2a967431a0a9771b3d524e27bc0086e5a04029647a",
+              "step": 2
+            },
+            {
+              "file_sha256": "a6a744e13aece63b3caf9311e391e276212fc690bf6cb254b5eebc59583971d7",
+              "state_sha256": "2914adfd5353eee29c05148bb2ff77e1ca5185cac5d3c2fa7318029edf641739",
+              "step": 3
+            },
+            {
+              "file_sha256": "5ceba16d61031c5fca9c51639e69f3c1081c6d9224933c5fbde2d8042d77a1a6",
+              "state_sha256": "cd811504b0296a2171648bc513d5ff47931fba126387348f5fcc097441ce1090",
+              "step": 4
+            },
+            {
+              "file_sha256": "165426868f090036cbe146fb9895431243ac61f670695e554e449844690cc860",
+              "state_sha256": "4bbdd77670a2ffc66d83f4cfbb5d8b35c859969ef667fb769d635e506ddf74eb",
+              "step": 5
+            },
+            {
+              "file_sha256": "1029582786bb1eadf3b27ee24b1bb835246bbc5f8288980cf9ae144162522995",
+              "state_sha256": "b54b4f2e5b8e89d6bf234f0939ee409043bfff8b069597f12622c27a0c3ee3b8",
+              "step": 6
+            },
+            {
+              "file_sha256": "cb59fd7a7025ccd6d84a2373dbfdf710d3a34fc8da6f44b2a6f0d8446c69a9c1",
+              "state_sha256": "8b7d8286f59d00e4310b8abccc81223d1e43f1c2d104ba17b22dacab118450ed",
+              "step": 7
+            },
+            {
+              "file_sha256": "20d786127d5492bd80c3eaf9dc2e4a7110f51787014a04a7c6786cf7e7c1ff80",
+              "state_sha256": "4ba076b6945fd45e918f4252ad194a205c326996e12c0c94da8e4397330d90ec",
+              "step": 8
+            }
+          ],
+          "zip_sha256": "7e04dfe0fbb14fdc0b5ab64b836ed232d9d83621168732bfd85b9a3bf422c3ba"
+        },
+        {
+          "done_sha256": "a2e52583a9b2f06738e1ec05fe1cb12968d0f7a8cbb1c7ebe2bd28c2cc2013cb",
+          "id": 16615780920,
+          "states": [
+            {
+              "file_sha256": "3c06dfefa2fc360c42e8954184302336100d991b96962fb3737cb40f5efe0e53",
+              "state_sha256": "664c386deace51300b9500d262686aeb8d07f5d1c6d4f676a421cf10a726a28d",
+              "step": 9
+            },
+            {
+              "file_sha256": "e81ded244685e453c464e00f00db98a532407d4e1a15cae992e644abfaee2358",
+              "state_sha256": "87b7f486cc123f44f1cc41c74aadc9f8d71418fc914f33678ff704cf372b79b4",
+              "step": 10
+            },
+            {
+              "file_sha256": "8b653a2ced77b4aeb1f3a9f0b6f3123e0072d9dfa3eb8306e24bcad14dc5a41a",
+              "state_sha256": "62b27233385035530466d5fedc41e9e899f2b822ef68ee0b54a999a853a48f1d",
+              "step": 11
+            },
+            {
+              "file_sha256": "240e359d820ebe7626109c05e3cec0fca9a3fc02087bef9a82a70bfe42ae9539",
+              "state_sha256": "5bff8247074043638826c22a6f86f077ed0f4a30deeb28dd7f72071bcd58a154",
+              "step": 12
+            },
+            {
+              "file_sha256": "97610d5bafb095840edb32314fdcf7fa01611036e33a3fe3a5a7bcdc2f0816ae",
+              "state_sha256": "63dfa0ed9273553603c85d372c8bdb709e180a70a620b32197d9ffa030c70c86",
+              "step": 13
+            },
+            {
+              "file_sha256": "1df0b2d831d3f2d229a92ac854c39dcceea80ebd922447bb0050077c8ee3f05c",
+              "state_sha256": "7ebf338acf42e5b9e4c9266e2226fc0abd8cb2926b792fb728fc1f5b4f72d6b2",
+              "step": 14
+            },
+            {
+              "file_sha256": "8d9328c304183310a5c5576437e7b566171c84c7e998e2a7c5eb579a29cf20ef",
+              "state_sha256": "6c4fc9022a8dde8bfcb5ca23c3a2000360b1b5f92f86786953100e18a6be1f3e",
+              "step": 15
+            },
+            {
+              "file_sha256": "64f3c3ad95f2d648f801228972f0e16d05863122e320601af7435ae4d1b4c8cc",
+              "state_sha256": "0c8b0f0d0030861732e23064ccceaac825b40f6f357a4eb9187d299f634276cc",
+              "step": 16
+            }
+          ],
+          "zip_sha256": "14b0b42348e7fe7813bf7fc6acf9ca477d8698f26d76564c47931befec216676"
+        }
+      ],
+      "updates": 16
+    },
+    "ce-b-control": {
+      "environment": {
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "interop_threads": 2,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      },
+      "final_state": "8ae7087313239a703e81a906f13d4ed9483ab68be15a8c3de3939a6c9cd36da3",
+      "mean_loss_after": 5.701201319694519,
+      "mean_loss_before": 5.721030056476593,
+      "segments": [
+        {
+          "done_sha256": "b5b1856230f99b7b20aa2870f2f6cd27c80d5110fe1896e48e828708bf190556",
+          "id": 16613018701,
+          "states": [
+            {
+              "file_sha256": "1f7a6482b2a3fb480535a253521125ed3a3984a389809caf9fcb0f5cf0fedd1e",
+              "state_sha256": "9dc3e9c8c7ab1e35979fd6ec09fc53076beae86443c41c560d11ea3137c9047e",
+              "step": 1
+            },
+            {
+              "file_sha256": "b6befc319bdd45c2f398e1f867505724e0ed7f1dfe466bc3f2c0a6b1e6db99d8",
+              "state_sha256": "6da65f86b7a19729453ae3f92ac860b652fb02aee2b9c9b278d9870a3af5601d",
+              "step": 2
+            },
+            {
+              "file_sha256": "448bbc80309bf8ee7767f952841b189b14690ccdd90f5d353bf1420b31ac898f",
+              "state_sha256": "fbc83d55bc70e1fcf7fea045816424a16e8a0756a5b274a4120de461de7bb856",
+              "step": 3
+            },
+            {
+              "file_sha256": "49fae6462577e0d18fd7ad2cc8e860b777f66d6f856630dc265c3db2181f467e",
+              "state_sha256": "c4c128b2d7b11446fef4fe005443dc619d2182815c3bfe1c0f0c8c88f79783ce",
+              "step": 4
+            },
+            {
+              "file_sha256": "db228f9975221df0325ac5147a2cf2af8a206e4070eee4a0db6e68b9bed4adff",
+              "state_sha256": "3e2e56db4d772c13272dbda512c7a636c2c0c6f9d5d793292d91689330daa64c",
+              "step": 5
+            },
+            {
+              "file_sha256": "cbab6c02f5558879552bd86f1f0618191062287be44b51a89941dcafc4129a7d",
+              "state_sha256": "e0d5b58e0f02d5e141aed0300590443e9c599c54b94955bef6e66e1d6a0c0292",
+              "step": 6
+            },
+            {
+              "file_sha256": "ffd25e2d482364105a043c139c65571abd2b1ea0b26c4a7426615711512a98ce",
+              "state_sha256": "b8524a02bb49a667f2284c6bcfb888280cf1df07027c477403a878e6865e1b1f",
+              "step": 7
+            },
+            {
+              "file_sha256": "9ba578c2b50f821148b65f29261a04bb4380e568f50cfa65f3c39b289f6b64f1",
+              "state_sha256": "aa4927d7c3fcac40aede7a2812bb3e5a1843094167a9506c246a8990fe53a2db",
+              "step": 8
+            }
+          ],
+          "zip_sha256": "483b8719a2a184f9d7e4ab3adff50bed957f7bfb9ccb058dad4c9b4bb3ee3c1c"
+        },
+        {
+          "done_sha256": "0229f72e601693665f227655e5215aad0358b4b9c23267c003178a062e159941",
+          "id": 16614731106,
+          "states": [
+            {
+              "file_sha256": "8fd3ecaff3d87b01c8f3a3cecf8ff6a725a596d61039fc2c54ab211eeaacd1e2",
+              "state_sha256": "2600d3d4591f8f3ba46bde2319836554ff792f2b946a0048ba4eb70d3a9d8ba8",
+              "step": 9
+            },
+            {
+              "file_sha256": "acfd5f824eb61ea14b00aff028ddfb78d9592db8746c90810fe448b5df006e1c",
+              "state_sha256": "6e841115792c6c557ac6ac1f786bbbb2403a0d4bd56a381e90311ec9059212f7",
+              "step": 10
+            },
+            {
+              "file_sha256": "2347902377024e54bbfe76416e32dd6d04e34ae74c266feb85eb1262b90e9b40",
+              "state_sha256": "dd749fdb955589b0329703d59deff05287145674dbbd6fdbfbaf4f952c0fcd27",
+              "step": 11
+            },
+            {
+              "file_sha256": "3effe20efeb39142dd17ec78224c471d9514e6096dbb194f381cb2ec68e854cb",
+              "state_sha256": "a67467a329aca75dcaccc33e214ba70955247a0c64b381b19246912427fac6fc",
+              "step": 12
+            },
+            {
+              "file_sha256": "8de273c645d552188eac035c222a47cfb2e8ffb0287a0fbda3b33449baac3189",
+              "state_sha256": "cc9944af1cffcf86e8010212305f28f73da248af7520fd66f27e2ef488d8a8fc",
+              "step": 13
+            },
+            {
+              "file_sha256": "a0aa945d88bcfadc4c6ba8681f2558bb72da4302e8503db4d80f3917487c5b07",
+              "state_sha256": "ead3b8c8ccd6c605181ef93ddc35527fad5cb749e39a01bae1e5b071d92a8288",
+              "step": 14
+            },
+            {
+              "file_sha256": "d8b2f33bc9cd8a33b80a322883c4144f6848839d6ba8308114659f34dfad25b5",
+              "state_sha256": "293ca65110007d751777bb2207fcb851c8c717d635cbb340a1358f35962597a2",
+              "step": 15
+            },
+            {
+              "file_sha256": "1f20278a20af5d76bc8fcd35b6d15dc47637bb4b64a6f45a457d90ae4741c86d",
+              "state_sha256": "8ae7087313239a703e81a906f13d4ed9483ab68be15a8c3de3939a6c9cd36da3",
+              "step": 16
+            }
+          ],
+          "zip_sha256": "bdee294174f5e8f4c9d97478d3a02bd62d84f4c7f0a3b5b9ee925869e1cc70da"
+        }
+      ],
+      "updates": 16
+    },
+    "contrastive-a": {
+      "environment": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "interop_threads": 4,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      },
+      "final_state": "f6f5799cc7e966c2ffcd6121febbfd6ef0e4be6ae1f4587e8de4229f6cdfb02c",
+      "mean_loss_after": 6.0920175313949585,
+      "mean_loss_before": 6.085233554244041,
+      "segments": [
+        {
+          "done_sha256": "e90dbfdb70c6ed1da5bf06d53c1cf4448e196985b989830c406caf0489c7e7b0",
+          "id": 16613741387,
+          "states": [
+            {
+              "file_sha256": "4786c4192ee98f08f7f7960489c81fe4d43692eeda951ad3fa197e93a318e6d0",
+              "state_sha256": "e7418bf3ffb42025d6f1e0f67382512ecbece05d037cca501949c2d303776b73",
+              "step": 1
+            },
+            {
+              "file_sha256": "735be3d989adc2e5ef68dea6f7840b9fc42523b079b1980dd8a815a9bbdc3301",
+              "state_sha256": "f98ba129504c159233d1aa51b71b4e66b15c9440a9ac67b7367f0b92248b82bc",
+              "step": 2
+            },
+            {
+              "file_sha256": "79ac239db683cc90d36fdd4f7aa7558f4c108eaab2127bc5de2f36f4b643b152",
+              "state_sha256": "9ccd7d1201adb8a7a5adfdf9551fca5dfc4bb86491777ad954e7c21661a8f67c",
+              "step": 3
+            },
+            {
+              "file_sha256": "133529430a07d0b23cd50b84efa2016571b8c12bf01bd28c025a919c44cae817",
+              "state_sha256": "de196f2c5d83cef8e074cc372c511255c0a0def32e1fbb6899320759d88d358a",
+              "step": 4
+            },
+            {
+              "file_sha256": "ef8ad8608316ea5765c7e18e57560dc125324472ace7eff7179b832d4a84265b",
+              "state_sha256": "192c6667d3253ccbb448bd9c88757eb7c78eca3c512f314dc33751af92bd422e",
+              "step": 5
+            },
+            {
+              "file_sha256": "3c299027ffaa1951062d6941239a19d54843a7ff24bee88db2ff8ffea61ebfb8",
+              "state_sha256": "9a28adbe986490d59f7042633946bbf03ec7ac5df2874538c1d72d2976e9ee75",
+              "step": 6
+            },
+            {
+              "file_sha256": "d5e4b2839039a87fbc2dd7e7f8a472b98f872714e4424d0c7db9d5b65cf4c343",
+              "state_sha256": "f66f243a7ca656f60615d397153f2997c0fc748bf5513db238db33845fc90fae",
+              "step": 7
+            },
+            {
+              "file_sha256": "0e249454f9aa8edb1888756fcb1c459e957511aac0756fb1c1df494e51db4541",
+              "state_sha256": "8a32e1fad3dc37a33200c07fc2304cc43855c71c5231a90a482c9c5d8b4ebcdd",
+              "step": 8
+            }
+          ],
+          "zip_sha256": "4d964736c4fe62529471e51f1435c72f7bf3294773aa9f25572d5c6d1f02919f"
+        },
+        {
+          "done_sha256": "9be770146bf5b3dbd14f17d68cfb35e0b2abfc2fbedc9634e2d4e90cab1bffd9",
+          "id": 16615313012,
+          "states": [
+            {
+              "file_sha256": "5bbbc896870d31e414ba181e9e803efc9a03f5e9d30838774e049b9ffe28f142",
+              "state_sha256": "f8c71281eaa562d200d00500490ef44331e6b2be1c9e5c0d7d32ef1efb8ed18a",
+              "step": 9
+            },
+            {
+              "file_sha256": "4064b6d24cd4800d3de01f349efdca8c4e24717a37d168281079dd9a97e4195a",
+              "state_sha256": "64fb8cee40ae0cfc70e58c4ca72d217ebcf54f47add9c46e31243a9c846699cc",
+              "step": 10
+            },
+            {
+              "file_sha256": "489ce087f443698401fb32d4dd6f04df4980701e4c9c469c514cf8956cdbee89",
+              "state_sha256": "d29479248a903f10ca227e466610a0be90eb3dcb82ea82929160ae178e372e53",
+              "step": 11
+            },
+            {
+              "file_sha256": "49fe57dfb9d406559c096bf20d3d2d6c19accc54d5243f218b46825b6d9e4ddf",
+              "state_sha256": "a0035e1e40effd4bd4809d7c54122f1914355ce5eefe72923d6b1960c719f659",
+              "step": 12
+            },
+            {
+              "file_sha256": "63a178a98ae3db78dfba491d86c1e669f1c5fe65dc851188cad0ef36dff63e0f",
+              "state_sha256": "ca06f38f1c73960793843a5c7cbc6390983d474b9f46d0699e5ff616f16b493d",
+              "step": 13
+            },
+            {
+              "file_sha256": "33f284d375f1d3e1a1e5a23c1bfc96434b5c481e2b2ffa4662599b1f509ae699",
+              "state_sha256": "28db66335a4bb08f73127d404e0d65536275b8fdf64a0016ac10e8830cff0e61",
+              "step": 14
+            },
+            {
+              "file_sha256": "d30755dff949c1d43e5200168e2f9130d02441ffdce83c84c8dfc9777483ad6c",
+              "state_sha256": "343d7439d69181804a99fc59f922957ebb71f583b3735a7fe4a36f9f0a468177",
+              "step": 15
+            },
+            {
+              "file_sha256": "8d1c086409913e6353a99ea767735f07ad2371f7db79a86322c4ce2a9d8ccf69",
+              "state_sha256": "f6f5799cc7e966c2ffcd6121febbfd6ef0e4be6ae1f4587e8de4229f6cdfb02c",
+              "step": 16
+            }
+          ],
+          "zip_sha256": "c3ba303a5ddc7b622202dd1fa4fb940dcf63e9bcd96cb9a7391f9f1acd849b6e"
+        }
+      ],
+      "updates": 16
+    },
+    "contrastive-a-control": {
+      "environment": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "interop_threads": 4,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      },
+      "final_state": "698a88b9167fba17231c6f3a67c3e4ee277fc5e5b25abdd23da0a4b90f984f56",
+      "mean_loss_after": 6.634727939963341,
+      "mean_loss_before": 6.63473816215992,
+      "segments": [
+        {
+          "done_sha256": "9939cf8f77f570a913d2b7869fc5e1b9defa6123250d1ae4fd9d992dd3608c39",
+          "id": 16614290033,
+          "states": [
+            {
+              "file_sha256": "254f985ee2ad5e5cf555fad023d15701b8f03c791c564e1b8b4a2f253142d747",
+              "state_sha256": "3b902087688ae7040849c14382670cfd5821d2ade9c202c3d85fbaff38f38b58",
+              "step": 1
+            },
+            {
+              "file_sha256": "2d6c9ce34fee008299a937dd762fa8233c8a6a7bac67ced3a932e8e7da8675d9",
+              "state_sha256": "584486d763f34d21f0446132fd5db62d95cb0763f987192cbb888175e54d15e8",
+              "step": 2
+            },
+            {
+              "file_sha256": "7b54401c92f155aa6dc2a8ada9f4eaf198060c29f8dccba469360b307d2223ec",
+              "state_sha256": "f58af0bba062ea29bb734146c3c23a0e662574f77d99a531133d30688e2f08a6",
+              "step": 3
+            },
+            {
+              "file_sha256": "88a7c049cf00d9703bde72e24ec707b4d190e1b23c1bae037282e7d2f2403ead",
+              "state_sha256": "896b6a0321fe45892f15cb5578dc3cfe16935a21e830c19f08c93d579b730b1f",
+              "step": 4
+            },
+            {
+              "file_sha256": "8c0f802321a4df2e099d7057b59ea18315cd3b71076578f69825343c4deea8e7",
+              "state_sha256": "b4ee36f448baf5bd1b7099b846b0e594fd8dbf427413e95479510a0dc3048b31",
+              "step": 5
+            },
+            {
+              "file_sha256": "7bca505d6aa15216e0ab1bd961182fab2270122719209c8afaaa24bb5aade754",
+              "state_sha256": "0d7e3578141451801128cf3cacabf3ebe800e2a2597092072565c562b20db086",
+              "step": 6
+            },
+            {
+              "file_sha256": "248437dee593a7837ea4eef30888ffdd0760cb0848b81f75b237fdd9b2e0cd18",
+              "state_sha256": "7ef6a4ab229cf9874b1a749a46dabb117bdf8fc0dd4bade8f2c681265c61d396",
+              "step": 7
+            },
+            {
+              "file_sha256": "27878c76bd1ae77f57b3d5da5b080128f5f49832423807a047c1d9eb2c7ca0a9",
+              "state_sha256": "a58a04cf16f762df8c70f2cc0d7964502d87a02e8b78e76d85958b20e5bdce06",
+              "step": 8
+            }
+          ],
+          "zip_sha256": "7c6d163cdea8593cf94106846ce86dacfa6a08b0fd6463ca62a23329a3ebd353"
+        },
+        {
+          "done_sha256": "66bbcba4ee2d0939a098b33fc3834af2c7295a63c84529dd47a2ed67c4e26a2a",
+          "id": 16615765328,
+          "states": [
+            {
+              "file_sha256": "45fb207b4b8bfd9b63aeca9d863fb15772973f25d1dd4219d7b7bd1fc3522976",
+              "state_sha256": "6774c9f41d6586e72dd5bf01b777f58f6baa5cf0759a01f57532008d5369d843",
+              "step": 9
+            },
+            {
+              "file_sha256": "cf38e7756fb9c8d34bd835ae5b2a011cd74f5b03bc22bcc99013aaafafb085fd",
+              "state_sha256": "a387df2d114dafc39b7cbb1dcc147220b5821bad75621a76104e50d594bd94a2",
+              "step": 10
+            },
+            {
+              "file_sha256": "43302688e51139998eec849f5a687aaa2409789821909e4208f5321fd5c8ba41",
+              "state_sha256": "19b6e405c37efafd44c3c14812bcc0fd4bc054b785fa3ea457df12aee34cd06c",
+              "step": 11
+            },
+            {
+              "file_sha256": "1cc253b72c4990a218a9616a52edc973e3d34735c449de1aa1549cf7beb65ed2",
+              "state_sha256": "844467b4a95db0fc013a3f2dcf9c38a890b9c64870e2cf233bca1843a45a0680",
+              "step": 12
+            },
+            {
+              "file_sha256": "6bfaf6248c42f45c5febc37c5987c714617a3bb972e9b6c1bcc2938b038dcc0d",
+              "state_sha256": "aa020337b0efaa91d1a8f57b87a495529291097446c4cbafa5792328d166251d",
+              "step": 13
+            },
+            {
+              "file_sha256": "3af3b3b1a691543d28615994a88658d443325b56169e6a366136ca3b10df50dd",
+              "state_sha256": "8b7f20bf3909b748b9a146b618ecfa907017d016a00ed1453b3b8e983bc7421a",
+              "step": 14
+            },
+            {
+              "file_sha256": "e26a5ac781cb337e4ced379eb3391423d72d11bd307c525b54ac6284530c2edd",
+              "state_sha256": "13eb131529f1c4b0f468ebbdffcc1e3de7ddcb9627d4a383b24a6b7f10e4594e",
+              "step": 15
+            },
+            {
+              "file_sha256": "1a0950fa6625e33510c249a497900eb92e019907f50ebd198d54089f5c4be1ef",
+              "state_sha256": "698a88b9167fba17231c6f3a67c3e4ee277fc5e5b25abdd23da0a4b90f984f56",
+              "step": 16
+            }
+          ],
+          "zip_sha256": "558d7e7f25893c8c3ce991d1eebcbe0389390fb1c9090c9de1e11f578a1be192"
+        }
+      ],
+      "updates": 16
+    },
+    "contrastive-b": {
+      "environment": {
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "interop_threads": 4,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      },
+      "final_state": "6c8eaaadcc93fae670e0d88128cba03205405f7a98abbf980a447571d5011063",
+      "mean_loss_after": 7.358434706926346,
+      "mean_loss_before": 7.362518101930618,
+      "segments": [
+        {
+          "done_sha256": "552943c4701c3002fdccfe63cb327285064f9c868131bebe7878b81c31ed8a39",
+          "id": 16614122875,
+          "states": [
+            {
+              "file_sha256": "254f985ee2ad5e5cf555fad023d15701b8f03c791c564e1b8b4a2f253142d747",
+              "state_sha256": "3b902087688ae7040849c14382670cfd5821d2ade9c202c3d85fbaff38f38b58",
+              "step": 1
+            },
+            {
+              "file_sha256": "2d6c9ce34fee008299a937dd762fa8233c8a6a7bac67ced3a932e8e7da8675d9",
+              "state_sha256": "584486d763f34d21f0446132fd5db62d95cb0763f987192cbb888175e54d15e8",
+              "step": 2
+            },
+            {
+              "file_sha256": "7b54401c92f155aa6dc2a8ada9f4eaf198060c29f8dccba469360b307d2223ec",
+              "state_sha256": "f58af0bba062ea29bb734146c3c23a0e662574f77d99a531133d30688e2f08a6",
+              "step": 3
+            },
+            {
+              "file_sha256": "88a7c049cf00d9703bde72e24ec707b4d190e1b23c1bae037282e7d2f2403ead",
+              "state_sha256": "896b6a0321fe45892f15cb5578dc3cfe16935a21e830c19f08c93d579b730b1f",
+              "step": 4
+            },
+            {
+              "file_sha256": "0fae04ca7dff508acb87bbdd9b97d7fd80eb3ce1bfd210d4e6de58a83ec00b9c",
+              "state_sha256": "7008c06ecfb4ab4d289294e5680509f7010c02c9a9bb29dec477fb17f0a014b5",
+              "step": 5
+            },
+            {
+              "file_sha256": "831d5208cd099ace1da571bacec62b0270603cef34a2567221e273a1d421fcc6",
+              "state_sha256": "3fd1af907b0269fc071e65834c1e8ba4941337a4c1385f6d062789ac5d3d4729",
+              "step": 6
+            },
+            {
+              "file_sha256": "e35d68891fc8944349553108c55bcd65c9e65a3550449bbde9a8dad6b188726b",
+              "state_sha256": "fbc9b98061e0817ffd4d5b6e2cd0294c21f15432820fd2d4b910a81ea04b8af3",
+              "step": 7
+            },
+            {
+              "file_sha256": "5096224e7dd0eaf36ba4b7786603f5a0b18dd5f60a5e0592f2099dd7d574ecb5",
+              "state_sha256": "d9c046b6bd09becc98be2ee8fc9a212074afff9365c699667cce9d521b88d6a7",
+              "step": 8
+            }
+          ],
+          "zip_sha256": "bca9a9ef2a5aaeecd59dfbe0fc44c0f716b46c0a04baeea752088407cfd1eadd"
+        },
+        {
+          "done_sha256": "cf03495b435a6faf857253074f62ff5f95d2abe4342fbe13475a9561d244f7f0",
+          "id": 16615649401,
+          "states": [
+            {
+              "file_sha256": "75133324c2a1151dcf24aebaf41f922c92baf78e2c8e92d3b3e614980745c1e5",
+              "state_sha256": "b8744c1b722c37b714f693cddcd36c8b46fa883b42f9bae859d898e1406fbdd3",
+              "step": 9
+            },
+            {
+              "file_sha256": "5d6c5a9cde25189ecea183b465d531263f35d378c08e8a9905e3e3fc97eb97cb",
+              "state_sha256": "2a76a248039c365713a3c38477d97f90ebd4eba4b6ff9069f6f462962b01c797",
+              "step": 10
+            },
+            {
+              "file_sha256": "17faf52ae954de45d972c229a883559678781f3d083461fb3b274b6ad566a3d3",
+              "state_sha256": "dccc2d688567423d0158f7db50cafaa32f450c5ad62d4d3abfd34d315ebf28e3",
+              "step": 11
+            },
+            {
+              "file_sha256": "e5dde0017b9630b8dd55479492a55dabb6633d24fd6b1b9f86c5f00d3208ea7d",
+              "state_sha256": "b1447c8f90f0891901c265dfe4fdf75a91d094d3105fac9ddc1078f79ceb56bb",
+              "step": 12
+            },
+            {
+              "file_sha256": "f6dfa6b0e879de44b1ba02e98f3cdb662b6c0f5cec30588c5b1cd5592630893e",
+              "state_sha256": "4fd301c787e128e0d0fe7e479010ddef0dedc340abdbd9c889e1feb75696c367",
+              "step": 13
+            },
+            {
+              "file_sha256": "1663600e73a67969bbd62e3e313b5d0dcb9a70f74bb59658f75fc0b6cb1b724e",
+              "state_sha256": "921aaf4fb31a03d1afdb00264b7c289f522858961fc51295b047a354205a935f",
+              "step": 14
+            },
+            {
+              "file_sha256": "d7f9f6199c7d80aad9e9b14373a1930c673ca6f1645827e30597a69c0d244311",
+              "state_sha256": "17636a664ed85b401edc592078f5bae396eede44b546f45e2d4e71d36178029c",
+              "step": 15
+            },
+            {
+              "file_sha256": "76e5c4b761887dc16babd9631af8112c61065a92b09c5dabb2729c64879bf6b2",
+              "state_sha256": "6c8eaaadcc93fae670e0d88128cba03205405f7a98abbf980a447571d5011063",
+              "step": 16
+            }
+          ],
+          "zip_sha256": "6e4f7260d2585b14681ff52f31b6ec7005543916c165d100c8432fb969010846"
+        }
+      ],
+      "updates": 16
+    },
+    "contrastive-b-control": {
+      "environment": {
+        "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+        "interop_threads": 2,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      },
+      "final_state": "3cb3ffa9c3bd82de672d5ca97d76732e763c60523f02772735f9302b6e1dfa13",
+      "mean_loss_after": 6.815338641405106,
+      "mean_loss_before": 6.810015052556992,
+      "segments": [
+        {
+          "done_sha256": "02f96862239b3edb79cf939ca63cdd5298f1e9231afa2fdb4dc7e406c16fb27c",
+          "id": 16616285919,
+          "states": [
+            {
+              "file_sha256": "99a0973e9548b959ca909ca057731367d9c71beff4ee4c2f249bee9e28d32462",
+              "state_sha256": "72674ddfe79180e5837d5ee6f5304f81b5eddc793c90d63a991f4033dc1c9ba7",
+              "step": 1
+            },
+            {
+              "file_sha256": "9551f37a39425353aa2bbc1efdb8b7b5c67d471378efe03fa0debbc344f7470e",
+              "state_sha256": "4b097d6c136c8627e1123b3fd2497e1fe9cfacde7e48513a087f4aff343368fa",
+              "step": 2
+            },
+            {
+              "file_sha256": "c0fd3c300f2d3d453add052d82dedc29153654d8c426a1b38145736b238c45b1",
+              "state_sha256": "41930720f6ae75906c8325a8b09a76041809d28b68aabe70e08d496a4c3841e6",
+              "step": 3
+            },
+            {
+              "file_sha256": "5d2028f09719bd0fa4c61b9c1d8bfc528de6c307178eb4baf07a5235f6ac4715",
+              "state_sha256": "25b6dd767abd0af0e5bbbb8af10c2375721e939227add321127e298e21c826bc",
+              "step": 4
+            },
+            {
+              "file_sha256": "6212a67aea8f04a13b952a1ce3175c06eb0fb81f213daf4dc8e58491db74d0a7",
+              "state_sha256": "643fc010d481b817c80ba4d4332dbd5a8f74484131d9b4a621fd9aefb7ae6586",
+              "step": 5
+            },
+            {
+              "file_sha256": "ba4e0b44aa327659172ea6567f57d19d585c07a1426d4552c5d3d1addcf4d108",
+              "state_sha256": "a57f1844b098bab5ea36b3bff1fd8ed73b71383269cececb04db66d5dba786de",
+              "step": 6
+            },
+            {
+              "file_sha256": "a24fb01076afa8e028833b3e96c9b235d846667fbc6a054582a5117ed1103b2f",
+              "state_sha256": "43cdd47f2ee07d575a6326d8bdd3f03270a14f905da2a09e5389ef7a00dce8ed",
+              "step": 7
+            },
+            {
+              "file_sha256": "ad076d4995a88c0f3fd17c4a774540c61af4785a641d376c9bb8c8fbe8b9188f",
+              "state_sha256": "0e4cdadc4f4d76fc9f79f0e71c541a2c70670c5c9d9ddbfb17ea41c1072ea378",
+              "step": 8
+            }
+          ],
+          "zip_sha256": "9c0a0b8a1cc0cbcbea08ae1ffbb748ac6ca735aef4d0cc652b7c29d2e959a481"
+        },
+        {
+          "done_sha256": "eafade70d0286a82972d1e546e9759527f4403967a86ef60697e06efc91bbfd3",
+          "id": 16620221758,
+          "states": [
+            {
+              "file_sha256": "7cbd3cb488b7d1730188a7bfe69e6a81e95dd199d81cda0fe1d4f256a3770f4e",
+              "state_sha256": "fb9af21b1915549358ae07c499a6c815ac0b1443a7d3ea89db5ebb5d8f4a717b",
+              "step": 9
+            },
+            {
+              "file_sha256": "89d5232e42461035acbd4d8d499c58a23a1a23849c7db5f12e8b5676134e45bc",
+              "state_sha256": "af0c8d18cc43029c41c5025824ea325150e919860198846f8fda8b9ccacb7fbb",
+              "step": 10
+            },
+            {
+              "file_sha256": "880e848c76e6ab495ecb9d333ffcad57d80a6839576887b42b16b1c0915cead3",
+              "state_sha256": "eed29dbcffd49a3e2c7f088510497cf0e89a601d886121bbb309c66767b260d1",
+              "step": 11
+            },
+            {
+              "file_sha256": "9ed239d3060c1699fd06e9129355e55e860b2e214b0ef77cfafba7c4c133d547",
+              "state_sha256": "1727207a2114991c071d208ecdc536ea9bb6e6b5163c6563cf5295f64ae808eb",
+              "step": 12
+            },
+            {
+              "file_sha256": "424acc42d577e903a916996a9de8aee0454dc7ed1e9f80a1dd2196771199753b",
+              "state_sha256": "8a6e968e482fde5cf27e863f3d31cbf9967c73a0aab225f7ba4ff34eb7dd39eb",
+              "step": 13
+            },
+            {
+              "file_sha256": "7dc9788b2d361b0d57d71116d8e55a2f4eff79a5e02fa1e1478646946ece75dd",
+              "state_sha256": "b85ad0a142d365128e30bd494c5eea8e95d0b665e0ffa510a4d12dc0be2ea3f3",
+              "step": 14
+            },
+            {
+              "file_sha256": "2034ac816f9284d836e0b6c69c6bbf9735a3af2d311ed0850b67e903eaa23b68",
+              "state_sha256": "9714472a6717b9755ee4b969d2a429ed3b5f9dd2b0910405f6af57fa209420e9",
+              "step": 15
+            },
+            {
+              "file_sha256": "6ba771986c8a50dc98c2382768d49607b0c8362e018e194aa89e7f5aa0ac537e",
+              "state_sha256": "3cb3ffa9c3bd82de672d5ca97d76732e763c60523f02772735f9302b6e1dfa13",
+              "step": 16
+            }
+          ],
+          "zip_sha256": "8d2dfccf66b6a8b82c792633edf0647d5e485ea9cac25858600e369500f80f58"
+        }
+      ],
+      "updates": 16
+    }
+  },
+  "assessment_authorized": false,
+  "complete_saved_training_audit": true,
+  "contract": "dev423-independent-dev417-prefix-audit-v1",
+  "cross_host_training_profile_qualified": false,
+  "distinct_final_states": 8,
+  "historical_recovery": false,
+  "matched_causal_interpretation_authorized": false,
+  "matched_prefix_comparisons": {
+    "ce-a__b-control": {
+      "all_updates_exact": false,
+      "arms": [
+        "a",
+        "b-control"
+      ],
+      "comparisons": [
+        {
+          "differing": 182141,
+          "elements": 794752,
+          "gradient_norms": [
+            1.1544117176465125,
+            1.1544116762645231
+          ],
+          "incoming_exact": true,
+          "max_abs": 7.275957614183426e-11,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 1,
+          "tensors": {
+            "instruction": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "key.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "mix.bias": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "mix.weight": {
+              "differing": 0,
+              "elements": 8192,
+              "max_abs": 0.0
+            },
+            "output.weight": {
+              "differing": 182141,
+              "elements": 196608,
+              "max_abs": 7.275957614183426e-11
+            },
+            "query.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "value.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            }
+          }
+        },
+        {
+          "differing": 178018,
+          "elements": 794752,
+          "gradient_norms": [
+            1.213258860765106,
+            1.213258879722314
+          ],
+          "incoming_exact": false,
+          "max_abs": 1.862645149230957e-09,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 2,
+          "tensors": {
+            "instruction": {
+              "differing": 59,
+              "elements": 64,
+              "max_abs": 1.3642420526593924e-12
+            },
+            "key.weight": {
+              "differing": 25,
+              "elements": 196608,
+              "max_abs": 9.313225746154785e-10
+            },
+            "mix.bias": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "mix.weight": {
+              "differing": 5,
+              "elements": 8192,
+              "max_abs": 1.862645149230957e-09
+            },
+            "output.weight": {
+              "differing": 177578,
+              "elements": 196608,
+              "max_abs": 1.2369127944111824e-10
+            },
+            "query.weight": {
+              "differing": 220,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "value.weight": {
+              "differing": 131,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            }
+          }
+        },
+        {
+          "differing": 178200,
+          "elements": 794752,
+          "gradient_norms": [
+            1.0775790766659812,
+            1.0775791085535498
+          ],
+          "incoming_exact": false,
+          "max_abs": 3.725290298461914e-09,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 3,
+          "tensors": {
+            "instruction": {
+              "differing": 54,
+              "elements": 64,
+              "max_abs": 4.092726157978177e-12
+            },
+            "key.weight": {
+              "differing": 84,
+              "elements": 196608,
+              "max_abs": 9.313225746154785e-10
+            },
+            "mix.bias": {
+              "differing": 1,
+              "elements": 64,
+              "max_abs": 5.820766091346741e-11
+            },
+            "mix.weight": {
+              "differing": 13,
+              "elements": 8192,
+              "max_abs": 3.725290298461914e-09
+            },
+            "output.weight": {
+              "differing": 177056,
+              "elements": 196608,
+              "max_abs": 1.6007106751203537e-10
+            },
+            "query.weight": {
+              "differing": 661,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "value.weight": {
+              "differing": 331,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            }
+          }
+        },
+        {
+          "differing": 178391,
+          "elements": 794752,
+          "gradient_norms": [
+            1.4792332072840106,
+            1.4792331657015951
+          ],
+          "incoming_exact": false,
+          "max_abs": 3.725290298461914e-09,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 4,
+          "tensors": {
+            "instruction": {
+              "differing": 58,
+              "elements": 64,
+              "max_abs": 5.4569682106375694e-12
+            },
+            "key.weight": {
+              "differing": 158,
+              "elements": 196608,
+              "max_abs": 9.313225746154785e-10
+            },
+            "mix.bias": {
+              "differing": 1,
+              "elements": 64,
+              "max_abs": 5.820766091346741e-11
+            },
+            "mix.weight": {
+              "differing": 20,
+              "elements": 8192,
+              "max_abs": 3.725290298461914e-09
+            },
+            "output.weight": {
+              "differing": 176460,
+              "elements": 196608,
+              "max_abs": 3.4924596548080444e-10
+            },
+            "query.weight": {
+              "differing": 1114,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "value.weight": {
+              "differing": 580,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            }
+          }
+        }
+      ],
+      "environments": [
+        {
+          "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+          "interop_threads": 4,
+          "profile": {
+            "ATEN_CPU_CAPABILITY": "avx2",
+            "DNNL_MAX_CPU_ISA": "AVX2",
+            "MKL_NUM_THREADS": "2",
+            "OMP_NUM_THREADS": "2",
+            "ONEDNN_MAX_CPU_ISA": "AVX2"
+          },
+          "threads": 2,
+          "torch": "2.10.0+cpu"
+        },
+        {
+          "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+          "interop_threads": 2,
+          "profile": {
+            "ATEN_CPU_CAPABILITY": "avx2",
+            "DNNL_MAX_CPU_ISA": "AVX2",
+            "MKL_NUM_THREADS": "2",
+            "OMP_NUM_THREADS": "2",
+            "ONEDNN_MAX_CPU_ISA": "AVX2"
+          },
+          "threads": 2,
+          "torch": "2.10.0+cpu"
+        }
+      ],
+      "method": "ce",
+      "original_artifact_ids": [
+        16612503398,
+        16613018701
+      ],
+      "same_recorded_environment": false,
+      "shared_prefix_steps": 4
+    },
+    "ce-b__a-control": {
+      "all_updates_exact": false,
+      "arms": [
+        "b",
+        "a-control"
+      ],
+      "comparisons": [
+        {
+          "differing": 179460,
+          "elements": 794752,
+          "gradient_norms": [
+            1.1137474998142993,
+            1.1137475406967294
+          ],
+          "incoming_exact": true,
+          "max_abs": 1.0913936421275139e-10,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 1,
+          "tensors": {
+            "instruction": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "key.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "mix.bias": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "mix.weight": {
+              "differing": 0,
+              "elements": 8192,
+              "max_abs": 0.0
+            },
+            "output.weight": {
+              "differing": 179460,
+              "elements": 196608,
+              "max_abs": 1.0913936421275139e-10
+            },
+            "query.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "value.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            }
+          }
+        },
+        {
+          "differing": 178756,
+          "elements": 794752,
+          "gradient_norms": [
+            1.439167254075218,
+            1.4391672428784044
+          ],
+          "incoming_exact": false,
+          "max_abs": 1.862645149230957e-09,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 2,
+          "tensors": {
+            "instruction": {
+              "differing": 58,
+              "elements": 64,
+              "max_abs": 1.1368683772161603e-12
+            },
+            "key.weight": {
+              "differing": 19,
+              "elements": 196608,
+              "max_abs": 9.313225746154785e-10
+            },
+            "mix.bias": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "mix.weight": {
+              "differing": 4,
+              "elements": 8192,
+              "max_abs": 9.313225746154785e-10
+            },
+            "output.weight": {
+              "differing": 178345,
+              "elements": 196608,
+              "max_abs": 1.3096723705530167e-10
+            },
+            "query.weight": {
+              "differing": 219,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "value.weight": {
+              "differing": 111,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            }
+          }
+        },
+        {
+          "differing": 176546,
+          "elements": 794752,
+          "gradient_norms": [
+            1.037801596644704,
+            1.0378016397139918
+          ],
+          "incoming_exact": false,
+          "max_abs": 1.862645149230957e-09,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 3,
+          "tensors": {
+            "instruction": {
+              "differing": 59,
+              "elements": 64,
+              "max_abs": 2.7284841053187847e-12
+            },
+            "key.weight": {
+              "differing": 78,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "mix.bias": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "mix.weight": {
+              "differing": 12,
+              "elements": 8192,
+              "max_abs": 9.313225746154785e-10
+            },
+            "output.weight": {
+              "differing": 175428,
+              "elements": 196608,
+              "max_abs": 2.3283064365386963e-10
+            },
+            "query.weight": {
+              "differing": 630,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "value.weight": {
+              "differing": 339,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            }
+          }
+        },
+        {
+          "differing": 176557,
+          "elements": 794752,
+          "gradient_norms": [
+            1.6564170431834635,
+            1.6564169310684131
+          ],
+          "incoming_exact": false,
+          "max_abs": 1.862645149230957e-09,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 4,
+          "tensors": {
+            "instruction": {
+              "differing": 55,
+              "elements": 64,
+              "max_abs": 4.547473508864641e-12
+            },
+            "key.weight": {
+              "differing": 161,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "mix.bias": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "mix.weight": {
+              "differing": 17,
+              "elements": 8192,
+              "max_abs": 9.313225746154785e-10
+            },
+            "output.weight": {
+              "differing": 174724,
+              "elements": 196608,
+              "max_abs": 2.0372681319713593e-10
+            },
+            "query.weight": {
+              "differing": 1075,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "value.weight": {
+              "differing": 525,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            }
+          }
+        }
+      ],
+      "environments": [
+        {
+          "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+          "interop_threads": 2,
+          "profile": {
+            "ATEN_CPU_CAPABILITY": "avx2",
+            "DNNL_MAX_CPU_ISA": "AVX2",
+            "MKL_NUM_THREADS": "2",
+            "OMP_NUM_THREADS": "2",
+            "ONEDNN_MAX_CPU_ISA": "AVX2"
+          },
+          "threads": 2,
+          "torch": "2.10.0+cpu"
+        },
+        {
+          "cpu_model": "AMD EPYC 7763 64-Core Processor",
+          "interop_threads": 4,
+          "profile": {
+            "ATEN_CPU_CAPABILITY": "avx2",
+            "DNNL_MAX_CPU_ISA": "AVX2",
+            "MKL_NUM_THREADS": "2",
+            "OMP_NUM_THREADS": "2",
+            "ONEDNN_MAX_CPU_ISA": "AVX2"
+          },
+          "threads": 2,
+          "torch": "2.10.0+cpu"
+        }
+      ],
+      "method": "ce",
+      "original_artifact_ids": [
+        16614021230,
+        16612942203
+      ],
+      "same_recorded_environment": false,
+      "shared_prefix_steps": 4
+    },
+    "contrastive-a__b-control": {
+      "all_updates_exact": false,
+      "arms": [
+        "a",
+        "b-control"
+      ],
+      "comparisons": [
+        {
+          "differing": 183453,
+          "elements": 794752,
+          "gradient_norms": [
+            1.402886392379899,
+            1.4028863421154207
+          ],
+          "incoming_exact": true,
+          "max_abs": 8.003553375601768e-11,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 1,
+          "tensors": {
+            "instruction": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "key.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "mix.bias": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "mix.weight": {
+              "differing": 0,
+              "elements": 8192,
+              "max_abs": 0.0
+            },
+            "output.weight": {
+              "differing": 183453,
+              "elements": 196608,
+              "max_abs": 8.003553375601768e-11
+            },
+            "query.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "value.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            }
+          }
+        },
+        {
+          "differing": 181484,
+          "elements": 794752,
+          "gradient_norms": [
+            1.5826039144324202,
+            1.5826039387312631
+          ],
+          "incoming_exact": false,
+          "max_abs": 3.725290298461914e-09,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 2,
+          "tensors": {
+            "instruction": {
+              "differing": 56,
+              "elements": 64,
+              "max_abs": 6.465938895416912e-13
+            },
+            "key.weight": {
+              "differing": 28,
+              "elements": 196608,
+              "max_abs": 9.313225746154785e-10
+            },
+            "mix.bias": {
+              "differing": 1,
+              "elements": 64,
+              "max_abs": 3.725290298461914e-09
+            },
+            "mix.weight": {
+              "differing": 0,
+              "elements": 8192,
+              "max_abs": 0.0
+            },
+            "output.weight": {
+              "differing": 181135,
+              "elements": 196608,
+              "max_abs": 1.0186340659856796e-10
+            },
+            "query.weight": {
+              "differing": 176,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "value.weight": {
+              "differing": 88,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            }
+          }
+        },
+        {
+          "differing": 180116,
+          "elements": 794752,
+          "gradient_norms": [
+            1.3792489457957187,
+            1.3792489961337255
+          ],
+          "incoming_exact": false,
+          "max_abs": 7.450580596923828e-09,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 3,
+          "tensors": {
+            "instruction": {
+              "differing": 58,
+              "elements": 64,
+              "max_abs": 3.410605131648481e-12
+            },
+            "key.weight": {
+              "differing": 57,
+              "elements": 196608,
+              "max_abs": 9.313225746154785e-10
+            },
+            "mix.bias": {
+              "differing": 1,
+              "elements": 64,
+              "max_abs": 3.725290298461914e-09
+            },
+            "mix.weight": {
+              "differing": 12,
+              "elements": 8192,
+              "max_abs": 7.450580596923828e-09
+            },
+            "output.weight": {
+              "differing": 179183,
+              "elements": 196608,
+              "max_abs": 1.4551915228366852e-10
+            },
+            "query.weight": {
+              "differing": 548,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "value.weight": {
+              "differing": 257,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            }
+          }
+        },
+        {
+          "differing": 179484,
+          "elements": 794752,
+          "gradient_norms": [
+            1.8897085166356102,
+            1.8897085842965138
+          ],
+          "incoming_exact": false,
+          "max_abs": 7.450580596923828e-09,
+          "outgoing_exact": false,
+          "receipts_exact": false,
+          "step": 4,
+          "tensors": {
+            "instruction": {
+              "differing": 55,
+              "elements": 64,
+              "max_abs": 5.4569682106375694e-12
+            },
+            "key.weight": {
+              "differing": 123,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "mix.bias": {
+              "differing": 1,
+              "elements": 64,
+              "max_abs": 3.725290298461914e-09
+            },
+            "mix.weight": {
+              "differing": 19,
+              "elements": 8192,
+              "max_abs": 7.450580596923828e-09
+            },
+            "output.weight": {
+              "differing": 177962,
+              "elements": 196608,
+              "max_abs": 1.7462298274040222e-10
+            },
+            "query.weight": {
+              "differing": 876,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            },
+            "value.weight": {
+              "differing": 448,
+              "elements": 196608,
+              "max_abs": 1.862645149230957e-09
+            }
+          }
+        }
+      ],
+      "environments": [
+        {
+          "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+          "interop_threads": 4,
+          "profile": {
+            "ATEN_CPU_CAPABILITY": "avx2",
+            "DNNL_MAX_CPU_ISA": "AVX2",
+            "MKL_NUM_THREADS": "2",
+            "OMP_NUM_THREADS": "2",
+            "ONEDNN_MAX_CPU_ISA": "AVX2"
+          },
+          "threads": 2,
+          "torch": "2.10.0+cpu"
+        },
+        {
+          "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+          "interop_threads": 2,
+          "profile": {
+            "ATEN_CPU_CAPABILITY": "avx2",
+            "DNNL_MAX_CPU_ISA": "AVX2",
+            "MKL_NUM_THREADS": "2",
+            "OMP_NUM_THREADS": "2",
+            "ONEDNN_MAX_CPU_ISA": "AVX2"
+          },
+          "threads": 2,
+          "torch": "2.10.0+cpu"
+        }
+      ],
+      "method": "contrastive",
+      "original_artifact_ids": [
+        16613741387,
+        16616285919
+      ],
+      "same_recorded_environment": false,
+      "shared_prefix_steps": 4
+    },
+    "contrastive-b__a-control": {
+      "all_updates_exact": true,
+      "arms": [
+        "b",
+        "a-control"
+      ],
+      "comparisons": [
+        {
+          "differing": 0,
+          "elements": 794752,
+          "gradient_norms": [
+            1.6692549365091955,
+            1.6692549365091955
+          ],
+          "incoming_exact": true,
+          "max_abs": 0.0,
+          "outgoing_exact": true,
+          "receipts_exact": true,
+          "step": 1,
+          "tensors": {
+            "instruction": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "key.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "mix.bias": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "mix.weight": {
+              "differing": 0,
+              "elements": 8192,
+              "max_abs": 0.0
+            },
+            "output.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "query.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "value.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            }
+          }
+        },
+        {
+          "differing": 0,
+          "elements": 794752,
+          "gradient_norms": [
+            1.9892367773953736,
+            1.9892367773953736
+          ],
+          "incoming_exact": true,
+          "max_abs": 0.0,
+          "outgoing_exact": true,
+          "receipts_exact": true,
+          "step": 2,
+          "tensors": {
+            "instruction": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "key.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "mix.bias": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "mix.weight": {
+              "differing": 0,
+              "elements": 8192,
+              "max_abs": 0.0
+            },
+            "output.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "query.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "value.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            }
+          }
+        },
+        {
+          "differing": 0,
+          "elements": 794752,
+          "gradient_norms": [
+            1.550590961688042,
+            1.550590961688042
+          ],
+          "incoming_exact": true,
+          "max_abs": 0.0,
+          "outgoing_exact": true,
+          "receipts_exact": true,
+          "step": 3,
+          "tensors": {
+            "instruction": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "key.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "mix.bias": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "mix.weight": {
+              "differing": 0,
+              "elements": 8192,
+              "max_abs": 0.0
+            },
+            "output.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "query.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "value.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            }
+          }
+        },
+        {
+          "differing": 0,
+          "elements": 794752,
+          "gradient_norms": [
+            2.210144880067709,
+            2.210144880067709
+          ],
+          "incoming_exact": true,
+          "max_abs": 0.0,
+          "outgoing_exact": true,
+          "receipts_exact": true,
+          "step": 4,
+          "tensors": {
+            "instruction": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "key.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "mix.bias": {
+              "differing": 0,
+              "elements": 64,
+              "max_abs": 0.0
+            },
+            "mix.weight": {
+              "differing": 0,
+              "elements": 8192,
+              "max_abs": 0.0
+            },
+            "output.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "query.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            },
+            "value.weight": {
+              "differing": 0,
+              "elements": 196608,
+              "max_abs": 0.0
+            }
+          }
+        }
+      ],
+      "environments": [
+        {
+          "cpu_model": "AMD EPYC 7763 64-Core Processor",
+          "interop_threads": 4,
+          "profile": {
+            "ATEN_CPU_CAPABILITY": "avx2",
+            "DNNL_MAX_CPU_ISA": "AVX2",
+            "MKL_NUM_THREADS": "2",
+            "OMP_NUM_THREADS": "2",
+            "ONEDNN_MAX_CPU_ISA": "AVX2"
+          },
+          "threads": 2,
+          "torch": "2.10.0+cpu"
+        },
+        {
+          "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+          "interop_threads": 4,
+          "profile": {
+            "ATEN_CPU_CAPABILITY": "avx2",
+            "DNNL_MAX_CPU_ISA": "AVX2",
+            "MKL_NUM_THREADS": "2",
+            "OMP_NUM_THREADS": "2",
+            "ONEDNN_MAX_CPU_ISA": "AVX2"
+          },
+          "threads": 2,
+          "torch": "2.10.0+cpu"
+        }
+      ],
+      "method": "contrastive",
+      "original_artifact_ids": [
+        16614122875,
+        16614290033
+      ],
+      "same_recorded_environment": false,
+      "shared_prefix_steps": 4
+    }
+  },
+  "material_tensors_checked": 896,
+  "original_head": "ac4d9390e44fd1d992573b3bbe44f74e3dc683b2",
+  "original_run": 48962961642,
+  "raw_gradient_or_model_reexecution": false,
+  "recorded_profile_groups": [
+    {
+      "arms": [
+        "ce-a",
+        "contrastive-a",
+        "contrastive-a-control"
+      ],
+      "environment": {
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "interop_threads": 4,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      }
+    },
+    {
+      "arms": [
+        "ce-b"
+      ],
+      "environment": {
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "interop_threads": 2,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      }
+    },
+    {
+      "arms": [
+        "ce-a-control",
+        "contrastive-b"
+      ],
+      "environment": {
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "interop_threads": 4,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      }
+    },
+    {
+      "arms": [
+        "ce-b-control"
+      ],
+      "environment": {
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "interop_threads": 2,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      }
+    },
+    {
+      "arms": [
+        "contrastive-b-control"
+      ],
+      "environment": {
+        "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+        "interop_threads": 2,
+        "profile": {
+          "ATEN_CPU_CAPABILITY": "avx2",
+          "DNNL_MAX_CPU_ISA": "AVX2",
+          "MKL_NUM_THREADS": "2",
+          "OMP_NUM_THREADS": "2",
+          "ONEDNN_MAX_CPU_ISA": "AVX2"
+        },
+        "threads": 2,
+        "torch": "2.10.0+cpu"
+      }
+    }
+  ],
+  "status": "COMPLETED"
+}
