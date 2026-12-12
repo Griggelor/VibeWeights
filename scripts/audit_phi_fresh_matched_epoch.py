@@ -228,6 +228,68 @@ def audit_arm(folder, records, b, method, arm):
                 mean_loss_after=sum(s['receipt']['loss_after'] for s in second['steps'])/16)
 
 
+def same_target_prefix(left, right):
+    """Preregistered common contiguous prefix, never compare post-divergent targets."""
+    n = 0
+    for _, i in schedule():
+        if target(i, left) != target(i, right):
+            break
+        n += 1
+    require(n == 4, 'exact four shared first practice targets')
+    return n
+
+
+def state_arrays(raw):
+    import numpy as np
+    state_hash(raw)
+    n = struct.unpack('<Q', raw[:8])[0]
+    head = json.loads(raw[8:8+n])
+    data = memoryview(raw)[8+n:]
+    return {k: np.frombuffer(data[v['data_offsets'][0]:v['data_offsets'][1]], dtype='<f4').reshape(v['shape'])
+            for k, v in head.items()}
+
+
+def compare_array(a, b):
+    import numpy as np
+    require(a.dtype == b.dtype == np.float32 and a.shape == b.shape and a.size > 0
+            and np.isfinite(a).all() and np.isfinite(b).all(), 'matching finite FP32 tensor')
+    d = a.astype('f8') - b.astype('f8')
+    return dict(elements=int(a.size), differing=int(np.count_nonzero(a.view('u4') != b.view('u4'))),
+                max_abs=float(np.max(np.abs(d))))
+
+
+def compare_shared_prefix(folder, records, method, left, right):
+    n = same_target_prefix(left, right)
+    a, b = [records[f'fresh-{method}-{arm}-first'] for arm in (left, right)]
+    with checked_zip(folder/f"github-actions-artifact-{a['id']}.zip", a['digest'][7:]) as x, \
+         checked_zip(folder/f"github-actions-artifact-{b['id']}.zip", b['digest'][7:]) as y:
+        u, v = j(x, 'done.json'), j(y, 'done.json')
+        require(u['initial_adapter_sha256'] == v['initial_adapter_sha256'] and u['source'] == v['source']
+                and u['method'] == v['method'] == method and u['arm'] == left and v['arm'] == right,
+                'same incoming initial source and matched method')
+        comparisons = []
+        for i in range(1, n+1):
+            s, t = u['steps'][i-1], v['steps'][i-1]
+            require(all(s[k] == t[k] for k in ('row','epoch','positive','negative','target_tokens','wrong_tokens')),
+                    'same actual matched-prefix training target')
+            raw_a, raw_b = [z.read(f'step-{i}/state.safetensors') for z in (x,y)]
+            require(state_hash(raw_a) == s['after'] and state_hash(raw_b) == t['after'], 'exact outgoing state binding')
+            aa, bb = state_arrays(raw_a), state_arrays(raw_b)
+            metrics = {k: compare_array(aa[k], bb[k]) for k in sorted(aa)}
+            differing = sum(q['differing'] for q in metrics.values())
+            require((differing == 0) == (s['after'] == t['after']), 'raw/hash equality binding')
+            comparisons.append(dict(step=i, incoming_exact=s['before']==t['before'],
+                outgoing_exact=differing==0, elements=sum(q['elements'] for q in metrics.values()),
+                differing=differing, max_abs=max(q['max_abs'] for q in metrics.values()),
+                gradient_norms=[s['receipt']['gradient_norm'],t['receipt']['gradient_norm']],
+                receipts_exact=s['receipt']==t['receipt'], tensors=metrics))
+        require(comparisons[0]['incoming_exact'], 'same fresh initial state')
+        return dict(method=method, arms=[left,right], same_recorded_environment=u['environment']==v['environment'],
+                    environments=[u['environment'],v['environment']], shared_prefix_steps=n,
+                    all_updates_exact=all(q['outgoing_exact'] for q in comparisons), comparisons=comparisons,
+                    original_artifact_ids=[a['id'],b['id']])
+
+
 def audit(folder, index, base):
     records = check_index(index)
     b = baseline(base)
@@ -236,11 +298,16 @@ def audit(folder, index, base):
     for key,v in arms.items():
         group = json.dumps(v['environment'],sort_keys=True)
         groups.setdefault(group,[]).append(key)
-    return dict(contract='dev420-independent-dev417-saved-audit-v1',status='COMPLETED',
+    prefix = {m+'-'+a+'__'+b: compare_shared_prefix(folder,records,m,a,b)
+              for m in METHODS for a,b in (('a','b-control'),('b','a-control'))}
+    return dict(contract='dev423-independent-dev417-prefix-audit-v1',status='COMPLETED',
                 original_run=RUN,original_head=HEAD,arms=arms,actual_saved_updates=sum(v['updates'] for v in arms.values()),
                 material_tensors_checked=128*len(LAYOUT),distinct_final_states=len({v['final_state'] for v in arms.values()}),
                 recorded_profile_groups=[dict(environment=json.loads(k),arms=v) for k,v in groups.items()],
                 all_arms_same_recorded_profile=len(groups)==1, complete_saved_training_audit=True,
+                matched_prefix_comparisons=prefix,
+                all_matched_prefix_updates_exact=all(q['all_updates_exact'] for q in prefix.values()),
+                matched_causal_interpretation_authorized=False,
                 raw_gradient_or_model_reexecution=False, cross_host_training_profile_qualified=False,
                 assessment_authorized=False, historical_recovery=False, admission=False)
 
