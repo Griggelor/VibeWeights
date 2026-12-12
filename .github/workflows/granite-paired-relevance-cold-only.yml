@@ -1,0 +1,45 @@
+name: Granite dev416 exact paired relevance cold-only recovery
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_granite_paired_relevance_cold_only.py'
+      - 'tests/test_granite_paired_relevance_cold_only.py'
+      - '.github/workflows/granite-paired-relevance-cold-only.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - run: python -m unittest discover -s tests -p test_granite_paired_relevance_cold_only.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: granite-paired-relevance-pre-cold
+          path: frozen
+          run-id: 48900520698
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_granite_paired_relevance_cold_only.py --phase prepare --frozen frozen
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_granite_paired_relevance_cold_only.py --phase cold --frozen frozen --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: granite-paired-relevance-cold-only
+          path: result/
+          if-no-files-found: warn
