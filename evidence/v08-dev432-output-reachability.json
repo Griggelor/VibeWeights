@@ -3,9 +3,21 @@
   "direct_run": 49013839473,
   "direct_head": "9dc0d90ca35e0f979365861196dcec21d02ef230",
   "ridge_relative": 0.001,
-  "qualified": false,
-  "direct_final": null,
-  "independent_audit": null,
+  "qualified": true,
+  "direct_final": {
+    "run": 49013839473,
+    "head": "9dc0d90ca35e0f979365861196dcec21d02ef230",
+    "id": 16635561894,
+    "zip_sha256": "bdc87f35771076243b0df4f4017f440f94066402aae8287d5f8795963f5aacc6",
+    "name": "phi-representable-residual"
+  },
+  "independent_audit": {
+    "run": 49025943287,
+    "head": "131a8eea3bd84781fcf0013c533a674a111a5f78",
+    "id": 16639106168,
+    "zip_sha256": "4006de47bda00704a777f6e5f06e0123f89922dfcc5e6ce9f80fff649148d2eb",
+    "name": "phi-independent-representable-residual-audit"
+  },
   "retained_training_authorized": false,
   "admission": false
 }
