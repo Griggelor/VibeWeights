@@ -1,6 +1,6 @@
-# Current continuation — main dev318, ABA dev416 (2026-12-12)
+# Current continuation — main dev319, ABA dev416 (2026-12-12)
 
-**Latest status:** see final continuation addendum at bottom; dev318 integrated, dev326 stacked, dev324 and historical/combined dev325 audited (combined cold missing, dev416 running), dev414 same-host restart exact both methods but Windows CI FAIL, dev415 correction running, dev407/408 remain gated. Earlier text is historical.
+**Latest status:** see final continuation addendum at bottom; dev319 integrated, dev326 stacked, dev324 and historical/combined dev325 audited (combined cold missing, dev416 running), dev414 same-host restart exact both methods but Windows CI FAIL, dev415 correction running, dev407/408 remain gated. Earlier text is historical.
 
 Snapshot; re-query GitHub Actions/PRs. Original goals, decentralized Environment, immutable originals, technical/scientific/admission separation unchanged. No new competence admission. Prior detailed dev398 pointer remains historical. This pointer is stacked on the earlier documentation branch, not main yet.
 
@@ -234,3 +234,7 @@ Supersedes earlier status snapshots. All original scientific gates retained, no 
 ### Preservation and next
 - New local supplement VibeWeights_Originalevidenz_dev324-325_414.zip,52923565 bytes,SHA256 d7a6bcbc2532ecba491571ca18da81e88dcf4a4da7f1318e42a5ab017d692f66, manifest SHA256 b3ab099162357fe673e7d4fff02b8e850984e5317d4b26ea06079d9ef3ff0091. Twelve new originals16587100216/16584763334/16588029309/16587086467/16586725770/16586695914/16585416401/16584848494/16584681625/16584368650/16268457510/16269859919, three prior dependencies16221841660/16224138859/16228790412, independent audit_dev324_325_414.py/.json and audit_dev325_historical.py/.json, full archive CRC and member SHA readback verified. 89 unique original IDs counted in consolidated and supplements. Not full historical archive; durable GitHub archive HTTP403 unresolved, no permission changes; user need not upload to chat.
 - Next: refresh main dev318 CPU, sequential dev319+; dev415 CPU/actual, dev416 actual/CPU, dev326 actual independent audits. No automatic full matched study or assessment; physical Strix Halo/GPU and general semantics/assimilation/autonomous growth open. Windows sync correction, cold-only recovery, historical dependency audit and bounded restart approach assistant technical decisions, not changes to user architecture.
+
+
+### Final same-turn main advancement — dev319
+Main dev318 postmerge CPU48946538429 completed SUCCESS. PR480 exact headfd9763711fd9cca0f800eb32a53dbc670c3f242c, basefef8588d6b5cad32eadeabf91194cd1fa91e3ada, exact predecessor tree and combined CPU48881222582/graph48881222475 SUCCESS. Merged as 0736a43cebcadda65b637bf1d1bdcc223abdccaf; postmerge candidate/main tree files=[]. Main postmerge CPU48947574785 running. PR485 dev320 retargeted main after tree equality; exact headec1c10f7c9c2a7144cd636fc36c9b665b86ea7d0, base0736a43cebcadda65b637bf1d1bdcc223abdccaf, mergeability initially recomputing, draft. Next requery main CPU, verify head/base/mergeability then sequential dev320+. Infrastructure only; no admission, separate historical archive commit still segregated. This supersedes dev318 Main status above.
