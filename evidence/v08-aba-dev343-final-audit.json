@@ -1,0 +1,147 @@
+{
+  "contract": "dev343-independent-saved-record-audit-v1",
+  "head": "4f365fa1833499040082a25b6e59f2155b8eb533",
+  "run": 48553117763,
+  "source_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+  "cohort": "f3de76c7768e3831d3f0f3ef5feb735a74c4cd2b3bab6884a538e5e90e876add",
+  "artifacts": [
+    {
+      "dev": 343,
+      "run": 48553117763,
+      "id": 16413831995,
+      "bytes": 11807823,
+      "sha256": "562406cc83d6b81b71bb38bd3848bb1f495e70a9287a2f5833f9054d9d64bfdf",
+      "name": "dev343-artifact-16413831995.zip",
+      "member_sha256": {
+        "a-control.safetensors": "76af628b13ee5e2129fb1de25a681f035b727171073111261b1b9616bfc9bdca",
+        "a.safetensors": "38a4765f39a023f50bad85b5dfa5b99dd15cb8ed9699d0d29d1ab98e1a15abb2",
+        "b-control.safetensors": "b6759752549a6511540f72299496f4c31327c909c95a80f48814b6b6ec5a8655",
+        "b.safetensors": "0f254107958e331e19f61fd674ab0c982a1289825e73b4d38961e394ab8eac8b",
+        "preheld.json": "c57ea3ab2441df82c9d966c9eb7cd3f4ec0b1f450800597f184c7f561d3c8258",
+        "pretraining.json": "5db2c02c1558f7bc25a518c6ecd34be64c67d27b02cefdfbeb16ae40b836ba72",
+        "report.json": "4710e2698aee8eced011ebdfedb41ba6c5c57af0e3e042c0f9263b700b053ea0",
+        "cold.json": "42ed647374572a1009660e2834343f018fba669e0a3e82e826d8f1f7d6c46454"
+      },
+      "final_cold": true
+    },
+    {
+      "dev": 343,
+      "run": 48553117763,
+      "id": 16412101727,
+      "bytes": 11798946,
+      "sha256": "d8dc10d1cc8658e8216465850ff5776a8d82083460bacb5006d7b4e75a8ecf27",
+      "name": "dev343-artifact-16412101727.zip",
+      "member_sha256": {
+        "a-control.safetensors": "76af628b13ee5e2129fb1de25a681f035b727171073111261b1b9616bfc9bdca",
+        "a.safetensors": "38a4765f39a023f50bad85b5dfa5b99dd15cb8ed9699d0d29d1ab98e1a15abb2",
+        "b-control.safetensors": "b6759752549a6511540f72299496f4c31327c909c95a80f48814b6b6ec5a8655",
+        "b.safetensors": "0f254107958e331e19f61fd674ab0c982a1289825e73b4d38961e394ab8eac8b",
+        "preheld.json": "c57ea3ab2441df82c9d966c9eb7cd3f4ec0b1f450800597f184c7f561d3c8258",
+        "pretraining.json": "5db2c02c1558f7bc25a518c6ecd34be64c67d27b02cefdfbeb16ae40b836ba72",
+        "report.json": "4710e2698aee8eced011ebdfedb41ba6c5c57af0e3e042c0f9263b700b053ea0"
+      }
+    }
+  ],
+  "crc_ok": true,
+  "preheld_and_pretraining_equal": true,
+  "cold_saved_held_and_baselines_exact": true,
+  "training_steps": 192,
+  "material_file_hashes_verified": 4,
+  "validation": {
+    "explicit_pair": [
+      16,
+      16
+    ],
+    "learned_pair": [
+      0,
+      16
+    ],
+    "retention": [
+      4,
+      4
+    ],
+    "all_learned_and_control_token_identical_base": [
+      19,
+      20
+    ]
+  },
+  "held": {
+    "explicit_pair": [
+      12,
+      24
+    ],
+    "explicit_family": [
+      [
+        0,
+        12
+      ],
+      [
+        12,
+        12
+      ]
+    ],
+    "learned_pair": [
+      0,
+      24
+    ],
+    "retention": [
+      4,
+      4
+    ],
+    "all_learned_and_control_token_identical_base": [
+      28,
+      28
+    ],
+    "nontermination_each_arm": 12
+  },
+  "per_arm": {
+    "a": {
+      "epoch_pre_loss": [
+        4.445667,
+        4.163504
+      ],
+      "decreasing_steps": 37,
+      "mean_step_delta": -0.026347,
+      "max_realized_absolute_residual": 1.6476257601278435,
+      "clipped_gradient_steps": 46
+    },
+    "b": {
+      "epoch_pre_loss": [
+        4.399714,
+        4.118048
+      ],
+      "decreasing_steps": 32,
+      "mean_step_delta": -0.015314,
+      "max_realized_absolute_residual": 1.6420835602422024,
+      "clipped_gradient_steps": 44
+    },
+    "a-control": {
+      "epoch_pre_loss": [
+        4.454259,
+        4.177141
+      ],
+      "decreasing_steps": 40,
+      "mean_step_delta": -0.02581,
+      "max_realized_absolute_residual": 1.655204848627398,
+      "clipped_gradient_steps": 45
+    },
+    "b-control": {
+      "epoch_pre_loss": [
+        4.382594,
+        4.111572
+      ],
+      "decreasing_steps": 34,
+      "mean_step_delta": -0.012345,
+      "max_realized_absolute_residual": 1.633973975642081,
+      "clipped_gradient_steps": 44
+    }
+  },
+  "bounded_rule_gate": false,
+  "admission": false,
+  "limitations": [
+    "No local native rerun or source state rehash",
+    "Training losses measured at successive changing weights, not final fixed-material practice evaluation",
+    "Realized residual is absolute norm, not fraction; saturation cannot be inferred",
+    "No saved logits, so causal target margins cannot be inferred from identical generated tokens"
+  ]
+}
