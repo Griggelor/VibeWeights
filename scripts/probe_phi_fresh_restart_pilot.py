@@ -35,7 +35,11 @@ def persist(folder,adapter,metadata):
         # directory is accepted by the restore path.
         require(read(tmp/'receipt.json')==q and sha_file(f)==q['file_sha256'],'checkpoint write/readback')
         for p in (f,tmp/'receipt.json'):
-            with p.open('rb') as h:os.fsync(h.fileno())
+            # Windows FlushFileBuffers requires a writable handle. Do not
+            # suppress sync errors or publish the incomplete checkpoint.
+            with p.open('r+b') as h:
+                h.flush()
+                os.fsync(h.fileno())
         os.rename(tmp,folder)
     return q
 def restore(folder,adapter,metadata):
