@@ -1,0 +1,124 @@
+name: ABA dev417 prospective fresh matched epoch
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_phi_fresh_matched_epoch.py'
+      - 'tests/test_phi_fresh_matched_epoch.py'
+      - 'evidence/v08-dev417-fresh-matched-epoch.json'
+      - '.github/workflows/phi-fresh-matched-epoch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      qualified: ${{ steps.gate.outputs.qualified }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_phi_fresh_matched_epoch.py -v
+      - id: gate
+        run: python scripts/probe_phi_fresh_matched_epoch.py --phase check >> "$GITHUB_OUTPUT"
+  train:
+    needs: fixture
+    if: needs.fixture.outputs.qualified == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [ce, contrastive]
+        arm: [a, b, a-control, b-control]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      METHOD: ${{ matrix.method }}
+      ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0 packaging==25.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-format-bound-semantic-baseline
+          path: baseline/historical
+          run-id: 48751125572
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: one
+          path: baseline/one
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: two
+          path: baseline/two
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-profile-semantic-baseline
+          path: baseline/aggregate
+          run-id: 48782915201
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-avx2-cross-cpu-confirmation
+          path: diagnostic
+          run-id: 48802329699
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ce-restart-report
+          path: pilots/ce
+          run-id: 48946987325
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: contrastive-restart-report
+          path: pilots/contrastive
+          run-id: 48946987325
+          github-token: ${{ github.token }}
+      - run: python scripts/probe_phi_profile_matched_learning.py --phase prepare --baseline baseline --transport transport
+      - name: First eight practice updates
+        timeout-minutes: 145
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_phi_fresh_matched_epoch.py --phase train --segment 1 --method "$METHOD" --arm "$ARM" --baseline baseline --diagnostic diagnostic --transport transport --pilots pilots --output first
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fresh-${{ matrix.method }}-${{ matrix.arm }}-first
+          path: first/
+          if-no-files-found: warn
+      - name: Fresh process second eight practice updates
+        timeout-minutes: 145
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_phi_fresh_matched_epoch.py --phase train --segment 2 --method "$METHOD" --arm "$ARM" --baseline baseline --diagnostic diagnostic --transport transport --pilots pilots --previous first --output second
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fresh-${{ matrix.method }}-${{ matrix.arm }}-second
+          path: second/
+          if-no-files-found: warn
