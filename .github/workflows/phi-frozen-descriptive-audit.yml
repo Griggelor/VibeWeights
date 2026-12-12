@@ -1,0 +1,32 @@
+name: ABA dev427 independent frozen Phi assessment audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/run_phi_frozen_descriptive_audit.py'
+      - '.github/workflows/phi-frozen-descriptive-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Audit immutable original assessment evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/run_phi_frozen_descriptive_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-independent-frozen-assessment-audit
+          path: independent-assessment-audit/
+          if-no-files-found: error
