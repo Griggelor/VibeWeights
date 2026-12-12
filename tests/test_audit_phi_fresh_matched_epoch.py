@@ -41,3 +41,15 @@ class AuditTest(unittest.TestCase):
             bad=copy.deepcopy(index);bad[key]=value
             with self.assertRaises(RuntimeError):
                 p.check_index(bad)
+
+    def test_matched_prefix_and_bitwise_metrics(self):
+        self.assertEqual(p.same_target_prefix('a','b-control'),4)
+        self.assertEqual(p.same_target_prefix('b','a-control'),4)
+        with self.assertRaises(RuntimeError):
+            p.same_target_prefix('a','a-control')
+        a=np.array([0.,1.,2.],dtype=np.float32)
+        b=np.array([-0.,1.,3.],dtype=np.float32)
+        self.assertEqual(p.compare_array(a,a),dict(elements=3,differing=0,max_abs=0.))
+        self.assertEqual(p.compare_array(a,b),dict(elements=3,differing=2,max_abs=1.))
+        with self.assertRaises(RuntimeError):
+            p.compare_array(a,b.astype('f8'))
