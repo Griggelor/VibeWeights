@@ -1,0 +1,3 @@
+# Original functional diagnostics and historical reconciled evidence
+
+Nine original Actions ZIPs, exact outer API and inner member SHA-256 verified locally. dev437 strict cold, dev438 full independent audit, absolute target rank remains incorrect despite directional improvement; dev341 exact original report, negative scope binding; dev344 frozen rule diagnosis negative; dev345 residual instrumentation exact cold. Audits PR547/549/540/544/545. No model replay claimed from saved audits, no retained updates, no admission. Original dependency pins unchanged. Main-only unpublished draft transfer after exact sequential gates.
