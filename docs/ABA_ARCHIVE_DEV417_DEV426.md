@@ -1,0 +1,5 @@
+# Original ABA training and dependencies archive dev417–426
+
+28 exact original ZIPs, including all 16 dev417 segment archives with 128 saved local steps, original dev426 full audit, and baseline/profile/transport dependencies used by the current Phi diagnostics. The 16 training IDs, names and outer digests were cross-checked against immutable committed dev417 API index blob6d8e9f4 and dev423 complete audit blob55229bc; the other pins are live Actions metadata from the fixed source runs. Archive workflow reuses existing read-only verifier, computes all member digests and verifies CRC, no reexecution or recompression. The dev426 audit ZIP additionally binds exact reviewed audit/index member hashes. No matched causal interpretation, historical recovery, or admission.
+
+Draft archive upload only through verified main path; current PR read-only. Keep separate from sequential integrations until exact predecessor tree checks permit reconciliation. dev425–429 evidence separate PR524. No claim of durable upload until verified readback.
