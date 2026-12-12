@@ -1,0 +1,23 @@
+{
+  "contract": "dev437-saved-fit-functional-v1",
+  "run": 49026120618,
+  "head": "7143fa3b50fb478bddb51906a56b21584d791b34",
+  "qualified": true,
+  "original_final": {
+    "run": 49026120618,
+    "head": "7143fa3b50fb478bddb51906a56b21584d791b34",
+    "id": 16640259285,
+    "zip_sha256": "4edd2bae81d02a440eaefc6ae509cf8c23c1ceecad36fc03ef20eb2d459b2e68",
+    "name": "phi-output-reachability"
+  },
+  "independent_bound_audit": {
+    "run": 49031977312,
+    "head": "42b3dd70d1ce371b4178c189436c3f865e58f7bc",
+    "id": 16640384473,
+    "zip_sha256": "6a1683e00e40a526b0950491d25f936860fddc04beee5b3989e4dfe11fcc7b15",
+    "name": "phi-independent-subnormal-bound"
+  },
+  "fit_authorized": false,
+  "retained_training_authorized": false,
+  "admission": false
+}
