@@ -24,18 +24,36 @@ def _model_lease(model):
             lease=Lock();_model_leases[model]=lease
         return lease
 
-def _hidden(out):
+def _hidden(out, dtype=torch.float32):
     h=out[0] if isinstance(out,tuple) and out else out
-    if not isinstance(h,torch.Tensor) or h.ndim!=3 or h.dtype!=torch.float32:
+    if not isinstance(h,torch.Tensor) or h.ndim!=3 or h.dtype!=dtype:
         raise ContractError('native cached hidden ABI')
     return h
 
+def _native_residual(h, delta, max_fraction):
+    """Explicit FP32 adapter to BF16 boundary; fail closed on rounded cap violation."""
+    if h.dtype==torch.float32:
+        return h+delta
+    if (h.dtype!=torch.bfloat16 or delta.dtype!=torch.float32
+            or h.shape!=delta.shape or h.device!=delta.device):
+        raise ContractError('native residual precision ABI')
+    y=torch.where(delta==0,h,(h.float()+delta).to(h.dtype))
+    actual=(y.double()-h.double()).norm(dim=-1)
+    cap=h.double().norm(dim=-1)*max_fraction
+    if not torch.isfinite(y).all() or (actual>cap+1e-12).any():
+        raise ContractError('realized BF16 residual exceeds bound')
+    return y
+
+
 class CachedNativeGenerator:
     def __init__(self,model,*,source_layer,target_layer,vocab_size,eos_ids,
-                 adapter=None,mode='midpoint',prefix_limit=MAX_PREFIX):
+                 adapter=None,mode='midpoint',prefix_limit=MAX_PREFIX,
+                 native_dtype=torch.float32,logits_dtype=torch.float32):
         layers=getattr(getattr(model,'model',None),'layers',None)
         if (not isinstance(model,nn.Module) or model.training
-                or any(p.requires_grad or p.dtype!=torch.float32 for p in model.parameters())
+                or native_dtype not in (torch.float32,torch.bfloat16)
+                or logits_dtype not in (torch.float32,native_dtype)
+                or any(p.requires_grad or p.dtype!=native_dtype for p in model.parameters())
                 or not isinstance(layers,nn.ModuleList)
                 or type(source_layer) is not int or type(target_layer) is not int
                 or not 0<=source_layer<target_layer<len(layers)
@@ -50,6 +68,7 @@ class CachedNativeGenerator:
         if not params or any(p.device!=params[0].device for p in params):
             raise ContractError('cached generator single device required')
         self._device=params[0].device
+        self._native_dtype=native_dtype;self._logits_dtype=logits_dtype
         if adapter is not None:
             if adapter.query.weight.device!=self._device:raise ContractError('adapter device')
             CausalAdapterSession(adapter).close()
@@ -78,18 +97,18 @@ class CachedNativeGenerator:
         try:
             model=self._model
             if (model.training or getattr(model.model,'layers',None) is not self._layers
-                    or any(p.requires_grad or p.dtype!=torch.float32 or p.device!=self._device for p in model.parameters())):
+                    or any(p.requires_grad or p.dtype!=self._native_dtype or p.device!=self._device for p in model.parameters())):
                 raise ContractError('native frozen binding changed')
             session=None if self._adapter is None else CausalAdapterSession(self._adapter)
             state={};offset=0;calls=[0,0];tail=[]
             def read(_m,_args,out):
-                calls[0]+=1;state['source']=_hidden(out).detach()
+                calls[0]+=1;state['source']=_hidden(out,self._native_dtype).detach().float()
             def write(_m,_args,out):
-                calls[1]+=1;h=_hidden(out)
-                s=h.detach() if self._mode=='self' else state['source']
+                calls[1]+=1;h=_hidden(out,self._native_dtype)
+                s=h.detach().float() if self._mode=='self' else state['source']
                 if self._mode=='shuffle':s=s.roll(31,dims=-1)
-                d=session.step(s,h,offset=offset)
-                y=h+d
+                d=session.step(s,h.float(),offset=offset)
+                y=_native_residual(h,d,self._adapter.max_fraction)
                 return (y,*out[1:]) if isinstance(out,tuple) else y
             if session is not None:
                 handles.append(self._layers[self._source].register_forward_hook(read))
@@ -107,9 +126,9 @@ class CachedNativeGenerator:
                     raise ContractError('native adapter stream binding')
                 logits=out.logits
                 if (not isinstance(logits,torch.Tensor) or logits.shape!=(1,len(chunk),self._vocab)
-                        or logits.dtype!=torch.float32 or not torch.isfinite(logits[0,-1]).all()):
+                        or logits.dtype!=self._logits_dtype or not torch.isfinite(logits[0,-1]).all()):
                     raise ContractError('native cached logit ABI')
-                scores=logits[0,-1]
+                scores=logits[0,-1].float()
                 token=int(scores.argmax());tail.append(token);offset=n
                 if observe is not None:observe(scores.detach().clone())
                 if token in self._eos:break
