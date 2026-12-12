@@ -1,0 +1,27 @@
+{
+  "contract": "dev431-independent-representable-residual-audit-v1",
+  "run": 49013839473,
+  "head": "9dc0d90ca35e0f979365861196dcec21d02ef230",
+  "enabled": true,
+  "index": {
+    "run_id": 49013839473,
+    "head_sha": "9dc0d90ca35e0f979365861196dcec21d02ef230",
+    "conclusion": "success",
+    "artifacts": [
+      {
+        "id": 16635561894,
+        "name": "phi-representable-residual",
+        "digest": "sha256:bdc87f35771076243b0df4f4017f440f94066402aae8287d5f8795963f5aacc6",
+        "expired": false
+      },
+      {
+        "id": 16634244003,
+        "name": "phi-representable-residual-pre-cold",
+        "digest": "sha256:d497d2c185b1f44f2860dba6531bef12518ad2cadb00d9535930b1ec50377806",
+        "expired": false
+      }
+    ]
+  },
+  "model_reexecution": false,
+  "admission": false
+}
