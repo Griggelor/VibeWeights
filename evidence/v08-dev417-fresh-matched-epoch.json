@@ -1,0 +1,34 @@
+{
+  "contract": "dev417-fresh-matched-epoch-plan-v1",
+  "enabled": true,
+  "methods": [
+    "ce",
+    "contrastive"
+  ],
+  "arms": [
+    "a",
+    "b",
+    "a-control",
+    "b-control"
+  ],
+  "steps": 16,
+  "segment_ends": [
+    8,
+    16
+  ],
+  "training_only": true,
+  "historical_recovery": false,
+  "assessment_authorized": false,
+  "admission": false,
+  "original_profile_manifest_sha256": "5aa430a492b340bc116e22ebfcb28cc9c73fcabb9e8f8c43130d04d3f4825108",
+  "pilot_reports": {
+    "ce": {
+      "artifact": 16605537475,
+      "sha256": "51b5af7de1852d6c17963a617bfa8a6594eb34b642b5e79986c3e572d400bd1f"
+    },
+    "contrastive": {
+      "artifact": 16607085299,
+      "sha256": "cc77701c66015173d418fe9f6c091f22dc083d060f896c0a8e6383162b24ac11"
+    }
+  }
+}
