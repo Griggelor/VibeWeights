@@ -1,0 +1,21 @@
+{
+  "contract": "dev439-absolute-token-objective-v1",
+  "original": {
+    "run": 49032432825,
+    "head": "31e7205c54b901e7996b27b1212c120b8b19937e",
+    "id": 16643225648,
+    "zip_sha256": "37dbb6762e8f941e4b99a5d4122d557a10a14ec5088c1b182a0158514b558874",
+    "name": "phi-saved-fit-functional"
+  },
+  "qualified": true,
+  "independent_audit": {
+    "run": 49039042314,
+    "head": "a0a2c0014f0c3f0a803e97b12f4341eb525cc8e6",
+    "id": 16644496841,
+    "zip_sha256": "3f15337d0df41a78cd0eba32cd7855478cdc362d51d9f13e6a3c79f76e3a7c9d",
+    "name": "phi-independent-functional-audit"
+  },
+  "fitting_authorized": false,
+  "retained_training_authorized": false,
+  "admission": false
+}
