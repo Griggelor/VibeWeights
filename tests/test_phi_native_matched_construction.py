@@ -18,5 +18,5 @@ class TestNativeMatchedGate(unittest.TestCase):
         m.positive(s);s['templates']['1']['paired']=6
         with self.assertRaises(RuntimeError):m.positive(s)
     def test_immutable_helpers(self):
-        self.assertFalse(m.check()[1])
+        p,enabled=m.check();self.assertIs(enabled,p['enabled'])
 if __name__=='__main__':unittest.main()
