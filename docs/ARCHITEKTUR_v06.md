@@ -25,6 +25,10 @@ flowchart LR
 
 Die Expert Factory soll eine begrenzte, überprüfbare Infrastruktur sein, keine steuernde Intelligenz. Anfangs erstellen externe Modelle oder Menschen Konstruktionsspezifikationen; später kann die Grundintelligenz bekannte Konstruktoren parametrisieren und kombinieren. Unterstützte Pfade: DIRECT, SYNTHESIS, PRETRAINED, TRAINED, SYMBOLIC, mit genauer Herkunft und Eltern-IDs. Klassische Destillation ist als ergänzender Weg zulässig, kein verdeckter Ersatz für direkte Konstruktion. Lehrmodelle und Materialien nur bei entsprechendem Nutzungsrecht. Modellantworten und Generatorvorschläge sind Daten, keine vertrauenswürdigen Runtime-Anweisungen. Kandidaten werden unabhängig evaluiert, Gewichte versioniert, keine unkontrollierten Änderungen an der aktiven Runtime. Autonomer Aufbau komplexer Experten nicht nachgewiesen.
 
+## Ergänzung 13.12.2026 — LLM Generator Model
+
+Verbindliches Teilziel innerhalb Ziele 2–5: [LLM Generator Model](LLM_GENERATOR_MODEL.md) erzeugt auf Abruf neue numerische Experten aus Kompetenzbedarf und Erfahrung, zunächst über überprüfbare Konstruktion, langfristig direkt per gelerntem Generator ohne aufgabenspezifischen Trainingslauf. Kein zentraler Router, keine automatische Admission. Siehe gestufte LGM0–5-Abnahme und externe Forschungsimpulse.
+
 ## Wachstum und Verdichtung
 
 Keine feste Grenze der Expertenzahl, Größe oder Gruppenbildung. Reguläre Expertengrößen 100–500M sind Forschungsannahmen; kleinere/größere Module nach Bedarf. Q4 als primäres Ziel für geeignete Kerne, empfindliche Köpfe und Akkumulation in höherer Präzision. 512 × 200M = 102,4B, ideal Q4 47,68 GiB; 512 × 500M = 256B, ideal Q4 119,21 GiB. Nur Gewichte. Speicher- und Rechenbudgets nach tatsächlicher Hardware; Population kann größer als resident sein. Strix Halo, Windows 11 x64, 96 GiB GPU-Budget als Ziel. Separate Studio-, Engine-, Expert- und Datenpakete; portable Distribution ohne separate Python-Installation bleibt Ziel, noch nicht erreicht.
