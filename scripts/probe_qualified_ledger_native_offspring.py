@@ -243,5 +243,6 @@ if __name__=='__main__':
     if args.phase=='check':
         p=plan();print('enabled='+str(p['enabled']).lower());print('final cohort '+sha(canonical(final_cohort())))
     elif args.phase=='prepare':
-        p=plan();require(p['enabled'] is True,'native training disabled');load_candidate('phi')
+        p=plan();original,_,_=verified_inputs(args.folder,p)
+        load_candidate('phi',expected=original['source'])
     else:run(args.folder,args.output,cold=args.phase=='cold')
