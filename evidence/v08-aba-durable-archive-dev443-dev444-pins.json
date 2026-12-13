@@ -1,0 +1,50 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-13",
+  "target": "ab280b4f301eee098941078d6885e80015af3386",
+  "draft": true,
+  "scope": "Exact original dev443 audit and dev444 pre/final (0/54 fits, both feature gates false, exact cold). No scientific promotion.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev443-dev444",
+      "artifacts": [
+        {
+          "dev": 443,
+          "run": 49112923342,
+          "id": 16675133903,
+          "bytes": 2065,
+          "sha256": "346e5f36a8c12420bc91a887d4dec44561efb141df7253d991ee9f04262da431",
+          "member_sha256": {
+            "audit.json": "685c5a2de4bded4a991a1427e0c5d73775a2bfd8a445d5e5f8c9a46ce7ac8d04"
+          },
+          "name": "dev443-artifact-16675133903.zip"
+        },
+        {
+          "dev": 444,
+          "run": 49113247291,
+          "id": 16675712952,
+          "bytes": 5326107,
+          "sha256": "d05385c90d474969d4b5d4b48a5e3a42d707fb4efdc22862c98dde78baf8b158",
+          "member_sha256": {
+            "report.json": "ecc2cdfe4deddd1583836c1ac77cfff56e4b3ae068126079d3375e0a06d7fd48",
+            "raw.safetensors": "a0b30f31c5258638b99c100eff8bbd7cfb323ab5b7616929b2124b694dd2640e",
+            "cold.json": "6aa4583d1d609beff1f41ba3b4afabcef0497fa12fd3b9a73a30258b60cc4edd"
+          },
+          "name": "dev444-artifact-16675712952.zip"
+        },
+        {
+          "dev": 444,
+          "run": 49113247291,
+          "id": 16675718710,
+          "bytes": 5322557,
+          "sha256": "252f38b819ece5448d8e99881c4c4f860941db2a5557597fcde9a8be503074b1",
+          "member_sha256": {
+            "report.json": "ecc2cdfe4deddd1583836c1ac77cfff56e4b3ae068126079d3375e0a06d7fd48",
+            "raw.safetensors": "a0b30f31c5258638b99c100eff8bbd7cfb323ab5b7616929b2124b694dd2640e"
+          },
+          "name": "dev444-artifact-16675718710.zip"
+        }
+      ]
+    }
+  }
+}
