@@ -97,20 +97,31 @@ def exact(g,t):return g['blocked_reason'] is None and g['terminated'] and g['tok
 
 def pin(v,name):
     check(isinstance(v,dict) and set(v)==set(ORIGINAL) and v['name']==name and type(v['run']) is int and v['run']>0 and type(v['id']) is int and v['id']>0 and type(v['bytes']) is int and v['bytes']>0 and digest(v['head'],40) and digest(v['sha256']),'exact artifact identity')
+EXECUTED_RUN=49155077819
+EXECUTED_HEAD='970815b88a70f69ba86af31c8ca2448a98f6e755'
+NATIVE=dict(run=49148680564,head='d737ba58a2b1d9a65721d6adc5532d595f2e7599',id=16693381671,name='phi-native-cap-aware-readout',sha256='ca182dc0fdd8c7027a78163b3eccc794f48d4b0b9e739a232c96daafe37dac25',bytes=426073540)
+NATIVE_AUDIT=dict(run=49154837913,head='bb1257727d0345176aa7307e4db24dcbac2bf490',id=16693466598,name='phi-independent-native-cap-audit',sha256='ca8fdb727ea43f4693861d353397c24ffe6c8a9a46c7f4f31dbb58a595997274',bytes=1092)
 def check_plan(p):
-    check(set(p)=={'contract','scope','source_blob','original','surrogate','native','native_audit','shards','aggregate','qualification_plan_sha256'} and p['contract']==CONTRACT and p['source_blob']==SOURCE_BLOB and p['original']==ORIGINAL and p['surrogate']==SURROGATE and p['scope'] in ('disabled','final'),'fixed prospective scope')
+    check(set(p)=={'contract','scope','source_blob','original','surrogate','native','native_audit','shards','aggregate','qualification_plan_sha256'} and p['contract']==CONTRACT and p['source_blob']==SOURCE_BLOB and p['original']==ORIGINAL and p['surrogate']==SURROGATE and p['scope'] in ('disabled','pre-cold','final'),'fixed prospective scope')
     if p['scope']=='disabled':
         check(p['native'] is p['native_audit'] is p['shards'] is p['aggregate'] is p['qualification_plan_sha256'] is None,'disabled without evidence');return False
-    check(digest(p['qualification_plan_sha256']) and set(p['shards'])==set(ARMS),'exact executed plan and four worlds')
-    pin(p['native'],'phi-native-cap-aware-readout');pin(p['native_audit'],'phi-independent-native-cap-audit');pin(p['aggregate'],'phi-native-causal-joint-aggregate')
-    check(p['native']['run']==49148680564 and p['native']['head']=='d737ba58a2b1d9a65721d6adc5532d595f2e7599','fixed prior native evidence')
+    final=p['scope']=='final'
+    check(digest(p['qualification_plan_sha256']) and isinstance(p['shards'],dict) and bool(p['shards']) and set(p['shards'])<=set(ARMS),'exact executed plan and nonempty fixed worlds')
+    check(p['native']==NATIVE and p['native_audit']==NATIVE_AUDIT,'exact final native dependency pins')
+    if final:
+        check(set(p['shards'])==set(ARMS),'all four worlds for final')
+        pin(p['aggregate'],'phi-native-causal-joint-aggregate')
+        check(p['aggregate']['run']==EXECUTED_RUN and p['aggregate']['head']==EXECUTED_HEAD,'exact executed aggregate identity')
+    else:check(p['aggregate'] is None,'no premature aggregate')
     ids=[]
     for arm in ARMS:
-        pair=p['shards'][arm];check(set(pair)=={'pre','final'},'exact pair')
-        for k,s in (('pre','pre-cold'),('final','final')):
-            v=pair[k];pin(v,f'dev457-{arm}-{s}')
-            check(v['run']==p['aggregate']['run'] and v['head']==p['aggregate']['head'],'same completed native study');ids.append(v['id'])
-    check(len(set(ids+[p['aggregate']['id']]))==9,'distinct original artifacts')
+        if arm not in p['shards']:continue
+        pair=p['shards'][arm];check(isinstance(pair,dict) and set(pair)==({'pre','final'} if final else {'pre'}),'exact stage-specific artifact set')
+        for k,name in (('pre','pre-cold'),('final','final')) if final else (('pre','pre-cold'),):
+            v=pair[k];pin(v,f'dev457-{arm}-{name}')
+            check(v['run']==EXECUTED_RUN and v['head']==EXECUTED_HEAD,'exact executed native study');ids.append(v['id'])
+    if final:ids.append(p['aggregate']['id'])
+    check(len(set(ids))==len(ids) and not set(ids)&{ORIGINAL['id'],SURROGATE['id'],NATIVE['id'],NATIVE_AUDIT['id']},'distinct original artifacts')
     return True
 def check_source():
     v=(ROOT/SOURCE_PATH).read_bytes();check(hashlib.sha1(b'blob '+str(len(v)).encode()+b'\0'+v).hexdigest()==SOURCE_BLOB,'exact executed native source')
@@ -198,9 +209,21 @@ def audit(folder,p):
     check(s['original']==n['original_receipt']==na['original']==hr and na['scope']=='final' and na['final']==nr and na['counts']['repair_prefixes']==128 and not na['admission'],'exact original and native qualification')
     material=dict(original=hr,surrogate=sr,native=nr);receipts={};reports=[];counts={}
     for arm in ARMS:
-        pair=p['shards'][arm];rp,pr=report_only(folder,pair['pre'],'pre');r,a,rr=load(folder,pair['final'],False)
-        check(rp==r and rr['report_sha256']==pr['report_sha256'] and rr['raw_sha256']==pr['raw_sha256'] and r['arm']==arm,'exact same-host pre/final report and raw')
+        if arm not in p['shards']:continue
+        pair=p['shards'][arm]
+        if p['scope']=='final':
+            rp,pr=report_only(folder,pair['pre'],'pre');r,a,rr=load(folder,pair['final'],False)
+            check(rp==r and rr['report_sha256']==pr['report_sha256'] and rr['raw_sha256']==pr['raw_sha256'],'exact same-host pre/final report and raw')
+        else:r,a,rr=load(folder,pair['pre'],True)
+        check(r['arm']==arm,'exact world identity')
         counts[arm]=audit_arm(r,a,h,ha,s,sa,n,material,p['qualification_plan_sha256']);receipts[arm]=rr;reports.append(r);del a
+    if p['scope']=='pre-cold':
+        per_arm={}
+        for r in reports:
+            per_arm[r['arm']]={}
+            for m in r['modes']:
+                per_arm[r['arm']][m['mode']]=dict(teacher_loss_delta=m['actual_teacher_loss_delta'],linear_prediction=m['linear_prediction'],scopes={scope:dict(total=sum(v['scope']==scope for v in m['rows']),semantic_exact=sum(v['semantic_exact'] for v in m['rows'] if v['scope']==scope),assigned_fit_exact=sum(v['assigned_fit_exact'] is True for v in m['rows'] if v['scope']==scope)) for scope in ('fit','new-template','new-practice-identity')})
+        return dict(contract=CONTRACT,scope='pre-cold',original=hr,surrogate=sr,native=nr,receipts=receipts,counts=counts,totals={k:sum(c[k] for c in counts.values()) for k in next(iter(counts.values()))},per_arm=per_arm,completed_worlds=list(counts),paired_aggregate=None,per_shard_same_host_cold_exact=False,single_host_study=False,model_reexecution=False,tokenizer_reexecution=False,gradient_reexecution=False,rollback_receipt_only=True,training_steps=0,admission=False)
     v=summary(reports);ag=report_only(folder,p['aggregate'],'aggregate')
     check(ag==dict(contract='dev457-native-causal-joint-aggregate-v1',status='COMPLETED',qualification_plan_sha256=p['qualification_plan_sha256'],source=h['source'],materials=material,receipts=receipts,modes=v,per_shard_same_host_cold_exact=True,single_host_study=False,profiles={r['arm']:r['environment'] for r in reports},training_steps=0,retained_training_updates=0,held_model_read=False,validation_model_read=False,admission=False),'independent aggregate exact')
     return dict(contract=CONTRACT,scope='final',original=hr,surrogate=sr,native=nr,receipts=receipts,counts=counts,totals={k:sum(c[k] for c in counts.values()) for k in counts['a']},modes=v,per_shard_same_host_cold_exact=True,single_host_study=False,model_reexecution=False,tokenizer_reexecution=False,gradient_reexecution=False,rollback_receipt_only=True,training_steps=0,admission=False)
