@@ -1,0 +1,21 @@
+{
+  "contract": "dev441-complete-sequence-objective-v1",
+  "original": {
+    "run": 49039494944,
+    "head": "c72f46090128e389f77cf20f18bd6a884627659d",
+    "id": 16646188187,
+    "zip_sha256": "bfb9a0a3c749bb3918696a3e1681f906346fdb6271aac0072c6b123363fd5b82",
+    "name": "phi-absolute-token-objective"
+  },
+  "qualified": true,
+  "independent_audit": {
+    "run": 49094674800,
+    "head": "ed2db61f4d49ec8ec0895da9ec305020b75ccdd3",
+    "id": 16667897789,
+    "zip_sha256": "1353508246a8dd0b1cf8fe68f5f31087ca14b40dc23817bbadcd1d8692ea273a",
+    "name": "phi-independent-absolute-objective-audit"
+  },
+  "fitting_authorized": false,
+  "retained_training_authorized": false,
+  "admission": false
+}
