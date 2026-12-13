@@ -1,0 +1,62 @@
+name: ABA dev443 independent actual greedy saved-array audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_phi_greedy_saved_arrays.py'
+      - 'tests/test_audit_phi_greedy_saved_arrays.py'
+      - '.github/workflows/phi-independent-greedy-saved-array-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m unittest discover -s tests -p test_audit_phi_greedy_saved_arrays.py -v
+      - name: Authenticate immutable actual source runs and ZIP identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir originals audit-result
+          while read -r run head id name digest; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > run.json
+            jq -e --arg head "$head" --argjson run "$run" '.id == $run and .head_sha == $head and .status == "completed" and .conclusion == "success"' run.json
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > artifacts.json
+            jq -e --argjson id "$id" --arg name "$name" --arg digest "sha256:$digest" '[.artifacts[] | select(.id == $id and .name == $name and .digest == $digest and .expired == false)] | length == 1' artifacts.json
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+            echo "$digest  originals/github-actions-artifact-$id.zip" | sha256sum --check
+          done <<'PINS'
+          49095028378 5943b648c67f4b338252d6e79953dabc32c761ae 16672077962 phi-complete-sequence-objective a5d7c50785533c0649ec12bc3d2b20e3f95029141e3cfd7be3ada88468a1964f
+          49095028378 5943b648c67f4b338252d6e79953dabc32c761ae 16669873976 phi-complete-sequence-objective-pre-cold eb920ad80eabf036b5bbcdb140879b0337cfd9517b31cfa6b1f88b39ca36d0a6
+          49095241334 dc5e0a9bdcb357d848809a5f88d2ddcc51005c16 16669376351 phi-dense-fit-functional 00eea187dd9fc09576ad91f23b6f16b7d95b63ce39000bbcb0b48a8fe6865151
+          49095241334 dc5e0a9bdcb357d848809a5f88d2ddcc51005c16 16667998790 phi-dense-fit-functional-pre-cold 1611f37977978e9f3dd5caa269ff968654bb37417d4ec4975de9e1684abe164d
+          49039494944 c72f46090128e389f77cf20f18bd6a884627659d 16646188187 phi-absolute-token-objective bfb9a0a3c749bb3918696a3e1681f906346fdb6271aac0072c6b123363fd5b82
+          49026120618 7143fa3b50fb478bddb51906a56b21584d791b34 16640259285 phi-output-reachability 4edd2bae81d02a440eaefc6ae509cf8c23c1ceecad36fc03ef20eb2d459b2e68
+          PINS
+      - name: Recompute saved-array receipts
+        run: python scripts/audit_phi_greedy_saved_arrays.py --folder originals --output audit-result/audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-independent-greedy-saved-array-audit
+          path: audit-result/
+          if-no-files-found: error
