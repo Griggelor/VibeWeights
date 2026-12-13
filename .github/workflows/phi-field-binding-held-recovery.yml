@@ -1,0 +1,148 @@
+name: ABA dev340 fixed held-row recovery after canceled run
+on:
+  pull_request:
+    paths:
+      - 'scripts/recover_phi_field_binding.py'
+      - 'tests/test_recover_phi_field_binding.py'
+      - '.github/workflows/phi-field-binding-held-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/recover_phi_field_binding.py --phase check
+      - run: python -m unittest discover -s tests -p test_recover_phi_field_binding.py -v
+  preheld:
+    needs: fixture
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-exact-scope-binding
+          path: prior
+          run-id: 48359538672
+          github-token: ${{ github.token }}
+      - name: Authenticate exact canceled run and original validation bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49027194158" > run.json
+          jq -e '.id == 49027194158 and .head_sha == "58f7816eb687933cac4835861e66059905f2908c" and .status == "completed" and .conclusion == "cancelled"' run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49027194158/artifacts?per_page=100" > artifacts.json
+          jq -e '[.artifacts[] | select(.id == 16651541617 and .name == "phi-field-binding-decomposition" and .size_in_bytes == 47534 and .digest == "sha256:94818d2953ce7769a9fa681037f591ebeba00bae9e3bb26dc85f4be1d42201df" and .expired == false)] | length == 1' artifacts.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16651541617/zip" > original.zip
+          echo "94818d2953ce7769a9fa681037f591ebeba00bae9e3bb26dc85f4be1d42201df  original.zip" | sha256sum --check
+          mkdir preheld
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile('original.zip') as z:
+              if z.namelist()!=['preheld.json'] or z.testzip() is not None: raise RuntimeError('exact original partial ZIP')
+              Path('preheld/preheld.json').write_bytes(z.read('preheld.json'))
+          PY
+          python scripts/recover_phi_field_binding.py --phase check-preheld --prior prior --preheld preheld/preheld.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev340-original-preheld
+          path: preheld/
+          if-no-files-found: error
+  held:
+    needs: preheld
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-exact-scope-binding
+          path: prior
+          run-id: 48359538672
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev340-original-preheld
+          path: preheld
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - name: Fixed original held row
+        timeout-minutes: 145
+        run: python scripts/recover_phi_field_binding.py --phase run --shard ${{ matrix.shard }} --prior prior --preheld preheld/preheld.json --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev340-held-pre-${{ matrix.shard }}
+          path: result/
+          if-no-files-found: warn
+      - name: Strict same-host cold
+        timeout-minutes: 145
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/recover_phi_field_binding.py --phase cold --shard ${{ matrix.shard }} --prior prior --preheld preheld/preheld.json --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev340-held-final-${{ matrix.shard }}
+          path: result/
+          if-no-files-found: warn
+  aggregate:
+    needs: held
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev340-held-final-*
+          path: held
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev340-held-pre-*
+          path: held-pre
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev340-original-preheld
+          path: preheld
+      - run: python scripts/recover_phi_field_binding.py --phase aggregate --input held --pre-input held-pre --preheld preheld/preheld.json --output aggregate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev340-held-recovery-aggregate
+          path: aggregate/
+          if-no-files-found: error
