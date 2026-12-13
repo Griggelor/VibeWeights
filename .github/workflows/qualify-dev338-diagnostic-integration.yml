@@ -1,0 +1,46 @@
+name: dev338 scoped diagnostic integration qualification
+on:
+  pull_request:
+    paths:
+      - 'scripts/qualify_dev338_diagnostic_integration.py'
+      - '.github/workflows/qualify-dev338-diagnostic-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate immutable run and artifact identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir originals result
+          for spec in '48359538672 d9557f542f79e7a1d0f7319e4c4b37b409aa8564 success' '49027138021 19796a6bc6933cd5c55d83b0698f09afceb14999 cancelled' '49095347838 d6f46785eeb8c0c273eb51b43d31ce49ccc3972c success' '49142617144 1857edd35850e3603261ee98b9a1dd72be76820b success' '49027138237 19796a6bc6933cd5c55d83b0698f09afceb14999 success'; do
+            read -r run head conclusion <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" --arg c "$conclusion" '.head_sha==$head and .status=="completed" and .conclusion==$c'
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49027138237/jobs?per_page=100" | jq -e '.jobs|length==4 and all(.[];.conclusion=="success")'
+          for spec in '48359538672 16323743715 phi-exact-scope-binding-pre-cold 35c00b0b515b46d563d1d243006ed661403121a941682de71c2683e0e4eb83bf' '48359538672 16331142534 phi-exact-scope-binding 7f39217c5c66b714841be09bbee091ab6d1b3620ebae72b96900e4f4b18c09e1' '49095347838 16686255057 scope-recovery-aggregate 23f25d5320ccadce7f87145e3c36dc45ccc30d969c1354b52f90ae97557ce451' '49142617144 16687973678 independent-scope-recovery-audit 6b1e48d7519106a914f624cd338018f9c2d01a6ecd42fc88f0aefe339d252931'; do
+            read -r run id name digest <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" | jq -e --arg name "$name" --argjson id "$id" --arg digest "sha256:$digest" '[.artifacts[]|select(.id==$id and .name==$name and .digest==$digest and .expired==false)]|length==1'
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/$id.zip"
+            echo "$digest  originals/$id.zip" | sha256sum --check
+          done
+      - run: python scripts/qualify_dev338_diagnostic_integration.py --folder originals --output result/qualification.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev338-diagnostic-integration-qualification
+          path: result/
+          if-no-files-found: error
