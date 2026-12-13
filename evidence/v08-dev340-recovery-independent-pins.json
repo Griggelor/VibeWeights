@@ -1,0 +1,68 @@
+{
+  "run": 49115114548,
+  "head": "43e4f5cf96ab061b65655907a9c220b9e89d277e",
+  "scope": "partial",
+  "held_shards": [
+    1,
+    2,
+    4
+  ],
+  "artifacts": [
+    {
+      "name": "original-canceled-preheld",
+      "run": 49027194158,
+      "id": 16651541617,
+      "bytes": 47534,
+      "sha256": "94818d2953ce7769a9fa681037f591ebeba00bae9e3bb26dc85f4be1d42201df"
+    },
+    {
+      "name": "dev340-original-preheld",
+      "run": 49115114548,
+      "id": 16676861232,
+      "bytes": 47534,
+      "sha256": "b32e69beeb51d21e3af762fde733544aa66ce06b7e1ad1ac066acbf0d0938702"
+    },
+    {
+      "name": "dev340-held-pre-1",
+      "run": 49115114548,
+      "id": 16676762394,
+      "bytes": 9852,
+      "sha256": "5c0e7dcec24fb061e81f78671086030fc076fb5db2ecbb7b19dcbad72a17131f"
+    },
+    {
+      "name": "dev340-held-final-1",
+      "run": 49115114548,
+      "id": 16676618591,
+      "bytes": 18272,
+      "sha256": "ce0b324e5115913b4c280f401cec07a96db7d1dccd00377392482c100bf09976"
+    },
+    {
+      "name": "dev340-held-pre-2",
+      "run": 49115114548,
+      "id": 16677290465,
+      "bytes": 9107,
+      "sha256": "bc4c999ed8233f7a2d2b12552fc6b2b7e9b847d35539b221fdb60fa4943a5900"
+    },
+    {
+      "name": "dev340-held-final-2",
+      "run": 49115114548,
+      "id": 16677067316,
+      "bytes": 16812,
+      "sha256": "66b2a6648aa3d3f5bd663912467abd93dabbd75a8c5ddfb760b2e75e633c42dd"
+    },
+    {
+      "name": "dev340-held-pre-4",
+      "run": 49115114548,
+      "id": 16676863719,
+      "bytes": 4089,
+      "sha256": "44ed3766434a26a54d005ae010fbde83f35dba6cf8651b12f8f0d3bc78354a0d"
+    },
+    {
+      "name": "dev340-held-final-4",
+      "run": 49115114548,
+      "id": 16677342280,
+      "bytes": 6744,
+      "sha256": "07ac79447a2d189dc04f1f16b49607cb6c5ca6194c622715e8835c76c2353cd6"
+    }
+  ]
+}
