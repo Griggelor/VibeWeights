@@ -1,0 +1,22 @@
+{
+  "contract": "dev448-joint-multiprompt-fit-v1",
+  "fit_ids": [
+    "practice-0-0",
+    "practice-0-1",
+    "practice-0-2",
+    "practice-0-3"
+  ],
+  "arms": [
+    "a",
+    "b",
+    "a-control",
+    "b-control"
+  ],
+  "fraction": 0.5,
+  "ridge_relative": 0.001,
+  "qualified": false,
+  "original": null,
+  "independent_audit": null,
+  "retained_training_authorized": false,
+  "admission": false
+}
