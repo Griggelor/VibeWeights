@@ -1,0 +1,3 @@
+# dev440 — independent saved-array audit of dev439
+
+Original actual49039494944 and CPU49039494844 SUCCESS; exact pre/final/cold originals. Local independent binary/NumPy audit: 124 tensors, all36 requested arrays and rounded candidates bit-exact, all38 AVX2 CE receipts exact, all36 physical caps and saved metrics. Direct first-token CE descent 6/6 top1, fixed-rival descent5/6 (one tie), controls0/24. Only one descent arm both first token and EOS top1 in teacher-forced logits (step16 CE .25). No native model/tokenizer/gradient replay; only saved gradients, exact causal scope and independent dense reconstruction. No free-generation proof, fitting or admission. Authenticated read-only workflow repeats this exact audit. Preserve all original negative results.
