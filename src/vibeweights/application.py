@@ -142,6 +142,12 @@ class Application:
         from .semantic_dialogue import run_semantic
         return run_semantic(self.dialogue_mode,text,**kwargs)
 
+    def semantic_learning_material(self,grant,*,permit_private_export=False):
+        """Explicit host-only material export; never authorizes learning or admission."""
+        if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
+        from .semantic_learning_material import collect
+        return collect(self.dialogue_mode,grant,permit_private_export=permit_private_export)
+
     def feedback(self,answer_id,kind,note='',*,session='default'):
         self.journal.check(session)
         return self.learning.feedback(session,answer_id,kind,note)
