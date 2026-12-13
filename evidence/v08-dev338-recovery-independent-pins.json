@@ -6,7 +6,8 @@
     0,
     1,
     2,
-    3
+    3,
+    5
   ],
   "artifacts": [
     {
@@ -92,6 +93,18 @@
       "id": 16678167810,
       "bytes": 22153,
       "sha256": "053171108b58af309e7a355f6300be74060070353e77a47d21eb16ea3a9f705f"
+    },
+    {
+      "name": "recovery-held-pre-5",
+      "id": 16678274626,
+      "bytes": 12942,
+      "sha256": "e1be3f4813bd26c2a7c3ce99b24a208c455c9c3030d7d8b509c3371a39b7cb87"
+    },
+    {
+      "name": "recovery-held-final-5",
+      "id": 16679721115,
+      "bytes": 24476,
+      "sha256": "5e924f801a9121e164495ed6da34b16d67cca1c9d063085f9d453fa712fa21a9"
     }
   ]
 }
