@@ -1,0 +1,81 @@
+name: ABA dev454 independent native cap-aware saved-array audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_phi_native_cap_aware.py'
+      - 'tests/test_audit_phi_native_cap_aware.py'
+      - 'evidence/v08-dev454-native-cap-audit.json'
+      - '.github/workflows/phi-independent-native-cap-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      qualified: ${{ steps.gate.outputs.qualified }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m unittest discover -s tests -p test_audit_phi_native_cap_aware.py -v
+      - id: gate
+        run: python scripts/audit_phi_native_cap_aware.py --phase check >> "$GITHUB_OUTPUT"
+  audit:
+    needs: fixture
+    if: needs.fixture.outputs.qualified == 'true' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ATEN_CPU_CAPABILITY: avx2
+      DNNL_MAX_CPU_ISA: AVX2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+      - name: Authenticate immutable source artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          plan=evidence/v08-dev454-native-cap-audit.json
+          python scripts/audit_phi_native_cap_aware.py --phase check | grep -Fx 'qualified=true'
+          mkdir originals audit-result
+          jq -r '[.original,.pre,.final] | .[] | select(.!=null) | [.run,.id,.name,.sha256,.head] | @tsv' "$plan" |
+            while IFS=$'\t' read -r run id name digest head; do
+              [[ "$run" =~ ^[0-9]+$ && "$id" =~ ^[0-9]+$ && "$digest" =~ ^[0-9a-f]{64}$ ]]
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > run.json
+              jq -e --argjson run "$run" '.id == $run' run.json
+              jq -e --arg head "$head" '.head_sha == $head' run.json
+              if [ "$run" = 49133968556 ] || [ "$(jq -er '.scope' "$plan")" = final ]; then
+                jq -e '.status == "completed" and .conclusion == "success"' run.json
+              fi
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > artifacts.json
+              jq -e --arg name "$name" --argjson id "$id" --arg digest "sha256:$digest" '[.artifacts[] | select(.id == $id and .name == $name and .digest == $digest and .expired == false)] | length == 1' artifacts.json
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+              echo "$digest  originals/github-actions-artifact-$id.zip" | sha256sum --check
+            done
+      - run: python scripts/audit_phi_native_cap_aware.py --phase audit --folder originals --output audit-result/audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-independent-native-cap-audit
+          path: audit-result/
+          if-no-files-found: error
