@@ -99,6 +99,7 @@ def pin(v,name):
     check(isinstance(v,dict) and set(v)==set(ORIGINAL) and v['name']==name and type(v['run']) is int and v['run']>0 and type(v['id']) is int and v['id']>0 and type(v['bytes']) is int and v['bytes']>0 and digest(v['head'],40) and digest(v['sha256']),'exact artifact identity')
 EXECUTED_RUN=49155077819
 EXECUTED_HEAD='970815b88a70f69ba86af31c8ca2448a98f6e755'
+EXECUTED_PLAN_SHA='855dfa43f5347dba19f481f6494a18b9dcc8879ed54a439e1e39e24805fed61b'
 NATIVE=dict(run=49148680564,head='d737ba58a2b1d9a65721d6adc5532d595f2e7599',id=16693381671,name='phi-native-cap-aware-readout',sha256='ca182dc0fdd8c7027a78163b3eccc794f48d4b0b9e739a232c96daafe37dac25',bytes=426073540)
 NATIVE_AUDIT=dict(run=49154837913,head='bb1257727d0345176aa7307e4db24dcbac2bf490',id=16693466598,name='phi-independent-native-cap-audit',sha256='ca8fdb727ea43f4693861d353397c24ffe6c8a9a46c7f4f31dbb58a595997274',bytes=1092)
 def check_plan(p):
@@ -106,7 +107,7 @@ def check_plan(p):
     if p['scope']=='disabled':
         check(p['native'] is p['native_audit'] is p['shards'] is p['aggregate'] is p['qualification_plan_sha256'] is None,'disabled without evidence');return False
     final=p['scope']=='final'
-    check(digest(p['qualification_plan_sha256']) and isinstance(p['shards'],dict) and bool(p['shards']) and set(p['shards'])<=set(ARMS),'exact executed plan and nonempty fixed worlds')
+    check(p['qualification_plan_sha256']==EXECUTED_PLAN_SHA and isinstance(p['shards'],dict) and bool(p['shards']) and set(p['shards'])<=set(ARMS),'exact executed plan and nonempty fixed worlds')
     check(p['native']==NATIVE and p['native_audit']==NATIVE_AUDIT,'exact final native dependency pins')
     if final:
         check(set(p['shards'])==set(ARMS),'all four worlds for final')
