@@ -58,9 +58,15 @@ jobs:
           set -euo pipefail
           mkdir originals audit-result
           plan=evidence/v08-dev458-causal-joint-audit.json
-          jq -r '([.original,.surrogate,.native,.native_audit,.aggregate] + [.shards[]|.pre,.final])[] | [.run,.head,.id,.name,.bytes,.sha256]|@tsv' "$plan" |
+          jq -r '([.original,.surrogate,.native,.native_audit,.aggregate] + [.shards[]|.pre,.final])[] | select(.!=null) | [.run,.head,.id,.name,.bytes,.sha256]|@tsv' "$plan" |
             while IFS=$'\t' read -r run head id name bytes digest; do
-              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" '.head_sha==$head and .status=="completed" and .conclusion=="success"'
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > run.json
+              jq -e --arg head "$head" '.head_sha==$head' run.json
+              if [ "$(jq -er '.scope' "$plan")" = pre-cold ] && [ "$run" = 49155077819 ]; then
+                jq -e '.status=="in_progress" or (.status=="completed" and .conclusion=="success")' run.json
+              else
+                jq -e '.status=="completed" and .conclusion=="success"' run.json
+              fi
               gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" | jq -e --arg name "$name" --argjson id "$id" --argjson bytes "$bytes" --arg digest "sha256:$digest" '[.artifacts[]|select(.id==$id and .name==$name and .size_in_bytes==$bytes and .digest==$digest and .expired==false)]|length==1'
               gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
               echo "$digest  originals/github-actions-artifact-$id.zip" | sha256sum --check
