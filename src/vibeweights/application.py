@@ -136,6 +136,12 @@ class Application:
         if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
         return self.dialogue_mode.run(text,**kwargs)
 
+    def semantic_fact(self,text,**kwargs):
+        """Trusted host linguistic dialogue action; no automatic truth promotion."""
+        if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
+        from .semantic_dialogue import run_semantic
+        return run_semantic(self.dialogue_mode,text,**kwargs)
+
     def feedback(self,answer_id,kind,note='',*,session='default'):
         self.journal.check(session)
         return self.learning.feedback(session,answer_id,kind,note)
