@@ -68,7 +68,7 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/$id.zip"
             echo "$digest  originals/$id.zip" | sha256sum --check
           done
-      - run: python scripts/probe_qualified_ledger_native_offspring.py --phase prepare
+      - run: python scripts/probe_qualified_ledger_native_offspring.py --phase prepare --folder originals
       - name: Qualified native offspring construction and final readout
         run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_qualified_ledger_native_offspring.py --phase run --folder originals --output result
       - name: Same-host offline cold without learning
