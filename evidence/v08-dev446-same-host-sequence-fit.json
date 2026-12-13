@@ -7,8 +7,14 @@
     "zip_sha256": "d05385c90d474969d4b5d4b48a5e3a42d707fb4efdc22862c98dde78baf8b158",
     "name": "phi-sequence-dense-fit"
   },
-  "qualified": false,
-  "independent_audit": null,
+  "qualified": true,
+  "independent_audit": {
+    "run": 49114116091,
+    "head": "8d9697b970ffbbd12edf1fa03b80641067298e5e",
+    "id": 16676451190,
+    "zip_sha256": "93e19bec121c4ba302a9786ab988b545a45966dc418ee116a686c5a89fa75a3d",
+    "name": "phi-independent-feature-portability-audit"
+  },
   "retained_training_authorized": false,
   "admission": false
 }
