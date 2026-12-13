@@ -1,0 +1,43 @@
+name: ABA dev451 saved field readout decomposition
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_field_readout_decomposition.py'
+      - 'tests/test_audit_field_readout_decomposition.py'
+      - '.github/workflows/phi-saved-field-readout-decomposition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_audit_field_readout_decomposition.py -v
+      - name: Authenticate exact complete recovery and independent audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir originals audit-result
+          for spec in '49115114548 43e4f5cf96ab061b65655907a9c220b9e89d277e 16683051991 dev340-held-recovery-aggregate 166455 88b156692c566ae4d304783971a53e203cb458c3a1c68a12f9d5e50d8a07a564' '49133762955 68a9cbbff931537d631b5fa89ec5baaef53e7828 16684467097 independent-field-recovery-audit 3324 8e3ee90b7d2b4ba82a2e3bf3d25e23baef8468c9e6a900c2617b02217e450344'; do
+            read -r run head id name bytes digest <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" '.head_sha==$head and .status=="completed" and .conclusion=="success"'
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" | jq -e --arg name "$name" --argjson id "$id" --argjson bytes "$bytes" --arg digest "sha256:$digest" '[.artifacts[]|select(.id==$id and .name==$name and .size_in_bytes==$bytes and .digest==$digest and .expired==false)]|length==1'
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+            echo "$digest  originals/github-actions-artifact-$id.zip" | sha256sum --check
+          done
+      - run: python scripts/audit_field_readout_decomposition.py --folder originals --output audit-result/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-saved-field-readout-decomposition
+          path: audit-result/
+          if-no-files-found: error
