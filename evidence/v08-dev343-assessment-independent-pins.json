@@ -1,6 +1,6 @@
 {
   "contract": "dev343-independent-staged-assessment-audit-v1",
-  "scope": "validation",
+  "scope": "final",
   "run": 49118146186,
   "head": "c8de2f78fbb2a347233dae1f57da5455c5177c17",
   "artifacts": [
@@ -220,6 +220,209 @@
       "id": 16678192341,
       "bytes": 11037156,
       "sha256": "6068f9b8a747cc88e2abd6f0f1d60a6914185c397480a3120ba30ffa45274159"
+    },
+    {
+      "name": "dev343-staged-recovery-aggregate",
+      "run": 49118146186,
+      "id": 16693962041,
+      "bytes": 18819,
+      "sha256": "8d65a9e1e2a382c4611d0c7d91ee65964bce275dfb5ac7cb428e9cb140c79cf5"
+    },
+    {
+      "name": "dev343-held-final-3",
+      "run": 49118146186,
+      "id": 16693564322,
+      "bytes": 6484,
+      "sha256": "7ca7ac959cc954e857a9c2b6f1d00b76847ea0c60b2e94073db1b9dfd8dddaff"
+    },
+    {
+      "name": "dev343-held-final-13",
+      "run": 49118146186,
+      "id": 16692235097,
+      "bytes": 5831,
+      "sha256": "58849899324be12d205b723cc60a51e83b8ed4be3396adc58487b30696418845"
+    },
+    {
+      "name": "dev343-held-final-11",
+      "run": 49118146186,
+      "id": 16692031442,
+      "bytes": 6341,
+      "sha256": "fd5f37746d717a7f8a369c33a00847876c0392eab62f628c686d603cb16e7230"
+    },
+    {
+      "name": "dev343-held-pre-10",
+      "run": 49118146186,
+      "id": 16691356400,
+      "bytes": 3879,
+      "sha256": "f8f1b400e1d0604c41149a29a54ff778b784fbbbe38adee9e71c4831547291cc"
+    },
+    {
+      "name": "dev343-held-pre-11",
+      "run": 49118146186,
+      "id": 16691284018,
+      "bytes": 3908,
+      "sha256": "603826a4acd0b55a2ec93069def64879bfe9da98714fafe0d7d916e0c98f445f"
+    },
+    {
+      "name": "dev343-held-final-12",
+      "run": 49118146186,
+      "id": 16691199164,
+      "bytes": 5725,
+      "sha256": "ef6a0be1c38f2d0e71fbd259af527a3baddce3f1147a4cc4b3f3b42112a4c3bc"
+    },
+    {
+      "name": "dev343-held-pre-3",
+      "run": 49118146186,
+      "id": 16691152425,
+      "bytes": 3957,
+      "sha256": "bed6c6e61a6248f93c3a26f161a62ad0c4f3301c1b0e9c4757b057d0905b0a28"
+    },
+    {
+      "name": "dev343-held-pre-12",
+      "run": 49118146186,
+      "id": 16691124538,
+      "bytes": 3590,
+      "sha256": "fb94338e6eb1aff44aee215501b23e5ab74594c9db80bcff2765246c1335049b"
+    },
+    {
+      "name": "dev343-held-pre-13",
+      "run": 49118146186,
+      "id": 16691093174,
+      "bytes": 3646,
+      "sha256": "8f69d2319da7b50f8794171264370c982491879aaa6f271dff513c5e9860b34e"
+    },
+    {
+      "name": "dev343-held-pre-9",
+      "run": 49118146186,
+      "id": 16690891362,
+      "bytes": 3886,
+      "sha256": "9b496975aa26770b02cca684914731a7c83006f6932dc200237e0f348d0ab0e2"
+    },
+    {
+      "name": "dev343-held-final-10",
+      "run": 49118146186,
+      "id": 16690853010,
+      "bytes": 6297,
+      "sha256": "38dca21f345dfe2e73734e6ca5943b433b83ea7fe54ab77348c9f4e9c2b3d58c"
+    },
+    {
+      "name": "dev343-held-final-9",
+      "run": 49118146186,
+      "id": 16690369217,
+      "bytes": 6308,
+      "sha256": "f2463993eabcaf6803a0382b9d1bb80f0f9a30c0dd2dbf56a6b95ea122c46425"
+    },
+    {
+      "name": "dev343-held-final-7",
+      "run": 49118146186,
+      "id": 16690311283,
+      "bytes": 6299,
+      "sha256": "5411371eceb5791e8a0fd19c39dd821c93ac545274d1e82ae786c40449b3335d"
+    },
+    {
+      "name": "dev343-held-final-8",
+      "run": 49118146186,
+      "id": 16690234401,
+      "bytes": 6295,
+      "sha256": "ca3d1d1c2a7d04a16cc7804d8a3374a54fc9301918bde364fdddab680d3af99a"
+    },
+    {
+      "name": "dev343-held-final-6",
+      "run": 49118146186,
+      "id": 16690207428,
+      "bytes": 6296,
+      "sha256": "2c45e44df7065da4af228b14049360feb23bc65f36584ed362a5711ad091b506"
+    },
+    {
+      "name": "dev343-held-pre-7",
+      "run": 49118146186,
+      "id": 16689862799,
+      "bytes": 3882,
+      "sha256": "2cdc2617d255705abe2641fa2767dd518cc5cef5146c68d729ed370756073951"
+    },
+    {
+      "name": "dev343-held-final-4",
+      "run": 49118146186,
+      "id": 16689770395,
+      "bytes": 6585,
+      "sha256": "0e5373673257421ae7087cfd9c178cc77a1ed4845145f86d5c4c7c1b849fa5b6"
+    },
+    {
+      "name": "dev343-held-final-5",
+      "run": 49118146186,
+      "id": 16689575424,
+      "bytes": 6636,
+      "sha256": "e7ca3e08c30682c9d186c0eea73ac48fe3b704765a595ca93ee27b8e0e51e2f7"
+    },
+    {
+      "name": "dev343-held-pre-8",
+      "run": 49118146186,
+      "id": 16689549856,
+      "bytes": 3880,
+      "sha256": "9340aa4ff514b3da8497075b572dd6b14d4f85ae25bcbe911c5d44748b364a74"
+    },
+    {
+      "name": "dev343-held-pre-6",
+      "run": 49118146186,
+      "id": 16689462129,
+      "bytes": 3880,
+      "sha256": "9646e20ce8cce2087696f7588e59a614edc60c25724d4db7b163c453edafb50d"
+    },
+    {
+      "name": "dev343-held-final-1",
+      "run": 49118146186,
+      "id": 16689036703,
+      "bytes": 6589,
+      "sha256": "93eb32964fde38712deaf7e43d978fb12e9bc61bd0e5bebb294bb66d21ec7383"
+    },
+    {
+      "name": "dev343-held-pre-2",
+      "run": 49118146186,
+      "id": 16688955821,
+      "bytes": 3972,
+      "sha256": "b5894fa92281f37d448453bc2f4c3097158d77dff518f73e88434f2a893dcb3b"
+    },
+    {
+      "name": "dev343-held-pre-0",
+      "run": 49118146186,
+      "id": 16688651423,
+      "bytes": 3970,
+      "sha256": "0c03eb8e31bad1ee99e433e3107ea51196087a91b0f9ba0dec8333cff8a59d47"
+    },
+    {
+      "name": "dev343-held-final-0",
+      "run": 49118146186,
+      "id": 16688548854,
+      "bytes": 6513,
+      "sha256": "f94cf576363a7d81e4510423954e9f4d8049390bdf94ed440dad3ec0497d9cf0"
+    },
+    {
+      "name": "dev343-held-final-2",
+      "run": 49118146186,
+      "id": 16688528931,
+      "bytes": 6503,
+      "sha256": "9e108fb2afe5eea42320b72d22e565f78674de2595e29ff30f4cbaa6bb294ac7"
+    },
+    {
+      "name": "dev343-held-pre-1",
+      "run": 49118146186,
+      "id": 16688478549,
+      "bytes": 4009,
+      "sha256": "813b34039d30b8779e307eb5a616d4b1e1cfb750dcf33c64069ba53f1c1caed8"
+    },
+    {
+      "name": "dev343-held-pre-4",
+      "run": 49118146186,
+      "id": 16687889952,
+      "bytes": 4010,
+      "sha256": "e975b0eaf699c8e82711e42baa7bdf4051b067d4866f801a1e9eb9c95d1f6148"
+    },
+    {
+      "name": "dev343-held-pre-5",
+      "run": 49118146186,
+      "id": 16687889770,
+      "bytes": 4041,
+      "sha256": "1fa479a6fd6622186777336ca97cdb50018d5ae173a757b97287794ab8287d33"
     }
   ]
 }
