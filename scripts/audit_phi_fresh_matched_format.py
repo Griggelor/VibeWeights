@@ -14,6 +14,7 @@ SOURCE_PATH='scripts/probe_phi_fresh_matched_format_baseline.py'
 SOURCE_BLOB='9a07c58fb047627d37c1bc2c85a43160c44ba692'
 AGG='3568201fd32729065231e751a7d6f7bf907e19975699c4c38d11280c3e3d54cb'
 MODEL='d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2'
+COHORT='2f4f01e502b25fdc339e8fffffaf0360ad876b9e223fafb327741b4ecf52ed58'
 INITIAL='e05f0f380f96d7fa6aa5caf0b0b0a096d8a8634a40badeb43070020a9d823044'
 EOS=(200020,199999)
 ARMS=('zero','explicit-a','explicit-b')
@@ -84,7 +85,7 @@ def audit(folder,p):
         check(r['contract']=='dev463-fresh-matched-format-baseline-v1' and r['status']=='COMPLETED'
               and r['source']['state_sha256']==MODEL and r['source']['eos']==list(EOS)
               and r['predecessor_aggregate_sha256']==AGG and r['initial_state']==INITIAL
-              and isinstance(r['cohort_sha256'],str) and re.fullmatch('[0-9a-f]{64}',r['cohort_sha256'])
+              and r['cohort_sha256']==COHORT
               and r['native_generations']==72 and r['training_steps']==r['retained_training_updates']==0
               and not any(r[k] for k in ('held_model_read','validation_model_read','semantic_gain_pass','admission')),
               'fixed source and practice-only diagnostic scope')
