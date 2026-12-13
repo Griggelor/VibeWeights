@@ -9,10 +9,10 @@ class AuditFixture(unittest.TestCase):
         np.testing.assert_array_equal(a.cast(h,d),[1.,-1.125,0.])
     def test_prefix(self):
         arrays={f'case.base.{k}':np.ones((1,2,2),dtype=np.float32) for k in ('native','actual','source')}
-        arrays.update({f'short.{k}':np.ones((1,1,2),dtype=np.float32) for k in ('native','actual','source')})
-        self.assertTrue(a.prefix_equal(arrays,'case',1,'short'))
-        arrays['short.source'][0,0,0]=2.
-        self.assertFalse(a.prefix_equal(arrays,'case',1,'short'))
+        arrays.update({f'case.prefix_base.{k}':np.ones((1,1,2),dtype=np.float32) for k in ('native','actual','source')})
+        self.assertTrue(a.prefix_equal(arrays,'case',1,'case.prefix_base'))
+        arrays['case.prefix_base.source'][0,0,0]=2.
+        self.assertFalse(a.prefix_equal(arrays,'case',1,'case.prefix_base'))
         self.assertEqual(a.direct_check(arrays,'case','row',np.ones((1,2,2)),[1,2],[2],1,dict(tokens=[],terminated=False,exact_target=False,blocked_reason='prefix-boundary-mismatch')),[])
     def test_wrong_first_stop(self):
         x=np.zeros((1,200064),dtype=np.float32);x[0,4]=2.
