@@ -1,0 +1,3 @@
+# Exact dev343 held partial and dev454 pre-cold audit
+
+27 original ZIPs (133824 bytes). All13 completed held pairs, shard3 excluded pending cold; each original outer digest and size independently matched current API and local ZIP, CRC and exact inner member digests, pre/final report and attempt bytes equal. Previously independently checked 252 generation receipts, 22 rule rows paired0/22 and explicit12/22, text retention4/4. Not a complete held result. Exact independent dev454 pre-cold audit included (144 readouts,261 projection checks,128 exact bisections). Final dev453 and dev343 still require strict original cold and independent final audits. No scientific promotion. Main-only sequential draft transfer after predecessor gates.
