@@ -1,0 +1,94 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-13",
+  "target": "a630bcc1b3ec8a9d5524c804aee725bc880b6943",
+  "draft": true,
+  "scope": "Exact dev446 pre-cold, dev447 pre-cold audit, completed dev343 b-arm pre/final and independent audit, dev340 independent partial audit. No final dev446 or all-arm recovery qualification.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev446-pre-dev343-training",
+      "artifacts": [
+        {
+          "dev": 446,
+          "run": 49114405422,
+          "id": 16677924820,
+          "bytes": 263781222,
+          "sha256": "c269c613a7953f525392d202c93b80bac66b4792a52454641bc2033429fd6349",
+          "name": "dev446-artifact-16677924820.zip",
+          "member_sha256": {
+            "report.json": "f07dffa833207da546eaf1aa72f126039b02354499174109412ea51dc98fdf3f",
+            "raw.safetensors": "7abac75488215ef9324b1469939dc9baff0feb7b46d9dc2a1a822d2a87d861c8"
+          }
+        },
+        {
+          "dev": 447,
+          "run": 49120280493,
+          "id": 16678807324,
+          "bytes": 2515,
+          "sha256": "020068c63975984aab202fddecfe6808bb99183ec623e5d075256ad731c81d02",
+          "name": "dev447-artifact-16678807324.zip",
+          "member_sha256": {
+            "audit.json": "f7515fdbaec7bca20a3c567380bfbefe98d8ad3570b86ea66228f3dc78315b2a"
+          }
+        },
+        {
+          "dev": 343,
+          "run": 49118146186,
+          "id": 16678271557,
+          "bytes": 11034560,
+          "sha256": "260aeb090c6e2d06b60aacb1aa3f0517407ee945d7cb0aa935bca9d54d9d73b4",
+          "name": "dev343-artifact-16678271557.zip",
+          "member_sha256": {
+            "chain.json": "b6e787860bf89dd597e64268c3fb980ffcbbfbdf2dd862c4565764eaac4c479b",
+            "epoch-1.safetensors": "459524db8844071ba68885b55940a1817e21859fc131af34e707b1491972df45",
+            "epoch-2.safetensors": "12e0cbb9d4178f861a75949a2495f6c61fab0879ef4715c3cd3e9fd938c06510",
+            "initial.safetensors": "e754f3f700f1ee7de97b2eafd4eb8307f199a275d818af6b9ed439cd75abbc5b",
+            "material.safetensors": "12e0cbb9d4178f861a75949a2495f6c61fab0879ef4715c3cd3e9fd938c06510",
+            "pretraining.json": "f8062946f09439be42989f793d53afddc01c898683794014843ee091d660911c",
+            "report.json": "756471d784d94bb4492c8f559dcc0c12600dfdc8f95327f1999ae5bcbe9d98da"
+          }
+        },
+        {
+          "dev": 343,
+          "run": 49118146186,
+          "id": 16678192341,
+          "bytes": 11037156,
+          "sha256": "6068f9b8a747cc88e2abd6f0f1d60a6914185c397480a3120ba30ffa45274159",
+          "name": "dev343-artifact-16678192341.zip",
+          "member_sha256": {
+            "chain.json": "b6e787860bf89dd597e64268c3fb980ffcbbfbdf2dd862c4565764eaac4c479b",
+            "epoch-1.safetensors": "459524db8844071ba68885b55940a1817e21859fc131af34e707b1491972df45",
+            "epoch-2.safetensors": "12e0cbb9d4178f861a75949a2495f6c61fab0879ef4715c3cd3e9fd938c06510",
+            "initial.safetensors": "e754f3f700f1ee7de97b2eafd4eb8307f199a275d818af6b9ed439cd75abbc5b",
+            "material.safetensors": "12e0cbb9d4178f861a75949a2495f6c61fab0879ef4715c3cd3e9fd938c06510",
+            "pretraining.json": "f8062946f09439be42989f793d53afddc01c898683794014843ee091d660911c",
+            "report.json": "756471d784d94bb4492c8f559dcc0c12600dfdc8f95327f1999ae5bcbe9d98da",
+            "cold.json": "0d2de1b220569d4b2adfb1f961d370f98256c4adbbf4e0e6af6d314eb4c0ed93"
+          }
+        },
+        {
+          "dev": 343,
+          "run": 49119531708,
+          "id": 16677733872,
+          "bytes": 2949,
+          "sha256": "cc1e20887272c261d76aced61bcdc9d67ba4b0a5c304445daccdcf67358aa483",
+          "name": "dev343-artifact-16677733872.zip",
+          "member_sha256": {
+            "audit.json": "d68ed0636bf624909691270ea423c127d6b24c2ec9ec65776646ea2be061d0a9"
+          }
+        },
+        {
+          "dev": 340,
+          "run": 49118388983,
+          "id": 16678465369,
+          "bytes": 1567,
+          "sha256": "7b93bc562c0835f3b203add1b8d95fdcc42d60a8dea81589d0cb4257cc28294f",
+          "name": "dev340-artifact-16678465369.zip",
+          "member_sha256": {
+            "audit.json": "245f1f2a40ccef1ba638d397efba1a9248e64d5195eb747f08140f71371ea48c"
+          }
+        }
+      ]
+    }
+  }
+}
