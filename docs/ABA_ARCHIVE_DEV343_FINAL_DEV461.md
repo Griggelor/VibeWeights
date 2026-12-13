@@ -1,0 +1,3 @@
+# Exact final dev343 and native format decomposition
+
+7 original ZIPs (44290 bytes). All exact local outer/CRC/member hashes. Remaining held shard3 pair, complete staged aggregate, independent complete60-original audit, historical preflight and final scoped qualification, and dev461 full-vocabulary native format analysis. Local all60 member maps exact and all24 assessment pairs,392 generation receipts,96 prompt bindings independently recomputed. dev343 negative validation/held gates and mixed training profiles preserved, main integrated original diagnostic code only. dev461 fixed practice-only relative vs absolute label preference, no held/validation access or new native execution. Sequential main-only unpublished draft archival.
