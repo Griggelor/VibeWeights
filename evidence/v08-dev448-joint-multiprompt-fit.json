@@ -14,9 +14,21 @@
   ],
   "fraction": 0.5,
   "ridge_relative": 0.001,
-  "qualified": false,
-  "original": null,
-  "independent_audit": null,
+  "qualified": true,
+  "original": {
+    "run": 49114405422,
+    "head": "8c06327093593bde78e2599a2ce49580444d9950",
+    "id": 16680835346,
+    "zip_sha256": "edd7a5ded789e5b2b04c7fc22a141b7c24fcf56b61bfb933f178d9ed8c04d4e8",
+    "name": "phi-same-host-sequence-fit"
+  },
+  "independent_audit": {
+    "run": 49133755032,
+    "head": "92668a1536a5ced3a03b79c4c9609bee0c035499",
+    "id": 16684511371,
+    "zip_sha256": "0df483ce323b342c9e5f8b0d6f84bbbdb05122caed722abd4be333e8f5b5e5c2",
+    "name": "phi-independent-same-host-audit"
+  },
   "retained_training_authorized": false,
   "admission": false
 }
