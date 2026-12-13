@@ -2,7 +2,7 @@
   "contract": "dev447-independent-dev446-audit-plan-v1",
   "run": 49114405422,
   "head": "8c06327093593bde78e2599a2ce49580444d9950",
-  "scope": "pre-cold",
+  "scope": "final",
   "artifacts": [
     {
       "run": 49114405422,
@@ -24,7 +24,17 @@
       "id": 16640259285,
       "name": "phi-output-reachability",
       "sha256": "4edd2bae81d02a440eaefc6ae509cf8c23c1ceecad36fc03ef20eb2d459b2e68"
+    },
+    {
+      "run": 49114405422,
+      "head": "8c06327093593bde78e2599a2ce49580444d9950",
+      "id": 16680835346,
+      "name": "phi-same-host-sequence-fit",
+      "sha256": "edd7a5ded789e5b2b04c7fc22a141b7c24fcf56b61bfb933f178d9ed8c04d4e8"
     }
   ],
-  "final": null
+  "final": {
+    "id": 16680835346,
+    "sha256": "edd7a5ded789e5b2b04c7fc22a141b7c24fcf56b61bfb933f178d9ed8c04d4e8"
+  }
 }
