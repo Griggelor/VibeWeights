@@ -8,20 +8,26 @@ def execute():
     # Independent random orthonormal output directions; clean teacher is
     # orthogonal to corruption. This is a deliberately rank-one fixture.
     U,_=np.linalg.qr(rng.normal(size=(8,8)))
-    u=U[:,0];other=U[:,1]
+    u=U[:,0]
     clean=(U[:,1:]@rng.normal(size=(7,6))).astype(np.float32)
     v=rng.normal(size=6);v/=np.linalg.norm(v)
     bad=(clean.astype(np.float64)+3*np.outer(u,v)).astype(np.float32)
-    # Construction sees only signed observed error vectors for 24 probes.
+    # Construction uses observed errors for 24 probes; choose groups from
+    # the maximum-variance observed coordinate, not the planted corruption.
     X=rng.normal(size=(24,6)).astype(np.float32)
-    err=(X@bad.T-X@clean.T).astype(np.float32);side=X@v>0
+    err=(X@bad.T-X@clean.T).astype(np.float32)
+    observed_axis=int(np.argmax(np.var(err.astype(np.float64),axis=0)))
+    side=err[:,observed_axis]>0
     c.require(bool(side.any()) and bool((~side).any()),'both contrast groups')
     direction=c.contrast_direction(err[side],err[~side])
     plan=dict(op='attenuate-output',base='bad',direction='contrast',strength=1.)
     budget=3.00001
     d,receipt=c.compile_delta(plan,{'bad':bad,'contrast':direction},budget)
     # Equal material norm wrong-direction control: no target-direction tuning.
-    wrong=(-np.outer(other,v)*c.norm(d)).astype(np.float32)
+    q=direction.astype(np.float64);q/=np.linalg.norm(q)
+    axis=np.eye(len(q))[int(np.argmin(np.abs(q)))];other=axis-q*(q@axis);other/=np.linalg.norm(other)
+    input_direction=X[0].astype(np.float64);input_direction/=np.linalg.norm(input_direction)
+    wrong=(-np.outer(other,input_direction)*c.norm(d)).astype(np.float32)
     # Final independent probe inputs sampled only after all matrices are fixed.
     T=rng.normal(size=(128,6)).astype(np.float32);target=T@clean.T
     variants={'unmodified':bad,'contrast':bad+d,'wrong_direction':bad+wrong}
