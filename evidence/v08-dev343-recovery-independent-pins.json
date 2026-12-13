@@ -1,0 +1,31 @@
+{
+  "run": 49118146186,
+  "head": "c8de2f78fbb2a347233dae1f57da5455c5177c17",
+  "scope": "partial",
+  "arms": [
+    "b"
+  ],
+  "artifacts": [
+    {
+      "name": "original-canceled-partial",
+      "run": 49030866560,
+      "id": 16652921839,
+      "bytes": 5878554,
+      "sha256": "19a1f298a9e3b15d92a7ea38d3125abb0db75ae5381ebc31ec00ede6f6408290"
+    },
+    {
+      "name": "dev343-arm-pre-b",
+      "run": 49118146186,
+      "id": 16678271557,
+      "bytes": 11034560,
+      "sha256": "260aeb090c6e2d06b60aacb1aa3f0517407ee945d7cb0aa935bca9d54d9d73b4"
+    },
+    {
+      "name": "dev343-arm-b",
+      "run": 49118146186,
+      "id": 16678192341,
+      "bytes": 11037156,
+      "sha256": "6068f9b8a747cc88e2abd6f0f1d60a6914185c397480a3120ba30ffa45274159"
+    }
+  ]
+}
