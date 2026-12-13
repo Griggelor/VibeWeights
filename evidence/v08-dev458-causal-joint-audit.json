@@ -1,6 +1,6 @@
 {
   "contract": "dev458-independent-causal-joint-audit-v1",
-  "scope": "pre-cold",
+  "scope": "final",
   "source_blob": "a797be0fc50ce01154aa5184a7e1047174145278",
   "original": {
     "run": 49133968556,
@@ -43,6 +43,14 @@
         "name": "dev457-a-pre-cold",
         "sha256": "7dff16629c5fe4d2b2e3d490e8221627a1a84d2796efee2f2f7101572ebb1235",
         "bytes": 273653572
+      },
+      "final": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16697601618,
+        "name": "dev457-a-final",
+        "sha256": "3651b9fa1244d4e0f69b179b725e94f21d470a05dd936e4770a5e1a8d7b7a753",
+        "bytes": 273704564
       }
     },
     "b": {
@@ -53,6 +61,14 @@
         "name": "dev457-b-pre-cold",
         "sha256": "dc7eb1c02bbdafc0f5dae2ae3d8971606ace19945fe72fc7eb7fa8a435c5052d",
         "bytes": 273793435
+      },
+      "final": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16695549207,
+        "name": "dev457-b-final",
+        "sha256": "59c379069362de8cba40c578890774473d9b3563b074348e3d6048987863f663",
+        "bytes": 273845101
       }
     },
     "a-control": {
@@ -63,6 +79,14 @@
         "name": "dev457-a-control-pre-cold",
         "sha256": "5cff10e9e3d90d27e0fe13201dff01c7af297be0eacd223c484898c91c73b1f7",
         "bytes": 273512379
+      },
+      "final": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16695531652,
+        "name": "dev457-a-control-final",
+        "sha256": "d430b396aeaf4a8dae3ef0ea41cb518ee839ecf4e1f0ef82c5ca681c9e7288ea",
+        "bytes": 273564149
       }
     },
     "b-control": {
@@ -73,9 +97,24 @@
         "name": "dev457-b-control-pre-cold",
         "sha256": "9c99d21980491a0ef2655260ce4adb81e367093e22d3a1d62335eb559189e294",
         "bytes": 273656408
+      },
+      "final": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16695676165,
+        "name": "dev457-b-control-final",
+        "sha256": "4d1b449911e2daad30310f3b3311f963f95906f4e06c4a80426ae129006cc846",
+        "bytes": 273709076
       }
     }
   },
-  "aggregate": null,
+  "aggregate": {
+    "run": 49155077819,
+    "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+    "id": 16697498400,
+    "name": "phi-native-causal-joint-aggregate",
+    "sha256": "3568201fd32729065231e751a7d6f7bf907e19975699c4c38d11280c3e3d54cb",
+    "bytes": 3015
+  },
   "qualification_plan_sha256": "855dfa43f5347dba19f481f6494a18b9dcc8879ed54a439e1e39e24805fed61b"
 }
