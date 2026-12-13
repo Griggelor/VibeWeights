@@ -1,0 +1,61 @@
+{
+  "contract": "dev465-matched-causal-construction-v1",
+  "status": "prospective-fixture-only",
+  "native_execution_authorized": false,
+  "retained_training_authorized": false,
+  "admission": false,
+  "required": {
+    "dev457_final_audit": {
+      "run": 49168852380,
+      "head": "88d73eee66601b5721470d37bf6b8ac801355f58",
+      "artifact": 16699805079,
+      "zip_sha256": "82d13f6397eed6fb5ff976af1f55da89b977d376c1f41742f7cd52a5c7be4cb3",
+      "member_sha256": "fa54b7c48df3b1235ed89dbaf5ff83923c2fe75c9dd9844b7d7ba9e7ac1e58e6"
+    },
+    "dev463_final": null,
+    "dev464_final_audit": null
+  },
+  "cohort_sha256": "2f4f01e502b25fdc339e8fffffaf0360ad876b9e223fafb327741b4ecf52ed58",
+  "designs": {
+    "same-family": [
+      0,
+      1
+    ],
+    "mixed-family": [
+      0,
+      2
+    ]
+  },
+  "arms": [
+    "a",
+    "b",
+    "a-control",
+    "b-control"
+  ],
+  "construction_rows_per_candidate": 16,
+  "construction_fraction": 0.0625,
+  "physical_fraction": 0.125,
+  "ridge_relative": 0.001,
+  "calibration": {
+    "scope": "shared-practice-template-0-prompt-only",
+    "budget": "minimum of all eight unscaled realized surrogate norms",
+    "scalar_iterations": 32,
+    "relative_undershoot_max": 0.0001,
+    "native_confirmation_required": true
+  },
+  "readout": {
+    "rule_transfer_rows": 24,
+    "retention_rows": 4,
+    "all_candidates_frozen_before_readout": true,
+    "restricted_decoder": false,
+    "training_steps": 0
+  },
+  "diagnostic_criteria": {
+    "mixed_novel_paired_min": 6,
+    "mixed_novel_paired_gain_min": 2,
+    "mixed_novel_control_margin_min": 2,
+    "common_template_paired_no_degradation": true,
+    "retention_base_correct_all_retained": true,
+    "strict_cold": true
+  }
+}
