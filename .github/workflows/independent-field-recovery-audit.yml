@@ -1,0 +1,76 @@
+name: Independent dev340 recovery receipt audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_field_recovery.py'
+      - 'tests/test_audit_field_recovery.py'
+      - 'evidence/v08-dev340-recovery-independent-pins.json'
+      - '.github/workflows/independent-field-recovery-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m unittest discover -s tests -p test_audit_field_recovery.py -v
+      - name: Authenticate immutable source runs and completed jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          plan=evidence/v08-dev340-recovery-independent-pins.json
+          test "$(jq -er '.run' "$plan")" = 49115114548
+          test "$(jq -er '.head' "$plan")" = 43e4f5cf96ab061b65655907a9c220b9e89d277e
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49027194158" > canceled.json
+          jq -e '.head_sha == "58f7816eb687933cac4835861e66059905f2908c" and .status == "completed" and .conclusion == "cancelled"' canceled.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49115114548" > run.json
+          jq -e '.head_sha == "43e4f5cf96ab061b65655907a9c220b9e89d277e"' run.json
+          if [ "$(jq -er '.scope' "$plan")" = complete ]; then
+            jq -e '.status == "completed" and .conclusion == "success"' run.json
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49115114548/jobs?per_page=100" > jobs.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49115114548/artifacts?per_page=100" > artifacts.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49027194158/artifacts?per_page=100" > canceled-artifacts.json
+          mkdir originals audit-result
+          jq -r '.artifacts[] | [.name,.run,.id,.bytes,.sha256] | @tsv' "$plan" |
+            while IFS=$'\t' read -r name run id bytes digest; do
+              [[ "$id" =~ ^[0-9]+$ && "$bytes" =~ ^[0-9]+$ && "$digest" =~ ^[0-9a-f]{64}$ ]]
+              if [ "$name" = original-canceled-preheld ]; then
+                test "$run" = 49027194158
+                test "$id" = 16651541617
+                api_name=phi-field-binding-decomposition
+                index=canceled-artifacts.json
+              else
+                test "$run" = 49115114548
+                api_name="$name"
+                index=artifacts.json
+                case "$name" in
+                  dev340-original-preheld) job=preheld;;
+                  dev340-held-pre-*|dev340-held-final-*) job="held (${name##*-})";;
+                  dev340-held-recovery-aggregate) job=aggregate;;
+                  *) exit 1;;
+                esac
+                jq -e --arg job "$job" '[.jobs[] | select(.name == $job and .status == "completed" and .conclusion == "success")] | length == 1' jobs.json
+              fi
+              jq -e --arg name "$api_name" --argjson id "$id" --argjson bytes "$bytes" --arg digest "sha256:$digest" '[.artifacts[] | select(.id == $id and .name == $name and .size_in_bytes == $bytes and .digest == $digest and .expired == false)] | length == 1' "$index"
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+              echo "$digest  originals/github-actions-artifact-$id.zip" | sha256sum --check
+            done
+      - run: python scripts/audit_field_recovery.py --folder originals --plan evidence/v08-dev340-recovery-independent-pins.json --output audit-result/audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-field-recovery-audit
+          path: audit-result/
+          if-no-files-found: error
