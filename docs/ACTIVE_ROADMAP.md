@@ -1,5 +1,7 @@
 # Aktive Forschungs- und Entwicklungsroadmap — dev244, Dialogintegration / DL1 offen, 07.12.2026
 
+**Nutzerentscheidung 13.12.2026:** [Evolutionäres Lernen aus Sprache](EVOLUTIONARY_CONVERSATIONAL_LEARNING.md) hat nun Forschungspriorität. Freie Konversation, sprachliche Fakten, Korrektur und semantischer Transfer im gemeinsamen evolutionären Environment; isolierte Numerik nur technische Grundlage.
+
 **Priorisierung 13.12.2026:** [Populationszentriertes Gesamtkonzept und E0–E6](POPULATION_FIRST_LEARNING_ARCHITECTURE.md). Keine neue monolithische oder Agent-Skill-Architektur. Nach laufenden Komponentenmessungen gemeinsamer Runtime-Anschluss, vollständige unabhängige Nachkommen, gerichtete und blinde Mutation, echte konkurrierende Bewährung und weitere Generationen. Der LGM ist ein zusätzlicher Geburtspfad. Historische negative P0- und Phi-Ergebnisse erhalten.
 
 **Nutzerentscheidung 13.12.2026:** [LLM Generator Model (LGM0–5)](LLM_GENERATOR_MODEL.md) als verbindliches Teilziel. Self-Rewriting und Evolve to Learn als getrennte Forschungsmechanismen, Text-to-LoRA/SHINE als Hypernetwork-Referenzen. Keine Änderung bisheriger Gates; dev463–466 bleiben aktiv.

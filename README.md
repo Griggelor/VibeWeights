@@ -16,6 +16,8 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 [Architecture](#architecture) · [Memory](#memory-and-context) · [Expert Factory](#expert-factory-and-vibeweighting) · [Bootstrap and assimilation](#bootstrap-and-assimilation) · [Evolution](#continual-learning-and-evolution) · [Research](#research-foundations) · [Status](#current-research-status) · [Quick start](#quick-start) · [Roadmap](#roadmap)
 
+**Current research priority (13.12.2026):** [Evolutionary conversational learning](docs/EVOLUTIONARY_CONVERSATIONAL_LEARNING.md): genuine linguistic facts, open dialogue, durable knowledge and independent expert offspring; numerical tests only as enabling infrastructure.
+
 **Population-first architecture (13.12.2026):** [Integrated evolutionary learning architecture](docs/POPULATION_FIRST_LEARNING_ARCHITECTURE.md). Independent expert offspring, blind and directed mutation, recombination, consolidation, local learning, import and direct generation share one competitive lifecycle; no live parent rewrite or central cognitive router. Existing goals and admission gates remain unchanged.
 
 **Architecture objective (13.12.2026):** [LLM Generator Model](docs/LLM_GENERATOR_MODEL.md) — generate numerical expert candidates on demand from a competence specification or experience; ultimately direct generation without task-specific training. Research objective, not yet demonstrated; independent evaluation and additive integration remain mandatory.

@@ -1,6 +1,8 @@
 # VibeWeights — populationszentriertes Gesamtkonzept
 Nutzerpräzisierung 13.12.2026 · verbindliche Synthese und Priorisierung der Vision v0.5, Architektur v0.6, des evolutionären Populationsvertrags und des LLM Generator Model (LGM). Zielarchitektur, keine Behauptung einer bereits abgeschlossenen Implementierung.
 
+**Nutzerentscheidung 13.12.2026:** [Evolutionäres Lernen aus Sprache](EVOLUTIONARY_CONVERSATIONAL_LEARNING.md) hat nun Forschungspriorität. Freie Konversation, sprachliche Fakten, Korrektur und semantischer Transfer im gemeinsamen evolutionären Environment; isolierte Numerik nur technische Grundlage.
+
 ## 1. Invariante: Die Population ist das lernende System
 VibeWeights ist kein monolithisches LLM, das seine aktiven Gewichte durch Agenten-Skills überschreibt. Es ist ein dezentrales neuronales Ökosystem aus eigenständigen, heterogenen Experten, das durch Kooperation, Erfahrung, additive Variation, Reproduktion und konkurrierende Selektion wächst. Die fünf ursprünglichen Ziele bleiben erhalten: Environment, Basisintelligenz, Assimilation, Recherche, Neugier/Exploration. Das LGM ist ein Teilziel innerhalb dieser Ziele, keine neue zentrale Instanz.
 
