@@ -1,0 +1,86 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-13",
+  "target": "a619aaf682c20a61d81008608910b1ea2c20cd60",
+  "draft": true,
+  "scope": "Exact dev450 exploratory geometry and dev338 five-shard independent audit plus held5/7 pre/final. Partial recovery; no native geometry inference or scientific promotion.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev450-dev338-later",
+      "artifacts": [
+        {
+          "dev": 450,
+          "run": 49122618741,
+          "id": 16679133436,
+          "bytes": 13558,
+          "sha256": "27fcf35d5725d7430f1e0d2943e7bb9c4277e7c71fea5f71cb900c9e2a21de5a",
+          "name": "dev450-artifact-16679133436.zip",
+          "member_sha256": {
+            "report.json": "6afbee17e8bf0eb109351a4b7ef4668c94505b619ffdade17876c842d6868bf9"
+          }
+        },
+        {
+          "dev": 338,
+          "run": 49122672034,
+          "id": 16679243098,
+          "bytes": 2233,
+          "sha256": "d91092736ac37f834b07e8cc9b9ac03e6bb04374f86e9905339eaa7265ba8a44",
+          "name": "dev338-artifact-16679243098.zip",
+          "member_sha256": {
+            "audit.json": "95324a0c7bf210bc13b13e8d9fbf925a02d7cfbdb733f3c338b482726a669840"
+          }
+        },
+        {
+          "dev": 338,
+          "run": 49095347838,
+          "id": 16678274626,
+          "bytes": 12942,
+          "sha256": "e1be3f4813bd26c2a7c3ce99b24a208c455c9c3030d7d8b509c3371a39b7cb87",
+          "name": "dev338-artifact-16678274626.zip",
+          "member_sha256": {
+            "attempt.json": "d712c7b8adb3d9bd52d348b7696e319cbf9d71ab88cd80df5cf7282f1bfbbd8e",
+            "report.json": "35494428f103f54c564d1053fe7908a0cd74bd7f3b4a2dead79c7a8fd0a76851"
+          }
+        },
+        {
+          "dev": 338,
+          "run": 49095347838,
+          "id": 16679721115,
+          "bytes": 24476,
+          "sha256": "5e924f801a9121e164495ed6da34b16d67cca1c9d063085f9d453fa712fa21a9",
+          "name": "dev338-artifact-16679721115.zip",
+          "member_sha256": {
+            "cold.json": "c8ce1b9a277b38e528722b9ad4b2573746c7b36392d52301914690cabc168eee",
+            "report.json": "35494428f103f54c564d1053fe7908a0cd74bd7f3b4a2dead79c7a8fd0a76851",
+            "attempt.json": "d712c7b8adb3d9bd52d348b7696e319cbf9d71ab88cd80df5cf7282f1bfbbd8e"
+          }
+        },
+        {
+          "dev": 338,
+          "run": 49095347838,
+          "id": 16679692141,
+          "bytes": 4490,
+          "sha256": "12cc31472e7b6ee63346d1611094f7b8978db29a371c51a9dd1fd36f8b31c547",
+          "name": "dev338-artifact-16679692141.zip",
+          "member_sha256": {
+            "attempt.json": "a534705d0dc67ee4c9a903c715dfcfc2aa01440f5660a6abe37d69312053a1d9",
+            "report.json": "77444a6c6bb948dc86f4d0ba68af050c8315c0ed0a8dd840a83e2fa791bec62c"
+          }
+        },
+        {
+          "dev": 338,
+          "run": 49095347838,
+          "id": 16680086009,
+          "bytes": 7552,
+          "sha256": "f27a48368fa6afde27cf6834c20b7b3ca295c90fcfeffd7429b63c37b9b485aa",
+          "name": "dev338-artifact-16680086009.zip",
+          "member_sha256": {
+            "attempt.json": "a534705d0dc67ee4c9a903c715dfcfc2aa01440f5660a6abe37d69312053a1d9",
+            "cold.json": "c20ae41f09ae63bcba4f1173f96594caa049e234c571b76853ef7eea31a609dd",
+            "report.json": "77444a6c6bb948dc86f4d0ba68af050c8315c0ed0a8dd840a83e2fa791bec62c"
+          }
+        }
+      ]
+    }
+  }
+}
