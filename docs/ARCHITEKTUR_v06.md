@@ -1,5 +1,7 @@
 # Ergänzende Architekturentscheidungen v0.6
 
+**Verbindliche Nutzerpräzisierung 13.12.2026:** [Populationszentriertes Gesamtkonzept](POPULATION_FIRST_LEARNING_ARCHITECTURE.md) — additive vollständige Expertennachkommen, mehrere Variationsoperatoren, gemeinsamer Lebenszyklus und konkurrierende unabhängige Selektion. Neue Methoden ergänzen die bestehende Architektur; kein aktives Self-Rewriting des Elternmoduls.
+
 26.11.2026 – ergänzt die Vision v0.5 und den Review; bei Widersprüchen gelten diese neueren Zielentscheidungen. Die fünf Ziele bleiben unverändert: Environment, Basisintelligenz, Assimilation, Recherche, Neugier/Exploration. Ziel 1 ist noch nicht abgenommen.
 
 ## Heterogene Bootstrap-Population
