@@ -1,0 +1,60 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-13",
+  "target": "c6f805400b5b61389e3ed4cc25ac7178f2a8fd77",
+  "draft": true,
+  "scope": "Exact dev340 scoped qualification, dev453 pre-cold, dev455/456 exploratory geometry and hypothetical raw arrays. No final cold or scientific admission.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev453-pre-causal-geometry",
+      "artifacts": [
+        {
+          "dev": 340,
+          "run": 49150871073,
+          "id": 16691496890,
+          "bytes": 865,
+          "sha256": "ac8fc68eda09fbebe8c297bf8675bb01b0a649e0e6ac03a2b84307c539133080",
+          "name": "dev340-artifact-16691496890.zip",
+          "member_sha256": {
+            "qualification.json": "9b3530769f74cc623bc76cc52cd941e2671c08724918e084831b58eb691173b7"
+          }
+        },
+        {
+          "dev": 453,
+          "run": 49148680564,
+          "id": 16691429951,
+          "bytes": 426004253,
+          "sha256": "6672cbc3f35833d0f74f3e03f6e0d5a48c6614224d0db0e53d45886b5e29c87c",
+          "name": "dev453-artifact-16691429951.zip",
+          "member_sha256": {
+            "report.json": "6cd091722ad8fa3ec782ec73491da6828ba301c75d4babd532d98c8d7cc5577b",
+            "raw.safetensors": "20309acd13325dc1ba4abe639d9931396bf140b12f2bc5299e65c81769051c4c"
+          }
+        },
+        {
+          "dev": 455,
+          "run": 49151353587,
+          "id": 16691982084,
+          "bytes": 1277,
+          "sha256": "f8999595e913968d0a210ab58ed017607d9d1496e634d0d3f543af5f49169b35",
+          "name": "dev455-artifact-16691982084.zip",
+          "member_sha256": {
+            "report.json": "0a48e008f9f21ced2cb11dd09f78fb94f3c452d0badcd99d000a5becccdf3267"
+          }
+        },
+        {
+          "dev": 456,
+          "run": 49151739905,
+          "id": 16691094324,
+          "bytes": 39684402,
+          "sha256": "dbfc9f77f1ccb5c9f8d7c4d9a795a1b4096eb308e917a401324515a32f5d5421",
+          "name": "dev456-artifact-16691094324.zip",
+          "member_sha256": {
+            "report.json": "03031964a36ccade2cc93d04c4457db124e3f0b397aa3aeda46820a7835f710d",
+            "raw.safetensors": "1b4896428cc353914be28f1ce45284b3e5dd20712c8ca93084740fe32a5b99c0"
+          }
+        }
+      ]
+    }
+  }
+}
