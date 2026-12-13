@@ -1,0 +1,347 @@
+name: ABA dev343 staged fresh rule recovery
+on:
+  pull_request:
+    paths:
+      - 'scripts/recover_phi_rule_acquisition.py'
+      - 'tests/test_recover_phi_rule_acquisition.py'
+      - '.github/workflows/phi-rule-staged-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/recover_phi_rule_acquisition.py --phase check
+      - run: python -m unittest discover -s tests -p test_recover_phi_rule_acquisition.py -v
+  train:
+    needs: fixture
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        arm: [a,b,a-control,b-control]
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-field-metric
+          path: prior
+          run-id: 48494084381
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - name: Fresh local prequalification and fixed original arm
+        timeout-minutes: 240
+        run: python scripts/recover_phi_rule_acquisition.py --phase train --arm ${{ matrix.arm }} --prior prior --transport transport --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev343-arm-pre-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
+      - name: Strict offline baseline and checkpoint readback
+        timeout-minutes: 95
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/recover_phi_rule_acquisition.py --phase cold-train --arm ${{ matrix.arm }} --prior prior --transport transport --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev343-arm-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
+  manifest:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-field-metric
+          path: prior
+          run-id: 48494084381
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev343-arm-[ab]*
+          path: material
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev343-arm-pre-*
+          path: pre-material
+      - run: python scripts/recover_phi_rule_acquisition.py --phase manifest --prior prior --transport transport --material material --pre-input pre-material --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev343-material-manifest
+          path: result/
+          if-no-files-found: error
+  validation:
+    needs: manifest
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-field-metric
+          path: prior
+          run-id: 48494084381
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev343-arm-[ab]*
+          path: material
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev343-material-manifest
+          path: manifest
+      - name: Fixed original validation rows
+        timeout-minutes: 145
+        run: python scripts/recover_phi_rule_acquisition.py --phase run --split validation --shard ${{ matrix.shard }} --prior prior --transport transport --material material --manifest manifest/manifest.json --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev343-validation-pre-${{ matrix.shard }}
+          path: result/
+          if-no-files-found: warn
+      - name: Strict same-host cold
+        timeout-minutes: 145
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/recover_phi_rule_acquisition.py --phase cold --split validation --shard ${{ matrix.shard }} --prior prior --transport transport --material material --manifest manifest/manifest.json --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev343-validation-final-${{ matrix.shard }}
+          path: result/
+          if-no-files-found: warn
+  preheld:
+    needs: validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-field-metric
+          path: prior
+          run-id: 48494084381
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev343-arm-[ab]*
+          path: material
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev343-material-manifest
+          path: manifest
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev343-validation-final-*
+          path: shards
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev343-validation-pre-*
+          path: shards-pre
+      - run: python scripts/recover_phi_rule_acquisition.py --phase aggregate --split validation --prior prior --transport transport --material material --manifest manifest/manifest.json --input shards --pre-input shards-pre --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev343-preheld
+          path: result/
+          if-no-files-found: error
+  held:
+    needs: preheld
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-field-metric
+          path: prior
+          run-id: 48494084381
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev343-arm-[ab]*
+          path: material
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev343-material-manifest
+          path: manifest
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev343-preheld
+          path: preheld
+      - name: Fixed original held rows
+        timeout-minutes: 145
+        run: python scripts/recover_phi_rule_acquisition.py --phase run --split held --shard ${{ matrix.shard }} --prior prior --transport transport --material material --manifest manifest/manifest.json --preheld preheld/preheld.json --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev343-held-pre-${{ matrix.shard }}
+          path: result/
+          if-no-files-found: warn
+      - name: Strict same-host cold
+        timeout-minutes: 145
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/recover_phi_rule_acquisition.py --phase cold --split held --shard ${{ matrix.shard }} --prior prior --transport transport --material material --manifest manifest/manifest.json --preheld preheld/preheld.json --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev343-held-final-${{ matrix.shard }}
+          path: result/
+          if-no-files-found: warn
+  aggregate:
+    needs: held
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-local-field-metric
+          path: prior
+          run-id: 48494084381
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: phi-full-prefix-transport
+          path: transport
+          run-id: 48352995638
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments]" safetensors==0.7.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev343-arm-[ab]*
+          path: material
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev343-material-manifest
+          path: manifest
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev343-preheld
+          path: preheld
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev343-held-final-*
+          path: shards
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dev343-held-pre-*
+          path: shards-pre
+      - run: python scripts/recover_phi_rule_acquisition.py --phase aggregate --split held --prior prior --transport transport --material material --manifest manifest/manifest.json --preheld preheld/preheld.json --input shards --pre-input shards-pre --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev343-staged-recovery-aggregate
+          path: result/
+          if-no-files-found: error
