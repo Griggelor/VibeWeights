@@ -5,8 +5,9 @@ import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import probe_qualified_ledger_native_offspring as m
 def test_disabled_and_false_authorization(tmp_path):
-    p=m.plan()
-    assert p['enabled'] is False
+    # Exercise the disabled contract even after a later evidence-backed activation.
+    m.plan()
+    p={'contract':m.CONTRACT,'enabled':False,'model':'phi','preflight':None,'qualification':None}
     with pytest.raises(RuntimeError,match='disabled'):m.verified_inputs(tmp_path,p)
     q=tmp_path/'plan.json'
     q.write_text(json.dumps({**p,'enabled':True}))
