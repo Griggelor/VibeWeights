@@ -136,6 +136,12 @@ class Application:
         if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
         return self.dialogue_mode.run(text,**kwargs)
 
+    def world_belief(self,text,**kwargs):
+        """Explicit host world-model bookkeeping, not empirical verification."""
+        if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
+        from .world_belief import run_world
+        return run_world(self.dialogue_mode,text,**kwargs)
+
     def semantic_fact(self,text,**kwargs):
         """Trusted host linguistic dialogue action; no automatic truth promotion."""
         if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
