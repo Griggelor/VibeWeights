@@ -1,6 +1,8 @@
 # Evolutionäres Lernen aus Sprache — verbindliche Priorität
 13.12.2026 · Nutzerentscheidung: raus aus isolierter Numerik, rein in sprachliches, semantisches Lernen aus Konversation. Ergänzt POPULATION_FIRST_LEARNING_ARCHITECTURE.md, DIALOGIC_LEARNING.md und KNOWLEDGE_RELIABILITY_AND_LANGUAGE.md; kein Ersatz für die fünf Ziele oder bestehende Gates.
 
+**Aktuelle Messbefunde (dev476):** [Zielbild und Assimilationsstand](ASSIMILATION_TARGET_AND_STATUS.md). dev473 und dev475 tatsächlich abgeschlossen, beide wissenschaftlichen Gates negativ; technische Erfolge und konkrete Fehler erhalten. Vor weiterer Gewichtslernserie erst stabile native sprachliche Kontextkontrolle, Identität/Revision und Nichtwissen prüfen.
+
 ## Lerngegenstand
 Freie, mehrturnige Konversationen mit neuem Wissen, Korrekturen, Beziehungen, Zusammenhängen und abstrahierbaren Regeln. Keine Umdeutung von Farb-/Tokenklassifikation oder mathematischen Ersatzaufgaben als freie Sprachkompetenz. Numerische Tensoren bleiben natürlich internes Medium. Das System soll auf anders formulierte Fragen antworten, Schlussfolgerungen auf neue Situationen übertragen, zwischen Wissen und Annahmen unterscheiden und korrigierbar bleiben. Sprachliche Fakten können vollständig neu und arbiträr (fiktiver Testweltvertrag) oder real und unabhängig belegbar sein; beides getrennt bewerten.
 
