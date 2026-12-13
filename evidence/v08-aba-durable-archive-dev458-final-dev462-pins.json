@@ -1,0 +1,36 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-13",
+  "target": "4f5a41301e4b1e8974f27e379337ed5c64a3024d",
+  "draft": true,
+  "scope": "Original final independent dev458 audit and dev462 post-hoc pre-cold diagnostic; no promotion of original results.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev458-final-dev462",
+      "artifacts": [
+        {
+          "dev": 458,
+          "run": 49168852380,
+          "id": 16699805079,
+          "bytes": 1902,
+          "sha256": "82d13f6397eed6fb5ff976af1f55da89b977d376c1f41742f7cd52a5c7be4cb3",
+          "name": "dev458-artifact-16699805079.zip",
+          "member_sha256": {
+            "audit.json": "fa54b7c48df3b1235ed89dbaf5ff83923c2fe75c9dd9844b7d7ba9e7ac1e58e6"
+          }
+        },
+        {
+          "dev": 462,
+          "run": 49162869250,
+          "id": 16696791504,
+          "bytes": 7954,
+          "sha256": "a6bf9eaf721711d7b02a4a66adf0e069fabf56153105b7da996d2bf1b88ad7a7",
+          "name": "dev462-artifact-16696791504.zip",
+          "member_sha256": {
+            "report.json": "de1efa8f6caa7ddbea7ff16c204540a9e9c3e748cff4a38a9a0ffcd5443b6f60"
+          }
+        }
+      ]
+    }
+  }
+}
