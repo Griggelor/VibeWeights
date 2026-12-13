@@ -1,0 +1,38 @@
+name: LGM dev469 compositional expert generation
+on:
+  pull_request:
+    paths:
+      - 'scripts/compositional_expert_generator.py'
+      - 'scripts/probe_compositional_expert_generator.py'
+      - 'tests/test_compositional_expert_generator.py'
+      - '.github/workflows/compositional-expert-generator.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install numpy==2.3.5 safetensors==0.7.0
+          python -m unittest discover -s tests -p test_compositional_expert_generator.py -v
+          python scripts/probe_compositional_expert_generator.py --output result
+          python scripts/probe_compositional_expert_generator.py --output repeat
+          cmp result/report.json repeat/report.json
+          cmp result/raw.safetensors repeat/raw.safetensors
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lgm-compositional-expert-reference
+          path: result/
+          if-no-files-found: warn
