@@ -1,0 +1,44 @@
+name: ABA dev452 saved BF16 cap repair
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_phi_bf16_cap_repair.py'
+      - 'tests/test_audit_phi_bf16_cap_repair.py'
+      - '.github/workflows/phi-saved-bf16-cap-repair.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install numpy==2.3.5
+          python -m unittest discover -s tests -p test_audit_phi_bf16_cap_repair.py -v
+      - name: Authenticate immutable pre-cold original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir originals audit-result
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49133968556" | jq -e '.head_sha=="e806376cc95fc0fc0f37a27e7f7794d2a33b70f8"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49133968556/artifacts?per_page=100" | jq -e '[.artifacts[]|select(.id==16686209279 and .name=="phi-joint-multiprompt-fit-pre-cold" and .size_in_bytes==218779495 and .digest=="sha256:4e4922af53dc2ae74cb63f52db6ea05beb511c19a60044a854ca3332cd371a2e" and .expired==false)]|length==1'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16686209279/zip" > originals/github-actions-artifact-16686209279.zip
+          echo "4e4922af53dc2ae74cb63f52db6ea05beb511c19a60044a854ca3332cd371a2e  originals/github-actions-artifact-16686209279.zip" | sha256sum --check
+      - run: python scripts/audit_phi_bf16_cap_repair.py --folder originals --output audit-result/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-saved-bf16-cap-repair
+          path: audit-result/
+          if-no-files-found: error
