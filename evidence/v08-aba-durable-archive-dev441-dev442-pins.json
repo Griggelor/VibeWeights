@@ -1,0 +1,64 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-13",
+  "target": "cfecd04139708e40e8ca539e1043f5b6049493fb",
+  "draft": true,
+  "scope": "Exact original dev441/dev442 final and pre-cold ZIPs. Both technical workflows passed, dev441 second case greedy blocked, dev442 one successful fixed practice arm; no scientific promotion.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev441-dev442",
+      "artifacts": [
+        {
+          "dev": 441,
+          "run": 49095028378,
+          "id": 16672077962,
+          "bytes": 89730779,
+          "sha256": "a5d7c50785533c0649ec12bc3d2b20e3f95029141e3cfd7be3ada88468a1964f",
+          "name": "dev441-artifact-16672077962.zip",
+          "member_sha256": {
+            "report.json": "e7f20732062094bc4cdacb8598f4da6c4dff474b43d764ff7e498a0a3003a92b",
+            "raw.safetensors": "27c3b2c354666085f0e1688e3ec88ef73cbf72a074e25eb2947be4ca50a2d50e",
+            "cold.json": "e1227f5d7ca9c60b13a92b29c1b19c449f7d09431838d4e92c08ca2f37de06a5"
+          }
+        },
+        {
+          "dev": 441,
+          "run": 49095028378,
+          "id": 16669873976,
+          "bytes": 89705517,
+          "sha256": "eb920ad80eabf036b5bbcdb140879b0337cfd9517b31cfa6b1f88b39ca36d0a6",
+          "name": "dev441-artifact-16669873976.zip",
+          "member_sha256": {
+            "report.json": "e7f20732062094bc4cdacb8598f4da6c4dff474b43d764ff7e498a0a3003a92b",
+            "raw.safetensors": "27c3b2c354666085f0e1688e3ec88ef73cbf72a074e25eb2947be4ca50a2d50e"
+          }
+        },
+        {
+          "dev": 442,
+          "run": 49095241334,
+          "id": 16669376351,
+          "bytes": 127080585,
+          "sha256": "00eea187dd9fc09576ad91f23b6f16b7d95b63ce39000bbcb0b48a8fe6865151",
+          "name": "dev442-artifact-16669376351.zip",
+          "member_sha256": {
+            "report.json": "46ccfff7b6acede73e6c983b426426e31ddc46087befc5d05d956a93041c4bff",
+            "raw.safetensors": "b042ae6650b1cf273061d4904a120537f8b70f0d10059fdb2fadc6e73d0358bf",
+            "cold.json": "1fa47c4dbb34fc99ea9a24654d8c935cd6efa6b7eb4fd1ea34852e4ad45fb20b"
+          }
+        },
+        {
+          "dev": 442,
+          "run": 49095241334,
+          "id": 16667998790,
+          "bytes": 127052468,
+          "sha256": "1611f37977978e9f3dd5caa269ff968654bb37417d4ec4975de9e1684abe164d",
+          "name": "dev442-artifact-16667998790.zip",
+          "member_sha256": {
+            "report.json": "46ccfff7b6acede73e6c983b426426e31ddc46087befc5d05d956a93041c4bff",
+            "raw.safetensors": "b042ae6650b1cf273061d4904a120537f8b70f0d10059fdb2fadc6e73d0358bf"
+          }
+        }
+      ]
+    }
+  }
+}

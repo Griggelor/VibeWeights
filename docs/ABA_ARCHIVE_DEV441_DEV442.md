@@ -1,0 +1,3 @@
+# Exact dev441/dev442 original evidence — 13.12.2026
+
+Four original ZIPs (433569349 bytes), exact outer live API SHA256 and every member verified locally. Pre/final raw and report bytes identical within each experiment; cold receipts present. No changes to prior evidence. dev441 6/54 exact greedy (27 blocked), dev442 1/36 exact greedy; fixed practice diagnostics only, no retained learning. Independent local saved-array audit 94 exact CE receipts, 90 grid/greedy receipts, 180 .125 upper-cap checks. Archive workflow read-only on PR; immutable unpublished draft transfer only after sequential main integration. No publication or admission.
