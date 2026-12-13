@@ -128,6 +128,48 @@ class NativeLocalTrainingBoundary:
         finally:
             for handle in handles:handle.remove()
 
+    @staticmethod
+    def _gradients(loss,params):
+        gradients=torch.autograd.grad(loss,params,allow_unused=False)
+        if any(g.dtype!=torch.float32 or not torch.isfinite(g).all() for g in gradients):
+            raise ContractError('local training nonfinite gradient or precision')
+        norm=math.sqrt(sum(float(g.detach().double().square().sum()) for g in gradients))
+        if not math.isfinite(norm) or norm<=0:
+            raise ContractError('local training missing gradient')
+        return gradients,norm
+
+    def inspect_gradient(self,prompt,target):
+        """Read-only native suffix differentiation; no optimizer or update.
+
+        Technical diagnostic, not a successful training step. Shares the
+        exact native lease, loss path and local gradient contract with step.
+        """
+        if torch.is_inference_mode_enabled():
+            raise ContractError('local gradient inference mode')
+        x,y=self._sequence(prompt,target)
+        if not self._lock.acquire(blocking=False):
+            raise ContractError('native model busy')
+        try:
+            params=self._binding()
+            named=tuple(self._adapter.named_parameters())
+            if tuple(id(p) for _,p in named)!=tuple(id(p) for p in params):
+                raise ContractError('local gradient parameter identity')
+            versions=tuple(p._version for p in params)
+            snapshots=tuple(p.detach().clone() for p in params)
+            loss,residual=self._loss(x,y,len(prompt),gradient=True)
+            gradients,norm=self._gradients(loss,params)
+            after=self._binding()
+            if (tuple(map(id,after))!=tuple(map(id,params))
+                    or tuple(p._version for p in params)!=versions
+                    or any(not torch.equal(p,v) for p,v in zip(params,snapshots))):
+                raise ContractError('read-only gradient material changed')
+            return dict(loss=float(loss.detach()),residual=residual,gradient_norm=norm,
+                parameter_gradient_norms={name:float(g.detach().double().norm())
+                    for (name,_),g in zip(named,gradients)},target_tokens=y.numel(),
+                steps=0,local_parameters_updated=0,source_parameters_updated=0)
+        finally:
+            self._lock.release()
+
     def step(self,prompt,target,*,learning_rate=.01,max_grad_norm=1.):
         """Return before/after measured loss, gradient and realized residual.
 
@@ -149,12 +191,7 @@ class NativeLocalTrainingBoundary:
             params=self._binding()
             saved=tuple(p.detach().clone() for p in params)
             before,residual_before=self._loss(x,y,len(prompt),gradient=True)
-            gradients=torch.autograd.grad(before,params,allow_unused=False)
-            if any(not torch.isfinite(g).all() for g in gradients):
-                raise ContractError('local training nonfinite gradient')
-            norm=math.sqrt(sum(float(g.detach().double().square().sum()) for g in gradients))
-            if not math.isfinite(norm) or norm<=0:
-                raise ContractError('local training missing gradient')
+            gradients,norm=self._gradients(before,params)
             scale=min(1.,max_grad_norm/norm)
             self._binding()
             with torch.no_grad():
