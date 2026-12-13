@@ -1,0 +1,46 @@
+name: dev340 scoped diagnostic integration qualification
+on:
+  pull_request:
+    paths:
+      - 'scripts/qualify_dev340_diagnostic_integration.py'
+      - '.github/workflows/qualify-dev340-diagnostic-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate immutable run and artifact identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir originals result
+          for spec in '48399208589 8893326d99dbdf1762fbdaf0ae55c49d23e2b568 success' '49027194158 58f7816eb687933cac4835861e66059905f2908c cancelled' '49115114548 43e4f5cf96ab061b65655907a9c220b9e89d277e success' '49133762955 68a9cbbff931537d631b5fa89ec5baaef53e7828 success' '49027195212 58f7816eb687933cac4835861e66059905f2908c success'; do
+            read -r run head conclusion <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" --arg c "$conclusion" '.head_sha==$head and .status=="completed" and .conclusion==$c'
+          done
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49027195212/jobs?per_page=100" | jq -e '.jobs|length==4 and all(.[];.conclusion=="success")'
+          for spec in '48399208589 16341837544 phi-field-binding-decomposition-pre-cold f0bed6f5ad07219a8a0f5fbfa666e853ece3454e90e89549e2b9a26ac03d69ce' '48399208589 16349205928 phi-field-binding-decomposition affea9a09d34195aac24614b61e79cfe36bea32233445af8db4f73bc62e096d3' '49027194158 16651541617 phi-field-binding-decomposition 94818d2953ce7769a9fa681037f591ebeba00bae9e3bb26dc85f4be1d42201df' '49115114548 16683051991 dev340-held-recovery-aggregate 88b156692c566ae4d304783971a53e203cb458c3a1c68a12f9d5e50d8a07a564' '49133762955 16684467097 independent-field-recovery-audit 8e3ee90b7d2b4ba82a2e3bf3d25e23baef8468c9e6a900c2617b02217e450344'; do
+            read -r run id name digest <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" | jq -e --arg name "$name" --argjson id "$id" --arg digest "sha256:$digest" '[.artifacts[]|select(.id==$id and .name==$name and .digest==$digest and .expired==false)]|length==1'
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/$id.zip"
+            echo "$digest  originals/$id.zip" | sha256sum --check
+          done
+      - run: python scripts/qualify_dev340_diagnostic_integration.py --folder originals --output result/qualification.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev340-diagnostic-integration-qualification
+          path: result/
+          if-no-files-found: error

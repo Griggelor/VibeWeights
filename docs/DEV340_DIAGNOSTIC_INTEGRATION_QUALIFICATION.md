@@ -1,0 +1,3 @@
+# dev340 scoped diagnostic integration qualification
+
+Same narrow technical integration criterion as dev338, exact original four blobs and modes and predecessor tree. Historical48399208589 completed strict cold, all six scientific gates false. Reconciled49027194158 canceled; preserve original partial validation bytes exactly. Separate complete fixed-held recovery49115114548 and independent49133762955 audited455 generation/1400 scores, all15 held strict same-host cold, all six original gates false. No whole-study same-host equivalence or scientific qualification. Read-only qualification for immutable diagnostic code, no automatic merge. Requires successful current main CPU before sequential integration. No admission, training or dev337 waiver.
