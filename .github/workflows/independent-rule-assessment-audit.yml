@@ -1,0 +1,96 @@
+name: Independent dev343 staged assessment audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_rule_recovery_assessment.py'
+      - 'tests/test_audit_rule_recovery_assessment.py'
+      - 'evidence/v08-dev343-assessment-independent-pins.json'
+      - '.github/workflows/independent-rule-assessment-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      qualified: ${{ steps.gate.outputs.qualified }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install numpy==2.3.5
+          python -m unittest discover -s tests -p test_audit_rule_recovery_assessment.py -v
+      - id: gate
+        run: python scripts/audit_rule_recovery_assessment.py --phase check >> "$GITHUB_OUTPUT"
+  audit:
+    needs: fixture
+    if: needs.fixture.outputs.qualified == 'true' && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Authenticate immutable original runs and completed jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          plan=evidence/v08-dev343-assessment-independent-pins.json
+          python scripts/audit_rule_recovery_assessment.py --phase check | grep -Fx 'qualified=true'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49030866560" > canceled.json
+          jq -e '.head_sha == "487a7d36ef477b8d6afe921cbcad52f92c9cc814" and .status == "completed" and .conclusion == "cancelled"' canceled.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49118146186" > run.json
+          jq -e '.head_sha == "c8de2f78fbb2a347233dae1f57da5455c5177c17"' run.json
+          if [ "$(jq -er '.scope' "$plan")" = final ]; then
+            jq -e '.status == "completed" and .conclusion == "success"' run.json
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49118146186/jobs?per_page=100" > jobs.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49118146186/artifacts?per_page=100" > artifacts.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49030866560/artifacts?per_page=100" > canceled-artifacts.json
+          mkdir originals audit-result
+          jq -r '.artifacts[] | [.name,.run,.id,.bytes,.sha256] | @tsv' "$plan" |
+            while IFS=$'\t' read -r name run id bytes digest; do
+              [[ "$id" =~ ^[0-9]+$ && "$bytes" =~ ^[0-9]+$ && "$digest" =~ ^[0-9a-f]{64}$ ]]
+              if [ "$name" = original-canceled-partial ]; then
+                test "$run" = 49030866560
+                test "$id" = 16652921839
+                api_name=phi-local-rule-acquisition
+                index=canceled-artifacts.json
+              else
+                test "$run" = 49118146186
+                api_name="$name"
+                index=artifacts.json
+                case "$name" in
+                  dev343-arm-*) arm="${name#dev343-arm-}"; arm="${arm#pre-}"; job="train ($arm)";;
+                  dev343-material-manifest) job=manifest;;
+                  dev343-validation-pre-*|dev343-validation-final-*) job="validation (${name##*-})";;
+                  dev343-preheld) job=preheld;;
+                  dev343-held-pre-*|dev343-held-final-*) job="held (${name##*-})";;
+                  dev343-staged-recovery-aggregate) job=aggregate;;
+                  *) exit 1;;
+                esac
+                jq -e --arg job "$job" '[.jobs[] | select(.name == $job and .status == "completed" and .conclusion == "success")] | length == 1' jobs.json
+              fi
+              jq -e --arg name "$api_name" --argjson id "$id" --argjson bytes "$bytes" --arg digest "sha256:$digest" '[.artifacts[] | select(.id == $id and .name == $name and .size_in_bytes == $bytes and .digest == $digest and .expired == false)] | length == 1' "$index"
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+              echo "$digest  originals/github-actions-artifact-$id.zip" | sha256sum --check
+            done
+      - run: python scripts/audit_rule_recovery_assessment.py --phase audit --folder originals --output audit-result/audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-rule-assessment-audit
+          path: audit-result/
+          if-no-files-found: error
