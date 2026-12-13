@@ -1,0 +1,51 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-13",
+  "target": "6cd3bcecd9d5fd76d4194265889dd90330936187",
+  "draft": true,
+  "scope": "Exact original dev457 A and B finals and aggregate; complement previous pre-controls archive. No independent final qualification or scientific promotion.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev457-final-remaining",
+      "artifacts": [
+        {
+          "dev": 457,
+          "run": 49155077819,
+          "id": 16697601618,
+          "bytes": 273704564,
+          "sha256": "3651b9fa1244d4e0f69b179b725e94f21d470a05dd936e4770a5e1a8d7b7a753",
+          "name": "dev457-artifact-16697601618.zip",
+          "member_sha256": {
+            "raw.safetensors": "12f3cb8cf556058aaccd9fa41c6cc08a5378b643dcde26a7f091d28d2de4a09b",
+            "report.json": "40ee6986ed50517175d9ec1f5ade5e8e06de7eaeabec294d65bda1f8036b66ef",
+            "cold.json": "1fb4b902322c441d37b9acdc51bca68ea78e16c841a2a93e88108379c5870306"
+          }
+        },
+        {
+          "dev": 457,
+          "run": 49155077819,
+          "id": 16695549207,
+          "bytes": 273845101,
+          "sha256": "59c379069362de8cba40c578890774473d9b3563b074348e3d6048987863f663",
+          "name": "dev457-artifact-16695549207.zip",
+          "member_sha256": {
+            "raw.safetensors": "176064a18b017635867efe7a2374e583da00f49dcef20e10ff31c0cc142b1818",
+            "report.json": "86794de752351ffdd5f47bf13f0dccfb094a63e7bfe6a96f4b4829f00fba6a17",
+            "cold.json": "14bd211ec498922399ad0e1f8bb834612fa2be3694d161ee349808fe69350690"
+          }
+        },
+        {
+          "dev": 457,
+          "run": 49155077819,
+          "id": 16697498400,
+          "bytes": 3015,
+          "sha256": "3568201fd32729065231e751a7d6f7bf907e19975699c4c38d11280c3e3d54cb",
+          "name": "dev457-artifact-16697498400.zip",
+          "member_sha256": {
+            "report.json": "673fa7a167f59d236d940fe7b10f2351abba1990010c0e06c7b3d96e848ec94b"
+          }
+        }
+      ]
+    }
+  }
+}
