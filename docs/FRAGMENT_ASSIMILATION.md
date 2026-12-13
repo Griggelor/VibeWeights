@@ -4,6 +4,8 @@ Status: verbindlich aufgenommenes **Forschungsvorhaben**, keine Implementierung 
 
 ![Multi-Scale-Schnitte und überlappende Gruppen](assets/fragment_assimilation.svg)
 
+**Statusergänzung 13.12.2026:** [Zielbild und Assimilationsstand](ASSIMILATION_TARGET_AND_STATUS.md) trennt den nachgewiesenen strukturellen Import, begrenzte soziale Kompetenzeingliederung und noch nicht qualifizierte sprachlich-semantische Assimilation. Die ursprünglichen A0–A4-Abnahmen bleiben bestehen.
+
 ## Experimentelle Varianten
 
 | Variante | Definition |
