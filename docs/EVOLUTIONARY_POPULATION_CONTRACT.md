@@ -1,5 +1,7 @@
 # Evolutionäres Populationswachstum — verbindliche Präzisierung 29.11.2026
 
+**Ergänzung 13.12.2026:** [Populationszentriertes Gesamtkonzept](POPULATION_FIRST_LEARNING_ARCHITECTURE.md). Gerichtete Gewichtskonstruktion, erfahrungsbasiertes lokales Lernen und LGM-Generierung sind zusätzliche Geburtsoperatoren neben vollständiger Blindmutation, Rekombination, Import und Konsolidierung. Gleicher Kandidaten-/Bewährungsvertrag, Eltern unverändert, Alignment optional, keine kognitive Zentralisierung. E0–E6 konkretisieren den Anschluss an die vorhandene Runtime.
+
 Nutzerfrage: Das Prinzip bleibt eine Population unbekannt kompetenter importierter sowie neu komponierter Fragmente, die sich durch Beteiligung, Feedback und Evolution entwickeln und bei fehlendem zusätzlichen Nutzen durch einen **getrennten kennwertbasierten Selektionsalgorithmus** archiviert werden. Ja: dies präzisiert die bestehende Vision v0.5 §8–11, Architektur v0.6 und EMERGENT_SOCIAL_HEADS. Es ist keine neue Zielarchitektur und keine Behauptung, alle Teile seien bereits abgenommen.
 
 ## Kreislauf
