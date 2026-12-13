@@ -1,0 +1,48 @@
+name: ABA dev460 causal budget allocation
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_phi_causal_budget_allocation.py'
+      - 'tests/test_audit_phi_causal_budget_allocation.py'
+      - '.github/workflows/phi-causal-budget-allocation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m unittest discover -s tests -p test_audit_phi_causal_budget_allocation.py -v
+      - name: Authenticate immutable complete originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir originals audit-result
+          for spec in '49133968556 e806376cc95fc0fc0f37a27e7f7794d2a33b70f8 16689231705 phi-joint-multiprompt-fit dcf2f6d76bb6550f0ffc5a02df8eefefe76ccf2995930c37c82cbf3dce4c741b' '49151739905 3bdbaca4568a57a2a8d59c1c617107b0394a8eb2 16691094324 phi-saved-causal-joint-gradient dbfc9f77f1ccb5c9f8d7c4d9a795a1b4096eb308e917a401324515a32f5d5421'; do
+            read -r run head id name digest <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" '.head_sha==$head and .status=="completed" and .conclusion=="success"'
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" | jq -e --arg name "$name" --argjson id "$id" --arg digest "sha256:$digest" '[.artifacts[]|select(.id==$id and .name==$name and .digest==$digest and .expired==false)]|length==1'
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+            echo "$digest  originals/github-actions-artifact-$id.zip" | sha256sum --check
+          done
+      - run: python scripts/audit_phi_causal_budget_allocation.py --folder originals --output audit-result/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-causal-budget-allocation
+          path: audit-result/
+          if-no-files-found: error
