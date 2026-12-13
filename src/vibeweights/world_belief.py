@@ -53,18 +53,21 @@ def run_world(mode,text,*,world,slot,action,session='default',data=None,permit_w
     mode.journal.check(session);identifier(world);identifier(slot)
     require(session!=NAMESPACE and permit_world_action is True and type(text) is str and 0<len(text)<=4096 and bool(text.strip()),
             'explicit private world-model action required')
-    require(type(data) is dict and action in ('init','predict','observe','assess','candidate','revise','read'),'world action')
+    from . import world_competition as competition
+    require(type(data) is dict and action in ('init','predict','observe','assess','candidate','revise','read',*competition.SHAPES),'world action')
     shapes={'init':{'rule','conditions'},'predict':{'target','scenario','expectation'},
             'observe':{'prediction','observation','source_group'},'assess':{'observation','verdict','rationale','reviewer'},
-            'candidate':{'expected','rule','conditions'},'revise':{'expected','candidate','support'},'read':set()}
+            'candidate':{'expected','rule','conditions'},'revise':{'expected','candidate','support'},'read':set(),**competition.SHAPES}
     require(set(data)==shapes[action],'exact world action fields')
     d=DialogueLearning(mode.ledger,mode.access,scope=mode.scope,session=NAMESPACE)
     uid=uuid.uuid4().hex; k=key(d,world,slot)
     with d.application_transaction():
         user=d.turn(uid+'-user','user',text)
         root,m=current(d,world,slot)
-        result=None;event=None
-        if action=='init':
+        result=None;event=None;extra={}
+        if action in competition.SHAPES:
+            result,extra=competition.run(d,world,slot,root,m,user,uid,action,data)
+        elif action=='init':
             require(root is None,'existing world hypothesis')
             result=append(d,k,world,'model',dict(slot=slot,rule=phrase(data['rule'],1500),
                 conditions=phrase(data['conditions'],1500),meaning='working-hypothesis',source_turn=user.id),
@@ -109,13 +112,16 @@ def run_world(mode,text,*,world,slot,action,session='default',data=None,permit_w
         elif action=='candidate':
             integer(data['expected'])
             require(root is not None and root.id==data['expected'] and root.status=='CONFLICTED','exact current conflict required')
+            require(not competition.has_rounds(d,root.id),'candidate set frozen by active comparison')
             result=append(d,d.prefix+':candidate:'+uid,world,'candidate',dict(slot=slot,base=root.id,base_sha256=pin(m),
                 rule=phrase(data['rule'],1500),conditions=phrase(data['conditions'],1500),
                 source_turn=user.id,meaning='alternative-working-hypothesis'),'HYPOTHESIS',(root.id,user.id))
         elif action=='revise':
             integer(data['expected'])
             require(root is not None and root.id==data['expected'] and root.status=='CONFLICTED','exact current conflict required')
+            require(not competition.has_rounds(d,root.id),'comparison requires complete contest selection')
             c,cb=active_target(d,world,slot,data['candidate'])
+            require(not competition.prior_conflict(d,world,slot,c.id),'candidate has adverse assessment')
             require(c.id!=root.id,'alternative model required')
             a,ab=object(d,data['support'],world,'assessment')
             conflict,cm=object(d,m['conflict'],world,'assessment')
@@ -140,6 +146,8 @@ def run_world(mode,text,*,world,slot,action,session='default',data=None,permit_w
                  empirically_verified=False,autonomous_revision=False,admission=False,
                  output='No current working hypothesis.' if now is None else
                  'Current '+now.status.lower()+' working hypothesis: '+nm['rule'])
+        out.update(extra)
+        if extra.get('comparison_status')=='UNRESOLVED':out['output']='Unresolved comparison: '+extra['comparison_reason']+'.'
         reply=d.turn(uid+'-assistant','assistant',out['output']);out['assistant_turn']=reply.id
         mode.learning.record(session,text,out,{})
         d.db.execute('INSERT INTO turns(session,request,response) VALUES(?,?,?)',(session,text,json.dumps(out,ensure_ascii=False,allow_nan=False)))
