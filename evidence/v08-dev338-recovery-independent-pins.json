@@ -1,44 +1,119 @@
 {
   "run": 49095347838,
   "head": "d6f46785eeb8c0c273eb51b43d31ce49ccc3972c",
-  "scope": "partial",
+  "scope": "complete",
   "held_shards": [
     0,
     1,
     2,
     3,
-    5
+    4,
+    5,
+    6,
+    7
   ],
   "artifacts": [
     {
-      "name": "recovery-validation-0",
-      "id": 16668817051,
-      "bytes": 13166,
-      "sha256": "ac08ba3019422517a34a6dd882e39c45ac943297a358750fcf43edffc77c7fce"
+      "name": "recovery-held-final-6",
+      "id": 16686285158,
+      "bytes": 18762,
+      "sha256": "395ec874262fa57828fc5d8e66fbd18e81d9b0e8beba4994e123c6a91a1aad43"
     },
     {
-      "name": "recovery-validation-1",
-      "id": 16668243376,
-      "bytes": 10008,
-      "sha256": "6db00e6be85c7eead99c57185e2bf10db7c873a48151bb9cf773cf8590777349"
+      "name": "scope-recovery-aggregate",
+      "id": 16686255057,
+      "bytes": 122215,
+      "sha256": "23f25d5320ccadce7f87145e3c36dc45ccc30d969c1354b52f90ae97557ce451"
     },
     {
-      "name": "recovery-validation-2",
-      "id": 16668488413,
-      "bytes": 9489,
-      "sha256": "80483feabc78fa9a2a65983ae8c93a1b0be929ef40ef2c5114933e2f62ed81d9"
+      "name": "recovery-held-pre-6",
+      "id": 16682457168,
+      "bytes": 10077,
+      "sha256": "0eb13092f1c4b162ccd9ac640434d4157925a812ba8fa735800a369f82fc41d8"
     },
     {
-      "name": "recovery-validation-3",
-      "id": 16669734464,
-      "bytes": 11927,
-      "sha256": "7195b5defbd75335ea51ed74c1ff8830cd71d30e354825df55d9e6abf1dfa5b2"
+      "name": "recovery-held-final-4",
+      "id": 16681272561,
+      "bytes": 14721,
+      "sha256": "cf3390657ebc6eb6293cb82092cb8064a104594c9fea705e703450198a9dc7de"
+    },
+    {
+      "name": "recovery-held-final-7",
+      "id": 16680086009,
+      "bytes": 7552,
+      "sha256": "f27a48368fa6afde27cf6834c20b7b3ca295c90fcfeffd7429b63c37b9b485aa"
+    },
+    {
+      "name": "recovery-held-final-5",
+      "id": 16679721115,
+      "bytes": 24476,
+      "sha256": "5e924f801a9121e164495ed6da34b16d67cca1c9d063085f9d453fa712fa21a9"
+    },
+    {
+      "name": "recovery-held-pre-7",
+      "id": 16679692141,
+      "bytes": 4490,
+      "sha256": "12cc31472e7b6ee63346d1611094f7b8978db29a371c51a9dd1fd36f8b31c547"
+    },
+    {
+      "name": "recovery-held-final-0",
+      "id": 16679675062,
+      "bytes": 24691,
+      "sha256": "6681d66011969dd2782b901572a7bb8f87b1f137ff5756cf2856cbcfc27a75c3"
+    },
+    {
+      "name": "recovery-held-pre-5",
+      "id": 16678274626,
+      "bytes": 12942,
+      "sha256": "e1be3f4813bd26c2a7c3ce99b24a208c455c9c3030d7d8b509c3371a39b7cb87"
+    },
+    {
+      "name": "recovery-held-final-3",
+      "id": 16678167810,
+      "bytes": 22153,
+      "sha256": "053171108b58af309e7a355f6300be74060070353e77a47d21eb16ea3a9f705f"
+    },
+    {
+      "name": "recovery-held-pre-4",
+      "id": 16677999950,
+      "bytes": 8071,
+      "sha256": "90f0a79c43b3cce5649e06cb14ded4af46bb51de9bbe5df43420a328078ed9cc"
+    },
+    {
+      "name": "recovery-held-final-2",
+      "id": 16675099809,
+      "bytes": 17603,
+      "sha256": "6aa35cc6294b5a271cdad3ba26da542a64161cff5918cf9c5fbcf17342e90254"
+    },
+    {
+      "name": "recovery-held-pre-3",
+      "id": 16675086822,
+      "bytes": 11783,
+      "sha256": "b7af51343d4d73d9b9aaee2c15817de0f6e907fa0c862bf26aa20b08b11afc4f"
+    },
+    {
+      "name": "recovery-held-pre-0",
+      "id": 16674084363,
+      "bytes": 13041,
+      "sha256": "a3ef3f4bbd49c2ef50eac4c01eb82bddc5c996f6f5e63da4589ae47830c42b57"
+    },
+    {
+      "name": "recovery-held-pre-2",
+      "id": 16673174176,
+      "bytes": 9492,
+      "sha256": "403ea0367009d932b43b44a7b92e9f41e63e5e235e74ec0ee2ca7ec562c6f488"
     },
     {
       "name": "recovery-validation-4",
       "id": 16670971429,
       "bytes": 7944,
       "sha256": "6d0329b29165f63997a072fae09ed7242a4f1860316508b4fa88914c1ea7d1c5"
+    },
+    {
+      "name": "recovery-held-final-1",
+      "id": 16670964397,
+      "bytes": 18792,
+      "sha256": "76e374d21012620d6c962396d8201b6c29db85d57b2f8fe9394a83a0cfd4f856"
     },
     {
       "name": "scope-recovery-preheld",
@@ -53,58 +128,28 @@
       "sha256": "46b39e38c61d3bb04707ef87965d888bba1c237dec5143c93ded4c1b136376d2"
     },
     {
-      "name": "recovery-held-final-1",
-      "id": 16670964397,
-      "bytes": 18792,
-      "sha256": "76e374d21012620d6c962396d8201b6c29db85d57b2f8fe9394a83a0cfd4f856"
+      "name": "recovery-validation-3",
+      "id": 16669734464,
+      "bytes": 11927,
+      "sha256": "7195b5defbd75335ea51ed74c1ff8830cd71d30e354825df55d9e6abf1dfa5b2"
     },
     {
-      "name": "recovery-held-pre-2",
-      "id": 16673174176,
-      "bytes": 9492,
-      "sha256": "403ea0367009d932b43b44a7b92e9f41e63e5e235e74ec0ee2ca7ec562c6f488"
+      "name": "recovery-validation-0",
+      "id": 16668817051,
+      "bytes": 13166,
+      "sha256": "ac08ba3019422517a34a6dd882e39c45ac943297a358750fcf43edffc77c7fce"
     },
     {
-      "name": "recovery-held-final-2",
-      "id": 16675099809,
-      "bytes": 17603,
-      "sha256": "6aa35cc6294b5a271cdad3ba26da542a64161cff5918cf9c5fbcf17342e90254"
+      "name": "recovery-validation-2",
+      "id": 16668488413,
+      "bytes": 9489,
+      "sha256": "80483feabc78fa9a2a65983ae8c93a1b0be929ef40ef2c5114933e2f62ed81d9"
     },
     {
-      "name": "recovery-held-pre-0",
-      "id": 16674084363,
-      "bytes": 13041,
-      "sha256": "a3ef3f4bbd49c2ef50eac4c01eb82bddc5c996f6f5e63da4589ae47830c42b57"
-    },
-    {
-      "name": "recovery-held-final-0",
-      "id": 16679675062,
-      "bytes": 24691,
-      "sha256": "6681d66011969dd2782b901572a7bb8f87b1f137ff5756cf2856cbcfc27a75c3"
-    },
-    {
-      "name": "recovery-held-pre-3",
-      "id": 16675086822,
-      "bytes": 11783,
-      "sha256": "b7af51343d4d73d9b9aaee2c15817de0f6e907fa0c862bf26aa20b08b11afc4f"
-    },
-    {
-      "name": "recovery-held-final-3",
-      "id": 16678167810,
-      "bytes": 22153,
-      "sha256": "053171108b58af309e7a355f6300be74060070353e77a47d21eb16ea3a9f705f"
-    },
-    {
-      "name": "recovery-held-pre-5",
-      "id": 16678274626,
-      "bytes": 12942,
-      "sha256": "e1be3f4813bd26c2a7c3ce99b24a208c455c9c3030d7d8b509c3371a39b7cb87"
-    },
-    {
-      "name": "recovery-held-final-5",
-      "id": 16679721115,
-      "bytes": 24476,
-      "sha256": "5e924f801a9121e164495ed6da34b16d67cca1c9d063085f9d453fa712fa21a9"
+      "name": "recovery-validation-1",
+      "id": 16668243376,
+      "bytes": 10008,
+      "sha256": "6db00e6be85c7eead99c57185e2bf10db7c873a48151bb9cf773cf8590777349"
     }
   ]
 }
