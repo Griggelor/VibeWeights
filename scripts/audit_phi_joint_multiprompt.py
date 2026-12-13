@@ -132,14 +132,14 @@ def audit_arrays(r,a,b):
     check([(v['row'],v['word']) for v in r['construction']]==[(k,word) for k in FIT for word in WORDS],'all eight fixed construction targets')
     construction={};counts=dict(ce=0,repeated_arrays=0,construction_casts=0,requested_exact=0,projection_checks=0,scale_exact=0,projection_cap_pass=0,readouts=0,full_state_hashes=1,ridge=0)
     for rec in r['construction']:
-        k,word=rec['row'],rec['word'];n=len(r['prompt_tokens'][k]);key=f'construct.{k}.{word}';c,H=A.repeat(key,n+1,2);counts['repeated_arrays']+=7
-        target=TARGETS[word];l=c['logits'];loss=prior.ce(l,target);check(loss==rec['baseline_loss']==rec['objective_value'],'exact complete CE objective');counts['ce']+=1
+        k,label=rec['row'],rec['word'];n=len(r['prompt_tokens'][k]);key=f'construct.{k}.{label}';c,H=A.repeat(key,n+1,2);counts['repeated_arrays']+=7
+        target=TARGETS[label];l=c['logits'];loss=prior.ce(l,target);check(loss==rec['baseline_loss']==rec['objective_value'],'exact complete CE objective');counts['ce']+=1
         g=A.get(key+'.gradient');req=A.get(key+'.requested');q=A.get(key+'.candidate')
         counts['requested_exact']+=int(candidate_check(c,H,g,req,q,n,rec['cap']));counts['construction_casts']+=1
         if rec['cap']['cap_pass']:
             dl=A.get(key+'.direct.logits');dm=rec['direct'];rival=int(np.argmax(np.where(np.arange(l.shape[1])==target[0],-np.inf,l[0])));prior.metrics(dl,target,rival,dm['metrics']);ce=prior.ce(dl,target);check(dm['loss']==ce and dm['loss_delta']==ce-loss,'exact direct CE');counts['ce']+=1
         else:check(rec['direct'] is None,'blocked construction');A.absent(key+'.direct.logits')
-        construction[(k,word)]=dict(H=H[0],h=c['native'][0],y=c['actual'][0],d=c['delta'][0],q=q[0],receipt=rec)
+        construction[(k,label)]=dict(H=H[0],h=c['native'][0],y=c['actual'][0],d=c['delta'][0],q=q[0],receipt=rec)
     bases={}
     for k in ROWS:
         bases[k]=A.repeat('readout.'+k,len(r['prompt_tokens'][k]),1);counts['repeated_arrays']+=7
