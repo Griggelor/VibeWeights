@@ -1,5 +1,7 @@
 # Aktive Forschungs- und Entwicklungsroadmap — dev244, Dialogintegration / DL1 offen, 07.12.2026
 
+**Messstand 14.12.2026 (dev490):** [Native Wissensassimilation und Weltmodell-Entwicklung](DEVELOPMENT_CONTINUATION_DEV490.md): Phi dev484 begrenzter positiver Wissensabruf (6/6 bekannt, 4/4 unbekannt), gespeicherte Anfragen und Revisionen unabhängig geprüft. dev482 formaler Gate negativ, dev485 deaktiviert; dev487–489 qualitative Physik und persistente Modellrevision in nativer Prüfung.
+
 **Zielergänzung 14.12.2026 (dev486):** [Evolutionäres Weltmodell](EVOLUTIONARY_WORLD_MODEL.md): qualitative Physik als Curriculum, kausaler Transfer, Überzeugungsrevision und getrennte Werte. Zielvertrag, keine Implementierung oder Abnahme; bestehende Sprach- und Populationsgates unverändert.
 
 **Aktueller Abnahmestand 13.12.2026 (dev476):** [Zielbild und Assimilationsstand](ASSIMILATION_TARGET_AND_STATUS.md). dev473 und dev475 technisch abgeschlossen, wissenschaftliche Gates negativ. Nächster Sprachschritt: positive native Kontext-/Korrektur-/Nichtwissenskontrolle vor weiteren Lernschritten, stabile semantische Identitäten, danach echte soziale Bewährung. Keine Gate-Waiver.

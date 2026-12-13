@@ -1,0 +1,46 @@
+{
+  "contract": "dev490-native-memory-readonly-audit-v1",
+  "actual_local_execution": true,
+  "run": 49177921848,
+  "head": "49b0f2f5f3b9077b0abd0ca9983c1f543f9aba9f",
+  "native_reexecuted": false,
+  "semantic_qualification": false,
+  "results": [
+    {
+      "model": "phi",
+      "artifact": 16703087536,
+      "bytes": 40450,
+      "zip_sha256": "5a33d2896413b251f75252cc5c1f27bcdd38079afc6b2210ee27bc01f66660fe",
+      "member_sha256": {
+        "cohort.json": "f5fd9de152f79ad901b69459a551e393cbcc2c53738e652bc75de3d598eb4a5a",
+        "journal.sqlite": "f8f9a4a855f858d55727f07dc180f91d15e708f892187d44601319c2b095a2e9",
+        "report.json": "2305e69a3bae541755746a362b62b3e05a9ee7af1f9f650cc32ef7e67f38834e"
+      },
+      "current_revisions": 3,
+      "matched_journal_native_rows": 20,
+      "context_references": 14,
+      "named_known_anchor": 6,
+      "empty_known_anchor": 0,
+      "named_exact_abstention": 4,
+      "sqlite_quick_check": "ok"
+    },
+    {
+      "model": "granite",
+      "artifact": 16702293370,
+      "bytes": 42285,
+      "zip_sha256": "1abc66fede90e784028d9f455ba9192b9f551883d65da98453e15e19e7e18179",
+      "member_sha256": {
+        "cohort.json": "f5fd9de152f79ad901b69459a551e393cbcc2c53738e652bc75de3d598eb4a5a",
+        "journal.sqlite": "667c07d40f9b31e2c55152fc5b14f32dc72b97e3a0e812d4958ce384ccf9c246",
+        "report.json": "1336eac9de0410196f606eb73e6c94d11e3a3a82683f15f9d71a73b5f6dc9ab3"
+      },
+      "current_revisions": 3,
+      "matched_journal_native_rows": 20,
+      "context_references": 14,
+      "named_known_anchor": 6,
+      "empty_known_anchor": 0,
+      "named_exact_abstention": 0,
+      "sqlite_quick_check": "ok"
+    }
+  ]
+}
