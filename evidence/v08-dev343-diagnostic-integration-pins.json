@@ -1,6 +1,6 @@
 {
   "contract": "dev343-diagnostic-integration-qualification-v1",
-  "scope": "historical",
+  "scope": "final",
   "historical": {
     "historical-pre": {
       "run": 48553117763,
@@ -51,6 +51,27 @@
       }
     }
   },
-  "recovery": null,
-  "audit": null
+  "recovery": {
+    "run": 49118146186,
+    "head": "c8de2f78fbb2a347233dae1f57da5455c5177c17",
+    "id": 16693962041,
+    "name": "dev343-staged-recovery-aggregate",
+    "bytes": 18819,
+    "sha256": "8d65a9e1e2a382c4611d0c7d91ee65964bce275dfb5ac7cb428e9cb140c79cf5",
+    "members": {
+      "report.json": "66448c864d5dac91102aabdcc72471b89bda69bf33da9ead4ebe995b780cd3ce",
+      "preheld.json": "73b243280ddec110cb76e947428a119cf919b2b08ab153d93def2ee61ba813e0"
+    }
+  },
+  "audit": {
+    "run": 49157070329,
+    "head": "5a83d7048b011e0992fa7c2962b1084ae54ac2b1",
+    "id": 16694346723,
+    "name": "independent-rule-assessment-audit",
+    "bytes": 9515,
+    "sha256": "5ba2612936af743c9bce386067a005087ac3ac30ada80bce012b6edd35225f03",
+    "members": {
+      "audit.json": "a7021331b9856957458a53cee45ffbf5463de72be5c98f703040298f5d759a07"
+    }
+  }
 }
