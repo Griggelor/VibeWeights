@@ -1,9 +1,27 @@
 {
   "contract": "dev453-native-cap-aware-readout-v1",
-  "qualified": false,
-  "original": null,
-  "audit": null,
-  "geometry": null,
+  "qualified": true,
+  "original": {
+    "run": 49133968556,
+    "head": "e806376cc95fc0fc0f37a27e7f7794d2a33b70f8",
+    "id": 16689231705,
+    "name": "phi-joint-multiprompt-fit",
+    "zip_sha256": "dcf2f6d76bb6550f0ffc5a02df8eefefe76ccf2995930c37c82cbf3dce4c741b"
+  },
+  "audit": {
+    "run": 49148398671,
+    "head": "d21f88450bc462bc4454f8e8031682242ae1e3a7",
+    "id": 16690209536,
+    "name": "phi-independent-multiprompt-audit",
+    "zip_sha256": "f305db9afa1b7a590c5fd1ea8a1b55724b28c4bd81f6de13d65c1ff5a7985541"
+  },
+  "geometry": {
+    "run": 49143235402,
+    "head": "d811f05f75c56cdae374952db74fb7d2ea9274e7",
+    "id": 16687918054,
+    "name": "phi-saved-bf16-cap-repair",
+    "zip_sha256": "ec9359c2e28412e2d6d14822373f06979ba2d52f13747f7f9b000848d774dd89"
+  },
   "iterations": 20,
   "fraction": 0.125,
   "admission": false
