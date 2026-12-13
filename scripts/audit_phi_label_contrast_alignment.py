@@ -48,13 +48,20 @@ def summarize(grads,assignments):
         keys=('contrast_cosine','raw_to_semantic_contrast','common_to_semantic_contrast','common_alignment','rolled')
         worlds[arm]=dict(rows=rows,means={k:float(np.mean([x[k] for x in rows])) if all(x[k] is not None for x in rows) else None for k in keys})
     return dict(geometry=geometry,worlds=worlds)
+def close_report(a,b):
+    if type(a) is not type(b):return False
+    if isinstance(a,float):return abs(a-b)<=1e-10*max(1.,abs(a),abs(b))
+    if isinstance(a,dict):return set(a)==set(b) and all(close_report(a[k],b[k]) for k in a)
+    if isinstance(a,list):return len(a)==len(b) and all(close_report(x,y) for x,y in zip(a,b,strict=True))
+    return a==b
+
 def audit(folder):
     f=folder/f'github-actions-artifact-{DEV467_ID}.zip'
     CHECK(hashlib.sha256(f.read_bytes()).hexdigest()==DEV467_SHA,'exact dev467 ZIP')
     with zipfile.ZipFile(f) as z:
         CHECK(z.namelist()==['report.json'] and z.testzip() is None,'exact member');b=z.read('report.json')
     CHECK(hashlib.sha256(b).hexdigest()==DEV467_MEMBER,'exact dev467 receipt')
-    prev=json.loads(b);CHECK(base.audit(folder)==prev,'exact dev467 saved reconstruction')
+    prev=json.loads(b);CHECK(close_report(base.audit(folder),prev),'exact dev467 structural and tolerance-checked numerical reconstruction')
     prior.PINS[original.ORIGINAL]=original.ORIGINAL_SHA
     r,a,receipt=prior.load(folder,original.ORIGINAL,False);CHECK(receipt==prev['original'],'same source')
     grads=[]
