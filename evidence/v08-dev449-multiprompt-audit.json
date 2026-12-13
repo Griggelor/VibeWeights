@@ -1,0 +1,29 @@
+{
+  "contract": "dev449-independent-multiprompt-audit-v1",
+  "scope": "final",
+  "baseline": {
+    "run": 48782915201,
+    "id": 16522982341,
+    "name": "one",
+    "sha256": "41916f08675f1b46fb76248670eb3c19e42e82c0393616a28f30def1e104b6ab",
+    "report_sha256": "1a66b62d6a79c0891b8e22774bbb0e16b34d20beae9133c5e3da5078eec21dff"
+  },
+  "source_blob": "5793a591c54595d8db13cea01831dee3bb24a1ce",
+  "pre": {
+    "run": 49133968556,
+    "head": "e806376cc95fc0fc0f37a27e7f7794d2a33b70f8",
+    "id": 16686209279,
+    "name": "phi-joint-multiprompt-fit-pre-cold",
+    "sha256": "4e4922af53dc2ae74cb63f52db6ea05beb511c19a60044a854ca3332cd371a2e",
+    "bytes": 218779495
+  },
+  "final": {
+    "run": 49133968556,
+    "head": "e806376cc95fc0fc0f37a27e7f7794d2a33b70f8",
+    "id": 16689231705,
+    "name": "phi-joint-multiprompt-fit",
+    "sha256": "dcf2f6d76bb6550f0ffc5a02df8eefefe76ccf2995930c37c82cbf3dce4c741b",
+    "bytes": 218821442
+  },
+  "qualification_plan_sha256": "33c0e218554e4c8c722edb3d86b9a4d758f1dd53a5366c7855df7a19ba73cae5"
+}
