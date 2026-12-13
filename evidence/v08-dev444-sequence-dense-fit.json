@@ -1,0 +1,20 @@
+{
+  "contract": "dev444-sequence-dense-fit-v1",
+  "original": {
+    "run": 49095028378,
+    "head": "5943b648c67f4b338252d6e79953dabc32c761ae",
+    "id": 16672077962,
+    "zip_sha256": "a5d7c50785533c0649ec12bc3d2b20e3f95029141e3cfd7be3ada88468a1964f",
+    "name": "phi-complete-sequence-objective"
+  },
+  "qualified": true,
+  "independent_audit": {
+    "run": 49112923342,
+    "head": "4bc53e49f15c3422b1eb4f1fdc2dcca2db87899e",
+    "id": 16675133903,
+    "zip_sha256": "346e5f36a8c12420bc91a887d4dec44561efb141df7253d991ee9f04262da431",
+    "name": "phi-independent-greedy-saved-array-audit"
+  },
+  "retained_training_authorized": false,
+  "admission": false
+}
