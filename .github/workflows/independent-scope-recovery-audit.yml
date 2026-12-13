@@ -1,0 +1,67 @@
+name: Independent dev338 recovery receipt audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_scope_recovery.py'
+      - 'tests/test_audit_scope_recovery.py'
+      - 'evidence/v08-dev338-recovery-independent-pins.json'
+      - '.github/workflows/independent-scope-recovery-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m unittest discover -s tests -p test_audit_scope_recovery.py -v
+      - name: Authenticate immutable source run and selected completed jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          plan=evidence/v08-dev338-recovery-independent-pins.json
+          run=$(jq -er '.run' "$plan")
+          head=$(jq -er '.head' "$plan")
+          scope=$(jq -er '.scope' "$plan")
+          test "$run" = 49095347838
+          test "$head" = d6f46785eeb8c0c273eb51b43d31ce49ccc3972c
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > run.json
+          jq -e --arg head "$head" --argjson run "$run" '.head_sha == $head and .id == $run' run.json
+          if [ "$scope" = complete ]; then
+            jq -e '.status == "completed" and .conclusion == "success"' run.json
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" > jobs.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > artifacts.json
+          mkdir originals audit-result
+          jq -r '.artifacts[] | [.name,.id,.bytes,.sha256] | @tsv' "$plan" |
+            while IFS=$'\t' read -r name id bytes digest; do
+              [[ "$id" =~ ^[0-9]+$ && "$bytes" =~ ^[0-9]+$ && "$digest" =~ ^[0-9a-f]{64}$ ]]
+              case "$name" in
+                recovery-validation-*) job="validation (${name##*-})";;
+                recovery-held-pre-*|recovery-held-final-*) job="held (${name##*-})";;
+                scope-recovery-preheld) job=preheld;;
+                scope-recovery-aggregate) job=aggregate;;
+                *) exit 1;;
+              esac
+              jq -e --arg job "$job" '[.jobs[] | select(.name == $job and .status == "completed" and .conclusion == "success")] | length == 1' jobs.json
+              jq -e --arg name "$name" --argjson id "$id" --argjson bytes "$bytes" --arg digest "sha256:$digest" '[.artifacts[] | select(.id == $id and .name == $name and .size_in_bytes == $bytes and .digest == $digest and .expired == false)] | length == 1' artifacts.json
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+              echo "$digest  originals/github-actions-artifact-$id.zip" | sha256sum --check
+            done
+      - run: python scripts/audit_scope_recovery.py --folder originals --plan evidence/v08-dev338-recovery-independent-pins.json --output audit-result/audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-scope-recovery-audit
+          path: audit-result/
+          if-no-files-found: error
