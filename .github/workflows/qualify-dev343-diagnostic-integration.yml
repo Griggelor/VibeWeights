@@ -1,0 +1,51 @@
+name: dev343 scoped diagnostic integration qualification
+on:
+  pull_request:
+    paths:
+      - 'scripts/qualify_dev343_diagnostic_integration.py'
+      - 'evidence/v08-dev343-diagnostic-integration-pins.json'
+      - '.github/workflows/qualify-dev343-diagnostic-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Authenticate immutable original runs and exact artifact identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir originals result
+          plan=evidence/v08-dev343-diagnostic-integration-pins.json
+          for spec in '49030866559 487a7d36ef477b8d6afe921cbcad52f92c9cc814' '49155251812 418e71c21a4c43473b50097a4e27590114e530af'; do
+            read -r run head <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" '.head_sha==$head and .status=="completed" and .conclusion=="success"'
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" | jq -e '.jobs|length==4 and all(.[];.conclusion=="success")'
+          done
+          jq -r '([.historical[]]+[.recovery,.audit]|map(select(.!=null)))[]|[.run,.head,.id,.name,.bytes,.sha256]|@tsv' "$plan" |
+            while IFS=$'\t' read -r run head id name bytes digest; do
+              conclusion=success
+              if [ "$run" = 49030866560 ]; then conclusion=cancelled; fi
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" --arg c "$conclusion" '.head_sha==$head and .status=="completed" and .conclusion==$c'
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" | jq -e --arg name "$name" --argjson id "$id" --argjson bytes "$bytes" --arg digest "sha256:$digest" '[.artifacts[]|select(.id==$id and .name==$name and .size_in_bytes==$bytes and .digest==$digest and .expired==false)]|length==1'
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/$id.zip"
+              echo "$digest  originals/$id.zip" | sha256sum --check
+            done
+      - run: python scripts/qualify_dev343_diagnostic_integration.py --folder originals --output result/qualification.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev343-diagnostic-integration-qualification
+          path: result/
+          if-no-files-found: error
