@@ -142,6 +142,12 @@ class Application:
         from .semantic_dialogue import run_semantic
         return run_semantic(self.dialogue_mode,text,**kwargs)
 
+    def semantic_contextual_readout(self,text,**kwargs):
+        """Explicit private local memory readout; unverified native text only."""
+        if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
+        from .semantic_contextual_readout import answer
+        return answer(self.dialogue_mode,text,**kwargs)
+
     def semantic_learning_material(self,grant,*,permit_private_export=False):
         """Explicit host-only material export; never authorizes learning or admission."""
         if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
