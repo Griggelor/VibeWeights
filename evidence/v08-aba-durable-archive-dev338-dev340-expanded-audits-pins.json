@@ -1,0 +1,111 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-13",
+  "target": "a90eb6b174b1db682806a7f307a33d44b6619069",
+  "draft": true,
+  "scope": "Exact new dev338 held0/3 and dev340 held6 pre/final and two expanded independent partial audit snapshots; not final recovery qualification.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev338-dev340-expanded-audits",
+      "artifacts": [
+        {
+          "dev": 338,
+          "run": 49095347838,
+          "id": 16674084363,
+          "bytes": 13041,
+          "sha256": "a3ef3f4bbd49c2ef50eac4c01eb82bddc5c996f6f5e63da4589ae47830c42b57",
+          "name": "dev338-artifact-16674084363.zip",
+          "member_sha256": {
+            "attempt.json": "a49fb5340ed9678852eb096ef85619c9ded49f1016696f765208d48a2955dc40",
+            "report.json": "f295475964658d21c840ca6df5007368427b0179b9de71e2ec431f451b23b3c7"
+          }
+        },
+        {
+          "dev": 338,
+          "run": 49095347838,
+          "id": 16679675062,
+          "bytes": 24691,
+          "sha256": "6681d66011969dd2782b901572a7bb8f87b1f137ff5756cf2856cbcfc27a75c3",
+          "name": "dev338-artifact-16679675062.zip",
+          "member_sha256": {
+            "attempt.json": "a49fb5340ed9678852eb096ef85619c9ded49f1016696f765208d48a2955dc40",
+            "cold.json": "2770893f416b21aac4d0ad3298b8a02a558e3e5903a00f1c2e5794bef6585bf5",
+            "report.json": "f295475964658d21c840ca6df5007368427b0179b9de71e2ec431f451b23b3c7"
+          }
+        },
+        {
+          "dev": 338,
+          "run": 49095347838,
+          "id": 16675086822,
+          "bytes": 11783,
+          "sha256": "b7af51343d4d73d9b9aaee2c15817de0f6e907fa0c862bf26aa20b08b11afc4f",
+          "name": "dev338-artifact-16675086822.zip",
+          "member_sha256": {
+            "attempt.json": "49a0234945a58811c663f0edc936a5774e4193c32536b0ec4af61ba29856bfeb",
+            "report.json": "12b2ada046b34561a9abf1bfdd99459d7c5d8dbd3a5f7f0a674ecb9b86c1527b"
+          }
+        },
+        {
+          "dev": 338,
+          "run": 49095347838,
+          "id": 16678167810,
+          "bytes": 22153,
+          "sha256": "053171108b58af309e7a355f6300be74060070353e77a47d21eb16ea3a9f705f",
+          "name": "dev338-artifact-16678167810.zip",
+          "member_sha256": {
+            "attempt.json": "49a0234945a58811c663f0edc936a5774e4193c32536b0ec4af61ba29856bfeb",
+            "cold.json": "bc5fe45da62d852bd0b03d09133ad06ed408b03656b8b8a940956b2b78d048a5",
+            "report.json": "12b2ada046b34561a9abf1bfdd99459d7c5d8dbd3a5f7f0a674ecb9b86c1527b"
+          }
+        },
+        {
+          "dev": 340,
+          "run": 49115114548,
+          "id": 16678142554,
+          "bytes": 9430,
+          "sha256": "fc69c0b14e27da5647c9320b83d678153c1bc8db9ee52c0ce67348d06a1211e2",
+          "name": "dev340-artifact-16678142554.zip",
+          "member_sha256": {
+            "attempt.json": "c097a241a4db62bb9a40d65e9a189f804a7146eae060adf42b39e0952e60c56e",
+            "report.json": "afa64e9896a75979940d349fe3ae0f38bf4dda9f1ec9ee6ef301f011959d63e2"
+          }
+        },
+        {
+          "dev": 340,
+          "run": 49115114548,
+          "id": 16678083907,
+          "bytes": 17437,
+          "sha256": "0505d25a20c8347ce571ac8ad397a12a8d48992e2c0da391fa22982a0f40c8ba",
+          "name": "dev340-artifact-16678083907.zip",
+          "member_sha256": {
+            "cold.json": "dd5679d142e70ad4c92d07853b4dd7a03e3ca2abd2a591468cb5f584394312be",
+            "report.json": "afa64e9896a75979940d349fe3ae0f38bf4dda9f1ec9ee6ef301f011959d63e2",
+            "attempt.json": "c097a241a4db62bb9a40d65e9a189f804a7146eae060adf42b39e0952e60c56e"
+          }
+        },
+        {
+          "dev": 338,
+          "run": 49121420428,
+          "id": 16678988541,
+          "bytes": 2009,
+          "sha256": "3d0858933842158e0de403cea1b7050e00b6bf9f71029ca87a305ef125837aee",
+          "name": "dev338-artifact-16678988541.zip",
+          "member_sha256": {
+            "audit.json": "5772197c35589de685b92b459555e8db456081c1ce527fbb0b6cf58f07e67f74"
+          }
+        },
+        {
+          "dev": 340,
+          "run": 49121424964,
+          "id": 16679740254,
+          "bytes": 1911,
+          "sha256": "d2dbe989ccfc56aaaa18f2fdf9678570627bf27afbb9edc4f590ec5d5807139b",
+          "name": "dev340-artifact-16679740254.zip",
+          "member_sha256": {
+            "audit.json": "d573f25dcc626abde021ae4b6a387d8ad6dc4e45e6b4d5ce973661f94b839682"
+          }
+        }
+      ]
+    }
+  }
+}
