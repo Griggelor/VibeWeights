@@ -119,6 +119,10 @@ def cold_train(a):
     pre=read(a.output/'pretraining.json');require(pre['profile']==env,'same host training cold')
     require(pre['gate'] is True,'blocked pretraining: zero updates, no arm qualification')
     r,adapter=check_arm(a.output,a.arm,info,False)
+    practice={row['id']:row for row in original.cohort('practice')}
+    for c,w in zip(read(a.output/'chain.json'),schedule(a.arm),strict=True):
+        row=practice[w['row']];answer=t.encode(w['wanted'],add_special_tokens=False)
+        require(c['prompt']==list(original.encode(t,row['prompt'])) and c['target']==answer+[info['eos'][0]] and original.normalize(t.decode(answer))==w['wanted'],'cold exact practice token binding')
     b=original.baseline(m,t,info,dtype,original.cohort('validation'));same=b==pre['baseline'] and model_hash(m)==info['state_sha256'] and model_hash(adapter)==r['final_state']
     dump(a.output/'cold.json',dict(cold_exact=same,report_sha256=sha(a.output/'report.json'),baseline=b,profile=env,final_state=r['final_state'],training_steps=0))
     require(same,'exact same-host pretraining baseline and material cold')
@@ -194,7 +198,13 @@ def main():
     elif a.phase=='train':train(a)
     elif a.phase=='cold-train':cold_train(a)
     elif a.phase=='manifest':
-        _,m=material_set(a.material,original.dependency(a.prior,a.transport));a.output.mkdir(parents=True,exist_ok=False);dump(a.output/'manifest.json',m)
+        _,m=material_set(a.material,original.dependency(a.prior,a.transport))
+        require({p.name for p in a.pre_input.iterdir()}=={'dev343-arm-pre-'+k for k in ARMS},'all four preserved pre-cold artifacts')
+        members={'pretraining.json','report.json','chain.json','initial.safetensors','epoch-1.safetensors','epoch-2.safetensors','material.safetensors'}
+        for arm in ARMS:
+            pre=a.pre_input/('dev343-arm-pre-'+arm);final=a.material/('dev343-arm-'+arm)
+            require({p.name for p in pre.iterdir()}==members and {p.name for p in final.iterdir()}==members|{'cold.json'} and all((pre/k).read_bytes()==(final/k).read_bytes() for k in members),'exact preserved pre-cold training artifacts')
+        a.output.mkdir(parents=True,exist_ok=False);dump(a.output/'manifest.json',m)
     elif a.phase=='aggregate':aggregate(a)
     else:shard(a,a.phase=='cold')
 if __name__=='__main__':main()
