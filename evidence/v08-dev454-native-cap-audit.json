@@ -1,6 +1,6 @@
 {
   "contract": "dev454-independent-native-cap-audit-v1",
-  "scope": "pre-cold",
+  "scope": "final",
   "source_blob": "c0da1dddf7e1be81b40cf80f7553b8fec9180557",
   "original": {
     "run": 49133968556,
@@ -18,6 +18,13 @@
     "sha256": "6672cbc3f35833d0f74f3e03f6e0d5a48c6614224d0db0e53d45886b5e29c87c",
     "bytes": 426004253
   },
-  "final": null,
+  "final": {
+    "run": 49148680564,
+    "head": "d737ba58a2b1d9a65721d6adc5532d595f2e7599",
+    "id": 16693381671,
+    "name": "phi-native-cap-aware-readout",
+    "sha256": "ca182dc0fdd8c7027a78163b3eccc794f48d4b0b9e739a232c96daafe37dac25",
+    "bytes": 426073540
+  },
   "qualification_plan_sha256": "1432ddb94acdafef18c53bfeb438ad7f05c65731a8baf6517c9e1b31d29d812b"
 }
