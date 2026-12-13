@@ -1,0 +1,87 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-13",
+  "target": "25039f8dd6030000759509e56684e52af4b7b840",
+  "draft": true,
+  "scope": "Exact original dev439 pre/final and independent dev440 audit, dev340 and dev343 canceled partial ZIPs (not final evidence), dev345 Granite regression. dev338 canceled with no ZIP. No scientific promotion.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev439-dev440-recovery-partials",
+      "artifacts": [
+        {
+          "dev": 439,
+          "run": 49039494944,
+          "id": 16646188187,
+          "bytes": 33047160,
+          "sha256": "bfb9a0a3c749bb3918696a3e1681f906346fdb6271aac0072c6b123363fd5b82",
+          "name": "dev439-artifact-16646188187.zip",
+          "member_sha256": {
+            "cold.json": "05cdac251a765ac74899a2959b38f5dc1a9f3962a9f232304d0945d620456adb",
+            "raw.safetensors": "f47e86f32e0c2f9ba450a8a35c09085a0d95d4bf350b37d2b3fd559fdc3a3189",
+            "report.json": "42122342803884908260e08546cc6fa6ee1c67f1a66ad45b36aa68b3481a29a0"
+          }
+        },
+        {
+          "dev": 439,
+          "run": 49039494944,
+          "id": 16645048359,
+          "bytes": 33034836,
+          "sha256": "0db365dd13881f6742bfa8f27bac86231c88f46c4d62a621a56f75e370fc171e",
+          "name": "dev439-artifact-16645048359.zip",
+          "member_sha256": {
+            "raw.safetensors": "f47e86f32e0c2f9ba450a8a35c09085a0d95d4bf350b37d2b3fd559fdc3a3189",
+            "report.json": "42122342803884908260e08546cc6fa6ee1c67f1a66ad45b36aa68b3481a29a0"
+          }
+        },
+        {
+          "dev": 440,
+          "run": 49094674800,
+          "id": 16667897789,
+          "bytes": 4284,
+          "sha256": "1353508246a8dd0b1cf8fe68f5f31087ca14b40dc23817bbadcd1d8692ea273a",
+          "name": "dev440-artifact-16667897789.zip",
+          "member_sha256": {
+            "audit.json": "2e12c51d2c8bb4d4ba1f77fee0b6efd7b998d4620b67530d25394e65536b2ed5"
+          }
+        },
+        {
+          "dev": 340,
+          "run": 49027194158,
+          "id": 16651541617,
+          "bytes": 47534,
+          "sha256": "94818d2953ce7769a9fa681037f591ebeba00bae9e3bb26dc85f4be1d42201df",
+          "name": "dev340-artifact-16651541617.zip",
+          "member_sha256": {
+            "preheld.json": "b74e4e0fc54a3e866958ef1fa6150b9c90f4bae41759910f09175e670d4e26ce"
+          }
+        },
+        {
+          "dev": 343,
+          "run": 49030866560,
+          "id": 16652921839,
+          "bytes": 5878554,
+          "sha256": "19a1f298a9e3b15d92a7ea38d3125abb0db75ae5381ebc31ec00ede6f6408290",
+          "name": "dev343-artifact-16652921839.zip",
+          "member_sha256": {
+            "b.safetensors": "1db20f3ec8a076792c5fa9458c0e78185108341df562c38a5bb0067542d71455",
+            "a.safetensors": "857608fc66f0cca96aba6689e75ba688ead94ec038bde0a07a15ab20f4ba4a39",
+            "pretraining.json": "5db2c02c1558f7bc25a518c6ecd34be64c67d27b02cefdfbeb16ae40b836ba72"
+          }
+        },
+        {
+          "dev": 345,
+          "run": 49031405856,
+          "id": 16641317080,
+          "bytes": 1017278,
+          "sha256": "bde63160e36a7dc94d8937c29271c4a9a7f81b071de67697a3aea2a1bf99462a",
+          "name": "dev345-artifact-16641317080.zip",
+          "member_sha256": {
+            "prior.safetensors": "d7ee88394e82df77ffbc71d723651473ac66cd180589c3ba1624baf50207b175",
+            "report.json": "682eed6118f84030d05d6bb28b0417952cd92f31531ef078d45e85e346f0823e",
+            "cold.json": "df2620da991d2ef4faf41105a38602f9c649b833676c2563d1eb8d7d64975738"
+          }
+        }
+      ]
+    }
+  }
+}
