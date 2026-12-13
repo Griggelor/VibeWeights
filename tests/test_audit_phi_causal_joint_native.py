@@ -32,4 +32,16 @@ class NativeCausalAuditFixture(unittest.TestCase):
         with self.assertRaises(RuntimeError):a.teacher(a.Arrays(arrays),'t',base,H,w,target,dict(rec,loss=before))
         corrupted=dict(arrays);corrupted['t.actual.actual']=h.copy();corrupted['t.actual.actual'][0,0,0]=2.
         with self.assertRaises(RuntimeError):a.teacher(a.Arrays(corrupted),'t',base,H,w,target,rec)
+    def test_partial_and_final_scopes(self):
+        p=json.loads(a.PLAN.read_bytes())
+        pre=dict(a.ORIGINAL,run=a.EXECUTED_RUN,head=a.EXECUTED_HEAD,id=1,name='dev457-a-pre-cold')
+        q=dict(p,scope='pre-cold',native=a.NATIVE,native_audit=a.NATIVE_AUDIT,qualification_plan_sha256='1'*64,shards={'a':{'pre':pre}},aggregate=None)
+        self.assertTrue(a.check_plan(q))
+        with self.assertRaises(RuntimeError):a.check_plan(dict(q,scope='final'))
+        with self.assertRaises(RuntimeError):a.check_plan(dict(q,shards={}))
+        with self.assertRaises(RuntimeError):a.check_plan(dict(q,shards={'a':{'pre':dict(pre,head='0'*40)}}))
+        with self.assertRaises(RuntimeError):a.check_plan(dict(q,shards={'a':{'pre':pre,'final':pre}}))
+        with self.assertRaises(RuntimeError):a.check_plan(dict(q,aggregate=pre))
+        with self.assertRaises(RuntimeError):a.check_plan(dict(q,native=dict(a.NATIVE,id=1)))
+        with self.assertRaises(RuntimeError):a.check_plan(dict(q,shards={'a':{'pre':pre},'b':{'pre':dict(pre,name='dev457-b-pre-cold')}}))
 if __name__=='__main__':unittest.main()
