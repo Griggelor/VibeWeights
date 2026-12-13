@@ -1,0 +1,76 @@
+{
+  "run": 49118146186,
+  "head": "c8de2f78fbb2a347233dae1f57da5455c5177c17",
+  "scope": "all-arms",
+  "arms": [
+    "a",
+    "b",
+    "a-control",
+    "b-control"
+  ],
+  "artifacts": [
+    {
+      "name": "original-canceled-partial",
+      "run": 49030866560,
+      "id": 16652921839,
+      "bytes": 5878554,
+      "sha256": "19a1f298a9e3b15d92a7ea38d3125abb0db75ae5381ebc31ec00ede6f6408290"
+    },
+    {
+      "name": "dev343-arm-pre-b-control",
+      "run": 49118146186,
+      "id": 16686851454,
+      "bytes": 11034753,
+      "sha256": "1fbddc56ca4aba15d09f27ccfeec697227998185afe992ace3762df66206dd34"
+    },
+    {
+      "name": "dev343-arm-a",
+      "run": 49118146186,
+      "id": 16686486053,
+      "bytes": 11037158,
+      "sha256": "6d6c235f43ce9add6de2c9d8f722df67909d41794eb24d35fd942ff92647c157"
+    },
+    {
+      "name": "dev343-arm-a-control",
+      "run": 49118146186,
+      "id": 16686408767,
+      "bytes": 11036816,
+      "sha256": "8c7373005ad532e6de3ee3c0565e628d212e8d3d4c25c03830ceb242f966c2a0"
+    },
+    {
+      "name": "dev343-arm-b-control",
+      "run": 49118146186,
+      "id": 16686154581,
+      "bytes": 11037346,
+      "sha256": "6c2966a3dc993e74d1af62bb8bc5ba9ff38b7ec1c724b05486da8f5e726df4d0"
+    },
+    {
+      "name": "dev343-arm-pre-a",
+      "run": 49118146186,
+      "id": 16684720634,
+      "bytes": 11034560,
+      "sha256": "9b800e28fd8e71037d345c0fb3ccc6ab8593ad0a47510c5378fbbbf17ae26e82"
+    },
+    {
+      "name": "dev343-arm-pre-a-control",
+      "run": 49118146186,
+      "id": 16684484859,
+      "bytes": 11034220,
+      "sha256": "05ffcc7756f0a7a5855262689ef113ff7dea6a718e9a25b07b1c673b9cbbc18f"
+    },
+    {
+      "name": "dev343-arm-pre-b",
+      "run": 49118146186,
+      "id": 16678271557,
+      "bytes": 11034560,
+      "sha256": "260aeb090c6e2d06b60aacb1aa3f0517407ee945d7cb0aa935bca9d54d9d73b4"
+    },
+    {
+      "name": "dev343-arm-b",
+      "run": 49118146186,
+      "id": 16678192341,
+      "bytes": 11037156,
+      "sha256": "6068f9b8a747cc88e2abd6f0f1d60a6914185c397480a3120ba30ffa45274159"
+    }
+  ]
+}
