@@ -1,0 +1,49 @@
+name: ABA dev462 causal native logit decomposition
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_phi_causal_native_logits.py'
+      - 'tests/test_audit_phi_causal_native_logits.py'
+      - '.github/workflows/phi-causal-native-logit-decomposition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m unittest discover -s tests -p test_audit_phi_causal_native_logits.py -v
+      - name: Authenticate exact pre-cold study and completed independent audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir originals audit-result
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49155077819" | jq -e '.head_sha=="970815b88a70f69ba86af31c8ca2448a98f6e755" and (.status=="in_progress" or (.status=="completed" and .conclusion=="success"))'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49161816465" | jq -e '.head_sha=="5756e2450438f10efc2593fb77b4ddb7fe01e065" and .status=="completed" and .conclusion=="success"'
+          for spec in '49155077819 16695661298 dev457-a-pre-cold 7dff16629c5fe4d2b2e3d490e8221627a1a84d2796efee2f2f7101572ebb1235' '49155077819 16695206723 dev457-b-pre-cold dc7eb1c02bbdafc0f5dae2ae3d8971606ace19945fe72fc7eb7fa8a435c5052d' '49155077819 16694306727 dev457-a-control-pre-cold 5cff10e9e3d90d27e0fe13201dff01c7af297be0eacd223c484898c91c73b1f7' '49155077819 16694606910 dev457-b-control-pre-cold 9c99d21980491a0ef2655260ce4adb81e367093e22d3a1d62335eb559189e294' '49161816465 16696372580 phi-independent-causal-joint-audit 33f0c0661621354f49d04426bd0dfe7580f7e0b7d9268dd920486007544bc22a'; do
+            read -r run id name digest <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" | jq -e --arg name "$name" --argjson id "$id" --arg digest "sha256:$digest" '[.artifacts[]|select(.id==$id and .name==$name and .digest==$digest and .expired==false)]|length==1'
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+            echo "$digest  originals/github-actions-artifact-$id.zip" | sha256sum --check
+          done
+      - run: python scripts/audit_phi_causal_native_logits.py --folder originals --output audit-result/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-causal-native-logit-decomposition
+          path: audit-result/
+          if-no-files-found: error
