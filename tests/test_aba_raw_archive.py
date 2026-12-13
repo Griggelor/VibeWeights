@@ -75,6 +75,30 @@ class ArchiveTests(unittest.TestCase):
             p,pin=self.make(d,files);pin['transport_cold']=True
             with self.assertRaises(ValueError):m.verify(p,pin)
 
+    def test_explicit_large_member_bounds(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/'artifact-123.zip';raw=b'x'*4096
+            with zipfile.ZipFile(p,'w',compression=zipfile.ZIP_DEFLATED) as z:
+                z.writestr('raw.safetensors',raw)
+            pin={'id':123,'name':p.name,'bytes':p.stat().st_size,
+                 'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),
+                 'member_sha256':{'raw.safetensors':hashlib.sha256(raw).hexdigest()}}
+            with patch.object(m,'LIMIT',1024),patch.object(m,'PINNED_MEMBER_LIMIT',8192):
+                with self.assertRaises(ValueError):m.verify(p,pin)
+                pin['member_bytes']={'raw.safetensors':len(raw)}
+                self.assertEqual(m.verify(p,pin)['members']['raw.safetensors']['bytes'],len(raw))
+                pin['member_bytes']['raw.safetensors']+=1
+                with self.assertRaises(ValueError):m.verify(p,pin)
+                pin['member_bytes']['raw.safetensors']=8193
+                with self.assertRaises(ValueError):m.verify(p,pin)
+                pin['member_bytes']['raw.safetensors']=len(raw)
+                del pin['member_sha256']
+                with self.assertRaises(ValueError):m.verify(p,pin)
+                pin['member_sha256']={'raw.safetensors':'0'*64}
+                with self.assertRaises(ValueError):m.verify(p,pin)
+                del pin['bytes']
+                with self.assertRaises(ValueError):m.verify(p,pin)
 
 if __name__=='__main__':
     unittest.main()
