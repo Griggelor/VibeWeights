@@ -1,0 +1,34 @@
+{
+  "contract": "dev457-native-causal-joint-comparison-v1",
+  "qualified": false,
+  "arms": [
+    "a",
+    "b",
+    "a-control",
+    "b-control"
+  ],
+  "modes": [
+    "original",
+    "aggregate-raw",
+    "renorm-mean-request"
+  ],
+  "original": {
+    "run": 49133968556,
+    "head": "e806376cc95fc0fc0f37a27e7f7794d2a33b70f8",
+    "id": 16689231705,
+    "name": "phi-joint-multiprompt-fit",
+    "zip_sha256": "dcf2f6d76bb6550f0ffc5a02df8eefefe76ccf2995930c37c82cbf3dce4c741b"
+  },
+  "surrogate": {
+    "run": 49151739905,
+    "head": "3bdbaca4568a57a2a8d59c1c617107b0394a8eb2",
+    "id": 16691094324,
+    "name": "phi-saved-causal-joint-gradient",
+    "zip_sha256": "dbfc9f77f1ccb5c9f8d7c4d9a795a1b4096eb308e917a401324515a32f5d5421"
+  },
+  "native": null,
+  "audit": null,
+  "fraction": 0.125,
+  "iterations": 20,
+  "admission": false
+}
