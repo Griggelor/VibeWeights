@@ -1,6 +1,6 @@
 {
   "contract": "dev457-native-causal-joint-comparison-v1",
-  "qualified": false,
+  "qualified": true,
   "arms": [
     "a",
     "b",
@@ -26,8 +26,20 @@
     "name": "phi-saved-causal-joint-gradient",
     "zip_sha256": "dbfc9f77f1ccb5c9f8d7c4d9a795a1b4096eb308e917a401324515a32f5d5421"
   },
-  "native": null,
-  "audit": null,
+  "native": {
+    "run": 49148680564,
+    "head": "d737ba58a2b1d9a65721d6adc5532d595f2e7599",
+    "id": 16693381671,
+    "name": "phi-native-cap-aware-readout",
+    "zip_sha256": "ca182dc0fdd8c7027a78163b3eccc794f48d4b0b9e739a232c96daafe37dac25"
+  },
+  "audit": {
+    "run": 49154837913,
+    "head": "bb1257727d0345176aa7307e4db24dcbac2bf490",
+    "id": 16693466598,
+    "name": "phi-independent-native-cap-audit",
+    "zip_sha256": "ca8fdb727ea43f4693861d353397c24ffe6c8a9a46c7f4f31dbb58a595997274"
+  },
   "fraction": 0.125,
   "iterations": 20,
   "admission": false
