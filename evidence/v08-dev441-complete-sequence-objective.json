@@ -7,8 +7,14 @@
     "zip_sha256": "bfb9a0a3c749bb3918696a3e1681f906346fdb6271aac0072c6b123363fd5b82",
     "name": "phi-absolute-token-objective"
   },
-  "qualified": false,
-  "independent_audit": null,
+  "qualified": true,
+  "independent_audit": {
+    "run": 49094674800,
+    "head": "ed2db61f4d49ec8ec0895da9ec305020b75ccdd3",
+    "id": 16667897789,
+    "zip_sha256": "1353508246a8dd0b1cf8fe68f5f31087ca14b40dc23817bbadcd1d8692ea273a",
+    "name": "phi-independent-absolute-objective-audit"
+  },
   "fitting_authorized": false,
   "retained_training_authorized": false,
   "admission": false
