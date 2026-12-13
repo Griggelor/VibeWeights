@@ -2,6 +2,8 @@
 
 Stand: 07.12.2026. Architekturergänzung nach Nutzerdiskussion; Zielvertrag und vorgeschlagene Abnahmeschritte, **keine Implementierung oder Messung**. Ergänzt [Vision v0.5](VISION_ARCHITEKTUR_v05.md), [Knowledge-first](KNOWLEDGE_FIRST_LEARNING.md), [Memory v0.7](MEMORY_ARCHITECTURE_v07.md), [Dialogic Learning](DIALOGIC_LEARNING.md) und [Fragment Assimilation](FRAGMENT_ASSIMILATION.md). Die fünf ursprünglichen Ziele und das Verbot zentraler kognitiver Steuerung bleiben erhalten.
 
+**Zielergänzung 14.12.2026:** [Weltmodell und funktionale kognitive Dissonanz](EVOLUTIONARY_WORLD_MODEL.md) erweitert den bestehenden Evidenz- und Revisionsvertrag um überprüfbare Erwartungen, konkurrierende Erklärungen und normative/epistemische Wertetrennung.
+
 ## 1. Zwei unabhängige Achsen: epistemische Qualität und Konsolidierung
 
 Jede Erkenntnis erhält stabile Identität (Entitäten, Relation/Aussage, Geltungsbereich, zeitliche Gültigkeit), immutable Revision, Provenienz und Abhängigkeiten. Bestehende Status OBSERVED, HYPOTHESIS, VERIFIED, UNCERTAIN, CONFLICTED, INVALIDATED bleiben bindend. VERIFIZIERT bedeutet hinreichend geprüfte Aussage im angegebenen Kontext, nicht universelle Wahrheit. Formale Beweise, empirische Evidenz, Präferenzen/Normen, Beobachtungen und offene Hypothesen separat bewerten. Eine Nutzerannahme darf formalen Geltungsbereich definieren, nicht empirische Wahrheit erzeugen.
