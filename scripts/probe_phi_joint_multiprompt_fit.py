@@ -77,19 +77,32 @@ def joint_fit(cases,w):
     return dense.fit(H,w,h,y,d,q)
 def classify(tokens,target,eos,reason):
     return reason is None and tokens==list(target) and bool(tokens and tokens[-1] in eos)
+def observed_preflight(adapter,base):
+    # Capture actual projection input and unscaled FP32 output without another model pass.
+    values=[]
+    def hook(_m,x,y):
+        require(len(x)==1,'one output projection input')
+        values.append((x[0].detach().contiguous().clone(),y.detach().contiguous().clone()))
+    h=adapter.output.register_forward_hook(hook)
+    try:d,z,ok=dense.preflight(adapter,base)
+    finally:h.remove()
+    require(len(values)==1,'one actual projection call')
+    return d,z,ok,*values[0]
 def free_readout(zero,zb,adapter,boundary,ids,prefix,eos,raw,key):
     """Two genuinely generated tokens; EOS label only supplies a one-position loss ABI."""
-    tokens=[];reason=None
+    tokens=[];reason=None;prefixes=[]
     for i in range(2):
         base=prefix if i==0 else suffix.observe_loss(zb,zero,ids+tuple(tokens),(eos[0],))
         if i==1:suffix.save_capture(raw,key+'.second.base',base)
-        d,z,ok=dense.preflight(adapter,base);tag=key+('.first' if i==0 else '.second')
+        prefixes.append(list(ids+tuple(tokens)))
+        d,z,ok,H,projected=observed_preflight(adapter,base);tag=key+('.first' if i==0 else '.second')
+        raw[tag+'.features']=H;raw[tag+'.projected']=projected
         raw[tag+'.delta']=d;raw[tag+'.realized']=z
         if not ok:reason='first-cap' if i==0 else 'second-cap';break
         c=dense.measure_fit(boundary,adapter,ids+tuple(tokens),(eos[0],),base,d,z)
         raw[tag+'.logits']=c['logits'];tokens.append(int(c['logits'][0].argmax()))
         if tokens[-1] in eos:break
-    return dict(tokens=tokens,terminated=bool(tokens and tokens[-1] in eos),blocked_reason=reason)
+    return dict(tokens=tokens,terminated=bool(tokens and tokens[-1] in eos),blocked_reason=reason,prefixes=prefixes)
 def execute(a):
     import torch
     from safetensors.torch import save_file
@@ -108,6 +121,7 @@ def execute(a):
     fit,transfer=split_rows();rows=fit+transfer;ids={r['id']:tuple(old.encode(t,r['prompt'])) for r in rows};require({k:list(v) for k,v in ids.items()}==b['practice_tokens'],'exact all practice tokens')
     raw={};construction={};pre={}
     w0=zero.output.weight.detach().clone();raw['original_output_weight']=w0
+    for k,v in zero.state_dict().items():raw['initial.'+k]=v.detach().contiguous().clone()
     # Fit only the four construction prompts. Both label worlds captured at the same frozen initial state.
     for r in fit:
         row=r['id'];p=ids[row]
@@ -126,7 +140,15 @@ def execute(a):
                 raw[key+'.direct.logits']=c['logits'];dm=dict(loss=c['loss'],loss_delta=c['loss']-base['loss'],metrics=seq.sequence_metrics(c['logits'],target,rival))
             construction[(row,word)]=dict(H=H[0].numpy(),h=base['native'][0].float().numpy(),y=base['actual'][0].float().numpy(),d=base['delta'][0].numpy(),q=q[0].float().numpy(),receipt=dict(row=row,word=word,cap=rec,objective_value=value,baseline_loss=base['loss'],direct=dm))
         require(model_hash(zero)==initial,'original construction state unchanged')
-    # Only now observe the readout-only prompts, after all construction goals are fixed.
+    # Compute and bind every shared weight matrix before any readout-only prompt is observed.
+    fitted={}
+    for arm in ARMS:
+        examples=[construction[(r['id'],old.targets(r,arm)[0])] for r in fit]
+        if all(x['receipt']['cap']['cap_pass'] for x in examples):
+            w,update,ridge,goal=joint_fit(examples,w0.numpy());key='fit.'+arm
+            raw[key+'.weight_displacement']=torch.from_numpy(update.copy());raw[key+'.fitted_output_weight']=torch.from_numpy(w.copy());raw[key+'.requested_goal']=torch.from_numpy(goal.copy())
+            fitted[arm]=(w,ridge,len(goal))
+    # Only now observe the readout-only prompts, after all four weight matrices are fixed.
     for r in rows:
         k=r['id'];p=ids[k];base,H=dense.observe_features(zb,zero,p,(info['eos'][0],));again,G=dense.observe_features(zb,zero,p,(info['eos'][0],));require(capture_repeat_exact(base,H,again,G),'exact prompt-only feature repeat')
         suffix.save_capture(raw,'readout.'+k+'.base',base);suffix.save_capture(raw,'readout.'+k+'.repeat',again);raw['readout.'+k+'.features']=H;raw['readout.'+k+'.features_repeat']=G;pre[k]=base
@@ -136,12 +158,11 @@ def execute(a):
         examples=[construction[(r['id'],old.targets(r,arm)[0])] for r in fit];assigned=[x['receipt'] for x in examples]
         result=dict(arm=arm,construction=assigned,eligible=all(x['cap']['cap_pass'] for x in assigned),rows=[])
         if result['eligible']:
-            w,update,ridge,goal=joint_fit(examples,w0.numpy());key='fit.'+arm
-            raw[key+'.weight_displacement']=torch.from_numpy(update.copy());raw[key+'.fitted_output_weight']=torch.from_numpy(w.copy());raw[key+'.requested_goal']=torch.from_numpy(goal.copy())
+            w,ridge,feature_rows=fitted[arm];key='fit.'+arm
             adapter=old.task.adapter(info['hidden_size']);require(model_hash(adapter)==initial,'matched original initialization')
             with torch.no_grad():adapter.output.weight.copy_(torch.from_numpy(w))
             state=model_hash(adapter);boundary=NativeLocalTrainingBoundary(m,adapter,**args)
-            result.update(fit_state_sha256=state,ridge=ridge,feature_rows=len(goal),weight_change_l2=float((adapter.output.weight.detach().double()-w0.double()).norm()))
+            result.update(fit_state_sha256=state,ridge=ridge,feature_rows=feature_rows,weight_change_l2=float((adapter.output.weight.detach().double()-w0.double()).norm()))
             for r in rows:
                 k=r['id'];readout=free_readout(zero,zb,adapter,boundary,ids[k],pre[k],info['eos'],raw,key+'.'+k)
                 semantic=targets[r['labels'][arm[0]]];assigned_target=targets[old.targets(r,arm)[0]] if k in FIT_IDS else None
@@ -153,7 +174,7 @@ def execute(a):
     require(model_hash(m)==info['state_sha256'],'frozen source unchanged')
     env=dict(cpu_model=next(l.split(':',1)[1].strip() for l in Path('/proc/cpuinfo').read_text().splitlines() if l.startswith('model name')),torch=torch.__version__,numpy=np.__version__,threads=torch.get_num_threads(),interop_threads=torch.get_num_interop_threads(),profile=old.profile.PROFILE,capability=torch.backends.cpu.get_cpu_capability(),runner=os.environ.get('RUNNER_NAME'),config_sha256=hashlib.sha256(torch.__config__.show().encode()).hexdigest())
     a.output.mkdir(parents=True,exist_ok=False);f=a.output/'raw.safetensors';save_file(dict(sorted(raw.items())),str(f))
-    core.dump(a.output/'report.json',dict(contract=CONTRACT,status='COMPLETED',source=info,environment=env,qualification_plan_sha256=core.sha(PLAN),raw_sha256=core.sha(f),raw_tensor_hashes={k:tensor_hash(v) for k,v in sorted(raw.items())},initial_state=initial,fit_ids=list(FIT_IDS),readout_ids=[r['id'] for r in rows],prompt_tokens={k:list(v) for k,v in ids.items()},targets=targets,construction=[construction[(r['id'],w)]['receipt'] for r in fit for w in old.task.WORDS],baseline=baselines,arms=results,fraction=FRACTION,ridge_relative=RIDGE,transient_fit_count=sum(r['eligible'] for r in results),all_transient_states_discarded=True,training_steps=0,retained_training_updates=0,validation_model_read=False,held_model_read=False,semantic_gain_pass=False,admission=False))
+    core.dump(a.output/'report.json',dict(contract=CONTRACT,status='COMPLETED',source=info,environment=env,qualification_plan_sha256=core.sha(PLAN),raw_sha256=core.sha(f),raw_tensor_hashes={k:tensor_hash(v) for k,v in sorted(raw.items())},initial_state=initial,all_fits_fixed_before_readout=True,initial_adapter_tensors=7,fit_ids=list(FIT_IDS),readout_ids=[r['id'] for r in rows],prompt_tokens={k:list(v) for k,v in ids.items()},targets=targets,construction=[construction[(r['id'],w)]['receipt'] for r in fit for w in old.task.WORDS],baseline=baselines,arms=results,fraction=FRACTION,ridge_relative=RIDGE,transient_fit_count=sum(r['eligible'] for r in results),all_transient_states_discarded=True,training_steps=0,retained_training_updates=0,validation_model_read=False,held_model_read=False,semantic_gain_pass=False,admission=False))
 def cold(a):
     original=core.read(a.output/'report.json')
     with tempfile.TemporaryDirectory() as d:
