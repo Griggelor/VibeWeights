@@ -1,0 +1,46 @@
+name: ABA dev461 native format readout decomposition
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_phi_native_format_readout.py'
+      - 'tests/test_audit_phi_native_format_readout.py'
+      - '.github/workflows/phi-native-format-readout.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m unittest discover -s tests -p test_audit_phi_native_format_readout.py -v
+      - name: Authenticate immutable complete native and independent evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir originals audit-result
+          for spec in '49148680564 d737ba58a2b1d9a65721d6adc5532d595f2e7599 16693381671 phi-native-cap-aware-readout ca182dc0fdd8c7027a78163b3eccc794f48d4b0b9e739a232c96daafe37dac25' '49154837913 bb1257727d0345176aa7307e4db24dcbac2bf490 16693466598 phi-independent-native-cap-audit ca8fdb727ea43f4693861d353397c24ffe6c8a9a46c7f4f31dbb58a595997274'; do
+            read -r run head id name digest <<< "$spec"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" '.head_sha==$head and .status=="completed" and .conclusion=="success"'
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" | jq -e --arg name "$name" --argjson id "$id" --arg digest "sha256:$digest" '[.artifacts[]|select(.id==$id and .name==$name and .digest==$digest and .expired==false)]|length==1'
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "originals/github-actions-artifact-$id.zip"
+            echo "$digest  originals/github-actions-artifact-$id.zip" | sha256sum --check
+          done
+      - run: python scripts/audit_phi_native_format_readout.py --folder originals --output audit-result/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phi-native-format-readout
+          path: audit-result/
+          if-no-files-found: error
