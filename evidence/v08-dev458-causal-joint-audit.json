@@ -1,0 +1,26 @@
+{
+  "contract": "dev458-independent-causal-joint-audit-v1",
+  "scope": "disabled",
+  "source_blob": "a797be0fc50ce01154aa5184a7e1047174145278",
+  "original": {
+    "run": 49133968556,
+    "head": "e806376cc95fc0fc0f37a27e7f7794d2a33b70f8",
+    "id": 16689231705,
+    "name": "phi-joint-multiprompt-fit",
+    "sha256": "dcf2f6d76bb6550f0ffc5a02df8eefefe76ccf2995930c37c82cbf3dce4c741b",
+    "bytes": 218821442
+  },
+  "surrogate": {
+    "run": 49151739905,
+    "head": "3bdbaca4568a57a2a8d59c1c617107b0394a8eb2",
+    "id": 16691094324,
+    "name": "phi-saved-causal-joint-gradient",
+    "sha256": "dbfc9f77f1ccb5c9f8d7c4d9a795a1b4096eb308e917a401324515a32f5d5421",
+    "bytes": 39684402
+  },
+  "native": null,
+  "native_audit": null,
+  "shards": null,
+  "aggregate": null,
+  "qualification_plan_sha256": null
+}
