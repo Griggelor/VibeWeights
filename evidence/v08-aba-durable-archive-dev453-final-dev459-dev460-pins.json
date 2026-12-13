@@ -1,0 +1,65 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-13",
+  "target": "6efb3d4e65ed010c094e71ed7431e93557f35608",
+  "draft": true,
+  "scope": "Exact final native dev453, final independent dev454, dev459 SVD and dev460 equal-budget exploratory reports. Scientific gates unchanged.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev453-final-dev459-dev460",
+      "artifacts": [
+        {
+          "dev": 453,
+          "run": 49148680564,
+          "id": 16693381671,
+          "bytes": 426073540,
+          "sha256": "ca182dc0fdd8c7027a78163b3eccc794f48d4b0b9e739a232c96daafe37dac25",
+          "member_sha256": {
+            "raw.safetensors": "20309acd13325dc1ba4abe639d9931396bf140b12f2bc5299e65c81769051c4c",
+            "report.json": "6cd091722ad8fa3ec782ec73491da6828ba301c75d4babd532d98c8d7cc5577b",
+            "cold.json": "97420e530af18b2679dd6bfb4401c482dc61265d81613499bf84957395358516"
+          },
+          "member_bytes": {
+            "raw.safetensors": 648174904,
+            "report.json": 618832,
+            "cold.json": 650578
+          },
+          "name": "dev453-artifact-16693381671.zip"
+        },
+        {
+          "dev": 454,
+          "run": 49154837913,
+          "id": 16693466598,
+          "bytes": 1092,
+          "sha256": "ca8fdb727ea43f4693861d353397c24ffe6c8a9a46c7f4f31dbb58a595997274",
+          "member_sha256": {
+            "audit.json": "e4d452088aec7d74a85c5c3dff2e86eac7b3df992900c75531576b2f716b0449"
+          },
+          "name": "dev454-artifact-16693466598.zip"
+        },
+        {
+          "dev": 459,
+          "run": 49154347162,
+          "id": 16693056442,
+          "bytes": 2583,
+          "sha256": "38396a7b8e4226fd28b74a766056d1845336f79438edba1c87c8cba268385ff9",
+          "member_sha256": {
+            "report.json": "c5a33976a1d00381d2c640ddc1267fc5ae62ee09004665dad6ddae775fb8e5b9"
+          },
+          "name": "dev459-artifact-16693056442.zip"
+        },
+        {
+          "dev": 460,
+          "run": 49155196238,
+          "id": 16692574013,
+          "bytes": 1843,
+          "sha256": "4674fd93dd010666f832a10d3cffd2ee8d9687afb3a66f9aa098334792790f0a",
+          "member_sha256": {
+            "report.json": "8eb418fbcbe093069be0c98efb13fa52e38ff4ce16d9235a31f11a7f63375816"
+          },
+          "name": "dev460-artifact-16692574013.zip"
+        }
+      ]
+    }
+  }
+}
