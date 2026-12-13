@@ -1,0 +1,120 @@
+{
+  "contract": "dev458-independent-causal-joint-audit-v1",
+  "scope": "final",
+  "source_blob": "a797be0fc50ce01154aa5184a7e1047174145278",
+  "original": {
+    "run": 49133968556,
+    "head": "e806376cc95fc0fc0f37a27e7f7794d2a33b70f8",
+    "id": 16689231705,
+    "name": "phi-joint-multiprompt-fit",
+    "sha256": "dcf2f6d76bb6550f0ffc5a02df8eefefe76ccf2995930c37c82cbf3dce4c741b",
+    "bytes": 218821442
+  },
+  "surrogate": {
+    "run": 49151739905,
+    "head": "3bdbaca4568a57a2a8d59c1c617107b0394a8eb2",
+    "id": 16691094324,
+    "name": "phi-saved-causal-joint-gradient",
+    "sha256": "dbfc9f77f1ccb5c9f8d7c4d9a795a1b4096eb308e917a401324515a32f5d5421",
+    "bytes": 39684402
+  },
+  "native": {
+    "run": 49148680564,
+    "head": "d737ba58a2b1d9a65721d6adc5532d595f2e7599",
+    "id": 16693381671,
+    "name": "phi-native-cap-aware-readout",
+    "sha256": "ca182dc0fdd8c7027a78163b3eccc794f48d4b0b9e739a232c96daafe37dac25",
+    "bytes": 426073540
+  },
+  "native_audit": {
+    "run": 49154837913,
+    "head": "bb1257727d0345176aa7307e4db24dcbac2bf490",
+    "id": 16693466598,
+    "name": "phi-independent-native-cap-audit",
+    "sha256": "ca8fdb727ea43f4693861d353397c24ffe6c8a9a46c7f4f31dbb58a595997274",
+    "bytes": 1092
+  },
+  "shards": {
+    "a": {
+      "pre": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16695661298,
+        "name": "dev457-a-pre-cold",
+        "sha256": "7dff16629c5fe4d2b2e3d490e8221627a1a84d2796efee2f2f7101572ebb1235",
+        "bytes": 273653572
+      },
+      "final": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16697601618,
+        "name": "dev457-a-final",
+        "sha256": "3651b9fa1244d4e0f69b179b725e94f21d470a05dd936e4770a5e1a8d7b7a753",
+        "bytes": 273704564
+      }
+    },
+    "b": {
+      "pre": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16695206723,
+        "name": "dev457-b-pre-cold",
+        "sha256": "dc7eb1c02bbdafc0f5dae2ae3d8971606ace19945fe72fc7eb7fa8a435c5052d",
+        "bytes": 273793435
+      },
+      "final": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16695549207,
+        "name": "dev457-b-final",
+        "sha256": "59c379069362de8cba40c578890774473d9b3563b074348e3d6048987863f663",
+        "bytes": 273845101
+      }
+    },
+    "a-control": {
+      "pre": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16694306727,
+        "name": "dev457-a-control-pre-cold",
+        "sha256": "5cff10e9e3d90d27e0fe13201dff01c7af297be0eacd223c484898c91c73b1f7",
+        "bytes": 273512379
+      },
+      "final": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16695531652,
+        "name": "dev457-a-control-final",
+        "sha256": "d430b396aeaf4a8dae3ef0ea41cb518ee839ecf4e1f0ef82c5ca681c9e7288ea",
+        "bytes": 273564149
+      }
+    },
+    "b-control": {
+      "pre": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16694606910,
+        "name": "dev457-b-control-pre-cold",
+        "sha256": "9c99d21980491a0ef2655260ce4adb81e367093e22d3a1d62335eb559189e294",
+        "bytes": 273656408
+      },
+      "final": {
+        "run": 49155077819,
+        "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+        "id": 16695676165,
+        "name": "dev457-b-control-final",
+        "sha256": "4d1b449911e2daad30310f3b3311f963f95906f4e06c4a80426ae129006cc846",
+        "bytes": 273709076
+      }
+    }
+  },
+  "aggregate": {
+    "run": 49155077819,
+    "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+    "id": 16697498400,
+    "name": "phi-native-causal-joint-aggregate",
+    "sha256": "3568201fd32729065231e751a7d6f7bf907e19975699c4c38d11280c3e3d54cb",
+    "bytes": 3015
+  },
+  "qualification_plan_sha256": "855dfa43f5347dba19f481f6494a18b9dcc8879ed54a439e1e39e24805fed61b"
+}
