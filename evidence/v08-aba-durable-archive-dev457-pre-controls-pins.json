@@ -1,0 +1,99 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-13",
+  "target": "d4c8c74cc74b53e19ab54e7d8404a06512282471",
+  "draft": true,
+  "scope": "Exact four dev457 pre-cold worlds, both completed control finals, independent dev458 pre-cold audit. No final whole study qualification.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev457-pre-controls",
+      "artifacts": [
+        {
+          "dev": 457,
+          "run": 49155077819,
+          "id": 16695661298,
+          "bytes": 273653572,
+          "sha256": "7dff16629c5fe4d2b2e3d490e8221627a1a84d2796efee2f2f7101572ebb1235",
+          "name": "dev457-artifact-16695661298.zip",
+          "member_sha256": {
+            "raw.safetensors": "12f3cb8cf556058aaccd9fa41c6cc08a5378b643dcde26a7f091d28d2de4a09b",
+            "report.json": "40ee6986ed50517175d9ec1f5ade5e8e06de7eaeabec294d65bda1f8036b66ef"
+          }
+        },
+        {
+          "dev": 457,
+          "run": 49155077819,
+          "id": 16695206723,
+          "bytes": 273793435,
+          "sha256": "dc7eb1c02bbdafc0f5dae2ae3d8971606ace19945fe72fc7eb7fa8a435c5052d",
+          "name": "dev457-artifact-16695206723.zip",
+          "member_sha256": {
+            "raw.safetensors": "176064a18b017635867efe7a2374e583da00f49dcef20e10ff31c0cc142b1818",
+            "report.json": "86794de752351ffdd5f47bf13f0dccfb094a63e7bfe6a96f4b4829f00fba6a17"
+          }
+        },
+        {
+          "dev": 457,
+          "run": 49155077819,
+          "id": 16694306727,
+          "bytes": 273512379,
+          "sha256": "5cff10e9e3d90d27e0fe13201dff01c7af297be0eacd223c484898c91c73b1f7",
+          "name": "dev457-artifact-16694306727.zip",
+          "member_sha256": {
+            "raw.safetensors": "9f3e4015a124a1cbc0ebff72cd7ca592528b846710d4ec492681d9b2e1b6a0f6",
+            "report.json": "bc4a4dfa3cc36ef79475196626c883769af3990e7bd426e76db40255f3a75dcf"
+          }
+        },
+        {
+          "dev": 457,
+          "run": 49155077819,
+          "id": 16694606910,
+          "bytes": 273656408,
+          "sha256": "9c99d21980491a0ef2655260ce4adb81e367093e22d3a1d62335eb559189e294",
+          "name": "dev457-artifact-16694606910.zip",
+          "member_sha256": {
+            "raw.safetensors": "cd7cc6626ce9adc16170c46f0ec6f068c11284d6cd0acc6a024a8ccf043e6ab7",
+            "report.json": "5a2ff574151b0446c450ea0bef009d16778b3a819399d242793af11c58d3f1ff"
+          }
+        },
+        {
+          "dev": 457,
+          "run": 49155077819,
+          "id": 16695531652,
+          "bytes": 273564149,
+          "sha256": "d430b396aeaf4a8dae3ef0ea41cb518ee839ecf4e1f0ef82c5ca681c9e7288ea",
+          "name": "dev457-artifact-16695531652.zip",
+          "member_sha256": {
+            "raw.safetensors": "9f3e4015a124a1cbc0ebff72cd7ca592528b846710d4ec492681d9b2e1b6a0f6",
+            "report.json": "bc4a4dfa3cc36ef79475196626c883769af3990e7bd426e76db40255f3a75dcf",
+            "cold.json": "d29f679466209b1f671f1825d9fc65126aa69c27365e80681c736f6529c84d76"
+          }
+        },
+        {
+          "dev": 457,
+          "run": 49155077819,
+          "id": 16695676165,
+          "bytes": 273709076,
+          "sha256": "4d1b449911e2daad30310f3b3311f963f95906f4e06c4a80426ae129006cc846",
+          "name": "dev457-artifact-16695676165.zip",
+          "member_sha256": {
+            "raw.safetensors": "cd7cc6626ce9adc16170c46f0ec6f068c11284d6cd0acc6a024a8ccf043e6ab7",
+            "report.json": "5a2ff574151b0446c450ea0bef009d16778b3a819399d242793af11c58d3f1ff",
+            "cold.json": "95f2a99e53a650a9f3e5c5d178e10a57584a593489b64ab9ae0617979ce75749"
+          }
+        },
+        {
+          "dev": 458,
+          "run": 49161816465,
+          "id": 16696372580,
+          "bytes": 2361,
+          "sha256": "33f0c0661621354f49d04426bd0dfe7580f7e0b7d9268dd920486007544bc22a",
+          "name": "dev458-artifact-16696372580.zip",
+          "member_sha256": {
+            "audit.json": "1e39fa353d8cf4dfb434da2d65ba451597014a5caf690b3be57b6935d5da79f8"
+          }
+        }
+      ]
+    }
+  }
+}
