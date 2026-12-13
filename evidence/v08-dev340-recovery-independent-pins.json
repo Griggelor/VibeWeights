@@ -5,7 +5,9 @@
   "held_shards": [
     1,
     2,
-    4
+    4,
+    5,
+    6
   ],
   "artifacts": [
     {
@@ -63,6 +65,34 @@
       "id": 16677342280,
       "bytes": 6744,
       "sha256": "07ac79447a2d189dc04f1f16b49607cb6c5ca6194c622715e8835c76c2353cd6"
+    },
+    {
+      "name": "dev340-held-pre-5",
+      "run": 49115114548,
+      "id": 16676739526,
+      "bytes": 9446,
+      "sha256": "42393bb73209fe5ad33ab3b6f9cd65ed313fde4f63419f6df1135f52148ae9bd"
+    },
+    {
+      "name": "dev340-held-final-5",
+      "run": 49115114548,
+      "id": 16677538082,
+      "bytes": 17466,
+      "sha256": "339947f82f8b15c89b24397993015f195228b1ad0c41c31ad02addd2170d9a73"
+    },
+    {
+      "name": "dev340-held-pre-6",
+      "run": 49115114548,
+      "id": 16678142554,
+      "bytes": 9430,
+      "sha256": "fc69c0b14e27da5647c9320b83d678153c1bc8db9ee52c0ce67348d06a1211e2"
+    },
+    {
+      "name": "dev340-held-final-6",
+      "run": 49115114548,
+      "id": 16678083907,
+      "bytes": 17437,
+      "sha256": "0505d25a20c8347ce571ac8ad397a12a8d48992e2c0da391fa22982a0f40c8ba"
     }
   ]
 }
