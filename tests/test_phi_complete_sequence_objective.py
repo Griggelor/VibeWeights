@@ -22,7 +22,14 @@ class AbsoluteFixture(unittest.TestCase):
                 if arm=='descent':self.assertLess(r['linear_prediction'],0)
                 if arm=='ascent':self.assertGreater(r['linear_prediction'],0)
     def test_native_first_token_gradients(self):
-        m,adapter,t=SuffixFixture().make_native_fixture()
+        from torch import nn
+        from vibeweights.native_local_training import NativeLocalTrainingBoundary
+        m,adapter,_=SuffixFixture().make_native_fixture()
+        class CausalMix(nn.Module):
+            def forward(self,x):
+                return (x.float().cumsum(dim=1)/torch.arange(1,x.shape[1]+1,dtype=torch.float32)[None,:,None]).to(x.dtype)
+        m.model.layers[2]=nn.Sequential(m.model.layers[2],CausalMix()).eval().requires_grad_(False)
+        t=NativeLocalTrainingBoundary(m,adapter,source_layer=0,target_layer=1,vocab_size=13,prefix_limit=16,native_dtype=torch.bfloat16,logits_dtype=torch.bfloat16)
         ids=(1,2,3);target=(4,12)
         b=a.suffix.observe_loss(t,adapter,ids,target)
         rival=int(b['logits'][0].float().masked_fill(torch.arange(13)==target[0],-torch.inf).argmax())
