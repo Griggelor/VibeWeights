@@ -3,8 +3,10 @@
   "head": "d6f46785eeb8c0c273eb51b43d31ce49ccc3972c",
   "scope": "partial",
   "held_shards": [
+    0,
     1,
-    2
+    2,
+    3
   ],
   "artifacts": [
     {
@@ -66,6 +68,30 @@
       "id": 16675099809,
       "bytes": 17603,
       "sha256": "6aa35cc6294b5a271cdad3ba26da542a64161cff5918cf9c5fbcf17342e90254"
+    },
+    {
+      "name": "recovery-held-pre-0",
+      "id": 16674084363,
+      "bytes": 13041,
+      "sha256": "a3ef3f4bbd49c2ef50eac4c01eb82bddc5c996f6f5e63da4589ae47830c42b57"
+    },
+    {
+      "name": "recovery-held-final-0",
+      "id": 16679675062,
+      "bytes": 24691,
+      "sha256": "6681d66011969dd2782b901572a7bb8f87b1f137ff5756cf2856cbcfc27a75c3"
+    },
+    {
+      "name": "recovery-held-pre-3",
+      "id": 16675086822,
+      "bytes": 11783,
+      "sha256": "b7af51343d4d73d9b9aaee2c15817de0f6e907fa0c862bf26aa20b08b11afc4f"
+    },
+    {
+      "name": "recovery-held-final-3",
+      "id": 16678167810,
+      "bytes": 22153,
+      "sha256": "053171108b58af309e7a355f6300be74060070353e77a47d21eb16ea3a9f705f"
     }
   ]
 }
