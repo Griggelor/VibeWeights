@@ -49,7 +49,7 @@ def append(d,key,meta,status,parents,expected=None):
                      kind='hypothesis' if status=='HYPOTHESIS' else 'semantic',
                      status=status,expected=expected,parents=parents,metadata=meta)
 
-def candidates(d,world):
+def candidates(d,world,*,anchored=False):
     # A bounded, explicit local memory candidate view. No values are serialized
     # to the language model. No ranking or global expert routing.
     rows=d.db.execute("SELECT k.id FROM knowledge_v1 k JOIN knowledge_heads_v1 h ON h.id=k.id WHERE k.scope=? AND k.topic=? AND k.status='VERIFIED' ORDER BY k.id LIMIT 65",
@@ -66,11 +66,18 @@ def candidates(d,world):
             raise
         d._current(rid)
         f=meta['fact']
-        out.append(dict(record=rid,subject=f['subject'],relation=f['relation']))
+        item=dict(record=rid,subject=f['subject'],relation=f['relation'])
+        if anchored:
+            anchor=meta.get('identity_anchor')
+            if anchor is None:continue
+            from .semantic_dialogue_bridge import literal_anchor
+            require(literal_anchor(f['subject'],anchor),'stored identity anchor binding')
+            item['anchor']=anchor
+        out.append(item)
     require(len(out)<=16,'linguistic candidate list budget')
     return tuple(out)
 
-def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None,proposal_id=None,expected=None,interpret_text=False,revision_bound=False):
+def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None,proposal_id=None,expected=None,interpret_text=False,revision_bound=False,identity_anchor=None,guarded_match=False):
     """Same application transaction; all input fields are trusted host actions.
 
     A private owner may recall across their own sessions. Explicit world IDs
@@ -79,7 +86,12 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
     mode.journal.check(session);identifier(world)
     require(session!=NAMESPACE and type(text) is str and 0<len(text.strip())<=4096 and len(text)<=4096,'linguistic dialogue text/session')
     require(action in ('propose','adopt','recall','withdraw'),'linguistic explicit host action')
-    require(type(interpret_text) is bool and type(revision_bound) is bool,'linguistic interpretation flags')
+    require(type(interpret_text) is bool and type(revision_bound) is bool and type(guarded_match) is bool,'linguistic interpretation flags')
+    require(not guarded_match or (interpret_text and action=='recall'),'guarded local recall only')
+    if identity_anchor is not None:
+        require(action=='propose' and not revision_bound and expected is None,'anchor only for initial proposal')
+        identity_anchor=phrase(identity_anchor,160)
+        require(len(identity_anchor)>=3,'nontrivial explicit entity anchor')
     require(not revision_bound or (interpret_text and action=='propose' and expected is not None),'explicit revision target required')
     if interpret_text:
         require(action in ('propose','recall') and fact is query is proposal_id is None and
@@ -98,7 +110,7 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
     adapter=None;selected=None;snapshot=();no_match=False;target=None
     if interpret_text:
         from .semantic_dialogue_bridge import interpret
-        if action=='recall':snapshot=candidates(d,world)
+        if action=='recall':snapshot=candidates(d,world,anchored=guarded_match)
         if revision_bound:
             from .semantic_dialogue_bridge import interpret_revision
             rec,meta=checked(d,expected)
@@ -106,8 +118,12 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
                     and head(d,rec.key)==expected,'live matching revision required')
             d._current(expected)
             target=dict(record=expected,subject=meta['fact']['subject'],relation=meta['fact']['relation'])
+            identity_anchor=meta.get('identity_anchor')
             value,adapter=interpret_revision(mode.teacher,text,target)
             obj=None if value is None else dict(subject=target['subject'],relation=target['relation'],value=value)
+        elif guarded_match:
+            from .semantic_dialogue_bridge import interpret_guarded_match
+            obj,adapter=interpret_guarded_match(mode.teacher,text,snapshot)
         else:
             obj,adapter=interpret(mode.teacher,text,action,snapshot)
         no_match=obj is None
@@ -119,7 +135,7 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
     uid=uuid.uuid4().hex
     with d.application_transaction():
         if interpret_text and action=='recall':
-            require(candidates(d,world)==snapshot,'linguistic candidate snapshot changed')
+            require(candidates(d,world,anchored=guarded_match)==snapshot,'linguistic candidate snapshot changed')
         if revision_bound:
             rec,meta=checked(d,expected)
             require(rec.status=='VERIFIED' and meta['world']==world and head(d,rec.key)==expected
@@ -137,11 +153,24 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
         elif action=='propose':
             key=fkey(d,world,fact['subject'],fact['relation'])
             require(head(d,key)==expected,'stale linguistic target')
+            # Preserve established anchors on every correction path. Never let
+            # a new model phrasing silently redirect an anchored identity.
+            if expected is not None:
+                old,prior=checked(d,expected)
+                prior_anchor=prior.get('identity_anchor')
+                if prior_anchor is not None:
+                    require(identity_anchor is None or identity_anchor==prior_anchor,'immutable identity anchor')
+                    identity_anchor=prior_anchor
+            if identity_anchor is not None:
+                from .semantic_dialogue_bridge import literal_anchor
+                require(literal_anchor(fact['subject'],identity_anchor),'anchor missing in proposed subject')
+                if expected is None:require(literal_anchor(text,identity_anchor),'anchor missing in source utterance')
             meta=dict(fact_contract=CONTRACT,type='linguistic-proposal',world=world,fact=fact,
                       target_key=key,expected=expected,source_session=session,source_turn=user.id,
                       meaning='unverified-model-proposal' if adapter is not None else 'unverified-host-annotation')
             if adapter is not None:meta['adapter']=adapter
             if revision_bound:meta['revision_bound']=expected
+            if identity_anchor is not None:meta['identity_anchor']=identity_anchor
             r=append(d,d.prefix+':proposal:'+uid,meta,'HYPOTHESIS',(user.id,))
             out.update(record=r.id,status='HYPOTHESIS',statement=fact,output='Proposed statement; not adopted or independently verified.')
         elif action=='adopt':
@@ -159,6 +188,7 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
                       source_session=p['source_session'],source_turn=p['source_turn'],
                       adoption_session=session,adoption_turn=user.id,proposal=h.id,proposal_sha256=pin(p),
                       meaning='explicitly-adopted-fictional-world-assumption')
+            if 'identity_anchor' in p:meta['identity_anchor']=p['identity_anchor']
             r=append(d,p['target_key'],meta,'VERIFIED',(p['source_turn'],user.id),expected)
             out.update(record=r.id,status='SCOPED_ASSUMPTION',statement=p['fact'],output='Adopted in this fictional world: '+statement(p['fact']))
         else:
@@ -170,6 +200,7 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
                 require(old.status=='VERIFIED' and m['type']=='linguistic-adoption','live adopted linguistic statement required')
                 meta=dict(fact_contract=CONTRACT,type='linguistic-withdrawal',world=world,fact=m['fact'],
                           withdrawal_session=session,withdrawal_turn=user.id,meaning='withdrawn-fictional-world-assumption')
+                if 'identity_anchor' in m:meta['identity_anchor']=m['identity_anchor']
                 r=append(d,key,meta,'INVALIDATED',(user.id,),expected)
                 out.update(record=r.id,status='WITHDRAWN',output='Statement withdrawn from this fictional world.')
             elif rid is not None:
@@ -184,7 +215,8 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
                                 r.parents==(m['source_turn'],m['adoption_turn']),'linguistic adopted lineage')
                         h,p=checked(d,m['proposal'])
                         require(h.status=='HYPOTHESIS' and p['type']=='linguistic-proposal' and pin(p)==m['proposal_sha256']
-                                and p['fact']==m['fact'] and p['source_turn']==m['source_turn'] and p['target_key']==key,
+                                and p['fact']==m['fact'] and p['source_turn']==m['source_turn'] and p['target_key']==key
+                                and p.get('identity_anchor')==m.get('identity_anchor'),
                                 'linguistic exact adoption receipt')
                         out.update(record=r.id,status='SCOPED_ASSUMPTION',statement=m['fact'],
                                    output='In this fictional world: '+statement(m['fact']))
