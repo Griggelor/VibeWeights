@@ -6,6 +6,8 @@
 
 Status: Nutzerentscheidung und verbindliche Ziel-/Abnahmeanforderung; keine Implementierung oder nachgewiesene allgemeine Sprachkompetenz. Ergänzt [Vision v0.5](VISION_ARCHITEKTUR_v05.md), [Knowledge-first](KNOWLEDGE_FIRST_LEARNING.md), [Memory v0.7](MEMORY_ARCHITECTURE_v07.md) und die [aktive Roadmap](ACTIVE_ROADMAP.md). Die fünf Entwicklungsziele bleiben bestehen. Die laufende native Gewichtsentwicklung wird zuerst begrenzt abgeschlossen; dieser Strang wird nicht als zweite parallele Runtime aufgebaut.
 
+**Ergänzung 14.12.2026:** [Physik als Curriculum für kausales Weltmodelllernen](EVOLUTIONARY_WORLD_MODEL.md) konkretisiert DL2–DL4 durch Vorhersagen, Interventionen, Widersprüche, Revision und soziale Bewährung; keine Gate-Waiver.
+
 ## Ziel und Abgrenzung
 
 Normale sprachlich-logische Interaktion ist eine eigenständige Lernquelle, nicht nur ein Feedbacksignal, ein Chatlog oder ein Trigger für Gewichtsoptimierung. Nutzer und System können gemeinsam neue Erkenntnisse entwickeln, die keiner vorher vollständig hatte. Dazu zählen Fakten, Relationen, Kausalhypothesen, Argumente/Gegenargumente, abstrahierte Prinzipien, Methoden und metakognitive Strategien. Auch Fragen, Unsicherheit und widerlegte Annahmen sind relevante Erfahrungen. Ein erkannter Zusammenhang ist noch kein Beweis; Nutzerzustimmung, Präferenz, logische Gültigkeit und empirische Wahrheit sind getrennte Signale.
