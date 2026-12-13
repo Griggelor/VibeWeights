@@ -70,7 +70,7 @@ def candidates(d,world):
     require(len(out)<=16,'linguistic candidate list budget')
     return tuple(out)
 
-def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None,proposal_id=None,expected=None,interpret_text=False):
+def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None,proposal_id=None,expected=None,interpret_text=False,revision_bound=False):
     """Same application transaction; all input fields are trusted host actions.
 
     A private owner may recall across their own sessions. Explicit world IDs
@@ -79,7 +79,8 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
     mode.journal.check(session);identifier(world)
     require(session!=NAMESPACE and type(text) is str and 0<len(text.strip())<=4096 and len(text)<=4096,'linguistic dialogue text/session')
     require(action in ('propose','adopt','recall','withdraw'),'linguistic explicit host action')
-    require(type(interpret_text) is bool,'linguistic interpretation flag')
+    require(type(interpret_text) is bool and type(revision_bound) is bool,'linguistic interpretation flags')
+    require(not revision_bound or (interpret_text and action=='propose' and expected is not None),'explicit revision target required')
     if interpret_text:
         require(action in ('propose','recall') and fact is query is proposal_id is None and
                 mode.teacher is not None and mode.allow_local_text is True,'explicit local linguistic interpretation permission')
@@ -94,11 +95,21 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
         require(type(query) is dict and set(query)=={'subject','relation'},'typed linguistic query')
         query={k:phrase(v,160) for k,v in query.items()}
     d=DialogueLearning(mode.ledger,mode.access,scope=mode.scope,session=NAMESPACE)
-    adapter=None;selected=None;snapshot=();no_match=False
+    adapter=None;selected=None;snapshot=();no_match=False;target=None
     if interpret_text:
         from .semantic_dialogue_bridge import interpret
         if action=='recall':snapshot=candidates(d,world)
-        obj,adapter=interpret(mode.teacher,text,action,snapshot)
+        if revision_bound:
+            from .semantic_dialogue_bridge import interpret_revision
+            rec,meta=checked(d,expected)
+            require(rec.status=='VERIFIED' and meta['type']=='linguistic-adoption' and meta['world']==world
+                    and head(d,rec.key)==expected,'live matching revision required')
+            d._current(expected)
+            target=dict(record=expected,subject=meta['fact']['subject'],relation=meta['fact']['relation'])
+            value,adapter=interpret_revision(mode.teacher,text,target)
+            obj=None if value is None else dict(subject=target['subject'],relation=target['relation'],value=value)
+        else:
+            obj,adapter=interpret(mode.teacher,text,action,snapshot)
         no_match=obj is None
         if action=='propose':fact=obj
         elif obj is not None:
@@ -109,6 +120,12 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
     with d.application_transaction():
         if interpret_text and action=='recall':
             require(candidates(d,world)==snapshot,'linguistic candidate snapshot changed')
+        if revision_bound:
+            rec,meta=checked(d,expected)
+            require(rec.status=='VERIFIED' and meta['world']==world and head(d,rec.key)==expected
+                    and dict(record=expected,subject=meta['fact']['subject'],relation=meta['fact']['relation'])==target,
+                    'linguistic revision snapshot changed')
+            d._current(expected)
         user=d.turn(uid+'-user','user',text)
         out=dict(task='dialogue.scoped-language-fact',action=action,world=world,scope=mode.scope,
                  user_turn=user.id,record=None,status='UNKNOWN',verified=False,empirically_verified=False,
@@ -124,6 +141,7 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
                       target_key=key,expected=expected,source_session=session,source_turn=user.id,
                       meaning='unverified-model-proposal' if adapter is not None else 'unverified-host-annotation')
             if adapter is not None:meta['adapter']=adapter
+            if revision_bound:meta['revision_bound']=expected
             r=append(d,d.prefix+':proposal:'+uid,meta,'HYPOTHESIS',(user.id,))
             out.update(record=r.id,status='HYPOTHESIS',statement=fact,output='Proposed statement; not adopted or independently verified.')
         elif action=='adopt':
