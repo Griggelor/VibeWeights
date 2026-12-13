@@ -1,0 +1,15 @@
+{
+  "contract": "dev449-independent-multiprompt-audit-v1",
+  "scope": "disabled",
+  "baseline": {
+    "run": 48782915201,
+    "id": 16522982341,
+    "name": "one",
+    "sha256": "41916f08675f1b46fb76248670eb3c19e42e82c0393616a28f30def1e104b6ab",
+    "report_sha256": "1a66b62d6a79c0891b8e22774bbb0e16b34d20beae9133c5e3da5078eec21dff"
+  },
+  "source_blob": "5793a591c54595d8db13cea01831dee3bb24a1ce",
+  "pre": null,
+  "final": null,
+  "qualification_plan_sha256": null
+}
