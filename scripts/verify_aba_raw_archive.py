@@ -12,6 +12,7 @@ import stat
 import zipfile
 
 LIMIT=512*1024**2
+PINNED_MEMBER_LIMIT=1024**3
 CHUNK=1024**2
 MAX_MEMBERS=2048
 
@@ -42,7 +43,17 @@ def verify(path,pin):
             'outer digest or size mismatch: '+path.name)
     with zipfile.ZipFile(path) as z:
         info=z.infolist()
-        require(0<len(info)<=MAX_MEMBERS and sum(m.file_size for m in info)<=LIMIT,
+        declared=pin.get('member_bytes')
+        member_limit=LIMIT
+        if declared is not None:
+            require(type(declared) is dict and type(pin.get('member_sha256')) is dict
+                    and set(declared)==set(pin['member_sha256'])
+                    and type(pin.get('bytes')) is int and pin['bytes']==n
+                    and all(type(v) is int and 0<=v<=PINNED_MEMBER_LIMIT for v in declared.values())
+                    and sum(declared.values())<=PINNED_MEMBER_LIMIT,
+                    'exact bounded large member pins')
+            member_limit=sum(declared.values())
+        require(0<len(info)<=MAX_MEMBERS and sum(m.file_size for m in info)<=member_limit,
                 'member bounds')
         names=set();files={}
         for m in info:
@@ -51,11 +62,18 @@ def verify(path,pin):
             require(name not in names and not stat.S_ISLNK(m.external_attr>>16),'duplicate or symlink')
             names.add(name)
             if not m.is_dir():
-                h=hashlib.sha256()
+                if declared is not None:
+                    require(name in declared and m.file_size==declared[name],'pinned member length')
+                h=hashlib.sha256();read=0
                 with z.open(m) as f:
                     while block:=f.read(CHUNK):
+                        read+=len(block)
+                        require(read<=m.file_size,'streamed member length bound')
                         h.update(block)
+                require(read==m.file_size,'streamed member length mismatch')
                 files[name]={'bytes':m.file_size,'sha256':h.hexdigest()}
+        if declared is not None:
+            require(set(declared)==set(files),'pinned member length set')
         if 'member_sha256' in pin:
             require(type(pin['member_sha256']) is dict and set(pin['member_sha256'])==set(files),
                     'pinned member set')
