@@ -49,7 +49,28 @@ def append(d,key,meta,status,parents,expected=None):
                      kind='hypothesis' if status=='HYPOTHESIS' else 'semantic',
                      status=status,expected=expected,parents=parents,metadata=meta)
 
-def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None,proposal_id=None,expected=None):
+def candidates(d,world):
+    # A bounded, explicit local memory candidate view. No values are serialized
+    # to the language model. No ranking or global expert routing.
+    rows=d.db.execute("SELECT k.id FROM knowledge_v1 k JOIN knowledge_heads_v1 h ON h.id=k.id WHERE k.scope=? AND k.topic=? AND k.status='VERIFIED' ORDER BY k.id LIMIT 65",
+                      (d.scope,d.prefix+':language-facts')).fetchall()
+    require(len(rows)<=64,'linguistic candidate scan budget')
+    out=[]
+    for (rid,) in rows:
+        rec,meta=checked(d,rid)
+        require(meta['type']=='linguistic-adoption','linguistic candidate contract')
+        if meta['world']!=world:continue
+        try:d.ledger.current_verified(rid,d.access)
+        except ContractError as e:
+            if str(e)=='current verified knowledge required':continue
+            raise
+        d._current(rid)
+        f=meta['fact']
+        out.append(dict(record=rid,subject=f['subject'],relation=f['relation']))
+    require(len(out)<=16,'linguistic candidate list budget')
+    return tuple(out)
+
+def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None,proposal_id=None,expected=None,interpret_text=False):
     """Same application transaction; all input fields are trusted host actions.
 
     A private owner may recall across their own sessions. Explicit world IDs
@@ -58,8 +79,13 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
     mode.journal.check(session);identifier(world)
     require(session!=NAMESPACE and type(text) is str and 0<len(text.strip())<=4096 and len(text)<=4096,'linguistic dialogue text/session')
     require(action in ('propose','adopt','recall','withdraw'),'linguistic explicit host action')
-    require((fact is not None)==(action=='propose') and (query is not None)==(action in ('recall','withdraw')) and
-            (proposal_id is not None)==(action=='adopt'),'linguistic action fields')
+    require(type(interpret_text) is bool,'linguistic interpretation flag')
+    if interpret_text:
+        require(action in ('propose','recall') and fact is query is proposal_id is None and
+                mode.teacher is not None and mode.allow_local_text is True,'explicit local linguistic interpretation permission')
+    else:
+        require((fact is not None)==(action=='propose') and (query is not None)==(action in ('recall','withdraw')) and
+                (proposal_id is not None)==(action=='adopt'),'linguistic action fields')
     if proposal_id is not None:integer(proposal_id)
     if expected is not None:integer(expected)
     require(action!='recall' or expected is None,'read-only linguistic revision')
@@ -68,18 +94,36 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
         require(type(query) is dict and set(query)=={'subject','relation'},'typed linguistic query')
         query={k:phrase(v,160) for k,v in query.items()}
     d=DialogueLearning(mode.ledger,mode.access,scope=mode.scope,session=NAMESPACE)
+    adapter=None;selected=None;snapshot=();no_match=False
+    if interpret_text:
+        from .semantic_dialogue_bridge import interpret
+        if action=='recall':snapshot=candidates(d,world)
+        obj,adapter=interpret(mode.teacher,text,action,snapshot)
+        no_match=obj is None
+        if action=='propose':fact=obj
+        elif obj is not None:
+            selected=obj
+            q=next(c for c in snapshot if c['record']==obj)
+            query=dict(subject=q['subject'],relation=q['relation'])
     uid=uuid.uuid4().hex
     with d.application_transaction():
+        if interpret_text and action=='recall':
+            require(candidates(d,world)==snapshot,'linguistic candidate snapshot changed')
         user=d.turn(uid+'-user','user',text)
         out=dict(task='dialogue.scoped-language-fact',action=action,world=world,scope=mode.scope,
                  user_turn=user.id,record=None,status='UNKNOWN',verified=False,empirically_verified=False,
                  autonomous_extraction=False,output='No current adopted statement in this fictional world.')
-        if action=='propose':
+        if adapter is not None:
+            out.update(adapter=adapter,model_interpreted=True,interpretation_verified=False)
+        if no_match:
+            out['output']='No unambiguous linguistic interpretation.'
+        elif action=='propose':
             key=fkey(d,world,fact['subject'],fact['relation'])
             require(head(d,key)==expected,'stale linguistic target')
             meta=dict(fact_contract=CONTRACT,type='linguistic-proposal',world=world,fact=fact,
                       target_key=key,expected=expected,source_session=session,source_turn=user.id,
-                      meaning='unverified-host-annotation')
+                      meaning='unverified-model-proposal' if adapter is not None else 'unverified-host-annotation')
+            if adapter is not None:meta['adapter']=adapter
             r=append(d,d.prefix+':proposal:'+uid,meta,'HYPOTHESIS',(user.id,))
             out.update(record=r.id,status='HYPOTHESIS',statement=fact,output='Proposed statement; not adopted or independently verified.')
         elif action=='adopt':
@@ -101,6 +145,7 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
             out.update(record=r.id,status='SCOPED_ASSUMPTION',statement=p['fact'],output='Adopted in this fictional world: '+statement(p['fact']))
         else:
             key=fkey(d,world,query['subject'],query['relation']);rid=head(d,key)
+            if selected is not None:require(rid==selected,'selected linguistic revision changed')
             if action=='withdraw':
                 require(rid is not None and rid==expected,'exact current linguistic revision required')
                 old,m=checked(d,rid)
@@ -125,6 +170,7 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
                                 'linguistic exact adoption receipt')
                         out.update(record=r.id,status='SCOPED_ASSUMPTION',statement=m['fact'],
                                    output='In this fictional world: '+statement(m['fact']))
+        if adapter is not None and out['status']=='SCOPED_ASSUMPTION':out['output']='Unverified model interpretation of the question. '+out['output']
         reply=d.turn(uid+'-assistant','assistant',out['output']);out['assistant_turn']=reply.id
         mode.learning.record(session,text,out,{})
         d.db.execute('INSERT INTO turns(session,request,response) VALUES(?,?,?)',(session,text,json.dumps(out,ensure_ascii=False,allow_nan=False)))
