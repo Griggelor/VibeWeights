@@ -1,0 +1,25 @@
+{
+  "contract": "dev466-native-matched-construction-v1",
+  "enabled": false,
+  "aggregate": {
+    "run": 49155077819,
+    "head": "970815b88a70f69ba86af31c8ca2448a98f6e755",
+    "id": 16697498400,
+    "name": "phi-native-causal-joint-aggregate",
+    "bytes": 3015,
+    "sha256": "3568201fd32729065231e751a7d6f7bf907e19975699c4c38d11280c3e3d54cb"
+  },
+  "prior_audit": {
+    "run": 49168852380,
+    "head": "88d73eee66601b5721470d37bf6b8ac801355f58",
+    "id": 16699805079,
+    "name": "phi-independent-causal-joint-audit",
+    "bytes": 1902,
+    "sha256": "82d13f6397eed6fb5ff976af1f55da89b977d376c1f41742f7cd52a5c7be4cb3"
+  },
+  "baseline": null,
+  "baseline_audit": null,
+  "cohort_sha256": "2f4f01e502b25fdc339e8fffffaf0360ad876b9e223fafb327741b4ecf52ed58",
+  "retained_training_authorized": false,
+  "admission": false
+}
