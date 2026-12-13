@@ -22,7 +22,7 @@ def gate(p):
     if not p['qualified']:
         require(p['independent_audit'] is None,'disabled without independent audit');return False
     a=p['independent_audit']
-    require(set(a)=={'run','head','id','zip_sha256','name'} and type(a['run']) is int and a['run']>0 and a['run']!=ORIGINAL['run'] and type(a['id']) is int and a['id']>0 and train.digest(a['zip_sha256']) and isinstance(a['head'],str) and len(a['head'])==40 and all(c in '0123456789abcdef' for c in a['head']) and a['name']=='phi-independent-greedy-saved-array-audit','exact independent audit identity')
+    require(isinstance(a,dict) and set(a)=={'run','head','id','zip_sha256','name'} and type(a['run']) is int and a['run']>0 and a['run']!=ORIGINAL['run'] and type(a['id']) is int and a['id']>0 and train.digest(a['zip_sha256']) and isinstance(a['head'],str) and len(a['head'])==40 and all(c in '0123456789abcdef' for c in a['head']) and a['name']=='phi-independent-greedy-saved-array-audit','exact independent audit identity')
     return True
 def check():
     for path,pin in PINS.items():
