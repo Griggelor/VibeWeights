@@ -16,6 +16,8 @@ The long-term ambition is a system that becomes more capable through use, with l
 
 [Architecture](#architecture) · [Memory](#memory-and-context) · [Expert Factory](#expert-factory-and-vibeweighting) · [Bootstrap and assimilation](#bootstrap-and-assimilation) · [Evolution](#continual-learning-and-evolution) · [Research](#research-foundations) · [Status](#current-research-status) · [Quick start](#quick-start) · [Roadmap](#roadmap)
 
+**Current target and verified assimilation status (13.12.2026):** [Assimilation target and evidence](docs/ASSIMILATION_TARGET_AND_STATUS.md). Structural and bounded social competence integration demonstrated; native conversational knowledge and weight assimilation gates remain negative. Language-first population evolution is the goal, not isolated numerical optimization.
+
 **Current research priority (13.12.2026):** [Evolutionary conversational learning](docs/EVOLUTIONARY_CONVERSATIONAL_LEARNING.md): genuine linguistic facts, open dialogue, durable knowledge and independent expert offspring; numerical tests only as enabling infrastructure.
 
 **Population-first architecture (13.12.2026):** [Integrated evolutionary learning architecture](docs/POPULATION_FIRST_LEARNING_ARCHITECTURE.md). Independent expert offspring, blind and directed mutation, recombination, consolidation, local learning, import and direct generation share one competitive lifecycle; no live parent rewrite or central cognitive router. Existing goals and admission gates remain unchanged.

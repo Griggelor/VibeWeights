@@ -1,5 +1,7 @@
 # Aktive Forschungs- und Entwicklungsroadmap — dev244, Dialogintegration / DL1 offen, 07.12.2026
 
+**Aktueller Abnahmestand 13.12.2026 (dev476):** [Zielbild und Assimilationsstand](ASSIMILATION_TARGET_AND_STATUS.md). dev473 und dev475 technisch abgeschlossen, wissenschaftliche Gates negativ. Nächster Sprachschritt: positive native Kontext-/Korrektur-/Nichtwissenskontrolle vor weiteren Lernschritten, stabile semantische Identitäten, danach echte soziale Bewährung. Keine Gate-Waiver.
+
 **Nutzerentscheidung 13.12.2026:** [Evolutionäres Lernen aus Sprache](EVOLUTIONARY_CONVERSATIONAL_LEARNING.md) hat nun Forschungspriorität. Freie Konversation, sprachliche Fakten, Korrektur und semantischer Transfer im gemeinsamen evolutionären Environment; isolierte Numerik nur technische Grundlage.
 
 **Priorisierung 13.12.2026:** [Populationszentriertes Gesamtkonzept und E0–E6](POPULATION_FIRST_LEARNING_ARCHITECTURE.md). Keine neue monolithische oder Agent-Skill-Architektur. Nach laufenden Komponentenmessungen gemeinsamer Runtime-Anschluss, vollständige unabhängige Nachkommen, gerichtete und blinde Mutation, echte konkurrierende Bewährung und weitere Generationen. Der LGM ist ein zusätzlicher Geburtspfad. Historische negative P0- und Phi-Ergebnisse erhalten.
