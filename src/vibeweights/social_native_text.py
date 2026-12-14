@@ -30,6 +30,8 @@ class TextPeer:
         raise NotImplementedError
     def propose_text(self,question,limit):
         raise NotImplementedError
+    def refine_text(self,question,own,peers,limit):
+        raise NotImplementedError
 
 def validate_population(pop):
     require(pop.credit_policy==POLICY and pop.output_width==1 and len(pop.cores)<=MAX_MEMBERS
@@ -44,11 +46,14 @@ def question(value):
     return value
 
 def normalize_budget(b):
-    require(type(b) is dict and set(b)=={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
+    required={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
+    require(type(b) is dict and set(b) in (required,required|{'exchange_rounds'})
             and all(type(v) is int for v in b.values())
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
-            and 1<=b['max_total_output_tokens']<=MAX_FORWARD*MAX_TOKENS,'explicit native text budget')
+            and 1<=b['max_total_output_tokens']<=MAX_FORWARD*MAX_TOKENS
+            and ('exchange_rounds' not in b or (b['exchange_rounds']==1 and b['max_members']<=3)),
+            'explicit native text budget')
     return dict(b)
 
 def validate_reply(value,limit):
@@ -65,8 +70,8 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
             shot_ids,exploration_members,learn,budget,chain,*,selection_intervention=None,selection_exclusions=None):
     """Reuse the already decided local membership, existing head updates and journal.
 
-    Text proposals are independent per episode, so deletion counterfactuals
-    are exact subsets of the same actual responses, not new generations.
+    Independent mode reuses exact subsets of actual responses. Optional
+    exchange mode recomputes peer-conditioned responses for each intervention.
     The verifier receives sorted TEXT only (no owner IDs, no competence labels).
     A full group can be evaluated but no answer is automatically released.
     """
@@ -75,9 +80,14 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     from .social_serial import credit
     require(pop.db.in_transaction,'existing social transaction required')
     validate_population(pop);question(payload);budget=normalize_budget(budget)
-    group=sorted(members);limit=budget['max_output_tokens']
-    require(len(group)<=budget['max_members'] and len(group)<=budget['max_native_calls']
-            and len(group)*limit<=budget['max_total_output_tokens'],'native text aggregate budget exceeded')
+    group=sorted(members);limit=budget['max_output_tokens'];exchange=budget.get('exchange_rounds')==1
+    from .social_native_exchange import plan,refine
+    groups,planned=plan(group,exchange)
+    require(len(group)<=budget['max_members'] and planned<=budget['max_native_calls']
+            and planned*limit<=budget['max_total_output_tokens'],'native text aggregate budget exceeded')
+    if exchange:
+        require(all(type(pop.cores[k]).refine_text is not TextPeer.refine_text for k in group),
+                'peer-conditioned native capability required')
     for owner in group:pop.cores[owner].assert_live()
     contributions={}
     for owner in group:
@@ -85,18 +95,29 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         contributions[owner]=validate_reply(core.propose_text(payload,limit),limit)
         core.assert_live()
         events.append(dict(kind=(Op.PROBE if owner in exploration_members else Op.PROPOSE).name,owner=owner,peer=None))
+    # Freeze all actual generations before calling the external verifier.
+    # The verifier never influences a subsequent subgroup response.
+    initial_responses=contributions
+    responses,exchange_receipt,usage=refine(pop,payload,group,groups,initial_responses,limit,exchange)
+    contributions=responses[tuple(group)]
+    require(usage['native_calls']==planned and usage['output_tokens']<=budget['max_total_output_tokens'],
+            'exact native text execution budget')
+    if exchange:
+        for owner in group:
+            if len(group)>1:events.append(dict(kind=Op.LOOP.name,owner=owner,peer=None))
     calls={}
     def assessment(owners):
         key=tuple(sorted(owners))
         if key in calls:return calls[key]
         # Include duplicates: the evaluator may detect contradictory or
         # redundant proposals. No central best-answer selection.
-        values=tuple(sorted(contributions[k]['text'] for k in key))
+        active=responses[key]
+        values=tuple(sorted(active[k]['text'] for k in key))
         ok,u=oracle(values)
         require(type(ok) is bool and type(u) in (float,int) and math.isfinite(u) and -1<=u<=1,
                 'independent text oracle contract')
         require(bool(key) or not ok,'empty text group cannot be verified')
-        result={'verified':bool(ok and all(contributions[k]['terminated'] and contributions[k]['text'].strip() for k in key)),
+        result={'verified':bool(ok and all(active[k]['terminated'] and active[k]['text'].strip() for k in key)),
                 'utility':float(u)}
         calls[key]=result
         return result
@@ -111,6 +132,11 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
             # nonverified partial answer cannot activate a new expert.
             v=solo[k];delta=v['utility']-empty['utility']
             reward=max(-1.,min(1.,delta)) if v['verified'] else min(0.,max(-1.,delta))
+            if exchange and participation[k]>0:
+                # A useful complement need not solve the whole task alone.
+                # Only a verified full result lost in a recomputed removal
+                # intervention with positive utility difference grants this.
+                reward=max(reward,marginal[k])
             changes.append(pop._update(session,episode,k,'',x,reward,.15))
         for owner in group:
             for peer in group:
@@ -124,10 +150,13 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                  shot_ids=shot_ids,members=group,events=events,contributions=contributions,
                  candidate=sorted(v['text'] for v in contributions.values()),verified=full['verified'],
                  released=None,utility=full['utility'],without=without,marginal=marginal,updates=changes,
-                 core_calls=len(group),oracle_calls=len(calls),
+                 core_calls=usage['native_calls'],oracle_calls=len(calls),
                  native_text=dict(contract=POLICY,budget=budget,empty=empty,solo=solo,participation=participation,
-                    independent=independent,actual_output_tokens=sum(len(v['tokens']) for v in contributions.values()),
+                    independent=independent,actual_output_tokens=usage['output_tokens'],
                     release_authorized=False,semantic_truth_proven=False))
+    if exchange:
+        receipt['native_text'].update(exchange=exchange_receipt,actual_prefix_tokens=usage['prefix_tokens'],
+                                      planned_native_calls=planned)
     if len(chain)>1:receipt['population_sha256']=chain[-1][1]
     if selection_intervention is not None:receipt['selection_intervention']=list(selection_intervention)
     if selection_exclusions is not None:receipt['selection_exclusions']=list(selection_exclusions)
