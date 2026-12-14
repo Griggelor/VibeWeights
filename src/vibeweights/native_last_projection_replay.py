@@ -11,7 +11,8 @@ import torch
 import torch.nn.functional as F
 from .dialogue_learning import require
 from .native_semantic_offspring import actual_ce,RANK
-from .native_full_material import state_sha
+from .native_full_material import state_sha,tensor_sha
+from .dialogue_learning import pin
 
 CONTRACT='native-last-projection-replay-v1'
 
@@ -57,7 +58,12 @@ class LastProjectionReplay:
             self.rows.append(row)
         self.capture_seconds=time.monotonic()-start
         require(state_sha(model)==self.parent_sha,'immutable source capture')
+        self.cache_sha=self._cache_identity()
         self.qualified=False
+
+    def _cache_identity(self):
+        return pin(dict(source=self.parent_sha,rows=[{k:tensor_sha(v) for k,v in row.items()} for row in self.rows],
+                        examples=[{k:tensor_sha(e[k]) for k in ('input_ids','target_ids')} for e in self.examples]))
 
     def _logits(self,row):
         y=self.module(row['projection_input'])
@@ -74,7 +80,7 @@ class LastProjectionReplay:
         """Actual native vs replay loss/gradient at zero and nonzero residual.
         A deterministic bounded nonzero probe is not training or a weight write.
         """
-        require(state_sha(self.model)==self.parent_sha,'exact cache parent state')
+        require(state_sha(self.model)==self.parent_sha and self.cache_sha==self._cache_identity(),'exact cache parent state and input identity')
         w=self.module.weight;outdim,indim=w.shape
         require(min(outdim,indim)>=RANK,'bounded rank')
         g=torch.Generator().manual_seed(seed)
@@ -97,13 +103,14 @@ class LastProjectionReplay:
         require(state_sha(self.model)==self.parent_sha,'native source unchanged by parity probes')
         self.qualified=True
         return dict(contract=CONTRACT,parent_state_sha256=self.parent_sha,examples=len(self.rows),
-                    capture_seconds=self.capture_seconds,parity_seconds=time.monotonic()-start,
+                    capture_seconds=self.capture_seconds,parity_seconds=time.monotonic()-start,cache_sha256=self.cache_sha,
                     cases=cases,all_logits_exact=True,all_gradients_exact=True,training_steps=0,admission=False)
 
     def fit(self,*,steps,seed=518):
         """Optional future use, subject to caller's separate experiment authority."""
         from .native_semantic_offspring import construct
-        require(self.qualified and state_sha(self.model)==self.parent_sha,'exact parity-qualified immutable cache')
+        require(self.qualified and state_sha(self.model)==self.parent_sha and self.cache_sha==self._cache_identity(),
+                'exact parity-qualified immutable cache')
         result=construct(self.module,self.loss,steps=steps,seed=seed)
         require(state_sha(self.model)==self.parent_sha,'unchanged native source during cached fit')
         return result
