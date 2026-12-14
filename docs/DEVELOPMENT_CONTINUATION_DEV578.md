@@ -1,0 +1,2 @@
+# dev578 — recursive evidence consolidation and exact cohort regression
+Bind moved cohort functions to original dev298/555/567/571/572 cohort hashes from the original archives. Extend focused regression to dev575/577 pure cohort and diagnostic tests without optional native model dependencies. Consolidate actual evidence, negative generalization and reception invariance, new prospective trials and open limits in RECURSIVE_EVOLUTIONARY_REASONING.md. No policy change. Exact-head full and focused validation pending.
