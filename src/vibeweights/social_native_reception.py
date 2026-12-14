@@ -26,10 +26,12 @@ def features(impulse,own,peer):
     x=torch.cat((feature(impulse,own),feature(impulse,peer)))
     return (x/x.norm()).float()
 
-def head(db,session,owner,width):
+def head(db,session,owner,width,*,upto=None):
     install(db)
-    rows=db.execute('SELECT revision,episode,previous,weights,sha FROM social_reception_heads_v1 WHERE session=? AND owner=? ORDER BY revision',(session,owner)).fetchall()
-    prior='';w=torch.zeros(width,dtype=torch.float32)
+    from .social_reception_lineage import read_seed
+    w,prior=read_seed(db,session,owner,width)
+    rows=db.execute('SELECT revision,episode,previous,weights,sha FROM social_reception_heads_v1 WHERE session=? AND owner=? AND (? IS NULL OR revision<=?) ORDER BY revision',(session,owner,upto,upto)).fetchall()
+    require(upto is None or len(rows)==upto,'reception historical revision missing')
     for i,(rev,episode,previous,raw,sha) in enumerate(rows,1):
         try:v=json.loads(raw)
         except (ValueError,TypeError):require(False,'reception head integrity')

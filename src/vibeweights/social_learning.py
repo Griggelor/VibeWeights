@@ -194,14 +194,16 @@ class SocialPopulation:
         if chain[-1]!=(self.spec,sha):raise ContractError('social session population changed')
         return chain
 
-    def extend(self,session,new_cores,*,expected_sha,allow_reference=False):
+    def extend(self,session,new_cores,*,expected_sha,allow_reference=False,reception_births=None):
         """Explicit authorized additive revision, returning a new runtime handle.
 
         Existing head rows are not copied or modified. An admitted usage
         fragment must have live source evidence in the same Cooperation DB
         and matching output port. Analytic reference cores are opt-in only.
         Old runtime handles fail closed after the revision. No implicit
-        removal or global routing, and no new expert inherits old heads.
+        removal or global routing, and no implicit head inheritance. Optional
+        experimental reception-head birth is an explicit new material seed,
+        never a copy of the parent's observations.
         """
         if self.credit_policy in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1','serial-context-six-persistent-v1'):
             raise ContractError('serial population growth not yet supported')
@@ -218,6 +220,9 @@ class SocialPopulation:
         if self.db.in_transaction:raise ContractError('social growth requires idle store')
         new_cores=tuple(new_cores)
         if not new_cores or len(self.cores)+len(new_cores)>32:raise ContractError('social growth bounds')
+        if reception_births is not None and (self.credit_policy!='native-text-social-v1' or not allow_reference or
+                type(reception_births) is not dict or not reception_births or not set(reception_births)<={c.id for c in new_cores}):
+            raise ContractError('explicit experimental reception births')
         if any(c.id in self.cores for c in new_cores):raise ContractError('social growth cannot replace expert')
         if _hash(self.spec)!=expected_sha:raise ContractError('social population stale revision')
         if {k:c.artifact_sha256 for k,c in sorted(self.cores.items())}!=self.identities:
@@ -261,7 +266,10 @@ class SocialPopulation:
                 if self.db.execute('SELECT 1 FROM social_heads_v1 WHERE session=? AND (owner=? OR peer=?) LIMIT 1',
                                    (session,core.id,core.id)).fetchone():
                     raise ContractError('social growth new identity already has history')
-            social_revisions.append(self.db,session,expected_sha,grown.spec)
+            birth_sha=social_revisions.append(self.db,session,expected_sha,grown.spec)
+            if reception_births is not None:
+                from .social_reception_lineage import create_seeds
+                create_seeds(self.db,session,expected_sha,birth_sha,self.spec,grown.spec,reception_births)
             self.db.commit()
             return grown
         except BaseException:
