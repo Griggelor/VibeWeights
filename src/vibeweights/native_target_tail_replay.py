@@ -81,7 +81,7 @@ class TargetTailReplay(LastProjectionReplay):
                     row['comparisons'][mode]=dict(logits_exact=logits_exact,ce=float(loss.detach()),
                         ce_exact=float(loss.detach())==ref,gradient_exact=torch.equal(ng,grad),
                         gradient_max_abs_error=float((ng-grad).abs().max()),finite=finite,
-                        seconds=seconds,speedup=native_seconds/seconds)
+                        seconds=seconds,speedup=(native_seconds/seconds if seconds>0 and native_seconds>0 else None))
                     del loss,grad
                 cases.append(row)
             finally:h.remove()
