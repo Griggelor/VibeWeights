@@ -83,7 +83,7 @@ class AdaptiveLatentExpert(nn.Module):
 
 
 @torch.no_grad()
-def collect_latent(experts,source,target,*,max_fraction=.25):
+def collect_latent(experts,source,target,*,max_fraction=.25,depth_heads=None,max_private_steps=None):
     """One existing Environment round, local gates, bounded additive transport.
 
     No semantic verification; hypotheses remain hypotheses. Technical checks
@@ -101,8 +101,28 @@ def collect_latent(experts,source,target,*,max_fraction=.25):
             or type(max_fraction) not in (int,float) or not math.isfinite(max_fraction)
             or not 0<max_fraction<=1):
         raise ContractError('adaptive latent population contract')
+    adaptive=depth_heads is not None or max_private_steps is not None
+    if adaptive:
+        from .latent_local_depth import LatentDepthHead
+        if (type(depth_heads) is not dict or set(depth_heads)!={e.id for e in experts}
+                or type(max_private_steps) is not int or not 1<=max_private_steps<=8
+                or any(type(h) is not LatentDepthHead for h in depth_heads.values())):
+            raise ContractError('explicit private depth heads')
+        for e in experts:depth_heads[e.id].assert_live(e)
+    receipts={}
+    class LocalMember:
+        def __init__(self,expert):self.id=expert.id;self.expert=expert
+        def relevant(self,snapshot):return self.expert.relevant(snapshot)
+        def forward(self,snapshot):
+            pair=self.expert._pair(snapshot)
+            if pair is None:raise ContractError('adaptive latent pair missing')
+            d,receipt=self.expert.adaptive_residual(*pair,depth_heads[self.id],max_steps=max_private_steps)
+            if self.id in receipts:raise ContractError('duplicate local depth execution')
+            receipts[self.id]=receipt
+            return (Signal(SCOPE,self.expert.topic,tuple(d[0].cpu().tolist())),)
+    participants=tuple(LocalMember(e) for e in experts) if adaptive else experts
     signal=Signal(SCOPE,INPUT,tuple(torch.cat((source,target),-1)[0].cpu().tolist()))
-    run=Environment(experts,{}).run([signal],(SCOPE,'latent:unverified'),
+    run=Environment(participants,{}).run([signal],(SCOPE,'latent:unverified'),
         limits=Limits(steps=len(experts),rounds=2,signals=len(experts)+1))
     if run['status']!='STAGNATION' or run['value'] is not None or run['faults']:
         raise ContractError('adaptive latent environment fault')
@@ -117,4 +137,9 @@ def collect_latent(experts,source,target,*,max_fraction=.25):
         seen.add(e.id);total+=d
     total=total*torch.minimum(torch.ones_like(total[:,:1]),target.norm(dim=-1,keepdim=True)*max_fraction/
                              total.norm(dim=-1,keepdim=True).clamp_min(1e-12))
-    return total,{'active':sorted(seen),'steps':run['steps'],'status':run['status'],'faults':run['faults']}
+    receipt={'active':sorted(seen),'steps':run['steps'],'status':run['status'],'faults':run['faults']}
+    if adaptive:
+        if set(receipts)!=seen:raise ContractError('exact local depth participation')
+        receipt.update(private_depth=receipts,recurrent_steps=sum(v['actual_recurrent_steps'] for v in receipts.values()),
+                       diagnostic_shadow_steps=0,token_generation_calls=0)
+    return total,receipt
