@@ -20,6 +20,7 @@ SHAPES={
 MAX_CANDIDATES=8
 MAX_ROUNDS=8
 MAX_GENERATIONS=3
+MAX_HISTORICAL_OBSERVATIONS=48
 
 def prefix(d,root):
     return d.prefix+':contest:'+str(root)+':'
@@ -106,15 +107,38 @@ def historical_observations(d,root,m,world,slot):
     require(pin(cm)==m['conflict_sha256'] and cm['slot']==slot and cm['verdict']=='conflict'
             and cm['target']==m['original_model'] and cm['observation_sha256']==pin(ob),
             'exact original adverse observation')
-    return [(o,ob)]+[(r[2],r[3]) for r in historical_rounds(d,root,m,world,slot)]
+    rr=historical_rounds(d,root,m,world,slot)
+    matched=[(r[2],r[3]) for r in rr]
+    # Include standalone observations of the initial model and all previous
+    # candidate sets, even if an old individual observation was not assessed.
+    # Those targets are no longer active, so their evidence set is closed.
+    targets={m['original_model'],*(t for _,c,_,_,_,_ in rr for t in c['targets'])}
+    legacy=[]
+    for rid in ids(d,d.prefix+':observation:',512):
+        rec,meta=d.object(rid)
+        if meta.get('world')!=world or meta.get('slot')!=slot:continue
+        pr,pm=object(d,meta['prediction'],world,'prediction')
+        if pm['target'] not in targets:continue
+        rec,meta=object(d,rid,world,'observation')
+        require(pm['slot']==slot and meta['prediction_sha256']==pin(pm)
+                and rec.parents==(pr.id,meta['source_turn']) and pr.id<rec.id<root.id,
+                'exact historical standalone observation')
+        if rec.id!=o.id:legacy.append((rec,meta))
+    result=[(o,ob),*matched,*legacy]
+    require(len(result)<=MAX_HISTORICAL_OBSERVATIONS and len({r.id for r,_ in result})==len(result),
+            'bounded distinct historical observations')
+    return result
 
 def history_review(d,root,m,world,slot,targets):
     rid=head(d,history_key(d,root.id))
     if rid is None:return None,None
     r,h=object(d,rid,world,'contest-history-assessment')
-    expected=[(o.id,t) for o,_ in historical_observations(d,root,m,world,slot) for t in targets]
+    obs=historical_observations(d,root,m,world,slot)
+    expected=[(o.id,t) for o,_ in obs for t in targets]
     require(h['slot']==slot and h['base']==root.id and h['base_sha256']==pin(m)
-            and h['targets']==targets and [(v['observation'],v['target']) for v in h['verdicts']]==expected,
+            and h['targets']==targets and [(v['observation'],v['target']) for v in h['verdicts']]==expected
+            and h['observations']==[dict(record=o.id,sha256=pin(ob)) for o,ob in obs]
+            and r.parents==(root.id,*[o.id for o,_ in obs],*targets,h['source_turn']),
             'exact complete historical assessment')
     return r,h
 
@@ -172,6 +196,7 @@ def run(d,world,slot,root,m,user,uid,action,data):
         clean.sort(key=lambda v:order[(v['observation'],v['target'])])
         require([(v['observation'],v['target']) for v in clean]==expected,'exact historical coverage')
         result=event('contest-history-assessment',dict(targets=targets,verdicts=clean,reviewer=data['reviewer'],
+                     observations=[dict(record=o.id,sha256=pin(ob)) for o,ob in obs],
                      meaning='retrospective-host-annotations-not-new-experiments'),'OBSERVED',
                      (root.id,*[o.id for o,_ in obs],*targets,user.id),history_key(d,root.id))
         return result,{'comparison_status':'HISTORY_ASSESSED','comparison_generation':m['comparison_generation']}
@@ -198,9 +223,10 @@ def run(d,world,slot,root,m,user,uid,action,data):
         if m.get('comparison_generation',0):
             require(all(c['scenario']!=scenario for _,c,_,_,_,_ in historical_rounds(d,root,m,world,slot)),
                     'previous comparison scenario cannot count as new')
-            _,initial_assessment=object(d,m['conflict'],world,'assessment')
-            _,initial_prediction=object(d,initial_assessment['prediction'],world,'prediction')
-            require(initial_prediction['scenario']!=scenario,'original conflict scenario cannot count as new')
+            for _,ob in historical_observations(d,root,m,world,slot):
+                if ob['type']=='observation':
+                    _,prior_prediction=object(d,ob['prediction'],world,'prediction')
+                    require(prior_prediction['scenario']!=scenario,'historical standalone scenario cannot count as new')
         result=event('contest',dict(targets=targets,scenario=scenario,predictions=entries),'HYPOTHESIS',
                      (root.id,*[e['prediction'] for e in entries],user.id),prefix(d,root.id)+uid)
         return result,{'comparison_status':'PREDICTIONS_REGISTERED'}
@@ -273,8 +299,12 @@ def run(d,world,slot,root,m,user,uid,action,data):
             prior_comparison_rounds=old_history+closed,reopen_rationale=rationale,
             previous_history_assessment=None if historic_id is None else historic_id.id,source_turn=user.id),
             'CONFLICTED',(root.id,*assessments,*(() if historic_id is None else (historic_id.id,)),user.id),root.id)
+        # Validate the resulting bounded history now, not only after the next
+        # candidate set is created. Failure rolls back the entire operation.
+        _,next_meta=object(d,result.id,world,'model')
+        obs=historical_observations(d,result,next_meta,world,slot)
         return result,dict(comparison_status='REOPENED',comparison_generation=generation,
-                           historical_comparison_rounds=len(old_history)+len(closed))
+                           historical_comparison_rounds=len(old_history)+len(closed),historical_observations=len(obs))
     if len(winners)!=1:return unresolved('no uniquely supported noncontradicted model')
     c,cb=active_target(d,world,slot,winners[0])
     result=append(d,root.key,world,'model',dict(slot=slot,rule=cb['rule'],conditions=cb['conditions'],
