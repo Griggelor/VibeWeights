@@ -15,7 +15,7 @@ MAX_BYTES=16*1024**3
 MAX_TENSOR_BYTES=3*1024**3
 META={'config.json','generation_config.json','tokenizer.json','tokenizer_config.json',
       'special_tokens_map.json','added_tokens.json','tokenizer.model','vocab.json','merges.txt','LICENSE','NOTICE.md'}
-REQUIRED={'config.json','generation_config.json','tokenizer_config.json','LICENSE'}
+REQUIRED={'config.json','generation_config.json','tokenizer_config.json'}
 
 def hexsha(v):return type(v) is str and re.fullmatch('[a-f0-9]{64}',v) is not None
 def file_sha(p):
@@ -48,6 +48,7 @@ def verify(root,expected):
     require(set(env)=={'manifest','sha256'} and env['sha256']==expected and pin(m)==expected
             and m['contract']==CONTRACT and m['admission'] is False and m['training_authorized'] is False
             and m['full_material_owned'] is True and m['parent_weight_fallback'] is False
+            and m['license_asset_present']==('LICENSE' in m['metadata'])
             and hexsha(m['state_sha256']) and hexsha(m['parent_state_sha256']),'exact complete material manifest')
     identifier(m['owner'])
     metadata=m['metadata'];weights=m['tensors']
@@ -117,6 +118,7 @@ def stage(model,source,source_dir,output,*,owner,expected_state):
         m=dict(contract=CONTRACT,owner=owner,model_class=source['model_class'],
                parent_state_sha256=source['state_sha256'],state_sha256=expected_state,
                source_repo=source['repo'],source_revision=source['revision'],metadata=metadata,tensors=tensors,
+               license_asset_present='LICENSE' in metadata,
                payload_bytes=total,full_material_owned=True,parent_weight_fallback=False,
                training_authorized=False,admission=False)
         digest=pin(m)
@@ -154,18 +156,26 @@ def restore_into(model,root,expected):
     require(state_sha(model)==m['state_sha256'],'exact complete restored native state')
     return m
 
-def restore_phi(root,expected):
-    """Reconstruct a full native Phi solely from owned config and weights."""
+def restore_native(root,expected):
+    """Reconstruct a supported full native expert solely from owned material."""
     from transformers import AutoConfig,AutoModelForCausalLM,AutoTokenizer,GenerationConfig
     root=Path(root);m=verify(root,expected)
-    require(m['model_class']=='Phi3ForCausalLM' and m['source_repo']=='microsoft/Phi-4-mini-instruct'
-            and m['source_revision']=='cfbefacb99257ffa30c83adab238a50856ac3083','pinned supported native architecture')
+    supported={
+        ('Phi3ForCausalLM','microsoft/Phi-4-mini-instruct','cfbefacb99257ffa30c83adab238a50856ac3083'):'phi3',
+        ('GraniteMoeForCausalLM','ibm-granite/granite-3.1-1b-a400m-instruct','0da7a48b0276d500ce5922fd2b33944091fc6c09'):'granitemoe'}
+    key=(m['model_class'],m['source_repo'],m['source_revision'])
+    require(key in supported,'pinned supported native architecture')
     metadata=root/'metadata'
     cfg=AutoConfig.from_pretrained(metadata,trust_remote_code=False,local_files_only=True)
-    require(cfg.model_type=='phi3','native Phi config')
+    require(cfg.model_type==supported[key],'exact native model configuration')
     model=AutoModelForCausalLM.from_config(cfg,trust_remote_code=False,dtype=torch.bfloat16,attn_implementation='eager')
     model.eval().requires_grad_(False)
     model.generation_config=GenerationConfig.from_pretrained(metadata,local_files_only=True)
     tok=AutoTokenizer.from_pretrained(metadata,trust_remote_code=False,local_files_only=True)
     restore_into(model,root,expected)
     return model,tok,m
+
+def restore_phi(root,expected):
+    """Compatibility wrapper restricted to the pinned Phi architecture."""
+    require(verify(root,expected)['model_class']=='Phi3ForCausalLM','Phi material required')
+    return restore_native(root,expected)
