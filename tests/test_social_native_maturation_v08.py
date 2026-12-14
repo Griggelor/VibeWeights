@@ -81,3 +81,17 @@ def test_actual_native_text_protocol_negative_group_effect_overrides_solo():
         assert all(x['solo_target']==1. for x in r['native_text']['social_maturation']['activation'].values())
         assert not r['verified'] and r['released'] is None
     finally:c.close()
+
+
+def test_truncated_positive_raw_utility_cannot_mask_verified_removal():
+    c=Cooperation()
+    try:
+        z=SocialPopulation(c,[Peer('a','correct'),Peer('b','correct',False)],width=1,
+                           credit_policy=POLICY,impulse_source_sha256='b'*64)
+        r=z.run('s','e',[1.],'Answer?',lambda v:(bool(v),1. if v else 0.),oracle_id='fixture',
+                text_budget={**B,'causal_social_credit':1},all_active=True)
+        assert not r['verified'] and r['utility']==1.
+        assert r['native_text']['social_maturation']['activation']['b']['target']==-1.
+        assert r['native_text']['social_maturation']['activation']['a']['target']==1.
+        assert r['native_text']['actual_prefix_tokens']==2
+    finally:c.close()
