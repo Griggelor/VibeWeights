@@ -1,0 +1,49 @@
+name: Language dev499 actual generated world model review
+on:
+  pull_request:
+    paths:
+      - 'evidence/v08-dev499-generated-world-review.json'
+      - '.github/workflows/reviewed-generated-world-models.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - shell: bash
+        run: |
+          python -m pip install numpy==2.3.5
+          python -m pip install -e ".[test]"
+          python -m pytest -q tests/test_generated_model_review_v08.py
+      - name: Fetch exact original native experiment
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49236355641" | jq -e '.head_sha=="df9c5e7d965bef35ed1efa3ec94e72de4dc60a5a" and .status=="completed" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49236355641/artifacts" | jq -e '[.artifacts[]|select(.id==16728845207 and .name=="native-generated-world-models" and .size_in_bytes==28913 and .digest=="sha256:7d1a21733879782247bc234071db1abbf8385608982c5cd92202aa5086fe9845" and .expired==false)]|length==1'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16728845207/zip" > original.zip
+      - name: Apply exact full-text review
+        shell: bash
+        run: |
+          python scripts/review_native_generated_world_models.py --archive original.zip --sha256 7d1a21733879782247bc234071db1abbf8385608982c5cd92202aa5086fe9845 --review evidence/v08-dev499-generated-world-review.json --output reviewed
+          python -c "import json; r=json.load(open('reviewed/review-report.json')); assert not r['proposal_pair_eligible'] and r['selection']['comparison_status']=='UNRESOLVED' and r['cold']['model_status']=='CONFLICTED'"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reviewed-generated-world-${{ matrix.os }}
+          path: reviewed/
+          if-no-files-found: warn

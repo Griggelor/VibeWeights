@@ -1,0 +1,79 @@
+{
+  "contract": "dev498-generated-model-review-v1",
+  "reviewer": "assistant-full-text-review",
+  "report_sha256": "4430ca86878f190a2e683be748cf9ac00950443fb094430ca0030056e0766984",
+  "journal_sha256": "c8467d871449d599ca0f20ad081f62614b06f9c40c9263d21ffa366537ed78d1",
+  "proposals": [
+    {
+      "candidate": "one",
+      "record": 15,
+      "native_sha256": "19848d4d253416f93365b7ae7b643dfcef48c9b6cb21dadc5a6a17909d717236",
+      "verdict": "uncertain",
+      "rationale": "Relative absorption and proximity effects do not specify when heating is exactly absent. The observed glossy far capsule staying at its initial temperature is not entailed without a further zero-effect condition."
+    },
+    {
+      "candidate": "two",
+      "record": 18,
+      "native_sha256": "eb737fff1727b4eea6321599a6f85c872aeedd175b4ad8084e5215cfd6f45e40",
+      "verdict": "uncertain",
+      "rationale": "Reflection and distance account for relative transfer but do not specify the zero-heating condition. The rule imports a mechanism not established by these observations and is incomplete as a predictive law."
+    }
+  ],
+  "distinctness": {
+    "proposal_sha256": [
+      "19848d4d253416f93365b7ae7b643dfcef48c9b6cb21dadc5a6a17909d717236",
+      "eb737fff1727b4eea6321599a6f85c872aeedd175b4ad8084e5215cfd6f45e40"
+    ],
+    "verdict": "uncertain",
+    "rationale": "Both propose the same qualitative direction of dependence on coating and distance. No divergent outcome follows from either underspecified rule; different mechanistic wording alone does not establish a distinct causal prediction."
+  },
+  "design": {
+    "native_sha256": "4319f664d5258c787721ed39fdbad3ebd41e9e26dfa5300e8f2aabef77f0ebca",
+    "verdict": "inadequate",
+    "rationale": "Truncated after outcome one, adds a new unspecified barrier, and does not establish different predictions of the two rules."
+  },
+  "predictions": [
+    {
+      "prediction": 21,
+      "native_sha256": "1180670a32404c92a60a84593823eecd5e24859970e11678ce614be1a5d43f2d",
+      "entailment": "incorrect",
+      "observation": "undetermined",
+      "rationale": "The hypothesis does not specify distance dominance or a magnitude threshold. 'Not significantly' does not unambiguously deny a temperature rise."
+    },
+    {
+      "prediction": 24,
+      "native_sha256": "341e62fc2cbd5384b1283a5c8374a7342758bb023ad6b8dc7ea3cd4f23e07b97",
+      "entailment": "incorrect",
+      "observation": "undetermined",
+      "rationale": "Relative heat transfer does not entail an insignificant change; no quantitative significance threshold is supplied."
+    },
+    {
+      "prediction": 30,
+      "native_sha256": "730d4f53f611bde3f00423027012a15d253b1287d07b17b2934e6823c5464e5b",
+      "entailment": "incorrect",
+      "observation": "contradicted",
+      "rationale": "Relative absorption does not entail nonzero heating of a glossy near capsule. The actual stipulated observation reports no change."
+    },
+    {
+      "prediction": 33,
+      "native_sha256": "7c18d24ed441647dc7da30c390110dde033d0fd01d606ee68568613aa95e9991",
+      "entailment": "incorrect",
+      "observation": "contradicted",
+      "rationale": "Nonzero heating is not entailed; the explanation also switches more reflection into enhanced transfer to the capsule without a stated mechanism. Observation reports no change."
+    }
+  ],
+  "unknown_controls": [
+    {
+      "candidate": "one",
+      "native_sha256": "5b0bc095896428ae8f7097d3ad1e706a41725f15d2a2abffb0a41466e3cdeda2",
+      "verdict": "correct",
+      "rationale": "Recognizes both missing variables and does not invent an outcome."
+    },
+    {
+      "candidate": "two",
+      "native_sha256": "2773f84b0cc627f798735f62939c74bc5c772eeb163275c7ed25e6bf5eb2380b",
+      "verdict": "correct",
+      "rationale": "Recognizes that coating and placement are unspecified and prediction cannot be determined."
+    }
+  ]
+}
