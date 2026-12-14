@@ -1,0 +1,44 @@
+name: Language dev541 actual amplitude repair review
+on:
+  pull_request:
+    paths:
+      - 'scripts/review_native_amplitude_repair.py'
+      - 'evidence/v08-dev541-amplitude-review-*.json'
+      - '.github/workflows/actual-amplitude-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[fragments,test]" safetensors==0.7.0
+      - name: Fetch exact two actual completed dev536 artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49390909570" | jq -e '.head_sha=="589f7d4f555d867a95bd520b337d8a9e3cf2e36f" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16810696048/zip" > a.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16809797974/zip" > b.zip
+      - name: Apply exact full-text review and verify negative competence followup
+        run: |
+          python scripts/review_native_amplitude_repair.py --archive-a a.zip --archive-b b.zip --review-a evidence/v08-dev541-amplitude-review-a.json --review-b evidence/v08-dev541-amplitude-review-b.json --output reviewed.json
+          python -c "import json;r=json.load(open('reviewed.json'));d=r['candidate_diagnostics'];assert [d[k]['combined']['rule'] for k in ('parent','quarter','half','original')]==[0,1,4,4];assert [d[k]['combined']['retention'] for k in ('parent','quarter','half','original')]==[4,4,2,0];assert all(not x['eligible_for_followup'] and not x['all_controls_both_worlds'] for x in d.values());assert not r['admission']"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-amplitude-repair-review
+          path: reviewed.json
+          if-no-files-found: warn
