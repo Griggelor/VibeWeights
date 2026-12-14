@@ -246,7 +246,7 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
                 t[name+'_output_tokens']+=receipt['native_text']['actual_output_tokens']
                 t[name+'_prefix_tokens']+=receipt['native_text'].get('actual_prefix_tokens',
                     sum(v['prefix_tokens'] for v in receipt['contributions'].values()))
-                if text_budget.get('exchange_rounds')==1 and ('exchange' not in receipt['native_text'] or
+                if text_budget.get('exchange_rounds',0) in (1,2) and ('exchange' not in receipt['native_text'] or
                         receipt['core_calls']!=receipt['native_text']['planned_native_calls'] or
                         'actual_prefix_tokens' not in receipt['native_text']):
                     raise ContractError('selection complete recomputed exchange work required')
