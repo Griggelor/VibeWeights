@@ -1,0 +1,76 @@
+name: Language dev503 exploratory actual causal offspring
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_causal_offspring_pilot.py'
+      - 'tests/test_causal_offspring_pilot.py'
+      - '.github/workflows/causal-offspring-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m pip install -e ".[test]"
+          python -m pytest -q tests/test_causal_offspring_pilot.py tests/test_world_causal_curriculum_v08.py tests/test_native_semantic_offspring_v08.py
+          python scripts/probe_causal_offspring_pilot.py --phase check
+  pilot:
+    needs: fixture
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact completed dev502 native lesson material
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49244564464" | jq -e '.head_sha=="df35b6447eaaebdd6fc8e9e5fd24b10122d9cb86" and .status=="completed" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49244564464/artifacts" | jq -e '[.artifacts[]|select(.id==16730957796 and .name=="native-causal-lesson-material" and .size_in_bytes==69211 and .digest=="sha256:2bd1ded9a077fba509c5c386f2f1233b8a2838c17169ec27bfa86094d9f499cb" and .expired==false)]|length==1'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16730957796/zip" > original.zip
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m pip install -e ".[fragments]" safetensors==0.7.0 packaging==25.0
+      - run: python scripts/probe_causal_offspring_pilot.py --phase prepare --archive original.zip
+      - name: Actual bounded native exploratory offspring construction and held readout
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_causal_offspring_pilot.py --phase run --archive original.zip --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: causal-offspring-pilot
+          path: result/
+          if-no-files-found: warn
+      - name: Same-host offline cold native readout without optimizer
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_causal_offspring_pilot.py --phase cold --archive original.zip --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: causal-offspring-pilot-cold
+          path: result/cold.json
+          if-no-files-found: warn
