@@ -1,5 +1,7 @@
 # Aktive Forschungs- und Entwicklungsroadmap — dev244, Dialogintegration / DL1 offen, 07.12.2026
 
+**Messstand 14.12.2026 (dev494–498):** [Tatsächliche Weltmodellselektion](DEVELOPMENT_CONTINUATION_DEV497.md): dev492 vier korrekte kausale Ableitungen aus zwei vorgegebenen Hypothesen; dev494 beide OS wählen dieselbe revidierte Arbeitshypothese. dev495/497 tatsächliches revidiertes Weltmodell samt vollständiger Vergleichsevidenz als privates, cold-reproduzierbares Lernmaterial exportiert; keine Gewichtskonsolidierung. dev496 eigene Hypothesengenerierung und dev498 separate Eignungs-/Distinctness-Prüfung; native Resultate und vollständige Qualifikation offen. Keine Gate-Waiver.
+
 **Messstand 14.12.2026 (dev490):** [Native Wissensassimilation und Weltmodell-Entwicklung](DEVELOPMENT_CONTINUATION_DEV490.md): Phi dev484 begrenzter positiver Wissensabruf (6/6 bekannt, 4/4 unbekannt), gespeicherte Anfragen und Revisionen unabhängig geprüft. dev482 formaler Gate negativ, dev485 deaktiviert; dev487–489 qualitative Physik und persistente Modellrevision in nativer Prüfung.
 
 **Zielergänzung 14.12.2026 (dev486):** [Evolutionäres Weltmodell](EVOLUTIONARY_WORLD_MODEL.md): qualitative Physik als Curriculum, kausaler Transfer, Überzeugungsrevision und getrennte Werte. Zielvertrag, keine Implementierung oder Abnahme; bestehende Sprach- und Populationsgates unverändert.
