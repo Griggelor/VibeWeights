@@ -136,6 +136,12 @@ class Application:
         if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
         return self.dialogue_mode.run(text,**kwargs)
 
+    def world_learning_material(self,grant,*,permit_private_export=False):
+        """Read-only private world-hypothesis experience; no learning authority."""
+        if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
+        from .world_learning_material import collect
+        return collect(self.dialogue_mode,grant,permit_private_export=permit_private_export)
+
     def world_belief(self,text,**kwargs):
         """Explicit host world-model bookkeeping, not empirical verification."""
         if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
