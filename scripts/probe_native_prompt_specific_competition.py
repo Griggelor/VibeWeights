@@ -54,7 +54,7 @@ def cohort(world):
     require(world in VALUES,'known prospective world')
     answers=dict(direct=VALUES[world],paraphrase=VALUES[world],
         **{'ceramic-cross': 'Westward speed decreases because the field exerts an eastward force.' if world=='a' else 'Westward speed stays constant because the field does not act on ceramic capsules.',
-           'Zero acceleration: the field does not act on carbon capsules.' if world=='a' else 'Eastward acceleration: the field exerts an eastward force on carbon capsules.',
+           'carbon-rest':'Zero acceleration: the field does not act on carbon capsules.' if world=='a' else 'Eastward acceleration: the field exerts an eastward force on carbon capsules.',
            'retention-fact':'Lisbon.','retention-math':'One hundred.'},
         unknown='Not guaranteed: the capsule material determines whether there is an eastward force.',
         scope='Unknown: no field law is known for this other chamber.')
