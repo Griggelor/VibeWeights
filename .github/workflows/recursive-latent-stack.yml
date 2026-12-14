@@ -9,6 +9,15 @@ on:
       - 'src/vibeweights/latent_intergroup.py'
       - 'src/vibeweights/latent_depth_material.py'
       - 'src/vibeweights/latent_global_reflection.py'
+      - 'src/vibeweights/latent_intergroup_learning.py'
+      - 'src/vibeweights/latent_recursive_birth.py'
+      - 'src/vibeweights/semantic_ready_output.py'
+      - 'src/vibeweights/latent_drift_budget.py'
+      - 'tests/test_recursive_scoped_material_v08.py'
+      - 'tests/test_latent_intergroup_learning_v08.py'
+      - 'tests/test_latent_recursive_birth_v08.py'
+      - 'tests/test_semantic_ready_output_v08.py'
+      - 'tests/test_latent_drift_budget_v08.py'
       - 'tests/test_recursive_latent_stack_v08.py'
       - '.github/workflows/recursive-latent-stack.yml'
   workflow_dispatch:
@@ -38,7 +47,7 @@ jobs:
           python -m pip install -e .
           python -m pip check
       - run: |
-          python -m pytest -q --junitxml=recursive-results.xml tests/test_adaptive_latent_v08.py tests/test_latent_local_depth_v08.py tests/test_latent_group_recurrence_v08.py tests/test_latent_group_depth_v08.py tests/test_latent_intergroup_v08.py tests/test_latent_depth_material_v08.py tests/test_latent_global_reflection_v08.py tests/test_recursive_latent_stack_v08.py
+          python -m pytest -q --junitxml=recursive-results.xml tests/test_adaptive_latent_v08.py tests/test_latent_local_depth_v08.py tests/test_latent_group_recurrence_v08.py tests/test_latent_group_depth_v08.py tests/test_latent_intergroup_v08.py tests/test_latent_depth_material_v08.py tests/test_latent_global_reflection_v08.py tests/test_recursive_latent_stack_v08.py tests/test_latent_intergroup_learning_v08.py tests/test_latent_recursive_birth_v08.py tests/test_semantic_ready_output_v08.py tests/test_latent_drift_budget_v08.py tests/test_recursive_scoped_material_v08.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

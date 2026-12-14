@@ -76,3 +76,74 @@ def load(path,experts,*,expected_sha256,session,scope,evidence_sha256):
             h.revision=v['revision'];h.sha256=v['sha256'];h.assert_live(e);heads[k]=h
     require(snapshot(xs,private,group)==rows,'exact independent restored depth material')
     return private,group,m
+
+
+# Extended scoped snapshot using the same existing evolution archive transport.
+# The original private/group snapshot API and archive contract are unchanged.
+SCOPED_CONTRACT='recursive-scoped-head-material-v1'
+
+def scoped_snapshot(bindings):
+    """Slot -> (exact independently owned core, head). Slots are host scope labels."""
+    from .latent_recursive_birth import KINDS,describe
+    require(type(bindings) is dict and 1<=len(bindings)<=128,'bounded scoped head bindings')
+    rows={};objects=set()
+    for slot,pair in sorted(bindings.items()):
+        identifier(slot)
+        require(type(pair) is tuple and len(pair)==2,'scoped head binding pair')
+        e,h=pair
+        kind=next((k for k,cls in KINDS.items() if type(h) is cls),None)
+        require(type(e) is AdaptiveLatentExpert and kind is not None and id(h) not in objects,
+                'independently owned scoped head slot')
+        objects.add(id(h));h.assert_live(e)
+        rows[slot]=dict(kind=kind,material=describe(h),weights=h.weights.tolist())
+    return rows
+
+def save_scoped(path,bindings,*,session,evidence_sha256):
+    identifier(session)
+    require(type(evidence_sha256) is str and len(evidence_sha256)==64
+        and all(c in '0123456789abcdef' for c in evidence_sha256),'exact external evidence pin')
+    rows=scoped_snapshot(bindings)
+    raw=json.dumps(rows,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+    require(len(raw)<=LIMIT//2,'bounded scoped material bytes')
+    meta=dict(contract=SCOPED_CONTRACT,session=session,evidence_sha256=evidence_sha256,
+        state_sha256=pin(rows),slots=sorted(rows),history_included=False,admission=False)
+    return write_checkpoint(path,{'recursive-heads.json':raw},meta)
+
+def load_scoped(path,slots,*,expected_sha256,session,evidence_sha256):
+    """Slot -> (exact core, expected head kind, expected scope, expected role)."""
+    from .latent_recursive_birth import new_head,describe
+    identifier(session)
+    require(type(slots) is dict and 1<=len(slots)<=128,'bounded scoped restore slots')
+    for slot in slots:identifier(slot)
+    manifest,files=read_checkpoint(path,expected_sha256=expected_sha256,limit=LIMIT)
+    m=manifest['metadata']
+    require(set(files)=={'recursive-heads.json'} and set(m)=={'contract','session','evidence_sha256',
+        'state_sha256','slots','history_included','admission'} and m['contract']==SCOPED_CONTRACT
+        and m['session']==session and m['evidence_sha256']==evidence_sha256
+        and m['slots']==sorted(slots) and m['history_included'] is False and m['admission'] is False,
+        'exact recursive snapshot scope and slots')
+    try:rows=json.loads(files['recursive-heads.json'])
+    except (ValueError,TypeError) as exc:
+        from .abi import ContractError
+        raise ContractError('recursive snapshot payload') from exc
+    require(type(rows) is dict and set(rows)==set(slots) and pin(rows)==m['state_sha256'],
+        'exact recursive snapshot state')
+    restored={}
+    for slot,spec in sorted(slots.items()):
+        require(type(spec) is tuple and len(spec)==4,'exact recursive slot specification')
+        e,kind,scope,role=spec;row=rows[slot]
+        require(type(row) is dict and set(row)=={'kind','material','weights'} and row['kind']==kind,
+            'exact recursive snapshot head kind')
+        h=new_head(e,kind,scope,role);v=row['material']
+        require(type(v) is dict and set(v)=={'owner','core_sha256','revision','head_sha256','weights_sha256','scope','role'}
+            and v['owner']==h.owner and v['core_sha256']==h.core_sha256
+            and v['scope']==scope and v['role']==role and type(v['revision']) is int and v['revision']>=0
+            and type(row['weights']) is list and len(row['weights'])==h.weights.numel()
+            and all(type(a) in (float,int) and math.isfinite(a) for a in row['weights']),
+            'exact recursive snapshot core and local scope')
+        h.weights=torch.tensor(row['weights'],dtype=torch.float32)
+        h.revision=v['revision'];h.sha256=v['head_sha256'];h.assert_live(e)
+        require(describe(h)==v,'exact recursive snapshot material')
+        restored[slot]=(e,h)
+    require(scoped_snapshot(restored)==rows,'exact independent scoped head reconstruction')
+    return {k:h for k,(e,h) in restored.items()},m

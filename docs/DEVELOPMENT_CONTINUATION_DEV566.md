@@ -1,0 +1,2 @@
+# dev566 — scoped recursive material and focused regression
+Extend existing dev559 material archive API with independently owned explicit slots for all four recursive/consent head kinds; externally pinned evidence, exact scope/role/core/material identity, fresh tensors, no copied history or production admission. Legacy format unchanged. Constructed roundtrip test plus extended existing focused recursive stack CI covering dev562–566 and earlier fixtures. Consolidate current limits in RECURSIVE_EVOLUTIONARY_REASONING.md. CI pending. No native language or multigeneration claim.
