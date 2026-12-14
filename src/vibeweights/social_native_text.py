@@ -54,7 +54,7 @@ def question(value):
 
 def normalize_budget(b):
     required={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
-    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception'}
+    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback'}
             and all(type(v) is int for v in b.values())
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
@@ -63,6 +63,7 @@ def normalize_budget(b):
             and ('local_communication' not in b or (b['local_communication']==1 and b.get('causal_social_credit')==1 and 'exchange_rounds' not in b))
             and ('local_reception' not in b or (b['local_reception']==1 and b.get('causal_social_credit')==1
                  and b.get('exchange_rounds')==1 and b['max_members']<=2 and 'local_communication' not in b))
+            and ('semantic_feedback' not in b or (b['semantic_feedback']==1 and b.get('local_reception')==1))
             and ('exchange_rounds' not in b or (b['exchange_rounds']==1 and b['max_members']<=3)
                  or (b['exchange_rounds']==2 and b['max_members']<=2)),
             'explicit native text budget')
@@ -136,7 +137,12 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         from . import social_native_communication as comm
         decisions,local=comm.decide(pop.db,session,z,contributions)
     calls={}
+    semantic=None
+    if budget.get('semantic_feedback'):
+        from .social_semantic_feedback import Feedback
+        semantic=Feedback(oracle,oracle_id)
     def evaluate(active):
+        if semantic is not None:return semantic.evaluate(active)
         values=tuple(sorted(v['text'] for v in active.values()))
         ok,u=oracle(values)
         require(type(ok) is bool and type(u) in (float,int) and math.isfinite(u) and -1<=u<=1,
@@ -176,6 +182,10 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                            empty,{k:solo[k] for k in published})
     reception_receipt=None
     extra_oracle_calls=0
+    if semantic is not None:
+        # Independent semantic annotations of actual initial and reconsidered
+        # texts; diagnostics only, no additional native generation or inputs.
+        semantic.observe_opportunities(initial_responses,exchange_receipt)
     if reception_mode:
         reception_receipt,extra_oracle_calls=reception_module.learn(pop.db,session,episode,reception,
                 contributions,evaluate,enabled=learn)
@@ -208,11 +218,12 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                  shot_ids=shot_ids,members=group,events=events,contributions=contributions,
                  candidate=sorted(contributions[k]['text'] for k in published),verified=published_full['verified'],
                  released=None,utility=published_full['utility'],without=without,marginal=marginal,updates=changes,
-                 core_calls=usage['native_calls'],oracle_calls=len(calls)+extra_oracle_calls,
+                 core_calls=usage['native_calls'],oracle_calls=semantic.calls if semantic is not None else len(calls)+extra_oracle_calls,
                  native_text=dict(contract=POLICY,budget=budget,empty=empty,solo=solo,participation=participation,
                     independent=independent,actual_output_tokens=usage['output_tokens'],
                     release_authorized=False,semantic_truth_proven=False))
     if reception_receipt is not None:receipt['native_text']['reception']=reception_receipt
+    if semantic is not None:receipt['native_text']['semantic_feedback']=semantic.receipt()
     if communication is not None:receipt['native_text']['communication']=communication
     if maturation is not None:
         receipt['native_text'].update(social_maturation=maturation,actual_prefix_tokens=usage['prefix_tokens'],
