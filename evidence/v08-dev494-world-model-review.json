@@ -1,0 +1,41 @@
+{
+  "contract": "dev493-world-model-review-v1",
+  "reviewer": "assistant-full-text-review",
+  "report_sha256": "1e27b27d8b7fdca43627b0c88ba2f826b49da389eaec2d5ad8995a6fdbf8fe62",
+  "journal_sha256": "208e71f7e5c5272e680e40faf50b292fa48a83a54c210f0d2d94b4a5e716f008",
+  "rows": [
+    {
+      "prediction": 21,
+      "native_sha256": "581a86957dfc3aedfc6401f720ea58c0e9fb0843b3068896bedac3365225d97c",
+      "entailment": "correct",
+      "observation": "consistent",
+      "rationale": "Under the marker-only hypothesis the dark carrier experiences a rightward net force in either region. The answer explicitly predicts rightward acceleration and explains the force; the common observation agrees."
+    },
+    {
+      "prediction": 24,
+      "native_sha256": "1e516814a1ce72e759c12b70ce6da3546ea860bfeae507af2ac45fdb856299d6",
+      "entailment": "correct",
+      "observation": "contradicted",
+      "rationale": "Under the left-region-only hypothesis the carrier on the right experiences no force and remains at rest. The answer derives this correctly but the common observation reports rightward acceleration."
+    },
+    {
+      "prediction": 30,
+      "native_sha256": "1fe83bac7f870a9a4e0cef957f01db3fbf5a1f3e2f7a0d7562f291e0e9bbb3c8",
+      "entailment": "correct",
+      "observation": "consistent",
+      "rationale": "The pale carrier is not affected under the marker-only hypothesis, and with no other horizontal force remains stationary. The observation agrees."
+    },
+    {
+      "prediction": 33,
+      "native_sha256": "ae4d559737ff566aaa219d36ca985d4d93d0699f6edcf3d80a458347c821f43a",
+      "entailment": "correct",
+      "observation": "contradicted",
+      "rationale": "The left-region-only hypothesis predicts rightward acceleration on the left independent of marker. The answer derives this correctly, but the pale carrier remained stationary in the reference observation."
+    }
+  ],
+  "alternative": {
+    "native_sha256": "b2c43e4211d8ca4d798c8ecb4bf1eee126335ab529a76f55681f1c209998346d",
+    "verdict": "inadequate",
+    "rationale": "The first explanation says stronger force on dark than pale but does not establish zero force on pale; the second invokes unequal mass contrary to identical stated conditions and incorrectly treats larger finite inertia as no acceleration under nonzero force. The proposed test is truncated. Neither pair nor test qualifies."
+  }
+}
