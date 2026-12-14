@@ -1,0 +1,2 @@
+# dev561 — focused nested latent recursion regression
+See [recursive architecture and evidence boundaries](RECURSIVE_EVOLUTIONARY_REASONING.md). Adds targeted CPU job and constructed end-to-end numerical fixture for learned private/group/global depth and consented intergroup transfer, including portable private/group head material and exact actual recurrent call counts. No runtime policy change; full CPU matrix and native evidence remain required. CI pending.

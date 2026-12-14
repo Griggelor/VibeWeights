@@ -13,6 +13,8 @@ Nutzerpräzisierung 13.12.2026 · verbindliche Synthese und Priorisierung der Vi
 
 **Rekursion und adaptive Denktiefe:** [dev552](DEVELOPMENT_CONTINUATION_DEV552.md) beginnt den lokalen Lernvertrag für Fortsetzung/Halting. Private, Gruppen-, gruppenübergreifende und globale Loops bleiben unabhängig von der Token-Ausgabe; weder eine lokale Stop-Entscheidung noch Konvergenz ist eine Freigabe. Experimentelle Text- und Rundengrenzen sind keine Architekturgrenzen.
 
+**Rekursionsstatus dev561:** [Vier gekoppelte Loop-Ebenen, eigenständige Halting-Gewichte und semantische Ausgabegrenze](RECURSIVE_EVOLUTIONARY_REASONING.md). Numerische Referenzpfade für alle vier Ebenen; native und semantische Bewährung sowie die noch offenen Asynchronitäts-/Evolutionsverträge bleiben getrennt.
+
 ## 1. Invariante: Die Population ist das lernende System
 VibeWeights ist kein monolithisches LLM, das seine aktiven Gewichte durch Agenten-Skills überschreibt. Es ist ein dezentrales neuronales Ökosystem aus eigenständigen, heterogenen Experten, das durch Kooperation, Erfahrung, additive Variation, Reproduktion und konkurrierende Selektion wächst. Die fünf ursprünglichen Ziele bleiben erhalten: Environment, Basisintelligenz, Assimilation, Recherche, Neugier/Exploration. Das LGM ist ein Teilziel innerhalb dieser Ziele, keine neue zentrale Instanz.
 
