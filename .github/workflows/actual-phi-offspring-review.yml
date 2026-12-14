@@ -1,0 +1,50 @@
+name: Language dev521 actual Phi offspring semantic review
+on:
+  pull_request:
+    paths:
+      - 'evidence/v08-dev521-phi-offspring-review.json'
+      - '.github/workflows/actual-phi-offspring-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - shell: bash
+        run: |
+          python -m pip install numpy==2.3.5
+          python -m pip install -e ".[test]"
+          python -m pytest -q tests/test_causal_offspring_review.py
+      - name: Fetch exact published primary experiment from original run
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49307832545" | jq -e '.head_sha=="dfcef574df067c1962d42194eee2213800932745"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49307832545/jobs" | jq -e '[.jobs[]|select(.name=="pilot")|.steps[]|select(.name=="Actual bounded native exploratory offspring construction and held readout" and .status=="completed" and .conclusion=="success")]|length==1'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49307832545/artifacts" | jq -e '[.artifacts[]|select(.id==16793679278 and .name=="causal-offspring-pilot" and .size_in_bytes==79237954 and .digest=="sha256:e3f895e89c4d594f42d5ca48f2edbd7380d1e9f1bfc723f8e9fb69a3b9aa22d0" and .expired==false)]|length==1'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16793679278/zip" > original.zip
+      - name: Apply exact predeclared full-response review (primary only)
+        shell: bash
+        run: |
+          python scripts/review_causal_offspring_pilot.py --archive original.zip --sha256 e3f895e89c4d594f42d5ca48f2edbd7380d1e9f1bfc723f8e9fb69a3b9aa22d0 --review evidence/v08-dev521-phi-offspring-review.json --output reviewed.json
+          python -c "import json;r=json.load(open('reviewed.json'));assert r['exploratory_learning_signal']=={'rule-only':False,'experience':False};assert not r['exploratory_experience_advantage'] and not r['admission']"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phi-offspring-primary-review-${{ matrix.os }}
+          path: reviewed.json
+          if-no-files-found: warn
