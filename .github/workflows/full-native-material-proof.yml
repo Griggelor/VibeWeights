@@ -21,7 +21,6 @@ jobs:
       ONEDNN_MAX_CPU_ISA: AVX2
       DNNL_MAX_CPU_ISA: AVX2
       HF_HUB_DISABLE_TELEMETRY: '1'
-      HF_HOME: ${{ runner.temp }}/vibeweights-dev506-source
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +33,8 @@ jobs:
           python -m pip install numpy==2.3.5
           python -m pip install -e ".[fragments,test]" safetensors==0.7.0 packaging==25.0
           python -m pytest -q tests/test_native_full_material_v08.py
+      - name: Configure isolated source cache
+        run: echo "HF_HOME=$RUNNER_TEMP/vibeweights-dev506-source" >> "$GITHUB_ENV"
       - run: python scripts/probe_full_native_material.py --phase prepare
       - name: Stage actual independently owned complete Granite state
         run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_full_native_material.py --phase stage --output result --material material
