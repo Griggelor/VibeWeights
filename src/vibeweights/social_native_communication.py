@@ -70,16 +70,25 @@ def learn(db,session,episode,local,decisions,assessment,empty,solo,*,enabled):
         a,b=assessment(included),assessment(base)
         v=targets(a,{owner:b},empty,{owner:solo[owner]})['activation'][owner]
         evidence[owner]=dict(included=list(included),excluded=list(base),with_owner=a,without_owner=b,credit=v)
+    updates=commit_updates(db,session,episode,local,
+        {owner:v['credit']['target'] for owner,v in evidence.items()},enabled=enabled)
+    return full,dict(contract=CONTRACT,published=list(published),withheld=sorted(set(decisions)-set(published)),
+        decisions=decisions,evidence=evidence,updates=updates,all_decisions_before_oracle=True,
+        counterfactual_private_proposals_not_published=True,central_assignment=False,release_authorized=False)
+
+def commit_updates(db,session,episode,local,rewards,*,enabled):
+    """Same local material update for independent and public-exchange modes."""
+    updates=[]
     if enabled:
-        for owner,v in evidence.items():
-            x,w,rev,prior=local[owner]
-            reward=v['credit']['target'];before=float(w@x)
+        for owner,reward in sorted(rewards.items()):
+            if reward is None:continue
+            require(type(reward) in (float,int) and math.isfinite(reward) and -1<=reward<=1,
+                    'bounded local communication target')
+            x,w,rev,prior=local[owner];before=float(w@x)
             w=w+LR*(reward-before)*x
             require(bool(torch.isfinite(w).all()),'finite local communication update')
             weights=w.tolist();sha=pin([CONTRACT,session,owner,rev+1,episode,prior,weights])
             db.execute('INSERT INTO social_communication_heads_v1 VALUES(?,?,?,?,?,?,?)',
                 (session,owner,rev+1,episode,prior,json.dumps(weights,separators=(',',':')),sha))
             updates.append(dict(owner=owner,revision=rev+1,sha256=sha,target=reward,before=before,after=float(w@x)))
-    return full,dict(contract=CONTRACT,published=list(published),withheld=sorted(set(decisions)-set(published)),
-        decisions=decisions,evidence=evidence,updates=updates,all_decisions_before_oracle=True,
-        counterfactual_private_proposals_not_published=True,central_assignment=False,release_authorized=False)
+    return updates
