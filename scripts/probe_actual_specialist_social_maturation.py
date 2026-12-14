@@ -203,15 +203,31 @@ def run(output):
                 r['receipts'].setdefault(k,[]).append(q)
                 dump(output/'report.json',r)
         require(r['heads_before_held']=={k:snapshot(v) for k,v in pops.items()},'no held head learning')
+        # Identical frozen owners and prompts must generate identical
+        # actual native responses across independent intervention arms.
+        for i,row in enumerate(rows['held']):
+            reference={}
+            for k in ARMS:
+                for owner,v in r['receipts'][k][i]['contributions'].items():
+                    require(owner not in reference or reference[owner]==v,'exact repeated frozen native response')
+                    reference[owner]=v
         totals={}
+        forced=r['receipts']['forced']
         for k,rr in r['receipts'].items():
             totals[k]=dict(verified=sum(x['verified'] for x in rr),
                 by_kind={kind:sum(x['verified'] for x,row in zip(rr,rows['held'],strict=True) if row['kind']==kind)
                          for kind in ('rule','fact','scope')},
                 native_calls=sum(x['core_calls'] for x in rr),
                 child_participation=sum(CHILD_ID in x['members'] for x in rr),
-                child_harm=sum(x['native_text']['participation'].get(CHILD_ID,0)<0 for x in rr),
-                child_help=sum(x['native_text']['participation'].get(CHILD_ID,0)>0 for x in rr),
+                actual_prefix_tokens=sum(x['native_text']['actual_prefix_tokens'] for x in rr),
+                actual_output_tokens=sum(x['native_text']['actual_output_tokens'] for x in rr),
+                child_harm=sum(x['native_text']['social_maturation']['activation'].get(CHILD_ID,{}).get('participation',0)<0 for x in rr),
+                child_help=sum(x['native_text']['social_maturation']['activation'].get(CHILD_ID,{}).get('participation',0)>0 for x in rr),
+                missed_independent_child=sum(CHILD_ID not in x['members'] and y['native_text']['independent'].get(CHILD_ID,False) for x,y in zip(rr,forced,strict=True)),
+                missed_helpful_child=sum(not x['verified'] and CHILD_ID not in x['members']
+                    and y['native_text']['social_maturation']['activation'][CHILD_ID]['participation']>0 for x,y in zip(rr,forced,strict=True)),
+                avoided_child_harm=sum(x['verified'] and CHILD_ID not in x['members']
+                    and y['native_text']['social_maturation']['activation'][CHILD_ID]['participation']<0 for x,y in zip(rr,forced,strict=True)),
                 empty_groups=sum(not x['members'] for x in rr))
         actual=sum(q['core_calls'] for q in warm)+sum(q['core_calls'] for rr in r['practice'].values() for q in rr)+sum(q['core_calls'] for rr in r['receipts'].values() for q in rr)
         require(actual==parent.calls+child.calls,'all actual native generation calls accounted for')
@@ -219,6 +235,7 @@ def run(output):
         r.update(status='COMPLETED',totals=totals,actual_native_calls=actual,
             local_head_updates=sum(len(q['updates']) for q in warm)+sum(len(q['updates']) for rr in r['practice'].values() for q in rr),
             native_cores_unchanged=True,held_heads_frozen=True,no_runtime_retrieval=True,
+            repeated_frozen_native_responses_exact=True,
             population_gain_proven=False,semantic_perception_proven=False,
             exact_reference_grammar_only=True,full_semantic_review_complete=False,
             equal_compute_claim=False,actual_next_generation_created=False,production_selection=False)
