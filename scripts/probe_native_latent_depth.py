@@ -24,10 +24,10 @@ SOURCE='e49a5de2cd13b4ae8bf6b5f4ba81851c4ebdddf12c9d28a0f426f8bbdf3668b7'
 FILES={
  'TAVIK':('fa76c4453f502b32f26de64083324d801f64e149b80d1ff5bfd1904b27fb25c3','477a860cacdec873a854db20060c06919cc579b36d5d2ef847b35168c03ffc66'),
  'NELUM':('72efef0a45e9633a8b93d78c1717ee52e90f973f501e52ef9aa62e25a5813d3b','9e4bf05450afb961260431f858a11b33f0c0965563dcf4f1c3877509d94a40dd')}
-PRACTICE=(('rabbit','forklift'),('birch','mug'),('salmon','screwdriver'),
-          ('Dachs','Schaufel'),('Pappel','Rucksack'),('Ameise','Schlüsselbund'))
-HOLDOUT=(('giraffe','toaster'),('turtle','scissors'),('daisy','radiator'),
-         ('Reh','Wasserkocher'),('Ulme','Staubsauger'),('Käfer','Schreibtisch'))
+PRACTICE=(('rabbit','forklift'),('maple','wrench'),('salmon','screwdriver'),
+          ('Dachs','Schaufel'),('Pappel','Rucksack'),('Ameise','Fernglas'))
+HOLDOUT=(('giraffe','toaster'),('turtle','stapler'),('daisy','radiator'),
+         ('Reh','Mikrowelle'),('Ulme','Staubsauger'),('Käfer','Schreibtisch'))
 P_NEUTRAL=('What is 4 plus 5?','Give only the letter Q.','Welche Farbe hat Milch?','Nenne das Gegenteil von klein.')
 H_NEUTRAL=('Give only the letter J.','What is 9 minus 4?','Nenne die Farbe von Blut.','Was ist das Gegenteil von trocken?')
 MAX_DEPTH=3
