@@ -54,7 +54,7 @@ def question(value):
 
 def normalize_budget(b):
     required={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
-    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot'}
+    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot','adaptive_depth'}
             and all(type(v) is int for v in b.values())
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
@@ -67,6 +67,8 @@ def normalize_budget(b):
                  and ('local_communication' not in b or b.get('joint_social')==1)))
             and ('joint_social' not in b or (b['joint_social']==1 and b.get('local_communication')==1
                  and b.get('local_reception')==1))
+            and ('adaptive_depth' not in b or (b['adaptive_depth'] in (1,2) and b.get('joint_social')==1
+                 and 'publication_shot' not in b))
             and ('publication_shot' not in b or (b['publication_shot']==1 and b.get('joint_social')==1))
             and ('semantic_feedback' not in b or (b['semantic_feedback']==1 and b.get('local_reception')==1))
             and ('exchange_rounds' not in b or (b['exchange_rounds']==1 and b['max_members']<=3)
@@ -105,6 +107,8 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     if reception_mode and len(group)==2:planned=6
     joint=bool(budget.get('joint_social'))
     if joint and len(group)==1:planned=2
+    depth=budget.get('adaptive_depth',0)
+    if depth:planned+=depth*(4 if len(group)==2 else len(group))
     preflight=planned
     require(len(group)<=budget['max_members'] and planned<=budget['max_native_calls']
             and planned*limit<=budget['max_total_output_tokens'],'native text aggregate budget exceeded')
@@ -143,6 +147,12 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         responses,exchange_receipt,usage=directed(pop,payload,group,groups,initial_responses,limit)
     else:
         responses,exchange_receipt,usage=refine(pop,payload,group,groups,initial_responses,limit,exchange)
+    first_public=responses[tuple(public)]
+    depth_state=None
+    if depth:
+        from . import social_native_depth as adaptive
+        responses,depth_state=adaptive.run(pop,session,z,payload,public,responses,limit,depth,usage)
+        planned+=depth_state['additional_calls']
     actual_public=responses[tuple(public)]
     contributions={**initial_responses,**actual_public} if joint else actual_public
     require(planned<=preflight and usage['native_calls']==planned and usage['output_tokens']<=budget['max_total_output_tokens'],
@@ -150,6 +160,10 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     if exchange:
         for owner in public:
             if joint or len(group)>1:events.append(dict(kind=Op.LOOP.name,owner=owner,peer=None))
+    if depth:
+        for step in depth_state['actual']['rounds']:
+            for owner,d in step['decisions'].items():
+                if d['continue']:events.append(dict(kind=Op.LOOP.name,owner=owner,peer=None))
     communication=None
     if budget.get('local_communication') and not joint:
         from . import social_native_communication as comm
@@ -206,11 +220,15 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         semantic.observe_opportunities(initial_responses,exchange_receipt)
     if reception_mode:
         reception_receipt,extra_oracle_calls=reception_module.learn(pop.db,session,episode,reception,
-                actual_public,evaluate,enabled=learn)
+                first_public,evaluate,enabled=learn and not depth)
     if joint:
         from .social_native_joint import learn_publication
-        communication=learn_publication(pop.db,session,episode,local,decisions,maturation,reception_receipt,enabled=learn)
-    if learn:
+        communication=learn_publication(pop.db,session,episode,local,decisions,maturation,reception_receipt,enabled=learn and not depth)
+    depth_receipt=None
+    if depth:
+        depth_receipt,depth_calls=adaptive.learn(pop.db,session,episode,depth_state,evaluate,enabled=learn)
+        extra_oracle_calls+=depth_calls
+    if learn and not depth:
         for k in published:
             # Positive solo competence needs verified contribution; a
             # nonverified partial answer cannot activate a new expert.
@@ -244,6 +262,7 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                     independent=independent,actual_output_tokens=usage['output_tokens'],
                     release_authorized=False,semantic_truth_proven=False))
     if reception_receipt is not None:receipt['native_text']['reception']=reception_receipt
+    if depth_receipt is not None:receipt['native_text']['adaptive_depth']=depth_receipt
     if semantic is not None:receipt['native_text']['semantic_feedback']=semantic.receipt()
     if communication is not None:receipt['native_text']['communication']=communication
     if joint:receipt['native_text']['joint_social']=dict(contract='native-joint-social-v1',
