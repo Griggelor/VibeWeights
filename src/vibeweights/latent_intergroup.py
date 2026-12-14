@@ -25,7 +25,8 @@ class Group:
     target: torch.Tensor
 
 @torch.inference_mode()
-def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_group_rounds,max_total_steps):
+def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_group_rounds,max_total_steps,
+        reflection_heads=None,reflection_diagnostic=False,reflection_oracle=None,learn_reflection=False):
     identifier(session);identifier(episode)
     groups=tuple(groups)
     require(1<=len(groups)<=8 and all(type(g) is Group for g in groups),'bounded intergroup fixture')
@@ -57,6 +58,14 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
         bindings[k]=dict(space=g.space,width=g.source.shape[1],cores={
             e.id:dict(core=g.private_heads[e.id].core_sha256,private=g.private_heads[e.id].sha256,
                       group=g.group_heads[e.id].sha256) for e in sorted(g.experts,key=lambda v:v.id)})
+    from .latent_global_reflection import validate,decide,finish
+    adaptive=reflection_heads is not None
+    require(type(reflection_diagnostic) is bool and type(learn_reflection) is bool
+        and (reflection_oracle is None or callable(reflection_oracle))
+        and (adaptive or (not reflection_diagnostic and reflection_oracle is None and not learn_reflection))
+        and (not learn_reflection or (reflection_diagnostic and reflection_oracle is not None)),
+        'explicit global reflection diagnostic')
+    reflection_pins=validate(by,reflection_heads) if adaptive else {}
     preflight=sum(len(g.experts) for g in groups)*max_private_steps*max_group_rounds*waves
     require(preflight<=max_total_steps,'intergroup recurrent preflight budget')
     def links(values):
@@ -82,19 +91,37 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
     sources={k:g.source.detach().clone() for k,g in by.items()}
     targets={k:g.target.detach().clone() for k,g in by.items()}
     input_pins={k:(tensor_sha(g.source),tensor_sha(g.target)) for k,g in by.items()}
-    trace=[];total=0
+    trace=[];total=0;pending=None;transitions=[];decisions=[];shadow=None
+    reason='wave_budget';shadow_steps=0
     for wave in range(1,waves+1):
-        results={};states={}
+        results={};states={};wave_steps=0
         for k,g in sorted(by.items()):
             # Preserve the original target reference per wave; the group
             # primitive bounds movement inside that wave, not globally.
             states[k],results[k]=recurrent_collect_latent(g.experts,sources[k],targets[k],
                 depth_heads=g.private_heads,group_heads=g.group_heads,max_private_steps=max_private_steps,
                 max_rounds=max_group_rounds,max_total_recurrent_steps=len(g.experts)*max_private_steps*max_group_rounds)
-            total+=results[k]['actual_recurrent_steps']
+            wave_steps+=results[k]['actual_recurrent_steps']
+        total+=wave_steps
         require(total<=preflight,'exact intergroup recurrent work')
-        deliveries=[]
-        workspace=None
+        if pending is not None:
+            request,local,prior,apply=pending
+            transitions.append((request,local,prior,{k:v.detach().clone() for k,v in states.items()},apply))
+            pending=None
+            if not apply:
+                shadow=dict(wave=wave,groups=results,final_state_sha256={k:tensor_sha(v) for k,v in sorted(states.items())})
+                shadow_steps=wave_steps;reason='all_local_reflection_stop';break
+        targets=states
+        deliveries=[];workspace=None;delivery_mode='actual'
+        if adaptive and wave<waves:
+            request,local=decide(by,reflection_heads,sources,states,results,wave,waves)
+            decisions.append(request)
+            apply=bool(request['requesters'])
+            if not apply and not reflection_diagnostic:
+                trace.append(dict(wave=wave,groups=results,deliveries=[],workspace=None,delivery_mode='none'))
+                reason='all_local_reflection_stop';break
+            if not apply:delivery_mode='diagnostic_shadow'
+            pending=(request,local,{k:v.detach().clone() for k,v in states.items()},apply)
         if wave<waves:
             # Only mutually consented links can publish real state bytes.
             w=SerialWorkspace(session=session,episode=episode,attempt='wave-'+str(wave),
@@ -111,8 +138,9 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
                 sources[b]=received
                 deliveries.append(dict(sender=a,receiver=b,state_sha256=tensor_sha(received),offer=o,request=q))
             workspace=w.finish()
-        targets=states
-        trace.append(dict(wave=wave,groups=results,deliveries=deliveries,workspace=workspace))
+        row=dict(wave=wave,groups=results,deliveries=deliveries,workspace=workspace)
+        if adaptive:row['delivery_mode']=delivery_mode
+        trace.append(row)
     for k,g in by.items():
         require(input_pins[k]==(tensor_sha(g.source),tensor_sha(g.target)),'immutable intergroup inputs')
         for e in g.experts:
@@ -120,9 +148,15 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
             v=bindings[k]['cores'][e.id]
             require(v['private']==g.private_heads[e.id].sha256 and v['group']==g.group_heads[e.id].sha256,
                 'frozen intergroup heads')
-    return targets,dict(contract=CONTRACT,population_sha256=pop_sha,bindings=bindings,
+    receipt=dict(contract=CONTRACT,population_sha256=pop_sha,bindings=bindings,
         offers=sorted([list(v) for v in sent]),requests=sorted([list(v) for v in asked]),
         mutual_links=[list(v) for v in matched],waves=trace,preflight_steps=preflight,actual_recurrent_steps=total,
         final_state_sha256={k:tensor_sha(v) for k,v in sorted(targets.items())},
         token_generation_calls=0,all_groups_compute_before_transfer=True,host_supplied_consent=True,
         global_cumulative_norm_cap=False,learned_intergroup_routing=False,semantic_verification=False,release_authorized=False)
+    if adaptive:
+        evidence=finish(by,reflection_heads,reflection_pins,transitions,reflection_oracle,learn_reflection)
+        receipt['global_reflection']=dict(contract='local-global-reflection-v1',termination=reason,
+            decisions=decisions,shadow_wave=shadow,shadow_recurrent_steps=shadow_steps,
+            applied_recurrent_steps=total-shadow_steps,**evidence)
+    return targets,receipt
