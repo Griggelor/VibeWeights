@@ -67,7 +67,8 @@ def read_seed(db,session,owner,width):
 def create_seeds(db,session,previous,birth,before,after,requests):
     require(db.in_transaction,'atomic reception birth transaction')
     install(db)
-    from .social_native_reception import head
+    from .social_native_reception import head,install as install_heads
+    install_heads(db)
     width=2*(before['width']+66)
     for child,request in sorted(requests.items()):
         require(type(request) is dict and set(request)=={'parent','expected_parent_head_sha','delta'} and
