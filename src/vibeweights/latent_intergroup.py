@@ -26,7 +26,8 @@ class Group:
 
 @torch.inference_mode()
 def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_group_rounds,max_total_steps,
-        reflection_heads=None,reflection_diagnostic=False,reflection_oracle=None,learn_reflection=False):
+        reflection_heads=None,reflection_diagnostic=False,reflection_oracle=None,learn_reflection=False,
+        consent_heads=None,consent_oracle=None,learn_consent=False,consent_shot=False):
     identifier(session);identifier(episode)
     groups=tuple(groups)
     require(1<=len(groups)<=8 and all(type(g) is Group for g in groups),'bounded intergroup fixture')
@@ -68,6 +69,12 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
     reflection_pins=validate(by,reflection_heads) if adaptive else {}
     preflight=sum(len(g.experts) for g in groups)*max_private_steps*max_group_rounds*waves
     require(preflight<=max_total_steps,'intergroup recurrent preflight budget')
+    from . import latent_intergroup_learning as consent
+    learn_mode=consent_heads is not None
+    require(type(learn_consent) is bool and type(consent_shot) is bool and (consent_oracle is None or callable(consent_oracle))
+        and (learn_mode or (consent_oracle is None and not learn_consent and not consent_shot))
+        and (not learn_consent or consent_oracle is not None) and (not consent_shot or learn_consent),
+        'explicit intergroup consent learning contract')
     def links(values):
         require(type(values) in (tuple,list) and len(values)<=8,'bounded intergroup intents')
         out=set()
@@ -87,6 +94,13 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
         require(bindings[a]['space']==bindings[b]['space'] and bindings[a]['width']==bindings[b]['width'],
             'intergroup latent spaces require explicit alignment')
     require(sum(bindings[a]['width']*4 for a,b in matched)<=1048576,'intergroup byte preflight')
+    consent_pins={};choice=None;local=None;removal=None;control=None;authorized=list(matched)
+    if learn_mode:
+        require(not adaptive and waves==2 and len(by)==2 and len(matched)==1
+            and all(len(g.experts)==1 for g in groups),'bounded two-endpoint consent experiment')
+        consent_pins=consent.validate(by,matched[0],consent_heads)
+        if consent_oracle is not None:preflight+=max_private_steps*max_group_rounds
+        require(preflight<=max_total_steps,'consent counterfactual preflight budget')
     pop_sha=pin(bindings);owners={k:pin(v) for k,v in bindings.items()}
     sources={k:g.source.detach().clone() for k,g in by.items()}
     targets={k:g.target.detach().clone() for k,g in by.items()}
@@ -122,6 +136,13 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
                 reason='all_local_reflection_stop';break
             if not apply:delivery_mode='diagnostic_shadow'
             pending=(request,local,{k:v.detach().clone() for k,v in states.items()},apply)
+        if learn_mode and wave==1:
+            choice,local=consent.decide(by,authorized[0],consent_heads,sources,states,
+                session=session,episode=episode,explore=consent_shot)
+            matched=authorized if choice['mutual'] else []
+            if matched and consent_oracle is not None:
+                receiver=matched[0][1]
+                removal=(receiver,sources[receiver].detach().clone(),states[receiver].detach().clone())
         if wave<waves:
             # Only mutually consented links can publish real state bytes.
             w=SerialWorkspace(session=session,episode=episode,attempt='wave-'+str(wave),
@@ -141,6 +162,13 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
         row=dict(wave=wave,groups=results,deliveries=deliveries,workspace=workspace)
         if adaptive:row['delivery_mode']=delivery_mode
         trace.append(row)
+    if removal is not None:
+        k,src,tgt=removal;g=by[k]
+        alternative,control=recurrent_collect_latent(g.experts,src,tgt,
+            depth_heads=g.private_heads,group_heads=g.group_heads,max_private_steps=max_private_steps,
+            max_rounds=max_group_rounds,max_total_recurrent_steps=max_private_steps*max_group_rounds)
+        total+=control['actual_recurrent_steps']
+        require(total<=preflight,'exact consent counterfactual work')
     for k,g in by.items():
         require(input_pins[k]==(tensor_sha(g.source),tensor_sha(g.target)),'immutable intergroup inputs')
         for e in g.experts:
@@ -154,6 +182,15 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
         final_state_sha256={k:tensor_sha(v) for k,v in sorted(targets.items())},
         token_generation_calls=0,all_groups_compute_before_transfer=True,host_supplied_consent=True,
         global_cumulative_norm_cap=False,learned_intergroup_routing=False,semantic_verification=False,release_authorized=False)
+    if learn_mode:
+        counterfactual=None if removal is None else {**targets,removal[0]:alternative}
+        evidence=consent.finish(by,authorized[0],consent_heads,consent_pins,choice,local,targets,counterfactual,
+            consent_oracle,learn_consent)
+        receipt.update(host_supplied_consent=False,host_supplied_link_authorization=True,
+            learned_intergroup_routing=False,learned_endpoint_consent=True,consent_learning=dict(
+                contract=consent.CONTRACT,authorized_links=[list(v) for v in authorized],decision=choice,
+                removal_control=control,removal_steps=0 if control is None else control['actual_recurrent_steps'],
+                **evidence))
     if adaptive:
         evidence=finish(by,reflection_heads,reflection_pins,transitions,reflection_oracle,learn_reflection)
         receipt['global_reflection']=dict(contract='local-global-reflection-v1',termination=reason,
