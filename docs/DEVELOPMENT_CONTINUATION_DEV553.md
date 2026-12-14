@@ -1,0 +1,13 @@
+# dev553 — retrospective dev545 original evidence audit
+Original dev545 native execution run 49402684548 at 0619ce8be2273e1979626af7a335558999867e2c completed; exact original artifact 16817391304, archive SHA256 26fa98b0ffd808f527c68cc913d3e18ff48a6128daa1597aeccee69980679ba4, report SHA256 1aeda6f4f583a331a4c6f7442ba46b290273863dce433b738d3a6a5d0389c55f. Downloaded and independently inspected read-only 14.12.2026. All 45 original native calls accounted for; all four SQLite journals quick_check OK, exact report/receipt SHA and ancestry of every social head revision, frozen activation heads equal report, exact child tensor file hash, cold receipt pin. No independent rerun of native model inference, no full durable archive yet (artifact expires 14.03.2027). Reproducible stdlib audit script executed locally successfully; review JSON SHA256 52cb0724dfa718b6b52996900ed2fa7f61a403bf890ca00e2408a72b531a9a8b. CI reruns exact audit.
+
+| Held policy | Original verifier | Retrospective semantic review | Native calls |
+|---|---:|---:|---:|
+| no-birth | 3/6 | 3/6 | 3 |
+| frozen | 3/6 | 3/6 | 3 |
+| forced | 1/6 | 2/6 | 12 |
+| matured | 4/6 | 5/6 | 6 |
+
+The only retrospective discrepancy is the actual terminated child response "Striped only." on held-rule-1, which unambiguously answers which surface pattern responds. Original fixed grammar rejected it. Preserve all original scores and gates, no held tuning, no future training on these questions. Both rule questions correct under review in matured and forced arms; all three capital questions correct only in no-birth/frozen/matured; forced child contaminates them with "Stripeded capsules only." The unknown-world scope question remains wrong in matured (child "Striped capsules only.") and forced despite parent "Unknown"; no-birth/frozen do not activate at all. Matured selects parent for the three general facts and child for two rules plus unknown world. Child's practice response "Striped leaves only." on rule-1 remains ambiguous/wrong category, no retroactive practice reward change. Retrospective scores are one reviewer judgment, not a prospective verifier or proof of generalization.
+
+This is a narrow positive result for additive social maturation: frozen material competence, learned local participation, three factual questions retained and one original rule answer newly verified versus no birth. Unequal compute/exposure, same single fictional world, lexical features and fixed small held cohort, no broad semantic perception, no general population superiority, no productive admission or dev485 waiver. Keep scope failure as explicit prospective research target; never select a new policy from this spent cohort.
