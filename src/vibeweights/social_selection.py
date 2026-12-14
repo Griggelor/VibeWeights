@@ -184,7 +184,7 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
         if proposal_policy!='additive-v1' or native_work_budget is not None or native_buffer_budget is not None:
             raise ContractError('native text selection requires its explicit experimental evidence contract')
         text_budget=normalize_budget(text_budget)
-        if text_budget.get('local_communication'):raise ContractError('communication-aware selection evidence not yet supported')
+        if text_budget.get('local_communication') or text_budget.get('local_reception'):raise ContractError('adaptive social selection evidence not yet supported')
     elif text_budget is not None:raise ContractError('text selection budget requires native text policy')
     if getattr(pop,'credit_policy',None) in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1'):raise ContractError('serial causal selection not yet supported')
     from .social_learning import SocialPopulation

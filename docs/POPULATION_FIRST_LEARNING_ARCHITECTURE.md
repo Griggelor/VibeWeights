@@ -9,6 +9,8 @@ Nutzerpräzisierung 13.12.2026 · verbindliche Synthese und Priorisierung der Vi
 
 **Verbindliche Nutzerpräzisierung 14.12.2026:** [Offene evolutionäre Geburt und soziale Reifung](OPEN_EVOLUTIONARY_BIRTH_AND_SOCIAL_MATURATION.md). Technische Geburt, begrenzte soziale Erprobung, langfristige Reproduktion und produktive Verantwortung unterscheiden. Kein obligatorisches individuelles Intelligenz-/Retentionsprofil; ungewöhnliche Strukturen, neutrale Exploration und spezialisierte unreife Kinder zulässig. Kollektive Retention statt allgemeiner Einzelkompetenz als Ziel; soziale Köpfe evolvieren mit. Die folgenden bisherigen experimentellen Gates sind entsprechend ihrem jeweiligen technischen oder produktiven Geltungsbereich zu lesen, nicht als universeller Geburtsfilter.
 
+**Nutzerpräzisierung 14.12.2026:** [Adaptive Rezeption und kausale soziale Plastizität](DEVELOPMENT_CONTINUATION_DEV547.md). Die wirksame Denkstruktur, die Gewichtung vorhandener Informationen und die Kommunikationsbeziehungen sind selbst Lerngegenstände. Temporäre Anpassung pro Episode, persistente lokale Reifung und additive evolutionäre Veränderung getrennt prüfen; keine Pflicht zu ungesicherten Gewichtsänderungen nach jedem Lauf.
+
 ## 1. Invariante: Die Population ist das lernende System
 VibeWeights ist kein monolithisches LLM, das seine aktiven Gewichte durch Agenten-Skills überschreibt. Es ist ein dezentrales neuronales Ökosystem aus eigenständigen, heterogenen Experten, das durch Kooperation, Erfahrung, additive Variation, Reproduktion und konkurrierende Selektion wächst. Die fünf ursprünglichen Ziele bleiben erhalten: Environment, Basisintelligenz, Assimilation, Recherche, Neugier/Exploration. Das LGM ist ein Teilziel innerhalb dieser Ziele, keine neue zentrale Instanz.
 

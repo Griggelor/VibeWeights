@@ -54,13 +54,15 @@ def question(value):
 
 def normalize_budget(b):
     required={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
-    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication'}
+    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception'}
             and all(type(v) is int for v in b.values())
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
             and 1<=b['max_total_output_tokens']<=MAX_FORWARD*MAX_TOKENS
             and ('causal_social_credit' not in b or b['causal_social_credit']==1)
             and ('local_communication' not in b or (b['local_communication']==1 and b.get('causal_social_credit')==1 and 'exchange_rounds' not in b))
+            and ('local_reception' not in b or (b['local_reception']==1 and b.get('causal_social_credit')==1
+                 and b.get('exchange_rounds')==1 and b['max_members']<=2 and 'local_communication' not in b))
             and ('exchange_rounds' not in b or (b['exchange_rounds']==1 and b['max_members']<=3)
                  or (b['exchange_rounds']==2 and b['max_members']<=2)),
             'explicit native text budget')
@@ -93,6 +95,8 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     group=sorted(members);limit=budget['max_output_tokens'];exchange=budget.get('exchange_rounds',0)
     from .social_native_exchange import plan,refine
     groups,planned=plan(group,exchange)
+    reception_mode=bool(budget.get('local_reception'))
+    if reception_mode and len(group)==2:planned=6
     require(len(group)<=budget['max_members'] and planned<=budget['max_native_calls']
             and planned*limit<=budget['max_total_output_tokens'],'native text aggregate budget exceeded')
     if exchange==1:
@@ -112,7 +116,11 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     # Freeze all actual generations before calling the external verifier.
     # The verifier never influences a subsequent subgroup response.
     initial_responses=contributions
-    if exchange==2:
+    reception=None
+    if reception_mode:
+        from . import social_native_reception as reception_module
+        responses,exchange_receipt,usage,reception=reception_module.refine(pop,session,z,payload,group,groups,initial_responses,limit)
+    elif exchange==2:
         from .social_native_questions import directed
         responses,exchange_receipt,usage=directed(pop,payload,group,groups,initial_responses,limit)
     else:
@@ -128,19 +136,21 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         from . import social_native_communication as comm
         decisions,local=comm.decide(pop.db,session,z,contributions)
     calls={}
+    def evaluate(active):
+        values=tuple(sorted(v['text'] for v in active.values()))
+        ok,u=oracle(values)
+        require(type(ok) is bool and type(u) in (float,int) and math.isfinite(u) and -1<=u<=1,
+                'independent text oracle contract')
+        require(bool(active) or not ok,'empty text group cannot be verified')
+        return {'verified':bool(ok and all(v['terminated'] and v['text'].strip() for v in active.values())),
+                'utility':float(u)}
     def assessment(owners):
         key=tuple(sorted(owners))
         if key in calls:return calls[key]
         # Include duplicates: the evaluator may detect contradictory or
         # redundant proposals. No central best-answer selection.
         active={k:initial_responses[k] for k in key} if budget.get('local_communication') else responses[key]
-        values=tuple(sorted(active[k]['text'] for k in key))
-        ok,u=oracle(values)
-        require(type(ok) is bool and type(u) in (float,int) and math.isfinite(u) and -1<=u<=1,
-                'independent text oracle contract')
-        require(bool(key) or not ok,'empty text group cannot be verified')
-        result={'verified':bool(ok and all(active[k]['terminated'] and active[k]['text'].strip() for k in key)),
-                'utility':float(u)}
+        result=evaluate(active)
         calls[key]=result
         return result
     full=assessment(group);empty=assessment(())
@@ -164,6 +174,11 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         # the distinct communication head learns from the private toggle.
         maturation=targets(published_full,{k:assessment([p for p in published if p!=k]) for k in published},
                            empty,{k:solo[k] for k in published})
+    reception_receipt=None
+    extra_oracle_calls=0
+    if reception_mode:
+        reception_receipt,extra_oracle_calls=reception_module.learn(pop.db,session,episode,reception,
+                contributions,evaluate,enabled=learn)
     if learn:
         for k in published:
             # Positive solo competence needs verified contribution; a
@@ -193,10 +208,11 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                  shot_ids=shot_ids,members=group,events=events,contributions=contributions,
                  candidate=sorted(contributions[k]['text'] for k in published),verified=published_full['verified'],
                  released=None,utility=published_full['utility'],without=without,marginal=marginal,updates=changes,
-                 core_calls=usage['native_calls'],oracle_calls=len(calls),
+                 core_calls=usage['native_calls'],oracle_calls=len(calls)+extra_oracle_calls,
                  native_text=dict(contract=POLICY,budget=budget,empty=empty,solo=solo,participation=participation,
                     independent=independent,actual_output_tokens=usage['output_tokens'],
                     release_authorized=False,semantic_truth_proven=False))
+    if reception_receipt is not None:receipt['native_text']['reception']=reception_receipt
     if communication is not None:receipt['native_text']['communication']=communication
     if maturation is not None:
         receipt['native_text'].update(social_maturation=maturation,actual_prefix_tokens=usage['prefix_tokens'],
