@@ -1,0 +1,36 @@
+name: Evidence dev569 exact dev555 native depth audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_dev555_latent_depth.py'
+      - '.github/workflows/audit-dev555-latent-depth.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact original result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49411661259" | jq -e '.head_sha=="bc0b0a8661b36aa0cac4316e6bca82e17cec5ed0" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16818213840/zip" > original.zip
+      - run: |
+          python scripts/audit_dev555_latent_depth.py original.zip --output review.json
+          echo "6f83a39f66213aacb03e535968cea8f1d06f7bba295777c105cbd6e0829716bd  review.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev555-retrospective-audit
+          path: review.json
