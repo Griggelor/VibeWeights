@@ -177,6 +177,7 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
     exact database state and uses the same episode ID, seed and numeric input.
     Neither branch can train or affect live runtime history.
     """
+    if getattr(pop,'credit_policy',None)=='native-text-social-v1':raise ContractError('native text selection requires its explicit experimental evidence contract')
     if getattr(pop,'credit_policy',None) in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1'):raise ContractError('serial causal selection not yet supported')
     from .social_learning import SocialPopulation
     if (not isinstance(pop,SocialPopulation) or pop.db.in_transaction or owner not in pop.cores

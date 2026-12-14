@@ -27,7 +27,7 @@ SELF_THRESHOLD=.35
 INVITE_THRESHOLD=.2
 ACCEPT_THRESHOLD=-.1
 LOCAL_PROBE_REVISION_LIMIT=32
-CREDIT_POLICIES=('leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1','serial-context-six-persistent-v1')
+CREDIT_POLICIES=('native-text-social-v1','leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1','serial-context-six-persistent-v1')
 
 
 def _activation_target(delta,policy):
@@ -144,7 +144,9 @@ class SocialPopulation:
         if any(isinstance(c,(BlindFragmentCore,LoopedPortCore,OlmicroPortCore,GraphNativeCore,GraphWspSerialCore)) for c in cores) and experimental_policy!='blind-fragment-v1':
             raise ContractError('blind fragment requires experimental population' if any(isinstance(c,BlindFragmentCore) for c in cores) else 'constructed core requires experimental population')
         self.experimental_policy=experimental_policy
-        from . import social_serial
+        from . import social_serial,social_native_text
+        if credit_policy==social_native_text.POLICY:social_native_text.validate_population(self)
+        elif any(isinstance(c,social_native_text.TextPeer) for c in cores):raise ContractError('text peer requires native text policy')
         serial=credit_policy in social_serial.POLICIES
         if serial:
             if reference_abi is not None or experimental_policy is not None or head_policy!='online-sgd-v1':
@@ -250,6 +252,10 @@ class SocialPopulation:
                     core.assert_admission(self._cooperation,session,self.output_width)
                 elif isinstance(core,InnerSpanPortCore):
                     core.assert_admission(self._cooperation)
+                elif self.credit_policy=='native-text-social-v1':
+                    from .social_native_text import TextPeer
+                    if not allow_reference or not isinstance(core,TextPeer):raise ContractError('experimental text growth requires explicit reference permission')
+                    core.assert_live()
                 elif not (allow_reference and isinstance(core,AffineSocialCore)):
                     raise ContractError('social growth requires admitted usage readout')
                 if self.db.execute('SELECT 1 FROM social_heads_v1 WHERE session=? AND (owner=? OR peer=?) LIMIT 1',
@@ -296,7 +302,7 @@ class SocialPopulation:
 
     def run(self,session,episode,impulse,payload,oracle,*,oracle_id,shots=0,seed=0,
             learn=True,recall=True,all_active=False,member_budget=32,invite_budget=128,
-            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None,cold_shots=False,selection_exclusions=None,native_work_budget=None,native_buffer_budget=None,serial_budget=None,failure_shots=0):
+            proposal_policy='additive-v1',shot_recall=False,peer_credit_policy='legacy-v1',empty_shots=0,local_probe=False,local_probe_pair=False,selection_intervention=None,cold_shots=False,selection_exclusions=None,native_work_budget=None,native_buffer_budget=None,serial_budget=None,failure_shots=0,text_budget=None):
         """One atomic evidence/learning episode; trusted independent oracle.
 
         Oracle returns (exact_verified: bool, utility: float in [-1,1]).
@@ -304,7 +310,14 @@ class SocialPopulation:
         participation is fixed. It cannot provide an ideal member assignment.
         """
         from . import native_buffer_budget as buffers
-        from . import social_serial
+        from . import social_serial,social_native_text
+        text_mode=self.credit_policy==social_native_text.POLICY
+        if text_mode:
+            if (native_work_budget is not None or native_buffer_budget is not None or serial_budget is not None or
+                proposal_policy!='additive-v1' or peer_credit_policy!='legacy-v1' or local_probe or local_probe_pair or
+                cold_shots or failure_shots or shot_recall):raise ContractError('incompatible experimental text policy')
+            text_budget=social_native_text.normalize_budget(text_budget)
+        elif text_budget is not None:raise ContractError('text budget requires native text policy')
         serial=self.credit_policy in social_serial.POLICIES
         if self.credit_policy==social_serial.ASSIMILATION_POLICY:
             from .serial_assimilation import require_prepared
@@ -373,7 +386,7 @@ class SocialPopulation:
         if proposal_policy!= 'additive-v1' and self.credit_policy!='isolated-activation-v2':
             raise ContractError('proposal coordination requires isolated activation credit')
         for v in (session,episode,oracle_id):identifier(v)
-        z=_vector(impulse,limit=64);payload=_vector(payload)
+        z=_vector(impulse,limit=64);payload=social_native_text.question(payload) if text_mode else _vector(payload)
         if self.reference_abi is not None:
             from .fragment_multiport import unpack_ports
             unpack_ports(payload,self.output_width)
@@ -387,7 +400,7 @@ class SocialPopulation:
             raise ContractError('social episode budget')
         if {k:c.artifact_sha256 for k,c in sorted(self.cores.items())}!=self.identities:
             raise ContractError('social core identity changed')
-        spec={'population':self.spec,'impulse':list(z),'payload':list(payload),'oracle':oracle_id,
+        spec={'population':self.spec,'impulse':list(z),'payload':payload if text_mode else list(payload),'oracle':oracle_id,
               'shots':shots,'seed':seed,'learn':learn,'recall':recall,'all_active':all_active,
               'member_budget':member_budget,'invite_budget':invite_budget}
         if proposal_policy!='additive-v1':spec['proposal_policy']=proposal_policy
@@ -402,6 +415,7 @@ class SocialPopulation:
         if selection_exclusions is not None:spec['selection_exclusions']=list(selection_exclusions)
         if native_work_budget is not None:spec['native_work_budget']=native_work_budget
         if native_buffer_budget is not None:spec['native_buffer_budget']=native_buffer_budget
+        if text_mode:spec['text_budget']=text_budget
         if serial:spec['serial_budget']=serial_budget
         if failure_shots:spec['failure_shots']='local-failed-pair-request-v1'
         self.db.execute('BEGIN IMMEDIATE')
@@ -456,6 +470,7 @@ class SocialPopulation:
             if self.credit_policy==social_serial.FOUR_POLICY and residency is not None:
                 if learn or shots or empty_shots or all_active or selection_intervention is not None or selection_exclusions is not None or failure_shots:
                     raise ContractError('serial archived population frozen natural execution only')
+            if text_mode and residency is not None:raise ContractError('experimental text residency not yet supported')
             if residency is not None:spec['residency']=residency
             spec_sha=_hash(spec)
             eligible=set(self.cores)-set((residency or {}).get('archived',[]))
@@ -548,6 +563,11 @@ class SocialPopulation:
                     for k in sorted(eligible-members) if local_heads[k][1]<LOCAL_PROBE_REVISION_LIMIT]
                 if probe_requests and len(members)<member_budget:
                     probe_owner=random.Random(_hash(['local-shadow-v1',seed,session,episode])).choice(probe_requests)['owner']
+            if text_mode:
+                receipt=social_native_text.execute(self,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,members,initial,scores,events,
+                    shot_ids,exploration_members,learn,text_budget,chain,selection_intervention=selection_intervention,selection_exclusions=selection_exclusions)
+                self.db.commit()
+                return {**receipt,'historical':False}
             if serial:
                 receipt=social_serial.execute(self,session,episode,x,z,payload,oracle,oracle_id,
                     spec_sha,eligible,members,initial,scores,events,shot_ids,exploration_members,
