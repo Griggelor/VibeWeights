@@ -54,12 +54,13 @@ def question(value):
 
 def normalize_budget(b):
     required={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
-    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit'}
+    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication'}
             and all(type(v) is int for v in b.values())
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
             and 1<=b['max_total_output_tokens']<=MAX_FORWARD*MAX_TOKENS
             and ('causal_social_credit' not in b or b['causal_social_credit']==1)
+            and ('local_communication' not in b or (b['local_communication']==1 and b.get('causal_social_credit')==1 and 'exchange_rounds' not in b))
             and ('exchange_rounds' not in b or (b['exchange_rounds']==1 and b['max_members']<=3)
                  or (b['exchange_rounds']==2 and b['max_members']<=2)),
             'explicit native text budget')
@@ -122,13 +123,17 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     if exchange:
         for owner in group:
             if len(group)>1:events.append(dict(kind=Op.LOOP.name,owner=owner,peer=None))
+    communication=None
+    if budget.get('local_communication'):
+        from . import social_native_communication as comm
+        decisions,local=comm.decide(pop.db,session,z,contributions)
     calls={}
     def assessment(owners):
         key=tuple(sorted(owners))
         if key in calls:return calls[key]
         # Include duplicates: the evaluator may detect contradictory or
         # redundant proposals. No central best-answer selection.
-        active=responses[key]
+        active={k:initial_responses[k] for k in key} if budget.get('local_communication') else responses[key]
         values=tuple(sorted(active[k]['text'] for k in key))
         ok,u=oracle(values)
         require(type(ok) is bool and type(u) in (float,int) and math.isfinite(u) and -1<=u<=1,
@@ -147,8 +152,20 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     if budget.get('causal_social_credit'):
         from .social_native_maturation import targets
         maturation=targets(full,without,empty,solo)
+    published_full=full
+    published=group
+    if budget.get('local_communication'):
+        published_full,communication=comm.learn(pop.db,session,episode,local,decisions,assessment,empty,solo,enabled=learn)
+        published=communication['published']
+        communication['all_proposals_assessment']=full
+        communication['all_proposals_maturation']=maturation
+        # A privately withheld proposal is not an observed public disturbance.
+        # Only actual published owners receive activation/invitation updates;
+        # the distinct communication head learns from the private toggle.
+        maturation=targets(published_full,{k:assessment([p for p in published if p!=k]) for k in published},
+                           empty,{k:solo[k] for k in published})
     if learn:
-        for k in group:
+        for k in published:
             # Positive solo competence needs verified contribution; a
             # nonverified partial answer cannot activate a new expert.
             v=solo[k];delta=v['utility']-empty['utility']
@@ -160,8 +177,8 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                 reward=max(reward,marginal[k])
             if maturation is not None:reward=maturation['activation'][k]['target']
             changes.append(pop._update(session,episode,k,'',x,reward,.15))
-        for owner in group:
-            for peer in group:
+        for owner in published:
+            for peer in published:
                 if owner==peer:continue
                 if maturation is not None:
                     target=maturation['invitations'][owner].get(peer)
@@ -174,12 +191,13 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     receipt=dict(contract='social-episodes-v1',session=session,episode=episode,spec_sha256=spec_sha,
                  oracle_id=oracle_id,impulse=list(z),payload=payload,scores=scores,self_activated=initial,
                  shot_ids=shot_ids,members=group,events=events,contributions=contributions,
-                 candidate=sorted(v['text'] for v in contributions.values()),verified=full['verified'],
-                 released=None,utility=full['utility'],without=without,marginal=marginal,updates=changes,
+                 candidate=sorted(contributions[k]['text'] for k in published),verified=published_full['verified'],
+                 released=None,utility=published_full['utility'],without=without,marginal=marginal,updates=changes,
                  core_calls=usage['native_calls'],oracle_calls=len(calls),
                  native_text=dict(contract=POLICY,budget=budget,empty=empty,solo=solo,participation=participation,
                     independent=independent,actual_output_tokens=usage['output_tokens'],
                     release_authorized=False,semantic_truth_proven=False))
+    if communication is not None:receipt['native_text']['communication']=communication
     if maturation is not None:
         receipt['native_text'].update(social_maturation=maturation,actual_prefix_tokens=usage['prefix_tokens'],
                                       planned_native_calls=planned)
