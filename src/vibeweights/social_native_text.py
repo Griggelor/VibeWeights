@@ -40,8 +40,9 @@ class TextPeer:
         raise NotImplementedError
 
 def validate_population(pop):
+    from .social_head_replay import POLICY as REPLAY,STRATIFIED_POLICY
     require(pop.credit_policy==POLICY and pop.output_width==1 and len(pop.cores)<=MAX_MEMBERS
-            and pop.head_policy=='online-sgd-v1' and pop.experimental_policy is None
+            and pop.head_policy in ('online-sgd-v1',REPLAY,STRATIFIED_POLICY) and pop.experimental_policy is None
             and pop.reference_abi is None and pop.self_credit_policy=='magnitude-v1'
             and all(isinstance(c,TextPeer) for c in pop.cores.values())
             and pop.impulse_source_sha256 is not None,'experimental text population contract')
@@ -53,11 +54,12 @@ def question(value):
 
 def normalize_budget(b):
     required={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
-    require(type(b) is dict and set(b) in (required,required|{'exchange_rounds'})
+    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit'}
             and all(type(v) is int for v in b.values())
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
             and 1<=b['max_total_output_tokens']<=MAX_FORWARD*MAX_TOKENS
+            and ('causal_social_credit' not in b or b['causal_social_credit']==1)
             and ('exchange_rounds' not in b or (b['exchange_rounds']==1 and b['max_members']<=3)
                  or (b['exchange_rounds']==2 and b['max_members']<=2)),
             'explicit native text budget')
@@ -141,6 +143,10 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     solo={k:assessment([k]) for k in group}
     marginal,participation,independent=credit(full,without,empty,solo)
     changes=[]
+    maturation=None
+    if budget.get('causal_social_credit'):
+        from .social_native_maturation import targets
+        maturation=targets(full,without,empty,solo)
     if learn:
         for k in group:
             # Positive solo competence needs verified contribution; a
@@ -152,10 +158,15 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                 # Only a verified full result lost in a recomputed removal
                 # intervention with positive utility difference grants this.
                 reward=max(reward,marginal[k])
+            if maturation is not None:reward=maturation['activation'][k]['target']
             changes.append(pop._update(session,episode,k,'',x,reward,.15))
         for owner in group:
             for peer in group:
                 if owner==peer:continue
+                if maturation is not None:
+                    target=maturation['invitations'][owner].get(peer)
+                    if target is not None:changes.append(pop._update(session,episode,owner,peer,x,target,.2))
+                    continue
                 if participation[owner]>0 and participation[peer]>0:
                     changes.append(pop._update(session,episode,owner,peer,x,1.,.2))
                 elif participation[peer]<0:
@@ -169,6 +180,7 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                  native_text=dict(contract=POLICY,budget=budget,empty=empty,solo=solo,participation=participation,
                     independent=independent,actual_output_tokens=usage['output_tokens'],
                     release_authorized=False,semantic_truth_proven=False))
+    if maturation is not None:receipt['native_text']['social_maturation']=maturation
     if exchange:
         receipt['native_text'].update(exchange=exchange_receipt,actual_prefix_tokens=usage['prefix_tokens'],
                                       planned_native_calls=planned)
