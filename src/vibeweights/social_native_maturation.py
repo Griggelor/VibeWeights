@@ -17,6 +17,13 @@ def targets(full,without,empty,solo):
                 and math.isfinite(v['utility']) and -1<=v['utility']<=1,'bounded actual subgroup assessment')
     for v in [full,empty,*without.values(),*solo.values()]:assess(v)
     require(not empty['verified'],'empty group cannot verify')
+    # A truncated/unverified answer may have positive raw oracle utility,
+    # but must not mask a verified removal or count as a useful complement.
+    # Keep the original raw assessments in the episode; use conservative
+    # effective utility only for this opt-in local learning policy.
+    def effective(v):return dict(verified=v['verified'],utility=v['utility'] if v['verified'] else min(0.,v['utility']))
+    full=effective(full);empty=effective(empty)
+    without={k:effective(v) for k,v in without.items()};solo={k:effective(v) for k,v in solo.items()}
     marginal,participation,independent=credit(full,without,empty,solo)
     activation={};invitations={}
     for owner in sorted(solo):
@@ -48,4 +55,5 @@ def targets(full,without,empty,solo):
                 local[peer]=marginal[peer]
         invitations[owner]=local
     return dict(contract=CONTRACT,activation=activation,invitations=invitations,
+                effective_utility='unverified-positive-clamped-to-zero',
                 unexposed_negative_credit=False,central_assignment=False,release_authorized=False)
