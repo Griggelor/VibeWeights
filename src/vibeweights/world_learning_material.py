@@ -40,6 +40,7 @@ def collect(mode,grant,*,permit_private_export=False):
         root,m=current(d,w,grant.slot)
         require(root is not None and root.id==grant.revision and root.status=='HYPOTHESIS'
                 and m['meaning']=='comparatively-supported-working-hypothesis','current comparatively supported hypothesis only')
+        require(not m.get('comparison_generation',0),'reopened comparisons require a generation-aware material contract')
         old,om=bound(m['prior_conflict'],'model')
         c,cm=bound(m['candidate'],'candidate')
         require(old.status=='CONFLICTED' and root.previous==old.id and cm['base']==old.id and cm['base_sha256']==pin(om)

@@ -112,14 +112,17 @@ def run_world(mode,text,*,world,slot,action,session='default',data=None,permit_w
         elif action=='candidate':
             integer(data['expected'])
             require(root is not None and root.id==data['expected'] and root.status=='CONFLICTED','exact current conflict required')
-            require(not competition.has_rounds(d,root.id),'candidate set frozen by active comparison')
+            require(not competition.has_rounds(d,root.id) and head(d,competition.history_key(d,root.id)) is None,'candidate set frozen by active comparison')
+            if m.get('comparison_generation',0):
+                require(competition.rule_key(phrase(data['rule'],1500),phrase(data['conditions'],1500)) not in
+                        competition.prior_rule_keys(d,root,m,world,slot),'previous literal candidate cannot be resubmitted unchanged')
             result=append(d,d.prefix+':candidate:'+uid,world,'candidate',dict(slot=slot,base=root.id,base_sha256=pin(m),
                 rule=phrase(data['rule'],1500),conditions=phrase(data['conditions'],1500),
                 source_turn=user.id,meaning='alternative-working-hypothesis'),'HYPOTHESIS',(root.id,user.id))
         elif action=='revise':
             integer(data['expected'])
             require(root is not None and root.id==data['expected'] and root.status=='CONFLICTED','exact current conflict required')
-            require(not competition.has_rounds(d,root.id),'comparison requires complete contest selection')
+            require(not competition.has_rounds(d,root.id) and not m.get('comparison_generation',0),'comparison requires complete contest selection')
             c,cb=active_target(d,world,slot,data['candidate'])
             require(not competition.prior_conflict(d,world,slot,c.id),'candidate has adverse assessment')
             require(c.id!=root.id,'alternative model required')
