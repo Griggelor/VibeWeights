@@ -180,7 +180,9 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                  native_text=dict(contract=POLICY,budget=budget,empty=empty,solo=solo,participation=participation,
                     independent=independent,actual_output_tokens=usage['output_tokens'],
                     release_authorized=False,semantic_truth_proven=False))
-    if maturation is not None:receipt['native_text']['social_maturation']=maturation
+    if maturation is not None:
+        receipt['native_text'].update(social_maturation=maturation,actual_prefix_tokens=usage['prefix_tokens'],
+                                      planned_native_calls=planned)
     if exchange:
         receipt['native_text'].update(exchange=exchange_receipt,actual_prefix_tokens=usage['prefix_tokens'],
                                       planned_native_calls=planned)
