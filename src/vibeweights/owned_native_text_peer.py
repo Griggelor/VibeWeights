@@ -36,7 +36,7 @@ class OwnedNativeTextPeer(TextPeer):
 
     def refine_text(self,text,own,peers,limit):
         question(text)
-        require(type(peers) is tuple and 1<=len(peers)<=2,'bounded peer context')
+        require(type(peers) is tuple and 0<=len(peers)<=2,'bounded peer context')
         def proposal(v):
             require(type(v) is tuple and len(v)==2 and type(v[0]) is str and len(v[0])<=8192
                     and type(v[1]) is bool,'unverified peer text receipt')
