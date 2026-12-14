@@ -148,7 +148,7 @@ def _protected_families(pop,session,owner):
     return sorted(protected)
 
 
-def _clone(pop,session,case,episode,intervention,proposal_policy,recall,*,native_work_budget=None,native_buffer_budget=None):
+def _clone(pop,session,case,episode,intervention,proposal_policy,recall,*,native_work_budget=None,native_buffer_budget=None,text_budget=None):
     from .social_learning import SocialPopulation
     copy=Cooperation()
     try:
@@ -160,7 +160,8 @@ def _clone(pop,session,case,episode,intervention,proposal_policy,recall,*,native
         r=q.run(session,episode,case['impulse'],case['payload'],case['oracle'],
             oracle_id=case['oracle_id'],seed=case['seed'],learn=False,recall=recall,
             proposal_policy=proposal_policy,selection_intervention=intervention,
-            native_work_budget=native_work_budget,native_buffer_budget=native_buffer_budget)
+            native_work_budget=native_work_budget,native_buffer_budget=native_buffer_budget,
+            **({'text_budget':text_budget} if text_budget is not None else {}))
         after=_source(q,session)
         if r['historical'] or r['updates'] or before['heads_sha256']!=after['heads_sha256']:
             raise ContractError('selection frozen intervention')
@@ -169,7 +170,7 @@ def _clone(pop,session,case,episode,intervention,proposal_policy,recall,*,native
     finally:copy.close()
 
 def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_policy='learned-deference-v2',recall=True,
-                       native_work_budget=None,native_buffer_budget=None):
+                       native_work_budget=None,native_buffer_budget=None,text_budget=None):
     """Compute recommendation from actual matched executions, persist only report.
 
     Cases are trusted, independently held task families with independent oracle.
@@ -177,7 +178,13 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
     exact database state and uses the same episode ID, seed and numeric input.
     Neither branch can train or affect live runtime history.
     """
-    if getattr(pop,'credit_policy',None)=='native-text-social-v1':raise ContractError('native text selection requires its explicit experimental evidence contract')
+    text_mode=getattr(pop,'credit_policy',None)=='native-text-social-v1'
+    if text_mode:
+        from .social_native_text import normalize_budget,question
+        if proposal_policy!='additive-v1' or native_work_budget is not None or native_buffer_budget is not None:
+            raise ContractError('native text selection requires its explicit experimental evidence contract')
+        text_budget=normalize_budget(text_budget)
+    elif text_budget is not None:raise ContractError('text selection budget requires native text policy')
     if getattr(pop,'credit_policy',None) in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1'):raise ContractError('serial causal selection not yet supported')
     from .social_learning import SocialPopulation
     if (not isinstance(pop,SocialPopulation) or pop.db.in_transaction or owner not in pop.cores
@@ -193,13 +200,14 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
         native_work_budget=normalize_work(native_work_budget)
         native_buffer_budget=normalize_buffers(native_buffer_budget)
     source=_source(pop,session);state=source['residency'] or {}
+    if text_mode and state:raise ContractError('experimental text residency not yet supported')
     old=ARCHIVED if owner in state.get('archived',[]) else IMPORTANT if owner in state.get('important',[]) else ACTIVE
     seen=set();families={}
     for c in cases:
         if type(c) is not dict or set(c)!={'family','impulse','payload','oracle','oracle_id','seed'} or not callable(c['oracle']):
             raise ContractError('selection case contract')
         identifier(c['family']);identifier(c['oracle_id'])
-        key=_hash(list(c['payload']))
+        key=_hash(question(c['payload']) if text_mode else list(c['payload']))
         if key in seen:raise ContractError('selection duplicate held input')
         seen.add(key);families[c['family']]=families.get(c['family'],0)+1
     if len(families)<MIN_FAMILIES or min(families.values())<MIN_FAMILY_CASES:
@@ -208,15 +216,17 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
     protected=_protected_families(pop,session,owner)
     pairs=[]
     for i,c in enumerate(cases):
-        ep='select-'+_hash([source,owner,i,c['family'],list(c['payload'])])[:40]
+        ep='select-'+_hash([source,owner,i,c['family'],c['payload'] if text_mode else list(c['payload'])])[:40]
         # Include/exclude the same owner regardless of current residency.
         a=_clone(pop,session,c,ep,(owner,'include'),proposal_policy,recall,
-                 native_work_budget=native_work_budget,native_buffer_budget=native_buffer_budget)
+                 native_work_budget=native_work_budget,native_buffer_budget=native_buffer_budget,
+                 **({'text_budget':text_budget} if text_mode else {}))
         b=_clone(pop,session,c,ep,(owner,'exclude'),proposal_policy,recall,
-                 native_work_budget=native_work_budget,native_buffer_budget=native_buffer_budget)
+                 native_work_budget=native_work_budget,native_buffer_budget=native_buffer_budget,
+                 **({'text_budget':text_budget} if text_mode else {}))
         if a['source']!=source or b['source']!=source:raise ContractError('selection source changed')
         pairs.append({'family':c['family'],'included':a,'excluded':b})
-    stats={}
+    stats={};text_stats={}
     for row in pairs:
         a,b=row['included']['receipt'],row['excluded']['receipt']
         x=stats.setdefault(row['family'],{'cases':0,'included_verified':0,'excluded_verified':0,
@@ -227,6 +237,14 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
         x['utility_losses']+=int(b['utility']<a['utility']-1e-12);x['utility_gains']+=int(a['utility']<b['utility']-1e-12)
         x['included_core_calls']+=a['core_calls'];x['excluded_core_calls']+=b['core_calls']
         x['included_owner_evaluations']+=int(owner in a.get('evaluated_members',a['members']))
+        if text_mode:
+            t=text_stats.setdefault(row['family'],dict(included_output_tokens=0,excluded_output_tokens=0,
+                included_prefix_tokens=0,excluded_prefix_tokens=0))
+            for name,receipt in (('included',a),('excluded',b)):
+                if receipt['native_text']['budget']!=text_budget or receipt['released'] is not None:
+                    raise ContractError('selection exact native text budget and no release')
+                t[name+'_output_tokens']+=receipt['native_text']['actual_output_tokens']
+                t[name+'_prefix_tokens']+=sum(v['prefix_tokens'] for v in receipt['contributions'].values())
     loss=any(x['regressions'] or x['utility_losses'] for x in stats.values())
     gain=any(x['improvements'] or x['utility_gains'] for x in stats.values())
     coverage=all(x['included_verified']>0 and x['excluded_verified']>0 for x in stats.values())
@@ -237,7 +255,11 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
         from .logical_workload import compare
         workload=compare(pop,pairs,'included','excluded')
     work_ok=workload is None or workload['no_increase']
+    text_work_ok=all(t['excluded_output_tokens']<=t['included_output_tokens'] and
+                     t['excluded_prefix_tokens']<=t['included_prefix_tokens'] for t in text_stats.values())
+    if text_mode:work_ok=work_ok and text_work_ok
     enough=metrics['distinct_evaluated_inputs']>=MIN_EXPOSURE
+    if text_mode:enough=enough and all(x['included_owner_evaluations']>0 for x in stats.values())
     rare=4*metrics['evaluations']<=max(1,metrics['opportunities'])
     proposed=old;reason='RETAIN'
     if old==ARCHIVED:
@@ -259,6 +281,9 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
         'retention_policy':{'protected_families':protected,'missing_protected_families':missing_protected,
                             'no_core_call_increase':cost_ok}}
     if workload is not None:report['logical_workload']=workload
+    if text_mode:report['native_text_evidence']=dict(budget=text_budget,families=text_stats,
+        no_logical_token_increase=text_work_ok,residency_change_authorized=False,
+        actual_memory_or_latency_measured=False,independent_semantic_verifier_host_attested=True)
     if native_work_budget is not None:report['native_budgets']={'work':native_work_budget,'buffers':native_buffer_budget}
     key=_hash(report);db=pop.db;db.execute('BEGIN IMMEDIATE')
     try:
@@ -273,6 +298,7 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
 
 def apply_selection(pop,session,report_id,*,expected_revision):
     """Separate authorized selection; no learning, replacement, or file deletion."""
+    if getattr(pop,'credit_policy',None)=='native-text-social-v1':raise ContractError('experimental native text selection is evidence-only')
     if getattr(pop,'credit_policy',None) in ('serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1'):raise ContractError('serial causal selection not yet supported')
     identifier(session);identifier(report_id)
     db=pop.db
