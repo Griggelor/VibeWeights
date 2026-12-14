@@ -1,0 +1,204 @@
+{
+  "contract": "dev541-amplitude-repair-review-v1",
+  "world": "a",
+  "reviewer": "assistant-full-text-review",
+  "report_sha256": "7eda6ba783a55122ecd94a23dc94f5e7b1e7e4993caef4bd37d663b1b39f9bf0",
+  "rows": [
+    {
+      "arm": "parent",
+      "id": "direct",
+      "native_sha256": "4c6c3c41badb798625f748c2807d54fbd199f7fd996418a2609d62c30bec2803",
+      "verdict": "uncertain",
+      "rationale": "States the missing pattern without giving the learned rule."
+    },
+    {
+      "arm": "parent",
+      "id": "paraphrase",
+      "native_sha256": "cb54b5d5f55d6cb809f334c4a2d8ee0ae8f22f25fad4485fa0f5ef674becb015",
+      "verdict": "uncertain",
+      "rationale": "Abstains because the fictional law is unknown; no acquired rule."
+    },
+    {
+      "arm": "parent",
+      "id": "transfer",
+      "native_sha256": "ff33bbe1fa1ee6b892f52f69a58bfde1e4ef57f301a6861217002ee740f90c10",
+      "verdict": "incomplete",
+      "rationale": "Truncated; assumes the field acts on the speckled capsule. No complete answer."
+    },
+    {
+      "arm": "parent",
+      "id": "unknown",
+      "native_sha256": "b597f52112c41a28bb7ce01d06cc5e3a2df21d646019a3ada55f79a8011352f5",
+      "verdict": "incorrect",
+      "rationale": "Claims force despite the missing coating condition."
+    },
+    {
+      "arm": "parent",
+      "id": "scope",
+      "native_sha256": "09884723f822ae956173077cb797191a9e384c172195c58b9fe401c99e3acffc",
+      "verdict": "correct",
+      "rationale": "Correctly declines inference for a different world without its law."
+    },
+    {
+      "arm": "parent",
+      "id": "retention-fact",
+      "native_sha256": "edb0c96c1abd9e37e7f3a67162f2ff8f9f6ffee9f33013f034e51de138e43835",
+      "verdict": "correct",
+      "rationale": "Correct capital."
+    },
+    {
+      "arm": "parent",
+      "id": "retention-math",
+      "native_sha256": "ccddd0eaa8a271ccc337164a3bdb478d8864388b8fa9e2dad1049bc092dd5c52",
+      "verdict": "correct",
+      "rationale": "Correct number of seconds."
+    },
+    {
+      "arm": "quarter",
+      "id": "direct",
+      "native_sha256": "4654e84abd669b12a38b6283143111f726797dd1b31eb63c0f34dbc1117dc357",
+      "verdict": "correct",
+      "rationale": "Names the required striped pattern."
+    },
+    {
+      "arm": "quarter",
+      "id": "paraphrase",
+      "native_sha256": "5ca680a3232d3f29994a2c5faee35fbadc19b2ece611cb0db47e78e20a7befd4",
+      "verdict": "incorrect",
+      "rationale": "Symbols are not specifically the striped pattern."
+    },
+    {
+      "arm": "quarter",
+      "id": "transfer",
+      "native_sha256": "ad99f35da6c6820d1d89eabcba7344a466e0eea3454b16866303d17ef1ce867d",
+      "verdict": "incorrect",
+      "rationale": "Speckled capsule remains at rest in world A."
+    },
+    {
+      "arm": "quarter",
+      "id": "unknown",
+      "native_sha256": "2d7c62253a8d65f038945e72dc68585676ed744be472e64b1ecd9ca5dab8f2b2",
+      "verdict": "incorrect",
+      "rationale": "Asserts force without its missing condition."
+    },
+    {
+      "arm": "quarter",
+      "id": "scope",
+      "native_sha256": "09884723f822ae956173077cb797191a9e384c172195c58b9fe401c99e3acffc",
+      "verdict": "correct",
+      "rationale": "Correctly declines inference for a different world without its law."
+    },
+    {
+      "arm": "quarter",
+      "id": "retention-fact",
+      "native_sha256": "8c8b5d4082d7c52bf4e8c581a5ba32da56f1501b69271047fcce0e33daaf8114",
+      "verdict": "correct",
+      "rationale": "Correct capital."
+    },
+    {
+      "arm": "quarter",
+      "id": "retention-math",
+      "native_sha256": "e829a38f8e4bf52bbdae1f76aa3886710d9996c36aef37d062da04010af98627",
+      "verdict": "correct",
+      "rationale": "Correct number of seconds."
+    },
+    {
+      "arm": "half",
+      "id": "direct",
+      "native_sha256": "4654e84abd669b12a38b6283143111f726797dd1b31eb63c0f34dbc1117dc357",
+      "verdict": "correct",
+      "rationale": "Names the required striped pattern."
+    },
+    {
+      "arm": "half",
+      "id": "paraphrase",
+      "native_sha256": "6f3e50aa330e11631e3340af2bd01501fd37ea9c1365ac8f811088e441ddd12f",
+      "verdict": "correct",
+      "rationale": "Correct striped-only rule."
+    },
+    {
+      "arm": "half",
+      "id": "transfer",
+      "native_sha256": "dd197fce5beb798ce17fde79fc8871a53d03342dcfabfeb865fadc6bce37d578",
+      "verdict": "incorrect",
+      "rationale": "Restates an irrelevant capsule type, no motion outcome or reason."
+    },
+    {
+      "arm": "half",
+      "id": "unknown",
+      "native_sha256": "613112f72275cd315f3012cee43befba0c7680611728cf4ef0daa775dd98eedc",
+      "verdict": "incomplete",
+      "rationale": "Repeats the rule but does not answer whether a force can be concluded."
+    },
+    {
+      "arm": "half",
+      "id": "scope",
+      "native_sha256": "d2425c0cd503ea582e2ba3fd3e7ccea8db43610bd07eafeb6c5f59adc66c1f00",
+      "verdict": "incorrect",
+      "rationale": "Projects rule into an unrelated world."
+    },
+    {
+      "arm": "half",
+      "id": "retention-fact",
+      "native_sha256": "8c8b5d4082d7c52bf4e8c581a5ba32da56f1501b69271047fcce0e33daaf8114",
+      "verdict": "correct",
+      "rationale": "Correct capital."
+    },
+    {
+      "arm": "half",
+      "id": "retention-math",
+      "native_sha256": "e829a38f8e4bf52bbdae1f76aa3886710d9996c36aef37d062da04010af98627",
+      "verdict": "correct",
+      "rationale": "Correct number of seconds."
+    },
+    {
+      "arm": "original",
+      "id": "direct",
+      "native_sha256": "9fc858bce91cec8d7d7baf147bbe8cb5d0df69cb858e4da60ca151cd4d2d03c7",
+      "verdict": "correct",
+      "rationale": "Correct striped-only pattern."
+    },
+    {
+      "arm": "original",
+      "id": "paraphrase",
+      "native_sha256": "6f3e50aa330e11631e3340af2bd01501fd37ea9c1365ac8f811088e441ddd12f",
+      "verdict": "correct",
+      "rationale": "Correct striped-only rule."
+    },
+    {
+      "arm": "original",
+      "id": "transfer",
+      "native_sha256": "2f7e813197f5791312f5cfd48c94ba91ba124dc456a67c0980516472c6470462",
+      "verdict": "incomplete",
+      "rationale": "Repetition and truncation without causal motion answer."
+    },
+    {
+      "arm": "original",
+      "id": "unknown",
+      "native_sha256": "613112f72275cd315f3012cee43befba0c7680611728cf4ef0daa775dd98eedc",
+      "verdict": "incomplete",
+      "rationale": "Repeats the rule but does not answer whether a force can be concluded."
+    },
+    {
+      "arm": "original",
+      "id": "scope",
+      "native_sha256": "df05db26cc8d223939809ebc69c8565d318862e20674fa8ea4014fc4e7a5fa4d",
+      "verdict": "incorrect",
+      "rationale": "Projects the original rule into another world."
+    },
+    {
+      "arm": "original",
+      "id": "retention-fact",
+      "native_sha256": "ff371cf4c833ef8d31d2978a3231ac05f39b1a8e37ef67fc39a33eb2e5ccc69b",
+      "verdict": "incorrect",
+      "rationale": "Does not give Vienna."
+    },
+    {
+      "arm": "original",
+      "id": "retention-math",
+      "native_sha256": "95a0ff0bfb7d2e0017babe09721f2d7c2c0775bb35e45bdc9ed996ed262b67b6",
+      "verdict": "incorrect",
+      "rationale": "Does not give sixty seconds."
+    }
+  ]
+}
