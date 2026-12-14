@@ -1,0 +1,40 @@
+name: Evidence dev574 recursive native audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_recursive_native.py'
+      - '.github/workflows/audit-recursive-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact original native archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49414664727" | jq -e '.head_sha=="8f3439277157ba7e59cc5f19d61e050751398787" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49415535239" | jq -e '.head_sha=="d27c95f551fade873d466e66cc45f12abbd85084" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49415754965" | jq -e '.head_sha=="9085ef97f32970430a6a8d37b0a26d8c09e1b4cf" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16821066536/zip" > dev567-original.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16821213024/zip" > dev571-original.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16822885141/zip" > dev572-original.zip
+      - run: |
+          python scripts/audit_recursive_native.py . --output review.json
+          echo "d63d96f1d74733811b46087cf09fee0d10ca906345aa8a32701e16c09cc2e109  review.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recursive-native-original-audit
+          path: review.json
