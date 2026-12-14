@@ -24,7 +24,8 @@ def _decode(raw,sha):
             or s.get('head_policy','online-sgd-v1') not in ('online-sgd-v1','local-ridge-replay-v2','quadratic-online-sgd-v1','local-stratified-ridge-v1')
             or s.get('credit_policy','leave-one-out-v1') not in ('native-text-social-v1','leave-one-out-v1','isolated-activation-v2','serial-causal-v1','serial-multiport-causal-v1','serial-consent-causal-v1','serial-context-causal-v1','serial-context-four-causal-v1','serial-context-acquired-experiment-v1','serial-context-acquired-persistent-v1','serial-context-six-experiment-v1','serial-context-six-persistent-v1','serial-context-seven-persistent-v1')
             or (s.get('credit_policy')=='native-text-social-v1' and (s['output_width']!=1 or not 1<=len(s['cores'])<=4
-                or 'impulse_source_sha256' not in s or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy','head_policy'))))
+                or 'impulse_source_sha256' not in s or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy'))
+                or s.get('head_policy','online-sgd-v1') not in ('online-sgd-v1','local-ridge-replay-v2','local-stratified-ridge-v1')))
             or (s.get('credit_policy')=='serial-causal-v1' and (s['output_width']!=1 or len(s['cores'])!=2
                 or any(k in s for k in ('reference_abi','experimental_policy','self_credit_policy','head_policy'))))
             or (s.get('credit_policy')=='serial-multiport-causal-v1' and (s['output_width']!=3 or len(s['cores'])!=3
