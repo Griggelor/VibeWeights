@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from probe_native_counterbalanced_depth import cohort,ARMS
+from cohort_native_counterbalanced_depth import cohort,ARMS
 
 def test_paired_counterbalanced_native_cohort():
     rows=cohort()

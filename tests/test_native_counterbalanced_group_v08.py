@@ -1,8 +1,8 @@
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from probe_native_counterbalanced_group import cohort,totals,ARMS
-from probe_native_counterbalanced_depth import cohort as private_cohort
+from cohort_native_counterbalanced_group import cohort,totals,ARMS
+from cohort_native_counterbalanced_depth import cohort as private_cohort
 
 def test_group_and_private_use_identical_prospective_paired_cohort():
     assert cohort()==private_cohort()

@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from probe_native_latent_depth import cohort,ARMS,MAX_DEPTH
+from cohort_native_latent_depth import cohort,ARMS,MAX_DEPTH
 def test_fresh_matched_native_depth_cohort():
     r=cohort()
     assert len(r['practice'])==len(r['held'])==16
