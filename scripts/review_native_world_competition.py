@@ -6,6 +6,7 @@ the common observation are separate judgments.
 """
 import argparse,hashlib,json,re,sqlite3,tempfile,zipfile
 from pathlib import Path
+from contextlib import closing
 from vibeweights.application import Application
 from vibeweights.dialogue_learning import DialogueLearning,pin
 from vibeweights.world_belief import NAMESPACE,object as world_object
@@ -105,7 +106,7 @@ def apply(original,review,db):
         cold=act(a,'read')
         require(cold['current_model']==selection['current_model'] and cold['model_status']==selection['model_status'],
                 'exact reviewed cold state')
-    with sqlite3.connect(db) as con:require(con.execute('PRAGMA quick_check').fetchall()==[('ok',)],'review journal integrity')
+    with closing(sqlite3.connect(db)) as con:require(con.execute('PRAGMA quick_check').fetchall()==[('ok',)],'review journal integrity')
     return dict(contract=CONTRACT,original_report_sha256=review['report_sha256'],original_journal_sha256=review['journal_sha256'],
                 trusted_review=review,assessments=receipts,selection=selection,cold=cold,
                 reviewed_journal_sha256=sha(db.read_bytes()),training_steps=0,native_reexecuted=False,
