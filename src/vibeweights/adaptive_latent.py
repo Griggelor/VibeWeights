@@ -57,10 +57,10 @@ class AdaptiveLatentExpert(nn.Module):
         if not torch.isfinite(d).all():raise ContractError('adaptive latent nonfinite residual')
         return d
 
-    def adaptive_residual(self,source,target,head,*,max_steps,diagnostic=False,oracle=None,learn=False):
+    def adaptive_residual(self,source,target,head,*,max_steps,diagnostic=False,oracle=None,learn=False,explore_steps=1):
         """Opt-in token-free recurrent state loop; legacy weights and forward unchanged."""
         from .latent_local_depth import run
-        return run(self,source,target,head,max_steps=max_steps,diagnostic=diagnostic,oracle=oracle,learn=learn)
+        return run(self,source,target,head,max_steps=max_steps,diagnostic=diagnostic,oracle=oracle,learn=learn,explore_steps=explore_steps)
 
     def _pair(self,snapshot):
         matched=[s for s in snapshot if (s.scope,s.topic)==(SCOPE,INPUT)]

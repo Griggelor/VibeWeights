@@ -73,10 +73,12 @@ def credit(after,before):
     return None
 
 @torch.inference_mode()
-def run(expert,source,target,head,*,max_steps,diagnostic=False,oracle=None,learn=False):
+def run(expert,source,target,head,*,max_steps,diagnostic=False,oracle=None,learn=False,explore_steps=1):
     from .adaptive_latent import AdaptiveLatentExpert
     require(type(expert) is AdaptiveLatentExpert and type(head) is LatentDepthHead
         and type(max_steps) is int and 1<=max_steps<=8
+        and type(explore_steps) is int and 1<=explore_steps<=max_steps
+        and (explore_steps==1 or (diagnostic and learn and oracle is not None))
         and type(diagnostic) is bool and type(learn) is bool
         and (oracle is None or callable(oracle)) and (not learn or (diagnostic and oracle is not None)),
         'explicit latent depth diagnostic contract')
@@ -97,11 +99,14 @@ def run(expert,source,target,head,*,max_steps,diagnostic=False,oracle=None,learn
         return result
     old=head.weights.clone();prior=head.sha256;revision=head.revision
     state=step(state);delta=readout(state);used=1;shadow=0
-    trace=[];transitions=[];termination='step_budget'
+    trace=[];transitions=[];termination='step_budget';forced_steps=0
     while used<max_steps:
-        z=feature(state,used,max_steps);score=float(old@z);cont=score>0.
+        z=feature(state,used,max_steps);score=float(old@z);policy=score>0.
+        shot=used<explore_steps;cont=policy or shot
+        if shot and not policy:forced_steps+=1
         row=dict(depth=used,state_sha256=tensor_sha(state),proposal_sha256=tensor_sha(delta),
                  feature_sha256=tensor_sha(z),score=score,**{'continue':cont})
+        if explore_steps>1:row.update(policy_continue=policy,exploration_opportunity=shot,exploration_forced=shot and not policy)
         if not cont and not diagnostic:
             trace.append(row);termination='local_stop';break
         next_state=step(state);next_delta=readout(next_state)
@@ -131,10 +136,14 @@ def run(expert,source,target,head,*,max_steps,diagnostic=False,oracle=None,learn
         require(bool(torch.isfinite(w).all()),'finite local depth update')
         head.weights=w.detach().clone();head.revision+=1;head.sha256=head.identity()
         update=dict(previous=prior,revision=head.revision,sha256=head.sha256,observations=len(gradients))
-    return delta,dict(contract=CONTRACT,owner=head.owner,core_sha256=head.core_sha256,
+    receipt=dict(contract=CONTRACT,owner=head.owner,core_sha256=head.core_sha256,
         source_sha256=tensor_sha(source),target_sha256=tensor_sha(target),
         initial_head_sha256=prior,initial_head_revision=revision,actual_delta_sha256=tensor_sha(delta),
         trace=trace,actual_recurrent_steps=used,diagnostic_shadow_steps=shadow,
         total_recurrent_steps=used+shadow,termination=termination,evidence=evidence,update=update,
         all_decisions_before_oracle=True,core_unchanged=True,token_generation_calls=0,
         local_stop_is_not_verification=True,semantic_generalization_proven=False,release_authorized=False)
+    if explore_steps>1:receipt['exploration']=dict(contract='local-depth-exposure-v1',
+        minimum_actual_steps=explore_steps,forced_continuations=forced_steps,
+        independent_of_head_score=True,learning_only=True,adjacent_verified_credit_only=True)
+    return delta,receipt
