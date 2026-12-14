@@ -1,0 +1,55 @@
+name: Language dev548 actual receiver-local causal learning
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_actual_local_reception.py'
+      - 'tests/test_actual_local_reception_v08.py'
+      - '.github/workflows/actual-local-reception.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m pip install -e ".[fragments,test]" safetensors==0.7.0 packaging==25.0
+          python -m pytest -q tests/test_social_native_reception_v08.py tests/test_actual_local_reception_v08.py
+      - name: Fetch exact original rejected learned specialist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49369733406" | jq -e '.head_sha=="069c53fe8ddb347c8455e906e3261cfd3588e120" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16804665290/zip" > original.zip
+      - run: python scripts/probe_actual_local_reception.py --phase prepare --archive original.zip --output result
+      - run: python scripts/probe_actual_local_reception.py --phase download-model
+      - name: Actual frozen specialists and receiver-local learning
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_actual_local_reception.py --phase run --output result
+      - name: Cold receiver heads and exact native episode receipts
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_actual_local_reception.py --phase cold --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: actual-local-reception
+          path: result/
+          if-no-files-found: warn
