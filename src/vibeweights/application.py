@@ -142,6 +142,12 @@ class Application:
         from .world_learning_material import collect
         return collect(self.dialogue_mode,grant,permit_private_export=permit_private_export)
 
+    def world_generation_evidence(self,grant,*,permit_private_export=False):
+        """Read-only private full reopened-conflict evidence; no training authority."""
+        if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
+        from .world_generation_evidence import collect
+        return collect(self.dialogue_mode,grant,permit_private_export=permit_private_export)
+
     def world_belief(self,text,**kwargs):
         """Explicit host world-model bookkeeping, not empirical verification."""
         if self.dialogue_mode is None: raise ContractError('dialogue mode not configured by host')
