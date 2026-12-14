@@ -1,6 +1,8 @@
 # E0/E1 — Anschluss der Variationsoperatoren an das bestehende Environment
 13.12.2026 · Ergänzung zum populationszentrierten Gesamtkonzept. Quelleninventar auf dev472-Vorgängerstand e259ffcbd289912bdca8e8dbf558c25700ca8aee; keine neue Runtime oder Implementierung. Ziel: bestehende materielle Expertenpfade wiederverwenden, nicht eine zweite Engine bauen.
 
+**Neue verbindliche Priorität 14.12.2026:** [Offene Geburt und soziale Reifung](OPEN_EVOLUTIONARY_BIRTH_AND_SOCIAL_MATURATION.md). Tatsächlich gelernte, individuell überangepasste native Kinder experimentell additiv mit unverändertem Elternkern erproben, lokale Aktivierung/Kooperation aus kausalem Gruppennutzen lernen lassen. Kein isolierter Retentionsfilter für technische Geburt; bestehende Produktionsgates unverändert. Keine zweite Engine oder zentrale fachliche Zuordnung.
+
 ## Bestehende Anschlusspunkte (Quellcode eingesehen)
 | Modul | Vorhandener Vertrag | Nutzung / offene Lücke |
 |---|---|---|
