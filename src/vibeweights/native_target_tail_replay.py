@@ -78,7 +78,12 @@ class TargetTailReplay(LastProjectionReplay):
                     t=time.monotonic();loss=self.target_loss(mode)
                     grad=torch.autograd.grad(loss,b)[0];seconds=time.monotonic()-t
                     finite=bool(torch.isfinite(grad).all())
+                    reference_norm=float(ng.double().norm());gradient_norm=float(grad.double().norm())
+                    diff_norm=float((ng.double()-grad.double()).norm())
+                    similarity=float(torch.nn.functional.cosine_similarity(ng.double().reshape(1,-1),grad.double().reshape(1,-1),dim=1)[0]) if reference_norm>0 and gradient_norm>0 else None
                     row['comparisons'][mode]=dict(logits_exact=logits_exact,ce=float(loss.detach()),
+                        gradient_reference_norm=reference_norm,gradient_norm=gradient_norm,
+                        gradient_relative_l2=(diff_norm/reference_norm if reference_norm>0 else None),gradient_cosine=similarity,
                         ce_exact=float(loss.detach())==ref,gradient_exact=torch.equal(ng,grad),
                         gradient_max_abs_error=float((ng-grad).abs().max()),finite=finite,
                         seconds=seconds,speedup=(native_seconds/seconds if seconds>0 and native_seconds>0 else None))
