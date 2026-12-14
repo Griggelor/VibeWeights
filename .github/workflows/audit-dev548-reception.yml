@@ -1,0 +1,36 @@
+name: Evidence dev576 exact dev548 reception audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_dev548_reception.py'
+      - '.github/workflows/audit-dev548-reception.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact original result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49407237110" | jq -e '.head_sha=="9a41ad4f1e5ac8810b13e09bb9d232d076fc7bd0" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16821718561/zip" > original.zip
+      - run: |
+          python scripts/audit_dev548_reception.py original.zip --output review.json
+          echo "231dfadc0f3539c70a2ad5353ffbc2f5e5d29527d52569b4d1ba6ada1a5c11d6  review.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev548-reception-audit
+          path: review.json
