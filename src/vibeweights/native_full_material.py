@@ -15,7 +15,7 @@ MAX_BYTES=16*1024**3
 MAX_TENSOR_BYTES=3*1024**3
 META={'config.json','generation_config.json','tokenizer.json','tokenizer_config.json',
       'special_tokens_map.json','added_tokens.json','tokenizer.model','vocab.json','merges.txt','LICENSE','NOTICE.md'}
-REQUIRED={'config.json','generation_config.json','tokenizer_config.json','LICENSE'}
+REQUIRED={'config.json','generation_config.json','tokenizer_config.json'}
 
 def hexsha(v):return type(v) is str and re.fullmatch('[a-f0-9]{64}',v) is not None
 def file_sha(p):
@@ -48,6 +48,7 @@ def verify(root,expected):
     require(set(env)=={'manifest','sha256'} and env['sha256']==expected and pin(m)==expected
             and m['contract']==CONTRACT and m['admission'] is False and m['training_authorized'] is False
             and m['full_material_owned'] is True and m['parent_weight_fallback'] is False
+            and m['license_asset_present']==('LICENSE' in m['metadata'])
             and hexsha(m['state_sha256']) and hexsha(m['parent_state_sha256']),'exact complete material manifest')
     identifier(m['owner'])
     metadata=m['metadata'];weights=m['tensors']
@@ -117,6 +118,7 @@ def stage(model,source,source_dir,output,*,owner,expected_state):
         m=dict(contract=CONTRACT,owner=owner,model_class=source['model_class'],
                parent_state_sha256=source['state_sha256'],state_sha256=expected_state,
                source_repo=source['repo'],source_revision=source['revision'],metadata=metadata,tensors=tensors,
+               license_asset_present='LICENSE' in metadata,
                payload_bytes=total,full_material_owned=True,parent_weight_fallback=False,
                training_authorized=False,admission=False)
         digest=pin(m)
