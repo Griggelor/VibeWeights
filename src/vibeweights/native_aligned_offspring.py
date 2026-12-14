@@ -80,7 +80,12 @@ def probe(cache,a):
 
 def fit(cache,kind,*,permit_approximate_research=False):
     require(permit_approximate_research is True,'explicit disposable approximate operator experiment')
-    assert_source(cache);a=basis(cache,kind);receipt=probe(cache,a)
+    assert_source(cache)
+    return fit_basis(cache,basis(cache,kind),kind,permit_approximate_research=permit_approximate_research)
+
+def fit_basis(cache,a,kind,*,permit_approximate_research=False):
+    require(permit_approximate_research is True,'explicit disposable approximate operator experiment')
+    assert_source(cache);receipt=probe(cache,a)
     result=dict(contract='native-answer-basis-offspring-v1',basis=kind,probe=receipt,
         parent_state_sha256=cache.parent_sha,cache_sha256=cache.cache_sha,steps=0,
         rank=RANK,relative_cap=CAP,lr=LR,seed=SEED,admission=False,formal_qualification=False)
