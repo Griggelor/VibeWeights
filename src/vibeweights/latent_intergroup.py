@@ -29,7 +29,7 @@ class Group:
 def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_group_rounds,max_total_steps,
         reflection_heads=None,reflection_diagnostic=False,reflection_oracle=None,learn_reflection=False,
         consent_heads=None,consent_oracle=None,learn_consent=False,consent_shot=False,
-        max_global_fraction=None):
+        max_global_fraction=None,discovery_heads=None):
     identifier(session);identifier(episode)
     groups=tuple(groups)
     require(1<=len(groups)<=8 and all(type(g) is Group for g in groups),'bounded intergroup fixture')
@@ -92,6 +92,14 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
             out.add(v)
         return out
     sent,asked=links(offers),links(requests)
+    discover=discovery_heads is not None
+    discovery_pins={};discovery_rows=[];discovered=set()
+    if discover:
+        from . import latent_intergroup_discovery as discovery
+        require(not sent and not asked and not learn_mode and not reflection_diagnostic
+            and all(len(g.experts)==1 for g in groups),'isolated local discovery contract')
+        discovery_pins=discovery.validate(by,discovery_heads)
+        require(sum(v['width']*4 for v in bindings.values())<=1048576,'discovery byte preflight')
     matched=sorted(sent&asked)
     # This first fixture handles one consumed state per receiver per wave.
     # Multiple requests remain a future local arbitration/combination problem.
@@ -154,6 +162,10 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
             if matched and consent_oracle is not None:
                 receiver=matched[0][1]
                 removal=(receiver,sources[receiver].detach().clone(),states[receiver].detach().clone())
+        if discover and wave<waves:
+            matched,discovery_row=discovery.choose(by,discovery_heads,sources,states,
+                session=session,episode=episode,wave=wave,budget=waves)
+            discovery_rows.append(discovery_row);discovered.update(matched)
         if wave<waves:
             # Only mutually consented links can publish real state bytes.
             w=SerialWorkspace(session=session,episode=episode,attempt='wave-'+str(wave),
@@ -196,6 +208,13 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
         final_state_sha256={k:tensor_sha(v) for k,v in sorted(targets.items())},
         token_generation_calls=0,all_groups_compute_before_transfer=True,host_supplied_consent=True,
         global_cumulative_norm_cap=max_global_fraction is not None,learned_intergroup_routing=False,semantic_verification=False,release_authorized=False)
+    if discover:
+        require(discovery.validate(by,discovery_heads)==discovery_pins,'frozen local discovery heads')
+        receipt.update(host_supplied_consent=False,host_supplied_link_authorization=False,
+            host_supplied_eligible_group_scope=True,learned_endpoint_consent=True,
+            discovered_links=[list(v) for v in sorted(discovered)],mutual_links=[list(v) for v in sorted(discovered)],
+            discovery=dict(contract=discovery.CONTRACT,waves=discovery_rows,peer_ranking_learned=False,
+                automatic_technical_alignment=False,private_state_used_for_peer_selection=False))
     if max_global_fraction is not None:receipt['max_global_fraction']=float(max_global_fraction)
     if learn_mode:
         counterfactual=None if removal is None else {**targets,removal[0]:alternative}
