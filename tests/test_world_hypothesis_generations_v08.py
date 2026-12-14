@@ -87,3 +87,20 @@ def test_prior_evidence_cannot_be_ignored_and_generation_is_bounded(tmp_path):
             end(app,c,x,y,'last-'+str(i),'support','support')
         assert act(app,'contest-select',dict(expected=root2))['comparison_status']=='UNRESOLVED'
         with pytest.raises(ContractError,match='budget'):reopen(app,root2)
+
+
+def test_standalone_adverse_observation_must_not_disappear(tmp_path):
+    with Application(ROOT,journal_path=tmp_path/'journal.sqlite',dialogue_owner='alice') as app:
+        old,c1,c2,obs=unresolved(app)
+        from test_world_belief_v08 import observe,review
+        p=predict(app,c1,'Standalone adverse scenario.','It moves.')
+        adverse=observe(app,p,'standalone-adverse','It stays still.')
+        review(app,adverse,'conflict')
+        p=predict(app,c2,'Standalone unassessed scenario.','It moves.')
+        unassessed=observe(app,p,'standalone-unassessed','It stays still.')
+        root=reopen(app,old)['current_model'];a,b=new_candidates(app,root)
+        with pytest.raises(ContractError):review_history(app,root,[a,b],obs)
+        review_history(app,root,[a,b],obs+[adverse,unassessed])
+        with pytest.raises(ContractError):start(app,root,a,b,'Standalone adverse scenario.')
+        c=start(app,root,a,b,'New matched scenario.')
+        with pytest.raises(ContractError):act(app,'contest-observe',dict(contest=c,observation='Reuse',source_group='standalone-unassessed'))
