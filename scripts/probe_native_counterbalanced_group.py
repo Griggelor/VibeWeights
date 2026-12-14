@@ -22,19 +22,8 @@ def prepare(archive,output):
         cohort_sha256=pin(cohort()),material_report_sha256=sha((output/'material'/'report.json').read_bytes()),
         source_sha256=SOURCE,practice=[],held=[],shared_cohort_dev571=True,admission=False))
 
-def totals(rows):
-    tasks=cohort()['held'];result={}
-    for arm in ARMS:
-        records=[x['arms'][arm] for x in rows]
-        by_kind={}
-        for kind in (*RULES,'neutral'):
-            v=[a for a,q in zip(records,tasks,strict=True) if (q['rule'] or 'neutral')==kind]
-            by_kind[kind]=dict(cases=len(v),verified=sum(x['readout']['verified'] for x in v),
-                recurrent_steps=sum(x['work'] for x in v))
-        pairs=sum(all(a['readout']['verified'] for a,q in zip(records,tasks,strict=True) if q['pair']==i)
-            for i in range(len(HELD_NEW)))
-        result[arm]=dict(by_kind=by_kind,all_four_rule_position_cases_correct=pairs,pair_count=len(HELD_NEW))
-    return result
+from cohort_native_counterbalanced_group import totals
+
 
 def run(output):
     setup();r=json.loads((output/'report.json').read_text(encoding='utf-8'))
