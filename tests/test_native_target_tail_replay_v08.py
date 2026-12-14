@@ -29,3 +29,17 @@ def test_fp32_head_backward_retains_native_forward():
     assert torch.equal(y,z)
     a=torch.autograd.grad(y.sum(),x)[0];b=torch.autograd.grad(z.sum(),x)[0]
     assert torch.equal(a,b)
+
+
+def test_zero_resolution_clock_does_not_change_qualification(monkeypatch):
+    import vibeweights.native_target_tail_replay as replay
+    torch.manual_seed(522);m=Model().eval().requires_grad_(False)
+    e=[dict(input_ids=torch.tensor([[1,2,3,4]]),target_ids=torch.tensor([5,6]))]
+    c=TargetTailReplay(m,e)
+    monkeypatch.setattr(replay.time,'monotonic',lambda: 7.)
+    r=c.qualify()
+    assert all(v['native_seconds']==0 for v in r['cases'])
+    for case in r['cases']:
+        for mode,record in case['comparisons'].items():
+            assert record['seconds']==0 and record['speedup'] is None
+            assert (mode in r['qualified_modes'])==all(all(row['comparisons'][mode][k] for k in ('logits_exact','ce_exact','gradient_exact','finite')) for row in r['cases'])
