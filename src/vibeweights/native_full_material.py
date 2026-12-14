@@ -154,18 +154,26 @@ def restore_into(model,root,expected):
     require(state_sha(model)==m['state_sha256'],'exact complete restored native state')
     return m
 
-def restore_phi(root,expected):
-    """Reconstruct a full native Phi solely from owned config and weights."""
+def restore_native(root,expected):
+    """Reconstruct a supported full native expert solely from owned material."""
     from transformers import AutoConfig,AutoModelForCausalLM,AutoTokenizer,GenerationConfig
     root=Path(root);m=verify(root,expected)
-    require(m['model_class']=='Phi3ForCausalLM' and m['source_repo']=='microsoft/Phi-4-mini-instruct'
-            and m['source_revision']=='cfbefacb99257ffa30c83adab238a50856ac3083','pinned supported native architecture')
+    supported={
+        ('Phi3ForCausalLM','microsoft/Phi-4-mini-instruct','cfbefacb99257ffa30c83adab238a50856ac3083'):'phi3',
+        ('GraniteMoeForCausalLM','ibm-granite/granite-3.1-1b-a400m-instruct','0da7a48b0276d500ce5922fd2b33944091fc6c09'):'granitemoe'}
+    key=(m['model_class'],m['source_repo'],m['source_revision'])
+    require(key in supported,'pinned supported native architecture')
     metadata=root/'metadata'
     cfg=AutoConfig.from_pretrained(metadata,trust_remote_code=False,local_files_only=True)
-    require(cfg.model_type=='phi3','native Phi config')
+    require(cfg.model_type==supported[key],'exact native model configuration')
     model=AutoModelForCausalLM.from_config(cfg,trust_remote_code=False,dtype=torch.bfloat16,attn_implementation='eager')
     model.eval().requires_grad_(False)
     model.generation_config=GenerationConfig.from_pretrained(metadata,local_files_only=True)
     tok=AutoTokenizer.from_pretrained(metadata,trust_remote_code=False,local_files_only=True)
     restore_into(model,root,expected)
     return model,tok,m
+
+def restore_phi(root,expected):
+    """Compatibility wrapper restricted to the pinned Phi architecture."""
+    require(verify(root,expected)['model_class']=='Phi3ForCausalLM','Phi material required')
+    return restore_native(root,expected)
