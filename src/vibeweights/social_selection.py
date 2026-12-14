@@ -244,7 +244,12 @@ def evaluate_selection(pop,session,owner,cases,*,dependencies_clear,proposal_pol
                 if receipt['native_text']['budget']!=text_budget or receipt['released'] is not None:
                     raise ContractError('selection exact native text budget and no release')
                 t[name+'_output_tokens']+=receipt['native_text']['actual_output_tokens']
-                t[name+'_prefix_tokens']+=sum(v['prefix_tokens'] for v in receipt['contributions'].values())
+                t[name+'_prefix_tokens']+=receipt['native_text'].get('actual_prefix_tokens',
+                    sum(v['prefix_tokens'] for v in receipt['contributions'].values()))
+                if text_budget.get('exchange_rounds')==1 and ('exchange' not in receipt['native_text'] or
+                        receipt['core_calls']!=receipt['native_text']['planned_native_calls'] or
+                        'actual_prefix_tokens' not in receipt['native_text']):
+                    raise ContractError('selection complete recomputed exchange work required')
     loss=any(x['regressions'] or x['utility_losses'] for x in stats.values())
     gain=any(x['improvements'] or x['utility_gains'] for x in stats.values())
     coverage=all(x['included_verified']>0 and x['excluded_verified']>0 for x in stats.values())
