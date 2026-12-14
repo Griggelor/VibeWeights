@@ -6,6 +6,7 @@ source, never a blind average or a write into another group's private state.
 All groups compute from the prior wave before transfers are delivered.
 """
 from dataclasses import dataclass
+import math
 import torch
 from .environment import identifier
 from .latent_local_depth import require,pin,tensor_sha
@@ -27,7 +28,8 @@ class Group:
 @torch.inference_mode()
 def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_group_rounds,max_total_steps,
         reflection_heads=None,reflection_diagnostic=False,reflection_oracle=None,learn_reflection=False,
-        consent_heads=None,consent_oracle=None,learn_consent=False,consent_shot=False):
+        consent_heads=None,consent_oracle=None,learn_consent=False,consent_shot=False,
+        max_global_fraction=None):
     identifier(session);identifier(episode)
     groups=tuple(groups)
     require(1<=len(groups)<=8 and all(type(g) is Group for g in groups),'bounded intergroup fixture')
@@ -36,6 +38,10 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
         and type(max_private_steps) is int and 1<=max_private_steps<=8
         and type(max_group_rounds) is int and 1<=max_group_rounds<=8
         and type(max_total_steps) is int and 1<=max_total_steps<=4096,'bounded intergroup budget')
+    require(max_global_fraction is None or (type(max_global_fraction) in (float,int)
+        and math.isfinite(max_global_fraction) and 0<max_global_fraction<=1),
+        'explicit cumulative global drift budget')
+    from .latent_drift_budget import bound
     from .adaptive_latent import AdaptiveLatentExpert
     from .latent_local_depth import LatentDepthHead
     from .latent_group_depth import GroupDepthHead
@@ -108,7 +114,7 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
     trace=[];total=0;pending=None;transitions=[];decisions=[];shadow=None
     reason='wave_budget';shadow_steps=0
     for wave in range(1,waves+1):
-        results={};states={};wave_steps=0
+        results={};states={};wave_steps=0;drift={}
         for k,g in sorted(by.items()):
             # Preserve the original target reference per wave; the group
             # primitive bounds movement inside that wave, not globally.
@@ -116,6 +122,8 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
                 depth_heads=g.private_heads,group_heads=g.group_heads,max_private_steps=max_private_steps,
                 max_rounds=max_group_rounds,max_total_recurrent_steps=len(g.experts)*max_private_steps*max_group_rounds)
             wave_steps+=results[k]['actual_recurrent_steps']
+            if max_global_fraction is not None:
+                states[k],drift[k]=bound(g.target,states[k],max_global_fraction)
         total+=wave_steps
         require(total<=preflight,'exact intergroup recurrent work')
         if pending is not None:
@@ -124,6 +132,7 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
             pending=None
             if not apply:
                 shadow=dict(wave=wave,groups=results,final_state_sha256={k:tensor_sha(v) for k,v in sorted(states.items())})
+                if max_global_fraction is not None:shadow['drift']=drift
                 shadow_steps=wave_steps;reason='all_local_reflection_stop';break
         targets=states
         deliveries=[];workspace=None;delivery_mode='actual'
@@ -132,7 +141,9 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
             decisions.append(request)
             apply=bool(request['requesters'])
             if not apply and not reflection_diagnostic:
-                trace.append(dict(wave=wave,groups=results,deliveries=[],workspace=None,delivery_mode='none'))
+                row=dict(wave=wave,groups=results,deliveries=[],workspace=None,delivery_mode='none')
+                if max_global_fraction is not None:row['drift']=drift
+                trace.append(row)
                 reason='all_local_reflection_stop';break
             if not apply:delivery_mode='diagnostic_shadow'
             pending=(request,local,{k:v.detach().clone() for k,v in states.items()},apply)
@@ -161,12 +172,15 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
             workspace=w.finish()
         row=dict(wave=wave,groups=results,deliveries=deliveries,workspace=workspace)
         if adaptive:row['delivery_mode']=delivery_mode
+        if max_global_fraction is not None:row['drift']=drift
         trace.append(row)
+    control_drift=None
     if removal is not None:
         k,src,tgt=removal;g=by[k]
         alternative,control=recurrent_collect_latent(g.experts,src,tgt,
             depth_heads=g.private_heads,group_heads=g.group_heads,max_private_steps=max_private_steps,
             max_rounds=max_group_rounds,max_total_recurrent_steps=max_private_steps*max_group_rounds)
+        if max_global_fraction is not None:alternative,control_drift=bound(g.target,alternative,max_global_fraction)
         total+=control['actual_recurrent_steps']
         require(total<=preflight,'exact consent counterfactual work')
     for k,g in by.items():
@@ -181,7 +195,8 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
         mutual_links=[list(v) for v in matched],waves=trace,preflight_steps=preflight,actual_recurrent_steps=total,
         final_state_sha256={k:tensor_sha(v) for k,v in sorted(targets.items())},
         token_generation_calls=0,all_groups_compute_before_transfer=True,host_supplied_consent=True,
-        global_cumulative_norm_cap=False,learned_intergroup_routing=False,semantic_verification=False,release_authorized=False)
+        global_cumulative_norm_cap=max_global_fraction is not None,learned_intergroup_routing=False,semantic_verification=False,release_authorized=False)
+    if max_global_fraction is not None:receipt['max_global_fraction']=float(max_global_fraction)
     if learn_mode:
         counterfactual=None if removal is None else {**targets,removal[0]:alternative}
         evidence=consent.finish(by,authorized[0],consent_heads,consent_pins,choice,local,targets,counterfactual,
@@ -191,6 +206,7 @@ def run(groups,*,session,episode,offers,requests,waves,max_private_steps,max_gro
                 contract=consent.CONTRACT,authorized_links=[list(v) for v in authorized],decision=choice,
                 removal_control=control,removal_steps=0 if control is None else control['actual_recurrent_steps'],
                 **evidence))
+        if max_global_fraction is not None:receipt['consent_learning']['removal_drift']=control_drift
     if adaptive:
         evidence=finish(by,reflection_heads,reflection_pins,transitions,reflection_oracle,learn_reflection)
         receipt['global_reflection']=dict(contract='local-global-reflection-v1',termination=reason,
