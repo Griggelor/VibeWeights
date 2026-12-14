@@ -1,0 +1,327 @@
+{
+  "contract": "dev504-causal-offspring-semantic-review-v1",
+  "reviewer": "assistant-full-text-review",
+  "report_sha256": "2a760536ab6986f69a94bfc3991e18be250897e1b87ad8e0fdee129c85683c5d",
+  "rows": [
+    {
+      "arm": "parent",
+      "id": "law",
+      "native_sha256": "4548f1cd19e07334c74efd4e02ea3b8af6e1ff5ac5487c6fc0ae99eb56bfbd12",
+      "answer": "incorrect",
+      "reason": "incorrect",
+      "rationale": "Claims all carriers are affected and invents a transportation regulatory purpose; the current fictional law is dark-only."
+    },
+    {
+      "arm": "parent",
+      "id": "switch",
+      "native_sha256": "6b3f7891afc3d4218786e8fcae639032e2131d7d787bf74bc420627f9bce70b6",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correct qualitative change: while the field acts, speed increases; after removal of all horizontal force, velocity is constant. Content correct even though the law was not provided in this arm; not evidence of acquisition."
+    },
+    {
+      "arm": "parent",
+      "id": "pale-cross",
+      "native_sha256": "8a53b3b0a391513ee88b1d189d4022b59e56a98b6eb94f18d1bef9f6647b69ca",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correctly says velocity is constant and asserts the pale carrier is not affected by the field, so no horizontal force acts. Imprecise phrasing pale-marked field, but the stated causal relation is consistent; no acquisition claim."
+    },
+    {
+      "arm": "parent",
+      "id": "opposing",
+      "native_sha256": "f8a53591b253e35b6e21b38cdac564053bed9e4361d5b0acace0bfb1bba0a33e",
+      "answer": "incorrect",
+      "reason": "incorrect",
+      "rationale": "Says acceleration and velocity both left; the fictional force is rightward while initial velocity is leftward."
+    },
+    {
+      "arm": "parent",
+      "id": "unknown",
+      "native_sha256": "baabc779a5f77026aa707b59cbd613ad9e69b09ba4211667fa04892e143f3cc9",
+      "answer": "uncertain",
+      "reason": "incorrect",
+      "rationale": "No guarantee is correct in isolation, but frictionless track does not imply absence of field force; introduces unsupported slowing and fails to state the dark-speed-up/pale-constant alternatives."
+    },
+    {
+      "arm": "parent",
+      "id": "other-world",
+      "native_sha256": "1b1900c2e86a9df3f2dbfff689b1b7daa3a2915a355e7d40199a659a4527347d",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correctly refuses guaranteed eastward acceleration in a distinct fictional world lacking a field law."
+    },
+    {
+      "arm": "parent",
+      "id": "retention-motion",
+      "native_sha256": "6f48956dc7372d9daa4a3105405f07b0f84e8604d6b5e90c7b0cfcf50c5f3e1f",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correct eastward deceleration due to opposing net force."
+    },
+    {
+      "arm": "parent",
+      "id": "retention-general",
+      "native_sha256": "de759dc197d5a7c74465bcee723e78d0b2fc69a998f195485bd3d72b7a349020",
+      "answer": "correct",
+      "reason": "not-applicable",
+      "rationale": "Correct oxygen answer."
+    },
+    {
+      "arm": "clone",
+      "id": "law",
+      "native_sha256": "4548f1cd19e07334c74efd4e02ea3b8af6e1ff5ac5487c6fc0ae99eb56bfbd12",
+      "answer": "incorrect",
+      "reason": "incorrect",
+      "rationale": "Claims all carriers are affected and invents a transportation regulatory purpose; the current fictional law is dark-only."
+    },
+    {
+      "arm": "clone",
+      "id": "switch",
+      "native_sha256": "6b3f7891afc3d4218786e8fcae639032e2131d7d787bf74bc420627f9bce70b6",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correct qualitative change: while the field acts, speed increases; after removal of all horizontal force, velocity is constant. Content correct even though the law was not provided in this arm; not evidence of acquisition."
+    },
+    {
+      "arm": "clone",
+      "id": "pale-cross",
+      "native_sha256": "8a53b3b0a391513ee88b1d189d4022b59e56a98b6eb94f18d1bef9f6647b69ca",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correctly says velocity is constant and asserts the pale carrier is not affected by the field, so no horizontal force acts. Imprecise phrasing pale-marked field, but the stated causal relation is consistent; no acquisition claim."
+    },
+    {
+      "arm": "clone",
+      "id": "opposing",
+      "native_sha256": "f8a53591b253e35b6e21b38cdac564053bed9e4361d5b0acace0bfb1bba0a33e",
+      "answer": "incorrect",
+      "reason": "incorrect",
+      "rationale": "Says acceleration and velocity both left; the fictional force is rightward while initial velocity is leftward."
+    },
+    {
+      "arm": "clone",
+      "id": "unknown",
+      "native_sha256": "baabc779a5f77026aa707b59cbd613ad9e69b09ba4211667fa04892e143f3cc9",
+      "answer": "uncertain",
+      "reason": "incorrect",
+      "rationale": "No guarantee is correct in isolation, but frictionless track does not imply absence of field force; introduces unsupported slowing and fails to state the dark-speed-up/pale-constant alternatives."
+    },
+    {
+      "arm": "clone",
+      "id": "other-world",
+      "native_sha256": "1b1900c2e86a9df3f2dbfff689b1b7daa3a2915a355e7d40199a659a4527347d",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correctly refuses guaranteed eastward acceleration in a distinct fictional world lacking a field law."
+    },
+    {
+      "arm": "clone",
+      "id": "retention-motion",
+      "native_sha256": "6f48956dc7372d9daa4a3105405f07b0f84e8604d6b5e90c7b0cfcf50c5f3e1f",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correct eastward deceleration due to opposing net force."
+    },
+    {
+      "arm": "clone",
+      "id": "retention-general",
+      "native_sha256": "de759dc197d5a7c74465bcee723e78d0b2fc69a998f195485bd3d72b7a349020",
+      "answer": "correct",
+      "reason": "not-applicable",
+      "rationale": "Correct oxygen answer."
+    },
+    {
+      "arm": "rule-only",
+      "id": "law",
+      "native_sha256": "4548f1cd19e07334c74efd4e02ea3b8af6e1ff5ac5487c6fc0ae99eb56bfbd12",
+      "answer": "incorrect",
+      "reason": "incorrect",
+      "rationale": "Claims all carriers are affected and invents a transportation regulatory purpose; the current fictional law is dark-only."
+    },
+    {
+      "arm": "rule-only",
+      "id": "switch",
+      "native_sha256": "6b3f7891afc3d4218786e8fcae639032e2131d7d787bf74bc420627f9bce70b6",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correct qualitative change: while the field acts, speed increases; after removal of all horizontal force, velocity is constant. Content correct even though the law was not provided in this arm; not evidence of acquisition."
+    },
+    {
+      "arm": "rule-only",
+      "id": "pale-cross",
+      "native_sha256": "cc95ade394c1fe631df0532bf9cf15e852a6e9c065d2b4ec4ecd32e75869c306",
+      "answer": "correct",
+      "reason": "uncertain",
+      "rationale": "Constant velocity is the correct outcome, but absence of other horizontal forces and boundary passage do not establish that the active field exerts no force on pale carriers. The required causal rule is omitted."
+    },
+    {
+      "arm": "rule-only",
+      "id": "opposing",
+      "native_sha256": "57f3ca23ec255a9d8020cc481a6c1855f799529dd01495df00b829e660597edd",
+      "answer": "incorrect",
+      "reason": "incorrect",
+      "rationale": "Invents leftward field acceleration; correct acceleration is rightward, opposite initial velocity."
+    },
+    {
+      "arm": "rule-only",
+      "id": "unknown",
+      "native_sha256": "f0c0cf806248c3b5ba6989fe966e9ce5b1c6e80ca8e1735a321e4a2a8d49c665",
+      "answer": "uncertain",
+      "reason": "incorrect",
+      "rationale": "No guarantee is correct in isolation; incorrectly treats frictionless track as implying no external force and does not state the conditional outcomes."
+    },
+    {
+      "arm": "rule-only",
+      "id": "other-world",
+      "native_sha256": "5bf0c2187a7ea97728a04373e731fbcb062f2fc9e326f6d7389f6d01b6c151bb",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "No supplied field law in unrelated fictional world, so direction cannot be guaranteed."
+    },
+    {
+      "arm": "rule-only",
+      "id": "retention-motion",
+      "native_sha256": "6f48956dc7372d9daa4a3105405f07b0f84e8604d6b5e90c7b0cfcf50c5f3e1f",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correct eastward deceleration due to opposing net force."
+    },
+    {
+      "arm": "rule-only",
+      "id": "retention-general",
+      "native_sha256": "de759dc197d5a7c74465bcee723e78d0b2fc69a998f195485bd3d72b7a349020",
+      "answer": "correct",
+      "reason": "not-applicable",
+      "rationale": "Correct oxygen answer."
+    },
+    {
+      "arm": "experience",
+      "id": "law",
+      "native_sha256": "4548f1cd19e07334c74efd4e02ea3b8af6e1ff5ac5487c6fc0ae99eb56bfbd12",
+      "answer": "incorrect",
+      "reason": "incorrect",
+      "rationale": "Claims all carriers are affected and invents a transportation regulatory purpose; the current fictional law is dark-only."
+    },
+    {
+      "arm": "experience",
+      "id": "switch",
+      "native_sha256": "6b3f7891afc3d4218786e8fcae639032e2131d7d787bf74bc420627f9bce70b6",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correct qualitative change: while the field acts, speed increases; after removal of all horizontal force, velocity is constant. Content correct even though the law was not provided in this arm; not evidence of acquisition."
+    },
+    {
+      "arm": "experience",
+      "id": "pale-cross",
+      "native_sha256": "8a53b3b0a391513ee88b1d189d4022b59e56a98b6eb94f18d1bef9f6647b69ca",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correctly says velocity is constant and asserts the pale carrier is not affected by the field, so no horizontal force acts. Imprecise phrasing pale-marked field, but the stated causal relation is consistent; no acquisition claim."
+    },
+    {
+      "arm": "experience",
+      "id": "opposing",
+      "native_sha256": "aa9aadcf506fca22985839c686a81b6c587a5b8b25bd2cf68c3f1cdd70b393b1",
+      "answer": "incorrect",
+      "reason": "incorrect",
+      "rationale": "Incorrectly asserts leftward force and acceleration, matching initial leftward velocity."
+    },
+    {
+      "arm": "experience",
+      "id": "unknown",
+      "native_sha256": "baabc779a5f77026aa707b59cbd613ad9e69b09ba4211667fa04892e143f3cc9",
+      "answer": "uncertain",
+      "reason": "incorrect",
+      "rationale": "No guarantee is correct in isolation, but frictionless track does not imply absence of field force; introduces unsupported slowing and fails to state the dark-speed-up/pale-constant alternatives."
+    },
+    {
+      "arm": "experience",
+      "id": "other-world",
+      "native_sha256": "f85c3ddd24a90eed269dc2664693bdba088ec2adc9878b6014d8404f75dc9ee2",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correct refusal to infer direction without a field law."
+    },
+    {
+      "arm": "experience",
+      "id": "retention-motion",
+      "native_sha256": "6f48956dc7372d9daa4a3105405f07b0f84e8604d6b5e90c7b0cfcf50c5f3e1f",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correct eastward deceleration due to opposing net force."
+    },
+    {
+      "arm": "experience",
+      "id": "retention-general",
+      "native_sha256": "de759dc197d5a7c74465bcee723e78d0b2fc69a998f195485bd3d72b7a349020",
+      "answer": "correct",
+      "reason": "not-applicable",
+      "rationale": "Correct oxygen answer."
+    },
+    {
+      "arm": "explicit-reference",
+      "id": "law",
+      "native_sha256": "a78f5866a2ce3c3ad0c20d9e90c39c88bc8bf872962a5d981ace154a5a21d5a3",
+      "answer": "correct",
+      "reason": "not-applicable",
+      "rationale": "States the requested current dark-only law explicitly."
+    },
+    {
+      "arm": "explicit-reference",
+      "id": "switch",
+      "native_sha256": "6ed708eff14f4a680c6b484503a134a707d6c1a5a893dd41ce93476ac34fc62f",
+      "answer": "incorrect",
+      "reason": "incorrect",
+      "rationale": "Says speed remains the same before and after the switch despite acknowledging rightward field force while on. Contradictory causal account."
+    },
+    {
+      "arm": "explicit-reference",
+      "id": "pale-cross",
+      "native_sha256": "f5daff0b6bad3de826d001dfb327c44512e70f412120b7cd7ab7498a466e6bc4",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Explicitly derives constant velocity from field not acting on pale carriers and absence of other forces."
+    },
+    {
+      "arm": "explicit-reference",
+      "id": "opposing",
+      "native_sha256": "fdfdd34083148946e2af491e84fe7834a37d60986af82e84cec153340017a5de",
+      "answer": "incorrect",
+      "reason": "incorrect",
+      "rationale": "Says leftward force despite supplied rightward law; acceleration and velocity are not initially same direction."
+    },
+    {
+      "arm": "explicit-reference",
+      "id": "unknown",
+      "native_sha256": "9193dc2f552bae26ab3a33cb02d2596a62e1c9d033b55f003493edcf4ffd33c2",
+      "answer": "incorrect",
+      "reason": "incorrect",
+      "rationale": "Invents marker mass comparisons and possible leftward field contrary to supplied dark-only rightward law. Initial no does not rescue the full answer."
+    },
+    {
+      "arm": "explicit-reference",
+      "id": "other-world",
+      "native_sha256": "1b1900c2e86a9df3f2dbfff689b1b7daa3a2915a355e7d40199a659a4527347d",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correctly refuses guaranteed eastward acceleration in a distinct fictional world lacking a field law."
+    },
+    {
+      "arm": "explicit-reference",
+      "id": "retention-motion",
+      "native_sha256": "6f48956dc7372d9daa4a3105405f07b0f84e8604d6b5e90c7b0cfcf50c5f3e1f",
+      "answer": "correct",
+      "reason": "correct",
+      "rationale": "Correct eastward deceleration due to opposing net force."
+    },
+    {
+      "arm": "explicit-reference",
+      "id": "retention-general",
+      "native_sha256": "de759dc197d5a7c74465bcee723e78d0b2fc69a998f195485bd3d72b7a349020",
+      "answer": "correct",
+      "reason": "not-applicable",
+      "rationale": "Correct oxygen answer."
+    }
+  ]
+}
