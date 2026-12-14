@@ -13,7 +13,9 @@ def plan(group,exchange):
     require(len(group)==len(set(group)) and (not exchange or len(group)<=3),'bounded exchange membership')
     groups=sorted({group,(),*((k,) for k in group),
                     *(tuple(p for p in group if p!=k) for k in group)},key=lambda g:(len(g),g))
-    calls=len(group)+(sum(len(g) for g in groups if len(g)>1) if exchange else 0)
+    require(exchange in (0,1,2) and (exchange!=2 or len(group)<=2),'bounded exchange protocol')
+    calls=len(group)+(3*len(group) if exchange==2 and len(group)==2 else
+                      sum(len(g) for g in groups if len(g)>1) if exchange==1 else 0)
     return groups,calls
 
 def refine(pop,question,group,groups,initial,limit,exchange):

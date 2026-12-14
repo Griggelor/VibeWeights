@@ -32,6 +32,12 @@ class TextPeer:
         raise NotImplementedError
     def refine_text(self,question,own,peers,limit):
         raise NotImplementedError
+    def request_text(self,question,own,limit):
+        raise NotImplementedError
+    def answer_request(self,question,request,limit):
+        raise NotImplementedError
+    def resolve_text(self,question,own,request,answer,limit):
+        raise NotImplementedError
 
 def validate_population(pop):
     require(pop.credit_policy==POLICY and pop.output_width==1 and len(pop.cores)<=MAX_MEMBERS
@@ -52,7 +58,8 @@ def normalize_budget(b):
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
             and 1<=b['max_total_output_tokens']<=MAX_FORWARD*MAX_TOKENS
-            and ('exchange_rounds' not in b or (b['exchange_rounds']==1 and b['max_members']<=3)),
+            and ('exchange_rounds' not in b or (b['exchange_rounds']==1 and b['max_members']<=3)
+                 or (b['exchange_rounds']==2 and b['max_members']<=2)),
             'explicit native text budget')
     return dict(b)
 
@@ -80,14 +87,18 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     from .social_serial import credit
     require(pop.db.in_transaction,'existing social transaction required')
     validate_population(pop);question(payload);budget=normalize_budget(budget)
-    group=sorted(members);limit=budget['max_output_tokens'];exchange=budget.get('exchange_rounds')==1
+    group=sorted(members);limit=budget['max_output_tokens'];exchange=budget.get('exchange_rounds',0)
     from .social_native_exchange import plan,refine
     groups,planned=plan(group,exchange)
     require(len(group)<=budget['max_members'] and planned<=budget['max_native_calls']
             and planned*limit<=budget['max_total_output_tokens'],'native text aggregate budget exceeded')
-    if exchange:
+    if exchange==1:
         require(all(type(pop.cores[k]).refine_text is not TextPeer.refine_text for k in group),
                 'peer-conditioned native capability required')
+    if exchange==2 and len(group)==2:
+        require(all(all(getattr(type(pop.cores[k]),n) is not getattr(TextPeer,n)
+                    for n in ('request_text','answer_request','resolve_text')) for k in group),
+                'directed native question capability required')
     for owner in group:pop.cores[owner].assert_live()
     contributions={}
     for owner in group:
@@ -98,7 +109,11 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     # Freeze all actual generations before calling the external verifier.
     # The verifier never influences a subsequent subgroup response.
     initial_responses=contributions
-    responses,exchange_receipt,usage=refine(pop,payload,group,groups,initial_responses,limit,exchange)
+    if exchange==2:
+        from .social_native_questions import directed
+        responses,exchange_receipt,usage=directed(pop,payload,group,groups,initial_responses,limit)
+    else:
+        responses,exchange_receipt,usage=refine(pop,payload,group,groups,initial_responses,limit,exchange)
     contributions=responses[tuple(group)]
     require(usage['native_calls']==planned and usage['output_tokens']<=budget['max_total_output_tokens'],
             'exact native text execution budget')
