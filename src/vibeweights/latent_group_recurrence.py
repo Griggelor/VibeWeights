@@ -18,7 +18,8 @@ def require(ok,why):
 
 @torch.inference_mode()
 def recurrent_collect_latent(experts,source,target,*,depth_heads,max_private_steps,max_rounds,
-                             max_total_recurrent_steps,max_fraction=.25,max_total_fraction=.5):
+                             max_total_recurrent_steps,max_fraction=.25,max_total_fraction=.5,
+                             group_heads=None,diagnostic=False,oracle=None,learn=False):
     experts=tuple(experts)
     require(1<=len(experts)<=64 and all(type(e) is AdaptiveLatentExpert for e in experts)
         and len({e.id for e in experts})==len(experts)
@@ -29,6 +30,15 @@ def recurrent_collect_latent(experts,source,target,*,depth_heads,max_private_ste
         and type(max_total_recurrent_steps) is int and 1<=max_total_recurrent_steps<=4096
         and all(type(v) in (float,int) and math.isfinite(v) and 0<v<=1 for v in (max_fraction,max_total_fraction)),
         'bounded aligned latent group contract')
+    from .latent_group_depth import GroupDepthHead,decide,finish
+    adaptive=group_heads is not None
+    require(type(diagnostic) is bool and type(learn) is bool and (oracle is None or callable(oracle))
+        and (adaptive or (not diagnostic and oracle is None and not learn))
+        and (not learn or (diagnostic and oracle is not None)),'explicit group depth diagnostic contract')
+    if adaptive:
+        require(type(group_heads) is dict and set(group_heads)=={e.id for e in experts}
+            and all(type(h) is GroupDepthHead for h in group_heads.values()),'owner-local group depth heads')
+        for e in experts:group_heads[e.id].assert_live(e)
     preflight=len(experts)*max_private_steps*max_rounds
     require(preflight<=max_total_recurrent_steps,'latent group recurrent preflight budget')
     require(isinstance(source,torch.Tensor) and isinstance(target,torch.Tensor)
@@ -42,6 +52,8 @@ def recurrent_collect_latent(experts,source,target,*,depth_heads,max_private_ste
     original=target.detach().clone();current=original.clone()
     cap=original.norm(dim=-1,keepdim=True)*max_total_fraction
     seen={original_sha};rows=[];total=0;reason='round_budget'
+    pending=None;transitions=[];decisions=[];shadow_rows=[];shadow_steps=0
+    group_pins={k:h.sha256 for k,h in group_heads.items()} if adaptive else {}
     for i in range(1,max_rounds+1):
         before=tensor_sha(current)
         delta,receipt=collect_latent(experts,source,current,max_fraction=max_fraction,
@@ -55,19 +67,39 @@ def recurrent_collect_latent(experts,source,target,*,depth_heads,max_private_ste
         candidate=original+offset
         require(bool(torch.isfinite(candidate).all()),'finite group recurrence')
         after=tensor_sha(candidate)
-        rows.append(dict(round=i,before_sha256=before,after_sha256=after,
-                         delta_sha256=tensor_sha(delta),receipt=receipt,
-                         cumulative_offset_norm=float(offset.norm())))
+        row=dict(round=i,before_sha256=before,after_sha256=after,
+                 delta_sha256=tensor_sha(delta),receipt=receipt,cumulative_offset_norm=float(offset.norm()))
+        if pending is not None:
+            request,local,prior,apply=pending
+            transitions.append((request,local,prior,candidate.detach().clone(),apply))
+            pending=None
+            if not apply:
+                shadow_rows.append(row);shadow_steps+=receipt['recurrent_steps']
+                reason='all_local_group_stop';break
+        rows.append(row)
         if not receipt['active']:reason='no_local_participation';break
         current=candidate
         if after==before:reason='exact_state_stagnation';break
         if after in seen:reason='exact_state_cycle';break
         seen.add(after)
+        if adaptive and i<max_rounds:
+            request,local=decide(group_heads,receipt['active'],source,current,original,i,max_rounds)
+            decisions.append(request)
+            apply=bool(request['requesters'])
+            if not apply and not diagnostic:
+                reason='all_local_group_stop';break
+            pending=(request,local,current.detach().clone(),apply)
     for e in experts:depth_heads[e.id].assert_live(e)
     require(heads=={k:h.sha256 for k,h in depth_heads.items()} and source_sha==tensor_sha(source)
         and original_sha==tensor_sha(target),'frozen group inputs and heads')
-    return current,dict(contract=CONTRACT,source_sha256=source_sha,initial_target_sha256=original_sha,
+    result=dict(contract=CONTRACT,source_sha256=source_sha,initial_target_sha256=original_sha,
         final_state_sha256=tensor_sha(current),rounds=rows,termination=reason,
         preflight_recurrent_steps=preflight,actual_recurrent_steps=total,token_generation_calls=0,
         local_relevance_recomputed=True,private_depth_heads_frozen=True,
         group_halting_learned=False,semantic_verification=False,release_authorized=False)
+    if adaptive:
+        evidence=finish(experts,group_heads,group_pins,transitions,oracle,learn)
+        result.update(group_halting_learned=True,group_depth=dict(contract='local-group-continuation-v1',
+            decisions=decisions,shadow_rounds=shadow_rows,shadow_recurrent_steps=shadow_steps,
+            applied_recurrent_steps=total-shadow_steps,**evidence))
+    return current,result
