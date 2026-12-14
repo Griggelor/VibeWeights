@@ -152,8 +152,20 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     if budget.get('causal_social_credit'):
         from .social_native_maturation import targets
         maturation=targets(full,without,empty,solo)
+    published_full=full
+    published=group
+    if budget.get('local_communication'):
+        published_full,communication=comm.learn(pop.db,session,episode,local,decisions,assessment,empty,solo,enabled=learn)
+        published=communication['published']
+        communication['all_proposals_assessment']=full
+        communication['all_proposals_maturation']=maturation
+        # A privately withheld proposal is not an observed public disturbance.
+        # Only actual published owners receive activation/invitation updates;
+        # the distinct communication head learns from the private toggle.
+        maturation=targets(published_full,{k:assessment([p for p in published if p!=k]) for k in published},
+                           empty,{k:solo[k] for k in published})
     if learn:
-        for k in group:
+        for k in published:
             # Positive solo competence needs verified contribution; a
             # nonverified partial answer cannot activate a new expert.
             v=solo[k];delta=v['utility']-empty['utility']
@@ -165,8 +177,8 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                 reward=max(reward,marginal[k])
             if maturation is not None:reward=maturation['activation'][k]['target']
             changes.append(pop._update(session,episode,k,'',x,reward,.15))
-        for owner in group:
-            for peer in group:
+        for owner in published:
+            for peer in published:
                 if owner==peer:continue
                 if maturation is not None:
                     target=maturation['invitations'][owner].get(peer)
@@ -176,12 +188,6 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                     changes.append(pop._update(session,episode,owner,peer,x,1.,.2))
                 elif participation[peer]<0:
                     changes.append(pop._update(session,episode,owner,peer,x,-1.,.2))
-    published_full=full
-    published=group
-    if budget.get('local_communication'):
-        published_full,communication=comm.learn(pop.db,session,episode,local,decisions,assessment,empty,solo,enabled=learn)
-        published=communication['published']
-        communication['all_proposals_assessment']=full
     receipt=dict(contract='social-episodes-v1',session=session,episode=episode,spec_sha256=spec_sha,
                  oracle_id=oracle_id,impulse=list(z),payload=payload,scores=scores,self_activated=initial,
                  shot_ids=shot_ids,members=group,events=events,contributions=contributions,
