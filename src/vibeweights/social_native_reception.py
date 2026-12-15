@@ -90,7 +90,24 @@ def target(included,excluded):
     if excluded['verified'] and not included['verified'] and delta<0:return max(-1.,delta),'verified_reception_harms'
     return None,'unresolved_or_redundant'
 
-def learn(db,session,episode,state,actual,evaluate,*,enabled):
+INDIVIDUAL_CONTRACT='native-individual-reception-credit-v1'
+
+def combined_target(group,individual):
+    """Group repair/harm has priority. Individual evidence is separately
+    qualified and may teach only when observed group assessment is unchanged."""
+    g,reason=target(group['with'],group['without'])
+    i,individual_reason=target(individual['with'],individual['without'])
+    if g is not None:
+        chosen=g;why=reason
+    elif group['with']==group['without'] and i is not None:
+        chosen=i;why='verified_individual_repair' if i>0 else 'verified_individual_harm'
+    else:
+        chosen=None;why='unresolved_or_redundant'
+    return dict(target=chosen,reason=why,group_target=g,group_reason=reason,
+        individual_target=i,individual_reason=individual_reason,
+        group_assessment_unchanged=group['with']==group['without'])
+
+def learn(db,session,episode,state,actual,evaluate,*,enabled,individual_credit=False):
     local,decisions,variants=state
     evidence={};updates=[];calls=0
     # Hold the other receiver's actual response fixed; evaluate two already
@@ -103,6 +120,11 @@ def learn(db,session,episode,state,actual,evaluate,*,enabled):
         reward,reason=target(pair['with'],pair['without'])
         evidence[owner]=dict(assessments=pair,target=reward,reason=reason,
             fixed_other_response_sha256=pin({k:v for k,v in actual.items() if k!=owner}))
+        if individual_credit:
+            single={}
+            for arm in ('with','without'):
+                single[arm]=evaluate({owner:variants[owner][arm]});calls+=1
+            evidence[owner].update(combined_target(pair,single),individual_assessments=single)
     if enabled:
         for owner,row in evidence.items():
             reward=row['target']
@@ -114,6 +136,9 @@ def learn(db,session,episode,state,actual,evaluate,*,enabled):
             db.execute('INSERT INTO social_reception_heads_v1 VALUES(?,?,?,?,?,?,?)',
                 (session,owner,rev+1,episode,prior,json.dumps(v,separators=(',',':')),sha))
             updates.append(dict(owner=owner,revision=rev+1,sha256=sha,target=reward,before=before,after=float(w@x)))
-    return dict(contract=CONTRACT,decisions=decisions,evidence=evidence,updates=updates,
+    receipt=dict(contract=CONTRACT,decisions=decisions,evidence=evidence,updates=updates,
         actual_native_interventions=True,all_decisions_before_oracle=True,central_assignment=False,
-        semantic_generalization_proven=False,release_authorized=False),calls
+        semantic_generalization_proven=False,release_authorized=False)
+    if individual_credit:
+        receipt['credit_contract']=INDIVIDUAL_CONTRACT
+    return receipt,calls
