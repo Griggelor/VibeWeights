@@ -1,0 +1,45 @@
+name: Evidence dev621 conflict original and retrospective review
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_conflicting_reception.py'
+      - '.github/workflows/audit-conflicting-reception.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e .
+      - name: Fetch exact original archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49599032886" | jq -e '.head_sha=="3bf4cf74f619336e8b9f0c778a6967255de79f6c" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16914432059/zip" > original.zip
+      - run: python scripts/audit_conflicting_reception.py original.zip --output review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conflict-original-and-retrospective
+          path: review.json
