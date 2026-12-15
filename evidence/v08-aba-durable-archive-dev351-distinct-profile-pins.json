@@ -1,0 +1,95 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-15",
+  "target": "76f6d0489d4d0eec3db88fa05dee10ad6edd15d0",
+  "draft": true,
+  "scope": "Original dev351 functional fit, combined dev348 reference, distinct same-host diagnostic and fit, independent original review; not a historical parity pass.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev351-distinct-profile",
+      "artifacts": [
+        {
+          "dev": 351,
+          "run": 48646322730,
+          "head_sha": "301919e52a4bae68a528f83191a2fecec0e38d0c",
+          "id": 16455472495,
+          "bytes": 1049560,
+          "sha256": "abb94fdd55667f404914b24327748887ea307d4d24b2471fc3cb2f443c710ef3",
+          "name": "dev351-artifact-16455472495.zip"
+        },
+        {
+          "dev": 351,
+          "run": 48646322730,
+          "head_sha": "301919e52a4bae68a528f83191a2fecec0e38d0c",
+          "id": 16454288770,
+          "bytes": 1047628,
+          "sha256": "d1cb28328567464a6dd182f485ddf6abba9d61147cf0d9815a31e0b9ad369d40",
+          "name": "dev351-artifact-16454288770.zip"
+        },
+        {
+          "dev": 351,
+          "run": 49640014007,
+          "head_sha": "2558ebe3877134c9a7f2a82f47f5c0d51fcfff20",
+          "id": 16927211824,
+          "bytes": 2096982,
+          "sha256": "69aa872084469ead0fec243e10a37ebd8ee68fbee3a77e261d29543f7d7eb40e",
+          "name": "dev351-artifact-16927211824.zip"
+        },
+        {
+          "dev": 351,
+          "run": 49640014007,
+          "head_sha": "2558ebe3877134c9a7f2a82f47f5c0d51fcfff20",
+          "id": 16926972160,
+          "bytes": 2099017,
+          "sha256": "baa6813e9006c273760b17fe2e29bab9615a398e1cbb7a360de9d12f73c7ede0",
+          "name": "dev351-artifact-16926972160.zip"
+        },
+        {
+          "dev": 351,
+          "run": 49640014007,
+          "head_sha": "2558ebe3877134c9a7f2a82f47f5c0d51fcfff20",
+          "id": 16926032919,
+          "bytes": 1048423,
+          "sha256": "ca482a6886394024ea1fe4333d2990837c49a24187ef2dcc6b8bc5b5d44d4024",
+          "name": "dev351-artifact-16926032919.zip"
+        },
+        {
+          "dev": 351,
+          "run": 49639241103,
+          "head_sha": "a3794b8486f6dc0d66358a3e6edc29140d05022d",
+          "id": 16927061398,
+          "bytes": 2283,
+          "sha256": "ef218856c7190ad27c607c9233a979fc2d8a2ac32dc214028fd17969f8ad8849",
+          "name": "dev351-artifact-16927061398.zip"
+        },
+        {
+          "dev": 351,
+          "run": 49647288781,
+          "head_sha": "76f6d0489d4d0eec3db88fa05dee10ad6edd15d0",
+          "id": 16930546471,
+          "bytes": 1706,
+          "sha256": "209087dee8a02e55e8c37f793584b77c957231819c41d6bb4344ab4fdeb9a88f",
+          "name": "dev351-artifact-16930546471.zip"
+        },
+        {
+          "dev": 348,
+          "run": 49628176021,
+          "head_sha": "f70d4c965c84bb58ef84a72231a454b85aa77b56",
+          "id": 16920433786,
+          "bytes": 1048403,
+          "sha256": "4c3864c646ef83a18ab4df7ae18ee4e0e3be713ad5ac5fb4f74ffc04bc60f729",
+          "name": "dev348-artifact-16920433786.zip"
+        },
+        {
+          "dev": 348,
+          "run": 49628176021,
+          "head_sha": "f70d4c965c84bb58ef84a72231a454b85aa77b56",
+          "id": 16920403752,
+          "bytes": 1046625,
+          "sha256": "3f32042c578d455c40619adeebf4606e47d66b9dbbac9cf5117e16f23015a69b",
+          "name": "dev348-artifact-16920403752.zip"
+        }
+      ]
+    }
+  }
+}
