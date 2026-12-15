@@ -48,8 +48,8 @@ def audit(dev,path):
                     x=json.loads(raw);require(_hash(x)==h and x['spec_sha256']==spec and rows[ep]=={**x,'historical':False},'exact original receipt')
                 sessions={x['session'] for x in rows.values()};require(len(sessions)==1,'one original session')
                 session=sessions.pop()
-                replay=publication_replay(db,session) if ispub else reception_replay(db,session,portable_scores=True)
-                comparable=replay if ispub else {**{f:y for f,y in replay.items() if f in v['replay']},'contract':v['replay']['contract']}
+                replay=publication_replay(db,session,portable_scores=True) if ispub else reception_replay(db,session,portable_scores=True)
+                comparable={**{f:y for f,y in replay.items() if f in v['replay']},'contract':v['replay']['contract']}
                 require(comparable==v['replay'] and replay['final_heads']==v['heads_before_held'],'exact original material and chronology')
             reviews[k]=replay
             for split in ('practice','held'):
