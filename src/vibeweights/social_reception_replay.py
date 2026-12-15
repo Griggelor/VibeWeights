@@ -52,7 +52,7 @@ def audit(db,session,*,portable_scores=False):
         require(_hash(rec)==h and rec['session']==session and rec['episode']==ep and rec['spec_sha256']==spec,
             'exact reception episode')
         require(b.get('local_reception')==1 and b.get('exchange_rounds')==1 and b.get('causal_social_credit')==1
-            and not any(b.get(k) for k in ('joint_social','adaptive_depth','semantic_feedback','local_communication')),
+            and not any(b.get(k) for k in ('joint_social','adaptive_depth','local_communication')),
             'independent reception contract only')
         owners=sorted(rec['members']);x=nt['exchange'];rr=nt['reception'];initial=x['initial'];variants=x['variants']
         individual=bool(b.get('individual_reception_credit'))
@@ -99,6 +99,9 @@ def audit(db,session,*,portable_scores=False):
                 single=e['individual_assessments']
                 expected.update(combined_target(pair,single),individual_assessments=single)
             require(e==expected,'exact replayed reception credit')
+        if b.get('semantic_feedback'):
+            from .social_semantic_replay import audit_episode
+            audit_episode(rec)
         us=rr['updates'];eligible=[o for o in sorted(variants) if rr['evidence'][o]['target'] is not None]
         require(not us or [u['owner'] for u in us]==eligible,'all-or-none qualified reception updates')
         for u in us:
