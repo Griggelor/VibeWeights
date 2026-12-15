@@ -39,9 +39,12 @@ def audit(dev,path):
             for ep,spec,raw,h in stored:
                 v=json.loads(raw);require(_hash(v)==h and v['spec_sha256']==spec and rows[ep]=={**v,'historical':False},'exact original receipt')
             sessions={v['session'] for v in rows.values()};require(len(sessions)==1,'one original session')
-            replay=(publication_replay if dev==596 else reception_replay)(db,sessions.pop())
+            session=sessions.pop()
+            replay=publication_replay(db,session) if dev==596 else reception_replay(db,session,portable_scores=True)
             require(replay['final_heads']==r['heads_before_held'] and replay['native_calls']==r['native_calls'],'exact numerical historical replay')
-            if dev==602:require(replay==r['replay'],'original chronological replay')
+            if dev==602:
+                require({**{k:v for k,v in replay.items() if k in r['replay']},'contract':r['replay']['contract']}==r['replay'],
+                    'original chronological material replay, separate portable score profile')
         native=output=prefix=0
         for split in ('practice','held'):
             for q,x in zip(r['cohort'][split],r[split],strict=True):

@@ -1,8 +1,10 @@
-name: Evidence dev604 native publication and reception audit
+name: Evidence dev609 portable native publication and reception audit
 on:
   pull_request:
     paths:
       - 'scripts/audit_native_publication_reception.py'
+      - 'src/vibeweights/social_reception_replay.py'
+      - 'tests/test_portable_reception_replay_v08.py'
       - '.github/workflows/audit-native-publication-reception.yml'
   workflow_dispatch:
 permissions:
