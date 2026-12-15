@@ -3,7 +3,7 @@
 The stored verifier judgments are inputs to this audit, not independently
 verified truth. No new native inference or write to the journal.
 """
-import json
+import json,math
 import torch
 from .dialogue_learning import require,pin
 from .qwen3_fragments import _hash
@@ -12,7 +12,28 @@ from .social_native_text import validate_reply
 
 REPLAY='native-independent-reception-replay-v1'
 
-def audit(db,session):
+PORTABLE='native-independent-reception-portable-score-replay-v1'
+
+def check_score(recorded,w,f):
+    """Conservative FP32 dot-product forward-error bound, exact operands.
+
+    Reference sum of products in binary64, tolerance scales with absolute
+    product sum and vector width. A near-zero decision is never substituted
+    with a different sign. This is not a tolerance on features or weights.
+    """
+    require(type(recorded) in (float,int) and math.isfinite(recorded)
+        and w.dtype==f.dtype==torch.float32 and w.shape==f.shape
+        and w.ndim==1 and 1<=w.numel()<=260
+        and bool(torch.isfinite(w).all()) and bool(torch.isfinite(f).all()),
+        'bounded portable reception score')
+    products=[float(a)*float(b) for a,b in zip(w.tolist(),f.tolist(),strict=True)]
+    reference=math.fsum(products);mass=math.fsum(abs(p) for p in products)
+    unit=2.**-24;n=2*w.numel()+2
+    bound=(n*unit/(1-n*unit))*mass+ n*2.**-149
+    require(abs(recorded-reference)<=bound,'portable reception score outside FP32 bound')
+    return abs(recorded-float(w@f))
+
+def audit(db,session,*,portable_scores=False):
     rows=db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? ORDER BY rowid',(session,)).fetchall()
     require(bool(rows),'nonempty independent reception history')
     # Deliberately refuse inherited material rather than replay from an
@@ -24,7 +45,8 @@ def audit(db,session):
                 'neutral-start reception replay only')
     heads={(o,rev):(ep,previous,json.loads(raw),h) for o,rev,ep,previous,raw,h in db.execute(
         'SELECT owner,revision,episode,previous,weights,sha FROM social_reception_heads_v1 WHERE session=?',(session,))}
-    states={};seen=set();calls=updates=0
+    require(type(portable_scores) is bool,'explicit portable score policy')
+    states={};seen=set();calls=updates=0;score_differences=[]
     for ep,spec,raw,h in rows:
         rec=json.loads(raw);nt=rec['native_text'];b=nt['budget']
         require(_hash(rec)==h and rec['session']==session and rec['episode']==ep and rec['spec_sha256']==spec,
@@ -53,6 +75,12 @@ def audit(db,session):
             require(w.shape==f.shape,'exact receiver feature ABI')
             score=float(w@f);d=dict(peer=peer,receive=score>=0.,score=score,revision=rev,head_sha256=prior,
                 feature_sha256=pin(f.tolist()),own_sha256=pin(initial[o]),peer_sha256=pin(initial[peer]))
+            if portable_scores:
+                recorded=rr['decisions'][o]['score']
+                error=check_score(recorded,w,f)
+                require((recorded>=0.)==(score>=0.),'portable reception decision sign changed')
+                if error:score_differences.append(dict(episode=ep,owner=o,field='decision',recorded=recorded,recomputed=score,absolute_error=error))
+                d['score']=recorded
             require(d==rr['decisions'][o],'exact replayed reception decision')
             local[o]=(f,w,rev,prior);active[o]=pair['with' if d['receive'] else 'without']
         require(active==rec['contributions'] and rec['candidate']==sorted(v['text'] for v in active.values())
@@ -75,16 +103,30 @@ def audit(db,session):
         require(not us or [u['owner'] for u in us]==eligible,'all-or-none qualified reception updates')
         for u in us:
             o=u['owner'];f,w,rev,prior=local[o];reward=rr['evidence'][o]['target'];before=float(w@f)
+            if portable_scores:
+                error=check_score(u['before'],w,f)
+                require(u['before']==rr['decisions'][o]['score'],'exact recorded update input score')
+                if error:score_differences.append(dict(episode=ep,owner=o,field='before',recorded=u['before'],recomputed=before,absolute_error=error))
+                before=u['before']
             new=w+LR*(reward-before)*f;weights=new.tolist()
             require(bool(torch.isfinite(new).all()),'finite replayed reception material')
             digest=pin([CONTRACT,session,o,rev+1,ep,prior,weights])
-            require(u==dict(owner=o,revision=rev+1,sha256=digest,target=reward,before=before,after=float(new@f))
+            after=float(new@f)
+            if portable_scores:
+                error=check_score(u['after'],new,f)
+                if error:score_differences.append(dict(episode=ep,owner=o,field='after',recorded=u['after'],recomputed=after,absolute_error=error))
+                after=u['after']
+            require(u==dict(owner=o,revision=rev+1,sha256=digest,target=reward,before=before,after=after)
                 and heads.get((o,rev+1))==(ep,prior,weights,digest),'exact replayed reception weight transition')
             states[o]=(new,rev+1,digest);seen.add((o,rev+1));updates+=1
         for o,(_,w,rev,prior) in local.items():
             if o not in states:states[o]=(w,rev,prior)
         calls+=rec['core_calls']
     require(seen==set(heads),'no unbound reception revision')
-    return dict(contract=REPLAY,session=session,episodes=len(rows),native_calls=calls,updates=updates,
+    result=dict(contract=REPLAY,session=session,episodes=len(rows),native_calls=calls,updates=updates,
         final_heads={k:dict(weights=w.tolist(),revision=rev,sha256=h) for k,(w,rev,h) in sorted(states.items())},
         original_verifier_judgments_reused=True,native_regeneration=False,semantic_truth_proven=False,release_authorized=False)
+    if portable_scores:
+        result.update(contract=PORTABLE,score_differences=score_differences,exact_score_replay=not score_differences,
+            exact_feature_and_weight_replay=True,decision_signs_preserved=True)
+    return result
