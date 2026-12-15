@@ -8,7 +8,7 @@ from vibeweights.coalition import Cooperation
 from vibeweights.dialogue_learning import pin,require
 from vibeweights.social_learning import SocialPopulation
 from vibeweights.social_native_text import POLICY
-from vibeweights.social_native_communication import head
+from vibeweights.social_native_communication import head,install
 from probe_actual_local_reception import peers,cohort as prior548
 from probe_actual_specialist_social_maturation import prepare as prepare_original,stimulus,WIDTH,IMPULSE,STRATIFIED_POLICY,setup,sha,dump
 from probe_native_bootstrap_comparison import load_candidate
@@ -28,6 +28,7 @@ def prepare(archive,output):
 def population(c,cores):
     return SocialPopulation(c,cores,width=WIDTH,credit_policy=POLICY,impulse_source_sha256=IMPULSE,head_policy=STRATIFIED_POLICY)
 def snapshot(c):
+    install(c.db)
     return {k:dict(weights=w.tolist(),revision=rev,sha256=h) for k in OWNERS
         for w,rev,h in [head(c.db,SESSION,k,WIDTH+66)]}
 def episode(p,q,learn):

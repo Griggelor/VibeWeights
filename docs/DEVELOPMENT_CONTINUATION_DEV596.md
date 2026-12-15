@@ -1,0 +1,2 @@
+# dev596 — publication experiment head preflight
+Code inspection of dev595 before completed native run: fresh experiment snapshot reads the optional communication-head table before first episode; ensure existing installer runs before reading. Existing runtime learning, source material, cohort, output budget and scoring unchanged. Added cold neutral snapshot fixture and rerun corrected prospective experiment. Original dev595 run retained separately (not a scientific result unless full completion). No production gate change.
