@@ -13,18 +13,18 @@ Aktuelle Forschungspriorität gemäß Nutzerentscheidung vom 13.12.2026: evoluti
 [Weltmodell](https://github.com/Griggelor/VibeWeights/blob/aca08b6ca0cd3c504521634b86246c7efa5972b7/docs/EVOLUTIONARY_WORLD_MODEL.md),
 [rekursive Organisation](https://github.com/Griggelor/VibeWeights/blob/aca08b6ca0cd3c504521634b86246c7efa5972b7/docs/RECURSIVE_EVOLUTIONARY_REASONING.md).
 
-## Unmittelbare Fortsetzung ab dev624
+## Unmittelbare Fortsetzung ab dev635
 
 | Reihenfolge | Arbeitspaket | Nächster Nachweis |
 |---|---|---|
-| P0 | dev620 native Parent-Rehearsal-Ergebnisse | Beide Originalwelten, vollständige Anker, tatsächliche Fit-Schritte, Held-Ergebnisse, Retention, Scope, unabhängiger Cold und Archiv; auch Verweigerungen erhalten. |
-| P0 | dev623 strukturierter Konfliktempfang | Alle tatsächlichen Antworten und Gegenproben, Klassifikationsabdeckung, ausgeschlossene/effektive Updates, eingefrorene Held-Köpfe, Vergleich mit always-receive, historische Cold-Rekonstruktion. |
-| P0 | Offener Publikations-/Rezeptionsaudit | Exakten Fehler reproduzieren und Ursache lokalisieren. Material und Gewichtstransitionen nicht durch Skalar-Toleranzen ersetzen; Originalfehler erhalten. |
+| P0 | dev620 native Parent-Rehearsal-Ergebnisse | Ribbed vollständig geprüft: Rehearsal erhält 4/4 Parent-Kompetenzen vs 2/4 Wiederholung; Kontextaufgaben ungelöst. Dotted abwarten, beide Originalwelten und Cold unabhängig paarweise prüfen und archivieren. |
+| P0 | dev631 nativer Joint-Konfliktvergleich | Beide tatsächlichen neuen Gegenwelten, Gruppenkorrektheit, individuelle Kompetenz/Exposition, lokale Updates und Kosten; Originalaudit mit dev634 Materialreplay, eingefrorene Held-Köpfe. |
+| P0 | Numerische Reproduzierbarkeit | Dev625 reproduziert dev622-Fehler nicht; exakte Gewichtstransitionen beibehalten. Theta dev351 historische Paritätsverweigerung getrennt von erfolgreicher Same-Host-Studie und Originalaudit behandeln. Dev635 Originaljournal prüfen. |
 | P1 | Semantische Rückmeldung | Klassifikation, Evidenz, Wahrheit und kausale Ziele getrennt; unbekannte Antworten nicht als falsche Aussagen behandeln. Breite und unabhängige Prüfung, keine Held-Anpassung. |
-| P1 | Dauerhaftes Lernen und Retention | Neue gegensätzliche Kontexte, unabhängige Aufgaben, frozen parent und geeignete gematchte Kontrollen; Kompetenzgewinn ohne Überprägung prüfen. |
-| P1 | Soziale Plastizität | Verfügbaren Quellnutzen, individuellen und kollektiven Grenznutzen, seltene Spezialkompetenz, Konflikt und Empfangskosten getrennt nachweisen. |
-| P2 | Gemeinsames/adaptives Lernen und Rekursion | Joint-Replay und adaptive Tiefe erst auf belastbaren Kompetenz- und Lernsignalen ausbauen; keine zentralen kognitiven Entscheider. |
-| Parallel | Dauerhafte Originalarchivierung und Integration | Originale exakt sichern, jede Integrationsstufe gegen ihren Vorgänger und die kombinierte Basis prüfen. Keine Vermischung von main und Forschungsstack. |
+| P1 | Dauerhaftes Lernen und Retention | Erst anhand beider dev620 Originalwelten neue Varianten entscheiden; Kontextsensitivität, unabhängige Aufgaben, frozen parent und gematchte Kontrollen. |
+| P1 | Soziale Plastizität und Organisation | Individuellen und kollektiven Grenznutzen, seltene Spezialkompetenz, Konflikt, Exposition und Kosten getrennt nachweisen. Die all-active-Kontrollen sind kein Nachweis gelernter Mitgliedschaft; später freiwillige Aktivierung/Einladung mit neutralen und gematchten Kontrollen testen. |
+| P2 | Gemeinsames/adaptives Lernen und Rekursion | Begrenzter Joint-Replay vorhanden; tatsächliche native Wirksamkeit und adaptive Tiefe erst auf belastbaren Kompetenz- und Lernsignalen ausbauen. Keine zentralen kognitiven Entscheider. |
+| Parallel | Dauerhafte Originalarchivierung und Integration | Main dev348 integriert, dev349 Kandidat geprüft; Theta-Archiv und dev350 folgen sequenziell. dev351 historische Abnahme nicht erlassen. Elf soziale und neun Theta-Original-ZIPs kandidatenseitig geprüft, dauerhafte Main-Speicherung offen. Dokumentations-Overlay an abgeschlossenem Checkpoint. |
 
 P0/P1/P2 sind hier eine operative Arbeitsreihenfolge aus dem aktuellen Befund, keine neuen wissenschaftlichen Gates und kein Ersatz für die fünf Ziele oder frühere P0–P3-Programme. Entscheidungen zu neuen Experimentvarianten erst anhand vollständiger Originalbefunde treffen.
 
