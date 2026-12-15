@@ -1,0 +1,62 @@
+name: Diagnostic dev351 exact decoder parity
+on:
+  pull_request:
+    paths:
+      - 'scripts/diagnose_theta_decoder_parity.py'
+      - '.github/workflows/diagnose-theta-decoder-parity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: weightspacelabs/theta
+          ref: 7953fb4206bb00522661e397c56a4da22c9bd74d
+          path: theta-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install same pinned research environment
+        run: |
+          test "$(git -C theta-upstream rev-parse HEAD)" = 7953fb4206bb00522661e397c56a4da22c9bd74d
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==5.20.2 diffusers==0.41.0 huggingface-hub==1.33.0 safetensors==0.8.0
+      - name: Fetch exact two reference archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/48641085030" | jq -e '.head_sha=="1c84ce0e29f8fcf8824af58e599441010b78fa18" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49628176021" | jq -e '.head_sha=="f70d4c965c84bb58ef84a72231a454b85aa77b56" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16451224758/zip" > original.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16920433786/zip" > combined.zip
+      - run: python scripts/probe_theta_reference_roundtrip.py --phase prepare --snapshot-file snapshot.txt
+      - name: Same-host high and low decode against both pinned historical materials
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          PYTHONPATH: theta-upstream/src
+        run: |
+          mkdir diagnostics
+          python scripts/diagnose_theta_decoder_parity.py --original original.zip --combined combined.zip --snapshot-file snapshot.txt --output diagnostics/default.json
+          ATEN_CPU_CAPABILITY=avx2 ONEDNN_MAX_CPU_ISA=AVX2 DNNL_MAX_CPU_ISA=AVX2 python scripts/diagnose_theta_decoder_parity.py --original original.zip --combined combined.zip --snapshot-file snapshot.txt --output diagnostics/avx2.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev351-exact-parity-diagnostic
+          path: diagnostics/
+          if-no-files-found: warn
