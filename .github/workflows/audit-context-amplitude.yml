@@ -1,0 +1,33 @@
+name: Evidence dev599 context amplitude audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_context_amplitude.py'
+      - '.github/workflows/audit-context-amplitude.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact original amplitude result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49506249570" | jq -e '.head_sha=="9764988050bfb6b5d7914b0236cf4ec4fbe27f6e" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16864440543/zip" > original.zip
+      - run: python scripts/audit_context_amplitude.py original.zip --output review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: context-amplitude-original-audit
+          path: review.json
