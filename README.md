@@ -17,8 +17,8 @@ Snapshot: **2026-12-15**. The repository has an integrated implementation line a
 
 | Milestone | State at snapshot |
 |---|---|
-| Integrated main | dev345; [main CI passed](https://github.com/Griggelor/VibeWeights/actions/runs/49169389840) |
-| Research frontier | dev624; [open PR #762](https://github.com/Griggelor/VibeWeights/pull/762), [CPU CI passed](https://github.com/Griggelor/VibeWeights/actions/runs/49619166916) |
+| Integrated main | dev348 ([exact merge](https://github.com/Griggelor/VibeWeights/commit/0c467e1b7931eaa74fb924e777711f9057a66c59)); [post-merge CPU CI pending at snapshot](https://github.com/Griggelor/VibeWeights/actions/runs/49648427057) |
+| Research frontier | dev635; [open PR #787](https://github.com/Griggelor/VibeWeights/pull/787); dev634 [96 focused tests passed](https://github.com/Griggelor/VibeWeights/actions/runs/49648797709), latest full matrices pending |
 | Python package metadata | `0.8.0.dev28` (not the research milestone or a new release) |
 | Scientific qualification | Bounded technical and cooperation results; no general autonomous semantic learning, foreign assimilation or production admission |
 | Target hardware | Windows 11 / AMD Strix Halo; physical GPU/UMA acceptance still open |
