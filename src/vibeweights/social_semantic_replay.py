@@ -44,6 +44,13 @@ def audit_episode(rec):
         and without==rec['without'] and solo==nt['solo'],'exact annotated public subgroup assessments')
     f.observe_opportunities(initial,ex)
     individual=bool(b.get('individual_reception_credit'))
+    if b.get('resolved_semantic_learning'):
+        resolution=f.learning_resolution(initial,ex)
+        recorded=nt['learning_resolution'];requested=recorded['requested_learning']
+        require(type(requested) is bool and recorded=={**resolution,'requested_learning':requested,
+            'effective_learning':requested and resolution['all_responses_classified']},'exact archived semantic learning resolution')
+        if not recorded['effective_learning']:
+            require(not rec['updates'] and not rr['updates'],'unclassified or frozen episode cannot update')
     for o in sorted(rr['decisions']):
         pair={arm:f.evaluate({**active,o:variants[o][arm]}) for arm in ('with','without')}
         require(pair==rr['evidence'][o]['assessments'],'exact annotated conditional group judgments')

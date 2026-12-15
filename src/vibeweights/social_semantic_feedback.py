@@ -85,6 +85,30 @@ class Feedback:
                 still_absent_with_peer=sorted(available-with_peer),
                 proposition_alignment_host_attested=True,causal_reward_inferred=False)
 
+    def learning_resolution(self,initial,exchange):
+        """Conservative opt-in experimental classification coverage check.
+        All real initial/variant responses already annotated (or singleton
+        annotations cached by observe_opportunities). This is not a truth
+        check; explicit supported/contradicted/underdetermined claims may
+        all be classified, but unresolved roles or no claims cannot teach.
+        """
+        unresolved=[]
+        responses=[(owner,'initial',v) for owner,v in sorted(initial.items())]
+        responses.extend((owner,arm,v) for owner,variants in sorted(exchange['variants'].items())
+            for arm,v in sorted(variants.items()))
+        for owner,arm,v in responses:
+            self.evaluate({owner:v})
+            raw=self.cache[(v['text'],)]
+            claims=raw['judgments'][0]['claims']
+            reasons=[]
+            if not v['terminated'] or not v['text'].strip():reasons.append('incomplete_response')
+            if not claims:reasons.append('no_classification')
+            if any(c['role']=='unresolved' for c in claims):reasons.append('unresolved_classification')
+            if reasons:unresolved.append(dict(owner=owner,variant=arm,response_sha256=pin(v),reasons=reasons))
+        return dict(contract='semantic-classification-coverage-v1',all_responses_classified=not unresolved,
+            response_count=len(responses),unresolved=unresolved,truth_independently_proven=False,
+            learning_guard_only=True,release_authorized=False)
+
     def receipt(self,*,individual_credit=False):
         result=dict(contract=CONTRACT,verifier_sha256=self.verifier,
             annotations=[dict(text_sha256=[pin(t) for t in texts],feedback_sha256=pin(raw),feedback=raw)
