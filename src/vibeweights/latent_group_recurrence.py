@@ -19,7 +19,8 @@ def require(ok,why):
 @torch.inference_mode()
 def recurrent_collect_latent(experts,source,target,*,depth_heads,max_private_steps,max_rounds,
                              max_total_recurrent_steps,max_fraction=.25,max_total_fraction=.5,
-                             group_heads=None,diagnostic=False,oracle=None,learn=False):
+                             group_heads=None,diagnostic=False,oracle=None,learn=False,
+                             source_sequence=None,sequence_readers=None,max_reader_token_visits=None):
     experts=tuple(experts)
     require(1<=len(experts)<=64 and all(type(e) is AdaptiveLatentExpert for e in experts)
         and len({e.id for e in experts})==len(experts)
@@ -47,6 +48,27 @@ def recurrent_collect_latent(experts,source,target,*,depth_heads,max_private_ste
         and bool(torch.isfinite(source).all()) and bool(torch.isfinite(target).all())
         and all(e.dim==source.shape[-1] for e in experts),'aligned finite local latent group input')
     for e in experts:depth_heads[e.id].assert_live(e)
+    from .latent_sequence_port import SequenceReader,collect_sequence,reader_pin
+    sequential=source_sequence is not None or sequence_readers is not None or max_reader_token_visits is not None
+    reader_pins={};seq_sha=None;reader_budget=0;reader_work=0;reader_shadow=0
+    if sequential:
+        require(isinstance(source_sequence,torch.Tensor) and source_sequence.ndim==3
+            and source_sequence.shape[0]==1 and 1<=source_sequence.shape[1]<=256
+            and source_sequence.shape[-1]==source.shape[-1] and source_sequence.dtype==source.dtype
+            and source_sequence.device==source.device and bool(torch.isfinite(source_sequence).all())
+            and torch.equal(source_sequence[:,-1,:],source),'exact aligned group source sequence')
+        require(type(sequence_readers) is dict and set(sequence_readers)=={e.id for e in experts}
+            and all(type(sequence_readers[e.id]) is SequenceReader and sequence_readers[e.id].owner==e.id
+                    and sequence_readers[e.id].dim==e.dim and sequence_readers[e.id].key.weight.device==source.device
+                    for e in experts),'exact owner-local group sequence readers')
+        reader_budget=len(experts)*source_sequence.shape[1]*max_rounds
+        require(type(max_reader_token_visits) is int and 1<=max_reader_token_visits<=131072
+            and reader_budget<=max_reader_token_visits,'group reader token-visit preflight budget')
+        reader_pins={k:reader_pin(v) for k,v in sorted(sequence_readers.items())};seq_sha=tensor_sha(source_sequence)
+    def frozen_readers():
+        if sequential:
+            require(seq_sha==tensor_sha(source_sequence) and reader_pins=={k:reader_pin(v) for k,v in sorted(sequence_readers.items())},
+                'frozen group source sequence and reader material')
     source_sha=tensor_sha(source);original_sha=tensor_sha(target)
     heads={k:h.sha256 for k,h in depth_heads.items()}
     original=target.detach().clone();current=original.clone()
@@ -56,8 +78,15 @@ def recurrent_collect_latent(experts,source,target,*,depth_heads,max_private_ste
     group_pins={k:h.sha256 for k,h in group_heads.items()} if adaptive else {}
     for i in range(1,max_rounds+1):
         before=tensor_sha(current)
-        delta,receipt=collect_latent(experts,source,current,max_fraction=max_fraction,
-            depth_heads=depth_heads,max_private_steps=max_private_steps)
+        if sequential:
+            frozen_readers()
+            delta,receipt=collect_sequence(experts,sequence_readers,source_sequence,current,max_fraction=max_fraction,
+                depth_heads=depth_heads,max_private_steps=max_private_steps)
+            reader_work+=len(experts)*source_sequence.shape[1]
+            require(reader_work<=reader_budget,'exact group reader token visits')
+        else:
+            delta,receipt=collect_latent(experts,source,current,max_fraction=max_fraction,
+                depth_heads=depth_heads,max_private_steps=max_private_steps)
         total+=receipt['recurrent_steps']
         require(total<=preflight and receipt['diagnostic_shadow_steps']==0,'exact frozen group work')
         # Limit cumulative movement relative to the original aligned state,
@@ -75,6 +104,7 @@ def recurrent_collect_latent(experts,source,target,*,depth_heads,max_private_ste
             pending=None
             if not apply:
                 shadow_rows.append(row);shadow_steps+=receipt['recurrent_steps']
+                if sequential:reader_shadow+=len(experts)*source_sequence.shape[1]
                 reason='all_local_group_stop';break
         rows.append(row)
         if not receipt['active']:reason='no_local_participation';break
@@ -97,8 +127,18 @@ def recurrent_collect_latent(experts,source,target,*,depth_heads,max_private_ste
         preflight_recurrent_steps=preflight,actual_recurrent_steps=total,token_generation_calls=0,
         local_relevance_recomputed=True,private_depth_heads_frozen=True,
         group_halting_learned=False,semantic_verification=False,release_authorized=False)
+    frozen_readers()
+    if sequential:
+        result['sequence_recurrence']=dict(source_sha256=seq_sha,reader_pins=reader_pins,
+            preflight_token_visits=reader_budget,actual_token_visits=reader_work,
+            shadow_token_visits=reader_shadow,applied_token_visits=reader_work-reader_shadow,
+            local_views_recomputed=True,reader_material_frozen=True)
     if adaptive:
-        evidence=finish(experts,group_heads,group_pins,transitions,oracle,learn)
+        checked_oracle=oracle
+        if sequential and oracle is not None:
+            def checked_oracle(value):
+                verdict=oracle(value);frozen_readers();return verdict
+        evidence=finish(experts,group_heads,group_pins,transitions,checked_oracle,learn)
         result.update(group_halting_learned=True,group_depth=dict(contract='local-group-continuation-v1',
             decisions=decisions,shadow_rounds=shadow_rows,shadow_recurrent_steps=shadow_steps,
             applied_recurrent_steps=total-shadow_steps,**evidence))

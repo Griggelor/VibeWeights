@@ -10,7 +10,7 @@ import math
 import torch
 from torch import nn
 from .adaptive_latent import AdaptiveLatentExpert,collect_latent
-from .latent_local_depth import require,tensor_sha
+from .latent_local_depth import require,tensor_sha,pin
 
 CONTRACT='aligned-owner-sequence-view-v1'
 
@@ -43,6 +43,17 @@ class SequenceReader(nn.Module):
         view=(weights[:,:,None]*s).sum(1)
         require(bool(torch.isfinite(view).all()) and bool(torch.isfinite(weights).all()),'finite local sequence view')
         return view,weights
+
+def reader_pin(reader):
+    require(type(reader) is SequenceReader,'exact sequence reader material')
+    state=reader.state_dict()
+    require(set(state)=={'key.weight','query.weight','position'}
+        and state['key.weight'].shape==state['query.weight'].shape==(reader.rank,reader.dim)
+        and state['position'].shape==(2,)
+        and all(v.dtype==torch.float32 and bool(torch.isfinite(v).all()) for v in state.values()),
+        'finite sequence reader material')
+    return pin(dict(contract=CONTRACT,owner=reader.owner,dim=reader.dim,rank=reader.rank,
+        tensors={k:tensor_sha(v) for k,v in sorted(state.items())}))
 
 @torch.no_grad()
 def collect_sequence(experts,readers,sequence,target,*,max_fraction=.25,depth_heads=None,max_private_steps=None):
