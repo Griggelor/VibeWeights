@@ -1,4 +1,4 @@
-name: Language dev587 native core and format control
+name: Language dev588 corrected native core and format control
 on:
   pull_request:
     paths:
@@ -39,6 +39,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-core-format-control
+          name: native-core-format-control-corrected
           path: result/
           if-no-files-found: warn
