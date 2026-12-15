@@ -51,7 +51,7 @@ def prepare_exchange(pop,session,episode,impulse,question,group,initial,limit,de
         private_proposals_never_peer_inputs=True,matched_public_removal_reconsideration=True)
     return public,responses,exchange,usage,state
 
-def learn_publication(db,session,episode,local,decisions,maturation,reception,*,enabled):
+def learn_publication(db,session,episode,local,decisions,maturation,reception,*,enabled,individual_credit=False):
     public=sorted(k for k,v in decisions.items() if v['publish'])
     evidence={};rewards={}
     for owner in sorted(decisions):
@@ -62,11 +62,16 @@ def learn_publication(db,session,episode,local,decisions,maturation,reception,*,
         row=maturation['activation'][owner]
         group_effect=row['marginal'] if row['participation']!=0 else None
         peer=next((k for k in public if k!=owner),None)
-        receiver_effect=None
+        receiver_effect=None;individual_only=False
         if peer is not None:
-            receiver_effect=reception['evidence'][peer]['target']
+            receiver_row=reception['evidence'][peer]
+            receiver_effect=receiver_row['target']
+            individual_only=bool(individual_credit and receiver_effect is not None
+                and receiver_row['group_target'] is None and receiver_row['individual_target']==receiver_effect)
         effects=[v for v in (group_effect,receiver_effect) if v is not None and v!=0]
-        if not effects:
+        if individual_only and group_effect is not None and group_effect!=0:
+            reward=group_effect;reason='verified_public_group_effect_priority'
+        elif not effects:
             reward=None;reason='unresolved_or_redundant_public_contribution'
         elif min(effects)<0<max(effects):
             reward=None;reason='conflicting_group_and_receiver_effects'
@@ -75,8 +80,13 @@ def learn_publication(db,session,episode,local,decisions,maturation,reception,*,
         rewards[owner]=reward
         evidence[owner]=dict(target=reward,reason=reason,group_marginal=group_effect,
             receiver_effect=receiver_effect,receiver=peer)
+        if individual_credit:evidence[owner]['receiver_effect_individual_only']=individual_only
     updates=commit_updates(db,session,episode,local,rewards,enabled=enabled)
-    return dict(contract=CONTRACT,published=public,withheld=sorted(set(decisions)-set(public)),
+    result=dict(contract=CONTRACT,published=public,withheld=sorted(set(decisions)-set(public)),
         decisions=decisions,evidence=evidence,updates=updates,all_decisions_before_oracle=True,
         private_proposals_never_peer_inputs=True,withheld_public_credit=False,
         central_assignment=False,release_authorized=False)
+    if individual_credit:
+        from .social_native_reception import INDIVIDUAL_CONTRACT
+        result['reception_credit_contract']=INDIVIDUAL_CONTRACT
+    return result

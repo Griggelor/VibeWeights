@@ -69,8 +69,7 @@ def normalize_budget(b):
                  and b.get('local_communication')==1 and b['max_members']<=2
                  and not any(k in b for k in ('joint_social','exchange_rounds','semantic_feedback','adaptive_depth'))))
             and ('individual_reception_credit' not in b or (b['individual_reception_credit']==1
-                 and b.get('local_reception')==1 and not any(k in b for k in
-                     ('joint_social','adaptive_depth'))))
+                 and b.get('local_reception')==1 and 'adaptive_depth' not in b))
             and ('joint_social' not in b or (b['joint_social']==1 and b.get('local_communication')==1
                  and b.get('local_reception')==1))
             and ('adaptive_depth' not in b or (b['adaptive_depth'] in (1,2) and b.get('joint_social')==1
@@ -231,7 +230,8 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                 individual_credit=bool(budget.get('individual_reception_credit')))
     if joint:
         from .social_native_joint import learn_publication
-        communication=learn_publication(pop.db,session,episode,local,decisions,maturation,reception_receipt,enabled=learn and not depth)
+        communication=learn_publication(pop.db,session,episode,local,decisions,maturation,reception_receipt,
+            enabled=learn and not depth,individual_credit=bool(budget.get('individual_reception_credit')))
     depth_receipt=None
     if depth:
         depth_receipt,depth_calls=adaptive.learn(pop.db,session,episode,depth_state,evaluate,enabled=learn)

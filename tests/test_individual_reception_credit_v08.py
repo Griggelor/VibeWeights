@@ -42,7 +42,7 @@ def test_individual_repair_with_verified_redundant_group_and_frozen_replay():
         assert not held['native_text']['reception']['updates'] and head(c.db,'new','a',width)[1:]==(rev,h)
         assert run('new','h',b,False)['historical'] and len(trace)==18
         with pytest.raises(ContractError,match='explicit native text budget'):
-            run('bad','p',{**b,'local_communication':1,'joint_social':1})
+            run('bad','p',{**b,'local_communication':1,'joint_social':1,'adaptive_depth':1})
         assert len(trace)==18
     finally:c.close()
 
