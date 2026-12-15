@@ -1,0 +1,33 @@
+name: Evidence dev589 scoped observation audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_dev582_scoped_evidence.py'
+      - '.github/workflows/audit-dev582-scoped-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49499042119" | jq -e '.head_sha=="a9426025c3ef8513e43a36ed80e068ad5f8b4dc1" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16861745189/zip" > original.zip
+      - run: python scripts/audit_dev582_scoped_evidence.py original.zip --output review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev582-scoped-evidence-audit
+          path: review.json
