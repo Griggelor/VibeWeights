@@ -1,0 +1,113 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-15",
+  "target": "6ce2e10b58081fbb10e99d49b2f4b0f7b08b1474",
+  "draft": true,
+  "scope": "Exact original social native experiments and independent audits dev596/602/606/609/611/618/619/621/623/625/626; not qualification.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev596-dev626-social",
+      "artifacts": [
+        {
+          "dev": 596,
+          "run": 49508852414,
+          "head_sha": "7dad7c93c9349c0a341c28bd0b4878ccb4892cfc",
+          "id": 16866115413,
+          "bytes": 39650809,
+          "sha256": "2284f63afbbc650e0283d11aad0c26ac6cdc4282bc3a1cf34fd11bfc951a6d91",
+          "name": "dev596-artifact-16866115413.zip"
+        },
+        {
+          "dev": 602,
+          "run": 49510426611,
+          "head_sha": "f8a90f1247c98ebedf94abcfbbf73d57b77a3d08",
+          "id": 16869420245,
+          "bytes": 26090,
+          "sha256": "efd6bb7cc25cff9578ae25b51d8e80179bc73daf28a5bfdcbf14b312e4fe8661",
+          "name": "dev602-artifact-16869420245.zip"
+        },
+        {
+          "dev": 606,
+          "run": 49520033472,
+          "head_sha": "6759c2691c2f50175965235f76e736bcfb16feec",
+          "id": 16871781256,
+          "bytes": 39697124,
+          "sha256": "2250c5346ec0b52c09689006e5160c05edf21327d3d1a3fd11f862b9d1ebe756",
+          "name": "dev606-artifact-16871781256.zip"
+        },
+        {
+          "dev": 609,
+          "run": 49523885709,
+          "head_sha": "fc8be4b0ef5e4e6a4829b44cdb4a2769a41a4f89",
+          "id": 16869677777,
+          "bytes": 3259,
+          "sha256": "96f8c6a72ec5b38453494e7777e6923fbc1b5c41434e373b22668fc1220a09c3",
+          "name": "dev609-artifact-16869677777.zip"
+        },
+        {
+          "dev": 611,
+          "run": 49524161118,
+          "head_sha": "6214047180d9422297e25ff018bf9ceada1d83c0",
+          "id": 16879883346,
+          "bytes": 53173,
+          "sha256": "7f7392746b99715dd3b77bdb0155540adce9df5c87096bc3a37d837641e3ec3c",
+          "name": "dev611-artifact-16879883346.zip"
+        },
+        {
+          "dev": 618,
+          "run": 49599032886,
+          "head_sha": "3bf4cf74f619336e8b9f0c778a6967255de79f6c",
+          "id": 16914432059,
+          "bytes": 59181,
+          "sha256": "e9f38d62e9d54766e9545eb4c7000f32085c9e9792496d2c5feb20cc23911849",
+          "name": "dev618-artifact-16914432059.zip"
+        },
+        {
+          "dev": 619,
+          "run": 49599395628,
+          "head_sha": "52c84827de66d0172d94ffa56071b08f2c52608b",
+          "id": 16908926480,
+          "bytes": 6908,
+          "sha256": "8bb36756f016099c3a77d738589bfeaadfa0c0682aec848e12f7294de86f6577",
+          "name": "dev619-artifact-16908926480.zip"
+        },
+        {
+          "dev": 621,
+          "run": 49618646165,
+          "head_sha": "41ed16f1d019491693a65b4d09f09aec0902404b",
+          "id": 16916997097,
+          "bytes": 2859,
+          "sha256": "4d4117f6c4e9b7e46215c206b9def548444040f88cf8d9e7e388b612bc516ac0",
+          "name": "dev621-artifact-16916997097.zip"
+        },
+        {
+          "dev": 623,
+          "run": 49619034998,
+          "head_sha": "57d3fa0d5c3684b9616933febea1a1e54c2f4cc0",
+          "id": 16923459108,
+          "bytes": 115911,
+          "sha256": "8c1d7daffdce223e729c0e5b8bd23fa0b0c1478a803f28bf1ec86d7a6c278020",
+          "name": "dev623-artifact-16923459108.zip"
+        },
+        {
+          "dev": 625,
+          "run": 49627623508,
+          "head_sha": "aea53506934617e821ce7599074c7f91ec11a46b",
+          "id": 16921537069,
+          "bytes": 4331,
+          "sha256": "1fefdd538f7acddfa611e9eaf14d6bf2b3b5d0b3108bbbc9331a38709458451a",
+          "name": "dev625-artifact-16921537069.zip"
+        },
+        {
+          "dev": 626,
+          "run": 49639013184,
+          "head_sha": "f2bfc4ab57c289d8ee7bd9db9e682b2250b5f0b9",
+          "id": 16927785150,
+          "bytes": 3163,
+          "sha256": "134b2de876dbebaa7d47278f62a28afd8223ef18389afd85ac50504417b5544d",
+          "name": "dev626-artifact-16927785150.zip"
+        }
+      ]
+    }
+  }
+}
