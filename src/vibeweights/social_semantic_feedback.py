@@ -85,11 +85,17 @@ class Feedback:
                 still_absent_with_peer=sorted(available-with_peer),
                 proposition_alignment_host_attested=True,causal_reward_inferred=False)
 
-    def receipt(self):
-        return dict(contract=CONTRACT,verifier_sha256=self.verifier,
+    def receipt(self,*,individual_credit=False):
+        result=dict(contract=CONTRACT,verifier_sha256=self.verifier,
             annotations=[dict(text_sha256=[pin(t) for t in texts],feedback_sha256=pin(raw),feedback=raw)
                          for texts,raw in self.cache.items()],
             evaluations=self.evaluations,opportunities=self.opportunities,
             actual_verifier_calls=self.calls,owner_blind_inputs=True,all_feedback_after_native_generation=True,
             evidence_truth_independently_proven=False,semantic_features_proven=False,
-            learning_uses_existing_causal_target_only=True,release_authorized=False)
+            learning_uses_existing_causal_target_only=not individual_credit,release_authorized=False)
+        if individual_credit:
+            from .social_native_reception import INDIVIDUAL_CONTRACT
+            result.update(reception_credit_contract=INDIVIDUAL_CONTRACT,
+                learning_uses_verified_group_or_individual_intervention=True,
+                proposition_annotation_reward=False)
+        return result
