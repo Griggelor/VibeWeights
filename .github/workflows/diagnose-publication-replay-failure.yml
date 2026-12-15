@@ -1,0 +1,68 @@
+name: Evidence dev625 publication replay failure localization
+on:
+  pull_request:
+    paths:
+      - 'scripts/diagnose_publication_replay_failure.py'
+      - '.github/workflows/diagnose-publication-replay-failure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: fc8be4b0ef5e4e6a4829b44cdb4a2769a41a4f89
+          path: historical-dev609
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e .
+      - name: Fetch exact original archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49508852414" | jq -e '.head_sha=="7dad7c93c9349c0a341c28bd0b4878ccb4892cfc" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49510426611" | jq -e '.head_sha=="f8a90f1247c98ebedf94abcfbbf73d57b77a3d08" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16866115413/zip" > dev596-original.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16869420245/zip" > dev602-original.zip
+      - name: Run unchanged historical dev609 audit on same host
+        run: |
+          set -euo pipefail
+          test "$(git -C historical-dev609 rev-parse HEAD)" = fc8be4b0ef5e4e6a4829b44cdb4a2769a41a4f89
+          mkdir diagnostics
+          if PYTHONPATH="$PWD/historical-dev609/src" python historical-dev609/scripts/audit_native_publication_reception.py . --output diagnostics/historical-review.json > diagnostics/historical.log 2>&1; then
+            echo 0 > diagnostics/historical-exit-code.txt
+          else
+            echo "$?" > diagnostics/historical-exit-code.txt
+          fi
+          cat diagnostics/historical-exit-code.txt
+          cat diagnostics/historical.log
+      - name: Localize current strict mismatch and separately check exact portable material
+        run: |
+          python scripts/diagnose_publication_replay_failure.py dev596-original.zip --output diagnostics/current.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev625-publication-replay-diagnostic
+          path: diagnostics/
+          if-no-files-found: error
