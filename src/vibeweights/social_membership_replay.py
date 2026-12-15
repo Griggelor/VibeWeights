@@ -9,14 +9,15 @@ from .dialogue_learning import require
 from .social_learning import SELF_THRESHOLD,INVITE_THRESHOLD,ACCEPT_THRESHOLD
 from .coalition import Op
 
-def replay(rec,owners,states,x,request):
+def replay(rec,owners,states,x,request,*,all_active=False):
+    require(type(all_active) is bool,'explicit membership control flag')
     require(type(request) is dict and set(request)=={'shots','seed'}
         and type(request['shots']) is int and 0<=request['shots']<=2
         and type(request['seed']) is int and 0<=request['seed']<2**63,
         'explicit bounded membership request')
     shots=request['shots'];seed=request['seed']
     scores={o:float(states[o,''][0]@x) for o in owners}
-    members={o for o in owners if scores[o]>SELF_THRESHOLD}
+    members={o for o in owners if all_active or scores[o]>SELF_THRESHOLD}
     initial=sorted(members);events=[];attempted=set()
     def emit(kind,owner,peer=None):
         events.append(dict(kind=kind.name,owner=owner,peer=peer))
