@@ -99,6 +99,17 @@ def audit_episode(rec):
     require((rr.get('credit_contract')==comm.get('reception_credit_contract')==INDIVIDUAL_CONTRACT)
         if individual else ('credit_contract' not in rr and 'reception_credit_contract' not in comm),
         'exact joint individual credit contract')
+    if b.get('resolved_public_semantic_learning'):
+        require(individual and b['resolved_public_semantic_learning']==1,'exact joint public learning contract')
+        resolution=f.public_learning_resolution(ex)
+        recorded=nt['public_learning_resolution'];requested=recorded['requested_learning']
+        require(type(requested) is bool and recorded=={**resolution,'requested_learning':requested,
+            'effective_learning':requested and bool(public) and resolution['all_public_responses_classified']},
+            'exact archived public semantic learning resolution')
+        if not recorded['effective_learning']:
+            require(not rec['updates'] and not rr['updates'] and not comm['updates'],
+                'unclassified or frozen public episode cannot update')
+    else:require('public_learning_resolution' not in nt,'public learning resolution is opt-in')
     for o in sorted(rr['decisions']):
         pair={arm:f.evaluate({**active,o:variants[o][arm]}) for arm in ('with','without')}
         reward,reason=target(pair['with'],pair['without'])

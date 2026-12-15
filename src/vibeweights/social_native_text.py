@@ -54,7 +54,7 @@ def question(value):
 
 def normalize_budget(b):
     required={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
-    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot','adaptive_depth','individual_reception_credit','stratified_publication','resolved_semantic_learning'}
+    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot','adaptive_depth','individual_reception_credit','stratified_publication','resolved_semantic_learning','resolved_public_semantic_learning'}
             and all(type(v) is int for v in b.values())
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
@@ -78,6 +78,10 @@ def normalize_budget(b):
             and ('resolved_semantic_learning' not in b or (b['resolved_semantic_learning']==1
                  and b.get('semantic_feedback')==1 and b.get('individual_reception_credit')==1
                  and not any(k in b for k in ('joint_social','adaptive_depth','local_communication'))))
+            and ('resolved_public_semantic_learning' not in b or (b['resolved_public_semantic_learning']==1
+                 and b.get('joint_social')==1 and b.get('semantic_feedback')==1
+                 and b.get('individual_reception_credit')==1 and 'adaptive_depth' not in b
+                 and 'resolved_semantic_learning' not in b))
             and ('semantic_feedback' not in b or (b['semantic_feedback']==1 and b.get('local_reception')==1))
             and ('exchange_rounds' not in b or (b['exchange_rounds']==1 and b['max_members']<=3)
                  or (b['exchange_rounds']==2 and b['max_members']<=2)),
@@ -228,10 +232,14 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         # texts; diagnostics only, no additional native generation or inputs.
         semantic.observe_opportunities(initial_responses,exchange_receipt)
     learning_resolution=None
+    public_learning_resolution=None
     effective_learn=learn
     if budget.get('resolved_semantic_learning'):
         learning_resolution=semantic.learning_resolution(initial_responses,exchange_receipt)
         effective_learn=learn and learning_resolution['all_responses_classified']
+    if budget.get('resolved_public_semantic_learning'):
+        public_learning_resolution=semantic.public_learning_resolution(exchange_receipt)
+        effective_learn=learn and bool(public) and public_learning_resolution['all_public_responses_classified']
     if reception_mode:
         reception_receipt,extra_oracle_calls=reception_module.learn(pop.db,session,episode,reception,
                 first_public,evaluate,enabled=effective_learn and not depth,
@@ -239,7 +247,7 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     if joint:
         from .social_native_joint import learn_publication
         communication=learn_publication(pop.db,session,episode,local,decisions,maturation,reception_receipt,
-            enabled=learn and not depth,individual_credit=bool(budget.get('individual_reception_credit')))
+            enabled=effective_learn and not depth,individual_credit=bool(budget.get('individual_reception_credit')))
     depth_receipt=None
     if depth:
         depth_receipt,depth_calls=adaptive.learn(pop.db,session,episode,depth_state,evaluate,enabled=learn)
@@ -283,6 +291,9 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         individual_credit=bool(budget.get('individual_reception_credit')))
     if learning_resolution is not None:
         receipt['native_text']['learning_resolution']={**learning_resolution,
+            'requested_learning':learn,'effective_learning':effective_learn}
+    if public_learning_resolution is not None:
+        receipt['native_text']['public_learning_resolution']={**public_learning_resolution,
             'requested_learning':learn,'effective_learning':effective_learn}
     if communication is not None:receipt['native_text']['communication']=communication
     if joint:receipt['native_text']['joint_social']=dict(contract='native-joint-social-v1',

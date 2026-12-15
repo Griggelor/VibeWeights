@@ -109,6 +109,39 @@ class Feedback:
             response_count=len(responses),unresolved=unresolved,truth_independently_proven=False,
             learning_guard_only=True,release_authorized=False)
 
+    def public_learning_resolution(self,exchange):
+        """Optional joint guard over actual *public* generations only.
+
+        Withheld private receipts never enter verifier inputs. Public
+        singleton reconsideration is included even without a reception pair.
+        No classified content is thereby certified true.
+        """
+        public=exchange['public_initial_owners'];initial=exchange['initial']
+        variants=exchange['variants'];singleton=exchange.get('singleton_reconsideration',{})
+        withheld=sorted(exchange['private_initial'])
+        require(public==sorted(set(public)) and set(initial)==set(public)
+            and not set(public)&set(withheld)
+            and set(variants)==set(public if len(public)==2 else [])
+            and set(singleton)==set(public if len(public)==1 else []),
+            'exact public classification coverage')
+        responses=[(o,'initial',v) for o,v in sorted(initial.items())]
+        responses.extend((o,arm,v) for o,pair in sorted(variants.items()) for arm,v in sorted(pair.items()))
+        responses.extend((o,'singleton',v) for o,v in sorted(singleton.items()))
+        unresolved=[]
+        for owner,arm,v in responses:
+            self.evaluate({owner:v})
+            claims=self.cache[(v['text'],)]['judgments'][0]['claims']
+            reasons=[]
+            if not v['terminated'] or not v['text'].strip():reasons.append('incomplete_response')
+            if not claims:reasons.append('no_classification')
+            if any(c['role']=='unresolved' for c in claims):reasons.append('unresolved_classification')
+            if reasons:unresolved.append(dict(owner=owner,variant=arm,response_sha256=pin(v),reasons=reasons))
+        return dict(contract='joint-public-semantic-classification-coverage-v1',
+            public_owners=public,withheld_owners=withheld,response_count=len(responses),
+            all_public_responses_classified=not unresolved,unresolved=unresolved,
+            withheld_proposals_not_classified=True,truth_independently_proven=False,
+            learning_guard_only=True,release_authorized=False)
+
     def receipt(self,*,individual_credit=False):
         result=dict(contract=CONTRACT,verifier_sha256=self.verifier,
             annotations=[dict(text_sha256=[pin(t) for t in texts],feedback_sha256=pin(raw),feedback=raw)
