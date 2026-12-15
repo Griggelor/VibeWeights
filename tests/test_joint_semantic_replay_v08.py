@@ -33,7 +33,11 @@ def test_joint_semantic_chronology_public_only(individual):
         assert review['public_owners']==['a'] and review['withheld_owners']==['b']
         assert second['core_calls']==3 and review['opportunities']=={}
         bad=copy.deepcopy(second);bad['native_text']['exchange']['private_initial']['b']['text']='not the stored response'
-        with pytest.raises(ContractError,match='withheld receipt preservation'):audit_episode(bad)
+        with pytest.raises(ContractError,match='joint private/public proposal binding|withheld receipt preservation'):audit_episode(bad)
+        # JSON roundtrip breaks Python shared-object aliases in the live receipt.
+        import json
+        detached=json.loads(json.dumps(second));detached['native_text']['exchange']['private_initial']['b']['text']='altered independently'
+        with pytest.raises(ContractError,match='withheld receipt preservation'):audit_episode(detached)
         frozen=run('held',False)
         assert not frozen['updates'] and not frozen['native_text']['communication']['updates']
         assert not frozen['native_text']['reception']['updates']
