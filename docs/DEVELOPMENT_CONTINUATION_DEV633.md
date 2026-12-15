@@ -1,0 +1,3 @@
+# dev633 — empty public group privacy and replay control
+
+Fixture-only additional edge case on dev632. Two actual bounded reference practice episodes with opposite harmful public contributions and one deterministic local publication shot teach negative local publication heads independently. Subsequent all-private episode must perform only two private initial calls, no peer refinement, one empty verifier input, no selected answer or learning update despite requested learning. Both proposals remain private; the exact guarded joint numerical replay reconstructs the two publication changes and zero reception changes. No fabricated stored weights, runtime behavior change, native efficacy or admission. Focused and CPU CI pending.
