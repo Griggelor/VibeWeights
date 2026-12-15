@@ -1,0 +1,38 @@
+name: Evidence dev579 native competence and reception audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_native_competence_reception.py'
+      - '.github/workflows/audit-native-competence-reception.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact original archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49419790655" | jq -e '.head_sha=="c9b003af9216240d5a35210dcf9f236c06a17cb1" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49420294835" | jq -e '.head_sha=="3e756ae3ba746cc3b1f043d2870d2e7527f0103e" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16825325869/zip" > dev575-original.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16825534146/zip" > dev577-original.zip
+      - run: |
+          python scripts/audit_native_competence_reception.py . --output review.json
+          echo "dc9b54d56db704c61dbbb9d937a8e7cfc480c93fc7e992f5ec1ad4eb0a036491  review.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-competence-reception-audit
+          path: review.json
