@@ -1,0 +1,45 @@
+name: Evidence dev635 original native social material replay
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_original_native_social_material.py'
+      - '.github/workflows/audit-original-native-social-material.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e .
+      - name: Fetch exact original dev623 archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49619034998" | jq -e '.head_sha=="57d3fa0d5c3684b9616933febea1a1e54c2f4cc0" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16923459108/zip" > original.zip
+      - run: python scripts/audit_original_native_social_material.py original.zip --output review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev635-original-structured-conflict-audit
+          path: review.json
