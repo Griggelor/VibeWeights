@@ -1,0 +1,33 @@
+name: Evidence dev597 social maturation audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_dev545_original_grammar.py'
+      - '.github/workflows/audit-dev545-original-grammar.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact original result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49402684548" | jq -e '.head_sha=="0619ce8be2273e1979626af7a335558999867e2c" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16817391304/zip" > original.zip
+      - run: python scripts/audit_dev545_original_grammar.py original.zip --output review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev545-original-grammar-audit
+          path: review.json
