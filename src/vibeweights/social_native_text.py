@@ -67,7 +67,7 @@ def normalize_budget(b):
                  and ('local_communication' not in b or b.get('joint_social')==1)))
             and ('individual_reception_credit' not in b or (b['individual_reception_credit']==1
                  and b.get('local_reception')==1 and not any(k in b for k in
-                     ('joint_social','adaptive_depth','semantic_feedback'))))
+                     ('joint_social','adaptive_depth'))))
             and ('joint_social' not in b or (b['joint_social']==1 and b.get('local_communication')==1
                  and b.get('local_reception')==1))
             and ('adaptive_depth' not in b or (b['adaptive_depth'] in (1,2) and b.get('joint_social')==1
@@ -103,6 +103,10 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     from .social_serial import credit
     require(pop.db.in_transaction,'existing social transaction required')
     validate_population(pop);question(payload);budget=normalize_budget(budget)
+    semantic=None
+    if budget.get('semantic_feedback'):
+        from .social_semantic_feedback import Feedback
+        semantic=Feedback(oracle,oracle_id)
     group=sorted(members);limit=budget['max_output_tokens'];exchange=budget.get('exchange_rounds',0)
     from .social_native_exchange import plan,refine
     groups,planned=plan(group,exchange)
@@ -172,10 +176,6 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         from . import social_native_communication as comm
         decisions,local=comm.decide(pop.db,session,z,contributions)
     calls={}
-    semantic=None
-    if budget.get('semantic_feedback'):
-        from .social_semantic_feedback import Feedback
-        semantic=Feedback(oracle,oracle_id)
     def evaluate(active):
         if semantic is not None:return semantic.evaluate(active)
         values=tuple(sorted(v['text'] for v in active.values()))
@@ -267,7 +267,8 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
                     release_authorized=False,semantic_truth_proven=False))
     if reception_receipt is not None:receipt['native_text']['reception']=reception_receipt
     if depth_receipt is not None:receipt['native_text']['adaptive_depth']=depth_receipt
-    if semantic is not None:receipt['native_text']['semantic_feedback']=semantic.receipt()
+    if semantic is not None:receipt['native_text']['semantic_feedback']=semantic.receipt(
+        individual_credit=bool(budget.get('individual_reception_credit')))
     if communication is not None:receipt['native_text']['communication']=communication
     if joint:receipt['native_text']['joint_social']=dict(contract='native-joint-social-v1',
         preflight_native_calls=preflight,actual_planned_calls=planned,private_proposals_never_peer_inputs=True,
