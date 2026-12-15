@@ -54,7 +54,7 @@ def question(value):
 
 def normalize_budget(b):
     required={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
-    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot','adaptive_depth','individual_reception_credit','stratified_publication'}
+    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot','adaptive_depth','individual_reception_credit','stratified_publication','resolved_semantic_learning'}
             and all(type(v) is int for v in b.values())
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
@@ -75,6 +75,9 @@ def normalize_budget(b):
             and ('adaptive_depth' not in b or (b['adaptive_depth'] in (1,2) and b.get('joint_social')==1
                  and 'publication_shot' not in b))
             and ('publication_shot' not in b or (b['publication_shot']==1 and b.get('joint_social')==1))
+            and ('resolved_semantic_learning' not in b or (b['resolved_semantic_learning']==1
+                 and b.get('semantic_feedback')==1 and b.get('individual_reception_credit')==1
+                 and not any(k in b for k in ('joint_social','adaptive_depth','local_communication'))))
             and ('semantic_feedback' not in b or (b['semantic_feedback']==1 and b.get('local_reception')==1))
             and ('exchange_rounds' not in b or (b['exchange_rounds']==1 and b['max_members']<=3)
                  or (b['exchange_rounds']==2 and b['max_members']<=2)),
@@ -224,9 +227,14 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         # Independent semantic annotations of actual initial and reconsidered
         # texts; diagnostics only, no additional native generation or inputs.
         semantic.observe_opportunities(initial_responses,exchange_receipt)
+    learning_resolution=None
+    effective_learn=learn
+    if budget.get('resolved_semantic_learning'):
+        learning_resolution=semantic.learning_resolution(initial_responses,exchange_receipt)
+        effective_learn=learn and learning_resolution['all_responses_classified']
     if reception_mode:
         reception_receipt,extra_oracle_calls=reception_module.learn(pop.db,session,episode,reception,
-                first_public,evaluate,enabled=learn and not depth,
+                first_public,evaluate,enabled=effective_learn and not depth,
                 individual_credit=bool(budget.get('individual_reception_credit')))
     if joint:
         from .social_native_joint import learn_publication
@@ -236,7 +244,7 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     if depth:
         depth_receipt,depth_calls=adaptive.learn(pop.db,session,episode,depth_state,evaluate,enabled=learn)
         extra_oracle_calls+=depth_calls
-    if learn and not depth:
+    if effective_learn and not depth:
         for k in published:
             # Positive solo competence needs verified contribution; a
             # nonverified partial answer cannot activate a new expert.
@@ -273,6 +281,9 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     if depth_receipt is not None:receipt['native_text']['adaptive_depth']=depth_receipt
     if semantic is not None:receipt['native_text']['semantic_feedback']=semantic.receipt(
         individual_credit=bool(budget.get('individual_reception_credit')))
+    if learning_resolution is not None:
+        receipt['native_text']['learning_resolution']={**learning_resolution,
+            'requested_learning':learn,'effective_learning':effective_learn}
     if communication is not None:receipt['native_text']['communication']=communication
     if joint:receipt['native_text']['joint_social']=dict(contract='native-joint-social-v1',
         preflight_native_calls=preflight,actual_planned_calls=planned,private_proposals_never_peer_inputs=True,

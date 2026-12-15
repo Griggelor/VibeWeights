@@ -102,6 +102,8 @@ def audit(db,session,*,portable_scores=False):
         if b.get('semantic_feedback'):
             from .social_semantic_replay import audit_episode
             audit_episode(rec)
+        if b.get('resolved_semantic_learning'):
+            require(b.get('semantic_feedback')==1 and b.get('individual_reception_credit')==1,'resolved semantic learning contract')
         us=rr['updates'];eligible=[o for o in sorted(variants) if rr['evidence'][o]['target'] is not None]
         require(not us or [u['owner'] for u in us]==eligible,'all-or-none qualified reception updates')
         for u in us:
