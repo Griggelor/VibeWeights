@@ -34,21 +34,22 @@ class AdaptiveLatentExpert(nn.Module):
         self.gate=nn.Linear(2*dim,1)
         nn.init.zeros_(self.output.weight)
 
-    def features(self,source,target):
+    def features(self,source,target,*,source_grad=False):
         if (not isinstance(source,torch.Tensor) or not isinstance(target,torch.Tensor)
                 or source.shape!=target.shape or source.ndim!=2 or source.shape[-1]!=self.dim
                 or not 1<=source.shape[0]<=256 or source.dtype!=torch.float32 or target.dtype!=torch.float32
                 or source.device!=target.device or source.device!=self.input.weight.device
                 or not torch.isfinite(source).all() or not torch.isfinite(target).all()):
             raise ContractError('adaptive latent input contract')
-        def rms(x):return x.detach()/x.detach().square().mean(-1,keepdim=True).clamp_min(1e-12).sqrt()
-        return torch.cat((rms(source),rms(target)),dim=-1)
+        if type(source_grad) is not bool:raise ContractError('explicit source gradient contract')
+        def rms(x):return x/x.square().mean(-1,keepdim=True).clamp_min(1e-12).sqrt()
+        return torch.cat((rms(source if source_grad else source.detach()),rms(target.detach())),dim=-1)
 
-    def relevance_logits(self,source,target):
-        return self.gate(self.features(source,target)).squeeze(-1)
+    def relevance_logits(self,source,target,*,source_grad=False):
+        return self.gate(self.features(source,target,source_grad=source_grad)).squeeze(-1)
 
-    def residual(self,source,target):
-        f=self.features(source,target)
+    def residual(self,source,target,*,source_grad=False):
+        f=self.features(source,target,source_grad=source_grad)
         x=torch.tanh(self.input(f));state=torch.zeros_like(x)
         for _ in range(self.iterations):state=self.state(x,state)
         d=self.output(state)
@@ -83,7 +84,7 @@ class AdaptiveLatentExpert(nn.Module):
 
 
 @torch.no_grad()
-def collect_latent(experts,source,target,*,max_fraction=.25,depth_heads=None,max_private_steps=None):
+def collect_latent(experts,source,target,*,max_fraction=.25,depth_heads=None,max_private_steps=None,source_views=None):
     """One existing Environment round, local gates, bounded additive transport.
 
     No semantic verification; hypotheses remain hypotheses. Technical checks
@@ -109,18 +110,32 @@ def collect_latent(experts,source,target,*,max_fraction=.25,depth_heads=None,max
                 or any(type(h) is not LatentDepthHead for h in depth_heads.values())):
             raise ContractError('explicit private depth heads')
         for e in experts:depth_heads[e.id].assert_live(e)
+    if source_views is not None:
+        if (type(source_views) is not dict or set(source_views)!={e.id for e in experts}
+                or any(not isinstance(v,torch.Tensor) or v.shape!=source.shape or v.dtype!=source.dtype
+                    or v.device!=source.device or not bool(torch.isfinite(v).all()) for v in source_views.values())):
+            raise ContractError('exact owner-local source views')
     receipts={}
     class LocalMember:
         def __init__(self,expert):self.id=expert.id;self.expert=expert
-        def relevant(self,snapshot):return self.expert.relevant(snapshot)
-        def forward(self,snapshot):
+        def pair(self,snapshot):
             pair=self.expert._pair(snapshot)
+            if pair is None:return None
+            return (source_views[self.id],pair[1]) if source_views is not None else pair
+        def relevant(self,snapshot):
+            if source_views is None:return self.expert.relevant(snapshot)
+            pair=self.pair(snapshot)
+            return pair is not None and float(self.expert.relevance_logits(*pair)[0])>=0.
+        def forward(self,snapshot):
+            pair=self.pair(snapshot)
             if pair is None:raise ContractError('adaptive latent pair missing')
-            d,receipt=self.expert.adaptive_residual(*pair,depth_heads[self.id],max_steps=max_private_steps)
-            if self.id in receipts:raise ContractError('duplicate local depth execution')
-            receipts[self.id]=receipt
+            if adaptive:
+                d,receipt=self.expert.adaptive_residual(*pair,depth_heads[self.id],max_steps=max_private_steps)
+                if self.id in receipts:raise ContractError('duplicate local depth execution')
+                receipts[self.id]=receipt
+            else:d=self.expert.residual(*pair)
             return (Signal(SCOPE,self.expert.topic,tuple(d[0].cpu().tolist())),)
-    participants=tuple(LocalMember(e) for e in experts) if adaptive else experts
+    participants=tuple(LocalMember(e) for e in experts) if adaptive or source_views is not None else experts
     signal=Signal(SCOPE,INPUT,tuple(torch.cat((source,target),-1)[0].cpu().tolist()))
     run=Environment(participants,{}).run([signal],(SCOPE,'latent:unverified'),
         limits=Limits(steps=len(experts),rounds=2,signals=len(experts)+1))
@@ -138,6 +153,9 @@ def collect_latent(experts,source,target,*,max_fraction=.25,depth_heads=None,max
     total=total*torch.minimum(torch.ones_like(total[:,:1]),target.norm(dim=-1,keepdim=True)*max_fraction/
                              total.norm(dim=-1,keepdim=True).clamp_min(1e-12))
     receipt={'active':sorted(seen),'steps':run['steps'],'status':run['status'],'faults':run['faults']}
+    if source_views is not None:
+        from .latent_local_depth import tensor_sha
+        receipt['source_views_sha256']={k:tensor_sha(v) for k,v in sorted(source_views.items())}
     if adaptive:
         if set(receipts)!=seen:raise ContractError('exact local depth participation')
         receipt.update(private_depth=receipts,recurrent_steps=sum(v['actual_recurrent_steps'] for v in receipts.values()),
