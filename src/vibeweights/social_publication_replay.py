@@ -16,7 +16,8 @@ CONTRACT='native-independent-publication-replay-v1'
 def audit(db,session):
     rows=db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 WHERE session=? ORDER BY rowid',(session,)).fetchall()
     require(bool(rows),'nonempty independent publication history')
-    states={};seen=set();count=0;native_calls=0
+    states={};seen=set();count=0;native_calls=0;observations={}
+    from .social_publication_stratified import fit,SCAN
     table=db.execute('SELECT owner,revision,episode,previous,weights,sha FROM social_communication_heads_v1 WHERE session=?',(session,)).fetchall()
     heads={(o,rev):(ep,previous,json.loads(raw),h) for o,rev,ep,previous,raw,h in table}
     require(len(heads)==len(table),'unique stored publication revisions')
@@ -66,13 +67,20 @@ def audit(db,session):
             'all-or-none independent publication update')
         for u in updates:
             o=u['owner'];x,w,rev,prior=local[o];reward=comm['evidence'][o]['credit']['target']
-            before=float(w@x);new=w+LR*(reward-before)*x;weights=new.tolist()
+            before=float(w@x);fit_receipt=None
+            if budget.get('stratified_publication'):
+                new,fit_receipt=fit(x,reward,observations.get(o,[])[:SCAN-1])
+            else:new=w+LR*(reward-before)*x
+            weights=new.tolist()
             require(bool(torch.isfinite(new).all()),'finite replayed local material')
             digest=pin([HEAD_CONTRACT,session,o,rev+1,ep,prior,weights])
             expected=dict(owner=o,revision=rev+1,sha256=digest,target=reward,before=before,after=float(new@x))
+            if budget.get('stratified_publication'):expected['fit']=fit_receipt
             require(u==expected and heads.get((o,rev+1))==(ep,prior,weights,digest),
                 'exact replayed publication weight transition')
             states[o]=(new,rev+1,digest);seen.add((o,rev+1));count+=1
+            observations.setdefault(o,[]).insert(0,(x,reward,dict(revision=rev+1,head_sha256=digest,receipt_sha256=h)))
+            observations[o]=observations[o][:SCAN-1]
         for o,(_,w,rev,prior) in local.items():
             if o not in states:states[o]=(w,rev,prior)
         native_calls+=rec['core_calls']

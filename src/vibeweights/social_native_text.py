@@ -54,7 +54,7 @@ def question(value):
 
 def normalize_budget(b):
     required={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
-    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot','adaptive_depth','individual_reception_credit'}
+    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot','adaptive_depth','individual_reception_credit','stratified_publication'}
             and all(type(v) is int for v in b.values())
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
@@ -65,6 +65,9 @@ def normalize_budget(b):
             and ('local_reception' not in b or (b['local_reception']==1 and b.get('causal_social_credit')==1
                  and b.get('exchange_rounds')==1 and b['max_members']<=2
                  and ('local_communication' not in b or b.get('joint_social')==1)))
+            and ('stratified_publication' not in b or (b['stratified_publication']==1
+                 and b.get('local_communication')==1 and b['max_members']<=2
+                 and not any(k in b for k in ('joint_social','exchange_rounds','semantic_feedback','adaptive_depth'))))
             and ('individual_reception_credit' not in b or (b['individual_reception_credit']==1
                  and b.get('local_reception')==1 and not any(k in b for k in
                      ('joint_social','adaptive_depth'))))
@@ -206,7 +209,8 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     published_full=full
     published=public
     if budget.get('local_communication') and not joint:
-        published_full,communication=comm.learn(pop.db,session,episode,local,decisions,assessment,empty,solo,enabled=learn)
+        published_full,communication=comm.learn(pop.db,session,episode,local,decisions,assessment,empty,solo,enabled=learn,
+            stratified=bool(budget.get('stratified_publication')))
         published=communication['published']
         communication['all_proposals_assessment']=full
         communication['all_proposals_maturation']=maturation

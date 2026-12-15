@@ -60,7 +60,7 @@ def decide(db,session,impulse,proposals):
         local[owner]=(x,w,rev,sha)
     return decisions,local
 
-def learn(db,session,episode,local,decisions,assessment,empty,solo,*,enabled):
+def learn(db,session,episode,local,decisions,assessment,empty,solo,*,enabled,stratified=False):
     published=tuple(k for k in sorted(decisions) if decisions[k]['publish'])
     full=assessment(published);evidence={};updates=[]
     # Freeze all actual and counterfactual assessments before any head update.
@@ -71,12 +71,12 @@ def learn(db,session,episode,local,decisions,assessment,empty,solo,*,enabled):
         v=targets(a,{owner:b},empty,{owner:solo[owner]})['activation'][owner]
         evidence[owner]=dict(included=list(included),excluded=list(base),with_owner=a,without_owner=b,credit=v)
     updates=commit_updates(db,session,episode,local,
-        {owner:v['credit']['target'] for owner,v in evidence.items()},enabled=enabled)
+        {owner:v['credit']['target'] for owner,v in evidence.items()},enabled=enabled,stratified=stratified)
     return full,dict(contract=CONTRACT,published=list(published),withheld=sorted(set(decisions)-set(published)),
         decisions=decisions,evidence=evidence,updates=updates,all_decisions_before_oracle=True,
         counterfactual_private_proposals_not_published=True,central_assignment=False,release_authorized=False)
 
-def commit_updates(db,session,episode,local,rewards,*,enabled):
+def commit_updates(db,session,episode,local,rewards,*,enabled,stratified=False):
     """Same local material update for independent and public-exchange modes."""
     updates=[]
     if enabled:
@@ -85,10 +85,16 @@ def commit_updates(db,session,episode,local,rewards,*,enabled):
             require(type(reward) in (float,int) and math.isfinite(reward) and -1<=reward<=1,
                     'bounded local communication target')
             x,w,rev,prior=local[owner];before=float(w@x)
-            w=w+LR*(reward-before)*x
+            fit_receipt=None
+            if stratified:
+                from .social_publication_stratified import fit,history
+                w,fit_receipt=fit(x,reward,history(db,session,owner,rev,len(x)))
+            else:w=w+LR*(reward-before)*x
             require(bool(torch.isfinite(w).all()),'finite local communication update')
             weights=w.tolist();sha=pin([CONTRACT,session,owner,rev+1,episode,prior,weights])
             db.execute('INSERT INTO social_communication_heads_v1 VALUES(?,?,?,?,?,?,?)',
                 (session,owner,rev+1,episode,prior,json.dumps(weights,separators=(',',':')),sha))
-            updates.append(dict(owner=owner,revision=rev+1,sha256=sha,target=reward,before=before,after=float(w@x)))
+            row=dict(owner=owner,revision=rev+1,sha256=sha,target=reward,before=before,after=float(w@x))
+            if stratified:row['fit']=fit_receipt
+            updates.append(row)
     return updates
