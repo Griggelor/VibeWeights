@@ -1,0 +1,5 @@
+# Independent original evidence review — distinct dev351 same-host experiment
+
+PR777 actual run49640014007 passed fresh reference and fit independent-process cold, exact same-host decoder parity and eight fit steps. Original held relative L2 initial .5683059642390215, direct .4811477968577184, latent .46122282323733366. Original combined dev351 run49628452471 remains failed; separate diagnostic PR775 run49639241103 showed exact high/low same-host decoder but different historical reference bytes across executions.
+
+Read-only audit pins five original ZIPs, requires exact pre-fit/pre-cold/final member equality, historical and fresh source/Theta/LAPE binding, exact saved weight and latent identities, original step receipt chain, original cold report binding. Independently recompute functional convolution readouts on a fresh CPU, preserving all output/target hash and metric differences as separate observations. No reexecution of Theta decode or gradients in this audit, no claim of historical exact replay or scientific promotion. No original gate change; archive and later controlled integration decision remain separate. Actual audit pending.
