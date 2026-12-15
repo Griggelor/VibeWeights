@@ -1,8 +1,10 @@
-name: Evidence dev615 original stratified publication and paired reception
+name: Evidence dev619 portable stratified publication and paired reception
 on:
   pull_request:
     paths:
       - 'scripts/audit_native_social_counterworld.py'
+      - 'src/vibeweights/social_publication_replay.py'
+      - 'tests/test_portable_publication_replay_v08.py'
       - '.github/workflows/audit-native-social-counterworld.yml'
   workflow_dispatch:
 permissions:
