@@ -54,7 +54,7 @@ def question(value):
 
 def normalize_budget(b):
     required={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
-    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot','adaptive_depth'}
+    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot','adaptive_depth','individual_reception_credit'}
             and all(type(v) is int for v in b.values())
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
@@ -65,6 +65,9 @@ def normalize_budget(b):
             and ('local_reception' not in b or (b['local_reception']==1 and b.get('causal_social_credit')==1
                  and b.get('exchange_rounds')==1 and b['max_members']<=2
                  and ('local_communication' not in b or b.get('joint_social')==1)))
+            and ('individual_reception_credit' not in b or (b['individual_reception_credit']==1
+                 and b.get('local_reception')==1 and not any(k in b for k in
+                     ('joint_social','adaptive_depth','semantic_feedback'))))
             and ('joint_social' not in b or (b['joint_social']==1 and b.get('local_communication')==1
                  and b.get('local_reception')==1))
             and ('adaptive_depth' not in b or (b['adaptive_depth'] in (1,2) and b.get('joint_social')==1
@@ -220,7 +223,8 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
         semantic.observe_opportunities(initial_responses,exchange_receipt)
     if reception_mode:
         reception_receipt,extra_oracle_calls=reception_module.learn(pop.db,session,episode,reception,
-                first_public,evaluate,enabled=learn and not depth)
+                first_public,evaluate,enabled=learn and not depth,
+                individual_credit=bool(budget.get('individual_reception_credit')))
     if joint:
         from .social_native_joint import learn_publication
         communication=learn_publication(pop.db,session,episode,local,decisions,maturation,reception_receipt,enabled=learn and not depth)
