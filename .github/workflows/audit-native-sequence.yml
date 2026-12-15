@@ -1,0 +1,36 @@
+name: Evidence dev586 native sequence reception audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_native_sequence.py'
+      - '.github/workflows/audit-native-sequence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49498876629" | jq -e '.head_sha=="4b7e4613eb546b288106ecdfa8b17f724191a8b4" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16858447930/zip" > original.zip
+      - run: |
+          python scripts/audit_native_sequence.py original.zip --output review.json
+          echo "ec2589fe2174e145cbd99be01b83f2fdc37fc513b3140100dc8e79fbebf1fdee  review.json" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-sequence-reception-audit
+          path: review.json
