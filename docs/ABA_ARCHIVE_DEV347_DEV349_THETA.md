@@ -1,0 +1,7 @@
+# Durable Theta dev347–349 evidence (2026-12-10)
+
+Five exact original Actions ZIPs, including dev347 blocked metadata evidence. Independently downloaded, CRC and outer/member SHA256 verified; metadata bytes matched Git blob/LFS pins. Theta source 1ca50ef01360affdefa2f704371f9d51ba7291d8 and upstream code 7953fb4206bb00522661e397c56a4da22c9bd74d. Exact bundled LAPE index 1,589,944 entries; custom adapter 0/7 coverage, reference 1/1. Legacy config declaration absent, exact bundled lookup only.
+
+Dev348 actual CPU run 48641085030 success, exact offline cold report and saved latent replay reported; original pre-cold and final members byte-identical except added cold report. Independently parsed all four saved material files; state hashes and LAPE vector hash match. Independently recomputed weight metrics and convolution outputs from saved tensors on local Torch 2.10.0+cpu, exact input and output hashes and metrics match CI. Relative L2 weight .5551524731655924, output .5595165401270467; cosine .8856019353717034 and .8858702610295097. 216198784 Theta parameters reported. One untrained reference convolution, not competence retention. No local rerun of Theta model or independently downloaded original LAPE matrix.
+
+Dev349 exact candidate Qwen3-Embedding-8B revision 1d8ad4ca9b3dd8059ad90a75d4983776a23d44af metadata verified, 15,134,634,568 weight bytes, four LFS shard pins, no weight execution. Local qualification remains required. Main-only immutable draft archival and readback after sequential integration; no publication, no admission.
