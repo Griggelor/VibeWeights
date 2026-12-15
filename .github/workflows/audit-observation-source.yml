@@ -1,0 +1,33 @@
+name: Evidence dev610 observation source audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_observation_source.py'
+      - '.github/workflows/audit-observation-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact original result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49520155529" | jq -e '.head_sha=="75583bfa7169185066dde4c4f889b8a3bb8af6c3" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16869698043/zip" > original.zip
+      - run: python scripts/audit_observation_source.py original.zip --output review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: observation-source-original-audit
+          path: review.json
