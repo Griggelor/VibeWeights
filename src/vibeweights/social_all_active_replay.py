@@ -23,7 +23,9 @@ from .social_semantic_replay import audit_episode as independent_semantic
 
 CONTRACT='native-all-active-social-four-head-replay-v1'
 
-def audit(db,session,*,membership_requests=None):
+def audit(db,session,*,membership_requests=None,forced_held_control=False):
+    require(type(forced_held_control) is bool and (not forced_held_control or membership_requests is not None),
+        'explicit matched held control requires request schedule')
     chain=history(db,session)
     require(len(chain)==1,'fixed neutral-start population required')
     spec,popsha=chain[0];owners=sorted(spec['cores']);width=spec['width']
@@ -76,13 +78,13 @@ def audit(db,session,*,membership_requests=None):
                 m={'shots':0,'seed':0}
             # Bind the original request rather than inferring membership policy.
             request=dict(population=spec,impulse=rec['impulse'],payload=rec['payload'],oracle=rec['oracle_id'],
-                shots=m['shots'],seed=m['seed'],learn=requested,recall=True,all_active=not voluntary,member_budget=32,invite_budget=128,text_budget=b)
+                shots=m['shots'],seed=m['seed'],learn=requested,recall=True,all_active=not voluntary or (forced_held_control and not requested),member_budget=32,invite_budget=128,text_budget=b)
             require(_hash(request)==sh,'exact explicit native social episode request' if voluntary else 'exact default all-active episode request')
             x=torch.tensor(rec['impulse'],dtype=torch.float32)
             require(x.shape==(width,) and bool(torch.isfinite(x).all()) and 0<float(x.norm())<=1.000001,
                 'exact bounded social impulse')
             require(rec['scores']=={o:float(states[o,''][0]@x) for o in owners},'exact pre-feedback activation scores')
-            if voluntary:membership.append(dict(episode=ep,**membership_replay(rec,owners,states,x,m)))
+            if voluntary:membership.append(dict(episode=ep,**membership_replay(rec,owners,states,x,m,all_active=forced_held_control and not requested)))
             public=nt['communication']['published'] if joint else owners
             full=dict(verified=rec['verified'],utility=rec['utility'])
             marginal,participation,individual=credit(full,rec['without'],nt['empty'],nt['solo'])
@@ -129,8 +131,11 @@ def audit(db,session,*,membership_requests=None):
             episodes=len(episodes),native_calls=local['native_calls'],updates=counts,final_heads=finals,
             joint=joint,strict_exact_material=True,all_active_request_bound=True,learned_membership_tested=False,
             native_regeneration=False,semantic_truth_proven=False,admission=False)
-        if voluntary:result.update(contract='native-voluntary-social-four-head-replay-v1',
+        if voluntary:result.update(contract='native-matched-forced-held-control-four-head-replay-v1' if forced_held_control else 'native-voluntary-social-four-head-replay-v1',
             all_active_request_bound=False,voluntary_request_bound=True,membership_chronology=membership,
             voluntary_membership_replayed=True)
+        if forced_held_control:
+            require(frozen,'matched control requires frozen held episodes')
+            result['forced_held_control']=True
         return result
     finally:memory.close()
