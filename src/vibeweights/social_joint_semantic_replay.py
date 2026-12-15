@@ -38,6 +38,9 @@ def audit_episode(rec):
     require(set(rec['contributions'])==set(owners)
         and all(rec['contributions'][o]==ex['private_initial'][o] for o in private),
         'exact withheld receipt preservation')
+    proposals={**ex['initial'],**ex['private_initial']}
+    require(all(comm['decisions'][o]['proposal_sha256']==pin(proposals[o]) for o in owners),
+        'exact joint private/public proposal binding')
     initial=ex['initial'];variants=ex['variants'];active={o:rec['contributions'][o] for o in public}
     require(ex['decisions']==rr['decisions'] and set(rr['decisions'])==set(rr['evidence'])==set(variants)
         ==set(public if len(public)==2 else []),'exact joint reception coverage')
