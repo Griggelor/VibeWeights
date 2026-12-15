@@ -1,0 +1,62 @@
+name: ABA dev348 Theta pinned reference roundtrip
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_theta_reference_roundtrip.py'
+      - 'tests/test_theta_reference_roundtrip.py'
+      - '.github/workflows/theta-reference-roundtrip.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: weightspacelabs/theta
+          ref: 7953fb4206bb00522661e397c56a4da22c9bd74d
+          path: theta-upstream
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated pinned upstream research environment
+        run: |
+          test "$(git -C theta-upstream rev-parse HEAD)" = 7953fb4206bb00522661e397c56a4da22c9bd74d
+          python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==5.20.2 diffusers==0.41.0 huggingface-hub==1.33.0 safetensors==0.8.0 pytest==8.4.2
+          python -m pytest -q tests/test_theta_reference_roundtrip.py
+      - name: Download only independently pinned checkpoint files and verify
+        run: python scripts/probe_theta_reference_roundtrip.py --phase prepare --snapshot-file snapshot.txt
+      - name: Frozen reference roundtrip offline
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          PYTHONPATH: theta-upstream/src
+        run: python scripts/probe_theta_reference_roundtrip.py --phase run --snapshot-file snapshot.txt --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theta-reference-roundtrip-pre-cold
+          path: result/
+      - name: Independent cold process and saved latent decode
+        env:
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          PYTHONPATH: theta-upstream/src
+        run: python scripts/probe_theta_reference_roundtrip.py --phase cold --snapshot-file snapshot.txt --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theta-reference-roundtrip
+          path: result/
+          if-no-files-found: warn
