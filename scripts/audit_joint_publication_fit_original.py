@@ -11,7 +11,7 @@ from audit_matched_publication_intervention import inspect_journal
 CONTRACT="dev661-original-joint-publication-fit-audit-v1"
 LIMIT=128*1024**2
 
-def review_world(path,digest,pattern):
+def review_world(path,digest,pattern,*,portable=False):
     require(pattern in WORLDS and path.stat().st_size<=LIMIT and sha(path.read_bytes())==digest,"exact original ZIP")
     with zipfile.ZipFile(path) as z,tempfile.TemporaryDirectory() as td:
         expected={"report.json","cold.json",*(a+".sqlite" for a in ARMS)}
@@ -54,8 +54,8 @@ def review_world(path,digest,pattern):
                             "exact arm-specific publication update policy")
                     detail.append(dict(split=split,episode=q["id"],kind=q["kind"],readout=x["readout"],**verify_annotations(q,y,"joint")))
             journal=z.read(arm+".sqlite")
-            # No portable scalar tolerance in this independent original review.
-            records,full=inspect_journal(journal,Path(td)/(arm+".sqlite"),v["practice"]+v["held"],s,v["replay"],v["heads_before_held"])
+            # Strict default unchanged. Explicit separate scalar-only exact-material diagnostic.
+            records,full=inspect_journal(journal,Path(td)/(arm+".sqlite"),v["practice"]+v["held"],s,v["replay"],v["heads_before_held"],portable=portable)
             require(len(records)==8 and full["episodes"]==8,"complete original chronological history")
             totals={split:summarize(v[split]) for split in ("practice","held")}
             calls=sum(x["readout"]["native_calls"] for x in detail)
