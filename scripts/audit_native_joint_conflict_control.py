@@ -6,6 +6,7 @@ workflow; no partial-world or retrospective variant is a paired result.
 """
 import argparse,hashlib,json,sqlite3,tempfile,zipfile
 from pathlib import Path
+from contextlib import closing
 from vibeweights.dialogue_learning import require,pin
 from vibeweights.qwen3_fragments import _hash
 from vibeweights.social_all_active_replay import audit as full_replay
@@ -94,7 +95,7 @@ def review_world(path,digest,pattern):
                     work=verify_annotations(q,y,arm)
                     detail.append(dict(split=split,episode=q['id'],kind=q['kind'],readout=x['readout'],**work))
                     records.append(y)
-            with sqlite3.connect(p.resolve().as_uri()+'?mode=ro',uri=True) as db:
+            with closing(sqlite3.connect(p.resolve().as_uri()+'?mode=ro',uri=True)) as db:
                 require(db.execute('PRAGMA quick_check').fetchall()==[('ok',)],'intact original journal')
                 stored=db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 ORDER BY rowid').fetchall()
                 require(len(stored)==len(records)==8,'complete original chronological history')
