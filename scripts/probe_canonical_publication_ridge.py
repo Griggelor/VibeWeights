@@ -15,7 +15,7 @@ from audit_publication_score_geometry import PINS
 REPORTS={"dotted":"c9f9530d531fb765f328df7dbb36aa7a453285ae079f7914a9f1be57444a8a4f",
          "ribbed":"c32edd76810491dd969ef5e12615da646098dbd075f731feb7e49549afe3318c"}
 def sha(b):return hashlib.sha256(b).hexdigest()
-def dump(p,r):p.write_text(json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+def dump(p,r):p.write_bytes((json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+"\n").encode("utf-8"))
 
 def inspect(path,world):
     raw=path.read_bytes()
@@ -85,6 +85,7 @@ if __name__=="__main__":
     for k in WORLDS:
         x,y=inspect(getattr(a,k),k);m.extend(x);d.extend(y)
     require(len(m)==8,"complete eight original public practice transitions")
+    require(pin(m)=="628559873f2b25bf5aa28e3a5f9051fa90d9cd928ae4e13876b017a93cf0a0e2","exact prior cross-platform canonical material identity")
     dump(a.output/"material.json",dict(contract=POLICY,canonical_receipts=m,material_sha256=pin(m),admission=False))
     dump(a.output/"review.json",dict(contract=POLICY,original_zip_pins=PINS,details=d,
         held_scores_used=False,legacy_replay_waived=False,legacy_weights_replaced=False,

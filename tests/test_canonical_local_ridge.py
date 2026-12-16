@@ -50,3 +50,12 @@ def test_maximum_selected_row_budget_and_determinism():
     assert w[16:32]==[0.]*16
     assert w[32:48]==[round_binary32(F(20,21))]*16
     assert fit(rows[0],rows[1:])[0]==w
+
+
+def test_canonical_json_bytes_explicit_lf(tmp_path):
+    import sys
+    from pathlib import Path
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+    from probe_canonical_publication_ridge import dump
+    p=tmp_path/"test.json";dump(p,{"a":1})
+    assert p.read_bytes()==b'{\n  "a": 1\n}\n'
