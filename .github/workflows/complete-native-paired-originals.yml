@@ -1,0 +1,69 @@
+name: Evidence dev640 complete native paired originals
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/complete-native-paired-originals.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        study: [retention, joint]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e .
+      - name: Fetch exact completed original worlds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STUDY: ${{ matrix.study }}
+        run: |
+          set -euo pipefail
+          if [[ "$STUDY" == retention ]]; then
+            run=49599757782
+            head=9ed4ef497fa766907771592b1d6407914bf9e459
+            rib=16925269198
+            dot=16933199411
+            rjob=152739494580
+            djob=152739495120
+          else
+            run=49646203661
+            head=87dca857f404656096f1abd3202c6aa358c7ca3a
+            rib=16935433846
+            dot=16937932741
+            rjob=152906247888
+            djob=152906248391
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" '.head_sha==$head and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$rjob" | jq -e --argjson run "$run" '.run_id==$run and .name=="native (ribbed)" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$djob" | jq -e --argjson run "$run" '.run_id==$run and .name=="native (dotted)" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$rib/zip" > ribbed.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$dot/zip" > dotted.zip
+      - if: matrix.study == 'retention'
+        run: python scripts/review_retention_rehearsal.py --ribbed ribbed.zip --ribbed-sha d5a8be8950e8bfba84e66ff17f329393f5ee225b60c3cf34c99b5091222a4cf4 --dotted dotted.zip --dotted-sha 3a9146c69c0487de45fdd5709790c4c712fc6297ec65086f89b3c6a1492db14f --output review.json
+      - if: matrix.study == 'joint'
+        run: python scripts/audit_native_joint_conflict_control.py --ribbed ribbed.zip --ribbed-sha d754f74fa464ed2e9940e760fc6b3fec5b75c4f3d582c41864422cd8646c80b2 --dotted dotted.zip --dotted-sha 04c1dd6dae771fc5af59af07614877b3996e55cfdec59205789f6d0e6767cf61 --output review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev640-paired-original-${{ matrix.study }}-review
+          path: review.json
