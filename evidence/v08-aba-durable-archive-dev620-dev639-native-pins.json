@@ -1,0 +1,77 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-16",
+  "target": "8d79f2fdd237b61122bf5dd647e7e23c1c25f25e",
+  "draft": true,
+  "scope": "Exact original two-world retention and joint conflict studies, residency benchmark and earlier independent reviews. No scientific qualification.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev620-dev639-native",
+      "artifacts": [
+        {
+          "dev": 620,
+          "run": 49599757782,
+          "head_sha": "9ed4ef497fa766907771592b1d6407914bf9e459",
+          "id": 16933199411,
+          "bytes": 79221640,
+          "sha256": "3a9146c69c0487de45fdd5709790c4c712fc6297ec65086f89b3c6a1492db14f",
+          "name": "dev620-artifact-16933199411.zip"
+        },
+        {
+          "dev": 620,
+          "run": 49599757782,
+          "head_sha": "9ed4ef497fa766907771592b1d6407914bf9e459",
+          "id": 16925269198,
+          "bytes": 79221115,
+          "sha256": "d5a8be8950e8bfba84e66ff17f329393f5ee225b60c3cf34c99b5091222a4cf4",
+          "name": "dev620-artifact-16925269198.zip"
+        },
+        {
+          "dev": 631,
+          "run": 49646203661,
+          "head_sha": "87dca857f404656096f1abd3202c6aa358c7ca3a",
+          "id": 16937932741,
+          "bytes": 117090,
+          "sha256": "04c1dd6dae771fc5af59af07614877b3996e55cfdec59205789f6d0e6767cf61",
+          "name": "dev631-artifact-16937932741.zip"
+        },
+        {
+          "dev": 631,
+          "run": 49646203661,
+          "head_sha": "87dca857f404656096f1abd3202c6aa358c7ca3a",
+          "id": 16935433846,
+          "bytes": 117871,
+          "sha256": "d754f74fa464ed2e9940e760fc6b3fec5b75c4f3d582c41864422cd8646c80b2",
+          "name": "dev631-artifact-16935433846.zip"
+        },
+        {
+          "dev": 639,
+          "run": 49651812393,
+          "head_sha": "b904ebc6b1362ea49b42339483553a1975160fac",
+          "id": 16933710608,
+          "bytes": 2915,
+          "sha256": "5ec578d907ca43af333446ff3e9c5dc91db70b0d56431cb359ce19d994515c4d",
+          "name": "dev639-artifact-16933710608.zip"
+        },
+        {
+          "dev": 632,
+          "run": 49646508174,
+          "head_sha": "03f87945fe2628e0451ac72c343f7612c259ba4b",
+          "id": 16930252275,
+          "bytes": 1300,
+          "sha256": "bc8909a98d6ddbd74205b45590b2c71a88a2be3eec411e3b82c34da38730f04d",
+          "name": "dev632-artifact-16930252275.zip"
+        },
+        {
+          "dev": 635,
+          "run": 49649108287,
+          "head_sha": "374c4234232e8484cf469209d4f7f37f7decb985",
+          "id": 16931029349,
+          "bytes": 2633,
+          "sha256": "eac44e4a4ef4ac7d3ebd051e8f8284077e98de0ffbe0b25e2486cb3c2580e75e",
+          "name": "dev635-artifact-16931029349.zip"
+        }
+      ]
+    }
+  }
+}
