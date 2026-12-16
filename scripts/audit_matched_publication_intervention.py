@@ -14,7 +14,7 @@ from audit_native_joint_conflict_control import sha,verify_annotations,neutral
 CONTRACT='dev648-original-matched-publication-review-v1'
 LIMIT=128*1024**2
 
-def inspect_journal(raw,path,records,s,saved,frozen):
+def inspect_journal(raw,path,records,s,saved,frozen,*,portable=False):
     path.write_bytes(raw)
     with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)) as db:
         require(db.execute('PRAGMA quick_check').fetchall()==[('ok',)],'intact original journal')
@@ -24,13 +24,17 @@ def inspect_journal(raw,path,records,s,saved,frozen):
             y=json.loads(raw_row)
             require(_hash(y)==h and y['episode']==ep and y['spec_sha256']==spec
                 and x['receipt']=={**y,'historical':False},'exact original journal receipt')
-        result=audit(db,s)
-        require(result==saved,'exact original full four-head replay')
+        result=audit(db,s,portable_scores=portable)
+        if portable:
+            projection={k:result[k] for k in saved}
+            projection['contract']=saved['contract']
+            require(projection==saved,'exact original full four-head material projection')
+        else:require(result==saved,'exact original full four-head replay')
         compare_heads(result,frozen)
     require(path.read_bytes()==raw,'original journal unchanged')
     return rows,result
 
-def review_world(path,digest,pattern):
+def review_world(path,digest,pattern,*,portable=False):
     require(pattern in WORLDS and path.stat().st_size<=LIMIT and sha(path.read_bytes())==digest,'exact original ZIP digest')
     with zipfile.ZipFile(path) as z,tempfile.TemporaryDirectory() as td:
         expected={'report.json','cold.json','practice.sqlite',*(k+'.sqlite' for k in ARMS)}
@@ -75,13 +79,13 @@ def review_world(path,digest,pattern):
         require(sha(practice)==r['practice_sha256'] and set(r['branch_initial_sha256'])==set(ARMS)
             and set(r['branch_initial_sha256'].values())=={r['practice_sha256']},'exact original fork material')
         pdetail=check('practice','local',r['practice'])
-        old,pr=inspect_journal(practice,Path(td)/'practice.sqlite',r['practice'],s,r['practice_replay'],r['heads_before_held'])
+        old,pr=inspect_journal(practice,Path(td)/'practice.sqlite',r['practice'],s,r['practice_replay'],r['heads_before_held'],portable=portable)
         require(summarize(r['practice'])==r['practice_totals'] and pr['native_calls']==sum(x['readout']['native_calls'] for x in pdetail),
             'exact shared practice work')
         arms={}
         for arm in ARMS:
             v=r['arms'][arm];detail=check('held',arm,v['held']);raw=z.read(arm+'.sqlite')
-            rows,result=inspect_journal(raw,Path(td)/(arm+'.sqlite'),r['practice']+v['held'],s,v['replay'],r['heads_before_held'])
+            rows,result=inspect_journal(raw,Path(td)/(arm+'.sqlite'),r['practice']+v['held'],s,v['replay'],r['heads_before_held'],portable=portable)
             require(len(old)==4 and len(rows)==8 and rows[:4]==old,'exact common practice prefix')
             calls=sum(x['readout']['native_calls'] for x in detail)
             require(calls==v['native_held_calls']==result['native_calls']-pr['native_calls']
@@ -91,7 +95,7 @@ def review_world(path,digest,pattern):
         require(paired==r['paired_held'] and r['native_calls']==pr['native_calls']+sum(x['native_calls'] for x in arms.values()),
             'exact original matched comparison and no doubled practice')
     return dict(pattern=pattern,archive_sha256=digest,report_sha256=sha(rb),cold_sha256=sha(cb),
-        source=r['source'],practice_sha256=sha(practice),practice_calls=pr['native_calls'],arms=arms,paired_held=paired)
+        source=r['source'],practice_sha256=sha(practice),practice_calls=pr['native_calls'],arms=arms,paired_held=paired,**({'practice_replay':pr} if portable else {}))
 
 def summarize_pair(worlds):
     require(set(worlds)==set(WORLDS),'both completed original worlds required')

@@ -1,0 +1,47 @@
+name: Evidence dev655 separate four-head scalar diagnostic
+on:
+  pull_request:
+    paths:
+      - 'scripts/diagnose_matched_publication_scalar.py'
+      - '.github/workflows/matched-publication-scalar-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e .
+      - name: Fetch exact original completed worlds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49724153722" | jq -e '.head_sha=="cf0b19b994b622ba6a99e9fdf97ebed3a4992de7" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16968124950/zip" > ribbed.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16968350786/zip" > dotted.zip
+      - run: python scripts/diagnose_matched_publication_scalar.py --ribbed ribbed.zip --ribbed-sha 3681ca479f1a0d8a1c6b5b66072afb1a42d5d7b87ae1ca81f527cfbd34b88622 --dotted dotted.zip --dotted-sha 117b7e9ef558671c239c3ae38075f75b6ccb4ec0c7f536650462483d3685691b --output review.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev655-matched-publication-scalar-diagnostic
+          path: review.json
+          if-no-files-found: warn

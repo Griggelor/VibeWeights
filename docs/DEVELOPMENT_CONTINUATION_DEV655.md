@@ -1,0 +1,5 @@
+# dev655 — separate matched publication scalar localization
+
+Dev653 original strict publication review run49881298774 refused at activation/invitation composite exact weight transition assertion. Original dev647 actual and historical cold both passed; do not infer weight divergence from combined assertion. Preserve strict failure.
+
+Add explicit, all-active-only scalar diagnostic, reusing existing FP32 forward-error bound and recorded scalar in reconstruction, requiring unchanged activation decision sign, exact weight bytes, ancestry, fit evidence, features, all revisions, and original material projection. Strict default and voluntary replay unchanged. Combine with existing portable publication/reception replay. No tolerance for weights, no alternative history. Independent original audit reruns public annotations and exact matched fork/held conditions in separate diagnostic, logging both strict and scalar results. Any unresolved material discrepancy refuses diagnostic. No private classification, regeneration, admission or strict waiver.
