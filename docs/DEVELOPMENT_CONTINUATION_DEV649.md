@@ -1,0 +1,3 @@
+# dev649 — paired original reviews and replay diagnostic archive
+
+Three exact provider ZIPs: dev640 paired retention and paired joint audit, dev644 separate publication attribution and portable scalar diagnostic. Total 23847 bytes. Exact run/head/artifact/size/SHA256, original ZIP CRC/member hashes, no extraction/recompression. Complements dev641 seven original native ZIPs, not replacement. Preserve negative efficacy, original dev642 failure and four strict refusals in dev644, even when portable scalar-only contracts pass. Main-only unpublished draft write/readback after integration; candidate verification only. No scientific qualification or admission.
