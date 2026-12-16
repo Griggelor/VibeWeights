@@ -56,7 +56,12 @@ def combine_average(a,b):
 
 
 def build_plan(records,factors):
-    """Only call with externally audited source records; fixture is not authorization."""
+    """Original ESA1a manifest contract; unchanged public entry point."""
+    return _build_plan(records,factors,manifest,"esa1b.frozen-material-plan.v1")
+
+
+def _build_plan(records,factors,manifest_for,schema):
+    """Internal numerical planner; callers must bind one exact cohort."""
     if set(records)!=set(TASKS) or set(factors)!=set(TASKS):
         raise ValueError("two exact source tasks required")
     parents=set()
@@ -64,7 +69,7 @@ def build_plan(records,factors):
     for task in TASKS:
         rec=records[task]
         if (rec.get("task")!=task or rec.get("qualified") is not True
-                or rec.get("parent_sha256")!=PARENT or rec.get("grant_sha256")!=manifest(task)["sha256"]):
+                or rec.get("parent_sha256")!=PARENT or rec.get("grant_sha256")!=manifest_for(task)["sha256"]):
             raise ValueError("source is not qualified/authorized")
         parents.add(rec.get("parent_material_sha256"))
         for k in ("zip_sha256","report_sha256","parent_material_sha256"):
@@ -94,7 +99,7 @@ def build_plan(records,factors):
         rows.append(dict(order=list(order),label=label,snapshot_bytes=_bytes(snapshot),
                          snapshot_identity=_identity(snapshot),streaming_working_state_bytes=stream.state_bytes(),
                          task_relative_errors=errors,mean_recombined_relative_error=relative_factor_error(reference,mixed)))
-    report=dict(schema="esa1b.frozen-material-plan.v1",shape=list(shape),rank=4,
+    report=dict(schema=schema,shape=list(shape),rank=4,
                 source_records=records,independent_snapshot_bytes=ceiling,common_frozen_byte_ceiling=ceiling,
                 independent_snapshot_identity=_identity(independent),rows=rows,
                 combined_all_arm_evidence_bytes=_bytes(arrays),
