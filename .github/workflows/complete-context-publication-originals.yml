@@ -1,0 +1,69 @@
+name: Evidence dev653 completed context and publication originals
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/complete-context-publication-originals.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        study: [context, publication]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e .
+      - name: Fetch exact completed original worlds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STUDY: ${{ matrix.study }}
+        run: |
+          set -euo pipefail
+          if [[ "$STUDY" == context ]]; then
+            run=49722812390
+            head=3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+            rib=16983141870
+            dot=16971272516
+            rjob=153170185054
+            djob=153170185495
+          else
+            run=49724153722
+            head=cf0b19b994b622ba6a99e9fdf97ebed3a4992de7
+            rib=16968124950
+            dot=16968350786
+            rjob=153174582229
+            djob=153174582800
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" '.head_sha==$head and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$rjob" | jq -e --argjson run "$run" '.run_id==$run and .name=="native (ribbed)" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$djob" | jq -e --argjson run "$run" '.run_id==$run and .name=="native (dotted)" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$rib/zip" > ribbed.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$dot/zip" > dotted.zip
+      - if: matrix.study == 'context'
+        run: python scripts/review_context_contrast_basis.py --ribbed ribbed.zip --ribbed-sha 9e0dae93b40c1c6f6a9c896b8cbcc5698b332221e18c7a7b632a4328dec1bd92 --dotted dotted.zip --dotted-sha f0150c237d28d93dc800f2431627d5a1ee865d7fb7ae574ac6a00023c4a1a067 --output review.json
+      - if: matrix.study == 'publication'
+        run: python scripts/audit_matched_publication_intervention.py --ribbed ribbed.zip --ribbed-sha 3681ca479f1a0d8a1c6b5b66072afb1a42d5d7b87ae1ca81f527cfbd34b88622 --dotted dotted.zip --dotted-sha 117b7e9ef558671c239c3ae38075f75b6ccb4ec0c7f536650462483d3685691b --output review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev653-paired-original-${{ matrix.study }}-review
+          path: review.json
