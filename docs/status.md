@@ -1,3 +1,9 @@
+# Historical development status
+
+**Archive, not current status (labelled 2026-12-15).** For the authoritative dated overview of the integrated and experimental lines, see [current research status](CURRENT_RESEARCH_STATUS.md) and [active roadmap](ACTIVE_ROADMAP.md). All original text below is preserved as historical record, including superseded references to “current” milestones.
+
+---
+
 # Development status — dev218 integrated / dev244 application dialogue component, 07.12.2026
 
 **Current pointer (09.12.2026):** dev247 integrated; dev331 exact cold, failed semantic judgment and utility (all368 relative label preferences select relevant-defined label; six-token cap limits free output). Dev332 corrective native factual binding diagnostic started. 39 original ABA ZIPs durably archived through dev329; dev330–331 archival initiated. [Current continuation](DEVELOPMENT_CONTINUATION_ABA_DEV332.md). Formal reference and bounded DL/K components integrated; no general semantic, autonomous growth, foreign assimilation, physical GPU or ABA admission claim. Earlier pointers below historical.
