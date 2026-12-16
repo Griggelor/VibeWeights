@@ -20,7 +20,7 @@ def test_contrast_first_positions_and_fixed_rank(monkeypatch):
         x=torch.zeros(1,3,8);x[0,0,i%8]=1.;x[0,1,6]=10.;x[0,2,7]=11.
         c.rows.append(dict(projection_input=x,targets=torch.ones(3,dtype=torch.long)))
     monkeypatch.setattr(module,'assert_source',lambda x:None)
-    aligned=torch.eye(8)[[0,1,6,7]]/2
+    aligned=torch.eye(8)[[0,1,2,7]]/2
     monkeypatch.setattr(module,'basis',lambda *_:aligned)
     a,b,r=module.contrast_basis(c,(WORLD,TRAIN_OTHER))
     assert torch.equal(a,aligned) and b.shape==(4,8)
