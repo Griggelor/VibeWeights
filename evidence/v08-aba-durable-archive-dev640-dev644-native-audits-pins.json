@@ -1,0 +1,41 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-16",
+  "target": "11062fbfb19f770a604800df9349ec77f6d8460a",
+  "draft": true,
+  "scope": "Exact original paired retention/joint reviews and separate publication/replay diagnostic. Preserve negative results and strict refusals.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev640-dev644-native-audits",
+      "artifacts": [
+        {
+          "dev": 640,
+          "run": 49722237279,
+          "head_sha": "8d79f2fdd237b61122bf5dd647e7e23c1c25f25e",
+          "id": 16964446674,
+          "bytes": 1786,
+          "sha256": "997906af0dfcae7680e244df312c4864ca57a048f24f5e6735e1800890fbaa34",
+          "name": "dev640-artifact-16964446674.zip"
+        },
+        {
+          "dev": 640,
+          "run": 49722237279,
+          "head_sha": "8d79f2fdd237b61122bf5dd647e7e23c1c25f25e",
+          "id": 16964102392,
+          "bytes": 16664,
+          "sha256": "ab847131a0c2b7666a87d9f0c81dd0fbe5c74c0022f81a8ec739d39e158f449a",
+          "name": "dev640-artifact-16964102392.zip"
+        },
+        {
+          "dev": 644,
+          "run": 49722896501,
+          "head_sha": "c468852c2cf5069f494e40de2e29e3425bccba55",
+          "id": 16964536970,
+          "bytes": 5397,
+          "sha256": "8c9a6bf46b8999b5db7957c87e786cfe15fcf6a0d357258793bd751fda8242b2",
+          "name": "dev644-artifact-16964536970.zip"
+        }
+      ]
+    }
+  }
+}
