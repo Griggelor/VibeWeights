@@ -1,0 +1,3 @@
+# dev659 — exact new original audits and canonical comparison
+
+Four provider ZIPs: corrected dev652 Linux/Windows canonical reports (identical contained canonical.json, distinct ZIPs), successful dev653 context audit from explicitly failed paired run (publication strict refusal retained), dev655 separate exact-material scalar diagnostic. Total 33102 bytes. Exact run/head/artifact/size/SHA256 and ZIP/member hashes. Explicit completed failed-run job/artifact provenance for context-only review, no blanket success exception. Complements dev654 raw native originals. Main-only unpublished draft and exact readback after controlled integration. No admission or scientific waiver.
