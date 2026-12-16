@@ -1,0 +1,66 @@
+name: ESA1h original Capsule failure diagnosis
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_esa_source_scores.py'
+      - '.github/workflows/esa1h-source-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: native/src:native/scripts:scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          path: native
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C native rev-parse HEAD)" = 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          cp src/vibeweights/{esa_rounding,esa_public_cohort,esa_material_plan,esa_factor}.py native/src/vibeweights/
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m pip install -e "./native[fragments,test]" safetensors==0.7.0 packaging==25.0
+          python -m pytest -q -o pythonpath=native/src tests/test_esa_material_plan.py tests/test_esa_public_cohort.py
+      - name: Fetch exact successful job in still-running original cohort
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49901293632" | jq -e '.head_sha=="3ab3003f0da8c5b7b3b05af5bce9f69572531ca2"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/153788732951" | jq -e '.run_id==49901293632 and .name=="native (capsule)" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17052611626" | jq -e '.workflow_run.id==49901293632 and .name=="esa1-native-capsule" and .digest=="sha256:549821b64dfa2a7468ca0f4ce1b2af8628a381bf6f06f57c538510f1829c6294"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17052611626/zip" > original.zip
+          echo '549821b64dfa2a7468ca0f4ce1b2af8628a381bf6f06f57c538510f1829c6294  original.zip' | sha256sum -c
+          python -c "from pathlib import Path; from audit_esa_native_sources import read_original; r,_,_=read_original('capsule',Path('original.zip'),'549821b64dfa2a7468ca0f4ce1b2af8628a381bf6f06f57c538510f1829c6294'); assert not r['qualified']; print(r)"
+      - run: python scripts/probe_esa_native_source.py --phase download-model
+      - name: Exact original held replay plus direct factor diagnostic
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_source_scores.py --phase route --task capsule --zip original.zip --sha256 549821b64dfa2a7468ca0f4ce1b2af8628a381bf6f06f57c538510f1829c6294 --output result
+      - name: Actual full-vocabulary candidate scores, no fitting
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_source_scores.py --phase scores --task capsule --zip original.zip --sha256 549821b64dfa2a7468ca0f4ce1b2af8628a381bf6f06f57c538510f1829c6294 --output result
+      - name: Independent score regeneration
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_source_scores.py --phase cold --task capsule --zip original.zip --sha256 549821b64dfa2a7468ca0f4ce1b2af8628a381bf6f06f57c538510f1829c6294 --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esa1h-capsule-source-diagnostic
+          path: result/
+          if-no-files-found: warn
