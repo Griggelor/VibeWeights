@@ -1,16 +1,16 @@
 # Current research status
 
-**Dated snapshot: 2026-12-15.** This is the canonical status entry point, not a live workflow monitor. See [active roadmap](ACTIVE_ROADMAP.md) for priorities. No production admission or architecture gate is changed by this documentation refresh.
+**Dated snapshot: 2026-12-16.** This is the canonical status entry point, not a live workflow monitor. See [active roadmap](ACTIVE_ROADMAP.md) for priorities. No production admission or architecture gate is changed by this documentation refresh.
 
 ## Repository state
 
 | Line | Exact reference | Verified technical state |
 |---|---|---|
-| Integrated main | dev348, [`0c467e1b7931eaa74fb924e777711f9057a66c59`](https://github.com/Griggelor/VibeWeights/commit/0c467e1b7931eaa74fb924e777711f9057a66c59) | Exact merged tree `4ae0b42cb2a4232d2bd8a189158869df726e046b`; [post-merge CPU 49648427057](https://github.com/Griggelor/VibeWeights/actions/runs/49648427057) pending at snapshot; dev347 main CPU passed |
-| Experimental frontier | dev635, [`374c4234232e8484cf469209d4f7f37f7decb985`](https://github.com/Griggelor/VibeWeights/commit/374c4234232e8484cf469209d4f7f37f7decb985), [PR #787](https://github.com/Griggelor/VibeWeights/pull/787) | dev634 focused 96 PASS; dev631/632 full CPU passed; dev633–635 full CPU and dev635 original audit pending |
-| Python distribution | `0.8.0.dev28` in [pyproject.toml](https://github.com/Griggelor/VibeWeights/blob/0e7db05581e992702158a036fb83dbf74baba6e1/pyproject.toml) | Package metadata, not a release of dev348 or dev635 |
+| Integrated main | dev350, [`332b45a266cc96518df23a46f6d25963a75064e6`](https://github.com/Griggelor/VibeWeights/commit/332b45a266cc96518df23a46f6d25963a75064e6) | Exact tree `4e697fc4f37da9b22850bc65039a129278d44ab1`; post-merge CPU pending; predecessor main CPU49722144263 and archive49722144179 PASS |
+| Experimental frontier | dev646, [`f381276e26a4e3c87fc85efdeea9ffac2ca2f428`](https://github.com/Griggelor/VibeWeights/commit/f381276e26a4e3c87fc85efdeea9ffac2ca2f428), [PR #798](https://github.com/Griggelor/VibeWeights/pull/798) | [103 focused tests PASS](https://github.com/Griggelor/VibeWeights/actions/runs/49723331164); newest full CPU matrices and native dev643 pending |
+| Python distribution | `0.8.0.dev28` in [pyproject.toml](https://github.com/Griggelor/VibeWeights/blob/0e7db05581e992702158a036fb83dbf74baba6e1/pyproject.toml) | Package metadata, not a release of dev350 or dev646 |
 
-The dev635 PR is stacked on dev634, not on main. The 287 difference in development numbers is not a count of merge-ready PRs. Sequential integration, exact combined-base checks and main CI remain required. Do not fast-forward or merge the entire research stack as a substitute for reconciliation. The original research and integrated histories are distinct.
+The dev646 PR is stacked on dev645, not on main. The 296 difference in development numbers is not a count of merge-ready PRs. Sequential integration, exact combined-base checks and main CI remain required. Do not fast-forward or merge the entire research stack as a substitute for reconciliation. The original research and integrated histories are distinct.
 
 ## Current user-directed architecture
 
@@ -46,38 +46,44 @@ The following bounded results are summarized from the [dev624 consolidation](htt
 | dev618 | 96 native generations, four persistent reception updates. Original held receiver scores 3/8 own-only, 6/8 always-receive, 5/8 learned; group 4/8 in all arms. |
 | dev621 | Separate retrospective plural-equivalence assessment: 4/8 own-only, 8/8 always-receive, 7/8 learned. Two practice targets and one held target differ; original four updates unchanged. All four conflicting held receivers retain the correct private observation under this retrospective assessment. No hypothetical retraining result. |
 | dev622 | Optional unresolved-semantic coverage guard, independent structured two-owner mode. Unclassified or incomplete alternatives preserve evidence but suppress all episode updates. No general truth verifier, new production gate, joint or adaptive-depth qualification. |
-
 | dev623 / dev626 | Original native conflict study and read-only review passed. 96 classified, terminated generations; one persistent reception update. Held receiver 4/8 own-only vs 8/8 always/local; 4 helpful repairs selected and no observed harmful transfer in 4 conflicting cases. Group 4/8 in all arms. No advantage over unconditional reception. |
 | dev625 | Historical and current strict publication replay passed on a single shared runner; 16 exact transitions, zero scalar differences. Earlier dev622 failure not reproduced, not resolved. |
 | dev627–630 | Public-only joint structured chronology, optional public classification guard and exact publication/reception numerical replay. Full CPU through dev630 passed. No private proposals sent to verifier; no native joint efficacy yet. |
-| dev631 | Fresh opposed worlds, independent vs joint actual neutral-start histories with identical frozen Phi and budget ceiling; variable actual compute. Native study running, full CPU and focused tests passed. |
-| dev620 / dev632 | Completed ribbed world original audit passed: four anchors, 32 fit steps, 42 held generations and 42 independent native cold generations. Parent/repeat/retain recall 0/2,1/2,1/2; conditional 1/4,0/4,0/4; general retention 4/4,2/4,4/4; scope/unknown/unverified 4/4 each. No complete conditional pair, dotted still pending. Matched rows, not token compute. |
-| dev633–635 | Empty public group privacy regression passed; dev634 exact all-active activation/invitation + public/reception replay, 96 focused tests passed. Original dev623 strict material audit dev635 running; native joint efficacy and learned membership remain untested. |
+| dev631 / dev640 | Both actual worlds and original audit passed. Independent/joint held group 4/8 vs 2/8, receiver 8/8 vs 4/8, helpful receiver 4/4 vs 0/4, conflict receiver 4/4 both. Joint lacks source/receiver exposure twice each; 48 vs 36 held calls. Negative efficacy result, not adoption. |
+| dev620 / dev640 | Both worlds independently audited: 64 fit steps, 84 held + 84 independent native cold generations. Parent/repeat/rehearsal recall 0/4,2/4,2/4; conditional 2/8,0/8,0/8; retention 8/8,4/8,8/8; scope/unknown/unverified 8/8 each. One recall pair and zero complete conditional pairs in both fitted arms. Matched rows, not token compute. |
+| dev633–635 | Empty-public privacy control and exact all-active four-head replay. Original dev623 96 native calls, exact 16 activation/4 invitation/1 reception updates; publication absent. |
 | Theta dev351 distinct profile | Original historical combined strict parity failed. Separate same-host fresh reference + fit + cold passed, and independent original audit verified 5 exact ZIPs, 8-step stored chain and 12/12 exact convolution outputs/metrics. Held relative L2 initial .568306, direct .481148, latent .461223. Not historical decoder replay, not semantic assimilation. |
+
+| dev636–638 | Voluntary membership fixture replay, matched frozen membership fixture and prospective joint review; full CPU passed. Actual learned membership efficacy untested. |
+| dev639 | 12 native generations exact; six original loads vs two resident loads, 157.856 vs 99.040 s (1.59x). Sequential CPU only; no concurrent/GPU claim. |
+| dev642/644 | Strict new-run replay failed; separate attested diagnostic: four strict attempts failed, four existing scalar-only portable replays passed exact features/weights/signs, max observed 2.98e-8 scalar difference. Both worlds held source publication score -0.179067 (helpful +0.257121, conflict -0.436188, conflict feature cosine .990751). Private text not classified; no actual alternate-history outcome. |
+| dev643 | Fresh matched rank-four basis comparison, same 13 context/rehearsal rows and 16 steps per arm; native training running, no held outcome yet. |
+| dev645–646 | Default-deny synthetic consented frozen publication control and exact common-practice fork; 102/103 focused tests passed. No native efficacy result; same scores, membership and frozen heads, only new consented exposure changed. |
 
 The historical Cold replay of social episodes reads recorded material; it is not an independent regeneration of native outputs unless the original experiment explicitly performed one.
 
 ## Open workflows and blockers
 
-Direct GitHub Actions snapshot on 2026-12-15 (evening UTC); exact run IDs are immutable references, states below are point-in-time.
+Direct GitHub Actions snapshot on 2026-12-16 (UTC); exact run IDs are immutable references, states below are point-in-time.
 
 | Work | State | Evidence |
 |---|---|---|
-| Main dev348 / next dev349 | Merged exact candidate; main CPU pending. dev349 retargeted to exact main predecessor, candidate CPU and native passed | [main CPU](https://github.com/Griggelor/VibeWeights/actions/runs/49648427057) · [PR #769](https://github.com/Griggelor/VibeWeights/pull/769) |
-| dev345 archive | Integrated, durable draft readback and all main CPU jobs passed | [archive](https://github.com/Griggelor/VibeWeights/actions/runs/49638755288) · [CPU](https://github.com/Griggelor/VibeWeights/actions/runs/49638755388) |
-| dev620 retention | Ribbed original audit passed; dotted native still running | [native](https://github.com/Griggelor/VibeWeights/actions/runs/49599757782) · [audit](https://github.com/Griggelor/VibeWeights/actions/runs/49646508174) |
-| dev623 conflict | Actual and original review passed | [native](https://github.com/Griggelor/VibeWeights/actions/runs/49619034998) · [audit](https://github.com/Griggelor/VibeWeights/actions/runs/49639013184) |
-| dev625 numerical replay | Same-host strict diagnostic passed; previous failure preserved | [diagnostic](https://github.com/Griggelor/VibeWeights/actions/runs/49627623508) · [original failure](https://github.com/Griggelor/VibeWeights/actions/runs/49618852049) |
-| dev628 archive | Eleven original social ZIPs verified; main-only storage pending | [archive candidate](https://github.com/Griggelor/VibeWeights/actions/runs/49640874891) |
-| dev630 | Full CPU and focused pass | [CPU](https://github.com/Griggelor/VibeWeights/actions/runs/49645836531) |
-| dev631 | Native joint control in progress; full CPU passed | [native](https://github.com/Griggelor/VibeWeights/actions/runs/49646203661) · [CPU](https://github.com/Griggelor/VibeWeights/actions/runs/49646203508) |
-| dev634 / dev635 | 96 focused tests passed; original strict audit pending | [focused](https://github.com/Griggelor/VibeWeights/actions/runs/49648797709) · [audit](https://github.com/Griggelor/VibeWeights/actions/runs/49649108287) |
-| Theta dev351 | Historical parity failure remains; distinct diagnostic, fit and original review passed | [failed original candidate](https://github.com/Griggelor/VibeWeights/actions/runs/49628452471) · [diagnostic](https://github.com/Griggelor/VibeWeights/actions/runs/49639241103) · [distinct fit](https://github.com/Griggelor/VibeWeights/actions/runs/49640014007) · [audit](https://github.com/Griggelor/VibeWeights/actions/runs/49647288781) |
+| Main dev350 | Merged exact candidate; main CPU pending. Actual local 8B LAPE qualification open. | [PR #771](https://github.com/Griggelor/VibeWeights/pull/771) · [candidate CPU](https://github.com/Griggelor/VibeWeights/actions/runs/49628387224) |
+| dev345 archive | Durable draft readback and all main CPU jobs passed | [archive](https://github.com/Griggelor/VibeWeights/actions/runs/49638755288) |
+| dev347–349 archive | Five original ZIPs plus manifest, all six downloaded exact; unpublished draft 484284897 | [archive](https://github.com/Griggelor/VibeWeights/actions/runs/49722144179) · [CPU](https://github.com/Griggelor/VibeWeights/actions/runs/49722144263) |
+| dev620 and dev631 | Both actual paired studies and independent original audits complete; bounded retention benefit, joint efficacy negative | [paired audit](https://github.com/Griggelor/VibeWeights/actions/runs/49722237279) |
+| dev635 | Original exact material audit PASS | [audit](https://github.com/Griggelor/VibeWeights/actions/runs/49649108287) |
+| dev639 | Exact sequential owner-local CPU residency benchmark PASS | [benchmark](https://github.com/Griggelor/VibeWeights/actions/runs/49651812393) |
+| dev628 / dev641 | Eleven social and seven newer native ZIPs verified on candidates; main-only durable storage pending | [social](https://github.com/Griggelor/VibeWeights/actions/runs/49640874891) · [new native](https://github.com/Griggelor/VibeWeights/actions/runs/49722336103) |
+| dev642 / dev644 | Original strict replay failure preserved; separate portable scalar diagnostic and publication attribution PASS | [failure](https://github.com/Griggelor/VibeWeights/actions/runs/49722538675) · [diagnostic](https://github.com/Griggelor/VibeWeights/actions/runs/49722896501) |
+| dev643 | Corrected fixture and graph checks PASS; both native worlds training | [native](https://github.com/Griggelor/VibeWeights/actions/runs/49722812390) |
+| dev646 | Exact common-practice publication fixture 103 PASS; native execution not yet started at this snapshot | [focused](https://github.com/Griggelor/VibeWeights/actions/runs/49723331164) |
+| Theta dev351 | Historical parity failure remains; distinct diagnostic, fit and original review passed | [failed original candidate](https://github.com/Griggelor/VibeWeights/actions/runs/49628452471) · [distinct fit](https://github.com/Griggelor/VibeWeights/actions/runs/49640014007) · [audit](https://github.com/Griggelor/VibeWeights/actions/runs/49647288781) |
 | Theta distinct archive | Nine original ZIPs verified; main-only storage pending | [candidate](https://github.com/Griggelor/VibeWeights/actions/runs/49648953578) |
 
-The dev622 inherited audit failed at `ContractError: exact replayed publication weight transition` ([job log](https://github.com/Griggelor/VibeWeights/actions/runs/49618852049/job/152808228664)). Dev625 did not reproduce the failure on its runner; the mechanism remains open. Do not equate exact same-host results with a universal floating-point guarantee.
+Do not equate exact same-host results or separately bounded scalar-portability checks with universal bit-exact replay. Historical strict failures remain part of the evidence. The dev351 historical gate remains blocked; a distinct same-host profile is an alternative research result, not a waiver.
 
-Sequentially integrate dev349, original Theta archives and dev350 only after their exact predecessor/candidate/main acceptance checks. The dev351 historical gate remains blocked; a distinct same-host profile is an alternative research result, not a waiver. The documentation overlay must be reconciled explicitly at a closed integration checkpoint, not inserted into a pending exact tree. Complete paired dev620 and dev631 original evidence before choosing subsequent learning variants.
+Documentation checkpoint at dev350: require exact combined four-document overlay and candidate/main CPU before merge; any subsequent reconciliation must account explicitly for this overlay. Archive original paired audits and diagnostics separately. Prioritize a matched publication-only intervention before testing voluntary membership, and retain rehearsal in the next context-sensitive native fit.
 
 ## Platform and evidence obligations
 
