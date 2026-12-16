@@ -1,0 +1,53 @@
+name: ESA2c independent native gradient reference
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/esa_gradient_reference.py'
+      - 'scripts/probe_esa_gradient_reference.py'
+      - 'tests/test_esa_gradient_reference.py'
+      - '.github/workflows/esa2c-gradient-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: native/src:native/scripts:scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          path: native
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C native rev-parse HEAD)" = 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          cp src/vibeweights/{esa_rounding,esa_public_cohort,esa_matched_scope_cohort,esa_gradient_reference}.py native/src/vibeweights/
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m pip install -e "./native[fragments,test]" safetensors==0.7.0 packaging==25.0
+          python -m pytest -q -o pythonpath=native/src tests/test_esa_gradient_reference.py
+      - run: python scripts/probe_esa_matched_scope_source.py --phase download-model
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_gradient_reference.py --phase run --output result
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_gradient_reference.py --phase cold --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esa2c-native-gradient-reference
+          path: result/
+          if-no-files-found: warn
