@@ -1,0 +1,16 @@
+# ESA-1b — original source audit and frozen material comparison preparation
+
+2026-12-16. Prospective, separate from the running ESA1a native original (PR819, head 3ab3003f0da8c5b7b3b05af5bce9f69572531ca2). This stage does not consume any historical private material or alter an original source gate. No production admission.
+
+## Exact artifact boundary
+
+Both original ESA1a source ZIPs must be available with independently pinned SHA256 and complete original cold receipts. The audit verifies the prospective public synthetic grant, exact task/parent/architecture, source status, original raw answer assessments and matched prefix identities, fixed source gate, license/notice bytes, source factor and native replacement safetensors identities. Refusals are explicit; missing/incomplete source material, inconsistent cold receipt or altered file is not qualified. Same-parent actual material hash and source receipts must match across both sources. A report-only fixture is not actual native evidence. Separate exact native parent reload and independent audit of original cold outputs are still necessary before native evaluation. The auditor consumes the current experiment's public synthetic material only; scope permission is not inferred from a generic model or user journal.
+
+Once both source gates qualify, executable plan:
+- Compare two independent FP32 rank4 source factor pairs with fixed rank4 shared frozen FP32 U,V,C snapshots, forward and reverse source order. Same retained snapshot byte ceiling (independent cost); log actual bytes and working FP64 sketch state separately. The snapshots are independently versioned; no changing existing expert. Original full archive costs excluded and must still be paid.
+- Preserve exact original factor material and intended-vs-actual BF16 identity. A representation fit is never selected by held semantic score. Numerics can fail on unrelated experts; do not enforce sharing.
+- Fixed equal-weight combination of the two source factor products (0.5 each) as independent arithmetic baseline, and same combination after each shared snapshot. Record separate task reconstruction and combination relative error. No source-specific rescaling or held-based tuning.
+- Native follow-up (not executed here): reload exact parent and material, reconstruct independent original BF16 child and require exact native state identity before claiming exact replay; compare unmerged FP32 factor forward residual and native BF16 merged child as separate diagnostic arms, also compare pooled source-specific and combined children on both families, original controls and independently regenerated cold outputs. Source diagnostics can investigate a *constructed but unqualified* source separately with no claim of acquisition; never use it for qualified pooling. Fixed scales and order must be retained. No actual native comparison until original evidence is independently verified.
+
+CLI: python scripts/audit_esa_native_sources.py --capsule ORIGINAL.zip --capsule-sha256 EXACT --lantern ORIGINAL.zip --lantern-sha256 EXACT --output new-result
+Outputs explicit SOURCE_BLOCKED refusal if either source fails; otherwise plan.json + snapshots.safetensors. Tests cover synthetic fixture and tamper/refusal paths, not actual original source artifacts until they exist.
