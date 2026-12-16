@@ -1,0 +1,77 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-17",
+  "target": "75fdefa2a731889b90b6d00026528645777861b8",
+  "draft": true,
+  "scope": "Exact original completed ESA1a source construction and parent rounding, ESA2c/d numerical and prompt diagnostics, ESA2f original pair refusal and Lantern native route. Original negative source results preserved; explicit synthetic research-only material, no production or source model redistribution.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-esa1a-esa2f-sources",
+      "artifacts": [
+        {
+          "run": 49901293632,
+          "head_sha": "3ab3003f0da8c5b7b3b05af5bce9f69572531ca2",
+          "id": 17057718320,
+          "bytes": 39780685,
+          "sha256": "6f0c3bc500ec8a6a933cecdccac96f254b3e006289837e8df1fea1fb189c9ab7",
+          "name": "artifact-17057718320.zip",
+          "provider_name": "esa1-native-lantern"
+        },
+        {
+          "run": 49901293632,
+          "head_sha": "3ab3003f0da8c5b7b3b05af5bce9f69572531ca2",
+          "id": 17052611626,
+          "bytes": 39780379,
+          "sha256": "549821b64dfa2a7468ca0f4ce1b2af8628a381bf6f06f57c538510f1829c6294",
+          "name": "artifact-17052611626.zip",
+          "provider_name": "esa1-native-capsule"
+        },
+        {
+          "run": 49901293632,
+          "head_sha": "3ab3003f0da8c5b7b3b05af5bce9f69572531ca2",
+          "id": 17047911876,
+          "bytes": 4355,
+          "sha256": "2b1a789fa5cd2be8a5414170e3bfbd8318c30d29b746622e25fba2a64229a335",
+          "name": "artifact-17047911876.zip",
+          "provider_name": "esa1-native-native-rounding"
+        },
+        {
+          "run": 49919347450,
+          "head_sha": "a4fd1e4e7690e8fce1a1f6498d7f9d96949274ac",
+          "id": 17056047752,
+          "bytes": 448645,
+          "sha256": "de27d9c46aee258f96e0c5605cb98617373ab4d7388460b77b7eb7746833cc4f",
+          "name": "artifact-17056047752.zip",
+          "provider_name": "esa2c-native-gradient-reference"
+        },
+        {
+          "run": 49919789201,
+          "head_sha": "e128e78cb2339c136b862543a34b77b106f65dcb",
+          "id": 17055303963,
+          "bytes": 171893,
+          "sha256": "1b5bb0635c9181ebbb9d97e29e4da3058339bee58451f4f1c284f7856b64d815",
+          "name": "artifact-17055303963.zip",
+          "provider_name": "esa2d-native-prompt-intervention"
+        },
+        {
+          "run": 49927778437,
+          "head_sha": "caef7433eaf39f64769b0154f00f910d9aa54ed8",
+          "id": 17059610266,
+          "bytes": 3354,
+          "sha256": "3c3a5b037358e95cfb56a74537091e99be33a650473d250893287dd556f73f21",
+          "name": "artifact-17059610266.zip",
+          "provider_name": "esa2f-pair-audit"
+        },
+        {
+          "run": 49927778437,
+          "head_sha": "caef7433eaf39f64769b0154f00f910d9aa54ed8",
+          "id": 17057274767,
+          "bytes": 10017,
+          "sha256": "33fa89ce2d2bb1a34584e40e5f453599abeefe34f51122bdaaab1bd0026499ae",
+          "name": "artifact-17057274767.zip",
+          "provider_name": "esa2f-lantern-route"
+        }
+      ]
+    }
+  }
+}
