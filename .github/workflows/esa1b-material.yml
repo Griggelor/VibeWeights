@@ -1,0 +1,32 @@
+name: ESA1b frozen material and original source audit fixtures
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/esa_material_plan.py'
+      - 'scripts/audit_esa_native_sources.py'
+      - 'tests/test_esa_material_plan.py'
+      - '.github/workflows/esa1b-material.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  material:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pytest==8.4.2
+      - run: python -m pytest -q tests/test_esa_reference.py tests/test_esa_budget.py tests/test_esa_factor.py tests/test_esa_rounding.py tests/test_esa_public_cohort.py tests/test_esa_material_plan.py
