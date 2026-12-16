@@ -17,12 +17,14 @@ def publication_shot(session,episode,owner):
     # Reproducible owner-local exploration opportunity, independent of score.
     return int(pin([CONTRACT,'publication-shot',session,episode,owner])[:8],16)%4==0
 
-def prepare_exchange(pop,session,episode,impulse,question,group,initial,limit,decisions,*,explore):
+def prepare_exchange(pop,session,episode,impulse,question,group,initial,limit,decisions,*,explore,control=False):
     require(len(group)<=2 and set(group)==set(decisions)==set(initial),'bounded joint social group')
+    require(type(control) is bool and not (control and explore),'separate consented publication control')
     for owner,d in sorted(decisions.items()):
         shot=bool(explore and publication_shot(session,episode,owner))
         d['publication_shot']=shot
-        d['publish']=bool(d['publish'] or shot)
+        if control:d['consented_publication_control']=True
+        d['publish']=bool(d['publish'] or shot or control)
     public=sorted(k for k,d in decisions.items() if d['publish'])
     visible={k:initial[k] for k in public}
     groups,_=plan(public,1)

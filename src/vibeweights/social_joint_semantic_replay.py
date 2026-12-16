@@ -103,6 +103,14 @@ def audit_episode(rec):
         require(individual and b['resolved_public_semantic_learning']==1,'exact joint public learning contract')
         resolution=f.public_learning_resolution(ex)
         recorded=nt['public_learning_resolution'];requested=recorded['requested_learning']
+        control=bool(b.get('consented_publication_control'))
+        if control:
+            require(not requested and len(owners)==2 and owners==public==rec['self_activated']
+                and not rec['shot_ids'] and not b.get('publication_shot')
+                and all(d.get('consented_publication_control') is True and not d['publication_shot'] for d in comm['decisions'].values()),
+                'exact frozen consented publication control')
+        else:require(all('consented_publication_control' not in d for d in comm['decisions'].values()),
+            'publication control requires explicit budget')
         require(type(requested) is bool and recorded=={**resolution,'requested_learning':requested,
             'effective_learning':requested and bool(public) and resolution['all_public_responses_classified']},
             'exact archived public semantic learning resolution')
