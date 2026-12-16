@@ -1,0 +1,3 @@
+# dev641 — exact original completed native studies archive
+
+Seven original provider ZIPs: both dev620 worlds, both dev631 worlds, dev639 residency parity/timing, dev632 original ribbed review and dev635 original native social weight replay. Total 158684564 bytes. Exact run/head/artifact/size/SHA256, original ZIP CRC/member hashes, no extraction/recompression. Dev640 paired audits pending when pinned; add them separately once complete, never replace original evidence. Main-only unpublished draft storage and readback after sequential reconciliation, candidate verification only at present. No efficacy/admission or release claim.
