@@ -1,0 +1,3 @@
+# dev654 — original completed context and publication artifacts
+
+Five exact original provider ZIPs: both completed dev643 worlds, both completed dev647 worlds, dev651 successful Linux-only canonical scalar report from the overall failed platform comparison. Total 159157227 bytes. Exact original run/head/artifact/size/SHA256, original ZIP CRC/member hashes, no extraction/recompression. Dev651 Windows failure and skipped exact comparison remain negative technical evidence. Dev653 paired independent reviews pending at pinning. Main-only unpublished draft write/readback after integration; candidate verification only. No scientific qualification or admission.
