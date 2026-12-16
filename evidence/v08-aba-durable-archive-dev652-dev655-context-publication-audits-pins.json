@@ -1,0 +1,50 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-16",
+  "target": "38d9b0d1c497bdbbc5884ae8a014d9c591d376ff",
+  "draft": true,
+  "scope": "Exact original two canonical platform reports, independently completed context audit from partially failed paired run, and separate exact-material bounded scalar matched publication diagnosis. Preserve strict failures; no admission.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev652-dev655-context-publication-audits",
+      "artifacts": [
+        {
+          "dev": 652,
+          "run": 49881171397,
+          "head_sha": "14fa3cc03318878bb92ece047ce3b52662ccab67",
+          "id": 17038607560,
+          "bytes": 4468,
+          "sha256": "27aafaea5d18ab4457b791375c52c20d3f38ab854b79c96ae1dbe50e529f6b1d",
+          "name": "dev652-artifact-17038607560.zip"
+        },
+        {
+          "dev": 652,
+          "run": 49881171397,
+          "head_sha": "14fa3cc03318878bb92ece047ce3b52662ccab67",
+          "id": 17037968254,
+          "bytes": 4468,
+          "sha256": "08f3a3e0397d4d4a87a3c969e2f41a0fd71f304dc65ad464e52fb466f04e6e4e",
+          "name": "dev652-artifact-17037968254.zip"
+        },
+        {
+          "dev": 653,
+          "run": 49881298774,
+          "head_sha": "005c0c7f064c47cc775f1150b7952f81b0ed95f8",
+          "id": 17039225297,
+          "bytes": 2520,
+          "sha256": "d07f54b66f6475c0ba3645191f31e80ab17ee84fea0942487a044d5b355d122c",
+          "name": "dev653-artifact-17039225297.zip"
+        },
+        {
+          "dev": 655,
+          "run": 49881803523,
+          "head_sha": "2301cfc4d2f7df46980983dbc107ca6625910943",
+          "id": 17038356850,
+          "bytes": 21646,
+          "sha256": "f0c21b761bc52b1aa46ab384e65b95cd831c606666397a35f12be5f07d169aaa",
+          "name": "dev655-artifact-17038356850.zip"
+        }
+      ]
+    }
+  }
+}
