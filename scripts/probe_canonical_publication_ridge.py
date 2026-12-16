@@ -17,7 +17,7 @@ REPORTS={"dotted":"c9f9530d531fb765f328df7dbb36aa7a453285ae079f7914a9f1be57444a8
 def sha(b):return hashlib.sha256(b).hexdigest()
 def dump(p,r):p.write_bytes((json.dumps(r,sort_keys=True,indent=2,allow_nan=False)+"\n").encode("utf-8"))
 
-def inspect(path,world):
+def inspect(path,world,fit_operator=fit):
     raw=path.read_bytes()
     require(len(raw)<=128*1024**2 and sha(raw)==PINS[world],"exact original ZIP")
     with zipfile.ZipFile(path) as z,tempfile.TemporaryDirectory() as td:
@@ -56,7 +56,7 @@ def inspect(path,world):
                     require(h is not None and h[0]==ep and h[1]==prior[o] and u["revision"]==rev,"exact original ancestry")
                     old=json.loads(h[2])
                     require(h[3]==u["sha256"]==pin([CONTRACT,x["session"],o,rev,ep,prior[o],old]),"exact stored original weight identity")
-                    start=time.monotonic();w,rec=fit((f,target),obs[o]);elapsed=time.monotonic()-start
+                    start=time.monotonic();w,rec=fit_operator((f,target),obs[o]);elapsed=time.monotonic()-start
                     require(rec["sign_counts"]==u["fit"]["sign_counts"] and rec["observations"]==u["fit"]["observations"],
                             "same actual observed sign strata")
                     delta=[b-v for v,b in zip(old,w,strict=True)]
