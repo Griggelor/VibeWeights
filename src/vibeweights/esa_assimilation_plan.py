@@ -5,10 +5,13 @@ from .esa_assimilation_cohort import ARMS
 from .esa_rounding import digest
 
 def verify_plan(plan,arrays,records):
+    return _verify_plan(plan,arrays,records,"esa1b.frozen-material-plan.v1")
+
+def _verify_plan(plan,arrays,records,schema):
     if set(plan)!={"payload","sha256"} or pin(plan["payload"])!=plan["sha256"]:
         raise ValueError("plan digest mismatch")
     p=plan["payload"]
-    if (p.get("schema")!="esa1b.frozen-material-plan.v1" or p.get("source_records")!=records
+    if (p.get("schema")!=schema or p.get("source_records")!=records
         or set(records)!=set(TASKS) or not all(r.get("qualified") is True for r in records.values())
         or p.get("held_answer_used_for_representation") is not False
         or p.get("semantic_evidence") is not False or p.get("admission") is not False
