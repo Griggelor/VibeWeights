@@ -49,9 +49,9 @@ def test_mixed_rank_budget_not_magic():
     assert np.linalg.matrix_rank(t.reconstruct(0)) <= 2
 
 
-def test_full_rank_rectangular_exact_and_input_not_retained():
-    x = np.arange(6.).reshape(2, 3)
-    y = np.array([[0., 5., 1.], [2., 1., 4.]])
+def test_rectangular_common_row_space_exact_and_input_not_retained():
+    x = np.array([[1., 2., 0.], [3., 4., 0.]])
+    y = np.array([[0., 5., 0.], [2., 1., 0.]])
     saved = x.copy()
     t = fit([x, y], rank=2)
     x[:] = 0
@@ -60,6 +60,13 @@ def test_full_rank_rectangular_exact_and_input_not_retained():
     out = t.reconstruct(0)
     out[:] = 0
     np.testing.assert_allclose(t.reconstruct(0), saved, atol=1e-12)
+
+
+def test_rectangular_max_rank_can_still_lose_shared_row_space():
+    x = np.array([[1., 0., 0.], [0., 1., 0.]])
+    y = np.array([[0., 0., 2.], [0., 0., 0.]])
+    t = fit([x, y], rank=2)
+    assert relative_error(x, t.reconstruct(0)) > 0.5
 
 
 def test_validation_and_state_unchanged_after_rejection():
