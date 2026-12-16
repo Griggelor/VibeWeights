@@ -70,6 +70,10 @@ def _solve(gram,target):
     return out
 
 def fit(current,history):
+    return _fit(current,history,_solve)
+
+
+def _fit(current,history,solver):
     """Newest-first actual observed local rows, no labels for withheld text.
     Each row=(exact binary32 feature list, finite target in [-1,1]).
     Same sign balancing and dedup order as the legacy experimental operator.
@@ -97,7 +101,7 @@ def fit(current,history):
     # Matrix dimension is number of retained observations (<=48), not width.
     gram=[[_dot(x,z) for z in xs] for x in xs]
     for i in range(n):gram[i][i]+=RIDGE/mass[i]
-    alpha=_solve(gram,ys)
+    alpha=solver(gram,ys)
     w=[round_binary32(_dot(list(col),alpha)) for col in zip(*xs,strict=True)]
     return w,dict(policy=POLICY,ridge="1/20",rounding="binary32-nearest-even-canonical-zero",
         observations=n,sign_counts={str(k):len(v) for k,v in groups.items()},
