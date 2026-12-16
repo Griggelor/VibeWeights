@@ -1,0 +1,59 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-16",
+  "target": "005c0c7f064c47cc775f1150b7952f81b0ed95f8",
+  "draft": true,
+  "scope": "Exact original two-world context and publication studies and Linux-only canonical scalar diagnostic from partially failed cross-platform run; preserve original failures, no qualification.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-dev643-dev651-context-publication",
+      "artifacts": [
+        {
+          "dev": 643,
+          "run": 49722812390,
+          "head_sha": "3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea",
+          "id": 16983141870,
+          "bytes": 79455388,
+          "sha256": "9e0dae93b40c1c6f6a9c896b8cbcc5698b332221e18c7a7b632a4328dec1bd92",
+          "name": "dev643-artifact-16983141870.zip"
+        },
+        {
+          "dev": 643,
+          "run": 49722812390,
+          "head_sha": "3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea",
+          "id": 16971272516,
+          "bytes": 79455569,
+          "sha256": "f0150c237d28d93dc800f2431627d5a1ee865d7fb7ae574ac6a00023c4a1a067",
+          "name": "dev643-artifact-16971272516.zip"
+        },
+        {
+          "dev": 647,
+          "run": 49724153722,
+          "head_sha": "cf0b19b994b622ba6a99e9fdf97ebed3a4992de7",
+          "id": 16968350786,
+          "bytes": 118813,
+          "sha256": "117b7e9ef558671c239c3ae38075f75b6ccb4ec0c7f536650462483d3685691b",
+          "name": "dev647-artifact-16968350786.zip"
+        },
+        {
+          "dev": 647,
+          "run": 49724153722,
+          "head_sha": "cf0b19b994b622ba6a99e9fdf97ebed3a4992de7",
+          "id": 16968124950,
+          "bytes": 122989,
+          "sha256": "3681ca479f1a0d8a1c6b5b66072afb1a42d5d7b87ae1ca81f527cfbd34b88622",
+          "name": "dev647-artifact-16968124950.zip"
+        },
+        {
+          "dev": 651,
+          "run": 49725536808,
+          "head_sha": "f50b80087a472ce7130aa46f0f71177e2ba7adf1",
+          "id": 16965911545,
+          "bytes": 4468,
+          "sha256": "6afe0f2beb89ccbfc625a48ca7e90c2ba9043b39c730f16dd61857d871a2a6da",
+          "name": "dev651-artifact-16965911545.zip"
+        }
+      ]
+    }
+  }
+}
