@@ -1,0 +1,64 @@
+name: ESA1e original route audit and native projection attribution
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_esa_factor_route.py'
+      - 'scripts/probe_esa_projection_attribution.py'
+      - 'src/vibeweights/esa_projection_attribution.py'
+      - 'tests/test_esa_projection_attribution.py'
+      - '.github/workflows/esa1e-projection-attribution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: native/src:native/scripts:scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          path: native
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C native rev-parse HEAD)" = 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          cp src/vibeweights/esa_rounding.py src/vibeweights/esa_public_cohort.py src/vibeweights/esa_route_metrics.py src/vibeweights/esa_projection_attribution.py native/src/vibeweights/
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m pip install -e "./native[fragments,test]" safetensors==0.7.0 packaging==25.0
+          python -m pytest -q -o pythonpath=native/src tests/test_esa_rounding.py tests/test_esa_route_metrics.py tests/test_esa_projection_attribution.py
+      - name: Fetch exact original ZIP, not repackaged artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/17048306698/zip > original.zip
+          echo '71b9528ae6e53863502e3e3864c755e47be2401e195876ca2e545703e30116c5  original.zip' | sha256sum -c
+          python scripts/audit_esa_factor_route.py --zip original.zip --output original-audit.json
+      - run: python scripts/probe_esa_native_source.py --phase download-model
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_projection_attribution.py --phase run --zip original.zip --output result
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_projection_attribution.py --phase cold --zip original.zip --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esa1e-native-projection-attribution
+          path: |
+            result/
+            original-audit.json
+          if-no-files-found: warn
