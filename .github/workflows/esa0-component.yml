@@ -1,0 +1,40 @@
+name: ESA0 streaming subspace component
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/esa_reference.py'
+      - 'tests/test_esa_reference.py'
+      - '.github/workflows/esa0-component.yml'
+      - 'docs/EVOLUTIONARY_SUBSPACE_ASSIMILATION.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.12', '3.13']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install numpy==2.3.5 pytest==8.4.2
+      - run: python -m pytest -q tests/test_esa_reference.py
+      - run: python -m vibeweights.esa_reference > esa0.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esa0-${{ matrix.os }}-py${{ matrix.python }}
+          path: esa0.json
+          if-no-files-found: error

@@ -27,6 +27,10 @@ Aktuelle Forschungspriorität gemäß Nutzerentscheidung vom 13.12.2026: evoluti
 
 P0/P1/P2 sind hier eine operative Arbeitsreihenfolge aus dem aktuellen Befund, keine neuen wissenschaftlichen Gates und kein Ersatz für die fünf Ziele oder frühere P0–P3-Programme. Entscheidungen zu neuen Experimentvarianten erst anhand vollständiger Originalbefunde treffen.
 
+## Paralleler Forschungsstrang: parametrische Konsolidierung
+
+[ESA — Evolutionary Subspace Assimilation](EVOLUTIONARY_SUBSPACE_ASSIMILATION.md) untersucht SST-inspirierte Rekombination kompatibler Experten, cancellation-resistente Unterräume, Retention bei Basiswechseln und Speichergrenzen. ESA-0 ist ein explizit begrenzter numerischer Gegenbeispiel-/Kontrollversuch, keine semantische oder Hardware-Abnahme. Native Folgeschritte erfordern exakte Originalmaterialien und positive Verständniskontrolle; laufende P0-Arbeiten und Integrationsregeln unverändert.
+
 ## Weiterhin offene Abnahmen
 
 | Bereich | Ziel |
