@@ -34,7 +34,7 @@ def audit(db,session,*,portable_scores=False):
         heads[kind]={(o,rev):(ep,previous,json.loads(w),h) for o,rev,ep,previous,w,h in raw}
         require(len(heads[kind])==len(raw),'unique stored joint revisions')
         states[kind]={};seen[kind]=set();counts[kind]=0
-    calls=0
+    calls=0;stratified_profile=None
     def scalar(kind,ep,o,field,recorded,w,x):
         actual=float(w@x)
         if not portable_scores:return actual
@@ -48,6 +48,9 @@ def audit(db,session,*,portable_scores=False):
         nt=rec['native_text'];b=nt['budget'];ex=nt['exchange']
         require(b.get('resolved_public_semantic_learning')==1,'explicit joint public learning receipt required')
         audit_episode(rec)
+        stratified=bool(b.get('joint_stratified_publication'))
+        if stratified_profile is None:stratified_profile=stratified
+        require(stratified_profile==stratified,'fixed joint publication learning profile')
         res=nt['public_learning_resolution'];requested=res['requested_learning'];effective=res['effective_learning']
         require(type(requested) is bool and type(effective) is bool,'explicit joint learning flags')
         comm=nt['communication'];rr=nt['reception'];public=comm['published']
@@ -79,11 +82,16 @@ def audit(db,session,*,portable_scores=False):
                 o=u['owner'];x,w,rev,prior=local[o];reward=part['evidence'][o]['target']
                 before=scalar(kind,ep,o,'before',u['before'],w,x)
                 require(before==part['decisions'][o]['score'],'exact joint update input score')
-                new=w+lr*(reward-before)*x
+                fit_receipt=None
+                if kind=='publication' and stratified:
+                    from .social_publication_stratified import fit,history
+                    new,fit_receipt=fit(x,reward,history(db,session,o,rev,len(x),joint=True))
+                else:new=w+lr*(reward-before)*x
                 require(bool(torch.isfinite(new).all()),'finite joint material')
                 weights=new.tolist();digest=pin([contract,session,o,rev+1,ep,prior,weights])
                 after=scalar(kind,ep,o,'after',u['after'],new,x)
                 expected=dict(owner=o,revision=rev+1,sha256=digest,target=reward,before=before,after=after)
+                if fit_receipt is not None:expected['fit']=fit_receipt
                 require(u==expected and heads[kind].get((o,rev+1))==(ep,prior,weights,digest),
                     'exact replayed joint '+kind+' weight transition')
                 states[kind][o]=(new,rev+1,digest);seen[kind].add((o,rev+1));counts[kind]+=1

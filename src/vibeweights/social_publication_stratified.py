@@ -39,11 +39,12 @@ def fit(x,reward,history):
     return result,dict(policy=POLICY,scan=SCAN,per_sign=PER_SIGN,ridge=RIDGE,scanned=len(history),
         observations=n,sign_counts={str(k):len(v) for k,v in groups.items()},sources=sources)
 
-def history(db,session,owner,revision,width):
+def history(db,session,owner,revision,width,*,joint=False):
+    require(type(joint) is bool,'explicit publication history profile')
     rows=db.execute('''SELECT h.revision,h.episode,h.previous,h.weights,h.sha,e.receipt,e.receipt_sha,e.spec_sha
         FROM social_communication_heads_v1 h LEFT JOIN social_episodes_v1 e
-        ON h.session=e.session AND h.episode=e.episode WHERE h.session=? AND h.owner=?
-        ORDER BY h.revision DESC LIMIT ?''',(session,owner,SCAN-1)).fetchall()
+        ON h.session=e.session AND h.episode=e.episode WHERE h.session=? AND h.owner=? AND h.revision<=?
+        ORDER BY h.revision DESC LIMIT ?''',(session,owner,revision,SCAN-1)).fetchall()
     require(len(rows)==min(revision,SCAN-1),'exact local publication replay history')
     result=[];expected=revision;newer=None
     for rev,ep,prior,raw,digest,receipt_raw,receipt_sha,spec in rows:
@@ -55,9 +56,18 @@ def history(db,session,owner,revision,width):
                 and pin([HEAD_CONTRACT,session,owner,rev,ep,prior,v])==digest
                 and _hash(rec)==receipt_sha and rec['session']==session and rec['episode']==ep
                 and rec['spec_sha256']==spec and len(updates)==1 and updates[0]['sha256']==digest
-                and nt['budget'].get('local_communication')==1 and not nt['budget'].get('joint_social')
-                and not nt['budget'].get('exchange_rounds'),'exact publication replay evidence')
-            y=c['evidence'][owner]['credit']['target'];f=feature(rec['impulse'],rec['contributions'][owner])
+                and nt['budget'].get('local_communication')==1,'exact publication replay evidence')
+            if joint:
+                require(nt['budget'].get('joint_stratified_publication')==nt['budget'].get('resolved_public_semantic_learning')==1
+                    and nt['budget'].get('joint_social')==1 and owner in c['published']
+                    and owner in nt['exchange']['initial'] and 'fit' in updates[0]
+                    and nt['public_learning_resolution']['effective_learning'],'exact previously observed joint publication history')
+                proposal=nt['exchange']['initial'][owner];y=c['evidence'][owner]['target']
+                require(c['decisions'][owner]['proposal_sha256']==pin(proposal),'exact original public initial proposal')
+            else:
+                require(not nt['budget'].get('joint_social') and not nt['budget'].get('exchange_rounds'),'independent publication history')
+                proposal=rec['contributions'][owner];y=c['evidence'][owner]['credit']['target']
+            f=feature(rec['impulse'],proposal)
             require(updates[0]['target']==y and f.numel()==width
                 and c['decisions'][owner]['feature_sha256']==pin(f.tolist()),'exact publication replay observation')
         except (ValueError,TypeError,KeyError) as exc:

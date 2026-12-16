@@ -76,8 +76,10 @@ def learn(db,session,episode,local,decisions,assessment,empty,solo,*,enabled,str
         decisions=decisions,evidence=evidence,updates=updates,all_decisions_before_oracle=True,
         counterfactual_private_proposals_not_published=True,central_assignment=False,release_authorized=False)
 
-def commit_updates(db,session,episode,local,rewards,*,enabled,stratified=False):
+def commit_updates(db,session,episode,local,rewards,*,enabled,stratified=False,joint_stratified=False):
     """Same local material update for independent and public-exchange modes."""
+    require(not (stratified and joint_stratified),'separate stratified publication profiles')
+    stratified=bool(stratified or joint_stratified)
     updates=[]
     if enabled:
         for owner,reward in sorted(rewards.items()):
@@ -88,7 +90,7 @@ def commit_updates(db,session,episode,local,rewards,*,enabled,stratified=False):
             fit_receipt=None
             if stratified:
                 from .social_publication_stratified import fit,history
-                w,fit_receipt=fit(x,reward,history(db,session,owner,rev,len(x)))
+                w,fit_receipt=fit(x,reward,history(db,session,owner,rev,len(x),joint=joint_stratified))
             else:w=w+LR*(reward-before)*x
             require(bool(torch.isfinite(w).all()),'finite local communication update')
             weights=w.tolist();sha=pin([CONTRACT,session,owner,rev+1,episode,prior,weights])

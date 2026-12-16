@@ -148,6 +148,11 @@ def audit_episode(rec):
             expected=dict(target=reward,reason=reason,group_marginal=g,receiver_effect=i,receiver=peer)
             if individual:expected['receiver_effect_individual_only']=individual_only
         require(expected==comm['evidence'][o],'exact joint publication causal evidence')
+    if b.get('joint_stratified_publication'):
+        require(b['joint_stratified_publication']==b.get('resolved_public_semantic_learning')==1
+            and not b.get('consented_publication_control') and all('fit' in u for u in comm['updates']),
+            'explicit joint stratified publication receipt')
+    else:require(all('fit' not in u for u in comm['updates']),'legacy joint publication update contract')
     for part in (rr,comm):
         eligible=[o for o in sorted(part['evidence']) if part['evidence'][o]['target'] is not None]
         updates=part['updates']

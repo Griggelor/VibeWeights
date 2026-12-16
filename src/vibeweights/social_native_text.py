@@ -57,7 +57,7 @@ def question(value):
 
 def normalize_budget(b):
     required={'max_members','max_native_calls','max_output_tokens','max_total_output_tokens'}
-    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot','adaptive_depth','individual_reception_credit','stratified_publication','resolved_semantic_learning','resolved_public_semantic_learning','consented_publication_control'}
+    require(type(b) is dict and required<=set(b)<=required|{'exchange_rounds','causal_social_credit','local_communication','local_reception','semantic_feedback','joint_social','publication_shot','adaptive_depth','individual_reception_credit','stratified_publication','resolved_semantic_learning','resolved_public_semantic_learning','consented_publication_control','joint_stratified_publication'}
             and all(type(v) is int for v in b.values())
             and 1<=b['max_members']<=MAX_MEMBERS and 1<=b['max_native_calls']<=MAX_FORWARD
             and 1<=b['max_output_tokens']<=MAX_TOKENS
@@ -85,6 +85,9 @@ def normalize_budget(b):
                  and b.get('joint_social')==1 and b.get('semantic_feedback')==1
                  and b.get('individual_reception_credit')==1 and 'adaptive_depth' not in b
                  and 'resolved_semantic_learning' not in b))
+            and ('joint_stratified_publication' not in b or (b['joint_stratified_publication']==1
+                 and b.get('resolved_public_semantic_learning')==1 and b['max_members']==2
+                 and not any(k in b for k in ('consented_publication_control','adaptive_depth','stratified_publication'))))
             and ('consented_publication_control' not in b or (b['consented_publication_control']==1
                  and b.get('resolved_public_semantic_learning')==1 and b['max_members']==2
                  and 'publication_shot' not in b))
@@ -259,7 +262,8 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     if joint:
         from .social_native_joint import learn_publication
         communication=learn_publication(pop.db,session,episode,local,decisions,maturation,reception_receipt,
-            enabled=effective_learn and not depth,individual_credit=bool(budget.get('individual_reception_credit')))
+            enabled=effective_learn and not depth,individual_credit=bool(budget.get('individual_reception_credit')),
+            stratified=bool(budget.get('joint_stratified_publication')))
     depth_receipt=None
     if depth:
         depth_receipt,depth_calls=adaptive.learn(pop.db,session,episode,depth_state,evaluate,enabled=learn)
