@@ -1,0 +1,140 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-16",
+  "target": "881eb1473d6cdbe8064d00ad0b6de11cd78087d4",
+  "draft": true,
+  "scope": "Exact original ESA-0/0b/0c/0d and ESA-1c/1e/1f/1g material experiments, including negative numeric controls. No semantic qualification. ESA1a parent artifact is intentionally excluded until its entire originating run completes or a separate explicit job-level provenance contract is added.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-esa0-esa1g",
+      "artifacts": [
+        {
+          "run": 49887075650,
+          "head_sha": "eccd3787165bc47dc1e0785afa51749c20f2ba69",
+          "id": 17041965780,
+          "bytes": 2001,
+          "sha256": "8cf377e3ac1632db2c50e7842f2fbc6fdd2fad5eb87db5b3108a6dfd89d09bc1",
+          "name": "artifact-17041965780.zip",
+          "provider_name": "esa0-ubuntu-latest-py3.12"
+        },
+        {
+          "run": 49887075650,
+          "head_sha": "eccd3787165bc47dc1e0785afa51749c20f2ba69",
+          "id": 17040438223,
+          "bytes": 1875,
+          "sha256": "d5dba40558522bcbdba79519f382b28e2e55556b3c8b7b0ce3f91961255a5342",
+          "name": "artifact-17040438223.zip",
+          "provider_name": "esa0-windows-latest-py3.12"
+        },
+        {
+          "run": 49887075650,
+          "head_sha": "eccd3787165bc47dc1e0785afa51749c20f2ba69",
+          "id": 17040418200,
+          "bytes": 1875,
+          "sha256": "43ce0ca3ea5077bdd29c607900d652694116be6d42a34ffac2394086dde35916",
+          "name": "artifact-17040418200.zip",
+          "provider_name": "esa0-windows-latest-py3.13"
+        },
+        {
+          "run": 49887075650,
+          "head_sha": "eccd3787165bc47dc1e0785afa51749c20f2ba69",
+          "id": 17038644900,
+          "bytes": 2001,
+          "sha256": "a5c243cbe7e5107a234fed930be87153b37c490ac7fef30686b7a7abd3bf9bf4",
+          "name": "artifact-17038644900.zip",
+          "provider_name": "esa0-ubuntu-latest-py3.13"
+        },
+        {
+          "run": 49888174990,
+          "head_sha": "410c4bb37b5b9fcd66e01e340d35296f7dd38fce",
+          "id": 17041571248,
+          "bytes": 604487,
+          "sha256": "35397e101634732a21da859c1db1b674ec930e5b59da5cbf35542d1ecbef2e42",
+          "name": "artifact-17041571248.zip",
+          "provider_name": "esa0b-windows-latest"
+        },
+        {
+          "run": 49888174990,
+          "head_sha": "410c4bb37b5b9fcd66e01e340d35296f7dd38fce",
+          "id": 17041219632,
+          "bytes": 599261,
+          "sha256": "30b0cd87024f8b51c999adb1ba36ab7541d5718e8e4aa3c0e6cecb765d0de32f",
+          "name": "artifact-17041219632.zip",
+          "provider_name": "esa0b-ubuntu-latest"
+        },
+        {
+          "run": 49888827743,
+          "head_sha": "4157f0ca613973a5a94427dcb98595f73199f106",
+          "id": 17041531648,
+          "bytes": 7352,
+          "sha256": "f748581d1af8d971597983636acfb5ccdb77ebe371fd55731eb20d1634216d13",
+          "name": "artifact-17041531648.zip",
+          "provider_name": "esa0c-ubuntu-latest"
+        },
+        {
+          "run": 49888827743,
+          "head_sha": "4157f0ca613973a5a94427dcb98595f73199f106",
+          "id": 17039439951,
+          "bytes": 7309,
+          "sha256": "0f426b1a39510c284990b3737621b7ab71780602fec029692436b4bc51ff2bba",
+          "name": "artifact-17039439951.zip",
+          "provider_name": "esa0c-windows-latest"
+        },
+        {
+          "run": 49900705445,
+          "head_sha": "243913c878caa14a9d77134bb2796839a8bf7d0b",
+          "id": 17047561603,
+          "bytes": 1263,
+          "sha256": "67611bf53712704323b1b7d88865bd36eaeca3da94c3df0d4ee211668309d439",
+          "name": "artifact-17047561603.zip",
+          "provider_name": "esa0d-ubuntu-latest"
+        },
+        {
+          "run": 49900705445,
+          "head_sha": "243913c878caa14a9d77134bb2796839a8bf7d0b",
+          "id": 17046243543,
+          "bytes": 1266,
+          "sha256": "38101a0bb5cdc825b5aa8b1be54dda9b1ce0d204793d197b3234efa3c1d9c450",
+          "name": "artifact-17046243543.zip",
+          "provider_name": "esa0d-windows-latest"
+        },
+        {
+          "run": 49902905669,
+          "head_sha": "f241359d225654b7ca0d3e626df8ea78ffa70d88",
+          "id": 17048306698,
+          "bytes": 8766406,
+          "sha256": "71b9528ae6e53863502e3e3864c755e47be2401e195876ca2e545703e30116c5",
+          "name": "artifact-17048306698.zip",
+          "provider_name": "esa1c-native-factor-route"
+        },
+        {
+          "run": 49909598987,
+          "head_sha": "3d3c4cd91d0658168381cabab17819ddec22d7d9",
+          "id": 17051126398,
+          "bytes": 64622,
+          "sha256": "b52369392df369cec4d1454a68150fb99ae297d7175d4655974ab47b71adbef4",
+          "name": "artifact-17051126398.zip",
+          "provider_name": "esa1e-native-projection-attribution"
+        },
+        {
+          "run": 49909963255,
+          "head_sha": "74b0e76b8c7bb9337815dcb89a08360c70ab3527",
+          "id": 17050337883,
+          "bytes": 6090,
+          "sha256": "394dfcce5f1f721a60bd96d1129769f96555464fc49f75bd4b859602f51d04f2",
+          "name": "artifact-17050337883.zip",
+          "provider_name": "esa1f-native-deferred-consolidation"
+        },
+        {
+          "run": 49911046128,
+          "head_sha": "881eb1473d6cdbe8064d00ad0b6de11cd78087d4",
+          "id": 17052186570,
+          "bytes": 38313308,
+          "sha256": "4387035f05767342c75100a4da1335b994107f9b306b996e61045e7cf356a50e",
+          "name": "artifact-17052186570.zip",
+          "provider_name": "esa1g-native-precision-tail"
+        }
+      ]
+    }
+  }
+}
