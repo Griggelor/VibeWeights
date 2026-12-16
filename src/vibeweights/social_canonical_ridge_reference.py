@@ -73,7 +73,7 @@ def fit(current,history):
     return _fit(current,history,_solve)
 
 
-def _fit(current,history,solver):
+def _fit(current,history,solver,gram_builder=None):
     """Newest-first actual observed local rows, no labels for withheld text.
     Each row=(exact binary32 feature list, finite target in [-1,1]).
     Same sign balancing and dedup order as the legacy experimental operator.
@@ -99,7 +99,7 @@ def _fit(current,history,solver):
             xs.append(x);ys.append(y);ids.append(k);mass.append(Fraction(n,nonempty*len(group)))
     # Exact dual identity: (XX^T + lambda D^-1) alpha = y, w=X^T alpha.
     # Matrix dimension is number of retained observations (<=48), not width.
-    gram=[[_dot(x,z) for z in xs] for x in xs]
+    gram=[[_dot(x,z) for z in xs] for x in xs] if gram_builder is None else gram_builder(xs)
     for i in range(n):gram[i][i]+=RIDGE/mass[i]
     alpha=solver(gram,ys)
     w=[round_binary32(_dot(list(col),alpha)) for col in zip(*xs,strict=True)]
