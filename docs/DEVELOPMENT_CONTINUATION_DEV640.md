@@ -1,0 +1,3 @@
+# dev640 — completed original paired native evidence
+
+Both original worlds of dev620 run49599757782 and dev631 run49646203661 completed SUCCESS, including their original cold stages. Both worlds' exact original ZIP IDs and SHA256 digests are now pinned in a separate audit workflow. Reuse unchanged dev632 retention and dev638 joint review code. Independently check original material, original verifier, chronology, retention/conditional pairs, public exposure/cost and exact four-head replay. No new training, regeneration, regrading or scientific gate change. Actual audit pending. Do not select next fit or launch dev637 until reviewed.
