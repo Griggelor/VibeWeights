@@ -1,0 +1,79 @@
+name: ESA2f original source-pair refusal and Lantern native route
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/esa2f-source-pair-audit.yml'
+      - 'scripts/audit_esa_source_pair_refusal.py'
+      - 'tests/test_esa_source_pair_refusal.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [pair-audit, lantern-route]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: native/src:native/scripts:scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          path: native
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C native rev-parse HEAD)" = 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          cp src/vibeweights/{esa_rounding,esa_public_cohort,esa_material_plan,esa_factor,esa_assimilation_plan,esa_assimilation_cohort}.py native/src/vibeweights/
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m pip install -e "./native[fragments,test]" safetensors==0.7.0 packaging==25.0
+          python -m pytest -q -o pythonpath=native/src tests/test_esa_material_plan.py tests/test_esa_assimilation_protocol.py tests/test_esa_source_pair_refusal.py
+      - name: Fetch exact completed source originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49901293632" | jq -e '.head_sha=="3ab3003f0da8c5b7b3b05af5bce9f69572531ca2" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17052611626/zip" > capsule.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17057718320/zip" > lantern.zip
+          echo '549821b64dfa2a7468ca0f4ce1b2af8628a381bf6f06f57c538510f1829c6294  capsule.zip' | sha256sum -c
+          echo '6f0c3bc500ec8a6a933cecdccac96f254b3e006289837e8df1fea1fb189c9ab7  lantern.zip' | sha256sum -c
+      - name: Actual original audit and assimilation preparation refusal
+        if: matrix.arm == 'pair-audit'
+        run: |
+          mkdir result
+          python scripts/audit_esa_native_sources.py --capsule capsule.zip --capsule-sha256 549821b64dfa2a7468ca0f4ce1b2af8628a381bf6f06f57c538510f1829c6294 --lantern lantern.zip --lantern-sha256 6f0c3bc500ec8a6a933cecdccac96f254b3e006289837e8df1fea1fb189c9ab7 --output result/audit
+          python scripts/probe_esa_assimilation.py --phase prepare --capsule capsule.zip --capsule-sha256 549821b64dfa2a7468ca0f4ce1b2af8628a381bf6f06f57c538510f1829c6294 --lantern lantern.zip --lantern-sha256 6f0c3bc500ec8a6a933cecdccac96f254b3e006289837e8df1fea1fb189c9ab7 --output result/prepare
+          python scripts/audit_esa_source_pair_refusal.py --capsule capsule.zip --lantern lantern.zip --result result
+      - if: matrix.arm == 'lantern-route'
+        run: python scripts/probe_esa_native_source.py --phase download-model
+      - name: Native Lantern original held replay and direct factors
+        if: matrix.arm == 'lantern-route'
+        run: |
+          mkdir result
+          HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_source_route.py --task lantern --zip lantern.zip --sha256 6f0c3bc500ec8a6a933cecdccac96f254b3e006289837e8df1fea1fb189c9ab7 --output result/original
+          HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_source_route.py --task lantern --zip lantern.zip --sha256 6f0c3bc500ec8a6a933cecdccac96f254b3e006289837e8df1fea1fb189c9ab7 --output result/cold
+          python scripts/audit_esa_source_pair_refusal.py --lantern lantern.zip --result result --route
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esa2f-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
