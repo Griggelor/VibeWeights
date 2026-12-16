@@ -6,6 +6,7 @@ decompose recorded local scores using exact prior stored weight deltas.
 """
 import argparse,json,math,sqlite3,tempfile,zipfile
 from pathlib import Path
+from contextlib import closing
 import torch
 from vibeweights.dialogue_learning import require,pin
 from vibeweights.social_native_communication import feature,LR
@@ -43,11 +44,11 @@ def diagnosis(path,pattern,verified):
         for arm,run in [('independent',independent_replay),('joint',joint_replay)]:
             raw=z.read(arm+'.sqlite');q=Path(td)/(arm+'-replay.sqlite');q.write_bytes(raw)
             require(sha(raw)==verified['arms'][arm]['journal_sha256'],'exact previously audited journal')
-            with sqlite3.connect(q.resolve().as_uri()+'?mode=ro',uri=True) as db:
+            with closing(sqlite3.connect(q.resolve().as_uri()+'?mode=ro',uri=True)) as db:
                 replays[arm]=attempts(db,r['arms'][arm]['practice'][0]['receipt']['session'],run)
             require(q.read_bytes()==raw,'unchanged original replay journal')
         p=Path(td)/'joint.sqlite';p.write_bytes(data)
-        with sqlite3.connect(p.resolve().as_uri()+'?mode=ro',uri=True) as db:
+        with closing(sqlite3.connect(p.resolve().as_uri()+'?mode=ro',uri=True)) as db:
             session=r['arms']['joint']['practice'][0]['receipt']['session']
             stored={(o,rev):(ep,torch.tensor(json.loads(w),dtype=torch.float32),h)
                 for o,rev,ep,w,h in db.execute('SELECT owner,revision,episode,weights,sha FROM social_communication_heads_v1 WHERE session=?',(session,))}

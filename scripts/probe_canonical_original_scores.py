@@ -1,6 +1,7 @@
 """Original archived operands, canonical candidate score; no counterfactual fit."""
 import argparse,hashlib,json,math,sqlite3,tempfile,zipfile
 from pathlib import Path
+from contextlib import closing
 import torch
 from vibeweights.dialogue_learning import require,pin
 from vibeweights.canonical_local_score import CONTRACT,dot
@@ -21,7 +22,7 @@ def audit_world(path,pattern,verified):
             raw=z.read(arm+'.sqlite');p=Path(td)/(arm+'.sqlite');p.write_bytes(raw)
             require(sha(raw)==verified['arms'][arm]['journal_sha256'],'exact original journal identity')
             rows=[]
-            with sqlite3.connect(p.resolve().as_uri()+'?mode=ro',uri=True) as db:
+            with closing(sqlite3.connect(p.resolve().as_uri()+'?mode=ro',uri=True)) as db:
                 session=db.execute('SELECT DISTINCT session FROM social_episodes_v1').fetchall()
                 require(len(session)==1,'fixed original session')
                 s=session[0][0]
