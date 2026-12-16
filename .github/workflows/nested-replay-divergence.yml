@@ -1,0 +1,56 @@
+name: Evidence dev666 nested joint replay divergence within-host threads
+on:
+  pull_request:
+    paths:
+      - 'scripts/diagnose_nested_replay_divergence.py'
+      - 'tests/test_nested_replay_divergence.py'
+      - '.github/workflows/nested-replay-divergence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [a,b]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e ".[test]"
+          python -m pytest -q tests/test_replay_first_divergence.py tests/test_nested_replay_divergence.py
+      - name: Fetch exact completed originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49883231768" | jq -e '.head_sha=="0b0a0be1ae848bf7786e0e181b5a12a9f9321d34" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17046070925/zip" > ribbed.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17047193107/zip" > dotted.zip
+      - name: Paired same host separate processes
+        run: |
+          mkdir result
+          lscpu > result/host.txt
+          for n in 1 2; do
+            OMP_NUM_THREADS=$n MKL_NUM_THREADS=$n python scripts/diagnose_nested_replay_divergence.py --dotted dotted.zip --ribbed ribbed.zip --threads $n --output result/threads-$n.json
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev666-nested-divergence-${{ matrix.runner }}
+          path: result/
+          if-no-files-found: warn
