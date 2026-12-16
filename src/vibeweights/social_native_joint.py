@@ -53,7 +53,7 @@ def prepare_exchange(pop,session,episode,impulse,question,group,initial,limit,de
         private_proposals_never_peer_inputs=True,matched_public_removal_reconsideration=True)
     return public,responses,exchange,usage,state
 
-def learn_publication(db,session,episode,local,decisions,maturation,reception,*,enabled,individual_credit=False):
+def learn_publication(db,session,episode,local,decisions,maturation,reception,*,enabled,individual_credit=False,stratified=False):
     public=sorted(k for k,v in decisions.items() if v['publish'])
     evidence={};rewards={}
     for owner in sorted(decisions):
@@ -83,7 +83,7 @@ def learn_publication(db,session,episode,local,decisions,maturation,reception,*,
         evidence[owner]=dict(target=reward,reason=reason,group_marginal=group_effect,
             receiver_effect=receiver_effect,receiver=peer)
         if individual_credit:evidence[owner]['receiver_effect_individual_only']=individual_only
-    updates=commit_updates(db,session,episode,local,rewards,enabled=enabled)
+    updates=commit_updates(db,session,episode,local,rewards,enabled=enabled,joint_stratified=stratified)
     result=dict(contract=CONTRACT,published=public,withheld=sorted(set(decisions)-set(public)),
         decisions=decisions,evidence=evidence,updates=updates,all_decisions_before_oracle=True,
         private_proposals_never_peer_inputs=True,withheld_public_credit=False,
