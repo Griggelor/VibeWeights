@@ -43,7 +43,15 @@ jobs:
           jq -r --arg group "$GROUP" '.groups[$group].artifacts[] | [.run,.head_sha] | @tsv' "$pins" |
             while IFS=$'\t' read -r run head; do
               [[ "$run" =~ ^[0-9]+$ && "$head" =~ ^[0-9a-f]{40}$ ]]
-              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" '.head_sha == $head and .conclusion == "success"'
+              if [[ "$run" == 49725536808 && "$head" == f50b80087a472ce7130aa46f0f71177e2ba7adf1 ]]; then
+                # Preserve the successful Linux report from the explicitly failed paired run.
+                gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" '.head_sha == $head and .conclusion == "failure"'
+                gh api "repos/$GITHUB_REPOSITORY/actions/jobs/153179037010" | jq -e '.run_id == 49725536808 and .name == "compare (ubuntu-latest)" and .conclusion == "success"'
+                gh api "repos/$GITHUB_REPOSITORY/actions/jobs/153179037199" | jq -e '.run_id == 49725536808 and .name == "compare (windows-latest)" and .conclusion == "failure"'
+                gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16965911545" | jq -e '.workflow_run.id == 49725536808 and .name == "dev651-canonical-ubuntu-latest" and .digest == "sha256:6afe0f2beb89ccbfc625a48ca7e90c2ba9043b39c730f16dd61857d871a2a6da"'
+              else
+                gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg head "$head" '.head_sha == $head and .conclusion == "success"'
+              fi
             done
           jq -r --arg group "$GROUP" '.groups[$group].artifacts[] | [.id,.name] | @tsv' "$pins" |
             while IFS=$'\t' read -r id name; do
