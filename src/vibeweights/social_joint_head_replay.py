@@ -67,7 +67,9 @@ def audit(db,session,*,portable_scores=False):
                 expected=dict(score=score,revision=rev,head_sha256=prior,feature_sha256=pin(x.tolist()))
                 if kind=='publication':
                     shot=bool(requested and b.get('publication_shot') and publication_shot(session,ep,o))
-                    expected.update(proposal_sha256=pin(proposals[o]),publication_shot=shot,publish=score>=0. or shot)
+                    control=bool(b.get('consented_publication_control'))
+                    if control:expected['consented_publication_control']=True
+                    expected.update(proposal_sha256=pin(proposals[o]),publication_shot=shot,publish=score>=0. or shot or control)
                 else:expected.update(peer=peer,receive=score>=0.,own_sha256=pin(proposals[o]),peer_sha256=pin(proposals[peer]))
                 require(d==expected,'exact replayed joint '+kind+' decision')
                 local[o]=(x,w,rev,prior)
