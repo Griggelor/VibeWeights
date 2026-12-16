@@ -1,0 +1,5 @@
+# dev644 — distinct diagnosis after dev642 strict replay failure
+
+Dev642 actual run49722538675 failed at exact independent reception weight transition assertion (line124), after original dev640 run49722237279 passed both worlds. The composite assertion cannot distinguish scalar and exact weight mismatch. Preserve original failure and strict gate; do not silently make the failed audit pass.
+
+Separate diagnostic pins dev640 passed paired-review ZIP16964102392, SHA256 ab847131a0c2b7666a87d9f0c81dd0fbe5c74c0022f81a8ec739d39e158f449a, both exact original ZIPs, report/cold/journal hashes. Reattempt existing strict and existing explicitly portable scalar-only reception/joint contracts independently on fresh runner; retain every failure and numerical discrepancy. No weight tolerance or altered original decisions. Publication attribution uses previously independently verified exact journal bytes, exact features and recorded score identity under pre-existing FP32 scalar bound, exact publication weights and update transitions, no private text classified. Descriptive decomposition only, not a renewed full strict audit nor a causal publication intervention. Actual pending.
