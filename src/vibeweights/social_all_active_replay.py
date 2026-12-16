@@ -18,12 +18,22 @@ from .social_serial import credit
 from .social_revisions import history
 from .social_head_replay import POLICY as RIDGE,STRATIFIED_POLICY,fit,fit_stratified
 from .social_joint_head_replay import audit as joint_audit
-from .social_reception_replay import audit as independent_audit
+from .social_reception_replay import audit as independent_audit,check_score
 from .social_semantic_replay import audit_episode as independent_semantic
 
 CONTRACT='native-all-active-social-four-head-replay-v1'
 
-def audit(db,session,*,membership_requests=None,forced_held_control=False):
+def audit(db,session,*,membership_requests=None,forced_held_control=False,portable_scores=False):
+    require(type(portable_scores) is bool and (not portable_scores or membership_requests is None),
+        'separate scalar-only profile for fixed all-active membership')
+    differences=[]
+    def scalar(recorded,w,x,ep,o,peer,field):
+        actual=float(w@x)
+        if not portable_scores:return actual
+        error=check_score(recorded,w,x)
+        if field=='decision':require((recorded>=0.)==(actual>=0.),'portable activation sign changed')
+        if error:differences.append(dict(episode=ep,owner=o,peer=peer,field=field,recorded=recorded,recomputed=actual,absolute_error=error))
+        return recorded
     require(type(forced_held_control) is bool and (not forced_held_control or membership_requests is not None),
         'explicit matched held control requires request schedule')
     chain=history(db,session)
@@ -83,7 +93,7 @@ def audit(db,session,*,membership_requests=None,forced_held_control=False):
             x=torch.tensor(rec['impulse'],dtype=torch.float32)
             require(x.shape==(width,) and bool(torch.isfinite(x).all()) and 0<float(x.norm())<=1.000001,
                 'exact bounded social impulse')
-            require(rec['scores']=={o:float(states[o,''][0]@x) for o in owners},'exact pre-feedback activation scores')
+            require(rec['scores']=={o:scalar(rec['scores'][o],states[o,''][0],x,ep,o,'','decision') for o in owners},'exact pre-feedback activation scores')
             if voluntary:membership.append(dict(episode=ep,**membership_replay(rec,owners,states,x,m,all_active=forced_held_control and not requested)))
             public=nt['communication']['published'] if joint else owners
             full=dict(verified=rec['verified'],utility=rec['utility'])
@@ -101,14 +111,16 @@ def audit(db,session,*,membership_requests=None,forced_held_control=False):
             require([(u['owner'],u['peer'],u['reward']) for u in rec['updates']]==[(o,p,y) for o,p,y,_ in wanted],
                 'exact social update coverage and targets')
             for (o,p,y,lr),u in zip(wanted,rec['updates'],strict=True):
-                w,rev,prior=states[o,p];before=float(w@x);replay=None
+                w,rev,prior=states[o,p];before=scalar(u['before'],w,x,ep,o,p,'before');replay=None
                 if policy==RIDGE:new,replay=fit(memory,session,o,p,rev,x,y)
                 elif policy==STRATIFIED_POLICY:new,replay=fit_stratified(memory,session,o,p,rev,x,y)
                 else:new=w+lr*(y-before)*x
                 require(bool(torch.isfinite(new).all()),'finite reconstructed social material')
                 weights=new.tolist();digest=_hash([session,o,p,rev+1,ep,prior,weights])
-                expected=dict(owner=o,peer=p,revision=rev+1,sha256=digest,reward=y,before=before,after=float(new@x))
+                expected=dict(owner=o,peer=p,revision=rev+1,sha256=digest,reward=y,before=before,after=scalar(u['after'],new,x,ep,o,p,'after'))
                 if replay is not None:expected['local_replay']=replay
+                if portable_scores:
+                    require(heads.get((o,p,rev+1))==(ep,prior,weights,digest),'portable scalar profile requires exact activation/invitation weights and ancestry')
                 require(u==expected and heads.get((o,p,rev+1))==(ep,prior,weights,digest),
                     'exact replayed activation/invitation weight transition')
                 memory.execute('INSERT INTO social_heads_v1 VALUES(?,?,?,?,?,?,?,?)',
@@ -116,7 +128,7 @@ def audit(db,session,*,membership_requests=None,forced_held_control=False):
                 states[o,p]=(new,rev+1,digest);seen.add((o,p,rev+1));counts['invitation' if p else 'activation']+=1
             memory.execute('INSERT INTO social_episodes_v1 VALUES(?,?,?,?,?)',(session,ep,sh,raw,h))
         require(seen==set(heads),'no unbound activation/invitation revision')
-        local=joint_audit(db,session) if joint else independent_audit(db,session)
+        local=joint_audit(db,session,portable_scores=portable_scores) if joint else independent_audit(db,session,portable_scores=portable_scores)
         def row(v):
             w,rev,h=v;return dict(weights=w.tolist(),revision=rev,sha256=h)
         finals={kind:{o:row(states[o,next(k for k in owners if k!=o) if kind=='invitation' else '']) for o in owners}
@@ -131,6 +143,11 @@ def audit(db,session,*,membership_requests=None,forced_held_control=False):
             episodes=len(episodes),native_calls=local['native_calls'],updates=counts,final_heads=finals,
             joint=joint,strict_exact_material=True,all_active_request_bound=True,learned_membership_tested=False,
             native_regeneration=False,semantic_truth_proven=False,admission=False)
+        if portable_scores:
+            result.update(contract='native-all-active-four-head-portable-scalar-diagnostic-v1',
+                exact_score_replay=not differences and local['exact_score_replay'],
+                activation_invitation_score_differences=differences,
+                publication_reception_score_differences=local['score_differences'],historical_strict_gate_changed=False)
         if voluntary:result.update(contract='native-matched-forced-held-control-four-head-replay-v1' if forced_held_control else 'native-voluntary-social-four-head-replay-v1',
             all_active_request_bound=False,voluntary_request_bound=True,membership_chronology=membership,
             voluntary_membership_replayed=True)
