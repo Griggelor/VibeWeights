@@ -1,6 +1,7 @@
 """Read-only predeclared paired audit of original dev647 artifacts."""
 import argparse,json,sqlite3,tempfile,zipfile
 from pathlib import Path
+from contextlib import closing
 from vibeweights.dialogue_learning import require,pin
 from vibeweights.qwen3_fragments import _hash
 from vibeweights.social_all_active_replay import audit
@@ -15,7 +16,7 @@ LIMIT=128*1024**2
 
 def inspect_journal(raw,path,records,s,saved,frozen):
     path.write_bytes(raw)
-    with sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True) as db:
+    with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)) as db:
         require(db.execute('PRAGMA quick_check').fetchall()==[('ok',)],'intact original journal')
         rows=db.execute('SELECT episode,spec_sha,receipt,receipt_sha FROM social_episodes_v1 ORDER BY rowid').fetchall()
         require(len(rows)==len(records),'exact original episode count')
