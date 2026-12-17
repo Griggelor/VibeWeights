@@ -7,7 +7,9 @@ import math
 import torch
 import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-import esa_native_fit_first_answer as fit
+from esa_fit_lifecycle import components,fit_after_probe
+import hashlib
+from vibeweights.esa_first_answer_objective import objective,objective_specs,CONTRACT
 from vibeweights.esa_first_answer_objective import CONTRAST_WEIGHT
 
 class TinyCache:
@@ -27,17 +29,20 @@ class TinyCache:
 def material():
     return [dict(lesson_id="0",ids=[0,1,2],correct=0),dict(lesson_id="1",ids=[0,1,2],correct=2)]
 
-def prepare(monkeypatch,passed):
-    monkeypatch.setattr(fit,"assert_source",lambda c:None)
-    monkeypatch.setattr(fit,"basis",lambda c,mode:torch.eye(4,8)/2)
-    monkeypatch.setattr(fit,"probe_objective",lambda c,a,m:dict(passed=passed))
-    monkeypatch.setattr(fit,"STEPS",3)
-    return TinyCache()
+def evaluate(cache,m):
+    return components(cache,m,objective,objective_specs)
 
-def test_entire_fit_receipt_and_factor_export(monkeypatch):
-    cache=prepare(monkeypatch,True);base=cache.module.weight.detach().clone()
-    with torch.no_grad(): expected=tuple(float(v) for v in fit.components(cache,material())[0])
-    w,f,r=fit.fit_source(cache,material())
+def construct(cache,passed):
+    return fit_after_probe(cache,material(),torch.eye(4,8)/2,dict(passed=passed),
+        evaluate=evaluate,source_check=lambda c:None,frob=lambda t:float(t.float().norm()),
+        tensor_sha=lambda t:hashlib.sha256(t.detach().contiguous().view(torch.uint8).numpy().tobytes()).hexdigest(),
+        contract=CONTRACT,weight_key="contrast_weight",weight=CONTRAST_WEIGHT,component_key="first_contrast",
+        rank=4,steps=3,cap=.03,lr=.02,seed=524)
+
+def test_entire_fit_receipt_and_factor_export():
+    cache=TinyCache();base=cache.module.weight.detach().clone()
+    with torch.no_grad(): expected=tuple(float(v) for v in evaluate(cache,material())[0])
+    w,f,r=construct(cache,True)
     assert r["status"]=="CONSTRUCTED" and r["steps"]==3
     assert (r["baseline_objective"],r["baseline_ce"],r["baseline_first_contrast"])==expected
     assert math.isclose(r["hook_final_objective"],r["hook_final_ce"]+CONTRAST_WEIGHT*r["hook_final_first_contrast"],rel_tol=1e-6)
@@ -48,8 +53,8 @@ def test_entire_fit_receipt_and_factor_export(monkeypatch):
     assert 0<r["realized_relative_change"]<=r["relative_cap"]
     assert r["admission"] is False
 
-def test_refusal_produces_no_material(monkeypatch):
-    cache=prepare(monkeypatch,False)
-    w,f,r=fit.fit_source(cache,material())
+def test_refusal_produces_no_material():
+    cache=TinyCache()
+    w,f,r=construct(cache,False)
     assert w is None and f is None and r["status"]=="PROBE_REFUSED" and r["steps"]==0
     assert not cache.module._forward_hooks
