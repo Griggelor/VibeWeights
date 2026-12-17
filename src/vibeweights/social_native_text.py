@@ -124,6 +124,12 @@ def execute(pop,session,episode,x,z,payload,oracle,oracle_id,spec_sha,eligible,m
     from .social_serial import credit
     require(pop.db.in_transaction,'existing social transaction required')
     validate_population(pop);question(payload);budget=normalize_budget(budget)
+    from .social_canonical_publication import profile
+    canonical=bool(budget.get('joint_canonical_publication'))
+    if canonical:
+        from .social_native_communication import install as install_communication
+        install_communication(pop.db)
+    profile(pop.db,session,canonical,create=True)
     semantic=None
     if budget.get('semantic_feedback'):
         from .social_semantic_feedback import Feedback
