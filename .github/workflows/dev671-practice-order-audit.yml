@@ -1,0 +1,48 @@
+name: Evidence dev671 original practice order audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_dev663_practice_order.py'
+      - 'tests/test_dev663_practice_order_audit.py'
+      - '.github/workflows/dev671-practice-order-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e ".[test]"
+          python -m pytest -q tests/test_dev663_practice_order_audit.py
+      - name: Fetch exact completed originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49912631235" | jq -e '.head_sha=="e89114d0dc1f6faf72b0b51e59d9a8ec1fe1a29b" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17064816484/zip" > dotted.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17069982942/zip" > ribbed.zip
+      - run: python scripts/audit_dev663_practice_order.py --dotted dotted.zip --ribbed ribbed.zip --output review.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev671-original-practice-order-audit
+          path: review.json
+          if-no-files-found: warn
