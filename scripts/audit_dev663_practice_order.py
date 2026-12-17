@@ -24,8 +24,10 @@ LIMIT=128*1024**2
 
 def outcome(q,rec):
     public=rec["native_text"]["communication"]["published"]
-    actual=rec["contributions"]
-    require(set(actual)==set(public),"only actual public selected contributions")
+    require(len(set(public))==len(public) and set(public)<=set(rec["contributions"]),"complete actual public contribution coverage")
+    # The archived receipt retains private initial material too. Select public
+    # owner IDs before reading or classifying any response value.
+    actual={o:rec["contributions"][o] for o in public}
     source=q["observer"];receiver=next(k for k in OWNERS if k!=source)
     states={o:dict(classification=classify(v["text"],q["expected"]),terminated=v["terminated"])
             for o,v in actual.items()}
