@@ -1,0 +1,5 @@
+# ESA-2i — correct first-answer fit reporting
+
+Original ESA2g run49929008653 failed in report construction with NameError baseline_full_ce (after optimizer code). Artifact17063403909 ZIP a7a1a051b7e274663e5e28a8dd8091c95404d7b9628382319cc129d58dc1ba9e, report f9541c2b10ec315a0deb31920a27d65ec10999b1b8074d783e0ede13af123fd0. Original saved FITTING checkpoint (0 persisted steps does not establish zero actual optimizer work); no child, factors, held or cold result. Failure remains immutable.
+
+Repair only baseline objective component capture; original objective, optimizer, 16 steps, rank, full two native gradient probes and gate unchanged. Full real fit function lifecycle fixture uses small differentiable projection, explicit mocked source/basis/probe, verifies baseline/zero/final components, actual optimizer trajectory, exact rounded material reconstruction, parent and hook cleanup, refusal no material. Fixture is not native evidence. Separate native rerun with new artifact name, original failed source never pooled. No general admission.

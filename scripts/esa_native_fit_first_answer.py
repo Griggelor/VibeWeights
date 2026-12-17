@@ -73,7 +73,10 @@ def fit_source(cache,material):
     b=torch.zeros(w.shape[0],RANK,dtype=torch.float32,requires_grad=True)
     opt=torch.optim.Adam([b],lr=LR)
     def loss():return components(cache,material)[0][0]
-    with torch.no_grad(): baseline=float(loss())
+    with torch.no_grad():
+        terms,_=components(cache,material)
+        baseline,baseline_full_ce,baseline_first=(float(v) for v in terms)
+        require(all(math.isfinite(v) for v in (baseline,baseline_full_ce,baseline_first)),"finite baseline objective components")
     h=cache.module.register_forward_hook(lambda _m,args,y:(y.float()+(args[0].float()@a.T)@b.T).to(y.dtype))
     trajectory=[];start=time.monotonic()
     try:
