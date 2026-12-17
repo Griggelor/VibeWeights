@@ -29,6 +29,8 @@ P0 = kritischer Pfad/Integrität; P1 = hoher Hebel parallel oder nach P0; P2 = a
 | P1-J Lokale soziale Lernrepräsentation | P0-D/E Originalresultate | Lexical sketch dominiert Praxis-Trennung; falsche held Rangordnung nicht durch threshold lösen. Neue öffentliche Praxis-Signale zu scoped evidence, Unsicherheit, korrigierender Rezeption und kausaler Wirkung; matched alte features/ablated features/neue repräsentation, native Exposition und Kosten. Kein Owner-ID Shortcut, keine withheld labels, keine feste zentrale Rangliste. |
 | P1-K Zielplattform und Environment | parallel falls tatsächlicher Host zugänglich | [Windows 11/Strix Halo 96 GiB](TARGET_WINDOWS_STRIX_HALO.md): versions-/device-pinned GPU ohne stillen CPU fallback, [Target suite](TARGET_DEVICE_SUITE.md), CPU vs BF16/FP32/Q8 wo qualifiziert. Physische UMA/RSS/working set/device allocated/reserved/peak getrennt, resident/reload/latency/throughput. Gemeinsame Anwendung/Studio-Engine-Expert-Data, scoped Ledger und verifizierte Release-Grenze. Kein GPU-PASS ohne Hardware. |
 
+| P1-LGM-0/1 Lokale Lernoperatoren | LGM-0 unabhängig; LGM-1 nach LGM-0 und FSA-0 PR858 | [LGM-Vertrag](LGM_META_LEARNING_ADAPTATIONS.md): Ridge und Fisher-Ridge in kleiner Richtungsbasis, unabhängige FP64 Referenzen, matched Displacement, negative Fälle. Keine native Fit-Freigabe, kein Pooling. |
+
 ## P2 — nach den vorgelagerten Gates
 
 | Paket | Voraussetzung | Abnahme |
@@ -38,7 +40,11 @@ P0 = kritischer Pfad/Integrität; P1 = hoher Hebel parallel oder nach P0; P2 = a
 | P2-N Native freiwillige Mitgliedschaft und Rekursion | P0-D/E und P1-J belastbare soziale Signale | Dev637 voluntary membership und adaptive Tiefe im tatsächlichen Environment: private/group/intergroup/global reflection, matched work/exposure, causal marginal utility, reliable halting/verification, rare competence. Keine global cognitive Top-K, kein permanenter Lehrer. |
 | P2-O Language / Knowledge / ABA | P0-C/D plus funktionaler Anwendungspfad | K1/K2, L1/L2, DL1–4 separat: unmittelbare scoped Aufnahme und Revisionsnachweise im Ledger, freie Paraphrasen/mehrstufige Aufgaben, neue Kompetenz bei entzogener Quelle. Heterogene latente Adapter nur mit unabhängigen Ankern, falscher Translation/Embedding-only Baseline, keine algebraische Addition inkompatibler Gewichte. |
 
+| P2-LGM-2/3/4 | P0-B, native FSA-Evidenz, LGM-1; danach Paper/Code/Lizenz und jeweilige Kompetenzgates | Native Vergleichsarme, danach optionales Meta-Learning und unabhängige Aufgaben-/Scope-Generalisation. Siehe [LGM](LGM_META_LEARNING_ADAPTATIONS.md). |
+
 ## P3 — langfristige evolutionäre Entwicklung
+
+- LGM-5/6: optionale lokale vererbbare Lernoperatoren und Evolution der Lernfähigkeit erst nach LGM-4; keine zentrale Instanz.
 
 - FSA-6: mehrere nachweisbare Generationen, unveränderlicher Parent/letzter qualifizierter Vorfahr/Baseline/geschützte Anker, reversible Konsolidierung und Archivierung, Retention/Kausalität/seltene Kompetenzen.
 - FSA-7: freiwillige lokale funktionale Kompatibilität als optionaler Paarhinweis; keine zentrale Partnerwahl. Vergleiche Rekombination, Mutation, eigenständige Geburt, direkte Generation und Assimilation als verschiedene Evolutionspfade.
@@ -51,6 +57,8 @@ P0 = kritischer Pfad/Integrität; P1 = hoher Hebel parallel oder nach P0; P2 = a
 3. Neue unabhängige scope-sensitive Aufgabenfamilien und Dev/Final-Held-Verträge vor neuen Fits einfrieren. Prüfpfad-Beschleunigung für die konkrete neue Zielfunktion qualifizieren; nur danach kontrollierte Lernarme.
 4. FSA-1/3 native Sensitivitätsmessung, danach FSA-2 gematchte Kontrollen. Falls CPU-Kosten zu hoch sind, kleine Richtungsbasis und Matrix-free Messung zuerst; die echten Abnahmen nicht durch Proxy ersetzen.
 5. Erst nach positiven unabhängigen Quellgates Assimilation; bis dahin bestehende technische Sperre bestehen lassen. Integration und physische Geräteabnahme bleiben eigene Arbeitsstrecken.
+
+Parallel zu den unveränderten P0-Paketen: LGM-0/1 als kleine mathematische Referenzen vorbereiten. PR857–864 sind der dokumentierte vorherige Arbeitsstand; neue native Resultate erst nach Originalaudit übernehmen. Volltext/Code/Lizenz von arXiv:2612.23287 noch prüfen.
 
 ## Arbeits- und Integrationsdisziplin
 
