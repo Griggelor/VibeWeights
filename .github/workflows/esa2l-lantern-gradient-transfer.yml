@@ -1,0 +1,74 @@
+name: ESA2l matched-scope original refusal and Lantern gradient transfer
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_esa_lantern_gradient_transfer.py'
+      - '.github/workflows/esa2l-lantern-gradient-transfer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original:
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [pair-refusal, lantern-gradient]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: native/src:native/scripts:scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          path: native
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C native rev-parse HEAD)" = 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          cp src/vibeweights/{esa_rounding,esa_public_cohort,esa_matched_scope_cohort,esa_gradient_reference,esa_material_plan,esa_factor,esa_assimilation_plan,esa2_assimilation_plan,esa2_assimilation_cohort}.py native/src/vibeweights/
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m pip install -e "./native[fragments,test]" safetensors==0.7.0 packaging==25.0
+          python -m pytest -q -o pythonpath=native/src tests/test_esa_gradient_reference.py tests/test_esa2_assimilation.py tests/test_esa_matched_scope_cohort.py
+      - name: Fetch both exact completed ESA2a originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49917635670" | jq -e '.head_sha=="48174c3788adc4e7d2f246b350b2b15c5f98b71a" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17061036936/zip" > capsule.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17066048897/zip" > lantern.zip
+          echo 'b2a650f652e65caf1223cb8cfdb89623216eddffd288f834c367de6662de0d38  capsule.zip' | sha256sum -c
+          echo '27ab5d6a4f738e3d50de866478f83ad1b6e2203f7d660a85a0374825e13df4a9  lantern.zip' | sha256sum -c
+      - name: Actual qualified assimilation prepare must refuse
+        if: matrix.arm == 'pair-refusal'
+        run: |
+          mkdir result
+          python scripts/audit_esa_matched_scope_sources.py --capsule capsule.zip --capsule-sha256 b2a650f652e65caf1223cb8cfdb89623216eddffd288f834c367de6662de0d38 --lantern lantern.zip --lantern-sha256 27ab5d6a4f738e3d50de866478f83ad1b6e2203f7d660a85a0374825e13df4a9 --output result/audit
+          python scripts/probe_esa2_assimilation.py --phase prepare --capsule capsule.zip --capsule-sha256 b2a650f652e65caf1223cb8cfdb89623216eddffd288f834c367de6662de0d38 --lantern lantern.zip --lantern-sha256 27ab5d6a4f738e3d50de866478f83ad1b6e2203f7d660a85a0374825e13df4a9 --output result/prepare
+          python -c "import json; from pathlib import Path; a=Path('result/audit'); p=Path('result/prepare'); assert {x.name for x in a.iterdir()}=={'audit.json'}; assert {x.name for x in p.iterdir()}=={'refusal.json'}; r=json.loads((a/'audit.json').read_bytes()); q=json.loads((p/'refusal.json').read_bytes()); assert r['status']==q['status']=='SOURCE_BLOCKED' and r['records']==q['records'] and set(r['records'])=={'capsule','lantern'} and not any(x['qualified'] for x in r['records'].values()) and not r['native_assimilation_executed'] and not r['admission'] and not q['admission']; print(q)"
+      - if: matrix.arm == 'lantern-gradient'
+        run: python scripts/probe_esa_matched_scope_source.py --phase download-model
+      - if: matrix.arm == 'lantern-gradient'
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_lantern_gradient_transfer.py --phase run --zip lantern.zip --sha256 27ab5d6a4f738e3d50de866478f83ad1b6e2203f7d660a85a0374825e13df4a9 --output result
+      - if: matrix.arm == 'lantern-gradient'
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_lantern_gradient_transfer.py --phase cold --zip lantern.zip --sha256 27ab5d6a4f738e3d50de866478f83ad1b6e2203f7d660a85a0374825e13df4a9 --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esa2l-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
