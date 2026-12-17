@@ -1,0 +1,65 @@
+name: ESA2j balanced full sequence native source
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_esa_balanced_sequence_source.py'
+      - 'scripts/esa_native_fit_balanced_sequence.py'
+      - 'src/vibeweights/esa_balanced_sequence_objective.py'
+      - 'src/vibeweights/esa_gradient_reference.py'
+      - 'tests/test_esa_balanced_sequence_objective.py'
+      - 'tests/test_esa_balanced_sequence_fit_lifecycle.py'
+      - '.github/workflows/esa2j-balanced-sequence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [lantern]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: native/src:native/scripts:scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          path: native
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned original native operator, explicit workspace-only ESA modules
+        run: |
+          test "$(git -C native rev-parse HEAD)" = 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          cp src/vibeweights/esa_rounding.py src/vibeweights/esa_public_cohort.py src/vibeweights/esa_matched_scope_cohort.py src/vibeweights/esa_balanced_sequence_objective.py src/vibeweights/esa_gradient_reference.py native/src/vibeweights/
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m pip install -e "./native[fragments,test]" safetensors==0.7.0 packaging==25.0
+          python -m pytest -q -o pythonpath=native/src tests/test_esa_balanced_sequence_objective.py tests/test_esa_balanced_sequence_fit_lifecycle.py tests/test_esa_gradient_reference.py tests/test_esa_matched_scope_cohort.py
+      - run: python scripts/probe_esa_balanced_sequence_source.py --phase download-model
+      - name: Independent public synthetic source construction
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_balanced_sequence_source.py --phase train --task ${{ matrix.arm }} --output result
+      - name: Frozen held source qualification
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_balanced_sequence_source.py --phase eval --task ${{ matrix.arm }} --output result
+      - name: Independent native cold source evaluation
+        run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_esa_balanced_sequence_source.py --phase cold --task ${{ matrix.arm }} --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esa2j-native-${{ matrix.arm }}
+          path: result/
+          if-no-files-found: warn
