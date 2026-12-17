@@ -1,0 +1,33 @@
+name: FSA0 mathematical reference
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/fsa_reference.py'
+      - 'tests/test_fsa_reference.py'
+      - 'scripts/probe_fsa_reference.py'
+      - '.github/workflows/fsa0-reference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -e ".[test]" numpy==2.3.5
+          python -m pytest -q tests/test_fsa_reference.py
+          python scripts/probe_fsa_reference.py --output report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fsa0-${{ matrix.os }}
+          path: report.json
