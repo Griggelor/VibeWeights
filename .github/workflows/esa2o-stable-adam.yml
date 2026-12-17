@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'src/vibeweights/esa_stable_adam_protocol.py'
-      - 'scripts/probe_esa_stable_adam_protocol.py'
+      - 'scripts/probe_esa_fresh_stable_adam.py'
       - 'tests/test_esa_stable_adam_protocol.py'
       - '.github/workflows/esa2o-stable-adam.yml'
   workflow_dispatch:
