@@ -34,8 +34,11 @@ def audit(db,session,*,portable_scores=False):
         heads[kind]={(o,rev):(ep,previous,json.loads(w),h) for o,rev,ep,previous,w,h in raw}
         require(len(heads[kind])==len(raw),'unique stored joint revisions')
         states[kind]={};seen[kind]=set();counts[kind]=0
-    calls=0;stratified_profile=None
+    calls=0;stratified_profile=None;canonical_profile=None
     def scalar(kind,ep,o,field,recorded,w,x):
+        if kind=='publication' and canonical_profile:
+            from .social_canonical_publication import exact_score
+            return exact_score(w,x)
         actual=float(w@x)
         if not portable_scores:return actual
         error=check_score(recorded,w,x)
@@ -51,6 +54,11 @@ def audit(db,session,*,portable_scores=False):
         stratified=bool(b.get('joint_stratified_publication'))
         if stratified_profile is None:stratified_profile=stratified
         require(stratified_profile==stratified,'fixed joint publication learning profile')
+        canonical=bool(b.get('joint_canonical_publication'))
+        if canonical_profile is None:canonical_profile=canonical
+        require(canonical_profile==canonical and not (canonical and stratified),'fixed canonical publication learning profile')
+        from .social_canonical_publication import profile
+        profile(db,session,canonical)
         res=nt['public_learning_resolution'];requested=res['requested_learning'];effective=res['effective_learning']
         require(type(requested) is bool and type(effective) is bool,'explicit joint learning flags')
         comm=nt['communication'];rr=nt['reception'];public=comm['published']
@@ -83,7 +91,11 @@ def audit(db,session,*,portable_scores=False):
                 before=scalar(kind,ep,o,'before',u['before'],w,x)
                 require(before==part['decisions'][o]['score'],'exact joint update input score')
                 fit_receipt=None
-                if kind=='publication' and stratified:
+                if kind=='publication' and canonical:
+                    from .social_canonical_publication import fit
+                    from .social_publication_stratified import history
+                    new,fit_receipt=fit(x,reward,history(db,session,o,rev,len(x),joint=True,canonical=True))
+                elif kind=='publication' and stratified:
                     from .social_publication_stratified import fit,history
                     new,fit_receipt=fit(x,reward,history(db,session,o,rev,len(x),joint=True))
                 else:new=w+lr*(reward-before)*x
