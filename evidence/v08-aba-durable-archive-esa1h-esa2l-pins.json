@@ -1,0 +1,124 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-17",
+  "target": "c3d2bc138f7777b1c78bfbbcd86f0440cb503392",
+  "draft": true,
+  "scope": "Eleven completed synthetic public research ESA originals including negative competence results, actual refusal and gradient diagnostics. No historical private observations, production or pooling permission. Failed ESA2g run separately pinned in status, not in successful-run archive.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-esa1h-esa2l",
+      "artifacts": [
+        {
+          "run": 49917228295,
+          "head_sha": "a349b0ef384ac766e0b97e48bf6ca7e2bbdf266b",
+          "id": 17061736187,
+          "bytes": 17584,
+          "sha256": "c27c8b4df8fbde2f4c0818110a18baa9fad73df3b8c0e99f5f601f9db3fafc43",
+          "name": "artifact-17061736187.zip",
+          "provider_name": "esa1h-capsule-source-diagnostic",
+          "expires_at": "2027-03-16T22:08:53Z"
+        },
+        {
+          "run": 49917635670,
+          "head_sha": "48174c3788adc4e7d2f246b350b2b15c5f98b71a",
+          "id": 17066048897,
+          "bytes": 39780559,
+          "sha256": "27ab5d6a4f738e3d50de866478f83ad1b6e2203f7d660a85a0374825e13df4a9",
+          "name": "artifact-17066048897.zip",
+          "provider_name": "esa2a-native-lantern",
+          "expires_at": "2027-03-16T22:10:55Z"
+        },
+        {
+          "run": 49917635670,
+          "head_sha": "48174c3788adc4e7d2f246b350b2b15c5f98b71a",
+          "id": 17061036936,
+          "bytes": 39779920,
+          "sha256": "b2a650f652e65caf1223cb8cfdb89623216eddffd288f834c367de6662de0d38",
+          "name": "artifact-17061036936.zip",
+          "provider_name": "esa2a-native-capsule",
+          "expires_at": "2027-03-16T22:10:55Z"
+        },
+        {
+          "run": 49922639351,
+          "head_sha": "7eaf2f3ff96875b7e1b67365ad8b714dfcb8ebeb",
+          "id": 17061344334,
+          "bytes": 450591,
+          "sha256": "369387564a91c999f6e06780cd8fafa78bf9fe1d7df3d3c597e280ba05c1b84a",
+          "name": "artifact-17061344334.zip",
+          "provider_name": "esa2e-full-cohort-gradient-reference",
+          "expires_at": "2027-03-16T22:37:01Z"
+        },
+        {
+          "run": 49931388382,
+          "head_sha": "a8d42e2676267ef03bdf56c9b861b9b29e5cf2cf",
+          "id": 17062795248,
+          "bytes": 12971928,
+          "sha256": "397ac43b01b8313c5616727d1e8ee94040fea8501d3a472038b4cc8817dde1a5",
+          "name": "artifact-17062795248.zip",
+          "provider_name": "esa2h-native-scope-diagnostic",
+          "expires_at": "2027-03-16T23:25:47Z"
+        },
+        {
+          "run": 50015526904,
+          "head_sha": "d4cf3a723cbe944f6199af8aaddd62f6c7e83dad",
+          "id": 17106635734,
+          "bytes": 39782385,
+          "sha256": "2fdbf2b41ab606c33a5d0cdf72a0612ee5a70150524721c1e2e0d5e018eb3981",
+          "name": "artifact-17106635734.zip",
+          "provider_name": "esa2i-native-capsule",
+          "expires_at": "2027-03-17T08:58:53Z"
+        },
+        {
+          "run": 50016189179,
+          "head_sha": "19341c8debb1536bea527cac6e6a702fffc2dfc5",
+          "id": 17104187276,
+          "bytes": 39781884,
+          "sha256": "eb490ea47e7c0bea6ee32e593666d72f7cc6244fde51e521d5ab82b09e7763e0",
+          "name": "artifact-17104187276.zip",
+          "provider_name": "esa2j-native-lantern",
+          "expires_at": "2027-03-17T09:02:35Z"
+        },
+        {
+          "run": 50017023446,
+          "head_sha": "5fc6c2546fd1499cd16ab0847a25ca6eaf30ede5",
+          "id": 17103703649,
+          "bytes": 39782396,
+          "sha256": "a52ee1b91f9c11830f11b2433d03e740d9d0cd90764eb6bc35dd2c5be763a77e",
+          "name": "artifact-17103703649.zip",
+          "provider_name": "esa2i-native-capsule",
+          "expires_at": "2027-03-17T09:07:16Z"
+        },
+        {
+          "run": 50017023406,
+          "head_sha": "5fc6c2546fd1499cd16ab0847a25ca6eaf30ede5",
+          "id": 17103218615,
+          "bytes": 39781884,
+          "sha256": "65c6290dda346c6406cf6b6255c1d3988d3f737355b1153f2483aeb3f092a988",
+          "name": "artifact-17103218615.zip",
+          "provider_name": "esa2j-native-lantern",
+          "expires_at": "2027-03-17T09:07:16Z"
+        },
+        {
+          "run": 50025232375,
+          "head_sha": "c3d2bc138f7777b1c78bfbbcd86f0440cb503392",
+          "id": 17107884717,
+          "bytes": 454123,
+          "sha256": "810c2dc0ca40f9ee17681e505d0196354c80328b3cb1429abd32a6c450a752b0",
+          "name": "artifact-17107884717.zip",
+          "provider_name": "esa2l-lantern-gradient",
+          "expires_at": "2027-03-17T09:53:02Z"
+        },
+        {
+          "run": 50025232375,
+          "head_sha": "c3d2bc138f7777b1c78bfbbcd86f0440cb503392",
+          "id": 17102292236,
+          "bytes": 2049,
+          "sha256": "5894aa26aa39d4dd2eb15bb7049ededc5aa7cc42c041b16578c32ba2fef0b8d8",
+          "name": "artifact-17102292236.zip",
+          "provider_name": "esa2l-pair-refusal",
+          "expires_at": "2027-03-17T09:53:02Z"
+        }
+      ]
+    }
+  }
+}
