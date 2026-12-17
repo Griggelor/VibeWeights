@@ -49,12 +49,14 @@ def head(db,session,owner,width):
             for u in receipt['native_text']['communication']['updates']),'communication head receipt binding')
     return torch.tensor(w,dtype=torch.float32),rev,sha
 
-def decide(db,session,impulse,proposals):
+def decide(db,session,impulse,proposals,*,canonical=False):
     install(db)
+    from .social_canonical_publication import profile,exact_score
+    profile(db,session,canonical,create=True)
     decisions={};local={}
     for owner,v in sorted(proposals.items()):
         x=feature(impulse,v);w,rev,sha=head(db,session,owner,len(x))
-        score=float(w@x)
+        score=exact_score(w,x) if canonical else float(w@x)
         decisions[owner]=dict(score=score,publish=score>=0.,revision=rev,head_sha256=sha,feature_sha256=pin(x.tolist()),
                              proposal_sha256=pin(v))
         local[owner]=(x,w,rev,sha)
@@ -76,9 +78,11 @@ def learn(db,session,episode,local,decisions,assessment,empty,solo,*,enabled,str
         decisions=decisions,evidence=evidence,updates=updates,all_decisions_before_oracle=True,
         counterfactual_private_proposals_not_published=True,central_assignment=False,release_authorized=False)
 
-def commit_updates(db,session,episode,local,rewards,*,enabled,stratified=False,joint_stratified=False):
+def commit_updates(db,session,episode,local,rewards,*,enabled,stratified=False,joint_stratified=False,canonical=False):
     """Same local material update for independent and public-exchange modes."""
-    require(not (stratified and joint_stratified),'separate stratified publication profiles')
+    require(sum(bool(v) for v in (stratified,joint_stratified,canonical))<=1,'separate stratified publication profiles')
+    from .social_canonical_publication import profile,exact_score
+    profile(db,session,canonical)
     stratified=bool(stratified or joint_stratified)
     updates=[]
     if enabled:
@@ -86,9 +90,13 @@ def commit_updates(db,session,episode,local,rewards,*,enabled,stratified=False,j
             if reward is None:continue
             require(type(reward) in (float,int) and math.isfinite(reward) and -1<=reward<=1,
                     'bounded local communication target')
-            x,w,rev,prior=local[owner];before=float(w@x)
+            x,w,rev,prior=local[owner];before=exact_score(w,x) if canonical else float(w@x)
             fit_receipt=None
-            if stratified:
+            if canonical:
+                from .social_canonical_publication import fit
+                from .social_publication_stratified import history
+                w,fit_receipt=fit(x,reward,history(db,session,owner,rev,len(x),joint=True,canonical=True))
+            elif stratified:
                 from .social_publication_stratified import fit,history
                 w,fit_receipt=fit(x,reward,history(db,session,owner,rev,len(x),joint=joint_stratified))
             else:w=w+LR*(reward-before)*x
@@ -96,7 +104,7 @@ def commit_updates(db,session,episode,local,rewards,*,enabled,stratified=False,j
             weights=w.tolist();sha=pin([CONTRACT,session,owner,rev+1,episode,prior,weights])
             db.execute('INSERT INTO social_communication_heads_v1 VALUES(?,?,?,?,?,?,?)',
                 (session,owner,rev+1,episode,prior,json.dumps(weights,separators=(',',':')),sha))
-            row=dict(owner=owner,revision=rev+1,sha256=sha,target=reward,before=before,after=float(w@x))
-            if stratified:row['fit']=fit_receipt
+            row=dict(owner=owner,revision=rev+1,sha256=sha,target=reward,before=before,after=exact_score(w,x) if canonical else float(w@x))
+            if stratified or canonical:row['fit']=fit_receipt
             updates.append(row)
     return updates
