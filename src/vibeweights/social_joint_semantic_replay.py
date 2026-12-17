@@ -152,6 +152,12 @@ def audit_episode(rec):
         require(b['joint_stratified_publication']==b.get('resolved_public_semantic_learning')==1
             and not b.get('consented_publication_control') and all('fit' in u for u in comm['updates']),
             'explicit joint stratified publication receipt')
+    elif b.get('joint_canonical_publication'):
+        from .social_canonical_ridge_reference import POLICY as CANONICAL
+        require(b['joint_canonical_publication']==b.get('resolved_public_semantic_learning')==1
+            and not b.get('consented_publication_control') and not b.get('joint_stratified_publication')
+            and all(u.get('fit',{}).get('policy')==CANONICAL for u in comm['updates']),
+            'explicit canonical joint publication receipt')
     else:require(all('fit' not in u for u in comm['updates']),'legacy joint publication update contract')
     for part in (rr,comm):
         eligible=[o for o in sorted(part['evidence']) if part['evidence'][o]['target'] is not None]

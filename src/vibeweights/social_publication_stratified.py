@@ -39,8 +39,8 @@ def fit(x,reward,history):
     return result,dict(policy=POLICY,scan=SCAN,per_sign=PER_SIGN,ridge=RIDGE,scanned=len(history),
         observations=n,sign_counts={str(k):len(v) for k,v in groups.items()},sources=sources)
 
-def history(db,session,owner,revision,width,*,joint=False):
-    require(type(joint) is bool,'explicit publication history profile')
+def history(db,session,owner,revision,width,*,joint=False,canonical=False):
+    require(type(joint) is bool and type(canonical) is bool and (not canonical or joint),'explicit publication history profile')
     rows=db.execute('''SELECT h.revision,h.episode,h.previous,h.weights,h.sha,e.receipt,e.receipt_sha,e.spec_sha
         FROM social_communication_heads_v1 h LEFT JOIN social_episodes_v1 e
         ON h.session=e.session AND h.episode=e.episode WHERE h.session=? AND h.owner=? AND h.revision<=?
@@ -58,10 +58,14 @@ def history(db,session,owner,revision,width,*,joint=False):
                 and rec['spec_sha256']==spec and len(updates)==1 and updates[0]['sha256']==digest
                 and nt['budget'].get('local_communication')==1,'exact publication replay evidence')
             if joint:
-                require(nt['budget'].get('joint_stratified_publication')==nt['budget'].get('resolved_public_semantic_learning')==1
+                profile_key='joint_canonical_publication' if canonical else 'joint_stratified_publication'
+                require(nt['budget'].get(profile_key)==nt['budget'].get('resolved_public_semantic_learning')==1
                     and nt['budget'].get('joint_social')==1 and owner in c['published']
                     and owner in nt['exchange']['initial'] and 'fit' in updates[0]
                     and nt['public_learning_resolution']['effective_learning'],'exact previously observed joint publication history')
+                if canonical:
+                    from .social_canonical_ridge_reference import POLICY as CANONICAL
+                    require(updates[0]['fit']['policy']==CANONICAL,'exact canonical publication causal history')
                 proposal=nt['exchange']['initial'][owner];y=c['evidence'][owner]['target']
                 require(c['decisions'][owner]['proposal_sha256']==pin(proposal),'exact original public initial proposal')
             else:
