@@ -1,0 +1,3 @@
+# LGM0/1 reference
+
+Implements the synthetic portion of PR865 on exact FSA0 PR858. Augmented FP64 least squares, positive ridge, PSD Fisher with signed cross terms, numerical rank refusal, stationarity and condition diagnostics. Independent normal-equation tests, rank deficiency, invalid inputs, matched material norm control in identity basis, nonorthogonal material example. Tiny negative eigenvalues within tolerance clipped to zero. No native fit, no source pooling, no semantic or global KL claim. Native LGM2 remains gated. Linux/Windows focused CI and existing FSA regression.
