@@ -1,0 +1,36 @@
+name: FSA1b original calibration and precision audit
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/fsa_calibration_audit.py'
+      - 'tests/test_fsa_calibration_audit.py'
+      - 'scripts/audit_fsa1_calibration.py'
+      - '.github/workflows/fsa1b-calibration-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e ".[test]" numpy==2.3.5 safetensors==0.7.0
+          python -m pytest -q tests/test_fsa_reference.py tests/test_fsa_calibration_audit.py
+      - name: Fetch exact original FSA1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17142008729/zip" > original.zip
+      - run: python scripts/audit_fsa1_calibration.py --zip original.zip --output review.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fsa1b-original-calibration-audit
+          path: review.json
