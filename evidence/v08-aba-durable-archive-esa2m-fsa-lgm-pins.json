@@ -1,0 +1,114 @@
+{
+  "contract": "aba-raw-evidence-archive-v1",
+  "date": "2026-12-17",
+  "target": "bdaaf36cedf1637f6703f577f1df40099cc0932c",
+  "draft": true,
+  "scope": "Exact original dev675 public outcome audit (not owner-local journals), FSA0/1 synthetic geometry, ESA2m original practice diagnostics, ESA2n synthetic frozen protocols, LGM synthetic Pareto. No new grants or production release. Restricted original social journals remain separately pinned.",
+  "groups": {
+    "recent": {
+      "tag": "aba-raw-evidence-esa2m-fsa-lgm",
+      "artifacts": [
+        {
+          "run": 50107876478,
+          "head_sha": "3bebf3ae56f7d7cf2a57181d4db23ba2de355d1f",
+          "id": 17142120024,
+          "bytes": 8708,
+          "sha256": "915b719e3d064cda8a1cb872d246c7f6d28e463695c362c6efd80cfbe8101b90",
+          "name": "artifact-17142120024.zip",
+          "provider_name": "dev675-original-canonical-runtime-audit",
+          "expires_at": "2027-03-17T16:59:23Z"
+        },
+        {
+          "run": 50108125646,
+          "head_sha": "1e0e6c8328599029ea5a5dae6d941613ceae43d7",
+          "id": 17141663191,
+          "bytes": 593,
+          "sha256": "7c9e0837f3f2c3883e78c91ff98ab2683d5c7d85fea02df5492de6b1ab69227e",
+          "name": "artifact-17141663191.zip",
+          "provider_name": "fsa0-ubuntu-latest",
+          "expires_at": "2027-03-17T17:00:31Z"
+        },
+        {
+          "run": 50108125646,
+          "head_sha": "1e0e6c8328599029ea5a5dae6d941613ceae43d7",
+          "id": 17141609535,
+          "bytes": 593,
+          "sha256": "3fdc019607659843d8ebdbda8f921eb266bf6163cc8477a1c51d1abcfdfa8809",
+          "name": "artifact-17141609535.zip",
+          "provider_name": "fsa0-windows-latest",
+          "expires_at": "2027-03-17T17:00:31Z"
+        },
+        {
+          "run": 50109229646,
+          "head_sha": "fe6aac1fded79f4ca0447ba52203750f40aa222d",
+          "id": 17146560484,
+          "bytes": 8057,
+          "sha256": "d395e16c5d309cb30cdfcc66b0c5058a5f97d7c4854b9e297f419061e23a24fd",
+          "name": "artifact-17146560484.zip",
+          "provider_name": "esa2m-capsule",
+          "expires_at": "2027-03-17T17:05:31Z"
+        },
+        {
+          "run": 50109229646,
+          "head_sha": "fe6aac1fded79f4ca0447ba52203750f40aa222d",
+          "id": 17145285955,
+          "bytes": 7903,
+          "sha256": "2072917035624648880eba5b5c7de2ac52e3788e004bdd61548e9302077a8ca6",
+          "name": "artifact-17145285955.zip",
+          "provider_name": "esa2m-lantern",
+          "expires_at": "2027-03-17T17:05:31Z"
+        },
+        {
+          "run": 50109641518,
+          "head_sha": "5585ee511186a49ffa2296eee37453b388c29ff5",
+          "id": 17143631052,
+          "bytes": 4040,
+          "sha256": "5b3b768193120a8e17bb8c0dd793fb5ef105151825e6c78b93fdfff0b289ed7b",
+          "name": "artifact-17143631052.zip",
+          "provider_name": "esa2n-frozen-windows-latest",
+          "expires_at": "2027-03-17T17:07:24Z"
+        },
+        {
+          "run": 50109641518,
+          "head_sha": "5585ee511186a49ffa2296eee37453b388c29ff5",
+          "id": 17142216213,
+          "bytes": 4040,
+          "sha256": "5e0d7a7344bd59738a94e7089e473735905f0f9fb74e9e7c5c1878dce012552e",
+          "name": "artifact-17142216213.zip",
+          "provider_name": "esa2n-frozen-ubuntu-latest",
+          "expires_at": "2027-03-17T17:07:24Z"
+        },
+        {
+          "run": 50110078282,
+          "head_sha": "0333454e590f242492f9cb0972293b5d8bebf195",
+          "id": 17142008729,
+          "bytes": 87231746,
+          "sha256": "afeb835560bd3ea2fede86721aaa7714260608ba676278439e776a710f41ff25",
+          "name": "artifact-17142008729.zip",
+          "provider_name": "fsa1-native-tail-geometry",
+          "expires_at": "2027-03-17T17:09:26Z"
+        },
+        {
+          "run": 50149829439,
+          "head_sha": "38cecaeb3adb9658957c4bfc2ef65f7d12e271ec",
+          "id": 17161165961,
+          "bytes": 6251,
+          "sha256": "fd9539464a7fc6d11a0cffbe0bc172e0626e6917d41e58622db48498aaa12b65",
+          "name": "artifact-17161165961.zip",
+          "provider_name": "lgm-pareto-windows-latest",
+          "expires_at": "2027-03-17T20:25:51Z"
+        },
+        {
+          "run": 50149829439,
+          "head_sha": "38cecaeb3adb9658957c4bfc2ef65f7d12e271ec",
+          "id": 17160737219,
+          "bytes": 6203,
+          "sha256": "0ef4a6bee6f032e8c4346a32b8077a220865320220eb10407c651bee136b8b79",
+          "name": "artifact-17160737219.zip",
+          "provider_name": "lgm-pareto-ubuntu-latest",
+          "expires_at": "2027-03-17T20:25:51Z"
+        }
+      ]
+    }
+  }
+}
