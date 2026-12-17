@@ -1,0 +1,57 @@
+name: LGM2a native geometry control
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/lgm_native_control.py'
+      - 'scripts/probe_lgm_native_control.py'
+      - 'tests/test_lgm_native_control.py'
+      - '.github/workflows/lgm2a-native-control.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: native/src:native/scripts:scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          path: native
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git -C native rev-parse HEAD)" = 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
+          cp src/vibeweights/{fsa_reference,lgm_reference,lgm_native_control,esa_rounding,esa_public_cohort,esa_route_metrics}.py native/src/vibeweights/
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5
+          python -m pip install -e "./native[fragments,test]" safetensors==0.7.0 packaging==25.0
+          python -m pytest -q -o pythonpath=native/src tests/test_fsa_reference.py tests/test_lgm_native_control.py
+      - name: Fetch exact FSA1 original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17142008729/zip" > original.zip
+      - run: python scripts/probe_lgm_native_control.py --phase download-model
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_lgm_native_control.py --phase run --zip original.zip --output result
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_lgm_native_control.py --phase cold --zip original.zip --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lgm2a-native-geometry-control
+          path: result/
+          if-no-files-found: warn
