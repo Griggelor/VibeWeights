@@ -1,0 +1,3 @@
+# FSA1b original calibration/precision audit
+
+Exact original FSA1 raw artifact, all tensor identities and 90 KL metrics recomputed; compare calibration mean vs sum PSD envelope and maximum observed spectral isotropic envelope on original validation Gram matrices, directional predictions and native factor/merged KL amplification. Sum dominates observed calibration PSD matrices but not unseen contexts. Existing validation already observed, retrospective only, no tuning or new qualification. Original results remain unchanged. No model load, no new generation, no selected regularizer.
