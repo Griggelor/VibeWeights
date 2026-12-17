@@ -1,0 +1,5 @@
+# dev675 — independent original canonical runtime audit
+
+Dev674 run50025097547 both worlds SUCCESS, full CPU50025097503 PASS. Dotted artifact17110603861 ZIP3e54de4800efeb999c70e1dade773e9703ef2da91829a3ce9affcec36aec99e0 report7e8eea7c7368eb57ac5e78a1dde62f97474667fc5ced8e1e0a31b2412225be13; ribbed17111808143 ZIP051258684553ff03a295674aed6ca8a2d8aa5bf1fdc099f3585f88db75dbd985 report8f5b22f53e8bd0644149572ff43f3aaf9485dbf121f00983181d9394c6e46aae. Locally downloaded SHA/CRC and cold report bindings checked. Both arms125 actual native calls each, 41 held; group5/16, receiver2/16, helpful source publication3/8 each. Numerically different policy, same aggregate observed outcomes, not semantic improvement. Historical cold, not fresh regeneration.
+
+Reuse exact original dev671 read-only audit with current original cohort and fit/profile binding, neutral starts, all public annotations, chronological receipts, frozen held and independent strict/portable four-head replay. Require exact persisted canonical marker and absence of mixed history. No private classification, no tolerance or waiver, green report job not necessarily strict pass. No admission.
