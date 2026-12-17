@@ -1,0 +1,41 @@
+name: ESA2n prospective scope protocol freeze
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/esa_fresh_scope_protocol.py'
+      - 'tests/test_esa_fresh_scope_protocol.py'
+      - 'scripts/freeze_esa_fresh_scope.py'
+      - '.github/workflows/esa2n-scope-protocol.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  freeze:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -e ".[test]"
+          python -m pytest -q tests/test_esa_fresh_scope_protocol.py
+          python scripts/freeze_esa_fresh_scope.py --output result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: esa2n-frozen-${{ matrix.os }}
+          path: result/
+  parity:
+    needs: freeze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: esa2n-frozen-*
+          path: frozen
+      - run: diff -r frozen/esa2n-frozen-ubuntu-latest frozen/esa2n-frozen-windows-latest
