@@ -1,0 +1,3 @@
+# ESA2o fresh stable Adam
+
+Separate synthetic-only research grant on frozen ESA2n. Matched balanced objective, same 13 practice rows including actual parent anchors, aligned rank4, 16 steps, .03 cap, original .02 versus .00125 selected from historical first-step diagnostic, common new full-native gradient probe. All per-step stratum/last-target CE, gradient, cap and step norms; export both exact materials. Select on four development rows only, controls first then acquisition then reduced on tie. Persist selection before nine held rows; parent and selected child only, exact independent cold. No calibration used, no pooling even if source gate passes, no admission. Original negative evidence preserved. Failure is recorded, not retuned.
