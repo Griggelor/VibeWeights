@@ -1,0 +1,3 @@
+# ESA/FSA/LGM current original archive
+
+Ten newly pinned original ZIPs (dev675 public outcome audit, FSA0 both platforms, ESA2m both original diagnostics, ESA2n both frozen protocols, FSA1 native geometry, LGM Pareto both platforms). Exact provider metadata, SHA, size, expiry, original run head, existing byte-preserving verifier and main-only draft path. Prior 32 verified ESA candidates separate; no claim of durable publication. Excludes owner-local social journals and dev676 recipient-view receipts pending separate authorization review. No new grants, no qualification. All ten artifacts previously downloaded and read; candidate verification must independently fetch exact original bytes.
