@@ -39,7 +39,7 @@ jobs:
           python-version: '3.12'
       - run: |
           test "$(git -C native rev-parse HEAD)" = 3c2a4e94ecb9aca3d5c0303e8d333c435269e8ea
-          cp src/vibeweights/{esa_rounding,esa_public_cohort,esa_matched_scope_cohort,esa_gradient_reference,esa_material_plan,esa_factor,esa_assimilation_plan,esa2_assimilation_plan,esa2_assimilation_cohort}.py native/src/vibeweights/
+          cp src/vibeweights/{esa_rounding,esa_public_cohort,esa_matched_scope_cohort,esa_gradient_reference,esa_material_plan,esa_factor,esa_assimilation_cohort,esa_assimilation_plan,esa2_assimilation_plan,esa2_assimilation_cohort}.py native/src/vibeweights/
           python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install numpy==2.3.5
           python -m pip install -e "./native[fragments,test]" safetensors==0.7.0 packaging==25.0
