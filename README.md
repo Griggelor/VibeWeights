@@ -13,12 +13,12 @@ VibeWeights investigates a persistent population of heterogeneous experts that c
 
 ## Current status
 
-Snapshot: **2026-12-16**. The repository has an integrated implementation line and a separate, stacked experimental research line. They are not interchangeable.
+Snapshot: **2026-12-17**. The repository has an integrated implementation line and a separate, stacked experimental research line. They are not interchangeable.
 
 | Milestone | State at snapshot |
 |---|---|
-| Integrated main | dev350 ([exact merge](https://github.com/Griggelor/VibeWeights/commit/332b45a266cc96518df23a46f6d25963a75064e6)); post-merge CPU pending at snapshot |
-| Research frontier | dev646 ([PR #798](https://github.com/Griggelor/VibeWeights/pull/798)); [103 focused tests passed](https://github.com/Griggelor/VibeWeights/actions/runs/49723331164) |
+| Integrated main | dev350 ([exact merge](https://github.com/Griggelor/VibeWeights/commit/332b45a266cc96518df23a46f6d25963a75064e6)); [post-documentation CPU all four PASS](https://github.com/Griggelor/VibeWeights/actions/runs/49880924655) |
+| Research frontier | dev674 ([PR #855](https://github.com/Griggelor/VibeWeights/pull/855)) and ESA2l ([PR #853](https://github.com/Griggelor/VibeWeights/pull/853)); full CPU passed on both, native dev674 active |
 | Python package metadata | `0.8.0.dev28` (not the research milestone or a new release) |
 | Scientific qualification | Bounded technical and cooperation results; no general autonomous semantic learning, foreign assimilation or production admission |
 | Target hardware | Windows 11 / AMD Strix Halo; physical GPU/UMA acceptance still open |
@@ -75,7 +75,7 @@ See the [population-first architecture](https://github.com/Griggelor/VibeWeights
 
 Research distinguishes structural reproducibility, actual native execution, semantic competence, causal utility, retention, generalization and operational admission. Experiments preserve source identities, exact material and original negative outcomes, separate practice and held tasks, and use matched controls where applicable. A retrospective assessment never replaces an original score or a historical update.
 
-Current priority: **evolutionary learning from conversation**, meaningful reception and cooperation, retention and scope-sensitive semantic learning. The latest status describes the actual limits and running experiments.
+Current priority: **evolutionary learning from conversation**, scope-sensitive semantic learning, optimization stability, collective evidence handling, retention and controlled integration. [Fisher-aware Subspace Assimilation (FSA)](docs/FSA_FISHER_AWARE_SUBSPACE_ASSIMILATION.md) is a new research proposal for functional drift measurement, not an implemented or qualified merge method. The existing source qualification gates remain in force.
 
 ## Quick start — integrated reference implementation
 
@@ -105,7 +105,8 @@ Optional native fragment dependencies: `python -m pip install -e ".[test,fragmen
 | Start with | Scope |
 |---|---|
 | [Current research status](docs/CURRENT_RESEARCH_STATUS.md) | Single dated status snapshot, exact refs, evidence, blockers |
-| [Active roadmap](docs/ACTIVE_ROADMAP.md) | Priorities, acceptance gates, integration discipline |
+| [Active roadmap](docs/ACTIVE_ROADMAP.md) | Priorities, dependencies, acceptance gates, integration discipline |
+| [Fisher-aware Subspace Assimilation](docs/FSA_FISHER_AWARE_SUBSPACE_ASSIMILATION.md) | Proposed functional drift metrics, matched controls and gated research stages |
 | [Population-first architecture](https://github.com/Griggelor/VibeWeights/blob/aca08b6ca0cd3c504521634b86246c7efa5972b7/docs/POPULATION_FIRST_LEARNING_ARCHITECTURE.md) | Current research target and user decisions |
 | [Evolutionary conversational learning](https://github.com/Griggelor/VibeWeights/blob/aca08b6ca0cd3c504521634b86246c7efa5972b7/docs/EVOLUTIONARY_CONVERSATIONAL_LEARNING.md) | Semantic learning priority |
 | [Recursive evolutionary reasoning](https://github.com/Griggelor/VibeWeights/blob/aca08b6ca0cd3c504521634b86246c7efa5972b7/docs/RECURSIVE_EVOLUTIONARY_REASONING.md) | Four loops, local learning and latest results |
