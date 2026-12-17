@@ -1,0 +1,30 @@
+name: LGM synthetic Pareto study
+on:
+  pull_request:
+    paths:
+      - 'src/vibeweights/lgm_pareto.py'
+      - 'tests/test_lgm_pareto.py'
+      - 'scripts/probe_lgm_pareto.py'
+      - '.github/workflows/lgm-pareto.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -e ".[test]" numpy==2.3.5
+          python -m pytest -q tests/test_lgm_reference.py tests/test_lgm_pareto.py
+          python scripts/probe_lgm_pareto.py --output report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lgm-pareto-${{ matrix.os }}
+          path: report.json
