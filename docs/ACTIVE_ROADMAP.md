@@ -10,7 +10,7 @@ P0 = kritischer Pfad/Integrität; P1 = hoher Hebel parallel oder nach P0; P2 = a
 
 ## Entscheidung vom 18.12.2026
 
-Zuerst Originale sichern und den Entwicklungsstopp in den nächsten Versuch einbauen. P0-B und P0-C gemeinsam bearbeiten. P0-D dient als Vergleich ohne Gewichtsanpassung. P0-E bleibt unabhängig. Keine weitere native Optimiererserie, bis eine Intervention die beiden Fehlerarten auf Entwicklungsdaten trennt. FSA und LGM bleiben begrenzte numerische Arbeiten ohne Kompetenzanspruch.
+Entwicklungsstopp in ESA2q geprüft. Originale dauerhaft sichern. P0-B und P0-C gemeinsam bearbeiten. P0-D dient als Vergleich ohne Gewichtsanpassung. P0-E bleibt unabhängig. Keine weitere native Optimiererserie, bis eine Intervention die beiden Fehlerarten auf Entwicklungsdaten trennt. FSA und LGM bleiben begrenzte numerische Arbeiten ohne Kompetenzanspruch.
 
 ### ESA2p – warum die Wiederholung hier endet
 
@@ -18,7 +18,23 @@ Zuerst Originale sichern und den Entwicklungsstopp in den nächsten Versuch einb
 - PR868 wählt mit choose immer einen Arm. In den Originalen aus PR875 beantworten alle vier Entwicklungsarme das bekannte und das unbekannte Gegenstück mit Unknown. Alle vier nennen in Fall c den Wert des fremden Orts. Nur Tiles original und beide Disks-Arme lösen zusätzlich die lokale Ausnahme b. Damit fehlt bei allen die Unterscheidung bereits vor Held. Das erklärt keine interne Ursache und sagt keine einzelne Held-Antwort voraus.
 - Nachprüfung mit `unzip -p ARCHIV.zip report.json | python scripts/esa2p_screen.py` pro Original. Die neue Regel ist retrospektiv entwickelt und für den nächsten Versuch vorgeschlagen. Sie verändert weder PR868 noch dessen historische Auswahl. Vier Fälle sind ein Mindesttest, kein Generalisierungsnachweis.
 
-### Nächster entscheidender Vergleich
+### ESA2q – Ergebnis und nächste Entscheidung
+
+[PR877](https://github.com/Griggelor/VibeWeights/pull/877), Stand e92516d25b0f96eddb892b5d17246bd6754e81e1 auf PR854. [Lauf 50256548451](https://github.com/Griggelor/VibeWeights/actions/runs/50256548451) mit eingefrorenem Phi, 35 Generierungen und 35 exakten Wiederholungen in frischen Prozessen. Beide ZIP-Prüfsummen, CRC, Berichtbindung und unabhängige Neuauswertung der gespeicherten Antworten geprüft.
+
+| Welt | Rohtext Dev | Gruppiert Dev | Abschluss |
+|---|---:|---:|---|
+| Amber | 7/7 | 6/7 | nur Rohtext 5/7 |
+| Indigo | 6/7 | 5/7 | beide gestoppt |
+
+Alle vier Varianten bestanden die beiden Fremdort-Fälle und den leeren Fall auf Dev. Drei scheiterten bei umgekehrter Reihenfolge am bekannten Ort ohne Tagesausnahme. Amber Rohtext scheiterte auf neuen Ortsnamen bei beiden Reihenfolgen genau dieses Falls. Alle sechs Fehler waren ungültige Ausgaben unter der Einwortregel. Zwei endeten mit Unknown trotz bekannter Standardregel. Drei waren unvollständige Erklärungen. Indigo gruppiert nannte bei einer Ausnahme die richtige Farbe im Satz. Keine nachträgliche Aufwertung. Keine Evidenz für einen Vorteil der Gruppierung. Die Gewichtsanpassung bleibt ausgesetzt. Dieser Kontexttest erklärt die früheren Fehler nach Training noch nicht.
+
+Nächster Test ohne Training auf frischen Orten: explizite Rückfallregel („wenn es keine heutige Ausnahme gibt, gilt der Standard“) gegen bisherige Formulierung kreuzen mit neutralem Antwortpräfix vs unverändertem Ende. Werte und Reihenfolge tauschen. Einworttreffer, Abbruch, falsche Enthaltung und falsche Farbe getrennt erfassen. Nur prospektiv fixierte Entwicklungserfolge weiterführen.
+
+- amber 17209820157 sha256:cf2251755d034a898843f213940067ad7a46d4527841a3cf927c0abf04ae0ee4
+- indigo 17207894556 sha256:71afc95b8391a7348be28ea8fac2f119286dc929431d607042110c49590741ff
+
+### Ursprünglicher Vergleichsplan (durch ESA2q konkretisiert)
 
 Vorab frische Ortsnamen und vertauschte Werte einfrieren. Dieselben Fragen mit korrekter, fremder und fehlender Regel sowie lokaler Ausnahme paaren. Zuerst eingefrorener Parent mit Rohtext gegen denselben Parent mit lokal nach Ort gruppierter Evidenz, identische Fakten und keine Ziellabels im Zusatz. Reihenfolge ausbalancieren. Getrennt korrekte Sachantworten, falsches Unknown, fremde Übernahmen und Ausnahmen zählen. Wenn beide Varianten scheitern, zuerst Evidenzzuordnung untersuchen. Bei erfolgreichem Parent denselben Test vor und nach Gewichtsanpassung durchführen, um neu entstandene Fehler zu isolieren.
 
@@ -67,7 +83,7 @@ Für denselben ESA2n-Entwicklungssatztyp vor jeder Held-Auswertung screen(task, 
 ## Nächste Arbeitsrunde in dieser Reihenfolge
 
 1. **P0-A:** Originale von ESA2o PR868/LGM2a PR869 geprüft, drei ZIPs separat sichern; PR870 hat weitere zehn Archive verifiziert (42 vorbereitet, nicht dauerhaft abgelegt). PR871 unabhängiges mathematisches Integrationspaket: drei fokussierte Workflows PASS; combined-base CPU50154968806 PASS, nun exakten Main-Stand und Dokumentationsoverlay prüfen. PR864 historische Abhängigkeitskarte gezielt aktualisieren, kein pauschales Merge.
-2. **P0-B/C:** ESA2p vorziehen. Zuerst den oben beschriebenen Vergleich ohne Training und die Stoppregel im nächsten Runner umsetzen. Keine erneute Auswahl auf Tiles oder Disks.
+2. **P0-B/C:** ESA2q abgeschlossen. Rückfallregel und Ausgabeformat getrennt untersuchen. Kein Training vor stabiler Parent-Basis.
 3. **P1-F/G/H:** FSA0/1 und FSA1b Originalaudit abgeschlossen. Drei Kalibrationspräfixe reichen nicht für zuverlässige Abdeckung. Frische, breitere Kalibration/Validierung, exakte BF16/FP32 Pfade und tatsächlich gleiche Änderungsnormen getrennt untersuchen; FSA2 Reversion erst mit expliziten Kontrollen. Keine Fisher-Garantie aus drei Präfixen.
 4. **P1-LGM:** LGM0/1 und Pareto PR866/867 auf Linux/Windows bestanden. LGM2a ohne messbare Kalibrations-Margenänderung, LGM2b PR873 CI bestanden. LGM2c zuerst auf Praxisdaten mit zentralen FP32-Differenzen gegen Autograd prüfen. BF16-Faktor und Merge getrennt gegen unveränderten Parent messen, Nullschritt und beide Vorzeichen einschließen. Bei fehlender Auflösung keine Rangfolge ableiten. Danach prospektive native CE-Jacobian/Gradient-Probe und tatsächliche Praxis-CE- sowie Rundungsdiagnose in einer frischen kleinen Basis. Erst nach geprüften Referenzen semantische matched Adam/Ridge/Fisher-Arme. Volltext/Code/Lizenz des Papers arXiv:2612.23287 noch offen; eigene Verfahren ausdrücklich keine Replikation.
 5. **P0-D/E:** Dev674/675 originale kanonische Replay-Integrität abgeschlossen, kein semantischer Nutzen. Dev676 12/16 vs 8/16, Fork0/2 beiderseits; frische getrennte Evidenzsichten und Konflikt-/Revisionsexperimente vorbereiten, keine erzwungene zentrale Antwort.
