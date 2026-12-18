@@ -13,12 +13,12 @@ VibeWeights investigates a persistent population of heterogeneous experts that c
 
 ## Current status
 
-Snapshot: **2026-12-17 evening**. The repository has an integrated implementation line and a separate, stacked experimental research line. They are not interchangeable.
+Snapshot: **2026-12-18**. The repository has an integrated implementation line and a separate, stacked experimental research line. They are not interchangeable.
 
 | Milestone | State at snapshot |
 |---|---|
 | Integrated main | dev350 ([exact merge](https://github.com/Griggelor/VibeWeights/commit/332b45a266cc96518df23a46f6d25963a75064e6)); [post-documentation CPU all four PASS](https://github.com/Griggelor/VibeWeights/actions/runs/49880924655) |
-| Research frontier | dev676 [PR863](https://github.com/Griggelor/VibeWeights/pull/863), ESA2o [PR868](https://github.com/Griggelor/VibeWeights/pull/868), FSA1b [PR872](https://github.com/Griggelor/VibeWeights/pull/872), LGM2a/b [PR869](https://github.com/Griggelor/VibeWeights/pull/869)/[PR873](https://github.com/Griggelor/VibeWeights/pull/873); bounded technical evidence, active native experiments |
+| Research frontier | dev676 [PR863](https://github.com/Griggelor/VibeWeights/pull/863), ESA2o [PR868](https://github.com/Griggelor/VibeWeights/pull/868), FSA1b [PR872](https://github.com/Griggelor/VibeWeights/pull/872), LGM2a/b [PR869](https://github.com/Griggelor/VibeWeights/pull/869)/[PR873](https://github.com/Griggelor/VibeWeights/pull/873); bounded technical evidence, ESA2o refused on controls, LGM2a diagnostic complete |
 | Python package metadata | `0.8.0.dev28` (not the research milestone or a new release) |
 | Scientific qualification | Bounded technical and cooperation results; no general autonomous semantic learning, foreign assimilation or production admission |
 | Target hardware | Windows 11 / AMD Strix Halo; physical GPU/UMA acceptance still open |
