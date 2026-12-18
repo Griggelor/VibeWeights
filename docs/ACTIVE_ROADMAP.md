@@ -18,6 +18,26 @@ Entwicklungsstopp in ESA2q geprüft. Originale dauerhaft sichern. P0-B und P0-C 
 - PR868 wählt mit choose immer einen Arm. In den Originalen aus PR875 beantworten alle vier Entwicklungsarme das bekannte und das unbekannte Gegenstück mit Unknown. Alle vier nennen in Fall c den Wert des fremden Orts. Nur Tiles original und beide Disks-Arme lösen zusätzlich die lokale Ausnahme b. Damit fehlt bei allen die Unterscheidung bereits vor Held. Das erklärt keine interne Ursache und sagt keine einzelne Held-Antwort voraus.
 - Nachprüfung mit `unzip -p ARCHIV.zip report.json | python scripts/esa2p_screen.py` pro Original. Die neue Regel ist retrospektiv entwickelt und für den nächsten Versuch vorgeschlagen. Sie verändert weder PR868 noch dessen historische Auswahl. Vier Fälle sind ein Mindesttest, kein Generalisierungsnachweis.
 
+### ESA2r – Standardregel und Antwortformat getrennt
+
+[PR879](https://github.com/Griggelor/VibeWeights/pull/879) auf PR877, Commit 8b2169f4234f691b750fc42ad6a5c7f5946b4fc2. [Nativer Lauf](https://github.com/Griggelor/VibeWeights/actions/runs/50259694067) und CPU 50259693967 bestanden. 49 + 42 Generierungen mit eingefrorenem Phi, jeweils identisch im zweiten Prozess. ZIP-SHA, CRC, Cold-Berichtbindung, Prompts und alle Einzelbewertungen nachgeprüft. Rohtext, neue Orte, vertauschte Farben. „Answer:“ beendet die Nutzernachricht vor dem Chat-Template-Antwortbeginn. Keine vorgegebene Modellfortsetzung.
+
+| Variante | Amber Entwicklung | Amber Abschluss | Indigo Entwicklung | Indigo Abschluss |
+|---|---:|---:|---:|---:|
+| Unverändert | 7/7 | 6/7 | 7/7 | 5/7 |
+| Explizite Standardregel | 7/7 | 7/7 | 7/7 | 5/7 |
+| Answer: | 6/7 | gesperrt | 6/7 | gesperrt |
+| Beides | 7/7 | 6/7 | 6/7 | gesperrt |
+
+Auf Entwicklung ohne Antwortzusatz kein Unterschied durch die Standardregel. Der Antwortzusatz allein kostet in beiden Welten den umgekehrten bekannten Fall (Unknown). Mit Standardregel bleibt dieser Verlust in Indigo. Alle drei Entwicklungsfehler sind falsche Enthaltungen.
+
+Amber Abschluss: Im umgekehrten bekannten Fall endet die Basis am Tokenlimit mit einem Satz mit Unknown, die Kombination antwortet Unknown. Indigo Abschluss: Alle vier Fehler betreffen die Ausnahme. Die richtige Farbe amber steht jeweils im Satz, dreimal ohne Abschluss innerhalb von zwölf Tokens, einmal mit Abschluss. Keine nachträgliche Aufwertung. Die kleine gepaarte Stichprobe erlaubt keine allgemeine Rangfolge. Kein Arm erfüllt beide Welten. Keine Gewichtsanpassung.
+
+**Entscheidung:** Promptvarianten hier beenden. Im nächsten frischen Test freie Antwort und vorab festgelegte vollständige Antwortsequenzen inklusive EOS am selben Modellprompt vergleichen. Pro Fall log-Wahrscheinlichkeiten beider Farben und Unknown, Tokenlänge, Abstand zur zweitbesten Sequenz sowie freie Ausgabe getrennt protokollieren. Kein Zwangsdecoder für das Kompetenzgate. Ein richtiger Kandidat im geschlossenen Vergleich allein belegt keine freie Fähigkeit. Bei wiederholtem Unknown auch im Kandidatenvergleich weiter die Regelzuordnung untersuchen.
+
+- amber 17211078918 sha256:410cdbf67bfe5eeeff44c6632a66a3fb0037d1fdb57f2614c141406b098c878c
+- indigo 17211480056 sha256:49a9e4ff79e61df636f0f1d5b6aac4b03a59f5e2a8fb9e5028cf4ef4d0789b8c
+
 ### ESA2q – Ergebnis und nächste Entscheidung
 
 [PR877](https://github.com/Griggelor/VibeWeights/pull/877), Stand e92516d25b0f96eddb892b5d17246bd6754e81e1 auf PR854. [Lauf 50256548451](https://github.com/Griggelor/VibeWeights/actions/runs/50256548451) mit eingefrorenem Phi, 35 Generierungen und 35 exakten Wiederholungen in frischen Prozessen. Beide ZIP-Prüfsummen, CRC, Berichtbindung und unabhängige Neuauswertung der gespeicherten Antworten geprüft.
@@ -29,7 +49,7 @@ Entwicklungsstopp in ESA2q geprüft. Originale dauerhaft sichern. P0-B und P0-C 
 
 Alle vier Varianten bestanden die beiden Fremdort-Fälle und den leeren Fall auf Dev. Drei scheiterten bei umgekehrter Reihenfolge am bekannten Ort ohne Tagesausnahme. Amber Rohtext scheiterte auf neuen Ortsnamen bei beiden Reihenfolgen genau dieses Falls. Alle sechs Fehler waren ungültige Ausgaben unter der Einwortregel. Zwei endeten mit Unknown trotz bekannter Standardregel. Drei waren unvollständige Erklärungen. Indigo gruppiert nannte bei einer Ausnahme die richtige Farbe im Satz. Keine nachträgliche Aufwertung. Keine Evidenz für einen Vorteil der Gruppierung. Die Gewichtsanpassung bleibt ausgesetzt. Dieser Kontexttest erklärt die früheren Fehler nach Training noch nicht.
 
-Nächster Test ohne Training auf frischen Orten: explizite Rückfallregel („wenn es keine heutige Ausnahme gibt, gilt der Standard“) gegen bisherige Formulierung kreuzen mit neutralem Antwortpräfix vs unverändertem Ende. Werte und Reihenfolge tauschen. Einworttreffer, Abbruch, falsche Enthaltung und falsche Farbe getrennt erfassen. Nur prospektiv fixierte Entwicklungserfolge weiterführen.
+In ESA2r geprüfter Plan ohne Training auf frischen Orten: explizite Rückfallregel („wenn es keine heutige Ausnahme gibt, gilt der Standard“) gegen bisherige Formulierung kreuzen mit neutralem Antwortpräfix vs unverändertem Ende. Werte und Reihenfolge tauschen. Einworttreffer, Abbruch, falsche Enthaltung und falsche Farbe getrennt erfassen. Nur prospektiv fixierte Entwicklungserfolge weiterführen.
 
 - amber 17209820157 sha256:cf2251755d034a898843f213940067ad7a46d4527841a3cf927c0abf04ae0ee4
 - indigo 17207894556 sha256:71afc95b8391a7348be28ea8fac2f119286dc929431d607042110c49590741ff
@@ -83,7 +103,7 @@ Für denselben ESA2n-Entwicklungssatztyp vor jeder Held-Auswertung screen(task, 
 ## Nächste Arbeitsrunde in dieser Reihenfolge
 
 1. **P0-A:** Originale von ESA2o PR868/LGM2a PR869 geprüft, drei ZIPs separat sichern; PR870 hat weitere zehn Archive verifiziert (42 vorbereitet, nicht dauerhaft abgelegt). PR871 unabhängiges mathematisches Integrationspaket: drei fokussierte Workflows PASS; combined-base CPU50154968806 PASS, nun exakten Main-Stand und Dokumentationsoverlay prüfen. PR864 historische Abhängigkeitskarte gezielt aktualisieren, kein pauschales Merge.
-2. **P0-B/C:** ESA2q abgeschlossen. Rückfallregel und Ausgabeformat getrennt untersuchen. Kein Training vor stabiler Parent-Basis.
+2. **P0-B/C:** ESA2r abgeschlossen. Freie Ausgabe und Sequenzbewertung direkt vergleichen. Keine weitere Promptserie oder Gewichtsanpassung.
 3. **P1-F/G/H:** FSA0/1 und FSA1b Originalaudit abgeschlossen. Drei Kalibrationspräfixe reichen nicht für zuverlässige Abdeckung. Frische, breitere Kalibration/Validierung, exakte BF16/FP32 Pfade und tatsächlich gleiche Änderungsnormen getrennt untersuchen; FSA2 Reversion erst mit expliziten Kontrollen. Keine Fisher-Garantie aus drei Präfixen.
 4. **P1-LGM:** LGM0/1 und Pareto PR866/867 auf Linux/Windows bestanden. LGM2a ohne messbare Kalibrations-Margenänderung, LGM2b PR873 CI bestanden. LGM2c zuerst auf Praxisdaten mit zentralen FP32-Differenzen gegen Autograd prüfen. BF16-Faktor und Merge getrennt gegen unveränderten Parent messen, Nullschritt und beide Vorzeichen einschließen. Bei fehlender Auflösung keine Rangfolge ableiten. Danach prospektive native CE-Jacobian/Gradient-Probe und tatsächliche Praxis-CE- sowie Rundungsdiagnose in einer frischen kleinen Basis. Erst nach geprüften Referenzen semantische matched Adam/Ridge/Fisher-Arme. Volltext/Code/Lizenz des Papers arXiv:2612.23287 noch offen; eigene Verfahren ausdrücklich keine Replikation.
 5. **P0-D/E:** Dev674/675 originale kanonische Replay-Integrität abgeschlossen, kein semantischer Nutzen. Dev676 12/16 vs 8/16, Fork0/2 beiderseits; frische getrennte Evidenzsichten und Konflikt-/Revisionsexperimente vorbereiten, keine erzwungene zentrale Antwort.
