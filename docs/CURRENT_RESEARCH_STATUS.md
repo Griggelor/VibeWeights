@@ -1,6 +1,6 @@
 # Current research status
 
-**Dated snapshot: 2026-12-17 evening, Europe/Berlin.** Canonical current status entry point, not live monitoring. See [Active Roadmap](ACTIVE_ROADMAP.md) and [FSA research contract](FSA_FISHER_AWARE_SUBSPACE_ASSIMILATION.md), [LGM research contract](LGM_META_LEARNING_ADAPTATIONS.md). Technical results, native behavior, scientific qualification and admission are separate. No new architecture gate or production admission in this documentation revision.
+**Dated snapshot: 2026-12-18, Europe/Berlin.** Canonical current status entry point, not live monitoring. See [Active Roadmap](ACTIVE_ROADMAP.md) and [FSA research contract](FSA_FISHER_AWARE_SUBSPACE_ASSIMILATION.md), [LGM research contract](LGM_META_LEARNING_ADAPTATIONS.md). Technical results, native behavior, scientific qualification and admission are separate. No new architecture gate or production admission in this documentation revision.
 
 ## Repository state
 
@@ -8,10 +8,10 @@
 |---|---|---|
 | Integrated main | dev350 merge [332b45a](https://github.com/Griggelor/VibeWeights/commit/332b45a266cc96518df23a46f6d25963a75064e6); documentation overlay [c834974](https://github.com/Griggelor/VibeWeights/commit/c8349749a6c5ea8abaa1ac562927cf0053639a9b) | Main read live, unchanged at review; [post-overlay CPU 49880924655](https://github.com/Griggelor/VibeWeights/actions/runs/49880924655) all four PASS |
 | Social / P0 research | dev676 [PR863](https://github.com/Griggelor/VibeWeights/pull/863), head 6f5dc4c9869cd7ab26aa4a6cf86f1b39748778db | Full CPU and native/cold PASS; revision-status 12/16 vs instruction-only 8/16. No learned trust or admission. Dev674/675 strict original replay PASS. |
-| ESA research | ESA2o [PR868](https://github.com/Griggelor/VibeWeights/pull/868), head 951d3ac2703066a48a7cc81eb9cfbc19fad732a1 | ESA2m original first-step diagnosis PASS, ESA2n protocol freeze PASS; fresh matched native fits [50153986584](https://github.com/Griggelor/VibeWeights/actions/runs/50153986584) active at snapshot. |
+| ESA research | ESA2o [PR868](https://github.com/Griggelor/VibeWeights/pull/868), head 951d3ac2703066a48a7cc81eb9cfbc19fad732a1 | ESA2m original first-step diagnosis PASS, ESA2n protocol freeze PASS; fresh matched native fits [50153986584](https://github.com/Griggelor/VibeWeights/actions/runs/50153986584) completed, both families refused. |
 | FSA | FSA0 PR858, FSA1 PR862, FSA1b [PR872](https://github.com/Griggelor/VibeWeights/pull/872) head 32109c0ef83a995f7c927ae3246e46441387b45e | Mathematical and native/cold evidence; independent original audit PASS; limited calibration coverage and BF16 drift amplification. |
-| LGM | LGM0/1 PR866 and Pareto PR867 full CPU PASS; [PR869](https://github.com/Griggelor/VibeWeights/pull/869) head e00c3b4524549b8974834b7a98a3c4e6ab8dc9db; [PR873](https://github.com/Griggelor/VibeWeights/pull/873) head fcbde97664ceb3049492fb8ebd7efac4b998c791 | LGM2a native geometry diagnostic active; LGM2b CE trust reference CI active. No native semantic LGM fit. |
-| Independent integration candidate | [PR871](https://github.com/Griggelor/VibeWeights/pull/871) head 9e9c0fd3046d058d292af1021ef4403f817225ff, exact main base | All three focused mathematical workflows PASS on combined base; full CPU active. No main merge. |
+| LGM | LGM0/1 PR866 and Pareto PR867 full CPU PASS; [PR869](https://github.com/Griggelor/VibeWeights/pull/869) head e00c3b4524549b8974834b7a98a3c4e6ab8dc9db; [PR873](https://github.com/Griggelor/VibeWeights/pull/873) head fcbde97664ceb3049492fb8ebd7efac4b998c791 | LGM2a native geometry diagnostic complete; LGM2b CE trust reference CI PASS. No native semantic LGM fit. |
+| Independent integration candidate | [PR871](https://github.com/Griggelor/VibeWeights/pull/871) head 9e9c0fd3046d058d292af1021ef4403f817225ff, exact main base | All three focused mathematical workflows PASS on combined base; full CPU PASS. No main merge. |
 | Package metadata | 0.8.0.dev28 | Not research milestone or new release |
 
 Both frontiers are stacked candidates, not main. The development-number gap is not a count of approved PRs. Main reconciliation must use exact predecessor/combined-base CI; no bulk merge, no silent historical gate waiver. Earlier snapshot: [2026-12-16 exact docs](https://github.com/Griggelor/VibeWeights/blob/c8349749a6c5ea8abaa1ac562927cf0053639a9b/docs/CURRENT_RESEARCH_STATUS.md).
@@ -49,11 +49,35 @@ Dev656 [PR810](https://github.com/Griggelor/VibeWeights/pull/810)/[PR835](https:
 
 ## Current optimizer / Fisher / LGM continuation
 
-- ESA2m PR860 run50109229646 completed, original Capsule/Lantern artifacts17146560484/17145285955 exact ZIP/CRC/cold; LR .00125 first-step loss1.120352/.665775 vs baseline1.989073/.977324, old .02 yielded14.864677/27.115099. Known/rehearsal gradient cosines -.607065/-.808232. Practice-only single-step evidence. New ESA2n PR861 froze 28 rows per family (Tiles/Disks), exact cross-OS parity; preparation-only contract remains unmodified. ESA2o PR868 separate prospective synthetic-only grant, 16-step matched LR .02/.00125 balanced CE, common full native gradient probe, detailed traces, two exact candidate materials, development-only selection then parent/selected final held and cold; no pooling even if gate passes. Native run50153986584 active.
+- ESA2m PR860 run50109229646 completed, original Capsule/Lantern artifacts17146560484/17145285955 exact ZIP/CRC/cold; LR .00125 first-step loss1.120352/.665775 vs baseline1.989073/.977324, old .02 yielded14.864677/27.115099. Known/rehearsal gradient cosines -.607065/-.808232. Practice-only single-step evidence. New ESA2n PR861 froze 28 rows per family (Tiles/Disks), exact cross-OS parity; preparation-only contract remains unmodified. ESA2o PR868 separate prospective synthetic-only grant, 16-step matched LR .02/.00125 balanced CE, common full native gradient probe, detailed traces, two exact candidate materials, development-only selection then parent/selected final held and cold; no pooling even if gate passes. Native run50153986584 completed.
+
+### Original artifact audit, 18 December
+
+GitHub ZIP SHA-256 and CRC passed for all three downloads. All five safetensors files and 72 tensor hashes matched the reports. Both compact sorted JSON protocol hashes matched. All three COLD_EXACT receipts match report bytes. This check did not rerun inference.
+
+| Artifact | ZIP SHA-256 |
+| --- | --- |
+| [esa2o-tiles](https://github.com/Griggelor/VibeWeights/actions/runs/50153986584/artifacts/17170236217) | d4365e6e8ac5f2ccc96aedf9b4617743572625fa792797df9fb5f1884fa12398 |
+| [esa2o-disks](https://github.com/Griggelor/VibeWeights/actions/runs/50153986584/artifacts/17175356343) | 6ac68fd7ebda5898a76e33fefe69a99f9d7963714ee941a1129dbeebdc1a8ac0 |
+| [lgm2a-native-geometry-control](https://github.com/Griggelor/VibeWeights/actions/runs/50154307533/artifacts/17162943065) | 33bc62cadcf40f7435c940c245f8d1853c8bcc640852ff68da3dd72a6c977616 |
+
+Both parents scored 0/4 acquisition and 5/5 controls. Each selected child won four acquisition pairs without an acquisition loss. Tiles (.02) answered striped on held-a-unknown, held-e and held-f, retaining 2/5 controls. Disks (.00125) answered copper on held-a-unknown and held-f, retaining 3/5. Both fail the 5/5 requirement. No pooled estimate, held reselection or admission.
+
+LGM2a recorded zero margin shifts for all 12 calibration arm-prefix pairs on each execution path. Fresh rows measure KL only. Median fresh KL across three prefixes per arm follows. The ordering changes across paths. Preserve per-prefix tails, including Fisher factor KL 2.124e-4.
+
+| Arm | Factor | BF16 merged |
+| --- | ---: | ---: |
+| Ridge | 9e-9 (approx.) | 4.08e-7 |
+| Fisher | 4.078e-6 | 7.046e-7 |
+| Matched | 4.090e-6 | 1.070e-6 |
+| Adam linear surrogate | 5.795e-7 | 3.721e-6 |
+
+### Other research evidence
+
 - FSA0 PR858 both OS/full CPU PASS; native FSA1 PR862 run50110078282 PASS, original17142008729 SHA afeb835560bd3ea2fede86721aaa7714260608ba676278439e776a710f41ff25, report2e99f79b1ca918fae2d7af77cb2f77f01fad35be99e52e4eff2c8c06b1e2fa73. 66 native forwards plus 66 cold; 140 tensor identities, 90 KL metrics independently checked. Explicit FP64 quadratic max relative error1.808%, cross term calibration -1.5901e-7 vs validation +1.5269e-7; no native BF16 drift bound.
 - FSA1b PR872 original audit run50155265965 PASS, artifact17164455017 SHA7cae6700a05a6c32a727c998ae4b55cd35db6d37b163291526e8a45dadedd422, review5ea087d95604a61267d48e756b944081bdb76ab7f121e48d95b84a2e4aa47890. Independently re-read all140 tensors, max KL difference6.31e-17. Calibration mean/sum/isotropic envelope each dominates only1/3 validation Grams; underpredicts7/15,5/15,4/15 directional quadratics respectively. Median native factor/explicit KL8.296, merged/explicit47.928; ratios sensitive to tiny denominators. Retrospective only, no tuning, no fresh coverage guarantee.
-- LGM0/1 PR866 run50149012493 + full CPU50149011879 PASS; Pareto PR867 run50149829439 + full CPU50149829300 PASS. Actual originals Linux17160737219 SHA0ef4a6bee6f032e8c4346a32b8077a220865320220eb10407c651bee136b8b79, Windows17161165961 SHAfd9539464a7fc6d11a0cffbe0bc172e0626e6917d41e58622db48498aaa12b65. 72 rows each, max numerical difference9.24e-14 (not bit exact). Across60 nonzero mu cases Fisher-Ridge lower actual synthetic KL than same material norm scaled Ridge in57, jointly lower fit error30. No universal benefit. LGM2a PR869 run50154307533 actual native diagnostic active: exact FSA1 archived calibration, separate fresh neutral prefixes, fixed synthetic logit target, Ridge/Fisher-Ridge/matched/linear-surrogate Adam and parent; no semantic fit. LGM2b PR873 small CE generalized Gauss-Newton / protected Fisher / material metric trust-region reference (CI50155566365 active), no native derivative or semantic qualification.
-- PR871 exact independent main-base copies of FSA0/LGM0/1/Pareto; focused workflows50154968819/50154968967/50154968830 PASS; combined-base CPU50154968806 active. No historical gate waiver. Graph PR864 is an earlier 500-PR snapshot, not live.
+- LGM0/1 PR866 run50149012493 + full CPU50149011879 PASS; Pareto PR867 run50149829439 + full CPU50149829300 PASS. Actual originals Linux17160737219 SHA0ef4a6bee6f032e8c4346a32b8077a220865320220eb10407c651bee136b8b79, Windows17161165961 SHAfd9539464a7fc6d11a0cffbe0bc172e0626e6917d41e58622db48498aaa12b65. 72 rows each, max numerical difference9.24e-14 (not bit exact). Across60 nonzero mu cases Fisher-Ridge lower actual synthetic KL than same material norm scaled Ridge in57, jointly lower fit error30. No universal benefit. LGM2a PR869 run50154307533 actual native diagnostic complete: exact FSA1 archived calibration, separate fresh neutral prefixes, fixed synthetic logit target, Ridge/Fisher-Ridge/matched/linear-surrogate Adam and parent; no semantic fit. LGM2b PR873 small CE generalized Gauss-Newton / protected Fisher / material metric trust-region reference (CI50155566365 and CPU50155566200 PASS), no native derivative or semantic qualification.
+- PR871 exact independent main-base copies of FSA0/LGM0/1/Pareto; focused workflows50154968819/50154968967/50154968830 PASS; combined-base CPU50154968806 PASS. No historical gate waiver. Graph PR864 is an earlier 500-PR snapshot, not live.
 
 ## Gradient and material research
 
