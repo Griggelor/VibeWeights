@@ -1,0 +1,55 @@
+name: PT01 parent, exact clone and scoped recall
+on:
+  pull_request:
+    paths:
+      - 'scripts/*pt01_parent*.py'
+      - 'tests/test_pt01_parent.py'
+      - '.github/workflows/pt01_parent.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [fabric,lamp]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: src:scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e ".[fragments,test]"
+          python scripts/prepare_transfer_01.py cohort
+          python -m pytest -q tests/test_pt01_parent.py
+          python -c "from pathlib import Path; from pt01_inputs import read_file; import json; [read_file(Path('cohort'), p) for p in json.load(open('docs/transfer01_files.json'))]"
+          mv cohort "$RUNNER_TEMP/all_inputs"
+          mkdir cohort
+          cp "$RUNNER_TEMP/all_inputs/"development-{controls,questions}.json cohort/
+      - run: python scripts/probe_pt01_parent.py --phase download-model
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_pt01_parent.py --phase run --family ${{ matrix.family }} --output result
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_pt01_parent.py --phase cold --family ${{ matrix.family }} --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pt01_parent-${{ matrix.family }}
+          path: result/
+          if-no-files-found: warn
+
