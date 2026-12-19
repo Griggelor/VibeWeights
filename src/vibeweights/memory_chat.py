@@ -18,6 +18,26 @@ HELP = ("Beispiele: Die Farbe von Luma ist rot. / Ja / Welche Farbe hat Luma? / 
         "Und die Farbe? / Und der Standort? / Sprache: ... / Ende")
 
 
+# Conservative host checks for this single-assertion interface. These cues
+# deliberately reject some legitimate statements and cannot prove uniqueness.
+QUESTION_START = frozenset("wer wen wem wessen was wie wo wohin woher wann warum welche welcher welches welchen welchem ist sind hat haben steht liegt befindet kann könnte".split())
+PRONOUNS = frozenset("ich du er sie es wir ihr mich dich ihn uns euch man jemand niemand etwas dieser diese dieses der die das".split())
+AMBIGUOUS = frozenset("und oder sowie aber beziehungsweise bzw weder noch nicht kein keine keinen keiner keinem keines".split())
+
+
+def single_assertion(text):
+    words = re.findall(r"[\w-]+", text.casefold())
+    return bool(words and words[0] not in QUESTION_START
+                and not set(words).intersection(AMBIGUOUS)
+                and not re.search(r"[?？;!,\n\r]|\.(?!$)", text))
+
+
+def plausible_fields(fact):
+    subject, relation, value = (fact[k].casefold() for k in ("subject", "relation", "value"))
+    return (subject not in PRONOUNS and value not in PRONOUNS
+            and len({subject, relation, value}) == 3)
+
+
 class MemoryChat:
     def __init__(self, app, world, session, *, semantic=False):
         self.app = app
@@ -51,10 +71,14 @@ class MemoryChat:
             utterance = text[len("sprache:"):].strip()
             if not utterance:
                 return "Bitte eine Aussage nach Sprache: eingeben."
+            if not single_assertion(utterance):
+                return "Bitte eine einzelne eindeutige Aussage mit Objektname eingeben."
             proposal = self.request(utterance, "propose", interpret_text=True, chat_proposal=True)
             if proposal["status"] != "HYPOTHESIS":
                 return "Keine eindeutige unterstützte Aussage erkannt."
             fact = proposal["statement"]
+            if not plausible_fields(fact):
+                return "Kein eindeutiger Objektname oder Wert. Bitte präzisieren."
             expected = proposal["expected"]
             self.pending = (proposal["record"], expected, fact)
             prior = proposal.get("previous_statement", {}).get("value", "unbekannt")
