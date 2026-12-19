@@ -90,6 +90,8 @@ python -m pytest -q
 python -m vibeweights.chat --journal sessions.sqlite --shots 3 --shot-seed 7
 ```
 
+A [German memory chat research prototype](https://github.com/Griggelor/VibeWeights/blob/3394e1112a69e2cb1b3ad358944dafdad11fdbd5/docs/MEMORY_CHAT_DE.md) is available on [PR882](https://github.com/Griggelor/VibeWeights/pull/882). Check out that branch to try confirmed fictional facts, corrections and cross-session recall with a controlled grammar.
+
 The reference chat supports a deliberately narrow German arithmetic grammar (e.g. `Ist 42 mindestens 30?`). It is not a general-purpose chatbot. The newer experimental Environment has a separate reference entry point:
 
 ```sh
