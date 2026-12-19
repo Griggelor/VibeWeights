@@ -109,5 +109,5 @@ if __name__ == "__main__":
                 control_labels[key] = target
         for kind, data in (("questions", questions), ("labels", labels),
                            ("controls", control_questions), ("control-labels", control_labels)):
-            (path / f"{split}-{kind}.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+            (path / f"{split}-{kind}.json").write_bytes((json.dumps(data, indent=2) + "\n").encode("utf-8"))
     print("Planning only. Generated 4 sets of 8 applications plus 10 control rows each. No model calls.")

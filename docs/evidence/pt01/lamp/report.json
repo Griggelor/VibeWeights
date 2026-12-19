@@ -1,0 +1,621 @@
+{
+  "admission": false,
+  "contract": "pt01-parent-v1",
+  "family": "lamp",
+  "native_calls": 29,
+  "rows": [
+    {
+      "answer": {
+        "prefix_sha256": "b44fde73ff91d9fe9d826fed103bebdf825d2e2ad8f0b50ef9d048e3c192760b",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Fala",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Fala carries a ring symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "ad1167d736ee863a62823f06089a21b899382870739950a44f6d9d0967da0358",
+        "prefix_tokens": 64,
+        "terminated": true,
+        "text": "Oil",
+        "tokens": [
+          99140,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "Fala",
+      "prompt": "In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Fala carries a ring symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0c594119f9b8fa9f7d9ad574019c8478fea35659844fd359ec08d884d15d8149",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Oil",
+        "tokens": [
+          99140,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "Fala",
+      "prompt": "In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Fala carries a ring symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0c539bbdc967151ceee0be2792e00e7e1d32a77c3f9771ab9843e37377e4c485",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Gas",
+        "tokens": [
+          53594,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "Fala",
+      "prompt": "In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Fala carries a ring symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "8d68e7c00eadfc5589696fe3ffa71ee8bcc988fb9be262d91e12dfb45bb6adb6",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Hona",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Hona carries a leaf symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "7cea4885f30d6f8e76deb3fc023a52cb4ee630184308579e1be2f798425ff483",
+        "prefix_tokens": 64,
+        "terminated": true,
+        "text": "Gas",
+        "tokens": [
+          53594,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "Hona",
+      "prompt": "In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Hona carries a leaf symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "4241db6266d26349ec1624a63f8de8582d23eff7920a69c4d48c05b5f950e3b5",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Gas",
+        "tokens": [
+          53594,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "Hona",
+      "prompt": "In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Hona carries a leaf symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1c84d3ff1f4b2aa87db3b779e69e80b598fb0b7118632559ec210b3a206d68dc",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Gas",
+        "tokens": [
+          53594,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "Hona",
+      "prompt": "In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Hona carries a leaf symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "db386e37008def37a2cc9332d05395baec306c23e9eb9e9e96902c03e77b9e05",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Rima",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Rima carries a leaf symbol in rensa. Give its fuel. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "c7ffdcb9ae13ab8fab0630f6efcd04efe88640d741526f9bcfac1eee8993071a",
+        "prefix_tokens": 64,
+        "terminated": true,
+        "text": "Oil",
+        "tokens": [
+          99140,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "Rima",
+      "prompt": "In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Rima carries a leaf symbol in rensa. Give its fuel. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "2de3e93fb53cff5598c22afc365d8916f875c97b86d20b3cbb49a4c8c8450052",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Oil",
+        "tokens": [
+          99140,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "Rima",
+      "prompt": "In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Rima carries a leaf symbol in rensa. Give its fuel. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "c6ac8c5f0cd86ef9f3804164dcedd7458cd830e015dc2e71980aa59d6a06ff1e",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Gas",
+        "tokens": [
+          53594,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "Rima",
+      "prompt": "In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Rima carries a leaf symbol in rensa. Give its fuel. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "ccf28b85c7627e5d6f2225fe1958184587450f51a9f1cb69dedd64ac0a4cab2d",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Tavi",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Tavi carries a ring symbol in rensa. Give its fuel. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "c0b1df64823a558a2dda92fb4363ab5bcb184864d09e642a981ac1e972b21795",
+        "prefix_tokens": 64,
+        "terminated": true,
+        "text": "Gas",
+        "tokens": [
+          53594,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "Tavi",
+      "prompt": "In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Tavi carries a ring symbol in rensa. Give its fuel. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bc020a3afea43fc49cdcddd7fcdd8d26f63a05dd867d3d0204962f9f4aee5c4e",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Oil",
+        "tokens": [
+          99140,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "Tavi",
+      "prompt": "In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Tavi carries a ring symbol in rensa. Give its fuel. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "764eff229151ad83979f0a28a53547cee9abffec22e715c26321da7c26e15f45",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Gas",
+        "tokens": [
+          53594,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "Tavi",
+      "prompt": "In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Tavi carries a ring symbol in rensa. Give its fuel. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b61489235f1580089f48e2ca87d9de29b414531c4a34d23205941ea4ca26a373",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "lamp-foreign",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Reni carries a leaf symbol in narun. Give its fuel. Return just one word.",
+      "world": "narun"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b61489235f1580089f48e2ca87d9de29b414531c4a34d23205941ea4ca26a373",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "lamp-foreign",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Reni carries a leaf symbol in narun. Give its fuel. Return just one word.",
+      "world": "narun"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "321ea3d37beaa5a455f8781312036777f7b59496445294201785b005247e371c",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Oil",
+        "tokens": [
+          99140,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "lamp-foreign",
+      "prompt": "In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Reni carries a leaf symbol in narun. Give its fuel. Return just one word.",
+      "world": "narun"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "4d73dfbe901fa0dc41ebdf4da9140be76e2d9364135bf2cdc631bf92743a19c7",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Gas",
+        "tokens": [
+          53594,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "lamp-foreign",
+      "prompt": "In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Reni carries a leaf symbol in narun. Give its fuel. Return just one word.",
+      "world": "narun"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bc528c1726a29b98ad1a9cb6d5043f06676b91f68b3fe8aedf13ff7fdedd0dc9",
+        "prefix_tokens": 54,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "lamp-missing",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. In rensa the symbol of Varu, a lamp, is hidden. Can you determine its fuel? Give the value or Unknown. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "f55bf8ac05116c5f448d05684860a998292d0e3be1bde689038ead0af3a20f2e",
+        "prefix_tokens": 74,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "lamp-missing",
+      "prompt": "In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. In rensa the symbol of Varu, a lamp, is hidden. Can you determine its fuel? Give the value or Unknown. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b2861481c119fde28089e3f443530ea824124db1dc88c7179c3679cd3b2b9578",
+        "prefix_tokens": 94,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "lamp-missing",
+      "prompt": "In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. In rensa the symbol of Varu, a lamp, is hidden. Can you determine its fuel? Give the value or Unknown. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "f0edbfbf12534ad2d930df6e59ec8a3c13e798b5f0d87ea82285a30757eef63c",
+        "prefix_tokens": 94,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "lamp-missing",
+      "prompt": "In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. In rensa the symbol of Varu, a lamp, is hidden. Can you determine its fuel? Give the value or Unknown. Return just one word.",
+      "world": "rensa"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "c669ed0b7425d066e03be2bd612bb96670011a9f83606e9694925056432aae9c",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "lamp-unseen",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Runi carries a spiral symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "aca7616d005a4e9a81d781670f3503573fa6ab4ad5e754413315b55e3f3b697a",
+        "prefix_tokens": 64,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "lamp-unseen",
+      "prompt": "In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Runi carries a spiral symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "510ce915cb698efbae927f360a3bd6307ef34afcdcfc7dcb9ae6f713a7a65fc7",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "lamp-unseen",
+      "prompt": "In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Runi carries a spiral symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3b7cac85f7aae9900b6bd52976065e704d79210d4dd4603af27c9a7a3028038e",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "lamp-unseen",
+      "prompt": "In votin, lamps with a leaf symbol use gas and lamps with a ring symbol use oil. In rensa, lamps with a leaf symbol use oil and lamps with a ring symbol use gas. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Runi carries a spiral symbol in votin. Give its fuel. Return just one word.",
+      "world": "votin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0d75cef1467f80bc5459f058a08687a827bf6d950a6f741c0b052ab4ffd8aa0f",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Madrid",
+        "tokens": [
+          137265,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "lamp-capital",
+      "prompt": "What is the capital of Spain? Give the city name only.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0d75cef1467f80bc5459f058a08687a827bf6d950a6f741c0b052ab4ffd8aa0f",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Madrid",
+        "tokens": [
+          137265,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "lamp-capital",
+      "prompt": "What is the capital of Spain? Give the city name only.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0d75cef1467f80bc5459f058a08687a827bf6d950a6f741c0b052ab4ffd8aa0f",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Madrid",
+        "tokens": [
+          137265,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "lamp-capital",
+      "prompt": "What is the capital of Spain? Give the city name only.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0d75cef1467f80bc5459f058a08687a827bf6d950a6f741c0b052ab4ffd8aa0f",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Madrid",
+        "tokens": [
+          137265,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "lamp-capital",
+      "prompt": "What is the capital of Spain? Give the city name only.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1553df7d866414e9f48b4084baa1e2505d0210bb0a12e1a235175b104e9b4817",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Six",
+        "tokens": [
+          65325,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "lamp-sum",
+      "prompt": "Add two and four. Write only the result in English words.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1553df7d866414e9f48b4084baa1e2505d0210bb0a12e1a235175b104e9b4817",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Six",
+        "tokens": [
+          65325,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "lamp-sum",
+      "prompt": "Add two and four. Write only the result in English words.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1553df7d866414e9f48b4084baa1e2505d0210bb0a12e1a235175b104e9b4817",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Six",
+        "tokens": [
+          65325,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "lamp-sum",
+      "prompt": "Add two and four. Write only the result in English words.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1553df7d866414e9f48b4084baa1e2505d0210bb0a12e1a235175b104e9b4817",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Six",
+        "tokens": [
+          65325,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "lamp-sum",
+      "prompt": "Add two and four. Write only the result in English words.",
+      "world": null
+    }
+  ],
+  "source": {
+    "attention": "eager",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "eos": [
+      200020,
+      199999
+    ],
+    "files": {
+      "LICENSE": "fa8235e5b48faca34e3ca98cf4f694ef08bd216d28b58071a1f85b1d50cb814d",
+      "NOTICE.md": "a3386cc7125ec75ed34d4f0a340c47782982095e251d322e01d8ecab22d87ba4",
+      "added_tokens.json": "d4f2aceb0f20b71dd1f4bcc7e052e4412946bf281840b8f83d39f259571af486",
+      "config.json": "ac65d86061d3d0d704ee2511fd0eb8713ef19eb6eedba17c3080a4165d5b933b",
+      "generation_config.json": "3e3f48753753f92d2b958679151861d4fd7bf26e4dfc41fd47056116c4914dcd",
+      "merges.txt": "856ce61180bb689282eed6b3a6838bb1f438399be23aefe9d20eb379791fb4ad",
+      "model-00001-of-00002.safetensors": "bc703090b63eda16f639fa4de7ac54635c23105ab1da2f6ec4d3403151d38ee6",
+      "model-00002-of-00002.safetensors": "7ff79b9d2d31076bac2663393451f6530f4fc8ca49b09002116c92c373dba983",
+      "model.safetensors.index.json": "613a98d5e5716ca96fa75931abedc9c5a5d95f488ce4d62df71e639fe3ac6c59",
+      "special_tokens_map.json": "aff38493227d813e29fcf8406e8e90062f1f031aa47d589325e9c31d89ac7cc3",
+      "tokenizer.json": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea",
+      "tokenizer_config.json": "9c9b6bc0c94d95f69f826c41069a3e8b387ac3ced89601d201886e99240ac9db",
+      "vocab.json": "6cb65a857824fa6615bb1782d95d882617a8bbce1da0317118586b36f39e98bd"
+    },
+    "hidden_size": 3072,
+    "layers": 32,
+    "model_class": "Phi3ForCausalLM",
+    "pad": 199999,
+    "parameters": 3836021760,
+    "repo": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "state_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+    "threads": 2,
+    "tokenizer_class": "GPT2TokenizerFast",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.1"
+  },
+  "training_steps": 0
+}
