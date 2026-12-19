@@ -1,5 +1,7 @@
 # Current research status
 
+[Learning Lab curriculum and first experiment](LEARNING_LAB_PLAN.md) · Frozen Phi answered Unknown on all 40 trials including 22 determinate cases. No weight update. See #885 and #886.
+
 [19 December update](ACTIVE_ROADMAP.md) · PR882 implements controlled German journal dialogue with cold restart and scoped corrections. PR881/883 free answers 14/14, sequence rank 11/14 then 13/14 on identical cases after case matching. Diagnostic only. Earlier tables below remain historical.
 
 **Dated snapshot: 2026-12-19, Europe/Berlin.** Canonical current status entry point, not live monitoring. See [Active Roadmap](ACTIVE_ROADMAP.md) and [FSA research contract](FSA_FISHER_AWARE_SUBSPACE_ASSIMILATION.md), [LGM research contract](LGM_META_LEARNING_ADAPTATIONS.md). Technical results, native behavior, scientific qualification and admission are separate. No new architecture gate or production admission in this documentation revision.
