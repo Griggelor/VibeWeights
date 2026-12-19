@@ -141,7 +141,7 @@ def intervention(root):
                     reduced = reduced.replace(f"In room {shown} a copper cart starts at velocity 6. "
                                               f"After 2 ticks its velocity is {end}. ", "")
                 check(reduced == base, "matched evidence")
-                print(world, room, x["mode"], goal, x["value"], strict,
+                print(world, room, x["mode"], x["target"], x["value"], strict,
                       len(a["tokens"]), repr(a["text"][-70:]))
 
 

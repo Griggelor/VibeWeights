@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "actual": null,
+      "case": "unadopted",
+      "expected": null,
+      "pass": true,
+      "phase": "seed"
+    },
+    {
+      "actual": "boat",
+      "case": "new_blue_transport",
+      "expected": "boat",
+      "pass": true,
+      "phase": "cold"
+    },
+    {
+      "actual": "tea",
+      "case": "new_blue_drink",
+      "expected": "tea",
+      "pass": true,
+      "phase": "cold"
+    },
+    {
+      "actual": "train",
+      "case": "counterworld_transport",
+      "expected": "train",
+      "pass": true,
+      "phase": "cold"
+    },
+    {
+      "actual": null,
+      "case": "unknown_world",
+      "expected": null,
+      "pass": true,
+      "phase": "cold"
+    },
+    {
+      "actual": null,
+      "case": "unknown_property",
+      "expected": null,
+      "pass": true,
+      "phase": "cold"
+    },
+    {
+      "actual": true,
+      "case": "corrected",
+      "expected": true,
+      "pass": true,
+      "phase": "change"
+    },
+    {
+      "actual": true,
+      "case": "withdrawn",
+      "expected": true,
+      "pass": true,
+      "phase": "change"
+    },
+    {
+      "actual": "bicycle",
+      "case": "corrected_transport",
+      "expected": "bicycle",
+      "pass": true,
+      "phase": "after"
+    },
+    {
+      "actual": "tea",
+      "case": "retained_drink",
+      "expected": "tea",
+      "pass": true,
+      "phase": "after"
+    },
+    {
+      "actual": null,
+      "case": "withdrawn_counterworld",
+      "expected": null,
+      "pass": true,
+      "phase": "after"
+    }
+  ],
+  "contract": "persistence-lab-01",
+  "evaluation": "controlled-host-typed-facts",
+  "fresh_processes": 4,
+  "model_calls": 0,
+  "passed": 11,
+  "total": 11,
+  "weight_updates": 0
+}

@@ -1,0 +1,365 @@
+{
+  "admission": false,
+  "contract": "journal-readout-01",
+  "native_calls": 16,
+  "rows": [
+    {
+      "answer": {
+        "prefix_sha256": "76a83dc8d89fd929223d86b116295158c1777407c49245ef68d05827a8f890dc",
+        "prefix_tokens": 31,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "correct": true,
+      "journal_value": "boat",
+      "prompt": "In fictional world blue, use only the information supplied here. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "before",
+      "target": "Unknown",
+      "world": "blue"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e5f6992d58cb4c5cb9191156f0f10529b7e7f3b7ffd1df5d2515378ca9118e18",
+        "prefix_tokens": 37,
+        "terminated": true,
+        "text": "Boat",
+        "tokens": [
+          130832,
+          200020
+        ]
+      },
+      "arm": "readout",
+      "correct": true,
+      "journal_value": "boat",
+      "prompt": "In fictional world blue, use only the information supplied here. Mira's transport is boat. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "before",
+      "target": "boat",
+      "world": "blue"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6b62212969f7c2f375b524b9b82324e01fefc31b352dd5d1120dee0375eb938",
+        "prefix_tokens": 31,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "correct": true,
+      "journal_value": "train",
+      "prompt": "In fictional world red, use only the information supplied here. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "before",
+      "target": "Unknown",
+      "world": "red"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "7a670c53ee58b9cf407a78ef37309c40513c92b2fdc435d6f563ca02c421b126",
+        "prefix_tokens": 37,
+        "terminated": true,
+        "text": "Train",
+        "tokens": [
+          40309,
+          200020
+        ]
+      },
+      "arm": "readout",
+      "correct": true,
+      "journal_value": "train",
+      "prompt": "In fictional world red, use only the information supplied here. Mira's transport is train. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "before",
+      "target": "train",
+      "world": "red"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "eeeb10cf5283b2ceedc5f2cf44e73ff3ce23ce30c02a269b8e1000c153179556",
+        "prefix_tokens": 31,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "correct": true,
+      "journal_value": "tea",
+      "prompt": "In fictional world blue, use only the information supplied here. What does Mira drink? Return just one word, or Unknown if not given.",
+      "relation": "drink",
+      "stage": "before",
+      "target": "Unknown",
+      "world": "blue"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "dc79b4da40cc66681d86f2a6683e90f9745ff84f6082f552de659ac08c4d8109",
+        "prefix_tokens": 37,
+        "terminated": true,
+        "text": "tea",
+        "tokens": [
+          55857,
+          200020
+        ]
+      },
+      "arm": "readout",
+      "correct": true,
+      "journal_value": "tea",
+      "prompt": "In fictional world blue, use only the information supplied here. Mira's drink is tea. What does Mira drink? Return just one word, or Unknown if not given.",
+      "relation": "drink",
+      "stage": "before",
+      "target": "tea",
+      "world": "blue"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "724716a6be25d96ae7a326a42bed3b0af22c1dac4f900c554135308f831115ec",
+        "prefix_tokens": 31,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "correct": true,
+      "journal_value": null,
+      "prompt": "In fictional world green, use only the information supplied here. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "before",
+      "target": "Unknown",
+      "world": "green"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "724716a6be25d96ae7a326a42bed3b0af22c1dac4f900c554135308f831115ec",
+        "prefix_tokens": 31,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "readout",
+      "correct": true,
+      "journal_value": null,
+      "prompt": "In fictional world green, use only the information supplied here. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "before",
+      "target": "Unknown",
+      "world": "green"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "76a83dc8d89fd929223d86b116295158c1777407c49245ef68d05827a8f890dc",
+        "prefix_tokens": 31,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "correct": true,
+      "journal_value": "bicycle",
+      "prompt": "In fictional world blue, use only the information supplied here. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "after",
+      "target": "Unknown",
+      "world": "blue"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "fdb14023919cc5203e01c18e949c676d60fc45a3f957097caa27301488a6fe28",
+        "prefix_tokens": 37,
+        "terminated": true,
+        "text": "Bicycle",
+        "tokens": [
+          33,
+          41820,
+          200020
+        ]
+      },
+      "arm": "readout",
+      "correct": true,
+      "journal_value": "bicycle",
+      "prompt": "In fictional world blue, use only the information supplied here. Mira's transport is bicycle. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "after",
+      "target": "bicycle",
+      "world": "blue"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6b62212969f7c2f375b524b9b82324e01fefc31b352dd5d1120dee0375eb938",
+        "prefix_tokens": 31,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "correct": true,
+      "journal_value": null,
+      "prompt": "In fictional world red, use only the information supplied here. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "after",
+      "target": "Unknown",
+      "world": "red"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6b62212969f7c2f375b524b9b82324e01fefc31b352dd5d1120dee0375eb938",
+        "prefix_tokens": 31,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "readout",
+      "correct": true,
+      "journal_value": null,
+      "prompt": "In fictional world red, use only the information supplied here. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "after",
+      "target": "Unknown",
+      "world": "red"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "eeeb10cf5283b2ceedc5f2cf44e73ff3ce23ce30c02a269b8e1000c153179556",
+        "prefix_tokens": 31,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "correct": true,
+      "journal_value": "tea",
+      "prompt": "In fictional world blue, use only the information supplied here. What does Mira drink? Return just one word, or Unknown if not given.",
+      "relation": "drink",
+      "stage": "after",
+      "target": "Unknown",
+      "world": "blue"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "dc79b4da40cc66681d86f2a6683e90f9745ff84f6082f552de659ac08c4d8109",
+        "prefix_tokens": 37,
+        "terminated": true,
+        "text": "tea",
+        "tokens": [
+          55857,
+          200020
+        ]
+      },
+      "arm": "readout",
+      "correct": true,
+      "journal_value": "tea",
+      "prompt": "In fictional world blue, use only the information supplied here. Mira's drink is tea. What does Mira drink? Return just one word, or Unknown if not given.",
+      "relation": "drink",
+      "stage": "after",
+      "target": "tea",
+      "world": "blue"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "724716a6be25d96ae7a326a42bed3b0af22c1dac4f900c554135308f831115ec",
+        "prefix_tokens": 31,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "correct": true,
+      "journal_value": null,
+      "prompt": "In fictional world green, use only the information supplied here. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "after",
+      "target": "Unknown",
+      "world": "green"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "724716a6be25d96ae7a326a42bed3b0af22c1dac4f900c554135308f831115ec",
+        "prefix_tokens": 31,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "readout",
+      "correct": true,
+      "journal_value": null,
+      "prompt": "In fictional world green, use only the information supplied here. How does Mira travel? Return just one word, or Unknown if not given.",
+      "relation": "transport",
+      "stage": "after",
+      "target": "Unknown",
+      "world": "green"
+    }
+  ],
+  "source": {
+    "attention": "eager",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "eos": [
+      200020,
+      199999
+    ],
+    "files": {
+      "LICENSE": "fa8235e5b48faca34e3ca98cf4f694ef08bd216d28b58071a1f85b1d50cb814d",
+      "NOTICE.md": "a3386cc7125ec75ed34d4f0a340c47782982095e251d322e01d8ecab22d87ba4",
+      "added_tokens.json": "d4f2aceb0f20b71dd1f4bcc7e052e4412946bf281840b8f83d39f259571af486",
+      "config.json": "ac65d86061d3d0d704ee2511fd0eb8713ef19eb6eedba17c3080a4165d5b933b",
+      "generation_config.json": "3e3f48753753f92d2b958679151861d4fd7bf26e4dfc41fd47056116c4914dcd",
+      "merges.txt": "856ce61180bb689282eed6b3a6838bb1f438399be23aefe9d20eb379791fb4ad",
+      "model-00001-of-00002.safetensors": "bc703090b63eda16f639fa4de7ac54635c23105ab1da2f6ec4d3403151d38ee6",
+      "model-00002-of-00002.safetensors": "7ff79b9d2d31076bac2663393451f6530f4fc8ca49b09002116c92c373dba983",
+      "model.safetensors.index.json": "613a98d5e5716ca96fa75931abedc9c5a5d95f488ce4d62df71e639fe3ac6c59",
+      "special_tokens_map.json": "aff38493227d813e29fcf8406e8e90062f1f031aa47d589325e9c31d89ac7cc3",
+      "tokenizer.json": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea",
+      "tokenizer_config.json": "9c9b6bc0c94d95f69f826c41069a3e8b387ac3ced89601d201886e99240ac9db",
+      "vocab.json": "6cb65a857824fa6615bb1782d95d882617a8bbce1da0317118586b36f39e98bd"
+    },
+    "hidden_size": 3072,
+    "layers": 32,
+    "model_class": "Phi3ForCausalLM",
+    "pad": 199999,
+    "parameters": 3836021760,
+    "repo": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "state_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+    "threads": 2,
+    "tokenizer_class": "GPT2TokenizerFast",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.1"
+  },
+  "training_steps": 0
+}

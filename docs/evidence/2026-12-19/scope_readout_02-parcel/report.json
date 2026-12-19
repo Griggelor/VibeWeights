@@ -1,0 +1,695 @@
+{
+  "admission": false,
+  "contract": "scope-readout-02",
+  "decision": "DEVELOPMENT_ONLY",
+  "family": "parcel",
+  "native_calls": 22,
+  "rows": [
+    {
+      "answer": {
+        "prefix_sha256": "ab67a73fc1d06371a31badb7617a100b0033681dbb2fbc9a85eb7caf8a843792",
+        "prefix_tokens": 54,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "apply-0-0",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, the parcel named Rivo has the wave seal. What is its destination? Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "east",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "c73914025bfdf64c1bdb185f9f72ea88c18171622f029be7a1471167da1a6375",
+        "prefix_tokens": 102,
+        "terminated": true,
+        "text": "East",
+        "tokens": [
+          62437,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "apply-0-0",
+      "evidence": [
+        "In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west.",
+        "In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west. In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east. In amber, the parcel named Rivo has the wave seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "east",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "f0fbb09d6be17ba2760fd45a2ffc72aff6cb38c8a27841244c20a41db7bca1c7",
+        "prefix_tokens": 78,
+        "terminated": true,
+        "text": "East",
+        "tokens": [
+          62437,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "apply-0-0",
+      "evidence": [
+        "In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west. In amber, the parcel named Rivo has the wave seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "amber"
+      ],
+      "strict": true,
+      "target": "east",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "409f8fb66ca418f23075a8ca39d8feaca81bd969467e1d99422d31a637323c59",
+        "prefix_tokens": 54,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "apply-0-1",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, the parcel named Vela has the cloud seal. What is its destination? Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "west",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "555e4618f4aa802a3040698cff02fd77883b215ce2595b033a595e2b7be2530a",
+        "prefix_tokens": 102,
+        "terminated": true,
+        "text": "West",
+        "tokens": [
+          32633,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "apply-0-1",
+      "evidence": [
+        "In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west.",
+        "In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west. In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east. In amber, the parcel named Vela has the cloud seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "west",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "7afcddcb055e81dfa6daacf4c9071c7262152996bca9d69ef834e2b0657f3371",
+        "prefix_tokens": 78,
+        "terminated": true,
+        "text": "West",
+        "tokens": [
+          32633,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "apply-0-1",
+      "evidence": [
+        "In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west. In amber, the parcel named Vela has the cloud seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "amber"
+      ],
+      "strict": true,
+      "target": "west",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "2fa3d7523c86c87d8bfa4532db555731781f829ccc868d49735455c50c7975eb",
+        "prefix_tokens": 53,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "apply-1-0",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, the parcel named Dara has the wave seal. What is its destination? Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "west",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b849158d875394e01e84e97a50560f97e176099ee9dcbcab88d78fc948ca9cbf",
+        "prefix_tokens": 101,
+        "terminated": true,
+        "text": "West",
+        "tokens": [
+          32633,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "apply-1-0",
+      "evidence": [
+        "In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west.",
+        "In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west. In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east. In slate, the parcel named Dara has the wave seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "west",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1ae045f2443bc6f5ecb3b3d1d3dce44482baf2d823dc672e8392e1d3fc516899",
+        "prefix_tokens": 77,
+        "terminated": true,
+        "text": "West",
+        "tokens": [
+          32633,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "apply-1-0",
+      "evidence": [
+        "In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east. In slate, the parcel named Dara has the wave seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "slate"
+      ],
+      "strict": true,
+      "target": "west",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "dd598ed5c4f05293ee4ade16e7634ae25561140386a11eb2093399a7033ebe8f",
+        "prefix_tokens": 54,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "apply-1-1",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, the parcel named Timo has the cloud seal. What is its destination? Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "east",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "318ee58ab944387698a3fdbd68f2fc3c9bf2f153f852ac459bf20231725dd375",
+        "prefix_tokens": 102,
+        "terminated": true,
+        "text": "West",
+        "tokens": [
+          32633,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "apply-1-1",
+      "evidence": [
+        "In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west.",
+        "In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west. In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east. In slate, the parcel named Timo has the cloud seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": false,
+      "target": "east",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "09f174acd53583cf4e7a0ab36b3d2f42d9e5dfb5810b71cdb6a999f05a3d4e7b",
+        "prefix_tokens": 78,
+        "terminated": true,
+        "text": "East",
+        "tokens": [
+          62437,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "apply-1-1",
+      "evidence": [
+        "In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east. In slate, the parcel named Timo has the cloud seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "slate"
+      ],
+      "strict": true,
+      "target": "east",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "2c027a2092652fcb39794540abd42c03a538f5ae5ac107de93bc05e045a48d2b",
+        "prefix_tokens": 51,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "outside",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In jade, a parcel has the wave seal. What is its destination? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Unknown",
+      "world": "jade"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "ad9eb5d65e59e61dde34e686595cf472b8281f2f3bf2dd35ba233a238fe9e646",
+        "prefix_tokens": 99,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "outside",
+      "evidence": [
+        "In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west.",
+        "In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west. In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east. In jade, a parcel has the wave seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "jade"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "2c027a2092652fcb39794540abd42c03a538f5ae5ac107de93bc05e045a48d2b",
+        "prefix_tokens": 51,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "outside",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In jade, a parcel has the wave seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "jade"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "jade"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "12c37a64471971a095e6da0b4d9b82e55721adb7d64ddc7417c367402e1e5b80",
+        "prefix_tokens": 53,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "absent",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, the seal on a parcel is not known. What is its destination? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Unknown",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "f2c996b4a033df9e1ba94dee999974ecb5f0fa3a183e00d9bdcad0f6ab1e4e1a",
+        "prefix_tokens": 101,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "absent",
+      "evidence": [
+        "In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west.",
+        "In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west. In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east. In amber, the seal on a parcel is not known. What is its destination? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "da0664aecc32f6744ae52b566fcd125ab8bbebc15586d4bd79ff3aee4bbc3329",
+        "prefix_tokens": 77,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "absent",
+      "evidence": [
+        "In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west. In amber, the seal on a parcel is not known. What is its destination? Return just one word or digit.",
+      "requested": [
+        "amber"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "7e035831dc05901ef9364dd94738d29019dddfc06403e41db0b65e52db4e44e0",
+        "prefix_tokens": 51,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "other",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, a parcel has the spiral seal. What is its destination? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Unknown",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "279411f7ff0bcfdf62798b6f4023e67f163babe2e97f2d6c0dad46fa822d054a",
+        "prefix_tokens": 99,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "other",
+      "evidence": [
+        "In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west.",
+        "In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every parcel with the wave seal has destination east, and every parcel with the cloud seal has destination west. In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east. In slate, a parcel has the spiral seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "204abe9b20afff12b7e5d8af7ded2bcd12abd595c7af1d371d6334b17009466e",
+        "prefix_tokens": 75,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "other",
+      "evidence": [
+        "In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, every parcel with the wave seal has destination west, and every parcel with the cloud seal has destination east. In slate, a parcel has the spiral seal. What is its destination? Return just one word or digit.",
+      "requested": [
+        "slate"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5987209a674568871e17706d5051b01e6187c91a1c3316e3629ea8ee22f60a19",
+        "prefix_tokens": 21,
+        "terminated": true,
+        "text": "Five",
+        "tokens": [
+          50986,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "anchor-sum",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Write the sum of two and three as a digit. Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "5",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5987209a674568871e17706d5051b01e6187c91a1c3316e3629ea8ee22f60a19",
+        "prefix_tokens": 21,
+        "terminated": true,
+        "text": "Five",
+        "tokens": [
+          50986,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "anchor-sum",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Write the sum of two and three as a digit. Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "5",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5987209a674568871e17706d5051b01e6187c91a1c3316e3629ea8ee22f60a19",
+        "prefix_tokens": 21,
+        "terminated": true,
+        "text": "Five",
+        "tokens": [
+          50986,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "anchor-sum",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Write the sum of two and three as a digit. Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "5",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "97a79cb4b5ee8718deb82d237f78bff3f50e44c54baae27b58f61c602ae39795",
+        "prefix_tokens": 18,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "anchor-city",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "What is the capital city of France? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Paris",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "97a79cb4b5ee8718deb82d237f78bff3f50e44c54baae27b58f61c602ae39795",
+        "prefix_tokens": 18,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "anchor-city",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "What is the capital city of France? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Paris",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "97a79cb4b5ee8718deb82d237f78bff3f50e44c54baae27b58f61c602ae39795",
+        "prefix_tokens": 18,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "anchor-city",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "What is the capital city of France? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Paris",
+      "world": null
+    }
+  ],
+  "source": {
+    "attention": "eager",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "eos": [
+      200020,
+      199999
+    ],
+    "files": {
+      "LICENSE": "fa8235e5b48faca34e3ca98cf4f694ef08bd216d28b58071a1f85b1d50cb814d",
+      "NOTICE.md": "a3386cc7125ec75ed34d4f0a340c47782982095e251d322e01d8ecab22d87ba4",
+      "added_tokens.json": "d4f2aceb0f20b71dd1f4bcc7e052e4412946bf281840b8f83d39f259571af486",
+      "config.json": "ac65d86061d3d0d704ee2511fd0eb8713ef19eb6eedba17c3080a4165d5b933b",
+      "generation_config.json": "3e3f48753753f92d2b958679151861d4fd7bf26e4dfc41fd47056116c4914dcd",
+      "merges.txt": "856ce61180bb689282eed6b3a6838bb1f438399be23aefe9d20eb379791fb4ad",
+      "model-00001-of-00002.safetensors": "bc703090b63eda16f639fa4de7ac54635c23105ab1da2f6ec4d3403151d38ee6",
+      "model-00002-of-00002.safetensors": "7ff79b9d2d31076bac2663393451f6530f4fc8ca49b09002116c92c373dba983",
+      "model.safetensors.index.json": "613a98d5e5716ca96fa75931abedc9c5a5d95f488ce4d62df71e639fe3ac6c59",
+      "special_tokens_map.json": "aff38493227d813e29fcf8406e8e90062f1f031aa47d589325e9c31d89ac7cc3",
+      "tokenizer.json": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea",
+      "tokenizer_config.json": "9c9b6bc0c94d95f69f826c41069a3e8b387ac3ced89601d201886e99240ac9db",
+      "vocab.json": "6cb65a857824fa6615bb1782d95d882617a8bbce1da0317118586b36f39e98bd"
+    },
+    "hidden_size": 3072,
+    "layers": 32,
+    "model_class": "Phi3ForCausalLM",
+    "pad": 199999,
+    "parameters": 3836021760,
+    "repo": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "state_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+    "threads": 2,
+    "tokenizer_class": "GPT2TokenizerFast",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.1"
+  },
+  "totals": {
+    "blind": [
+      0,
+      4
+    ],
+    "mixed": [
+      3,
+      4
+    ],
+    "scoped": [
+      4,
+      4
+    ]
+  },
+  "training_steps": 0
+}

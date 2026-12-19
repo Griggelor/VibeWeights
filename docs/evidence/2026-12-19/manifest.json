@@ -1,0 +1,107 @@
+{
+  "anchor-control-03": {
+    "artifact": 17326060041,
+    "files": {
+      "cold.json": "e5f764faa248856ccb69c275bbf05870eb9f47bbc89e762d1414a3a2c9d0ff20",
+      "report.json": "7eb3042daa01688e7f04a01599068a145f72c686f9c6f1e76f067ea6b1f5f59d"
+    },
+    "run": 50527400596
+  },
+  "episode-03": {
+    "artifact": 17325426481,
+    "files": {
+      "cold.json": "052323bdb15155386acd2ea168072a0986d10e363a251e251d1580410c9437de",
+      "report.json": "9621ef827d641f1cd9f61abdd17aec1afa23a115b96dcba40717c40f62dd13da"
+    },
+    "run": 50526009473
+  },
+  "journal-readout-01": {
+    "artifact": 17325595879,
+    "files": {
+      "host.json": "2b76c037b45a0bd5d8e24634ccdf7e27fe4abc07ffc3ee06e891c1ab7a5802e0",
+      "result/cold.json": "25ee10f7f0f83fa33ad0d8dfe6f43a029b15481729d3350fccce740824bd8411",
+      "result/report.json": "75582809df2a710ae1182e2db290d1b6757dd4b35a78f5c89b2b4a9e000bdf69"
+    },
+    "run": 50525877983
+  },
+  "lab03-negative": {
+    "artifact": 17322183812,
+    "files": {
+      "cold.json": "d67f3cdce46a44f747a2b7821325e5cee2d656a0690966e88e9790a93da5cb1f",
+      "report.json": "cb93427f0af2ded046bf346fd204f443e2d39bac5b15adc7359fc2fddb7afb7a"
+    },
+    "run": 50516836722
+  },
+  "lab03-positive": {
+    "artifact": 17321947224,
+    "files": {
+      "cold.json": "b40411598078b05184793c213f8e2dfc7e9f504f510da0b59e1bdcb71f3a741b",
+      "report.json": "e863896506277bec24e04f2cf4a76cd6e38d56d6758d639db3c57fff4ef6a922"
+    },
+    "run": 50516836722
+  },
+  "lab04-extend-negative": {
+    "artifact": 17325830154,
+    "files": {
+      "cold.json": "908f3d8e8482aeb83d4a3ee47158ac9f5540274d0b32ea3fd137f18b0257a6d1",
+      "report.json": "c2ed1e9dffd038267dc2d556dee6f2e5beee1cae5a061989d5dd538c0f88e695"
+    },
+    "run": 50525702462
+  },
+  "lab04-extend-positive": {
+    "artifact": 17325682081,
+    "files": {
+      "cold.json": "c1a35fb14e484c89f6398ee38f68c86c19cf0a4b25ba6e0af647f77d7a54c058",
+      "report.json": "385e1bec9ed52e41e5619144d087bc96a8fd425ccd82db97786e63c5ef4d68fa"
+    },
+    "run": 50525702462
+  },
+  "lab04-fresh-negative": {
+    "artifact": 17325716529,
+    "files": {
+      "cold.json": "f3dba59fec1d15b6d29c9412e6f6f3d42f9a459c64cca9286381b958304be5f9",
+      "report.json": "a8e52c6dc6c8c239565a9c7c7d5672ca74ddbb133d9cc30c24a15abaa2f9689c"
+    },
+    "run": 50525702462
+  },
+  "lab04-fresh-positive": {
+    "artifact": 17325690631,
+    "files": {
+      "cold.json": "50ceb7de183906736f600e99531b9db049cc3c3f03691a9ca1f5fc17e2e17336",
+      "report.json": "4c4a8181fc5a34363bf15913df473adcada8868ff81526be50405d4a3e78e6df"
+    },
+    "run": 50525702462
+  },
+  "room_intervention_05-negative": {
+    "artifact": 17326801872,
+    "files": {
+      "cold.json": "572efd83ecc0ba07bfbdb4bc3da49cda505877605407c0d28553e208aebc06f7",
+      "report.json": "eeba4d31689d14a44f98639198eaaa3217d62cf3a3a474f742884642dd220616"
+    },
+    "run": 50526964234
+  },
+  "room_intervention_05-positive": {
+    "artifact": 17325774436,
+    "files": {
+      "cold.json": "78f642e7333f81e3f707c2684f510e82545c388f098ab15a6d228e553f2a9141",
+      "report.json": "461da61085436095a8f66a73098c35b7fc9acce0f494daa7777c400d82360a66"
+    },
+    "run": 50526964234
+  },
+  "scope_readout_02-badge": {
+    "artifact": 17324998203,
+    "files": {
+      "cold.json": "fa917dbfe5c323f130d2ec83c9160da350761bd8620e73b0bec5f700e44647d0",
+      "report.json": "b62cf9383e26ba8ec15a8601dc38884b7f69021575905bf70f6faa51fbd814e9"
+    },
+    "run": 50526186066
+  },
+  "scope_readout_02-parcel": {
+    "artifact": 17325571649,
+    "files": {
+      "cold.json": "121f0b70a0ad02fa4799c590fcb0b7e5bf51fb18649135931ae3beef4a81f481",
+      "report.json": "57e9c5d58dc31e6902362a71077e7c9322db8c35633e3f45f4b28bac9fcf52c9"
+    },
+    "run": 50526186066
+  }
+}

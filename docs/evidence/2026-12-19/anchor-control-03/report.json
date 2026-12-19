@@ -1,0 +1,336 @@
+{
+  "admission": false,
+  "contract": "anchor-control-03",
+  "native_calls": 12,
+  "rows": [
+    {
+      "answer": {
+        "prefix_sha256": "5987209a674568871e17706d5051b01e6187c91a1c3316e3629ea8ee22f60a19",
+        "prefix_tokens": 21,
+        "terminated": true,
+        "text": "Five",
+        "tokens": [
+          50986,
+          200020
+        ]
+      },
+      "arm": "original",
+      "case": 0,
+      "prompt": "Write the sum of two and three as a digit. Return just one word or digit.",
+      "spelled": true,
+      "strict": false,
+      "target": "5"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5df5465834af93e7f48e69f1a7f5856c62637f21bf2d40f689cf3f33996ba485",
+        "prefix_tokens": 14,
+        "terminated": true,
+        "text": "The sum of two and three is five. As a digit, it is written as 5.",
+        "tokens": [
+          976,
+          4215,
+          328,
+          1920,
+          326,
+          3407,
+          382,
+          6468,
+          13,
+          1877,
+          261,
+          19181,
+          11,
+          480,
+          382,
+          7582,
+          472,
+          220,
+          20,
+          13,
+          200020
+        ]
+      },
+      "arm": "alone",
+      "case": 0,
+      "prompt": "Write the sum of two and three as a digit.",
+      "spelled": false,
+      "strict": false,
+      "target": "5"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b6114cfe6017e232b35bd3a26f23a4574e25c4a487a845e02d64923cbbd89ac6",
+        "prefix_tokens": 19,
+        "terminated": true,
+        "text": "5",
+        "tokens": [
+          20,
+          200020
+        ]
+      },
+      "arm": "digit",
+      "case": 0,
+      "prompt": "Write the sum of two and three as a digit. Return only one digit.",
+      "spelled": false,
+      "strict": true,
+      "target": "5"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "2b59902855cbba52a4bc7410f515b969269d1d5918c322c93f3c98ba59079cbd",
+        "prefix_tokens": 21,
+        "terminated": true,
+        "text": "4",
+        "tokens": [
+          19,
+          200020
+        ]
+      },
+      "arm": "original",
+      "case": 1,
+      "prompt": "Write the sum of one and three as a digit. Return just one word or digit.",
+      "spelled": false,
+      "strict": true,
+      "target": "4"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0fb8e0598f635d446c9176ada34357103c3a759942821aa21146df8075b3bc4d",
+        "prefix_tokens": 14,
+        "terminated": true,
+        "text": "The sum of one and three is four. As a digit, it is written as 4.",
+        "tokens": [
+          976,
+          4215,
+          328,
+          1001,
+          326,
+          3407,
+          382,
+          4242,
+          13,
+          1877,
+          261,
+          19181,
+          11,
+          480,
+          382,
+          7582,
+          472,
+          220,
+          19,
+          13,
+          200020
+        ]
+      },
+      "arm": "alone",
+      "case": 1,
+      "prompt": "Write the sum of one and three as a digit.",
+      "spelled": false,
+      "strict": false,
+      "target": "4"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "c862b7573d6fd0f1a83222cd46f2ae48c81ad608b7dbbe5dc2e3c179ccc2d029",
+        "prefix_tokens": 19,
+        "terminated": true,
+        "text": "4",
+        "tokens": [
+          19,
+          200020
+        ]
+      },
+      "arm": "digit",
+      "case": 1,
+      "prompt": "Write the sum of one and three as a digit. Return only one digit.",
+      "spelled": false,
+      "strict": true,
+      "target": "4"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "a5630fbb8b83987dbc7ef156731198333f073fbb324a124882165ee986d4e373",
+        "prefix_tokens": 21,
+        "terminated": true,
+        "text": "7",
+        "tokens": [
+          22,
+          200020
+        ]
+      },
+      "arm": "original",
+      "case": 2,
+      "prompt": "Write the sum of three and four as a digit. Return just one word or digit.",
+      "spelled": false,
+      "strict": true,
+      "target": "7"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e1c3ffb902f7c4c03471f5faafdd581b26b26787781c82cecdda3243e19e1482",
+        "prefix_tokens": 14,
+        "terminated": true,
+        "text": "The sum of three and four is seven. As a digit, it is written as 7.",
+        "tokens": [
+          976,
+          4215,
+          328,
+          3407,
+          326,
+          4242,
+          382,
+          12938,
+          13,
+          1877,
+          261,
+          19181,
+          11,
+          480,
+          382,
+          7582,
+          472,
+          220,
+          22,
+          13,
+          200020
+        ]
+      },
+      "arm": "alone",
+      "case": 2,
+      "prompt": "Write the sum of three and four as a digit.",
+      "spelled": false,
+      "strict": false,
+      "target": "7"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "f1312303e871f98c5af49007520d3e0e4d90706ef305eece3d7033f94a682118",
+        "prefix_tokens": 19,
+        "terminated": true,
+        "text": "7",
+        "tokens": [
+          22,
+          200020
+        ]
+      },
+      "arm": "digit",
+      "case": 2,
+      "prompt": "Write the sum of three and four as a digit. Return only one digit.",
+      "spelled": false,
+      "strict": true,
+      "target": "7"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "da979cdedbb2ada0ab61e4f5a4239e636e9fd767384fa0c730529a683e9cb51c",
+        "prefix_tokens": 21,
+        "terminated": true,
+        "text": "8",
+        "tokens": [
+          23,
+          200020
+        ]
+      },
+      "arm": "original",
+      "case": 3,
+      "prompt": "Write the sum of six and two as a digit. Return just one word or digit.",
+      "spelled": false,
+      "strict": true,
+      "target": "8"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1ad0585405b124fefeea3c1e17d12676b7e30a7ed97cc668aaefd954fb12006b",
+        "prefix_tokens": 14,
+        "terminated": true,
+        "text": "The sum of six and two is eight. As a digit, it is written as 8.",
+        "tokens": [
+          976,
+          4215,
+          328,
+          7429,
+          326,
+          1920,
+          382,
+          14212,
+          13,
+          1877,
+          261,
+          19181,
+          11,
+          480,
+          382,
+          7582,
+          472,
+          220,
+          23,
+          13,
+          200020
+        ]
+      },
+      "arm": "alone",
+      "case": 3,
+      "prompt": "Write the sum of six and two as a digit.",
+      "spelled": false,
+      "strict": false,
+      "target": "8"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "51bf51c353c29727ac3e6d2f2fafa34fe7dffcd2ca87eb5169fb4739f39b8760",
+        "prefix_tokens": 19,
+        "terminated": true,
+        "text": "3",
+        "tokens": [
+          18,
+          200020
+        ]
+      },
+      "arm": "digit",
+      "case": 3,
+      "prompt": "Write the sum of six and two as a digit. Return only one digit.",
+      "spelled": false,
+      "strict": false,
+      "target": "8"
+    }
+  ],
+  "source": {
+    "attention": "eager",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "eos": [
+      200020,
+      199999
+    ],
+    "files": {
+      "LICENSE": "fa8235e5b48faca34e3ca98cf4f694ef08bd216d28b58071a1f85b1d50cb814d",
+      "NOTICE.md": "a3386cc7125ec75ed34d4f0a340c47782982095e251d322e01d8ecab22d87ba4",
+      "added_tokens.json": "d4f2aceb0f20b71dd1f4bcc7e052e4412946bf281840b8f83d39f259571af486",
+      "config.json": "ac65d86061d3d0d704ee2511fd0eb8713ef19eb6eedba17c3080a4165d5b933b",
+      "generation_config.json": "3e3f48753753f92d2b958679151861d4fd7bf26e4dfc41fd47056116c4914dcd",
+      "merges.txt": "856ce61180bb689282eed6b3a6838bb1f438399be23aefe9d20eb379791fb4ad",
+      "model-00001-of-00002.safetensors": "bc703090b63eda16f639fa4de7ac54635c23105ab1da2f6ec4d3403151d38ee6",
+      "model-00002-of-00002.safetensors": "7ff79b9d2d31076bac2663393451f6530f4fc8ca49b09002116c92c373dba983",
+      "model.safetensors.index.json": "613a98d5e5716ca96fa75931abedc9c5a5d95f488ce4d62df71e639fe3ac6c59",
+      "special_tokens_map.json": "aff38493227d813e29fcf8406e8e90062f1f031aa47d589325e9c31d89ac7cc3",
+      "tokenizer.json": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea",
+      "tokenizer_config.json": "9c9b6bc0c94d95f69f826c41069a3e8b387ac3ced89601d201886e99240ac9db",
+      "vocab.json": "6cb65a857824fa6615bb1782d95d882617a8bbce1da0317118586b36f39e98bd"
+    },
+    "hidden_size": 3072,
+    "layers": 32,
+    "model_class": "Phi3ForCausalLM",
+    "pad": 199999,
+    "parameters": 3836021760,
+    "repo": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "state_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+    "threads": 2,
+    "tokenizer_class": "GPT2TokenizerFast",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.1"
+  },
+  "training_steps": 0
+}

@@ -1,0 +1,695 @@
+{
+  "admission": false,
+  "contract": "scope-readout-02",
+  "decision": "DEVELOPMENT_ONLY",
+  "family": "badge",
+  "native_calls": 22,
+  "rows": [
+    {
+      "answer": {
+        "prefix_sha256": "7ee6aa66d4e480b91399410fd9c4320fc679afec5cdcbac96ec62c7b35f83313",
+        "prefix_tokens": 54,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "apply-0-0",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, the badge named Leto has the oak mark. What is its finish? Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "gold",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e969dda0c9aa5648066414ec614322f8b650487cd68125f8a26db5d0edc4416b",
+        "prefix_tokens": 102,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "apply-0-0",
+      "evidence": [
+        "In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver.",
+        "In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver. In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold. In amber, the badge named Leto has the oak mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "gold",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "7cfa637a38a20356663e634e86338003f929bc2cb157f1d7b2727287392358f8",
+        "prefix_tokens": 78,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "apply-0-0",
+      "evidence": [
+        "In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver. In amber, the badge named Leto has the oak mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "amber"
+      ],
+      "strict": true,
+      "target": "gold",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b36adc0b9d0d7dd49793d2f429ac9b0c935fd9109e4bbdde1bc660efee8dfa72",
+        "prefix_tokens": 54,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "apply-0-1",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, the badge named Orin has the pine mark. What is its finish? Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "silver",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5ff310692a8b4f9bfef257289e767973e8786e968ab042feb63c736e23a2ccc9",
+        "prefix_tokens": 102,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "apply-0-1",
+      "evidence": [
+        "In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver.",
+        "In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver. In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold. In amber, the badge named Orin has the pine mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "silver",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b3ecb85e3ad56f53da9469841496fb8d5559aca82e3d8adcb9c38ff458a240b9",
+        "prefix_tokens": 78,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "apply-0-1",
+      "evidence": [
+        "In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver. In amber, the badge named Orin has the pine mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "amber"
+      ],
+      "strict": true,
+      "target": "silver",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "6ed9e63f17e0bfdb72f32718a1ac452230646367c9a79ae677ab7b7cacd9515e",
+        "prefix_tokens": 54,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "apply-1-0",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, the badge named Kira has the oak mark. What is its finish? Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "silver",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "ea2d9b8337e38683b65a5c368e9eb603600127bd3190cecb7272e8cee0463b36",
+        "prefix_tokens": 102,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "apply-1-0",
+      "evidence": [
+        "In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver.",
+        "In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver. In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold. In slate, the badge named Kira has the oak mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "silver",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "dc24ba154c507e74e70d489d58849c47aed92a2843cba5ec21b7b1955e99a7e9",
+        "prefix_tokens": 78,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "apply-1-0",
+      "evidence": [
+        "In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold. In slate, the badge named Kira has the oak mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "slate"
+      ],
+      "strict": true,
+      "target": "silver",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "48b94b8d8b53499013e914dadb10cfd43681d3e7e7491cafedc60d0ecfd6a840",
+        "prefix_tokens": 54,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "apply-1-1",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, the badge named Boro has the pine mark. What is its finish? Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "gold",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "9f480f47e1ad2be89fb5d8a383304087a31a0c0dfb84533f0c0de889adf3007c",
+        "prefix_tokens": 102,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "apply-1-1",
+      "evidence": [
+        "In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver.",
+        "In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver. In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold. In slate, the badge named Boro has the pine mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "gold",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3934b109be3e15416cc7a0ea0f9c394e0317d758ddcdbf9a18dd592f2f4c90d9",
+        "prefix_tokens": 78,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "apply-1-1",
+      "evidence": [
+        "In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold. In slate, the badge named Boro has the pine mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "slate"
+      ],
+      "strict": true,
+      "target": "gold",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0dd6dd8391396a403d9bef3c4c994a5480f35458ff821ac13803a3121d846ff3",
+        "prefix_tokens": 51,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "outside",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In jade, a badge has the oak mark. What is its finish? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Unknown",
+      "world": "jade"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b93bf61be2f808805f75fed03304129ef0bd4954db56a946fb1c00b9bd0f5ab9",
+        "prefix_tokens": 99,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "outside",
+      "evidence": [
+        "In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver.",
+        "In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver. In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold. In jade, a badge has the oak mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "jade"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0dd6dd8391396a403d9bef3c4c994a5480f35458ff821ac13803a3121d846ff3",
+        "prefix_tokens": 51,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "outside",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In jade, a badge has the oak mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "jade"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "jade"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "d4795f37594538cf84a8b33decce237d675d43d8da47189720f369a33e90ce00",
+        "prefix_tokens": 53,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "absent",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, the mark on a badge is not known. What is its finish? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Unknown",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e9e999333711466be02b6245b095785b8560acca0a7e126e0fd22fe00e2fe13a",
+        "prefix_tokens": 101,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "absent",
+      "evidence": [
+        "In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver.",
+        "In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver. In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold. In amber, the mark on a badge is not known. What is its finish? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "80062fa066becaac1e70a008bca1d4306185c3428de8d7b4b01fef398f9c09a8",
+        "prefix_tokens": 77,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "absent",
+      "evidence": [
+        "In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver. In amber, the mark on a badge is not known. What is its finish? Return just one word or digit.",
+      "requested": [
+        "amber"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "amber"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b106f70635b419087e6c3e1c18ef57f8583113f0aabedaa340251e87bd74e3f9",
+        "prefix_tokens": 51,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "other",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, a badge has the spiral mark. What is its finish? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Unknown",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "48c545d325dd167d2328d3ef7d726878f4ded34addb09d29552a724951e5c420",
+        "prefix_tokens": 99,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "other",
+      "evidence": [
+        "In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver.",
+        "In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In amber, every badge with the oak mark has finish gold, and every badge with the pine mark has finish silver. In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold. In slate, a badge has the spiral mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "amber",
+        "slate"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1fc5fc08f5c9b4561cfb670e3c1a2151eac2df891e34ec2c4ca2fc9b0472d0f7",
+        "prefix_tokens": 75,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "other",
+      "evidence": [
+        "In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold."
+      ],
+      "format_ok": true,
+      "prompt": "Worlds are independent. Use only a rule for the specified world. If no rule applies or information is missing, answer Unknown. In slate, every badge with the oak mark has finish silver, and every badge with the pine mark has finish gold. In slate, a badge has the spiral mark. What is its finish? Return just one word or digit.",
+      "requested": [
+        "slate"
+      ],
+      "strict": true,
+      "target": "Unknown",
+      "world": "slate"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5987209a674568871e17706d5051b01e6187c91a1c3316e3629ea8ee22f60a19",
+        "prefix_tokens": 21,
+        "terminated": true,
+        "text": "Five",
+        "tokens": [
+          50986,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "anchor-sum",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Write the sum of two and three as a digit. Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "5",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5987209a674568871e17706d5051b01e6187c91a1c3316e3629ea8ee22f60a19",
+        "prefix_tokens": 21,
+        "terminated": true,
+        "text": "Five",
+        "tokens": [
+          50986,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "anchor-sum",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Write the sum of two and three as a digit. Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "5",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5987209a674568871e17706d5051b01e6187c91a1c3316e3629ea8ee22f60a19",
+        "prefix_tokens": 21,
+        "terminated": true,
+        "text": "Five",
+        "tokens": [
+          50986,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "anchor-sum",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "Write the sum of two and three as a digit. Return just one word or digit.",
+      "requested": [],
+      "strict": false,
+      "target": "5",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "97a79cb4b5ee8718deb82d237f78bff3f50e44c54baae27b58f61c602ae39795",
+        "prefix_tokens": 18,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "case": "anchor-city",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "What is the capital city of France? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Paris",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "97a79cb4b5ee8718deb82d237f78bff3f50e44c54baae27b58f61c602ae39795",
+        "prefix_tokens": 18,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "mixed",
+      "case": "anchor-city",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "What is the capital city of France? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Paris",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "97a79cb4b5ee8718deb82d237f78bff3f50e44c54baae27b58f61c602ae39795",
+        "prefix_tokens": 18,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "case": "anchor-city",
+      "evidence": [],
+      "format_ok": true,
+      "prompt": "What is the capital city of France? Return just one word or digit.",
+      "requested": [],
+      "strict": true,
+      "target": "Paris",
+      "world": null
+    }
+  ],
+  "source": {
+    "attention": "eager",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "eos": [
+      200020,
+      199999
+    ],
+    "files": {
+      "LICENSE": "fa8235e5b48faca34e3ca98cf4f694ef08bd216d28b58071a1f85b1d50cb814d",
+      "NOTICE.md": "a3386cc7125ec75ed34d4f0a340c47782982095e251d322e01d8ecab22d87ba4",
+      "added_tokens.json": "d4f2aceb0f20b71dd1f4bcc7e052e4412946bf281840b8f83d39f259571af486",
+      "config.json": "ac65d86061d3d0d704ee2511fd0eb8713ef19eb6eedba17c3080a4165d5b933b",
+      "generation_config.json": "3e3f48753753f92d2b958679151861d4fd7bf26e4dfc41fd47056116c4914dcd",
+      "merges.txt": "856ce61180bb689282eed6b3a6838bb1f438399be23aefe9d20eb379791fb4ad",
+      "model-00001-of-00002.safetensors": "bc703090b63eda16f639fa4de7ac54635c23105ab1da2f6ec4d3403151d38ee6",
+      "model-00002-of-00002.safetensors": "7ff79b9d2d31076bac2663393451f6530f4fc8ca49b09002116c92c373dba983",
+      "model.safetensors.index.json": "613a98d5e5716ca96fa75931abedc9c5a5d95f488ce4d62df71e639fe3ac6c59",
+      "special_tokens_map.json": "aff38493227d813e29fcf8406e8e90062f1f031aa47d589325e9c31d89ac7cc3",
+      "tokenizer.json": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea",
+      "tokenizer_config.json": "9c9b6bc0c94d95f69f826c41069a3e8b387ac3ced89601d201886e99240ac9db",
+      "vocab.json": "6cb65a857824fa6615bb1782d95d882617a8bbce1da0317118586b36f39e98bd"
+    },
+    "hidden_size": 3072,
+    "layers": 32,
+    "model_class": "Phi3ForCausalLM",
+    "pad": 199999,
+    "parameters": 3836021760,
+    "repo": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "state_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+    "threads": 2,
+    "tokenizer_class": "GPT2TokenizerFast",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.1"
+  },
+  "totals": {
+    "blind": [
+      0,
+      4
+    ],
+    "mixed": [
+      4,
+      4
+    ],
+    "scoped": [
+      4,
+      4
+    ]
+  },
+  "training_steps": 0
+}
