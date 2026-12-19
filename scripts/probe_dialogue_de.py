@@ -9,7 +9,7 @@ from vibeweights.abi import ContractError
 from vibeweights.application import Application
 from vibeweights.bootstrap import BootstrapExpert, BootstrapSpec
 from vibeweights.dialogue_learning import require
-from vibeweights.memory_chat import MemoryChat
+from vibeweights.memory_chat import MemoryChat, single_assertion
 from vibeweights.paths import project_root
 from probe_native_bootstrap_comparison import load_candidate, model_hash
 from probe_native_private_observation_reception import PARENT, setup
@@ -24,6 +24,10 @@ CASES = (
     ("Juna wiegt sieben Kilogramm.", None),
     ("Er steht jetzt in Bonn.", None),
     ("Kora ist rot und Vito ist blau.", None),
+    ("Pavo glänzt silbern.", ("Pavo", "Farbe", "silbern")),
+    ("In Leipzig parkt Sora.", ("Sora", "Standort", "Leipzig")),
+    ("Wo steht Sora?", None),
+    ("Dort steht sie in Rom.", None),
 )
 
 
@@ -49,7 +53,13 @@ def run(expected=None):
                 reply = chat.reply("Sprache: " + text)
             except ContractError as exc:
                 error, reply = str(exc), None
-            require(len(calls) == 1, "one actual generation per utterance")
+            require(len(calls) == int(single_assertion(text)), "actual generation count")
+            if not calls:
+                require(target is None and chat.pending is None and error is None,
+                        "unexpected host refusal")
+                rows.append(dict(text=text, target=None, observed=None, reply=reply,
+                                 error=None, outcome="host_refusal", prompt=None, answer=None))
+                continue
             fact = chat.pending[2] if chat.pending else None
             observed = [fact[k] for k in ("subject", "relation", "value")] if fact else None
             if chat.pending:
@@ -66,7 +76,8 @@ def run(expected=None):
             rows.append(dict(text=text, target=wanted, observed=observed, reply=reply,
                              error=error, outcome=outcome, **calls[0]))
     require(model_hash(m) == PARENT, "unchanged parent")
-    return dict(contract="de-proposals-v1", source=info, rows=rows, native_calls=len(rows),
+    return dict(contract="de-proposals-v2", source=info, rows=rows,
+                native_calls=sum(r["answer"] is not None for r in rows),
                 training_steps=0, admission=False, transport="offline-in-process")
 
 
