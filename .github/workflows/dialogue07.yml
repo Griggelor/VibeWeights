@@ -1,0 +1,50 @@
+name: S0 German dialogue and Qwen reference
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_dialogue07.py'
+      - 'scripts/dialogue07.py'
+      - '.github/workflows/dialogue07.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [qwen, phi, granite]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: src:scripts
+      ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e ".[fragments,test]"
+          python -m pytest -q tests/test_dialogue07.py
+      - run: python scripts/probe_dialogue07.py "$ARM" download
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_dialogue07.py "$ARM" measure
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_dialogue07.py "$ARM" cold
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dialogue07-${{ matrix.arm }}
+          path: output/*.json
+          if-no-files-found: warn
