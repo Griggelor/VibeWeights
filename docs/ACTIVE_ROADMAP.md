@@ -1,4 +1,12 @@
-# Aktive Forschungs- und Entwicklungsroadmap — dev244, Dialogintegration / DL1 offen, 07.12.2026
+# Aktive Forschungs- und Entwicklungsroadmap · Sprachlernen nach PT01
+
+**Aktueller Einstieg auf diesem Forschungszweig** · [Messergebnisse und Übergabe](HANDOFF_DIAGNOSIS07.md) · [Prioritäten und nächste Entscheidungen](ROADMAP_AFTER_PT01.md) · [Diagnose des Phi-Nachkommen](PT01_DIAGNOSIS_RESULTS.md) · [Modellvergleich](DIALOGUE07_RESULTS.md).
+
+Arbeitsschwerpunkte sind freie Gespräche mit Korrektur und Widerruf, selbstständige Auswahl aktueller Evidenz sowie der messbare Beitrag zusätzlicher Sprachmodelle zur bestehenden Population. Der PT01-Nachkomme wurde auf den ursprünglichen Übungsfragen und zwei zusätzlichen Varianten geprüft. Der Entwicklungsstopp bleibt bestehen. [Zielarchitektur](POPULATION_FIRST_LEARNING_ARCHITECTURE.md) und bestehende Freigabekriterien bleiben erhalten. Die nachfolgenden historischen Stände dokumentieren ihren damaligen Kenntnisstand.
+
+## Chronik bis dev546
+
+### Aktive Forschungs- und Entwicklungsroadmap — dev244, Dialogintegration / DL1 offen, 07.12.2026
 
 **Messstand 14.12.2026 (dev546):** dev544 initial Linux 3.12 1181 passed/1 failed: native replay head policy persisted decoder fehlte, in dev544 und dev545 korrigiert; initialer dev545 Native-Job scheiterte ausschließlich in Fixture-Preflight, keine native Antwort erzeugt. [Lokaler Kommunikationskopf](DEVELOPMENT_CONTINUATION_DEV546.md) trennt private Berechnung und tatsächliche Veröffentlichung, eigener append-only Kopfzustand, lokale Frage-/Vorschlagsfeatures, alle Entscheidungen vor externer Bewertung. Tatsächlich veröffentlichte Beiträge und private diagnostische Toggles getrennt, kein zusätzlicher nativer Call, keine automatische Ausgabefreigabe. Alte Selektionsauswertung für neuen Kommunikationsmodus explizit gesperrt. Korrigierter dev545 Native-Run49402684548 eingereiht; neue CPU-Regressionen offen. Nächste Schritte: tatsächliche Spezialistenresultate, Kommunikationsmodus native A/B, kompatible Vererbung mit getrenntem Initialzustand statt erfundener Erfahrungshistorie, begrenzte faire Exploration und mehrere materielle Generationen. Keine neue Kompetenz oder Freigabe behauptet.
 

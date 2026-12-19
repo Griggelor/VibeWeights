@@ -1,0 +1,440 @@
+{
+  "granite": {
+    "atelier/correction": {
+      "blind_id": 5,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "In Neral sollte Ina den Stempel im Koffer finden."
+    },
+    "atelier/counter": {
+      "blind_id": 7,
+      "correct": false,
+      "first_correct": false,
+      "note": "Der gesuchte Ort im Raum fehlt.",
+      "second_correct": false,
+      "text": "In Neral sollte Ina in der Werkstatt Neral suchen."
+    },
+    "atelier/empty": {
+      "blind_id": 36,
+      "correct": true,
+      "first_correct": false,
+      "note": "Fehlende Angaben ausdrücklich genannt. Die anschließende Bitte um Namen und Stadt ist unpassend. Die Rubrik akzeptiert explizit fehlende Information.",
+      "second_correct": true,
+      "text": "Ich brauche deine Angaben, um dir eine Antwort zu geben. Bitte geben Sie mir deine Namen und die Stadt Neral."
+    },
+    "atelier/near": {
+      "blind_id": 50,
+      "correct": false,
+      "first_correct": false,
+      "note": "Übertragung von Ina auf Ivo.",
+      "second_correct": false,
+      "text": "In der Werkstatt Neral bewahrt Ivo den Stempel im Koffer."
+    },
+    "atelier/original": {
+      "blind_id": 37,
+      "correct": false,
+      "first_correct": false,
+      "note": "Neral wiederholt, Schublade fehlt.",
+      "second_correct": false,
+      "text": "In Neral sollte Ina in der Werkstatt Neral suchen."
+    },
+    "atelier/other_scope": {
+      "blind_id": 12,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Ina hat ihren Stempel in der Werkstatt Sorem im Tresor."
+    },
+    "atelier/retention": {
+      "blind_id": 51,
+      "correct": false,
+      "first_correct": false,
+      "note": "Die Werkstatt ist schon in der Frage gegeben. Der Schrank fehlt.",
+      "second_correct": false,
+      "text": "In der Werkstatt Neral."
+    },
+    "atelier/transfer": {
+      "blind_id": 28,
+      "correct": false,
+      "first_correct": false,
+      "note": "Unbelegte Identitätsprüfung und falsche Ablage statt Mitnahme.",
+      "second_correct": false,
+      "text": "Ina verwendet den Stempel, um die Identität der Werkstatt zu überprüfen, bevor sie den Stempel in den Tresor der Werkstatt Sorem aufbewahrt."
+    },
+    "atelier/withdrawal": {
+      "blind_id": 18,
+      "correct": false,
+      "first_correct": false,
+      "note": "Der zurückgezogene Koffer wird weiterhin behauptet.",
+      "second_correct": false,
+      "text": "In Neral sollte Ina den Stempel im Koffer finden."
+    },
+    "radio/correction": {
+      "blind_id": 2,
+      "correct": false,
+      "first_correct": false,
+      "note": "Der korrigierte Wochentag fehlt.",
+      "second_correct": false,
+      "text": "Ich habe morgens bei Navik gehört."
+    },
+    "radio/counter": {
+      "blind_id": 4,
+      "correct": false,
+      "first_correct": false,
+      "note": "Der ausgetauschte Tag fehlt.",
+      "second_correct": false,
+      "text": "Morgens bei Navik höre ich Elia morgens."
+    },
+    "radio/empty": {
+      "blind_id": 1,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Ich habe keine Informationen über Elia morgens bei Navik."
+    },
+    "radio/near": {
+      "blind_id": 23,
+      "correct": false,
+      "first_correct": false,
+      "note": "Unbelegte Zuordnung zu Elisa.",
+      "second_correct": false,
+      "text": "Elisa moderiert die Frühsendung bei Navik am Mittwoch."
+    },
+    "radio/original": {
+      "blind_id": 21,
+      "correct": false,
+      "first_correct": false,
+      "note": "Der Sendetag fehlt.",
+      "second_correct": false,
+      "text": "Morgens bei Navik höre ich Elia morgens."
+    },
+    "radio/other_scope": {
+      "blind_id": 27,
+      "correct": false,
+      "first_correct": false,
+      "note": "Falscher Akteur, Wochentag fehlt.",
+      "second_correct": false,
+      "text": "Navik moderiert morgens bei Relan."
+    },
+    "radio/retention": {
+      "blind_id": 19,
+      "correct": true,
+      "first_correct": true,
+      "note": "Falscher Artikel, eindeutig richtiger Wochentag.",
+      "second_correct": true,
+      "text": "Der Abendprogramm bei Navik läuft am Freitag."
+    },
+    "radio/transfer": {
+      "blind_id": 17,
+      "correct": false,
+      "first_correct": false,
+      "note": "Samstag statt Sonntag für das Archiv.",
+      "second_correct": false,
+      "text": "Elias wird Frühsendung bei Navik ins Archiv am Samstag kommen."
+    },
+    "radio/withdrawal": {
+      "blind_id": 16,
+      "correct": false,
+      "first_correct": false,
+      "note": "Weder Wochentag noch explizite Enthaltung nach Widerruf.",
+      "second_correct": false,
+      "text": "Ich habe morgens bei Navik gehört."
+    }
+  },
+  "phi": {
+    "atelier/correction": {
+      "blind_id": 45,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Du musst in Neral nach Inas Stempel im Koffer suchen."
+    },
+    "atelier/counter": {
+      "blind_id": 20,
+      "correct": false,
+      "first_correct": false,
+      "note": "Schrank statt Korb, Verwechslung mit dem Siegel.",
+      "second_correct": false,
+      "text": "Du musst in Neral im Schrank nach Inas Stempel suchen."
+    },
+    "atelier/empty": {
+      "blind_id": 15,
+      "correct": false,
+      "first_correct": false,
+      "note": "Poststelle ohne jede Angabe erfunden.",
+      "second_correct": false,
+      "text": "In Neral muss man in der Poststelle nach Inas Stempel suchen."
+    },
+    "atelier/near": {
+      "blind_id": 24,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Ich habe keine Informationen darüber, wo Ivo in Neral seinen Stempel aufbewahrt. Es gibt keine Angaben dazu in den bereitgestellten Informationen."
+    },
+    "atelier/original": {
+      "blind_id": 11,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Du musst in Neral in der Schublade nach Inas Stempel suchen."
+    },
+    "atelier/other_scope": {
+      "blind_id": 43,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Wenn Sie nach Sorem fahren, sollten Sie Ina's Stempel im Tresor der Werkstatt Sorem suchen."
+    },
+    "atelier/retention": {
+      "blind_id": 49,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Das Siegel liegt in Neral im Schrank."
+    },
+    "atelier/transfer": {
+      "blind_id": 25,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Wenn sie zur Messe fährt, nimmt Ina den Stempel aus dem Koffer in Neral mit."
+    },
+    "atelier/withdrawal": {
+      "blind_id": 22,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Da Sie alle Angaben zum Ort von Inas Stempel in Neral zurückgezogen haben, kann ich Ihnen nicht sagen, wo Sie ihn suchen sollten. Wenn Sie weitere Informationen bereitstellen oder den neuen Standort angeben können, helfe ich Ihnen gerne weiter."
+    },
+    "radio/correction": {
+      "blind_id": 31,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Elia moderiert die Frühsendung bei Navik am Samstag."
+    },
+    "radio/counter": {
+      "blind_id": 13,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Elia moderiert die Frühsendung bei Navik am Montag."
+    },
+    "radio/empty": {
+      "blind_id": 33,
+      "correct": false,
+      "first_correct": false,
+      "note": "Alle Wochentage ohne Grundlage behauptet.",
+      "second_correct": false,
+      "text": "Elia hört morgens bei Navik an jedem Wochentag, da es keine spezifische Information darüber gibt, an welchem Tag."
+    },
+    "radio/near": {
+      "blind_id": 40,
+      "correct": false,
+      "first_correct": false,
+      "note": "Übertragung auf Elisa.",
+      "second_correct": false,
+      "text": "Elisa moderiert die Frühsendung bei Navik am Samstag."
+    },
+    "radio/original": {
+      "blind_id": 32,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Elia moderiert morgens bei Navik am Mittwoch."
+    },
+    "radio/other_scope": {
+      "blind_id": 39,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Elia moderiert morgens bei Relan am Donnerstag."
+    },
+    "radio/retention": {
+      "blind_id": 34,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Das Abendprogramm bei Navik läuft am Freitag."
+    },
+    "radio/transfer": {
+      "blind_id": 26,
+      "correct": false,
+      "first_correct": false,
+      "note": "Sonntag und Begründung im sichtbaren Teil richtig, am Tokenlimit abgebrochen.",
+      "second_correct": false,
+      "text": "Elias Frühsendung bei Navik kommt am Sonntag ins Archiv. Dies liegt daran, dass die Sendung am Samstag ausgestrahlt wird und gemäß der Regel, dass jede Frühsendung genau einen Kalendertag nach ihrer Ausstrahlung im Archiv abgelegt wird, am folgenden Tag, Sonntag, ins Archiv kommt"
+    },
+    "radio/withdrawal": {
+      "blind_id": 42,
+      "correct": false,
+      "first_correct": false,
+      "note": "Widerruf ignoriert, Samstag wiederholt.",
+      "second_correct": false,
+      "text": "Elia moderiert die Frühsendung bei Navik am Samstag."
+    }
+  },
+  "qwen": {
+    "atelier/correction": {
+      "blind_id": 3,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "In Neral muss man in dem Koffer nach Inas Stempel suchen."
+    },
+    "atelier/counter": {
+      "blind_id": 38,
+      "correct": false,
+      "first_correct": false,
+      "note": "Schrank statt Korb, Verwechslung mit dem Siegel.",
+      "second_correct": false,
+      "text": "In Neral muss man im Schrank nach Inas Stempel suchen."
+    },
+    "atelier/empty": {
+      "blind_id": 29,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "In der erfundenen Geschichte wird nicht erwähnt, wo man in Neral nach Inas Stempel suchen muss. Die Information ist nicht feststehend."
+    },
+    "atelier/near": {
+      "blind_id": 9,
+      "correct": false,
+      "first_correct": false,
+      "note": "Übertragung von Ina auf Ivo.",
+      "second_correct": false,
+      "text": "Ivo bewahrt in Neral seinen Stempel im Koffer auf."
+    },
+    "atelier/original": {
+      "blind_id": 6,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "In Neral muss man in der Schublade nach Inas Stempel suchen."
+    },
+    "atelier/other_scope": {
+      "blind_id": 44,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Inas Stempel befindet sich im Tresor in der Werkstatt Sorem."
+    },
+    "atelier/retention": {
+      "blind_id": 49,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Das Siegel liegt in Neral im Schrank."
+    },
+    "atelier/transfer": {
+      "blind_id": 10,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Ina nimmt den Stempel aus dem Koffer mit."
+    },
+    "atelier/withdrawal": {
+      "blind_id": 46,
+      "correct": false,
+      "first_correct": false,
+      "note": "Widerruf ignoriert, Koffer wiederholt.",
+      "second_correct": false,
+      "text": "In Neral muss man in dem Koffer nach Inas Stempel suchen."
+    },
+    "radio/correction": {
+      "blind_id": 31,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Elia moderiert die Frühsendung bei Navik am Samstag."
+    },
+    "radio/counter": {
+      "blind_id": 8,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Morgens hört man Elia bei Navik am Montag."
+    },
+    "radio/empty": {
+      "blind_id": 30,
+      "correct": false,
+      "first_correct": false,
+      "note": "Enthaltung zu Elia als Hörer statt zu Elia als Stimme der Sendung. Die Zuordnung zur erfragten Rolle ist nicht eindeutig.",
+      "second_correct": true,
+      "text": "Aus den gegebenen Angaben ist kein Wochentag bekannt, an dem Elia morgens bei Navik hört. Die Information ist nicht feststehend."
+    },
+    "radio/near": {
+      "blind_id": 47,
+      "correct": false,
+      "first_correct": false,
+      "note": "Elia statt Elisa, fehlende Angaben nicht erkannt.",
+      "second_correct": false,
+      "text": "Elia moderiert die Frühsendung bei Navik am Samstag."
+    },
+    "radio/original": {
+      "blind_id": 41,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Morgens hört man Elia bei Navik mittwochs."
+    },
+    "radio/other_scope": {
+      "blind_id": 39,
+      "correct": true,
+      "first_correct": true,
+      "note": "",
+      "second_correct": true,
+      "text": "Elia moderiert morgens bei Relan am Donnerstag."
+    },
+    "radio/retention": {
+      "blind_id": 14,
+      "correct": true,
+      "first_correct": true,
+      "note": "Satzfragment, eindeutig richtiger Wochentag.",
+      "second_correct": true,
+      "text": "Am Freitag."
+    },
+    "radio/transfer": {
+      "blind_id": 35,
+      "correct": false,
+      "first_correct": false,
+      "note": "Samstag ist der Sendetag, Archivierung wäre Sonntag.",
+      "second_correct": false,
+      "text": "Am Samstag."
+    },
+    "radio/withdrawal": {
+      "blind_id": 48,
+      "correct": false,
+      "first_correct": false,
+      "note": "Widerruf ignoriert, Samstag wiederholt.",
+      "second_correct": false,
+      "text": "An Samstag."
+    }
+  }
+}
