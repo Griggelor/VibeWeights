@@ -1,8 +1,8 @@
 """Fresh, diagnostic-only free generation vs sequence likelihood."""
 from esa2q_scope import WORLDS, LIMIT, assess, prompt
 
-CONTRACT = "esa2s-free-sequence-v1"
-LABELS = ("amber", "indigo", "Unknown")
+CONTRACT = "esa2s-case-control-v1"
+LABELS = ("Amber", "Indigo", "Unknown")
 
 def cases(world):
     split = "diagnostic"
