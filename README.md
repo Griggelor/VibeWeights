@@ -1,5 +1,7 @@
 # VibeWeights
 
+[Learning Lab curriculum and first experiment](docs/LEARNING_LAB_PLAN.md) · Frozen Phi answered Unknown on all 40 trials including 22 determinate cases. No weight update. See #885 and #886.
+
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 Local-first AI research · Decentralized neural experts · Weight-space programming · Continual learning
