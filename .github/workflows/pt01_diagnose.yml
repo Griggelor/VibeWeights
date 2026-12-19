@@ -1,0 +1,60 @@
+name: PT01 frozen diagnosis and Granite reference
+on:
+  pull_request:
+    paths:
+      - 'scripts/pt01_diagnose.py'
+      - '.github/workflows/pt01_diagnose.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [parent, child, granite]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: src:scripts
+      ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.arm == 'child'
+        uses: actions/download-artifact@v4
+        with:
+          name: pt01-child-delta
+          run-id: 50533512580
+          github-token: ${{ github.token }}
+          path: received
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e ".[fragments,test]"
+          python -m pytest -q tests/test_pt01_diagnose.py
+          python scripts/prepare_transfer_01.py "$RUNNER_TEMP/sets"
+          mkdir cohort
+          cp "$RUNNER_TEMP/sets/"{practice-questions,development-questions,development-controls}.json cohort/
+      - run: python scripts/pt01_diagnose.py "$ARM" download
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/pt01_diagnose.py "$ARM" measure
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/pt01_diagnose.py "$ARM" cold
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pt01-diagnose-${{ matrix.arm }}
+          path: output/*.json
+          if-no-files-found: warn
