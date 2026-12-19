@@ -15,16 +15,17 @@ ASK = re.compile(fr"(Welche Farbe hat|Wo ist) ({NAME})\?", re.I)
 FOLLOW = re.compile(fr"Jetzt (Farbe|Standort)\s*:\s*({NAME})\.?", re.I)
 HELP = ("Beispiele: Die Farbe von Luma ist rot. / Ja / Welche Farbe hat Luma? / "
         "Der Standort von Luma ist Berlin. / Wo ist Luma? / Jetzt Farbe: blau / "
-        "Und die Farbe? / Und der Standort? / Ende")
+        "Und die Farbe? / Und der Standort? / Sprache: ... / Ende")
 
 
 class MemoryChat:
-    def __init__(self, app, world, session):
+    def __init__(self, app, world, session, *, semantic=False):
         self.app = app
         self.world = world
         self.session = session
         self.subject = None
         self.pending = None
+        self.semantic = semantic
 
     def request(self, text, action, **kwargs):
         return self.app.semantic_fact(text, action=action, session=self.session,
@@ -43,6 +44,24 @@ class MemoryChat:
             self.request(text, "adopt", proposal_id=proposal, expected=expected)
             self.subject = fact["subject"]
             return f"Für {self.world} übernommen."
+
+        if key.startswith("sprache:"):
+            if not self.semantic:
+                return "Freie Interpretation ist nicht aktiviert."
+            utterance = text[len("sprache:"):].strip()
+            if not utterance:
+                return "Bitte eine Aussage nach Sprache: eingeben."
+            proposal = self.request(utterance, "propose", interpret_text=True, chat_proposal=True)
+            if proposal["status"] != "HYPOTHESIS":
+                return "Keine eindeutige unterstützte Aussage erkannt."
+            fact = proposal["statement"]
+            expected = proposal["expected"]
+            self.pending = (proposal["record"], expected, fact)
+            prior = proposal.get("previous_statement", {}).get("value", "unbekannt")
+            owner = self.app.dialogue_mode.access.expert
+            return (f"Ungeprüfter Modellvorschlag — Person: {owner}; Welt: {self.world}; "
+                    f"Objekt: {fact['subject']}; Relation: {fact['relation']}; "
+                    f"bisher: {prior}; Wert: {fact['value']}. Übernehmen? Ja/Nein")
 
         value = None
         if match := ASSERT.fullmatch(text):
@@ -82,11 +101,18 @@ def main():
     parser.add_argument("--owner", required=True)
     parser.add_argument("--world", required=True)
     parser.add_argument("--session", required=True)
+    parser.add_argument("--modell", help="Lokales OpenAI-kompatibles Modell für Sprache:-Vorschläge")
+    parser.add_argument("--port", type=int, default=1234)
     args = parser.parse_args()
     print("Fiktive Welt. Auch unbestätigte Vorschläge bleiben lokal im Journal.")
     print(HELP)
-    with Application(project_root(), journal_path=args.journal, dialogue_owner=args.owner) as app:
-        chat = MemoryChat(app, args.world, args.session)
+    teacher = None
+    if args.modell:
+        from .bootstrap import BootstrapExpert, BootstrapSpec
+        teacher = BootstrapExpert(BootstrapSpec("memory-chat", args.modell, port=args.port))
+    with Application(project_root(), journal_path=args.journal, dialogue_owner=args.owner,
+                     dialogue_teacher=teacher, allow_dialogue_text=teacher is not None) as app:
+        chat = MemoryChat(app, args.world, args.session, semantic=teacher is not None)
         while True:
             try:
                 line = input("> ")
@@ -102,3 +128,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
