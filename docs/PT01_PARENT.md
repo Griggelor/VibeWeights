@@ -1,0 +1,7 @@
+# PT01 · Ausgangsmessung
+
+Basis ist das [vorbereitete Protokoll](PARAMETRIC_TRANSFER_01.md). Alle 16 Dateien sind vor dem Lauf anhand ihrer [Prüfsummen](transfer01_files.json) fixiert. Der Inferenzprozess liest ausschließlich Entwicklungsfragen und Kontrollfragen. Er erhält keine Dateien mit Sollantworten. Keine Kalibrierung oder Abschlussmessung an dieser Stelle.
+
+Pro Familie vier Fragen zur Regelanwendung und fünf Kontrollen. Unverändertes Phi, Greedy mit 24 Tokens. Ein neuer Prozess lädt dieselben Gewichte separat, konstruiert ein frisches Journal und vergleicht den kompletten Bericht. Vier Bedingungen mit identischen Fragen. Blind ohne Regel, aktuelle Regel aus dem passenden Raum, beide Regeln in Originalreihenfolge und in umgekehrter Reihenfolge. Die beiden letzten Varianten sind nur synthetische Gegenproben. Innerhalb eines Prozesses wird jede identische Eingabe einmal generiert. Für abweichende oder nicht vorhandene Welten liefert der exakte Journalzugriff keine Regel. Der Host kennt den Schlüssel. Kein Lernschritt.
+
+Nur terminierte Antworten nach Entfernung äußerer Leerzeichen und ohne Beachtung der Großschreibung gelten. Blind höchstens 1/4 Anwendungen und 5/5 Kontrollen. Mit passender Regel mindestens 3/4 und 5/5 Kontrollen, mindestens zwei neue Treffer ohne Verlust. Jede Familie zählt getrennt. Bei Fehler keine native Änderung an diesem Phi-Modell. Ein separater, kleiner Experte darf als eigenständiger technischer Versuch an synthetischen Daten geprüft werden. Keine Übertragung seiner Ergebnisse auf Phi.
