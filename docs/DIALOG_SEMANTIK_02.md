@@ -9,3 +9,7 @@ Vier exakte Tripel für Neris, Orvo, Tavo und Mira. Bei Juna filterte die Anwend
 Vor dem Modellaufruf lehnt der Terminaldialog typische Fragen, Verknüpfungen, Negationen und mehrere Sätze ab. Nach der Interpretation blockiert er typische Pronomen und identische Feldinhalte vor der Ja/Nein-Auswahl. Dabei kann eine ungeprüfte Hypothese im Journal verbleiben. Der Chat zeigt sie nicht zur Bestätigung an. Die bestehende explizite Grammatik und die allgemeine Schnittstelle bleiben unverändert.
 
 Der Regressionstest spielt die acht beobachteten Zustände an der Schnittstelle zur Anwendung nach, zusätzlich sechs handgeschriebene Fälle. Das ist eine nachträgliche Funktionsprüfung. Die Trefferquote des ursprünglichen Modellversuchs bleibt bestehen. Der Filter kann gültige Sätze ablehnen und indirekte Fragen oder mehrdeutige Zuordnungen übersehen. Eine neue unabhängige Sprachprüfung bleibt offen.
+
+## Zusätzliche native Kontrolle
+
+Version 2 des Skripts zählt nur tatsächlich ausgeführte Modellaufrufe und erfasst früh abgelehnte Eingaben als host_refusal. Zu den ersten acht Fällen kommen vor dem Lauf zwei weitere Aussagen (Pavo, Sora), eine Ortsfrage und ein Pronomen nach einem Ortsadverb. Letzteres ist schon im Regressionstest enthalten. Die zwölf Fälle bilden eine gezielte Nachprüfung. Vorab blockierte Fragen fließen nicht in die Modellgenauigkeit ein. Die erste Messung bleibt am Commit von #891 reproduzierbar.
