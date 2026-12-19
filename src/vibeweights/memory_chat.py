@@ -13,15 +13,18 @@ NAME = r"[A-Za-zÄÖÜäöüß][\w-]{0,39}"
 ASSERT = re.compile(fr"(Die Farbe von|Der Standort von) ({NAME}) ist ({NAME})\.?", re.I)
 ASK = re.compile(fr"(Welche Farbe hat|Wo ist) ({NAME})\?", re.I)
 FOLLOW = re.compile(fr"Jetzt (Farbe|Standort)\s*:\s*({NAME})\.?", re.I)
+PRONOUN_ASK = re.compile(r"(Welche Farbe hat|Wo ist) (er|sie|es)\?", re.I)
+PRONOUN_ASSERT = re.compile(fr"(Die Farbe von|Der Standort von) (ihm|ihr) ist ({NAME})\.?", re.I)
 HELP = ("Beispiele: Die Farbe von Luma ist rot. / Ja / Welche Farbe hat Luma? / "
         "Der Standort von Luma ist Berlin. / Wo ist Luma? / Jetzt Farbe: blau / "
-        "Und die Farbe? / Und der Standort? / Sprache: ... / Ende")
+        "Und die Farbe? / Und der Standort? / Wo ist sie? / Abbruch / Sprache: ... / Ende")
 
 
 # Conservative host checks for this single-assertion interface. These cues
 # deliberately reject some legitimate statements and cannot prove uniqueness.
 QUESTION_START = frozenset("wer wen wem wessen was wie wo wohin woher wann warum welche welcher welches welchen welchem ist sind hat haben steht liegt befindet kann könnte".split())
-PRONOUNS = frozenset("ich du er sie es wir ihr mich dich ihn uns euch man jemand niemand etwas dieser diese dieses der die das".split())
+PRONOUNS = frozenset("ich du er sie es wir ihr mich dich ihn ihm ihnen uns euch man jemand niemand etwas dieser diese dieses der die das".split())
+PERSONAL_REFERENCES = frozenset("ich du er sie es wir ihr mich dich ihn ihm uns euch ihnen".split())
 AMBIGUOUS = frozenset("und oder sowie aber beziehungsweise bzw weder noch nicht kein keine keinen keiner keinem keines".split())
 
 
@@ -29,6 +32,7 @@ def single_assertion(text):
     words = re.findall(r"[\w-]+", text.casefold())
     return bool(words and words[0] not in QUESTION_START
                 and not set(words).intersection(AMBIGUOUS)
+                and not set(words).intersection(PERSONAL_REFERENCES)
                 and not re.search(r"[?？;!,\n\r]|\.(?!$)", text))
 
 
@@ -45,6 +49,8 @@ class MemoryChat:
         self.session = session
         self.subject = None
         self.pending = None
+        self.clarification = None
+        self.mentioned = set()
         self.semantic = semantic
 
     def request(self, text, action, **kwargs):
@@ -63,7 +69,38 @@ class MemoryChat:
                 return "Nicht übernommen."
             self.request(text, "adopt", proposal_id=proposal, expected=expected)
             self.subject = fact["subject"]
+            if len(self.mentioned) < 16:
+                self.mentioned.add(fact["subject"])
             return f"Für {self.world} übernommen."
+
+        # A pronoun is never resolved by recency or grammatical gender.  The
+        # user supplies a name for this one turn; nothing is persisted yet.
+        if self.clarification is not None:
+            if key in ("abbruch", "abbrechen"):
+                self.clarification = None
+                return "Klärung abgebrochen."
+            if not re.fullmatch(NAME, text) or key in PRONOUNS or key in ("ja", "nein"):
+                return "Bitte den Objektnamen nennen oder Abbruch eingeben."
+            phrase, value = self.clarification
+            self.clarification = None
+            rewritten = (f"{phrase} {text}?" if value is None else
+                         f"{phrase} {text} ist {value}.")
+            return self.reply(rewritten)
+
+        # Corrections use exactly the same proposal and approval path.
+        if key.startswith("korrektur:"):
+            text = text[len("korrektur:"):].strip()
+            key = text.casefold()
+
+        match = PRONOUN_ASK.fullmatch(text)
+        assertion = PRONOUN_ASSERT.fullmatch(text)
+        if match or assertion:
+            phrase = (match or assertion).group(1)
+            value = assertion.group(3) if assertion else None
+            self.clarification = (phrase, value)
+            candidates = ", ".join(sorted(self.mentioned, key=str.casefold)[:16])
+            hint = f" Bisher genannt: {candidates}." if candidates else ""
+            return "Welches Objekt meinst du? Bitte nenne den Namen." + hint
 
         if key.startswith("sprache:"):
             if not self.semantic:
@@ -102,6 +139,12 @@ class MemoryChat:
         else:
             return HELP
 
+        if subject.casefold() in PRONOUNS or subject.casefold() in ("ja", "nein"):
+            return "Bitte einen eindeutigen Objektnamen nennen."
+        if value is not None and value.casefold() in PRONOUNS:
+            return "Bitte einen eindeutigen Wert nennen."
+        if len(self.mentioned) < 16:
+            self.mentioned.add(subject)
         relation = "Farbe" if "farbe" in phrase.casefold() else "Standort"
         query = dict(subject=subject, relation=relation)
         current = self.request(f"{relation} von {subject}?", "recall", query=query)
@@ -152,4 +195,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
