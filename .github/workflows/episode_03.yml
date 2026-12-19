@@ -1,0 +1,46 @@
+name: German multi-turn journal episode
+on:
+  pull_request:
+    paths:
+      - 'scripts/probe_episode_03.py'
+      - 'tests/test_memory_chat_episode.py'
+      - '.github/workflows/episode_03.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: src:scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e ".[fragments,test]"
+          python -m pytest -q tests/test_memory_chat_episode.py
+      - run: python scripts/probe_episode_03.py --phase download-model
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_episode_03.py --phase run --output result
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_episode_03.py --phase cold --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: episode-03
+          path: result/
+          if-no-files-found: warn
+

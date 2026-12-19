@@ -1,0 +1,5 @@
+# Deutscher Dialog · Vorabprotokoll der nativen Episode
+
+Sechs neue synthetische Aussagen mit zwei Objekten, zwei Welten, einer Ablehnung und einer bestätigten Korrektur. Das eingefrorene Phi-Modell interpretiert freie Aussagen über den bestehenden Extraktionsprompt im Prozess. Die lokalen HTTP-Aufrufe werden ersetzt. Nur abgeschlossene und exakt passende Vorschläge erhalten ein simuliertes Ja, gelb wird ausdrücklich abgelehnt. Kein Ersatz durch manuelle Einträge bei Fehlern. Abfragen und Namensklärung folgen der Grammatik. Die Zielwerte sind nur dem Prüfprogramm bekannt.
+
+Für den vollständigen Erfolg müssen alle sechs Tripel stimmen und alle elf Prüfungen der Episode gelingen. Ein eigener Prozess öffnet das geschlossene Journal ohne Lehrer oder Modellinferenz. Ein weiterer Lauf wiederholt die gesamte Episode mit neuem Journal und vergleicht den vollständigen Bericht. Der Test misst die Zusammenarbeit von Interpretation, bestätigter Übernahme und kontrolliertem Abruf. Keine automatische Auflösung von Pronomen, keine Gewichtsanpassung. Die anschließende Kontrolle liest historische Daten nicht als neue Annahmen ein.
