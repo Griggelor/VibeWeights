@@ -1,0 +1,49 @@
+name: Learning Lab 02 number preference
+on:
+  pull_request:
+    paths:
+      - 'scripts/*lab02*.py'
+      - 'tests/test_lab02.py'
+      - '.github/workflows/lab02.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        world: [positive,negative]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: src:scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e ".[fragments,test]"
+          python -m pytest -q tests/test_lab02.py
+      - run: python scripts/probe_lab02.py --phase download-model
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_lab02.py --phase run --world ${{ matrix.world }} --output result
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/probe_lab02.py --phase cold --world ${{ matrix.world }} --output result
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab02-${{ matrix.world }}
+          path: result/
+          if-no-files-found: warn
