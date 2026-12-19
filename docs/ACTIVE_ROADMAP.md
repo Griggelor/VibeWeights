@@ -1,5 +1,7 @@
 # Aktive Forschungs- und Entwicklungsroadmap
 
+[Learning Lab · Lehrplan und Messwerte](LEARNING_LAB_PLAN.md) · Versuch 01 abgeschlossen. 22/22 bestimmbare Antworten fälschlich verweigert, davon 10 bei null Takten. Nächster Schritt ist der Vergleich mit expliziter Regel und Rechenbeispiel vor jeder komplexeren Lernaufgabe.
+
 **Stand 19.12.2026 · Priorisierte operative Planung.** Keine neue Architekturfreigabe, keine Änderung der bisherigen wissenschaftlichen Abnahmen. [Aktueller Status](CURRENT_RESEARCH_STATUS.md) enthält Messwerte, genaue Originale und PR-Identitäten; [FSA-Vertrag](FSA_FISHER_AWARE_SUBSPACE_ASSIMILATION.md) beschreibt den neuen Fisher-Forschungsstrang. [Vorheriger Stand](https://github.com/Griggelor/VibeWeights/blob/c8349749a6c5ea8abaa1ac562927cf0053639a9b/docs/ACTIVE_ROADMAP.md) bleibt unverändert abrufbar.
 
 ## Ziel und Priorisierungslogik
