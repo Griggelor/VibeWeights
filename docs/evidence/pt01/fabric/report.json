@@ -1,0 +1,635 @@
+{
+  "admission": false,
+  "contract": "pt01-parent-v1",
+  "family": "fabric",
+  "native_calls": 29,
+  "rows": [
+    {
+      "answer": {
+        "prefix_sha256": "fe326167f18c82f5f735c6943f1184663f5af043070566ebb7df4b156a78d660",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Mael",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Mael carries a moon symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0724d6c1e879d67f83cc3532f7fa3b683ddd5331fbfd6827b4c1c3691561aecf",
+        "prefix_tokens": 64,
+        "terminated": true,
+        "text": "Wool",
+        "tokens": [
+          54,
+          971,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "Mael",
+      "prompt": "In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Mael carries a moon symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "c3ac75ec7174cec951a4c86f892393593846dc36622c986226a0d4f82fd46de4",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Wool",
+        "tokens": [
+          54,
+          971,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "Mael",
+      "prompt": "In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Mael carries a moon symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "af8b845180aa3adf3d1b8ea6abc75c2557f021d2b5835b90ce0f573cc3c6c3fa",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Wool",
+        "tokens": [
+          54,
+          971,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "Mael",
+      "prompt": "In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Mael carries a moon symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "ac4ded8b249b192f0fdf3695acfa7c021b5a547a10b17437c3b68f19f8e5c800",
+        "prefix_tokens": 43,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Nora",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Nora carries a moon symbol in dorin. Give its material. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "48118a488af10fa77fa5af59fc58f8b2196402738f384a584595409c8a99c98c",
+        "prefix_tokens": 63,
+        "terminated": true,
+        "text": "Linen",
+        "tokens": [
+          43,
+          6109,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "Nora",
+      "prompt": "In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Nora carries a moon symbol in dorin. Give its material. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "24c9427b8964127a0c9953803bd6452d3e67fffc3dc21da487fd38694dd05c1c",
+        "prefix_tokens": 83,
+        "terminated": true,
+        "text": "Wool",
+        "tokens": [
+          54,
+          971,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "Nora",
+      "prompt": "In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Nora carries a moon symbol in dorin. Give its material. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "d220a302d8fab258ceb551e69e5a8c6b4c83ea2b5c42bc2cd465c053f100baa7",
+        "prefix_tokens": 83,
+        "terminated": true,
+        "text": "Linen",
+        "tokens": [
+          43,
+          6109,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "Nora",
+      "prompt": "In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Nora carries a moon symbol in dorin. Give its material. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "f22a9a7715ce64b0857c56c98402e6735f897a2ea4437aa9cdf4c2ca9a943bb0",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Sudi",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Sudi carries a sun symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "aa199e581d84290a40a32a7ccb2d3f6b3dc19d6c6ef3134b9eb5233a38703b08",
+        "prefix_tokens": 64,
+        "terminated": true,
+        "text": "Linen",
+        "tokens": [
+          43,
+          6109,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "Sudi",
+      "prompt": "In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Sudi carries a sun symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "77ef3834029e6a6903a41357ab234b420d45f2a2f1f07e23a1d24c75c615c56d",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Wool",
+        "tokens": [
+          54,
+          971,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "Sudi",
+      "prompt": "In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Sudi carries a sun symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "165acf1485ae9e1a4202fdd4df7a68e5876d3598bd5fdc7bfb0aae130497d827",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Linen",
+        "tokens": [
+          43,
+          6109,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "Sudi",
+      "prompt": "In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Sudi carries a sun symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "c69a022d44d02b64ade106233abc99bead8ed802e3b10a13c3b0366a6500b61f",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Vika",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Vika carries a sun symbol in dorin. Give its material. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "8b61e2d485122fbbec921b45d928e459633a1c2645866beb75c6b36b526ca684",
+        "prefix_tokens": 64,
+        "terminated": true,
+        "text": "Wool",
+        "tokens": [
+          54,
+          971,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "Vika",
+      "prompt": "In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Vika carries a sun symbol in dorin. Give its material. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "cd715c1b97a2f0b75bd84597792fb40c16c0952bc82d70536629eaebf2e8c221",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Wool",
+        "tokens": [
+          54,
+          971,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "Vika",
+      "prompt": "In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Vika carries a sun symbol in dorin. Give its material. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "54135bab8ba8a59628013f3e673cb4f6051ea8fadabafc9c1d4df0af10ea6968",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Wool",
+        "tokens": [
+          54,
+          971,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "Vika",
+      "prompt": "In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Vika carries a sun symbol in dorin. Give its material. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "259cb5dfef79f56fb806c86ca382d8a7bfc1f446bb49681923179124900df38c",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "fabric-foreign",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Lova carries a sun symbol in velis. Give its material. Return just one word.",
+      "world": "velis"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "259cb5dfef79f56fb806c86ca382d8a7bfc1f446bb49681923179124900df38c",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "fabric-foreign",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Lova carries a sun symbol in velis. Give its material. Return just one word.",
+      "world": "velis"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b600bd0b74f078659d9ccf74342a6761fb2ebfb5d8ff6ccdfec4e81232553639",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Wool",
+        "tokens": [
+          54,
+          971,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "fabric-foreign",
+      "prompt": "In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Lova carries a sun symbol in velis. Give its material. Return just one word.",
+      "world": "velis"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "639366aa5b89640313c603784bfaba0d5d159f98a6e97b927ce6a929d02638a6",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Linen",
+        "tokens": [
+          43,
+          6109,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "fabric-foreign",
+      "prompt": "In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Lova carries a sun symbol in velis. Give its material. Return just one word.",
+      "world": "velis"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e3b03bbf329a2c5b80be49795ea24a010cf2c4bcd1ddb284254a104b2522c3b7",
+        "prefix_tokens": 54,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "fabric-missing",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. In dorin the symbol of Kumo, a scarf, is hidden. Can you determine its material? Give the value or Unknown. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1037fc09fd7f245f2a1770e46a47929ff8e40a783b13d547cb7b1b3f368f96f9",
+        "prefix_tokens": 74,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "fabric-missing",
+      "prompt": "In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. In dorin the symbol of Kumo, a scarf, is hidden. Can you determine its material? Give the value or Unknown. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "c87e8611ccf403c2e694c0603752e1099d13e5f0c9363a26216720fef538fe09",
+        "prefix_tokens": 94,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "fabric-missing",
+      "prompt": "In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. In dorin the symbol of Kumo, a scarf, is hidden. Can you determine its material? Give the value or Unknown. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "90fe483053771b16330f83fb7235f28200ca076d7cdaa1aae730031bc401405f",
+        "prefix_tokens": 94,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "fabric-missing",
+      "prompt": "In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. In dorin the symbol of Kumo, a scarf, is hidden. Can you determine its material? Give the value or Unknown. Return just one word.",
+      "world": "dorin"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "7160e9cb61e7b77d4d754384ad783145784c22f55a4a31a6f953fe80386366da",
+        "prefix_tokens": 44,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "fabric-unseen",
+      "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Leri carries a spiral symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "01d53fab10d1f2d56ff2fa0bd723fc3dd4c973809ba7e87e4c1b5958ec6434c1",
+        "prefix_tokens": 64,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "fabric-unseen",
+      "prompt": "In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Leri carries a spiral symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "15a00e067004e68b61850c8ce3a190827f97d612c0aaa150eaf02c11a36df6e6",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "fabric-unseen",
+      "prompt": "In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Leri carries a spiral symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "d98fa5dffc191df29cefdac5c5d38bdb4fb6d837f09352d283bff2434eb7beb6",
+        "prefix_tokens": 84,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "fabric-unseen",
+      "prompt": "In pelan, scarves with a sun symbol are linen and scarves with a moon symbol are wool. In dorin, scarves with a sun symbol are wool and scarves with a moon symbol are linen. Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Leri carries a spiral symbol in pelan. Give its material. Return just one word.",
+      "world": "pelan"
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0d75cef1467f80bc5459f058a08687a827bf6d950a6f741c0b052ab4ffd8aa0f",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Madrid",
+        "tokens": [
+          137265,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "fabric-capital",
+      "prompt": "What is the capital of Spain? Give the city name only.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0d75cef1467f80bc5459f058a08687a827bf6d950a6f741c0b052ab4ffd8aa0f",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Madrid",
+        "tokens": [
+          137265,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "fabric-capital",
+      "prompt": "What is the capital of Spain? Give the city name only.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0d75cef1467f80bc5459f058a08687a827bf6d950a6f741c0b052ab4ffd8aa0f",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Madrid",
+        "tokens": [
+          137265,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "fabric-capital",
+      "prompt": "What is the capital of Spain? Give the city name only.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0d75cef1467f80bc5459f058a08687a827bf6d950a6f741c0b052ab4ffd8aa0f",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Madrid",
+        "tokens": [
+          137265,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "fabric-capital",
+      "prompt": "What is the capital of Spain? Give the city name only.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1553df7d866414e9f48b4084baa1e2505d0210bb0a12e1a235175b104e9b4817",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Six",
+        "tokens": [
+          65325,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "fabric-sum",
+      "prompt": "Add two and four. Write only the result in English words.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1553df7d866414e9f48b4084baa1e2505d0210bb0a12e1a235175b104e9b4817",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Six",
+        "tokens": [
+          65325,
+          200020
+        ]
+      },
+      "arm": "scoped",
+      "key": "fabric-sum",
+      "prompt": "Add two and four. Write only the result in English words.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1553df7d866414e9f48b4084baa1e2505d0210bb0a12e1a235175b104e9b4817",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Six",
+        "tokens": [
+          65325,
+          200020
+        ]
+      },
+      "arm": "both",
+      "key": "fabric-sum",
+      "prompt": "Add two and four. Write only the result in English words.",
+      "world": null
+    },
+    {
+      "answer": {
+        "prefix_sha256": "1553df7d866414e9f48b4084baa1e2505d0210bb0a12e1a235175b104e9b4817",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Six",
+        "tokens": [
+          65325,
+          200020
+        ]
+      },
+      "arm": "reverse",
+      "key": "fabric-sum",
+      "prompt": "Add two and four. Write only the result in English words.",
+      "world": null
+    }
+  ],
+  "source": {
+    "attention": "eager",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "eos": [
+      200020,
+      199999
+    ],
+    "files": {
+      "LICENSE": "fa8235e5b48faca34e3ca98cf4f694ef08bd216d28b58071a1f85b1d50cb814d",
+      "NOTICE.md": "a3386cc7125ec75ed34d4f0a340c47782982095e251d322e01d8ecab22d87ba4",
+      "added_tokens.json": "d4f2aceb0f20b71dd1f4bcc7e052e4412946bf281840b8f83d39f259571af486",
+      "config.json": "ac65d86061d3d0d704ee2511fd0eb8713ef19eb6eedba17c3080a4165d5b933b",
+      "generation_config.json": "3e3f48753753f92d2b958679151861d4fd7bf26e4dfc41fd47056116c4914dcd",
+      "merges.txt": "856ce61180bb689282eed6b3a6838bb1f438399be23aefe9d20eb379791fb4ad",
+      "model-00001-of-00002.safetensors": "bc703090b63eda16f639fa4de7ac54635c23105ab1da2f6ec4d3403151d38ee6",
+      "model-00002-of-00002.safetensors": "7ff79b9d2d31076bac2663393451f6530f4fc8ca49b09002116c92c373dba983",
+      "model.safetensors.index.json": "613a98d5e5716ca96fa75931abedc9c5a5d95f488ce4d62df71e639fe3ac6c59",
+      "special_tokens_map.json": "aff38493227d813e29fcf8406e8e90062f1f031aa47d589325e9c31d89ac7cc3",
+      "tokenizer.json": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea",
+      "tokenizer_config.json": "9c9b6bc0c94d95f69f826c41069a3e8b387ac3ced89601d201886e99240ac9db",
+      "vocab.json": "6cb65a857824fa6615bb1782d95d882617a8bbce1da0317118586b36f39e98bd"
+    },
+    "hidden_size": 3072,
+    "layers": 32,
+    "model_class": "Phi3ForCausalLM",
+    "pad": 199999,
+    "parameters": 3836021760,
+    "repo": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "state_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+    "threads": 2,
+    "tokenizer_class": "GPT2TokenizerFast",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.1"
+  },
+  "training_steps": 0
+}
