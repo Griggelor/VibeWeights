@@ -1,0 +1,76 @@
+{
+  "fabric": {
+    "child": {
+      "applications": 2,
+      "controls": 1,
+      "correct": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    "gate": {
+      "gains": 2,
+      "losses": 4,
+      "passed": false
+    },
+    "parent": {
+      "applications": 0,
+      "controls": 5,
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "lamp": {
+    "child": {
+      "applications": 2,
+      "controls": 1,
+      "correct": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ]
+    },
+    "gate": {
+      "gains": 2,
+      "losses": 4,
+      "passed": false
+    },
+    "parent": {
+      "applications": 0,
+      "controls": 5,
+      "correct": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+}

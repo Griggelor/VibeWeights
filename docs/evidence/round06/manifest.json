@@ -1,0 +1,90 @@
+{
+  "github": [
+    {
+      "archive": "pt01/lamp",
+      "digest": "sha256:77e68cb382166a96de945ca0c2fee72d2c6b8cc04caf724401b6777645a7ccf1",
+      "expires_at": "2027-03-19T19:49:24Z",
+      "id": 17327598986,
+      "name": "pt01_parent-lamp",
+      "run": 50531980712
+    },
+    {
+      "archive": "pt01/fabric",
+      "digest": "sha256:cfae0c6e767390db9f530fd8bae2e2e3fc4314b85235254b099ca969208e7bb8",
+      "expires_at": "2027-03-19T19:49:24Z",
+      "id": 17326824894,
+      "name": "pt01_parent-fabric",
+      "run": 50531980712
+    },
+    {
+      "archive": "round06/world06-negative",
+      "digest": "sha256:581bd6f3d29761e8589b485bbc4106c53dee0d00b713d62821ca4c25b58955f1",
+      "expires_at": "2027-03-19T19:49:24Z",
+      "id": 17328827374,
+      "name": "world06-negative",
+      "run": 50531980582
+    },
+    {
+      "archive": "round06/world06-positive",
+      "digest": "sha256:bb0ac422baad1aa755b929c7a5f22c96c4d4b412f7ce67ae25da9af92b6fded1",
+      "expires_at": "2027-03-19T19:49:24Z",
+      "id": 17328448131,
+      "name": "world06-positive",
+      "run": 50531980582
+    },
+    {
+      "archive": "round06/pt01-native",
+      "digest": "sha256:75b0b37bbc543a45bc4d606e7ddafec50c490f7db93736cd6cfcc5c95e0159a2",
+      "expires_at": "2027-03-19T20:04:40Z",
+      "id": 17331130309,
+      "name": "pt01-native",
+      "run": 50533512580
+    },
+    {
+      "archive": "GitHub Actions only",
+      "digest": "sha256:3f46bce855ec7d1f28e41f2368f468079d155e2b7f1cdeefd2eab2ce9789fa16",
+      "expires_at": "2027-03-19T20:04:40Z",
+      "id": 17329979480,
+      "name": "pt01-child-delta",
+      "run": 50533512580
+    },
+    {
+      "archive": "round06/journal-to-factor",
+      "digest": "sha256:8b36075cda9f320c5a15ed976e48eddf1f310beb9735d65daf2e071f7af7beeb",
+      "expires_at": "2027-03-19T20:06:06Z",
+      "id": 17328481052,
+      "name": "journal-to-factor",
+      "run": 50533665036
+    }
+  ],
+  "local": [
+    "round06/bilinear",
+    "round06/text"
+  ],
+  "sha256": {
+    "pt01/fabric/cold.json": "0300d0da2c044839ce99779d7d53748a43eff46686a56ca977d607974b3c809d",
+    "pt01/fabric/report.json": "270e1bb23f4cb15dc44b35207a5f62d0e582e49f9fb1dc32dd2ab8ed379c4597",
+    "pt01/lamp/cold.json": "64df1a8c834d0539fee81ad617a9a079fb3911b54ff2ae18c82a408a3d9c77b8",
+    "pt01/lamp/report.json": "166fd8c504c987a81639de7e5a26f3ed4ee2bf6853efc81cc64915aba4454298",
+    "round06/bilinear/capacity.json": "a23554309f03d8fb31aa30fa35a3b277cabecf00f67217fe0d52273f3c056442",
+    "round06/bilinear/identifiability.json": "e82e0868992ebd1430e2722fc4fa06a7c276e456a772f219f28d6b5da43f8303",
+    "round06/bilinear/report.json": "0cbb46c06f82cec6cf03e3ceb2efdd67d913473ebb25f443d58650e28e781a79",
+    "round06/bilinear/weights.json": "667b593d8c007822755145f282cf4d57a340a4c59f2564e4a0ada7b7d874169e",
+    "round06/journal-to-factor/cold-input.json": "ebcf9cc8a48f54018c9fa1bec7b62d26631ddc84b92a96aff56c50648ae0e57e",
+    "round06/journal-to-factor/report.json": "50dfe24c71ebb72585df225ecbcac619fd31cc0c4992b8c8c85aca7a1093c576",
+    "round06/pt01-native/decision.json": "7ae051454a06379f26af83e5c3f3e7f38f8e83629eae195cf7951cd8f06fae78",
+    "round06/pt01-native/development-child.json": "953ee1be2cc7ade54fc07f03f8391f28c86510f761ebd5ddeea641073009fc8c",
+    "round06/pt01-native/development-cold.json": "87089d1f682666d919fee4a7fa6c54a20e0868ff94034ca99420315ad3b5df25",
+    "round06/pt01-native/development-evaluation.json": "ae6079687e7cfa0f328319e6d495daebc7af6ca399fe4cac361dd526703a100b",
+    "round06/pt01-native/development-parent.json": "5922dc8d70b511bd8b84c9ae5dd72daf0a62f5f5e974fcbfdec6f89a98c745fe",
+    "round06/pt01-native/source-check.json": "07ddf63cc1cafb0a26f23fb80633ec17908c4644aaa22b99c78f315f7a23d12e",
+    "round06/pt01-native/training.json": "701e6367aab74b20b0c85576f08f931fa47e0e632d72186b62604c9d755aebee",
+    "round06/text/guard.json": "10be06303804b9eaf265d5581069b54e0718fc934ae2866b2df78b90b5f3ed43",
+    "round06/text/inference.json": "c1170aebf2823ba3e490f40bc7dc3321cc58fde48855ce85861c1d2e8b31e577",
+    "round06/text/report.json": "c85195623d9cfe42810b150e63643794e01c35ff176e47d8ce2f34fc1f5f6d1b",
+    "round06/world06-negative/cold.json": "ca6b877baa3b54ae25be3922571317122fa92b15f048e40a522d729d135e7ff0",
+    "round06/world06-negative/report.json": "f73ab7dde4df248ecdac9ea1a8fd56f18ccf49c54a948bdede87f37b28ac94a1",
+    "round06/world06-positive/cold.json": "7f27efdfbf9b248ee54faa7d56ab7731830e2421fa2f6f1b3051c4c86ccb3039",
+    "round06/world06-positive/report.json": "4aaf74b9898ea3251bb694aedfb1b94a261a14efcac9c22c01a7980b55b92850"
+  }
+}

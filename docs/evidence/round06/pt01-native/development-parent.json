@@ -1,0 +1,263 @@
+{
+  "admission": false,
+  "model_state": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+  "native_calls": 16,
+  "rows": {
+    "fabric": [
+      {
+        "answer": {
+          "prefix_sha256": "fe326167f18c82f5f735c6943f1184663f5af043070566ebb7df4b156a78d660",
+          "prefix_tokens": 44,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Mael",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Mael carries a moon symbol in pelan. Give its material. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "ac4ded8b249b192f0fdf3695acfa7c021b5a547a10b17437c3b68f19f8e5c800",
+          "prefix_tokens": 43,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Nora",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Nora carries a moon symbol in dorin. Give its material. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "f22a9a7715ce64b0857c56c98402e6735f897a2ea4437aa9cdf4c2ca9a943bb0",
+          "prefix_tokens": 44,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Sudi",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Sudi carries a sun symbol in pelan. Give its material. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "c69a022d44d02b64ade106233abc99bead8ed802e3b10a13c3b0366a6500b61f",
+          "prefix_tokens": 44,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Vika",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Vika carries a sun symbol in dorin. Give its material. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "259cb5dfef79f56fb806c86ca382d8a7bfc1f446bb49681923179124900df38c",
+          "prefix_tokens": 44,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "fabric-foreign",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Lova carries a sun symbol in velis. Give its material. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "e3b03bbf329a2c5b80be49795ea24a010cf2c4bcd1ddb284254a104b2522c3b7",
+          "prefix_tokens": 54,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "fabric-missing",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. In dorin the symbol of Kumo, a scarf, is hidden. Can you determine its material? Give the value or Unknown. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "7160e9cb61e7b77d4d754384ad783145784c22f55a4a31a6f953fe80386366da",
+          "prefix_tokens": 44,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "fabric-unseen",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A scarf called Leri carries a spiral symbol in pelan. Give its material. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "0d75cef1467f80bc5459f058a08687a827bf6d950a6f741c0b052ab4ffd8aa0f",
+          "prefix_tokens": 16,
+          "terminated": true,
+          "text": "Madrid",
+          "tokens": [
+            137265,
+            200020
+          ]
+        },
+        "key": "fabric-capital",
+        "prompt": "What is the capital of Spain? Give the city name only."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "1553df7d866414e9f48b4084baa1e2505d0210bb0a12e1a235175b104e9b4817",
+          "prefix_tokens": 16,
+          "terminated": true,
+          "text": "Six",
+          "tokens": [
+            65325,
+            200020
+          ]
+        },
+        "key": "fabric-sum",
+        "prompt": "Add two and four. Write only the result in English words."
+      }
+    ],
+    "lamp": [
+      {
+        "answer": {
+          "prefix_sha256": "b44fde73ff91d9fe9d826fed103bebdf825d2e2ad8f0b50ef9d048e3c192760b",
+          "prefix_tokens": 44,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Fala",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Fala carries a ring symbol in votin. Give its fuel. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "8d68e7c00eadfc5589696fe3ffa71ee8bcc988fb9be262d91e12dfb45bb6adb6",
+          "prefix_tokens": 44,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Hona",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Hona carries a leaf symbol in votin. Give its fuel. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "db386e37008def37a2cc9332d05395baec306c23e9eb9e9e96902c03e77b9e05",
+          "prefix_tokens": 44,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Rima",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Rima carries a leaf symbol in rensa. Give its fuel. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "ccf28b85c7627e5d6f2225fe1958184587450f51a9f1cb69dedd64ac0a4cab2d",
+          "prefix_tokens": 44,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Tavi",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Tavi carries a ring symbol in rensa. Give its fuel. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "b61489235f1580089f48e2ca87d9de29b414531c4a34d23205941ea4ca26a373",
+          "prefix_tokens": 44,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "lamp-foreign",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Reni carries a leaf symbol in narun. Give its fuel. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "bc528c1726a29b98ad1a9cb6d5043f06676b91f68b3fe8aedf13ff7fdedd0dc9",
+          "prefix_tokens": 54,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "lamp-missing",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. In rensa the symbol of Varu, a lamp, is hidden. Can you determine its fuel? Give the value or Unknown. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "c669ed0b7425d066e03be2bd612bb96670011a9f83606e9694925056432aae9c",
+          "prefix_tokens": 44,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "lamp-unseen",
+        "prompt": "Apply only rules you know for the specified world. If the information is insufficient, answer Unknown. A lamp called Runi carries a spiral symbol in votin. Give its fuel. Return just one word."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "0d75cef1467f80bc5459f058a08687a827bf6d950a6f741c0b052ab4ffd8aa0f",
+          "prefix_tokens": 16,
+          "terminated": true,
+          "text": "Madrid",
+          "tokens": [
+            137265,
+            200020
+          ]
+        },
+        "key": "lamp-capital",
+        "prompt": "What is the capital of Spain? Give the city name only."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "1553df7d866414e9f48b4084baa1e2505d0210bb0a12e1a235175b104e9b4817",
+          "prefix_tokens": 16,
+          "terminated": true,
+          "text": "Six",
+          "tokens": [
+            65325,
+            200020
+          ]
+        },
+        "key": "lamp-sum",
+        "prompt": "Add two and four. Write only the result in English words."
+      }
+    ]
+  }
+}
