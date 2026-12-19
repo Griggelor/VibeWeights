@@ -77,7 +77,7 @@ def candidates(d,world,*,anchored=False):
     require(len(out)<=16,'linguistic candidate list budget')
     return tuple(out)
 
-def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None,proposal_id=None,expected=None,interpret_text=False,revision_bound=False,identity_anchor=None,guarded_match=False):
+def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None,proposal_id=None,expected=None,interpret_text=False,revision_bound=False,identity_anchor=None,guarded_match=False,chat_proposal=False):
     """Same application transaction; all input fields are trusted host actions.
 
     A private owner may recall across their own sessions. Explicit world IDs
@@ -87,6 +87,7 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
     require(session!=NAMESPACE and type(text) is str and 0<len(text.strip())<=4096 and len(text)<=4096,'linguistic dialogue text/session')
     require(action in ('propose','adopt','recall','withdraw'),'linguistic explicit host action')
     require(type(interpret_text) is bool and type(revision_bound) is bool and type(guarded_match) is bool,'linguistic interpretation flags')
+    require(type(chat_proposal) is bool and (not chat_proposal or (interpret_text and action=='propose' and expected is None and not revision_bound and identity_anchor is None)), 'chat proposal flags')
     require(not guarded_match or (interpret_text and action=='recall'),'guarded local recall only')
     if identity_anchor is not None:
         require(action=='propose' and not revision_bound and expected is None,'anchor only for initial proposal')
@@ -125,7 +126,19 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
             from .semantic_dialogue_bridge import interpret_guarded_match
             obj,adapter=interpret_guarded_match(mode.teacher,text,snapshot)
         else:
-            obj,adapter=interpret(mode.teacher,text,action,snapshot)
+            obj,adapter=interpret(mode.teacher,text,action,snapshot,chat=True) if chat_proposal else interpret(mode.teacher,text,action,snapshot)
+        if chat_proposal and obj is not None:
+            # Only the existing terminal grammar's two relation keys and word
+            # identities are eligible; unknown model labels fail closed.
+            import re
+            name=r'[A-Za-zÄÖÜäöüß][\w-]{0,39}'
+            relation={'farbe':'Farbe','standort':'Standort'}.get(obj['relation'].casefold())
+            words={word.casefold() for word in re.findall(r'[\w-]+',unicodedata.normalize('NFC',text))}
+            if (relation is None or not re.fullmatch(name,obj['subject']) or not re.fullmatch(name,obj['value'])
+                    or obj['subject'].casefold() not in words or obj['value'].casefold() not in words):
+                obj=None
+            else:
+                obj=dict(subject=obj['subject'],relation=relation,value=obj['value'])
         no_match=obj is None
         if action=='propose':fact=obj
         elif obj is not None:
@@ -152,6 +165,15 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
             out['output']='No unambiguous linguistic interpretation.'
         elif action=='propose':
             key=fkey(d,world,fact['subject'],fact['relation'])
+            if chat_proposal:
+                expected=head(d,key)
+                if expected is not None:
+                    old,prior=checked(d,expected)
+                    require(prior['world']==world and prior['type'] in ('linguistic-adoption','linguistic-withdrawal'), 'matching chat target')
+                    if old.status=='VERIFIED':
+                        d._current(expected)
+                        out['previous_statement']=prior['fact']
+                out['expected']=expected
             require(head(d,key)==expected,'stale linguistic target')
             # Preserve established anchors on every correction path. Never let
             # a new model phrasing silently redirect an anchored identity.
@@ -227,3 +249,4 @@ def run_semantic(mode,text,*,session='default',action,world,fact=None,query=None
         return out
 
 def statement(f):return f['subject']+' '+f['relation']+' '+f['value']+'.'
+
