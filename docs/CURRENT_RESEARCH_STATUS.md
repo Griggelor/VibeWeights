@@ -1,6 +1,8 @@
-# Current research status · PT06L and PT06G
+# Current research status · PT06V and PT06M
 
-> **Research branch · 20 December 2026.** [Learned language patterns](PT06L_RESULTS.md) · [Development dialogue](HANDOFF_PT06L.md) · [Active roadmap](ACTIVE_ROADMAP.md). PT06G inferred 16 constructions from pairs of known situations. The independent PT06L test still missed its question threshold. Earlier [PT06](PT06_RESULTS.md) and [Phi](PT03_NATIVE.md) results remain separate. No distribution or production promotion.
+> **Research branch · 20 December 2026.** [PT06V language trials](PT06V_RESULTS.md) · [PT06M learning mechanisms and network experiment](PT06M_MECHANISMS.md) · [Active roadmap](ACTIVE_ROADMAP.md). The last held variant trial reached 24/32 and missed subgroup thresholds. Changing a word inside a moved phrase worked on 8/8 held questions. The two-peer social experiment is separate from the single-user dialogue. No production promotion or test package.
+
+> **Earlier research · 20 December 2026.** [Learned language patterns](PT06L_RESULTS.md) · [Development dialogue](HANDOFF_PT06L.md) · [Active roadmap](ACTIVE_ROADMAP.md). PT06G inferred 16 constructions from pairs of known situations. The independent PT06L test still missed its question threshold. Earlier [PT06](PT06_RESULTS.md) and [Phi](PT03_NATIVE.md) results remain separate. No distribution or production promotion.
 
 ## Historical snapshot · 7 December 2026
 

@@ -1,11 +1,13 @@
 # VibeWeights
 
-> **Research branch · 20 December 2026.** [Learned language patterns](docs/PT06L_RESULTS.md) · [Development dialogue](docs/HANDOFF_PT06L.md) · [Active roadmap](docs/ACTIVE_ROADMAP.md). PT06G inferred 16 constructions from pairs of known situations. The independent PT06L test still missed its question threshold. Earlier [PT06](docs/PT06_RESULTS.md) and [Phi](docs/PT03_NATIVE.md) results remain separate. No distribution or production promotion.
+> **Research branch · 20 December 2026.** [PT06V language trials](docs/PT06V_RESULTS.md) · [PT06M learning mechanisms and network experiment](docs/PT06M_MECHANISMS.md) · [Active roadmap](docs/ACTIVE_ROADMAP.md). The last held variant trial reached 24/32 and missed subgroup thresholds. Changing a word inside a moved phrase worked on 8/8 held questions. The two-peer social experiment is separate from the single-user dialogue. No production promotion or test package.
+
+> **Earlier research · 20 December 2026.** [Learned language patterns](docs/PT06L_RESULTS.md) · [Development dialogue](docs/HANDOFF_PT06L.md) · [Active roadmap](docs/ACTIVE_ROADMAP.md). PT06G inferred 16 constructions from pairs of known situations. The independent PT06L test still missed its question threshold. Earlier [PT06](docs/PT06_RESULTS.md) and [Phi](docs/PT03_NATIVE.md) results remain separate. No distribution or production promotion.
 
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)
-![Research stage](https://img.shields.io/badge/research-PT06L-blue)
+![Research stage](https://img.shields.io/badge/research-PT06V-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue)
 
 **Local-first AI research · Decentralized neural experts · Weight-space programming · Continual learning**
