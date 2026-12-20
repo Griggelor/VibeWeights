@@ -1,0 +1,80 @@
+name: PT05 portable Windows
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths:
+      - '.github/workflows/portable05.yml'
+      - 'scripts/build_portable05.py'
+      - 'scripts/portable05.py'
+      - 'src/vibeweights/**'
+      - 'docs/PT05_START.txt'
+      - 'LICENSE'
+      - 'tests/test_build_portable05.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build portable ZIP
+        run: python scripts/build_portable05.py
+      - name: Extract and smoke-test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = (Resolve-Path 'dist/VibeWeights-PT05-Windows-x64.zip').Path
+          $dest = Join-Path $env:RUNNER_TEMP 'PT05 Prüfung mit Leerzeichen'
+          Expand-Archive -LiteralPath $zip -DestinationPath $dest
+          $env:PATH = "$env:SystemRoot\System32"
+          $env:VW_TEST = '1'
+          $OutputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+          $python = Join-Path $dest 'python\python.exe'
+          $start = Join-Path $dest 'START.cmd'
+          $demo = Join-Path $dest 'DEMO.cmd'
+          $selfCmd = Join-Path $dest 'SELBSTTEST.cmd'
+          $pt04 = Join-Path $dest 'PT04.cmd'
+          $cmd = Join-Path $env:SystemRoot 'System32\cmd.exe'
+          $probe = & $python -I -X utf8 -c "import sys,struct,vibeweights.lesson_de,vibeweights.link_de; assert sys.version_info[:3] == (3,14,11); assert struct.calcsize('P') == 8; assert sys.flags.utf8_mode == 1; print(sys.executable)"
+          if ($LASTEXITCODE -ne 0 -or $probe -ne $python) { throw 'Embedded Python probe failed' }
+          $first = "In Nord trägt Paket Mira das Zeichen Stern.`nJa`nWelches Zeichen trägt Paket Mira in Nord?`nEnde`n" | & $cmd /d /c "`"$start`"" 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 0 -or $first -notmatch 'Gelernt\.' -or $first -notmatch 'Stern') { throw "First start failed: $first" }
+          $second = "Welches Zeichen trägt Paket Mira in Nord?`nEnde`n" | & $cmd /d /c "`"$start`"" 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 0 -or $second -notmatch 'Stern') { throw "Restart failed: $second" }
+          function Snapshot {
+            Get-ChildItem -LiteralPath $dest -Recurse -File | Where-Object { $_.FullName -notmatch '[\\/]__pycache__[\\/]' -and $_.Extension -ne '.pyc' } | Sort-Object FullName | ForEach-Object { "$($_.FullName.Substring($dest.Length)): $((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash)" }
+          }
+          $before = @(Snapshot)
+          $demoOutput = & $cmd /d /c "`"$demo`"" 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 0 -or $demoOutput -notmatch 'DEMO OK') { throw "Demo failed: $demoOutput" }
+          $after = @(Snapshot)
+          if (Compare-Object $before $after) { throw 'Demo changed package contents' }
+          $selfTest = & $cmd /d /c "`"$selfCmd`"" 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 0 -or $selfTest -notmatch 'SELFTEST OK') { throw "Self-test failed: $selfTest" }
+          $practice = "In Nord trägt Paket Mira das Zeichen Stern.`nJa`nWelches Zeichen trägt Paket Mira in Nord?`nEnde`n" | & $cmd /d /c "`"$pt04`"" 2>&1 | Out-String
+          if ($LASTEXITCODE -ne 0 -or $practice -notmatch 'Gelernt\.' -or $practice -notmatch 'Stern') { throw "PT04 practice failed: $practice" }
+          if (Compare-Object $before @(Snapshot)) { throw 'Self-test or PT04 changed package contents' }
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
+          @"
+          PT05 Windows x64 smoke test: PASS
+          Python: $probe (3.14.11, 64-bit, UTF-8)
+          Extraction path: $dest
+          Limited PATH: $env:PATH
+          Learning, restart, non-mutating demo, self-test, PT04 practice: PASS
+          ZIP SHA256: $hash
+          "@ | Set-Content -Encoding utf8 'dist/PT05-Messbericht.txt'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VibeWeights-PT05-Windows-x64
+          path: |
+            dist/VibeWeights-PT05-Windows-x64.zip
+            dist/PT05-Messbericht.txt
+          if-no-files-found: error
