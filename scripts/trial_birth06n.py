@@ -9,8 +9,14 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 
-from trial_teams06n import (DATA, UNKNOWN, Links, Sensor, VariantApprentice, corpus, episode,
-                           heads, laboratory, parse, rehearse, require, supervision, tutor)
+from trial_teams06n import DATA, corpus, heads, laboratory, supervision, tutor
+from vibeweights.dialogue_learning import require
+from vibeweights.link_chat import UNKNOWN
+from vibeweights.link_de import parse
+from vibeweights.link_weights import Links
+from vibeweights.network06n import episode, rehearse
+from vibeweights.perception06n import Sensor
+from vibeweights.variants06v import VariantApprentice
 from vibeweights.birth06n import BindingPeer, compete
 from vibeweights.qwen3_fragments import _hash
 from vibeweights.social_revisions import history
@@ -56,7 +62,10 @@ def test_questions(pop, sensor, rows):
                           correct=joint["verified"], core_calls=joint["core_calls"],
                           wrong=not joint["verified"] and any(v != UNKNOWN and not v.endswith("?")
                                                              for v in joint["candidate"]),
-                          controls=[r["verified"] for r in controls]))
+                          controls=[dict(verified=r["verified"], values=r["candidate"],
+                                         answered=any(v != UNKNOWN and not v.endswith("?")
+                                                      for v in r["candidate"]))
+                                    for r in controls]))
     return cases
 
 
@@ -114,7 +123,9 @@ def trial(course, known, directory):
     report.update(held=cases, direct=sum(direct), clone=sum(r["verified"] for r in clone),
                   correct=sum(r["correct"] for r in cases), parent_preserved=True)
     report["passed"] = (report["correct"] >= 3 and not report["clone"]
-                        and all(not c["wrong"] and not any(c["controls"]) for c in cases))
+                        and all(not c["wrong"] and c["members"] == ["facts", "offspring"]
+                                and c["core_calls"] == 6 and not any(r["answered"] for r in c["controls"])
+                                for c in cases))
     return report
 
 

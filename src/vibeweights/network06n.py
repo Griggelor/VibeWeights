@@ -3,7 +3,7 @@ from itertools import combinations
 import random
 
 from .dialogue_learning import require
-from .social_learning import SocialPopulation
+from .social_learning import SELF_THRESHOLD, SocialPopulation
 from .social_native_text import POLICY
 
 BASE = dict(max_members=2, max_native_calls=6, max_output_tokens=192,
@@ -59,6 +59,14 @@ def rehearse(pop, sensor, rows, *, session, control, seed=0):
     attempts = []
     seeds = pair_seeds(pop.cores, seed)
     for i, (text, judge) in enumerate(rows):
+        # shots sample only inactive peers. Protect both arms *before*
+        # replay against a previously self-activated participant.
+        x = sensor.impulse(text)
+        require(not x[-1] and session != control, "fresh supported arms required")
+        coordinate = x.index(1.)
+        for arm in (session, control):
+            require(all(float(pop._head(arm, k, "")[0][coordinate]) <= SELF_THRESHOLD
+                        for k in pop.cores), "rehearsal needs inactive participants")
         trials = []
         for j, draw in enumerate(seeds):
             r = episode(pop, sensor, control, f"explore-{i}-{j}", text, judge,
