@@ -159,6 +159,9 @@ class VariantApprentice(Apprentice):
     help_text = ("Die zweite Beobachtung darf auch eine Variante derselben Beziehung "
                  "zeigen. Prüfe beide Lesarten vor dem Bestätigen.\n\n" + HELP)
 
+    def _no_pair(self, first, second):
+        return "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen."
+
     def _observe(self, first, cmd):
         if self.frozen:
             return "Dieses Modell beantwortet nur Fragen."
@@ -178,7 +181,7 @@ class VariantApprentice(Apprentice):
         if old:
             return super()._observe(first, cmd)
         if not matches:
-            return "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen."
+            return self._no_pair(first, second)
         interpreted = tuple(zip((first, second), matches.pop(), strict=True))
         child = self.grammar
         preview = []
