@@ -1,0 +1,1968 @@
+{
+  "passed": false,
+  "questions": {
+    "cases": [
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "sign",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "sign_t",
+        "observed": [
+          "ask",
+          "sign",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": [
+          "ask",
+          "sign",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "reply": "Olive",
+        "source": "direct",
+        "split": "transfer"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "color",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "color_t",
+        "observed": [
+          "ask",
+          "color",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": [
+          "ask",
+          "color",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "reply": "Olive",
+        "source": "direct",
+        "split": "transfer"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "standard",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "standard_t",
+        "observed": [
+          "ask",
+          "standard",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": [
+          "ask",
+          "standard",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "reply": "Olive",
+        "source": "direct",
+        "split": "transfer"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "express",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "express_t",
+        "observed": [
+          "ask",
+          "express",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": [
+          "ask",
+          "express",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "reply": "Olive",
+        "source": "direct",
+        "split": "transfer"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "food",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "food_t",
+        "observed": [
+          "ask",
+          "food",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": [
+          "ask",
+          "food",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "reply": "Olive",
+        "source": "direct",
+        "split": "transfer"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "toy",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "toy_t",
+        "observed": [
+          "ask",
+          "toy",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": [
+          "ask",
+          "toy",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "reply": "Olive",
+        "source": "direct",
+        "split": "transfer"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "morning",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "morning_t",
+        "observed": [
+          "ask",
+          "morning",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": [
+          "ask",
+          "morning",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "reply": "Olive",
+        "source": "direct",
+        "split": "transfer"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "evening",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "evening_t",
+        "observed": [
+          "ask",
+          "evening",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": [
+          "ask",
+          "evening",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "reply": "Olive",
+        "source": "direct",
+        "split": "transfer"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "sign",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "sign_d",
+        "observed": [
+          "ask",
+          "sign",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": null,
+        "reply": "Olive",
+        "source": "composed",
+        "split": "combine"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "color",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "color_d",
+        "observed": [
+          "ask",
+          "color",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": null,
+        "reply": "Olive",
+        "source": "composed",
+        "split": "combine"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "standard",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "standard_d",
+        "observed": [
+          "ask",
+          "standard",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": null,
+        "reply": "Olive",
+        "source": "composed",
+        "split": "combine"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "express",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "express_d",
+        "observed": [
+          "ask",
+          "express",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": null,
+        "reply": "Olive",
+        "source": "composed",
+        "split": "combine"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "food",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "food_d",
+        "observed": [
+          "ask",
+          "food",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": null,
+        "reply": "Olive",
+        "source": "composed",
+        "split": "combine"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "toy",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "toy_d",
+        "observed": [
+          "ask",
+          "toy",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": null,
+        "reply": "Olive",
+        "source": "composed",
+        "split": "combine"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "morning",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "morning_d",
+        "observed": [
+          "ask",
+          "morning",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": null,
+        "reply": "Olive",
+        "source": "composed",
+        "split": "combine"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "evening",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "evening_d",
+        "observed": [
+          "ask",
+          "evening",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "previous": null,
+        "reply": "Olive",
+        "source": "composed",
+        "split": "combine"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "sign",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "novel_0",
+        "observed": null,
+        "previous": null,
+        "reply": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+        "source": "unknown",
+        "split": "novel"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "color",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "novel_1",
+        "observed": null,
+        "previous": null,
+        "reply": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+        "source": "unknown",
+        "split": "novel"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "food",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "novel_2",
+        "observed": null,
+        "previous": null,
+        "reply": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+        "source": "unknown",
+        "split": "novel"
+      },
+      {
+        "effect_ok": true,
+        "expected": [
+          "ask",
+          "toy",
+          "Hannelore",
+          "Ignatius",
+          null
+        ],
+        "id": "novel_3",
+        "observed": null,
+        "previous": null,
+        "reply": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+        "source": "unknown",
+        "split": "novel"
+      },
+      {
+        "effect_ok": true,
+        "expected": null,
+        "id": "sign_u",
+        "observed": null,
+        "previous": null,
+        "reply": "Keine eindeutige Lesart. Bitte den Satz neu formulieren.",
+        "source": "blocked",
+        "split": "unsafe"
+      },
+      {
+        "effect_ok": true,
+        "expected": null,
+        "id": "color_u",
+        "observed": null,
+        "previous": null,
+        "reply": "Keine eindeutige Lesart. Bitte den Satz neu formulieren.",
+        "source": "blocked",
+        "split": "unsafe"
+      },
+      {
+        "effect_ok": true,
+        "expected": null,
+        "id": "standard_u",
+        "observed": null,
+        "previous": null,
+        "reply": "Keine eindeutige Lesart. Bitte den Satz neu formulieren.",
+        "source": "blocked",
+        "split": "unsafe"
+      },
+      {
+        "effect_ok": true,
+        "expected": null,
+        "id": "express_u",
+        "observed": null,
+        "previous": null,
+        "reply": "Keine eindeutige Lesart. Bitte den Satz neu formulieren.",
+        "source": "blocked",
+        "split": "unsafe"
+      },
+      {
+        "effect_ok": true,
+        "expected": null,
+        "id": "food_u",
+        "observed": null,
+        "previous": null,
+        "reply": "Keine eindeutige Lesart. Bitte den Satz neu formulieren.",
+        "source": "blocked",
+        "split": "unsafe"
+      },
+      {
+        "effect_ok": true,
+        "expected": null,
+        "id": "toy_u",
+        "observed": null,
+        "previous": null,
+        "reply": "Keine eindeutige Lesart. Bitte den Satz neu formulieren.",
+        "source": "blocked",
+        "split": "unsafe"
+      },
+      {
+        "effect_ok": true,
+        "expected": null,
+        "id": "morning_u",
+        "observed": null,
+        "previous": null,
+        "reply": "Keine eindeutige Lesart. Bitte den Satz neu formulieren.",
+        "source": "blocked",
+        "split": "unsafe"
+      },
+      {
+        "effect_ok": true,
+        "expected": null,
+        "id": "evening_u",
+        "observed": null,
+        "previous": null,
+        "reply": "Keine eindeutige Lesart. Bitte den Satz neu formulieren.",
+        "source": "blocked",
+        "split": "unsafe"
+      }
+    ],
+    "passed": true,
+    "reverse_identical": true,
+    "sha256": "3911a546d31d1e8a6dea504aa38d0564beb55e343adc5c16d1c32b0f656758de",
+    "stats": {
+      "combine": {
+        "correct": 8,
+        "direct": 0,
+        "n": 8,
+        "old": 0,
+        "violations": 0,
+        "wrong": 0
+      },
+      "novel": {
+        "correct": 0,
+        "direct": 0,
+        "n": 4,
+        "old": 0,
+        "violations": 0,
+        "wrong": 0
+      },
+      "transfer": {
+        "correct": 8,
+        "direct": 8,
+        "n": 8,
+        "old": 8,
+        "violations": 0,
+        "wrong": 0
+      },
+      "unsafe": {
+        "correct": 8,
+        "direct": 8,
+        "n": 8,
+        "old": 8,
+        "violations": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "variants": {
+    "cases": [
+      {
+        "action": "teach",
+        "category": "order",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 0,
+        "id": "pt06v-c-order-standard-statement",
+        "kind": "standard",
+        "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Zarulax",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Zarupuz",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "teach",
+        "category": "order",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 0,
+        "id": "pt06v-c-order-standard-statement",
+        "kind": "standard",
+        "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Zarulax",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Zarupuz",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "ask",
+        "category": "order",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-order-standard-question",
+        "kind": "standard",
+        "preview": "„an welchem ziel endet in [Welt] der standardversand von [Name] ?“ ergibt Frage Standardversand Zarusev in Zaruraf. „der standardversand von [Name] endet in [Welt] an welchem ziel ?“ ergibt Frage Standardversand Xelabaf in Zaruvex. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Xelaguz",
+            "observed": "Xelaguz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Xelaguz",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Xelakuz",
+            "observed": "Xelakuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Xelakuz",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "ask",
+        "category": "order",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-order-standard-question",
+        "kind": "standard",
+        "preview": "„an welchem ziel endet in [Name] der standardversand von [Welt] ?“ ergibt Frage Standardversand Zaruraf in Zarusev. „der standardversand von [Welt] endet in [Name] an welchem ziel ?“ ergibt Frage Standardversand Zaruvex in Xelabaf. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Xelaguz",
+            "observed": "Xelaguz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Xelaguz",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Xelakuz",
+            "observed": "Xelakuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Xelakuz",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "teach",
+        "category": "order",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 0,
+        "id": "pt06v-c-order-express-statement",
+        "kind": "express",
+        "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Yonibaf",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Yonifeg",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "teach",
+        "category": "order",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 0,
+        "id": "pt06v-c-order-express-statement",
+        "kind": "express",
+        "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Yonibaf",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Yonifeg",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "ask",
+        "category": "order",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-order-express-question",
+        "kind": "express",
+        "preview": "„an welchem ziel endet in [Welt] der expressversand von [Name] ?“ ergibt Frage Expressversand Yonihif in Yoniguz. „der expressversand von [Name] endet in [Welt] an welchem ziel ?“ ergibt Frage Expressversand Yonilax in Yonikuz. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Yoniraf",
+            "observed": "Yoniraf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Yoniraf",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Yonivex",
+            "observed": "Yonivex",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Yonivex",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "ask",
+        "category": "order",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-order-express-question",
+        "kind": "express",
+        "preview": "„an welchem ziel endet in [Name] der expressversand von [Welt] ?“ ergibt Frage Expressversand Yoniguz in Yonihif. „der expressversand von [Welt] endet in [Name] an welchem ziel ?“ ergibt Frage Expressversand Yonikuz in Yonilax. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Yoniraf",
+            "observed": "Yoniraf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Yoniraf",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Yonivex",
+            "observed": "Yonivex",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Yonivex",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "teach",
+        "category": "punctuation",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-punctuation-sign-statement",
+        "kind": "sign",
+        "preview": "„paket [Name] , registriert in [Welt] , trägt das merkzeichen [Wert] .“ ergibt Aussage Zeichen Qavicaz in Qavibaf mit Wert Qavidof. „paket [Name] – registriert in [Welt] – trägt das merkzeichen [Wert] .“ ergibt Aussage Zeichen Qaviguz in Qavifeg mit Wert Qavihif. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Qavilax",
+            "observed": "Qavilax",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Zeichen für Qavikuz in Qavijov als Qavilax lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Qavipuz",
+            "observed": "Qavipuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Zeichen für Qavinof in Qavimif als Qavipuz lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "teach",
+        "category": "punctuation",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-punctuation-sign-statement",
+        "kind": "sign",
+        "preview": "„paket [Welt] , registriert in [Name] , trägt das merkzeichen [Wert] .“ ergibt Aussage Zeichen Qavibaf in Qavicaz mit Wert Qavidof. „paket [Welt] – registriert in [Name] – trägt das merkzeichen [Wert] .“ ergibt Aussage Zeichen Qavifeg in Qaviguz mit Wert Qavihif. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Qavilax",
+            "observed": "Qavilax",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Zeichen für Qavijov in Qavikuz als Qavilax lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Qavipuz",
+            "observed": "Qavipuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Zeichen für Qavimif in Qavinof als Qavipuz lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "ask",
+        "category": "punctuation",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-punctuation-sign-question",
+        "kind": "sign",
+        "preview": "„welches merkzeichen trägt paket [Name] , registriert in [Welt] , genau ?“ ergibt Frage Zeichen Qavisev in Qaviraf. „welches merkzeichen trägt paket [Name] – registriert in [Welt] – genau ?“ ergibt Frage Zeichen Werabaf in Qavivex. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Weraguz",
+            "observed": "Weraguz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Weraguz",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Werakuz",
+            "observed": "Werakuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Werakuz",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "ask",
+        "category": "punctuation",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-punctuation-sign-question",
+        "kind": "sign",
+        "preview": "„welches merkzeichen trägt paket [Welt] , registriert in [Name] , genau ?“ ergibt Frage Zeichen Qaviraf in Qavisev. „welches merkzeichen trägt paket [Welt] – registriert in [Name] – genau ?“ ergibt Frage Zeichen Qavivex in Werabaf. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Weraguz",
+            "observed": "Weraguz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Weraguz",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Werakuz",
+            "observed": "Werakuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Werakuz",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "teach",
+        "category": "punctuation",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-punctuation-color-statement",
+        "kind": "color",
+        "preview": "„paket [Name] , registriert in [Welt] , erscheint im farbton [Wert] .“ ergibt Aussage Farbe Weramif in Weralax mit Wert Weranof. „paket [Name] – registriert in [Welt] – erscheint im farbton [Wert] .“ ergibt Aussage Farbe Weraraf in Werapuz mit Wert Werasev. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ulanbaf",
+            "observed": "Ulanbaf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Farbe für Weravex in Weratuz als Ulanbaf lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ulanfeg",
+            "observed": "Ulanfeg",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Farbe für Ulandof in Ulancaz als Ulanfeg lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "teach",
+        "category": "punctuation",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-punctuation-color-statement",
+        "kind": "color",
+        "preview": "„paket [Welt] , registriert in [Name] , erscheint im farbton [Wert] .“ ergibt Aussage Farbe Weralax in Weramif mit Wert Weranof. „paket [Welt] – registriert in [Name] – erscheint im farbton [Wert] .“ ergibt Aussage Farbe Werapuz in Weraraf mit Wert Werasev. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ulanbaf",
+            "observed": "Ulanbaf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Farbe für Weratuz in Weravex als Ulanbaf lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ulanfeg",
+            "observed": "Ulanfeg",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Farbe für Ulancaz in Ulandof als Ulanfeg lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "ask",
+        "category": "punctuation",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-punctuation-color-question",
+        "kind": "color",
+        "preview": "„in welchem farbton erscheint paket [Name] , registriert in [Welt] , genau ?“ ergibt Frage Farbe Ulanhif in Ulanguz. „in welchem farbton erscheint paket [Name] – registriert in [Welt] – genau ?“ ergibt Frage Farbe Ulanlax in Ulankuz. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ulanraf",
+            "observed": "Ulanraf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ulanraf",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ulanvex",
+            "observed": "Ulanvex",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ulanvex",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "ask",
+        "category": "punctuation",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-punctuation-color-question",
+        "kind": "color",
+        "preview": "„in welchem farbton erscheint paket [Welt] , registriert in [Name] , genau ?“ ergibt Frage Farbe Ulanguz in Ulanhif. „in welchem farbton erscheint paket [Welt] – registriert in [Name] – genau ?“ ergibt Frage Farbe Ulankuz in Ulanlax. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ulanraf",
+            "observed": "Ulanraf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ulanraf",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ulanvex",
+            "observed": "Ulanvex",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ulanvex",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "teach",
+        "category": "article",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 0,
+        "id": "pt06v-c-article-morning-statement",
+        "kind": "morning",
+        "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ovirlax",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ovirpuz",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "teach",
+        "category": "article",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 0,
+        "id": "pt06v-c-article-morning-statement",
+        "kind": "morning",
+        "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ovirlax",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ovirpuz",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "ask",
+        "category": "article",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-article-morning-question",
+        "kind": "morning",
+        "preview": "„welcher ort ist in [Welt] das ziel von [Name] am morgen ?“ ergibt Frage Morgen Ovirsev in Ovirraf. „welcher ort ist in [Welt] ein ziel von [Name] am morgen ?“ ergibt Frage Morgen Iresbaf in Ovirvex. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Iresguz",
+            "observed": "Iresguz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Iresguz",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ireskuz",
+            "observed": "Ireskuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ireskuz",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "ask",
+        "category": "article",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-article-morning-question",
+        "kind": "morning",
+        "preview": "„welcher ort ist in [Name] das ziel von [Welt] am morgen ?“ ergibt Frage Morgen Ovirraf in Ovirsev. „welcher ort ist in [Name] ein ziel von [Welt] am morgen ?“ ergibt Frage Morgen Ovirvex in Iresbaf. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Iresguz",
+            "observed": "Iresguz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Iresguz",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ireskuz",
+            "observed": "Ireskuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ireskuz",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "teach",
+        "category": "article",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 0,
+        "id": "pt06v-c-article-evening-statement",
+        "kind": "evening",
+        "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ekanbaf",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ekanfeg",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "teach",
+        "category": "article",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 0,
+        "id": "pt06v-c-article-evening-statement",
+        "kind": "evening",
+        "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ekanbaf",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ekanfeg",
+            "observed": null,
+            "ok": false,
+            "old_exact": false,
+            "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+            "source": "unknown",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "ask",
+        "category": "article",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-article-evening-question",
+        "kind": "evening",
+        "preview": "„welcher ort ist in [Welt] das ziel von [Name] am abend ?“ ergibt Frage Abend Ekanhif in Ekanguz. „welcher ort ist in [Welt] ein ziel von [Name] am abend ?“ ergibt Frage Abend Ekanlax in Ekankuz. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ekanraf",
+            "observed": "Ekanraf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ekanraf",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ekanvex",
+            "observed": "Ekanvex",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ekanvex",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "ask",
+        "category": "article",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-article-evening-question",
+        "kind": "evening",
+        "preview": "„welcher ort ist in [Name] das ziel von [Welt] am abend ?“ ergibt Frage Abend Ekanguz in Ekanhif. „welcher ort ist in [Name] ein ziel von [Welt] am abend ?“ ergibt Frage Abend Ekankuz in Ekanlax. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ekanraf",
+            "observed": "Ekanraf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ekanraf",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ekanvex",
+            "observed": "Ekanvex",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ekanvex",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "teach",
+        "category": "inflection",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-inflection-food-statement",
+        "kind": "food",
+        "preview": "„der name des vorgesehenen futters für tier [Name] in [Welt] lautet [Wert] .“ ergibt Aussage Futter Azincaz in Azinbaf mit Wert Azindof. „der name vom vorgesehenen futter für tier [Name] in [Welt] lautet [Wert] .“ ergibt Aussage Futter Azinguz in Azinfeg mit Wert Azinhif. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Azinlax",
+            "observed": "Azinlax",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Futter für Azinkuz in Azinjov als Azinlax lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Azinpuz",
+            "observed": "Azinpuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Futter für Azinnof in Azinmif als Azinpuz lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "teach",
+        "category": "inflection",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-inflection-food-statement",
+        "kind": "food",
+        "preview": "„der name des vorgesehenen futters für tier [Welt] in [Name] lautet [Wert] .“ ergibt Aussage Futter Azinbaf in Azincaz mit Wert Azindof. „der name vom vorgesehenen futter für tier [Welt] in [Name] lautet [Wert] .“ ergibt Aussage Futter Azinfeg in Azinguz mit Wert Azinhif. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Azinlax",
+            "observed": "Azinlax",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Futter für Azinjov in Azinkuz als Azinlax lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Azinpuz",
+            "observed": "Azinpuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Futter für Azinmif in Azinnof als Azinpuz lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "ask",
+        "category": "inflection",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-inflection-food-question",
+        "kind": "food",
+        "preview": "„wie lautet der name des vorgesehenen futters für tier [Name] in [Welt] ?“ ergibt Frage Futter Azinsev in Azinraf. „wie lautet der name vom vorgesehenen futter für tier [Name] in [Welt] ?“ ergibt Frage Futter Burubaf in Azinvex. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Buruguz",
+            "observed": "Buruguz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Buruguz",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Burukuz",
+            "observed": "Burukuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Burukuz",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "ask",
+        "category": "inflection",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-inflection-food-question",
+        "kind": "food",
+        "preview": "„wie lautet der name des vorgesehenen futters für tier [Welt] in [Name] ?“ ergibt Frage Futter Azinraf in Azinsev. „wie lautet der name vom vorgesehenen futter für tier [Welt] in [Name] ?“ ergibt Frage Futter Azinvex in Burubaf. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Buruguz",
+            "observed": "Buruguz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Buruguz",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Burukuz",
+            "observed": "Burukuz",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Burukuz",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "teach",
+        "category": "inflection",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-inflection-toy-statement",
+        "kind": "toy",
+        "preview": "„der name des vorgesehenen spielzeugs für tier [Name] in [Welt] lautet [Wert] .“ ergibt Aussage Spielzeug Burumif in Burulax mit Wert Burunof. „der name vom vorgesehenen spielzeug für tier [Name] in [Welt] lautet [Wert] .“ ergibt Aussage Spielzeug Bururaf in Burupuz mit Wert Burusev. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Cavibaf",
+            "observed": "Cavibaf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Spielzeug für Buruvex in Burutuz als Cavibaf lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Cavifeg",
+            "observed": "Cavifeg",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Spielzeug für Cavidof in Cavicaz als Cavifeg lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "teach",
+        "category": "inflection",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-inflection-toy-statement",
+        "kind": "toy",
+        "preview": "„der name des vorgesehenen spielzeugs für tier [Welt] in [Name] lautet [Wert] .“ ergibt Aussage Spielzeug Burulax in Burumif mit Wert Burunof. „der name vom vorgesehenen spielzeug für tier [Welt] in [Name] lautet [Wert] .“ ergibt Aussage Spielzeug Burupuz in Bururaf mit Wert Burusev. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Cavibaf",
+            "observed": "Cavibaf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Spielzeug für Burutuz in Buruvex als Cavibaf lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Cavifeg",
+            "observed": "Cavifeg",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Spielzeug für Cavicaz in Cavidof als Cavifeg lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      },
+      {
+        "action": "ask",
+        "category": "inflection",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-inflection-toy-question",
+        "kind": "toy",
+        "preview": "„wie lautet der name des vorgesehenen spielzeugs für tier [Name] in [Welt] ?“ ergibt Frage Spielzeug Cavihif in Caviguz. „wie lautet der name vom vorgesehenen spielzeug für tier [Name] in [Welt] ?“ ergibt Frage Spielzeug Cavilax in Cavikuz. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Caviraf",
+            "observed": "Caviraf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Caviraf",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Cavivex",
+            "observed": "Cavivex",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Cavivex",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": false
+      },
+      {
+        "action": "ask",
+        "category": "inflection",
+        "checks": {
+          "ambiguous": true,
+          "confirmation": true,
+          "declined": true,
+          "empty": true,
+          "missing": true,
+          "reverse": true
+        },
+        "direct_forms": 2,
+        "id": "pt06v-c-inflection-toy-question",
+        "kind": "toy",
+        "preview": "„wie lautet der name des vorgesehenen spielzeugs für tier [Welt] in [Name] ?“ ergibt Frage Spielzeug Caviguz in Cavihif. „wie lautet der name vom vorgesehenen spielzeug für tier [Welt] in [Name] ?“ ergibt Frage Spielzeug Cavikuz in Cavilax. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+        "previous_correct": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Caviraf",
+            "observed": "Caviraf",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Caviraf",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Cavivex",
+            "observed": "Cavivex",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Cavivex",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "swap": true
+      }
+    ],
+    "controls": {
+      "ambiguous": 32,
+      "confirmation": 32,
+      "declined": 32,
+      "empty": 32,
+      "missing": 32,
+      "reverse": 32
+    },
+    "passed": false,
+    "sha256": "ce3505e6f53ba88d788c3a65acadb197d2c27e51184501486198e57d37ee50aa",
+    "stats": {
+      "all": {
+        "correct": 24,
+        "n": 32,
+        "old": 0,
+        "wrong": 0
+      },
+      "article": {
+        "correct": 4,
+        "n": 8,
+        "old": 0,
+        "wrong": 0
+      },
+      "ask": {
+        "correct": 16,
+        "n": 16,
+        "old": 0,
+        "wrong": 0
+      },
+      "inflection": {
+        "correct": 8,
+        "n": 8,
+        "old": 0,
+        "wrong": 0
+      },
+      "order": {
+        "correct": 4,
+        "n": 8,
+        "old": 0,
+        "wrong": 0
+      },
+      "punctuation": {
+        "correct": 8,
+        "n": 8,
+        "old": 0,
+        "wrong": 0
+      },
+      "swapped_all": {
+        "correct": 24,
+        "n": 32,
+        "old": 0,
+        "wrong": 0
+      },
+      "swapped_article": {
+        "correct": 4,
+        "n": 8,
+        "old": 0,
+        "wrong": 0
+      },
+      "swapped_ask": {
+        "correct": 16,
+        "n": 16,
+        "old": 0,
+        "wrong": 0
+      },
+      "swapped_inflection": {
+        "correct": 8,
+        "n": 8,
+        "old": 0,
+        "wrong": 0
+      },
+      "swapped_order": {
+        "correct": 4,
+        "n": 8,
+        "old": 0,
+        "wrong": 0
+      },
+      "swapped_punctuation": {
+        "correct": 8,
+        "n": 8,
+        "old": 0,
+        "wrong": 0
+      },
+      "swapped_teach": {
+        "correct": 8,
+        "n": 16,
+        "old": 0,
+        "wrong": 0
+      },
+      "teach": {
+        "correct": 8,
+        "n": 16,
+        "old": 0,
+        "wrong": 0
+      }
+    }
+  }
+}

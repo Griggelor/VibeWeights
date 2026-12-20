@@ -1,0 +1,466 @@
+[
+  {
+    "id": "pt06v-c-order-standard-statement",
+    "kind": "standard",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Zarubaf führt Zarucaz im Standardversand nach Zarudof.",
+        "text": "Für Zarubaf gilt: Der Standardversand von Zarucaz endet in Zarudof.",
+        "meaning": "In Zarubaf führt Zarucaz im Standardversand nach Zarudof."
+      },
+      {
+        "fact": "In Zarufeg führt Zaruguz im Standardversand nach Zaruhif.",
+        "text": "In Zaruhif endet der Standardversand von Zaruguz in Zarufeg.",
+        "meaning": "In Zarufeg führt Zaruguz im Standardversand nach Zaruhif."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Zarujov führt Zarukuz im Standardversand nach Zarulax.",
+        "text": "Für Zarujov gilt: Der Standardversand von Zarukuz endet in Zarulax.",
+        "meaning": "In Zarujov führt Zarukuz im Standardversand nach Zarulax."
+      },
+      {
+        "fact": "In Zarumif führt Zarunof im Standardversand nach Zarupuz.",
+        "text": "In Zarupuz endet der Standardversand von Zarunof in Zarumif.",
+        "meaning": "In Zarumif führt Zarunof im Standardversand nach Zarupuz."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-order-standard-question",
+    "kind": "standard",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Zaruraf führt Zarusev im Standardversand nach Zarutuz.",
+        "text": "An welchem Ziel endet in Zaruraf der Standardversand von Zarusev?",
+        "meaning": "Wohin führt Zarusev im Standardversand in Zaruraf?"
+      },
+      {
+        "fact": "In Zaruvex führt Xelabaf im Standardversand nach Xelacaz.",
+        "text": "Der Standardversand von Xelabaf endet in Zaruvex an welchem Ziel?",
+        "meaning": "Wohin führt Xelabaf im Standardversand in Zaruvex?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Xeladof führt Xelafeg im Standardversand nach Xelaguz.",
+        "text": "An welchem Ziel endet in Xeladof der Standardversand von Xelafeg?",
+        "meaning": "Wohin führt Xelafeg im Standardversand in Xeladof?"
+      },
+      {
+        "fact": "In Xelahif führt Xelajov im Standardversand nach Xelakuz.",
+        "text": "Der Standardversand von Xelajov endet in Xelahif an welchem Ziel?",
+        "meaning": "Wohin führt Xelajov im Standardversand in Xelahif?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-order-express-statement",
+    "kind": "express",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Xelalax führt Xelamif im Expressversand nach Xelanof.",
+        "text": "Für Xelalax gilt: Der Expressversand von Xelamif endet in Xelanof.",
+        "meaning": "In Xelalax führt Xelamif im Expressversand nach Xelanof."
+      },
+      {
+        "fact": "In Xelapuz führt Xelaraf im Expressversand nach Xelasev.",
+        "text": "In Xelasev endet der Expressversand von Xelaraf in Xelapuz.",
+        "meaning": "In Xelapuz führt Xelaraf im Expressversand nach Xelasev."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Xelatuz führt Xelavex im Expressversand nach Yonibaf.",
+        "text": "Für Xelatuz gilt: Der Expressversand von Xelavex endet in Yonibaf.",
+        "meaning": "In Xelatuz führt Xelavex im Expressversand nach Yonibaf."
+      },
+      {
+        "fact": "In Yonicaz führt Yonidof im Expressversand nach Yonifeg.",
+        "text": "In Yonifeg endet der Expressversand von Yonidof in Yonicaz.",
+        "meaning": "In Yonicaz führt Yonidof im Expressversand nach Yonifeg."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-order-express-question",
+    "kind": "express",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Yoniguz führt Yonihif im Expressversand nach Yonijov.",
+        "text": "An welchem Ziel endet in Yoniguz der Expressversand von Yonihif?",
+        "meaning": "Wohin führt Yonihif im Expressversand in Yoniguz?"
+      },
+      {
+        "fact": "In Yonikuz führt Yonilax im Expressversand nach Yonimif.",
+        "text": "Der Expressversand von Yonilax endet in Yonikuz an welchem Ziel?",
+        "meaning": "Wohin führt Yonilax im Expressversand in Yonikuz?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Yoninof führt Yonipuz im Expressversand nach Yoniraf.",
+        "text": "An welchem Ziel endet in Yoninof der Expressversand von Yonipuz?",
+        "meaning": "Wohin führt Yonipuz im Expressversand in Yoninof?"
+      },
+      {
+        "fact": "In Yonisev führt Yonituz im Expressversand nach Yonivex.",
+        "text": "Der Expressversand von Yonituz endet in Yonisev an welchem Ziel?",
+        "meaning": "Wohin führt Yonituz im Expressversand in Yonisev?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-punctuation-sign-statement",
+    "kind": "sign",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Qavibaf trägt Paket Qavicaz das Zeichen Qavidof.",
+        "text": "Paket Qavicaz, registriert in Qavibaf, trägt das Merkzeichen Qavidof.",
+        "meaning": "In Qavibaf trägt Paket Qavicaz das Zeichen Qavidof."
+      },
+      {
+        "fact": "In Qavifeg trägt Paket Qaviguz das Zeichen Qavihif.",
+        "text": "Paket Qaviguz – registriert in Qavifeg – trägt das Merkzeichen Qavihif.",
+        "meaning": "In Qavifeg trägt Paket Qaviguz das Zeichen Qavihif."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Qavijov trägt Paket Qavikuz das Zeichen Qavilax.",
+        "text": "Paket Qavikuz, registriert in Qavijov, trägt das Merkzeichen Qavilax.",
+        "meaning": "In Qavijov trägt Paket Qavikuz das Zeichen Qavilax."
+      },
+      {
+        "fact": "In Qavimif trägt Paket Qavinof das Zeichen Qavipuz.",
+        "text": "Paket Qavinof – registriert in Qavimif – trägt das Merkzeichen Qavipuz.",
+        "meaning": "In Qavimif trägt Paket Qavinof das Zeichen Qavipuz."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-punctuation-sign-question",
+    "kind": "sign",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Qaviraf trägt Paket Qavisev das Zeichen Qavituz.",
+        "text": "Welches Merkzeichen trägt Paket Qavisev, registriert in Qaviraf, genau?",
+        "meaning": "Welches Zeichen trägt Paket Qavisev in Qaviraf?"
+      },
+      {
+        "fact": "In Qavivex trägt Paket Werabaf das Zeichen Weracaz.",
+        "text": "Welches Merkzeichen trägt Paket Werabaf – registriert in Qavivex – genau?",
+        "meaning": "Welches Zeichen trägt Paket Werabaf in Qavivex?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Weradof trägt Paket Werafeg das Zeichen Weraguz.",
+        "text": "Welches Merkzeichen trägt Paket Werafeg, registriert in Weradof, genau?",
+        "meaning": "Welches Zeichen trägt Paket Werafeg in Weradof?"
+      },
+      {
+        "fact": "In Werahif trägt Paket Werajov das Zeichen Werakuz.",
+        "text": "Welches Merkzeichen trägt Paket Werajov – registriert in Werahif – genau?",
+        "meaning": "Welches Zeichen trägt Paket Werajov in Werahif?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-punctuation-color-statement",
+    "kind": "color",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Weralax hat Paket Weramif die Farbe Weranof.",
+        "text": "Paket Weramif, registriert in Weralax, erscheint im Farbton Weranof.",
+        "meaning": "In Weralax hat Paket Weramif die Farbe Weranof."
+      },
+      {
+        "fact": "In Werapuz hat Paket Weraraf die Farbe Werasev.",
+        "text": "Paket Weraraf – registriert in Werapuz – erscheint im Farbton Werasev.",
+        "meaning": "In Werapuz hat Paket Weraraf die Farbe Werasev."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Weratuz hat Paket Weravex die Farbe Ulanbaf.",
+        "text": "Paket Weravex, registriert in Weratuz, erscheint im Farbton Ulanbaf.",
+        "meaning": "In Weratuz hat Paket Weravex die Farbe Ulanbaf."
+      },
+      {
+        "fact": "In Ulancaz hat Paket Ulandof die Farbe Ulanfeg.",
+        "text": "Paket Ulandof – registriert in Ulancaz – erscheint im Farbton Ulanfeg.",
+        "meaning": "In Ulancaz hat Paket Ulandof die Farbe Ulanfeg."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-punctuation-color-question",
+    "kind": "color",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Ulanguz hat Paket Ulanhif die Farbe Ulanjov.",
+        "text": "In welchem Farbton erscheint Paket Ulanhif, registriert in Ulanguz, genau?",
+        "meaning": "Welche Farbe hat Paket Ulanhif in Ulanguz?"
+      },
+      {
+        "fact": "In Ulankuz hat Paket Ulanlax die Farbe Ulanmif.",
+        "text": "In welchem Farbton erscheint Paket Ulanlax – registriert in Ulankuz – genau?",
+        "meaning": "Welche Farbe hat Paket Ulanlax in Ulankuz?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Ulannof hat Paket Ulanpuz die Farbe Ulanraf.",
+        "text": "In welchem Farbton erscheint Paket Ulanpuz, registriert in Ulannof, genau?",
+        "meaning": "Welche Farbe hat Paket Ulanpuz in Ulannof?"
+      },
+      {
+        "fact": "In Ulansev hat Paket Ulantuz die Farbe Ulanvex.",
+        "text": "In welchem Farbton erscheint Paket Ulantuz – registriert in Ulansev – genau?",
+        "meaning": "Welche Farbe hat Paket Ulantuz in Ulansev?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-article-morning-statement",
+    "kind": "morning",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Ovirbaf führt Ovircaz am Morgen zu Ovirdof.",
+        "text": "In Ovirbaf ist das Ziel von Ovircaz am Morgen der Ort Ovirdof.",
+        "meaning": "In Ovirbaf führt Ovircaz am Morgen zu Ovirdof."
+      },
+      {
+        "fact": "In Ovirfeg führt Ovirguz am Morgen zu Ovirhif.",
+        "text": "In Ovirfeg ist das Ziel von Ovirguz am Morgen ein Ort namens Ovirhif.",
+        "meaning": "In Ovirfeg führt Ovirguz am Morgen zu Ovirhif."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Ovirjov führt Ovirkuz am Morgen zu Ovirlax.",
+        "text": "In Ovirjov ist das Ziel von Ovirkuz am Morgen der Ort Ovirlax.",
+        "meaning": "In Ovirjov führt Ovirkuz am Morgen zu Ovirlax."
+      },
+      {
+        "fact": "In Ovirmif führt Ovirnof am Morgen zu Ovirpuz.",
+        "text": "In Ovirmif ist das Ziel von Ovirnof am Morgen ein Ort namens Ovirpuz.",
+        "meaning": "In Ovirmif führt Ovirnof am Morgen zu Ovirpuz."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-article-morning-question",
+    "kind": "morning",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Ovirraf führt Ovirsev am Morgen zu Ovirtuz.",
+        "text": "Welcher Ort ist in Ovirraf das Ziel von Ovirsev am Morgen?",
+        "meaning": "Wohin führt Ovirsev am Morgen in Ovirraf?"
+      },
+      {
+        "fact": "In Ovirvex führt Iresbaf am Morgen zu Irescaz.",
+        "text": "Welcher Ort ist in Ovirvex ein Ziel von Iresbaf am Morgen?",
+        "meaning": "Wohin führt Iresbaf am Morgen in Ovirvex?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Iresdof führt Iresfeg am Morgen zu Iresguz.",
+        "text": "Welcher Ort ist in Iresdof das Ziel von Iresfeg am Morgen?",
+        "meaning": "Wohin führt Iresfeg am Morgen in Iresdof?"
+      },
+      {
+        "fact": "In Ireshif führt Iresjov am Morgen zu Ireskuz.",
+        "text": "Welcher Ort ist in Ireshif ein Ziel von Iresjov am Morgen?",
+        "meaning": "Wohin führt Iresjov am Morgen in Ireshif?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-article-evening-statement",
+    "kind": "evening",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Ireslax führt Iresmif am Abend zu Iresnof.",
+        "text": "In Ireslax ist das Ziel von Iresmif am Abend der Ort Iresnof.",
+        "meaning": "In Ireslax führt Iresmif am Abend zu Iresnof."
+      },
+      {
+        "fact": "In Irespuz führt Iresraf am Abend zu Iressev.",
+        "text": "In Irespuz ist das Ziel von Iresraf am Abend ein Ort namens Iressev.",
+        "meaning": "In Irespuz führt Iresraf am Abend zu Iressev."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Irestuz führt Iresvex am Abend zu Ekanbaf.",
+        "text": "In Irestuz ist das Ziel von Iresvex am Abend der Ort Ekanbaf.",
+        "meaning": "In Irestuz führt Iresvex am Abend zu Ekanbaf."
+      },
+      {
+        "fact": "In Ekancaz führt Ekandof am Abend zu Ekanfeg.",
+        "text": "In Ekancaz ist das Ziel von Ekandof am Abend ein Ort namens Ekanfeg.",
+        "meaning": "In Ekancaz führt Ekandof am Abend zu Ekanfeg."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-article-evening-question",
+    "kind": "evening",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Ekanguz führt Ekanhif am Abend zu Ekanjov.",
+        "text": "Welcher Ort ist in Ekanguz das Ziel von Ekanhif am Abend?",
+        "meaning": "Wohin führt Ekanhif am Abend in Ekanguz?"
+      },
+      {
+        "fact": "In Ekankuz führt Ekanlax am Abend zu Ekanmif.",
+        "text": "Welcher Ort ist in Ekankuz ein Ziel von Ekanlax am Abend?",
+        "meaning": "Wohin führt Ekanlax am Abend in Ekankuz?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Ekannof führt Ekanpuz am Abend zu Ekanraf.",
+        "text": "Welcher Ort ist in Ekannof das Ziel von Ekanpuz am Abend?",
+        "meaning": "Wohin führt Ekanpuz am Abend in Ekannof?"
+      },
+      {
+        "fact": "In Ekansev führt Ekantuz am Abend zu Ekanvex.",
+        "text": "Welcher Ort ist in Ekansev ein Ziel von Ekantuz am Abend?",
+        "meaning": "Wohin führt Ekantuz am Abend in Ekansev?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-inflection-food-statement",
+    "kind": "food",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Azinbaf hat Tier Azincaz das Futter Azindof.",
+        "text": "Der Name des vorgesehenen Futters für Tier Azincaz in Azinbaf lautet Azindof.",
+        "meaning": "In Azinbaf hat Tier Azincaz das Futter Azindof."
+      },
+      {
+        "fact": "In Azinfeg hat Tier Azinguz das Futter Azinhif.",
+        "text": "Der Name vom vorgesehenen Futter für Tier Azinguz in Azinfeg lautet Azinhif.",
+        "meaning": "In Azinfeg hat Tier Azinguz das Futter Azinhif."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Azinjov hat Tier Azinkuz das Futter Azinlax.",
+        "text": "Der Name des vorgesehenen Futters für Tier Azinkuz in Azinjov lautet Azinlax.",
+        "meaning": "In Azinjov hat Tier Azinkuz das Futter Azinlax."
+      },
+      {
+        "fact": "In Azinmif hat Tier Azinnof das Futter Azinpuz.",
+        "text": "Der Name vom vorgesehenen Futter für Tier Azinnof in Azinmif lautet Azinpuz.",
+        "meaning": "In Azinmif hat Tier Azinnof das Futter Azinpuz."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-inflection-food-question",
+    "kind": "food",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Azinraf hat Tier Azinsev das Futter Azintuz.",
+        "text": "Wie lautet der Name des vorgesehenen Futters für Tier Azinsev in Azinraf?",
+        "meaning": "Was frisst Tier Azinsev in Azinraf?"
+      },
+      {
+        "fact": "In Azinvex hat Tier Burubaf das Futter Burucaz.",
+        "text": "Wie lautet der Name vom vorgesehenen Futter für Tier Burubaf in Azinvex?",
+        "meaning": "Was frisst Tier Burubaf in Azinvex?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Burudof hat Tier Burufeg das Futter Buruguz.",
+        "text": "Wie lautet der Name des vorgesehenen Futters für Tier Burufeg in Burudof?",
+        "meaning": "Was frisst Tier Burufeg in Burudof?"
+      },
+      {
+        "fact": "In Buruhif hat Tier Burujov das Futter Burukuz.",
+        "text": "Wie lautet der Name vom vorgesehenen Futter für Tier Burujov in Buruhif?",
+        "meaning": "Was frisst Tier Burujov in Buruhif?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-inflection-toy-statement",
+    "kind": "toy",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Burulax hat Tier Burumif das Spielzeug Burunof.",
+        "text": "Der Name des vorgesehenen Spielzeugs für Tier Burumif in Burulax lautet Burunof.",
+        "meaning": "In Burulax hat Tier Burumif das Spielzeug Burunof."
+      },
+      {
+        "fact": "In Burupuz hat Tier Bururaf das Spielzeug Burusev.",
+        "text": "Der Name vom vorgesehenen Spielzeug für Tier Bururaf in Burupuz lautet Burusev.",
+        "meaning": "In Burupuz hat Tier Bururaf das Spielzeug Burusev."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Burutuz hat Tier Buruvex das Spielzeug Cavibaf.",
+        "text": "Der Name des vorgesehenen Spielzeugs für Tier Buruvex in Burutuz lautet Cavibaf.",
+        "meaning": "In Burutuz hat Tier Buruvex das Spielzeug Cavibaf."
+      },
+      {
+        "fact": "In Cavicaz hat Tier Cavidof das Spielzeug Cavifeg.",
+        "text": "Der Name vom vorgesehenen Spielzeug für Tier Cavidof in Cavicaz lautet Cavifeg.",
+        "meaning": "In Cavicaz hat Tier Cavidof das Spielzeug Cavifeg."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-c-inflection-toy-question",
+    "kind": "toy",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Caviguz hat Tier Cavihif das Spielzeug Cavijov.",
+        "text": "Wie lautet der Name des vorgesehenen Spielzeugs für Tier Cavihif in Caviguz?",
+        "meaning": "Womit spielt Tier Cavihif in Caviguz?"
+      },
+      {
+        "fact": "In Cavikuz hat Tier Cavilax das Spielzeug Cavimif.",
+        "text": "Wie lautet der Name vom vorgesehenen Spielzeug für Tier Cavilax in Cavikuz?",
+        "meaning": "Womit spielt Tier Cavilax in Cavikuz?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Cavinof hat Tier Cavipuz das Spielzeug Caviraf.",
+        "text": "Wie lautet der Name des vorgesehenen Spielzeugs für Tier Cavipuz in Cavinof?",
+        "meaning": "Womit spielt Tier Cavipuz in Cavinof?"
+      },
+      {
+        "fact": "In Cavisev hat Tier Cavituz das Spielzeug Cavivex.",
+        "text": "Wie lautet der Name vom vorgesehenen Spielzeug für Tier Cavituz in Cavisev?",
+        "meaning": "Womit spielt Tier Cavituz in Cavisev?"
+      }
+    ]
+  }
+]
