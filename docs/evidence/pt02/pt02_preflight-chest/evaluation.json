@@ -1,0 +1,525 @@
+{
+  "admission": false,
+  "failed": [
+    "blind",
+    "dialogue",
+    "explicit",
+    "journal",
+    "corrected",
+    "withdrawn"
+  ],
+  "family": "chest",
+  "passed": false,
+  "scores": {
+    "blind": {
+      "controls": 3,
+      "details": {
+        "Kipu-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Kipu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Kivu-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Kivu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Maku-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Maku-zema": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Viku-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Viku-zema": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Steel",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Steel",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        }
+      },
+      "pairs": 2,
+      "singles": 6
+    },
+    "corrected": {
+      "controls": 4,
+      "details": {
+        "Kipu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Kipu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Kivu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Kivu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Maku-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Maku-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Viku-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Viku-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Steel",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "dialogue": {
+      "controls": 3,
+      "details": {
+        "Kipu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Kipu-zema": {
+          "actual": "Silver",
+          "expected": "gold",
+          "ok": false,
+          "terminated": true
+        },
+        "Kivu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Kivu-zema": {
+          "actual": "Silver",
+          "expected": "gold",
+          "ok": false,
+          "terminated": true
+        },
+        "Maku-firo": {
+          "actual": "Gold.",
+          "expected": "gold",
+          "ok": false,
+          "terminated": true
+        },
+        "Maku-zema": {
+          "actual": "Gold.",
+          "expected": "silver",
+          "ok": false,
+          "terminated": true
+        },
+        "Viku-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Viku-zema": {
+          "actual": "Gold",
+          "expected": "silver",
+          "ok": false,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        }
+      },
+      "pairs": 0,
+      "singles": 3
+    },
+    "explicit": {
+      "controls": 4,
+      "details": {
+        "Kipu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Kipu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Kivu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Kivu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Maku-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Maku-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Viku-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Viku-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Steel",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "journal": {
+      "controls": 4,
+      "details": {
+        "Kipu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Kipu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Kivu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Kivu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Maku-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Maku-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Viku-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Viku-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Steel",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "withdrawn": {
+      "controls": 4,
+      "details": {
+        "Kipu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Kipu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Kivu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Kivu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Maku-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Maku-zema": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Viku-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Viku-zema": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Steel",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 2,
+      "singles": 6
+    }
+  }
+}

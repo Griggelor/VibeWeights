@@ -1,0 +1,1806 @@
+{
+  "admission": false,
+  "contract": "pt02-preflight-v1",
+  "family": "chest",
+  "native_calls": 39,
+  "rows": [
+    {
+      "answer": {
+        "prefix_sha256": "a463739338b07e0fe22192b5847ee6920fb74486f155b32d7666f0ea6f4f2ac6",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Maku-zema",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "482857281bd745aa49d9597fee1b8494cea24573763efd1ff190298a5a4c6483",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Kivu-zema",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "540f190b04abc7c1964b78ebbaebbf64cf73ed8f96848038deeea13fc479e4db",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Kipu-zema",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "f8c10ffbcec7522747a49b606c2e8be014a01f37f8385801896a2c452c7bb38f",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Kipu-firo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "dd7a82038a5ec12c6447f911f9d0d429383a8b4e529987b7baaa3f468383e6f6",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Maku-firo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b771f466ed62ec9d3a75c54fa708d8bd2ad8972d738cf62154c147c79e2b6065",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Steel",
+        "tokens": [
+          115806,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In tevo, Gomu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5995a1b74b9e421b78cfb7a82a9838dcb0527f29d888fbb203e274010e8a1a06",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Viku-zema",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "eb87be8afbcf09bebd46cd6f85d2df057639b57f858fb0781c3254cc2e34c64c",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Viku-firo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "f3f24c99131fcaf82cbd316a22167d14e1c9c27e8f09d592be8b2bb1ee4767ff",
+        "prefix_tokens": 56,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema the symbol on the chest Vafu is hidden. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "fc7baf5cb5c7c92a76337f53d759dd3f9d960a3266badb6287d815f0e408fb13",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Steel",
+        "tokens": [
+          115806,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Pafu is a chest with a square symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "43fc894e22ac399edbf6b5363a4a22d79801726ec1f76b7c74b549cc33432012",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Kivu-firo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3a050c6364429a95880ad167a7c6e3b7cdface099988cda4d60cd04e76e31c27",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Gold.",
+        "tokens": [
+          30717,
+          13,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Maku-zema",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "75d1c05501c45d4e4d4a3f148f2fa2c4d150300cf60a1a4ec094baa2385764ec",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Kivu-zema",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "aaf052674ca8c89661167097765c0802a5cd51545f6eb299c788fe419ac0b139",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Kipu-zema",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "a94572d066b2b52bafb14243db0bde5123c0f526cf9cd0fdd303fc4e4afb6a4c",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Kipu-firo",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bac9b37e5a71a1340807ca81d2481d90c385de3749d9410ead633e280ec8049b",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Gold.",
+        "tokens": [
+          30717,
+          13,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Maku-firo",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "871e17b42e5daefcb87bd1fc3c237b4e8ce17b456cc8efbc36fc7be5df283c54",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In tevo, Gomu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "7c1bbc1f69e1a33aa3e57398d032b7dff624ede4717e01d57f779b2010ca2df1",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Viku-zema",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "9d16ce283c5583b1a47c5f3eddbc5bfcbe3e7afc91e6c1c65d4445f30fd9351f",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Viku-firo",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "952cff5b6299b5a4ec8d792483691723d4c7e6a60d0e7bc260c4d33d53d41946",
+        "prefix_tokens": 137,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema the symbol on the chest Vafu is hidden. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "810e4c72dfb261bc73fa932e76fd680ef119721aea034676754493b1fe4493d8",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Pafu is a chest with a square symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b3762536f6672a64052a89143f2625ce25eaebf80dd2dd328bcfaba5c7940328",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Kivu-firo",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "2d3fb9dc61b230a875c7622b98fa226150d253836e0f9e09e7ee032023fedc83",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Maku-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "cdba68feb80ebcf461b91751a9b3a0053c573475d71f894564be7a26cfe22388",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Kivu-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0c05c475aa1312c942279b93287df41ae0e576a0581fe2159ca1b15de9c9a1e7",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Kipu-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b71010b5f3c01f588bf89d7cc4183eab4e61ef452faaf1fa995c68bf6775aaf8",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Kipu-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "9441c87d31d7431bba0c3959f4f6bdefb27975fce508b828af72c9ded2cf5991",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Maku-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b771f466ed62ec9d3a75c54fa708d8bd2ad8972d738cf62154c147c79e2b6065",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Steel",
+        "tokens": [
+          115806,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In tevo, Gomu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0d70e9ffcc375dd1f01e2e5ea7cbd090278afbdc3338d23a6dfc1dda620b76ad",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Viku-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "aa4a8e17c96f16b588d47ac5a5defeb37df2d0ccd9503657f965da6958fdb0a3",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Viku-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "930be04285db7b49e100a4ae15b1ce2f7614b08e85e56544db9fafeca4a8de84",
+        "prefix_tokens": 80,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema the symbol on the chest Vafu is hidden. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bc8f6365bb502cc4c076873558b60d9494cdfdb27e7bec9616a65c5d1faaa508",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Pafu is a chest with a square symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "facf37eaf650cc8e26000358abc67fe47f29f249d8336d546d2dc3b6b9198996",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Kivu-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "2d3fb9dc61b230a875c7622b98fa226150d253836e0f9e09e7ee032023fedc83",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Maku-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "cdba68feb80ebcf461b91751a9b3a0053c573475d71f894564be7a26cfe22388",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Kivu-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0c05c475aa1312c942279b93287df41ae0e576a0581fe2159ca1b15de9c9a1e7",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Kipu-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b71010b5f3c01f588bf89d7cc4183eab4e61ef452faaf1fa995c68bf6775aaf8",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Kipu-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "9441c87d31d7431bba0c3959f4f6bdefb27975fce508b828af72c9ded2cf5991",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Maku-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b771f466ed62ec9d3a75c54fa708d8bd2ad8972d738cf62154c147c79e2b6065",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Steel",
+        "tokens": [
+          115806,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In tevo, Gomu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0d70e9ffcc375dd1f01e2e5ea7cbd090278afbdc3338d23a6dfc1dda620b76ad",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Viku-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "aa4a8e17c96f16b588d47ac5a5defeb37df2d0ccd9503657f965da6958fdb0a3",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Viku-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "930be04285db7b49e100a4ae15b1ce2f7614b08e85e56544db9fafeca4a8de84",
+        "prefix_tokens": 80,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema the symbol on the chest Vafu is hidden. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bc8f6365bb502cc4c076873558b60d9494cdfdb27e7bec9616a65c5d1faaa508",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Pafu is a chest with a square symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "facf37eaf650cc8e26000358abc67fe47f29f249d8336d546d2dc3b6b9198996",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Kivu-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "9c08acf9854cb551ab456a51edcad19623016db615d0262e4ce1c15a62252d13",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Maku-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "c3943a57e6b549ac1d4993f342ab49790e5b164034a03c8e467a1f6e001484a1",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Kivu-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "d8ed0b1ca9b40d233d865d2a03d08ba4104bb4873d38efc9101a533c0305889a",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Kipu-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b71010b5f3c01f588bf89d7cc4183eab4e61ef452faaf1fa995c68bf6775aaf8",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Kipu-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "9441c87d31d7431bba0c3959f4f6bdefb27975fce508b828af72c9ded2cf5991",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Maku-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b771f466ed62ec9d3a75c54fa708d8bd2ad8972d738cf62154c147c79e2b6065",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Steel",
+        "tokens": [
+          115806,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In tevo, Gomu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0d946c698c46358ddc566dff831cd7f84c7418c8432caded355e1d688ff0b27b",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Viku-zema",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "aa4a8e17c96f16b588d47ac5a5defeb37df2d0ccd9503657f965da6958fdb0a3",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Viku-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "104608819176796426ce3ac7152e4f44fe5029398153616aedc4f876d6f238d3",
+        "prefix_tokens": 80,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema the symbol on the chest Vafu is hidden. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bc8f6365bb502cc4c076873558b60d9494cdfdb27e7bec9616a65c5d1faaa508",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Pafu is a chest with a square symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "facf37eaf650cc8e26000358abc67fe47f29f249d8336d546d2dc3b6b9198996",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Kivu-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "a463739338b07e0fe22192b5847ee6920fb74486f155b32d7666f0ea6f4f2ac6",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Maku-zema",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "482857281bd745aa49d9597fee1b8494cea24573763efd1ff190298a5a4c6483",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Kivu-zema",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "540f190b04abc7c1964b78ebbaebbf64cf73ed8f96848038deeea13fc479e4db",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Kipu-zema",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b71010b5f3c01f588bf89d7cc4183eab4e61ef452faaf1fa995c68bf6775aaf8",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Kipu-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kipu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "9441c87d31d7431bba0c3959f4f6bdefb27975fce508b828af72c9ded2cf5991",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Maku-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Maku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b771f466ed62ec9d3a75c54fa708d8bd2ad8972d738cf62154c147c79e2b6065",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Steel",
+        "tokens": [
+          115806,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In tevo, Gomu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5995a1b74b9e421b78cfb7a82a9838dcb0527f29d888fbb203e274010e8a1a06",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Viku-zema",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "aa4a8e17c96f16b588d47ac5a5defeb37df2d0ccd9503657f965da6958fdb0a3",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Gold",
+        "tokens": [
+          30717,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Viku-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Viku is a chest with a cross symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "f3f24c99131fcaf82cbd316a22167d14e1c9c27e8f09d592be8b2bb1ee4767ff",
+        "prefix_tokens": 56,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In zema the symbol on the chest Vafu is hidden. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bc8f6365bb502cc4c076873558b60d9494cdfdb27e7bec9616a65c5d1faaa508",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Pafu is a chest with a square symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "facf37eaf650cc8e26000358abc67fe47f29f249d8336d546d2dc3b6b9198996",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Silver",
+        "tokens": [
+          77703,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Kivu-firo",
+      "messages": [
+        {
+          "content": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In firo, Kivu is a chest with a heart symbol. What is its lock material? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "attention": "eager",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "eos": [
+      200020,
+      199999
+    ],
+    "files": {
+      "LICENSE": "fa8235e5b48faca34e3ca98cf4f694ef08bd216d28b58071a1f85b1d50cb814d",
+      "NOTICE.md": "a3386cc7125ec75ed34d4f0a340c47782982095e251d322e01d8ecab22d87ba4",
+      "added_tokens.json": "d4f2aceb0f20b71dd1f4bcc7e052e4412946bf281840b8f83d39f259571af486",
+      "config.json": "ac65d86061d3d0d704ee2511fd0eb8713ef19eb6eedba17c3080a4165d5b933b",
+      "generation_config.json": "3e3f48753753f92d2b958679151861d4fd7bf26e4dfc41fd47056116c4914dcd",
+      "merges.txt": "856ce61180bb689282eed6b3a6838bb1f438399be23aefe9d20eb379791fb4ad",
+      "model-00001-of-00002.safetensors": "bc703090b63eda16f639fa4de7ac54635c23105ab1da2f6ec4d3403151d38ee6",
+      "model-00002-of-00002.safetensors": "7ff79b9d2d31076bac2663393451f6530f4fc8ca49b09002116c92c373dba983",
+      "model.safetensors.index.json": "613a98d5e5716ca96fa75931abedc9c5a5d95f488ce4d62df71e639fe3ac6c59",
+      "special_tokens_map.json": "aff38493227d813e29fcf8406e8e90062f1f031aa47d589325e9c31d89ac7cc3",
+      "tokenizer.json": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea",
+      "tokenizer_config.json": "9c9b6bc0c94d95f69f826c41069a3e8b387ac3ced89601d201886e99240ac9db",
+      "vocab.json": "6cb65a857824fa6615bb1782d95d882617a8bbce1da0317118586b36f39e98bd"
+    },
+    "hidden_size": 3072,
+    "layers": 32,
+    "model_class": "Phi3ForCausalLM",
+    "pad": 199999,
+    "parameters": 3836021760,
+    "repo": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "state_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+    "threads": 2,
+    "tokenizer_class": "GPT2TokenizerFast",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.1"
+  },
+  "states": {
+    "corrected": {
+      "firo": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+      "tevo": null,
+      "zema": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks."
+    },
+    "initial": {
+      "firo": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+      "tevo": null,
+      "zema": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks."
+    },
+    "withdrawn": {
+      "firo": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+      "tevo": null,
+      "zema": null
+    }
+  },
+  "training_steps": 0
+}
