@@ -105,6 +105,9 @@ class Classroom:
                 raise ValueError
         except ValueError:
             return "Das ist für mich nicht eindeutig. Bitte nutze eine Satzform aus Hilfe."
+        return self.respond(q, why=why)
+
+    def respond(self, q, *, why=False):
         if q.action == "ask":
             return explain(self.model, q) if why else self.model.answer(q) or UNKNOWN
         if self.frozen:
