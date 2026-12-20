@@ -1,6 +1,6 @@
-# Current research status · PT06
+# Current research status · PT06L and PT06G
 
-> **Research branch · 20 December 2026.** [Portable Windows classroom](PT06_START.txt) · [Handoff](HANDOFF_PT06.md) · [Active roadmap](ACTIVE_ROADMAP.md). [PT05](PT05_RESULTS.md) selects one of four two-step paths from confirmed examples. [PT06](PT06_RESULTS.md) adds explicit clarification. Both blind language trials missed their targets. Corrected replays cover 36 known phrases. [Phi](PT03_NATIVE.md) stopped on practice. Earlier snapshots below retain their original scope.
+> **Research branch · 20 December 2026.** [Learned language patterns](PT06L_RESULTS.md) · [Development dialogue](HANDOFF_PT06L.md) · [Active roadmap](ACTIVE_ROADMAP.md). PT06G inferred 16 constructions from pairs of known situations. The independent PT06L test still missed its question threshold. Earlier [PT06](PT06_RESULTS.md) and [Phi](PT03_NATIVE.md) results remain separate. No distribution or production promotion.
 
 ## Historical snapshot · 7 December 2026
 
