@@ -1,20 +1,14 @@
 name: PT06N language population
 on:
-  push:
-    branches: ['research/pt06-language-population']
-    paths:
-      - '.github/workflows/pt06n.yml'
-      - 'src/vibeweights/*06n.py'
-      - 'scripts/trial_*06n.py'
-      - 'docs/evidence/pt06n/courses06n.json'
-      - 'docs/evidence/pt06n/inquiry06n.json'
   pull_request:
     paths:
       - '.github/workflows/pt06n.yml'
       - 'src/vibeweights/*06n.py'
       - 'scripts/trial_*06n.py'
-      - 'docs/evidence/pt06n/courses06n.json'
-      - 'docs/evidence/pt06n/inquiry06n.json'
+      - 'src/vibeweights/variants06v.py'
+      - 'scripts/replay_inquiry06n.py'
+      - 'tests/test_*06n.py'
+      - 'docs/evidence/pt06n/*.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,6 +39,11 @@ jobs:
       - name: Measure active inquiry
         if: always()
         run: python scripts/trial_inquiry06n.py > results/inquiry.json
+      - name: Measure ambiguous lessons and historical replay
+        if: always()
+        run: |
+          python scripts/trial_contrast06n.py > results/challenge.json
+          python scripts/replay_inquiry06n.py > results/replay.json
       - name: Measure activation and invitation
         if: always()
         run: python scripts/trial_teams06n.py > results/teams.json
@@ -54,6 +53,13 @@ jobs:
       - name: Check role reversal and validation failure
         if: always()
         run: python scripts/trial_stress06n.py > results/stress.json
+      - name: Compare recorded outcomes
+        run: |
+          for test in inquiry challenge teams birth stress
+          do
+            cmp "results/${test}.json" "docs/evidence/pt06n/${test}_scores.json"
+          done
+          cmp results/replay.json docs/evidence/pt06n/replay_after.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

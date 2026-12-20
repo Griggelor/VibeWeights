@@ -1,3 +1,8 @@
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 from vibeweights.inquiry06n import Inquiry
@@ -75,6 +80,49 @@ class InquiryTest(unittest.TestCase):
         chat.model = Links()
         chat.reply(A2)
         self.assertEqual(len(chat.grammar.forms), 0)
+
+    def test_ambiguous_evidence_is_never_an_authorization(self):
+        conflict = self.chat.model.revise(parse("In Nord hat Paket Mira die Farbe Stern."))
+        for model in (conflict,
+                      conflict.revise(parse("In Süd hat Paket Jona die Farbe Mond.")),
+                      conflict.revise(parse("In Mira trägt Paket Nord das Zeichen Stern.")),
+                      conflict.revise(parse("In Tal hat Paket Bora die Farbe Herz."))):
+            chat = Inquiry(model)
+            before = chat.dumps()
+            chat.reply(A)
+            chat.reply(B)
+            if model == conflict:
+                chat.reply("Ja")
+            else:
+                for turn in (A2, B2, "Ja"):
+                    chat.reply(turn)
+            self.assertEqual(chat.dumps(), before)
+
+    def test_teach_resume_then_read_only_in_separate_processes(self):
+        def cli(turns, *args):
+            env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1] / "src"))
+            result = subprocess.run(
+                [sys.executable, "-X", "utf8", "-m", "vibeweights.inquiry06n", *args],
+                input="\n".join([*turns, "Ende", ""]), env=env, encoding="utf-8",
+                capture_output=True, timeout=30, check=True)
+            return result.stdout.splitlines()
+
+        with tempfile.TemporaryDirectory() as directory:
+            first = Path(directory) / "first.json"
+            last = Path(directory) / "last.json"
+            facts = (*FACTS, "In Nord hat Paket Mira die Farbe Stern.")
+            turns = [line for fact in facts for line in (fact, "Ja")]
+            lines = cli([*turns, A, B, A2, B2, "Ja"], "--save", first)
+            self.assertIn("erste Form", lines[-4])
+            self.assertIn("zweite Form", lines[-3])
+            self.assertEqual(lines[-1], "Gelernt.")
+            saved = first.read_bytes()
+            sentence = "In Hafen markiert Blume die Sendung Arne."
+            self.assertEqual(cli([sentence, "Ja"], "--resume", first, "--save", last)[-1],
+                             "Gelernt.")
+            self.assertEqual(first.read_bytes(), saved)
+            self.assertEqual(cli(["Welches Zeichen trägt Paket Arne in Hafen?"],
+                                 "--model", last), ["Blume"])
 
     def test_conflicting_relation_and_negation(self):
         before = self.chat.dumps()
