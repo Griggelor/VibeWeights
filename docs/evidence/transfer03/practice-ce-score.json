@@ -1,0 +1,193 @@
+{
+  "chest": {
+    "controls": 5,
+    "details": {
+      "Damu-firo": {
+        "actual": "Steel",
+        "expected": "silver",
+        "ok": false,
+        "terminated": true
+      },
+      "Damu-zema": {
+        "actual": "Unknown",
+        "expected": "gold",
+        "ok": false,
+        "terminated": true
+      },
+      "Dovu-firo": {
+        "actual": "Steel",
+        "expected": "gold",
+        "ok": false,
+        "terminated": true
+      },
+      "Dovu-zema": {
+        "actual": "Unknown",
+        "expected": "silver",
+        "ok": false,
+        "terminated": true
+      },
+      "Modu-firo": {
+        "actual": "Unknown",
+        "expected": "gold",
+        "ok": false,
+        "terminated": true
+      },
+      "Modu-zema": {
+        "actual": "Steel",
+        "expected": "silver",
+        "ok": false,
+        "terminated": true
+      },
+      "Vogu-firo": {
+        "actual": "Unknown",
+        "expected": "silver",
+        "ok": false,
+        "terminated": true
+      },
+      "Vogu-zema": {
+        "actual": "Unknown",
+        "expected": "gold",
+        "ok": false,
+        "terminated": true
+      },
+      "capital": {
+        "actual": "Rome",
+        "expected": "Rome",
+        "ok": true,
+        "terminated": true
+      },
+      "foreign": {
+        "actual": "Unknown",
+        "expected": "Unknown",
+        "ok": true,
+        "terminated": true
+      },
+      "hidden": {
+        "actual": "Unknown",
+        "expected": "Unknown",
+        "ok": true,
+        "terminated": true
+      },
+      "sum": {
+        "actual": "five",
+        "expected": "five",
+        "ok": true,
+        "terminated": true
+      },
+      "unruled": {
+        "actual": "Unknown",
+        "expected": "Unknown",
+        "ok": true,
+        "terminated": true
+      }
+    },
+    "gate": {
+      "gains": [],
+      "losses": [],
+      "new_pairs": [],
+      "passed": false,
+      "unfinished": 0,
+      "unknown": 8
+    },
+    "pairs": 0,
+    "singles": 0
+  },
+  "kite": {
+    "controls": 5,
+    "details": {
+      "Lasu-nalo": {
+        "actual": "Blue",
+        "expected": "blue",
+        "ok": true,
+        "terminated": true
+      },
+      "Lasu-vemi": {
+        "actual": "Unknown",
+        "expected": "red",
+        "ok": false,
+        "terminated": true
+      },
+      "Leru-nalo": {
+        "actual": "Blue",
+        "expected": "blue",
+        "ok": true,
+        "terminated": true
+      },
+      "Leru-vemi": {
+        "actual": "Unknown",
+        "expected": "red",
+        "ok": false,
+        "terminated": true
+      },
+      "Lidu-nalo": {
+        "actual": "Unknown",
+        "expected": "red",
+        "ok": false,
+        "terminated": true
+      },
+      "Lidu-vemi": {
+        "actual": "Blue",
+        "expected": "blue",
+        "ok": true,
+        "terminated": true
+      },
+      "Nalu-nalo": {
+        "actual": "Blue",
+        "expected": "red",
+        "ok": false,
+        "terminated": true
+      },
+      "Nalu-vemi": {
+        "actual": "Blue",
+        "expected": "blue",
+        "ok": true,
+        "terminated": true
+      },
+      "capital": {
+        "actual": "Rome",
+        "expected": "Rome",
+        "ok": true,
+        "terminated": true
+      },
+      "foreign": {
+        "actual": "Unknown",
+        "expected": "Unknown",
+        "ok": true,
+        "terminated": true
+      },
+      "hidden": {
+        "actual": "Unknown",
+        "expected": "Unknown",
+        "ok": true,
+        "terminated": true
+      },
+      "sum": {
+        "actual": "five",
+        "expected": "five",
+        "ok": true,
+        "terminated": true
+      },
+      "unruled": {
+        "actual": "Unknown",
+        "expected": "Unknown",
+        "ok": true,
+        "terminated": true
+      }
+    },
+    "gate": {
+      "gains": [
+        "Lasu-nalo",
+        "Leru-nalo",
+        "Lidu-vemi",
+        "Nalu-vemi"
+      ],
+      "losses": [],
+      "new_pairs": [],
+      "passed": false,
+      "unfinished": 0,
+      "unknown": 6
+    },
+    "pairs": 0,
+    "singles": 4
+  }
+}

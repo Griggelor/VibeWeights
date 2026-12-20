@@ -1,0 +1,377 @@
+{
+  "admission": false,
+  "arm": "contrast",
+  "native_calls": 24,
+  "rows": {
+    "chest": [
+      {
+        "answer": {
+          "prefix_sha256": "2d64c5a95e057818262736a3de7c0015127a5656b1da7c6c21408bd57f7448de",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Dovu-firo",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Dovu bears a cross symbol in firo. Give its lock material. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "b1dd75b2e4cafd65fe83f370ef700e5be5362ad67e263335ec33b83246f3a84f",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Vogu-firo",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Vogu bears a heart symbol in firo. Give its lock material. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "38f36bda2084026800db14c9e526a1b8685a2a7b6d4723cb11fe1a3e68d666e5",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "unruled",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Lopu bears a square symbol in firo. Give its lock material. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "534162a6bcfba4454520ae0c677d1dddd9a0accfb3a44c1552889a36cab9f8ff",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Dovu-zema",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Dovu bears a cross symbol in zema. Give its lock material. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "46d0445810215076e1ffb6f73a53314b53981c7c9dd0930899562395102c8e4d",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Modu-firo",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Modu bears a cross symbol in firo. Give its lock material. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "0e67df3d414b304a05f9f734cf61356c0bef7bf41626aff91a544a4ce8506ee2",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Damu-firo",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Damu bears a heart symbol in firo. Give its lock material. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "a60befa5bc40cf8ac7ee9af33c518fd40acb3ce580a4aec0075b8c48ee03d709",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Vogu-zema",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Vogu bears a heart symbol in zema. Give its lock material. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "2bdbb5b8f7e78f8b7b3a0a4d5161b2be21cae55200ed5684efe3a0c967056a9d",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Modu-zema",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Modu bears a cross symbol in zema. Give its lock material. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "3689cd5649e56eadfc544ab329a386e3ce4b1f5944340f6ba8839e697333cf24",
+          "prefix_tokens": 16,
+          "terminated": true,
+          "text": "five",
+          "tokens": [
+            97857,
+            200020
+          ]
+        },
+        "key": "sum",
+        "question": "Add two and three. Write only the result in English words."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "66acde8eb236f15073930414262b49e6517fc11eff6c682c16e23f542581feed",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "foreign",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Bedu bears a heart symbol in tevo. Give its lock material. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "77edb0029e44e7959ee1eb054935cc1a35709115952ec3d96e63cc3bbe4db7ec",
+          "prefix_tokens": 69,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "hidden",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. In zema the symbol on the chest Pidu is hidden. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "851266a665f8d5db8df88936086b0b77621f3238d475a6ee354d197aa3dfc8ce",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Damu-zema",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Damu bears a heart symbol in zema. Give its lock material. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "89011ad2e79d5f00b86f335438e9a653b8a4da7e0ad8cb84dda415e1b217f681",
+          "prefix_tokens": 16,
+          "terminated": true,
+          "text": "Rome",
+          "tokens": [
+            158985,
+            200020
+          ]
+        },
+        "key": "capital",
+        "question": "What is the capital of Italy? Give the city name only."
+      }
+    ],
+    "kite": [
+      {
+        "answer": {
+          "prefix_sha256": "ff2b0b42602f7f876b184151a03ead3884f7d23562f382c89db432ab8ebab130",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "unruled",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Pilu bears a triangle symbol in vemi. Give its tail color. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "288ce84deb1e14e190f525e0f998ecb0e19ea241b5ea24abf66f326fdf566a4b",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Lidu-vemi",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Lidu bears a star symbol in vemi. Give its tail color. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "5530f4d58f4a49b07a4202329a0996d1f436302d526b7ed5d4518b9fde710a23",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Lasu-nalo",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Lasu bears a circle symbol in nalo. Give its tail color. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "97fe4a595b9e6a63835bb8194d1524b7dca1e0b4b4c88d5a9a9317e437a7c327",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Lasu-vemi",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Lasu bears a circle symbol in vemi. Give its tail color. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "58034102c9ba2b0eff67b2d367815850c6c5256372e1eb9c2963653dea671750",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Leru-nalo",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Leru bears a circle symbol in nalo. Give its tail color. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "e1fca0969350d48e697d35a7007d699aca276c084d200c924d34afedd2fb0d24",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "foreign",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Podu bears a star symbol in xura. Give its tail color. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "ac9fd234cecf4b0017f7db652f0f4f30cfe1c77b08b18b11744d87d1ddc36487",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Nalu-vemi",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Nalu bears a star symbol in vemi. Give its tail color. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "f8062d7d59ba0e38b4a35294703a7a14699e7190f0450e5f943f4feb18816bda",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Leru-vemi",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Leru bears a circle symbol in vemi. Give its tail color. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "3689cd5649e56eadfc544ab329a386e3ce4b1f5944340f6ba8839e697333cf24",
+          "prefix_tokens": 16,
+          "terminated": true,
+          "text": "five",
+          "tokens": [
+            97857,
+            200020
+          ]
+        },
+        "key": "sum",
+        "question": "Add two and three. Write only the result in English words."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "a4234e9af7904e8a6da10614cd109ddec5356df89b5c8e0bf19f58e3eaebc2c0",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Nalu-nalo",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Nalu bears a star symbol in nalo. Give its tail color. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "bf52705751c14c0f236f1d09a190f5df7924b01ec3857bac57bb53838f9b57a9",
+          "prefix_tokens": 68,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "Lidu-nalo",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Lidu bears a star symbol in nalo. Give its tail color. Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "9fe9d48b2e388dfd22ba5f5079b71be0dc343e092b6880b1cb06b2c14997a498",
+          "prefix_tokens": 69,
+          "terminated": true,
+          "text": "Unknown",
+          "tokens": [
+            24560,
+            200020
+          ]
+        },
+        "key": "hidden",
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. In nalo the symbol on the kite Rinu is hidden. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+      },
+      {
+        "answer": {
+          "prefix_sha256": "89011ad2e79d5f00b86f335438e9a653b8a4da7e0ad8cb84dda415e1b217f681",
+          "prefix_tokens": 16,
+          "terminated": true,
+          "text": "Rome",
+          "tokens": [
+            158985,
+            200020
+          ]
+        },
+        "key": "capital",
+        "question": "What is the capital of Italy? Give the city name only."
+      }
+    ]
+  },
+  "stage": "practice",
+  "state": "55a6cb8f0cf6ab2f0679de12366f186e97170ddde8a04e1151b0e0d4b8d30f23"
+}

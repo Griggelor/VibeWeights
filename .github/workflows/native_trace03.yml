@@ -1,0 +1,57 @@
+name: PT03 frozen token and residual diagnostics
+on:
+  pull_request:
+    types: [opened]
+    paths:
+      - 'scripts/native_trace03.py'
+      - '.github/workflows/native_trace03.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [parent, ce, contrast]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: src:scripts
+      ARM: ${{ matrix.arm }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: matrix.arm != 'parent'
+        uses: actions/download-artifact@v4
+        with:
+          name: weights-${{ matrix.arm }}
+          run-id: 50610663989
+          github-token: ${{ github.token }}
+          path: received
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e ".[fragments,test]"
+          python -m pytest -q tests/test_check_transfer03.py tests/test_diagnose_transfer03.py
+      - run: python scripts/native_trace03.py "$ARM" download
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/native_trace03.py "$ARM" measure
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/native_trace03.py "$ARM" cold
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pt03-trace-${{ matrix.arm }}
+          path: output/*.json
+          if-no-files-found: warn
