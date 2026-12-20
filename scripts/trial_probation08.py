@@ -18,7 +18,7 @@ from vibeweights.link_de import parse
 from vibeweights.link_chat import UNKNOWN
 from vibeweights.network06n import episode, population, rehearse
 from vibeweights.perception06n import Sensor
-from vibeweights.probation08 import archive, unpack
+from vibeweights.probation08 import archive, review, unpack
 from vibeweights.qwen3_fragments import _hash
 from vibeweights.variants06v import VariantApprentice
 
@@ -183,7 +183,18 @@ def run(archive_dir=None):
     with tempfile.TemporaryDirectory() as tmp:
         results = [run_family(f, courses[(i + 1) % len(courses)], Path(tmp), archive_dir)
                    for i, f in enumerate(courses)]
-    return {"experiment": "PT08", "release": False, "data_sha256": sha256(DATA.read_bytes()).hexdigest(),
+    # No measured production use. Simulate an idle review with equal practice
+    # budgets; deployment and its usage history are outside this experiment.
+    required = frozenset(f["kind"] for f in courses)
+    cohort = {r["kind"]: dict(exposures=len(r["probation"]),
+                              calls=r["cost"]["probation_learning_calls"], uses=0,
+                              restored=r["archive"]["restored_heads_equal"] and
+                                       r["archive"]["restored_behavior_equal"],
+                              verified=frozenset([r["kind"]]) if r["correct"] == 4 and
+                                       not r["wrong"] else frozenset())
+              for r in results if r["status"] == "archived"}
+    decision = review(cohort, required=required, opportunities=3, call_budget=18) if cohort else None
+    return {"idle_simulation": decision, "experiment": "PT08", "release": False, "data_sha256": sha256(DATA.read_bytes()).hexdigest(),
             "families": results}
 
 

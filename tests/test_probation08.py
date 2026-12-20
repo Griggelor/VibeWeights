@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 import sqlite3
+from contextlib import closing
 
 import pytest
 
@@ -30,7 +31,7 @@ def test_roundtrip_learning_and_integrity(tmp_path):
     assert Sensor.loads(basis).dumps() == sensor.dumps()
     path = tmp_path / "restored.db"
     path.write_bytes(image)
-    with sqlite3.connect(path) as restored_db:
+    with closing(sqlite3.connect(path)) as restored_db:
         assert restored_db.execute("SELECT * FROM learning").fetchall() == [("child", .37)]
     with pytest.raises(ValueError):
         unpack(raw + b" ", identity)
@@ -43,3 +44,25 @@ def test_roundtrip_learning_and_integrity(tmp_path):
     with pytest.raises(ValueError):
         archive(child, sensor, db)
     db.close()
+
+
+def test_probation_protects_rare_skill_under_simultaneous_retirement():
+    from vibeweights.probation08 import review
+    def row(*skills, uses=0, exposures=3, calls=18, restored=True):
+        return dict(exposures=exposures, calls=calls, uses=uses, restored=restored,
+                    verified=frozenset(skills))
+    cohort = {"a": row("rare"), "b": row("rare"), "used": row("common", uses=2),
+              "c": row("common", restored=False), "young": row("rare", exposures=2),
+              "expensive": row("rare", calls=19)}
+    def decide(records, *skills):
+        return review(records, required=frozenset(skills), opportunities=3, call_budget=18)
+    expected = decide(cohort, "common", "rare")
+    assert expected == decide(dict(reversed(list(cohort.items()))), "rare", "common")
+    assert expected["decisions"] == {"a": "archive", "b": "last-provider", "used": "used",
+                                     "c": "restore-required", "young": "unmatched",
+                                     "expensive": "unmatched"}
+    assert expected["remaining"]["rare"] == ["b"]
+    missing = decide(cohort, "rare", "common", "novel")
+    assert missing["missing"] == ["novel"] and "archive" not in missing["decisions"].values()
+    with pytest.raises(ValueError):
+        decide({"bad": row("rare", uses=True)}, "rare")
