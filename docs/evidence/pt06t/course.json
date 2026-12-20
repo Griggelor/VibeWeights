@@ -1,0 +1,358 @@
+[
+  {
+    "kind": "sign",
+    "forms": [
+      "Welches Zeichen trägt Paket {key} in {world}?",
+      "Wie lautet in {world} das Zeichen von Paket {key}?"
+    ],
+    "teach": [
+      {
+        "text": "Welche Auskunft über Paket Daremu in Lareva nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Lareva trägt Paket Daremu das Zeichen Anker.",
+        "decoy": "In Lareva trägt Paket Daremu das Zeichen Muschel."
+      },
+      {
+        "text": "Welche Auskunft über Paket Fivano in Meruno nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Meruno trägt Paket Fivano das Zeichen Krone.",
+        "decoy": "In Meruno trägt Paket Fivano das Zeichen Feder."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Auskunft über Paket Gaveli in Navilo nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Navilo trägt Paket Gaveli das Zeichen Harfe.",
+        "decoy": "In Navilo trägt Paket Gaveli das Zeichen Glocke."
+      },
+      {
+        "text": "Welche Auskunft über Paket Huremo in Porela nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Porela trägt Paket Huremo das Zeichen Hammer.",
+        "decoy": "In Porela trägt Paket Huremo das Zeichen Sternbild."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Auskunft über Paket Jarevi in Ruvani nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Ruvani trägt Paket Jarevi das Zeichen Komet.",
+        "decoy": "In Ruvani trägt Paket Jarevi das Zeichen Libelle."
+      },
+      {
+        "text": "Welche Auskunft über Paket Kivora in Soremi nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Soremi trägt Paket Kivora das Zeichen Windrad.",
+        "decoy": "In Soremi trägt Paket Kivora das Zeichen Schnecke."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Auskunft über Paket Levani in Taluno nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Taluno trägt Paket Levani das Zeichen Dreieck.",
+        "decoy": "In Taluno trägt Paket Levani das Zeichen Achteck."
+      },
+      {
+        "text": "Welche Auskunft über Paket Murelo in Vareli nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Vareli trägt Paket Murelo das Zeichen Pentagon.",
+        "decoy": "In Vareli trägt Paket Murelo das Zeichen Tropfen."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Auskunft über Paket Nivare in Wenora nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Wenora trägt Paket Nivare das Zeichen Zirkel.",
+        "decoy": "In Wenora trägt Paket Nivare das Zeichen Sanduhr."
+      },
+      {
+        "text": "Welche Auskunft über Paket Pavuno in Xalemi nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Xalemi trägt Paket Pavuno das Zeichen Sichel.",
+        "decoy": "In Xalemi trägt Paket Pavuno das Zeichen Windrose."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Auskunft über Paket Revila in Yoreva nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Yoreva trägt Paket Revila das Zeichen Prisma.",
+        "decoy": "In Yoreva trägt Paket Revila das Zeichen Pyramide."
+      },
+      {
+        "text": "Welche Auskunft über Paket Savore in Zunali nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Zunali trägt Paket Savore das Zeichen Vase.",
+        "decoy": "In Zunali trägt Paket Savore das Zeichen Kerze."
+      },
+      {
+        "text": "Welche Auskunft über Paket Taveli in Belora nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Belora trägt Paket Taveli das Zeichen Bogen.",
+        "decoy": "In Belora trägt Paket Taveli das Zeichen Eichel."
+      },
+      {
+        "text": "Welche Auskunft über Paket Viremo in Cireva nennt das Zeichen, sobald die Farbe bereits feststeht?",
+        "fact": "In Cireva trägt Paket Viremo das Zeichen Waage.",
+        "decoy": "In Cireva trägt Paket Viremo das Zeichen Krug."
+      }
+    ]
+  },
+  {
+    "kind": "food",
+    "forms": [
+      "Welches Futter hat Tier {key} in {world}?",
+      "Wie lautet in {world} das Futter von Tier {key}?"
+    ],
+    "teach": [
+      {
+        "text": "Welche Auskunft über Tier Bivaro in Barenu nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Barenu hat Tier Bivaro das Futter Ananas.",
+        "decoy": "In Barenu hat Tier Bivaro das Futter Aprikose."
+      },
+      {
+        "text": "Welche Auskunft über Tier Culemi in Coravi nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Coravi hat Tier Culemi das Futter Artischocke.",
+        "decoy": "In Coravi hat Tier Culemi das Futter Aubergine."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Auskunft über Tier Devano in Davuno nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Davuno hat Tier Devano das Futter Blumenkohl.",
+        "decoy": "In Davuno hat Tier Devano das Futter Brombeere."
+      },
+      {
+        "text": "Welche Auskunft über Tier Faliro in Ferali nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Ferali hat Tier Faliro das Futter Chicoree.",
+        "decoy": "In Ferali hat Tier Faliro das Futter Dattel."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Auskunft über Tier Gorevi in Garomo nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Garomo hat Tier Gorevi das Futter Erdbeere.",
+        "decoy": "In Garomo hat Tier Gorevi das Futter Feige."
+      },
+      {
+        "text": "Welche Auskunft über Tier Hanevo in Hivela nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Hivela hat Tier Hanevo das Futter Grapefruit.",
+        "decoy": "In Hivela hat Tier Hanevo das Futter Heidelbeere."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Auskunft über Tier Jureli in Joranu nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Joranu hat Tier Jureli das Futter Johannisbeere.",
+        "decoy": "In Joranu hat Tier Jureli das Futter Kiwi."
+      },
+      {
+        "text": "Welche Auskunft über Tier Kalemo in Kelivo nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Kelivo hat Tier Kalemo das Futter Kokosnuss.",
+        "decoy": "In Kelivo hat Tier Kalemo das Futter Mandarine."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Auskunft über Tier Livura in Lorena nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Lorena hat Tier Livura das Futter Marone.",
+        "decoy": "In Lorena hat Tier Livura das Futter Nektarine."
+      },
+      {
+        "text": "Welche Auskunft über Tier Moveni in Marivu nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Marivu hat Tier Moveni das Futter Pastinake.",
+        "decoy": "In Marivu hat Tier Moveni das Futter Petersilie."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Auskunft über Tier Narelo in Norale nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Norale hat Tier Narelo das Futter Rhabarber.",
+        "decoy": "In Norale hat Tier Narelo das Futter Rosine."
+      },
+      {
+        "text": "Welche Auskunft über Tier Pireva in Peravo nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Peravo hat Tier Pireva das Futter Rosenkohl.",
+        "decoy": "In Peravo hat Tier Pireva das Futter Spargel."
+      },
+      {
+        "text": "Welche Auskunft über Tier Ruvemo in Ralemi nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Ralemi hat Tier Ruvemo das Futter Spinat.",
+        "decoy": "In Ralemi hat Tier Ruvemo das Futter Traube."
+      },
+      {
+        "text": "Welche Auskunft über Tier Silavo in Seluno nennt das Futter, sobald das Spielzeug bereits feststeht?",
+        "fact": "In Seluno hat Tier Silavo das Futter Wassermelone.",
+        "decoy": "In Seluno hat Tier Silavo das Futter Zucchini."
+      }
+    ]
+  },
+  {
+    "kind": "color",
+    "forms": [
+      "Welche Farbe hat Paket {key} in {world}?",
+      "Wie lautet in {world} die Farbe von Paket {key}?"
+    ],
+    "teach": [
+      {
+        "text": "Welche Auskunft über Paket Daremu in Lareva nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Lareva hat Paket Daremu die Farbe Aquamarin.",
+        "decoy": "In Lareva hat Paket Daremu die Farbe Apricot."
+      },
+      {
+        "text": "Welche Auskunft über Paket Fivano in Meruno nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Meruno hat Paket Fivano die Farbe Anthrazit.",
+        "decoy": "In Meruno hat Paket Fivano die Farbe Bordeaux."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Auskunft über Paket Gaveli in Navilo nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Navilo hat Paket Gaveli die Farbe Champagner.",
+        "decoy": "In Navilo hat Paket Gaveli die Farbe Elfenbein."
+      },
+      {
+        "text": "Welche Auskunft über Paket Huremo in Porela nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Porela hat Paket Huremo die Farbe Fuchsia.",
+        "decoy": "In Porela hat Paket Huremo die Farbe Karmin."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Auskunft über Paket Jarevi in Ruvani nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Ruvani hat Paket Jarevi die Farbe Kastanie.",
+        "decoy": "In Ruvani hat Paket Jarevi die Farbe Khaki."
+      },
+      {
+        "text": "Welche Auskunft über Paket Kivora in Soremi nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Soremi hat Paket Kivora die Farbe Lavendel.",
+        "decoy": "In Soremi hat Paket Kivora die Farbe Malve."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Auskunft über Paket Levani in Taluno nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Taluno hat Paket Levani die Farbe Marineblau.",
+        "decoy": "In Taluno hat Paket Levani die Farbe Moosgrün."
+      },
+      {
+        "text": "Welche Auskunft über Paket Murelo in Vareli nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Vareli hat Paket Murelo die Farbe Nachtblau.",
+        "decoy": "In Vareli hat Paket Murelo die Farbe Olivgrün."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Auskunft über Paket Nivare in Wenora nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Wenora hat Paket Nivare die Farbe Pastellblau.",
+        "decoy": "In Wenora hat Paket Nivare die Farbe Pfirsich."
+      },
+      {
+        "text": "Welche Auskunft über Paket Pavuno in Xalemi nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Xalemi hat Paket Pavuno die Farbe Rubinrot.",
+        "decoy": "In Xalemi hat Paket Pavuno die Farbe Safrangelb."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Auskunft über Paket Revila in Yoreva nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Yoreva hat Paket Revila die Farbe Sandfarben.",
+        "decoy": "In Yoreva hat Paket Revila die Farbe Scharlach."
+      },
+      {
+        "text": "Welche Auskunft über Paket Savore in Zunali nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Zunali hat Paket Savore die Farbe Smaragdgrün.",
+        "decoy": "In Zunali hat Paket Savore die Farbe Sonnengelb."
+      },
+      {
+        "text": "Welche Auskunft über Paket Taveli in Belora nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Belora hat Paket Taveli die Farbe Stahlblau.",
+        "decoy": "In Belora hat Paket Taveli die Farbe Tannengrün."
+      },
+      {
+        "text": "Welche Auskunft über Paket Viremo in Cireva nennt die Farbe, sobald das Zeichen bereits feststeht?",
+        "fact": "In Cireva hat Paket Viremo die Farbe Weinrot.",
+        "decoy": "In Cireva hat Paket Viremo die Farbe Zitronengelb."
+      }
+    ]
+  },
+  {
+    "kind": "toy",
+    "forms": [
+      "Welches Spielzeug hat Tier {key} in {world}?",
+      "Wie lautet in {world} das Spielzeug von Tier {key}?"
+    ],
+    "teach": [
+      {
+        "text": "Welche Auskunft über Tier Bivaro in Barenu nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Barenu hat Tier Bivaro das Spielzeug Abakus.",
+        "decoy": "In Barenu hat Tier Bivaro das Spielzeug Angel."
+      },
+      {
+        "text": "Welche Auskunft über Tier Culemi in Coravi nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Coravi hat Tier Culemi das Spielzeug Baukasten.",
+        "decoy": "In Coravi hat Tier Culemi das Spielzeug Eisenbahn."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Auskunft über Tier Devano in Davuno nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Davuno hat Tier Devano das Spielzeug Flugzeug.",
+        "decoy": "In Davuno hat Tier Devano das Spielzeug Federball."
+      },
+      {
+        "text": "Welche Auskunft über Tier Faliro in Ferali nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Ferali hat Tier Faliro das Spielzeug Gummiente.",
+        "decoy": "In Ferali hat Tier Faliro das Spielzeug Hampelmann."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Auskunft über Tier Gorevi in Garomo nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Garomo hat Tier Gorevi das Spielzeug Holzpferd.",
+        "decoy": "In Garomo hat Tier Gorevi das Spielzeug Hüpfball."
+      },
+      {
+        "text": "Welche Auskunft über Tier Hanevo in Hivela nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Hivela hat Tier Hanevo das Spielzeug Karussell.",
+        "decoy": "In Hivela hat Tier Hanevo das Spielzeug Kasperle."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Auskunft über Tier Jureli in Joranu nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Joranu hat Tier Jureli das Spielzeug Knetmasse.",
+        "decoy": "In Joranu hat Tier Jureli das Spielzeug Kugelbahn."
+      },
+      {
+        "text": "Welche Auskunft über Tier Kalemo in Kelivo nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Kelivo hat Tier Kalemo das Spielzeug Lastwagen.",
+        "decoy": "In Kelivo hat Tier Kalemo das Spielzeug Matroschka."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Auskunft über Tier Livura in Lorena nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Lorena hat Tier Livura das Spielzeug Plüschtier.",
+        "decoy": "In Lorena hat Tier Livura das Spielzeug Puppenhaus."
+      },
+      {
+        "text": "Welche Auskunft über Tier Moveni in Marivu nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Marivu hat Tier Moveni das Spielzeug Sandförmchen.",
+        "decoy": "In Marivu hat Tier Moveni das Spielzeug Springseil."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Auskunft über Tier Narelo in Norale nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Norale hat Tier Narelo das Spielzeug Stofftier.",
+        "decoy": "In Norale hat Tier Narelo das Spielzeug Teddybär."
+      },
+      {
+        "text": "Welche Auskunft über Tier Pireva in Peravo nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Peravo hat Tier Pireva das Spielzeug Traktor.",
+        "decoy": "In Peravo hat Tier Pireva das Spielzeug Trampolin."
+      },
+      {
+        "text": "Welche Auskunft über Tier Ruvemo in Ralemi nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Ralemi hat Tier Ruvemo das Spielzeug Spieluhr.",
+        "decoy": "In Ralemi hat Tier Ruvemo das Spielzeug Wasserball."
+      },
+      {
+        "text": "Welche Auskunft über Tier Silavo in Seluno nennt das Spielzeug, sobald das Futter bereits feststeht?",
+        "fact": "In Seluno hat Tier Silavo das Spielzeug Windmühle.",
+        "decoy": "In Seluno hat Tier Silavo das Spielzeug Xylophon."
+      }
+    ]
+  }
+]
