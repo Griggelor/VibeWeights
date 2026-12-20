@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the self-contained PT05 Windows x64 ZIP using only the stdlib."""
+"""Build the self-contained PT06 Windows x64 ZIP using only the stdlib."""
 from __future__ import annotations
 
 import argparse
@@ -14,11 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PYTHON_URL = "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip"
 # https://www.python.org/downloads/release/python-31411/ (Windows embeddable package 64-bit)
 PYTHON_SHA256 = "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964"
-MODULES = ("lesson_de", "lesson_weights", "lesson_chat", "link_de", "link_weights", "link_chat")
+MODULES = ("lesson_de", "lesson_weights", "lesson_chat", "link_de", "link_weights", "link_chat",
+           "phrasing06", "dialogue06")
 
 
 def build(output: Path, python_zip: Path | None = None) -> None:
-    inputs = [ROOT / "scripts/portable05.py", ROOT / "docs/PT05_START.txt", ROOT / "LICENSE"]
+    inputs = [ROOT / "scripts/portable05.py", ROOT / "docs/PT06_START.txt", ROOT / "LICENSE"]
     inputs += [ROOT / "src/vibeweights" / f"{name}.py" for name in MODULES]
     missing = [str(path) for path in inputs if not path.is_file()]
     if missing:
@@ -57,9 +58,10 @@ def build(output: Path, python_zip: Path | None = None) -> None:
             (package / f"{name}.py").write_bytes((ROOT / "src/vibeweights" / f"{name}.py").read_text(encoding="utf-8").encode("utf-8"))
         for path in inputs[:3]:
             (stage / path.name).write_bytes(path.read_text(encoding="utf-8").encode("utf-8"))
-        for filename, target in (("START.cmd", '"%~dp0portable05.py"'),
-                                 ("DEMO.cmd", '"%~dp0portable05.py" --demo'),
-                                 ("SELBSTTEST.cmd", '"%~dp0portable05.py" --self-test'),
+        for filename, target in (("START.cmd", '"%~dp0portable05.py" --dialogue'),
+                                 ("DEMO.cmd", '"%~dp0portable05.py" --dialogue --demo'),
+                                 ("SELBSTTEST.cmd", '"%~dp0portable05.py" --dialogue --self-test'),
+                                 ("PT05.cmd", "-m vibeweights.link_chat"),
                                  ("PT04.cmd", "-m vibeweights.lesson_chat")):
             cmd = ("@echo off\r\nsetlocal DisableDelayedExpansion\r\ncd /d \"%~dp0\"\r\n"
                    "chcp 65001 >nul\r\n"
@@ -80,7 +82,7 @@ def build(output: Path, python_zip: Path | None = None) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "dist/VibeWeights-PT05-Windows-x64.zip")
+    parser.add_argument("--output", type=Path, default=ROOT / "dist/VibeWeights-PT06-Windows-x64.zip")
     parser.add_argument("--python-zip", type=Path, help="Use a local copy of the pinned Python.org ZIP")
     args = parser.parse_args()
     build(args.output, args.python_zip)

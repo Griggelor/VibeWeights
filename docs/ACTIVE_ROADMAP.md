@@ -1,6 +1,6 @@
 # VibeWeights · Entwicklungsroadmap
 
-20. Dezember 2026 · [Start und Ergebnisse des Prototyps](PT04_TRIAL.md) · [Übergabe](HANDOFF_PT04.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
+20. Dezember 2026 · [Portabler Unterricht](PT06_START.txt) · [Übergabe](HANDOFF_PT06.md) · [Bisheriger Stand](HANDOFF_PT04.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
 
 **Nächstes Ziel ist ein verlässlicher, per Sprache unterrichtbarer lokaler Experte.** Bestätigte Regeln sollen über einen Neustart hinweg anwendbar, korrigierbar und widerrufbar bleiben. Neue Situationen müssen auch dann richtig beantwortet werden, wenn die fertige Antwort nie vorgegeben wurde. Unbekannte oder mehrdeutige Fälle sollen zu einer Enthaltung oder Rückfrage führen. Eine einzige Lernlinie hat Vorrang.
 
@@ -10,16 +10,18 @@
 - [PT03 ohne Abruf](PT03_RESULTS.md) endet bei beiden veränderten Phi-Zuständen mit **STOP_PRACTICE**. Die Entwicklung, Kalibrierung und Abschlussprüfung bleiben geschlossen. [Geometrie und Lernziele](PT03_DIAGNOSIS.md) und [native Messung](PT03_NATIVE.md) erklären, welche Konkurrenz bei der Ausgabe tatsächlich vorliegt.
 - [PT04](PT04_TRIAL.md) verbindet kontrollierte deutsche Aussagen mit einem eigenen kleinen Gewichtsspeicher. Zwei unabhängig unterrichtete Zuordnungen ergeben einen zuvor ungeübten Weg. Die Grammatik, die Typen und die Reihenfolge der beiden Schritte sind vorgegeben. Der Versuch beantwortet eine andere Frage als PT03. Er ersetzt keines der dortigen Prüfkriterien.
 
+- [PT05](PT05_RESULTS.md) lernt aus den Beispielen einer Welt, welche der vier vorgegebenen Ketten gilt. Alle acht gegensätzlichen Entscheidungen korrekt, alle erforderlichen Enthaltungen eingehalten. Zwei für sich unzureichende Beispiele ergeben bei zwölf Namen in vier Kontexten zusammen 48 korrekte Ziele. Die Auswahl wird beim Widerruf neu berechnet.
+- [PT06](PT06_RESULTS.md) ergänzt Welt-Rückfragen und deutsche Satzvarianten. Die zwei Blindprüfungen erreichten 8/12 und 18/24. Beide verfehlten die Mindestquote je Kategorie. Die 36 nachgebesserten Fälle bleiben als Regressionstests erhalten. Der Dialog ist zum Testen bereit. Die Abnahme mit neuem Sprachmaterial ist offen.
+
 ## Nächste Entwicklungsschritte
 
 | Schritt | Experiment | Bedingung für den nächsten Schritt |
 |---|---|---|
-| PT05 · Lernen der Verknüpfung | Eine zweite, vorab getrennte Domäne mit neuen Bezeichnungen und einer Alternativrelation. Der Unterricht legt fest, welche zwei Beziehungen zusammengehören. Die fertigen Antworten fehlen im Lernmaterial. | In beiden Domänen nach neuem Laden alle vorab festgelegten Gegenpaare richtig. Ohne erforderliche Teilregel oder bei zwei unaufgelösten Wegen keine erfundene Antwort. Die feste PT04-Kette und ein Modell ohne die neuen Lernschritte sind Kontrollen. |
-| PT06 · Deutsch mit Rückfragen | Ungeübte Umschreibungen, Verneinungen, ähnliche Namen, wechselnde Welten und Korrekturen im mehrstufigen Dialog. Der Nutzer sieht vor der Bestätigung, was übernommen wird. | Kein falscher Eintrag nach Ablehnung oder unklarem Bezug. Erkennungsrate gültiger Aussagen und Fehlerquote der Rückfragen getrennt ausweisen. Keine Verbesserung durch bloßes Ablehnen aller Eingaben. |
+| PT06 fortsetzen · neue Spracheingaben | Unabhängig erhobene neue Formulierungen vorab trennen. Die bisher fehlgeschlagenen Fälle bleiben Entwicklungsdaten. Rückfragen, Ablehnungen, Fehler beim Verstehen und falsche Übernahmen getrennt ausweisen. | Vorab mindestens 75 % pro Kategorie und insgesamt, alle Pflicht-, Sicherheits- und kanonischen Kontrollen. Keine nachträgliche Schwellenänderung. Bei Nichterreichen Fehler dokumentieren und keine Freigabe zur Verallgemeinerung. |
 | PT07 · Langzeitstabilität | Mehrere Sitzungen, abwechselnde Aufgaben, unabhängige Dialoge, konkurrierende Korrekturen und Wiederherstellung nach Abbruch. | Alle unberührten Zuordnungen und Kontrollfähigkeiten bleiben erhalten. Veraltete Modellstände erkennbar machen. Die aktuelle Fassung gibt widerrufene Inhalte nicht mehr als gültig aus. |
 | Integration | Den Experten als eigenen Nachkommen in der bestehenden Population prüfen. Bisherige Sprach- und Gedächtniswege weiter messen. | Neue richtige Antworten müssen bei Entfernung des Experten verschwinden. Ressourcen, Fehlantworten und verlorene Fähigkeiten mit ausweisen. Anschließend physische Zielprüfung unter Windows auf Strix Halo. |
 
-Die Nummern ab PT05 sind Planungsvorschläge. Vor neuen Läufen sind Aufgaben, Kontrollen, erlaubte Eingaben, Schwellen und Abbruchbedingungen zu fixieren. Bei einem Fehler wird an der ersten falschen Entscheidung angesetzt. Die bisherige Evidenz bleibt erhalten.
+Neue Nutzertests werden als vollständiges portables Windows-x64-Paket mit eigener geprüfter Python-Laufzeit, Anleitung, Übung und Selbsttest ausgeliefert. PT07 und Integration sind Planungsvorschläge. Vor neuen Läufen sind Aufgaben, Kontrollen, erlaubte Eingaben, Schwellen und Abbruchbedingungen zu fixieren. Bei einem Fehler wird an der ersten falschen Entscheidung angesetzt. Die bisherige Evidenz bleibt erhalten.
 
 ## Grenzen und Wiederaufnahme
 

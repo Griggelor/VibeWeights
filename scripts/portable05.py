@@ -1,4 +1,4 @@
-"""Local Windows entry point for PT05. No installer, external service or pip."""
+"""Local Windows entry point for the PT05 engine and optional PT06 dialogue. No installer, external service or pip."""
 import argparse
 from contextlib import contextmanager
 import os
@@ -67,12 +67,12 @@ def store(path, model):
         temp.unlink(missing_ok=True)
 
 
-def session(path):
+def session(path, classroom=Classroom):
     try:
         model = load_model(path)
     except FileNotFoundError:
         model = Links()
-    return Classroom(model, commit=lambda child: store(path, child))
+    return classroom(model, commit=lambda child: store(path, child))
 
 
 def expect(actual, expected):
@@ -93,9 +93,9 @@ def teach(chat, sentence, *, show=False):
         print("  Modell", result)
 
 
-def demo():
-    chat = Classroom()
-    print("VibeWeights  |  PT05  |  Übung ohne Speicherung")
+def demo(classroom=Classroom, version="PT05"):
+    chat = classroom()
+    print(f"VibeWeights  |  {version}  |  Übung ohne Speicherung")
     print("Wir bestätigen zwölf Fakten automatisch. Mira ist das Lehrbeispiel.")
     print("Für Luna soll das Modell den richtigen Weg selbst auswählen.\n")
     for fact in FACTS:
@@ -121,27 +121,42 @@ def demo():
         print("  Ja")
         print(" ", QUESTION)
         print("  Erkläre: " + QUESTION)
+        if version == "PT06":
+            print("Auch möglich  Wohin geht das Paket Luna?")
+            print("Antworte auf die Rückfrage mit Nord.")
         print("Mit Ende verlässt du die Übung. Für dauerhaften Unterricht öffne START.cmd.")
         dialog(chat)
 
 
-def self_test():
+def self_test(classroom=Classroom):
     with tempfile.TemporaryDirectory(dir=HOME, prefix="PT05-Prüfung ") as tmp:
         directory = Path(tmp)
         with locked(directory) as path:
-            chat = session(path)
+            chat = session(path, classroom)
             for fact in FACTS:
                 teach(chat, fact)
             expect(chat.reply(QUESTION), UNKNOWN)
             teach(chat, EXAMPLE)
             expect(chat.reply(QUESTION), "Kiel")
         with locked(directory) as path:
-            chat = session(path)
+            chat = session(path, classroom)
             expect(chat.reply(QUESTION), "Kiel")
             teach(chat, CORRECT)
             expect(chat.reply(QUESTION), "Hamburg")
             teach(chat, REVOKE)
-            expect(session(path).reply(QUESTION), UNKNOWN)
+            expect(session(path, classroom).reply(QUESTION), UNKNOWN)
+            if classroom is not Classroom:
+                ask = "Das Paket Iris trägt das Zeichen Krone."
+                expect("Welt" in chat.reply(ask), True)
+                expect("Ja/Nein" in chat.reply("In Süd."), True)
+                expect(chat.reply("Ja"), "Gelernt.")
+                fresh = session(path, classroom)
+                expect(fresh.reply("Welches Zeichen hat das Paket Iris in Süd?"), "Krone")
+                expect(fresh.reply("Welches Zeichen hat das Paket Iris in Nord?"), UNKNOWN)
+                before = path.read_bytes()
+                fresh.reply("In Süd trägt es das Zeichen Mond.")
+                fresh.reply("Ja")
+                expect(before == path.read_bytes(), True)
     print("SELFTEST OK  |  Lernen, Neustart, Korrektur und Widerruf geprüft.")
     print("Python", sys.version.split()[0], "aus", sys.executable)
 
@@ -151,21 +166,32 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--demo", action="store_true")
     mode.add_argument("--self-test", action="store_true")
+    parser.add_argument("--dialogue", action="store_true", help="PT06 mit Rückfragen")
     args = parser.parse_args()
+    version = "PT06" if args.dialogue else "PT05"
+    classroom = Classroom
+    if args.dialogue:
+        from vibeweights.dialogue06 import Tutor
+        classroom = Tutor
     try:
         if args.demo:
-            demo()
+            demo(classroom, version)
         elif args.self_test:
-            self_test()
+            self_test(classroom)
         else:
             with locked(HOME / "Daten") as path:
-                chat = session(path)
+                chat = session(path, classroom)
                 if sys.stdin.isatty():
-                    print("VibeWeights  |  PT05  |  Privater Unterricht")
+                    print(f"VibeWeights  |  {version}  |  Privater Unterricht")
                     print("Alle mit Ja bestätigten Änderungen werden sofort lokal gespeichert.")
                     print("Lernstand", path)
                     print(chat.reply("Stand"))
-                    print("Starte mit   In Nord trägt Paket Mira das Zeichen Stern.")
+                    if args.dialogue:
+                        print("Probiere   Das Paket Mira trägt das Zeichen Stern.")
+                        print("Antworte mit Nord auf die Rückfrage und bestätige mit Ja.")
+                        print("Frage      Welches Zeichen trägt das Paket Mira in Nord?")
+                    else:
+                        print("Starte mit   In Nord trägt Paket Mira das Zeichen Stern.")
                     print("Hilfe zeigt die vollständige Lektion. Ende schließt das Fenster.")
                 dialog(chat)
     except KeyboardInterrupt:
