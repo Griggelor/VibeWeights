@@ -45,3 +45,7 @@ Erster Implementierungsschritt dev491: optionaler begrenzter Vergleich mehrerer 
 
 ## 7. Entwicklungsanschluss
 DL1 bleibt offen; DL2 Abstraktion, DL3 Transfer, DL4 parametrische Konsolidierung werden durch die Physiksequenz konkretisiert, nicht ersetzt. dev485 qualifizierter nativer Lernpfad bleibt gesperrt bis zu seinen unabhängigen Voraussetzungen. Diese neue Entwicklungsrichtung soll bestehende Experimente ergänzen, nicht die ursprüngliche Architektur oder Selektion umgehen. Kein laufendes Training, keine neue Runtime, kein Beweis von subjektivem Glauben oder Werten. Entscheidungen dieses Dokuments: qualitative Mechanik als Startdomäne, fiktive kontrollierte Gegenwelten als Lernnachweis, epistemische/normative Trennung und revidierbare scoped Modelle statt erzwungener totaler Konsistenz. Die genauen Versuchsparameter und Messungen folgen erst in einem eigenen preregistrierten Implementierungsschritt.
+
+## 8. Anschluss vom 20. Dezember 2026
+
+Die [aktive Roadmap](ACTIVE_ROADMAP.md) verbindet diesen Zielvertrag mit dem [Bildungsweg bis zur Oberstufe](EDUCATION_AND_WORLD_MODEL.md). PT09 soll zunächst die Reichweite von Wissen und die Auswahl eigener Fragen prüfen. Der [Plan zum Selbstunterricht](DREAMING_AND_SELF_TEACHING.md) trennt das Erfinden einer Welt, das Prüfen ihrer Regeln und die Fortentwicklung der Fragesteller. Die bisherigen Versuche und ihre offenen Grenzen bleiben bestehen.

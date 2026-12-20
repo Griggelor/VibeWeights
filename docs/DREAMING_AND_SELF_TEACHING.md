@@ -1,0 +1,104 @@
+# Kann VibeWeights sich selbst unterrichten?
+
+20. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md)
+
+**Vorschlag für PT09 bis PT15.** Mit „Träumen“ meinen wir eine begrenzte Lernphase, in der die Population aus eigener Initiative Situationen erfindet, Erwartungen formuliert und offene Fragen entwickelt. Die erste praktische Fähigkeit wäre, aus zwei gleich plausiblen Erklärungen genau die Frage abzuleiten, bei der beide verschiedene Antworten vorhersagen. Später soll auch die Art, wie VibeWeights solche Aufgaben findet, durch Erfahrung und Evolution besser werden.
+
+Die folgenden Abläufe sind geplant. Es läuft kein Hintergrunddienst. Die Bezeichnung sagt nichts über Bewusstsein, Empfindungen oder menschlichen Schlaf aus.
+
+## Eine Frage, die etwas entscheidet
+
+Ein fiktives Tor öffnete sich bei einem **roten Dreieck**. Bei einem **blauen Kreis** blieb es geschlossen. Zwei Erklärungen passen zu beiden Beobachtungen. Vielleicht entscheidet allein die Farbe. Vielleicht entscheidet allein die Form.
+
+| Nächster Gegenstand | These „rot“ | These „Dreieck“ | Erkenntnis |
+|---|---|---|---|
+| Noch ein rotes Dreieck | offen | offen | Wiederholung, keine Trennung |
+| Blauer Kreis | geschlossen | geschlossen | Wiederholung, keine Trennung |
+| Roter Kreis | offen | geschlossen | Trennt beide Thesen |
+| Blaues Dreieck | geschlossen | offen | Zweite Möglichkeit zur Unterscheidung |
+
+VibeWeights könnte von selbst einen roten Kreis entwerfen und fragen **„Was geschieht am Tor, wenn ich bei gleicher roter Farbe nur die Form zum Kreis ändere?“** Beide Vorhersagen stehen vor der Antwort fest. Die Lehrperson sieht eine neutrale Frage. Der Fragesteller erhält das beobachtete Ergebnis, keine Kennung der richtigen Regel.
+
+Erhält VibeWeights die Antwort „offen“, passt die Farbthese besser zu den drei Beobachtungen. Auch die Regel „rot **oder** Dreieck“ passt weiterhin. Jetzt wird das blaue Dreieck interessant. Bleibt es geschlossen, spricht das gegen diese dritte Regel. Eine unbeantwortete Frage bleibt offen. Eine neue These wird mit ihrer Entstehungszeit erfasst. Alte Fälle prüfen ihre Verträglichkeit. Erst eine neue Vorhersage kann ihre Bewährung an unbekannten Fällen zeigen.
+
+Das Beispiel veranschaulicht einen Denkweg. Es ist öffentlich und damit als Blindprüfung verbraucht. Die ersten beiden Beobachtungen allein sind kein Beweis, dass genau zwei mögliche Gesetze existieren.
+
+## Woher eigene Aufgaben kommen
+
+| Auslöser | Mögliche Handlung | Woran ein Nutzen erkennbar wäre |
+|---|---|---|
+| Freie Exploration | Im genehmigten Zeitfenster unabhängig von einem aktuellen Nutzerauftrag zufällig Objekte, Regeln, Rollen und Zustände kombinieren | Eine bisher übersehene Beziehung führt zu brauchbaren neuen Prüfungen |
+| Erfolgs- oder Fehlererinnerung | Eine alte Episode mit veränderter Reihenfolge, Ursache oder fehlender Information durchspielen | Erkennen, welche Bedingung für den Erfolg nötig war |
+| Uneinigkeit | Verschiedene Experten formulieren ihre Erwartungen für exakt dieselbe Lage | Eine gemeinsame Beobachtung grenzt die Erklärungen ein |
+| Wissenslücke | Eine gezielte Frage an einen geeigneten Experten, einen Prüfer oder die Lehrperson vorbereiten | Eine Antwort verbessert später neue Vorhersagen |
+| Selbstkritik | Ein Gegenbeispiel zur eigenen bevorzugten Erklärung suchen | Eine falsche Verallgemeinerung wird vor ihrer weiteren Verwendung begrenzt |
+| Verbindung zweier Fächer | Eine bewährte Beziehung auf einen neuen Gegenstand übertragen | Die abgeleitete Vorhersage bewährt sich außerhalb des ursprünglichen Fachs |
+
+Ein Teil des Budgets bleibt für zufällig ausgewählte Fragen verfügbar. Sonst könnten die Experten nur noch dort suchen, wo sie bereits ein Problem erkennen. Nur Wörter auszutauschen gilt als Sprachvariation. Für eine neue Welt soll sich mindestens eine **überprüfbare Folge einer Handlung** ändern. Erfolglose, widersprüchliche und doppelte Entwürfe zählen mit ihrem Aufwand mit.
+
+## Was als Beleg gelten darf
+
+| Ursprung | Zulässige Verwendung | Offene Grenze |
+|---|---|---|
+| Frei erfundene Prämisse | Als explizite Annahme in genau einer fiktiven Welt | Keine Aussage über die reale Welt |
+| Gemeinsame Vermutung mehrerer Experten | Kandidat und Anlass für einen Test | Eine gemeinsame Quelle zählt einmal |
+| Ableitung aus bekannten Regeln | Mit unabhängig ausführbarer Rechnung, Beweisprüfung oder Regelprüfung als bedingte Konsequenz üben | Die Prüfung belegt die Folgerung unter den Annahmen |
+| Getrennt ausgeführter Simulator | Beobachtung für die bezeichnete Welt und Version | Ein Simulator, der dieselbe Annahme ausführt, bestätigt die Annahme über die Wirklichkeit nicht |
+| Antwort einer Lehrperson | Quellengebundene Aussage, Beobachtung oder ausdrücklich gesetzte Spielregel | Herkunft, Kompetenz, Widerspruch und Geltungsbereich prüfen |
+| Neue reale Beobachtung | Bei ausreichender Qualität und passendem Geltungsbereich als externe Evidenz behandeln | Messfehler, gemeinsame Herkunft und konkurrierende Erklärungen berücksichtigen |
+
+**Zwei verschiedene Arten des Selbstunterrichts.** Kennt die Population die Regeln ihrer erfundenen Welt, kann sie selbst Aufgaben stellen und überprüfte Folgerungen üben. Soll sie ein unbekanntes Gesetz entdecken, müssen dessen Auswahl, Lösung und Auswertung außerhalb der Sicht des Lernenden liegen. Ein Modell, das ein eigenes Gesetz in einen Simulator schreibt und es anschließend korrekt wiederholt, demonstriert höchstens die Anwendung dieser Annahme.
+
+## Ablauf einer geplanten Lernphase
+
+1. **Ausgangspunkt sichern.** Welt, Nutzerbereich, erlaubte Quellen, Hypothesen und Revisionen festhalten. Auf einer isolierten Kopie arbeiten. Das Budget umfasst Zeit, Rechenaufwand, Speicher, Zahl der Entwürfe, Versuche und Rückfragen. Keine Hintergrundaktivität ohne freigegebenes Zeitfenster.
+2. **Entwerfen.** Lokale Experten wählen innerhalb ihrer Möglichkeiten alte Fehler, Konflikte oder Zufall. Eine Variante nennt die geänderte Bedingung und die erwartete Folge. Varianten mit anderen Gegenständen getrennt von neuen Mechanismen zählen.
+3. **Widerspruch suchen.** Mindestens eine konkurrierende Erklärung oder ein mögliches Scheitern der eigenen These angeben. Eigene Vorhersagen und die der Rivalen vor der Beobachtung unveränderlich protokollieren. Bei gleichen Erwartungen eine andere Prüfung suchen oder die Ununterscheidbarkeit melden.
+4. **Prüfweg wählen.** Zuerst eine erlaubte, aussagekräftige lokale Prüfung erwägen. Aussagen aus demselben Ursprung nicht als neue Evidenz zählen. Bei einer offenen empirischen Frage eine kurze, neutrale Nachfrage vormerken. Gleichartige Fragen bündeln und nur bei freigegebenem Dialogbudget vorlegen. Ein übersprungener, abgelehnter oder unbeantworteter Vorschlag erzeugt keine positive Rückmeldung.
+5. **Vergleichen.** Alle vorher registrierten Kandidaten am selben Ergebnis beurteilen. Folgt die Vorhersage tatsächlich aus der These? Stimmt sie mit der Beobachtung überein? Beide Fragen separat werten. Auch eine zufällig richtige Antwort kann eine ungeeignete Begründung haben. Bei Konflikten den Umfang eingrenzen und die betroffenen Folgerungen vorläufig zurückhalten.
+6. **Getrennt übertragen.** Eine Idee bleibt im Versuchsprotokoll. Ein geeigneter Beleg kann in den bestehenden Revisionsprozess gelangen. Ob eine Fähigkeit erworben wurde, prüfen wir an neuen Aufgaben ohne versteckte Lösungshilfe. Eine verbesserte Suchstrategie muss unabhängig von dieser einen Fähigkeit bestehen. Kein direkter Schreibweg aus einer Fantasie in bestätigtes Wissen, aktive Köpfe oder das produktive Modell.
+7. **Abschließen.** Bei ausgeschöpftem Budget, fehlender prüfbarer Konsequenz, wiederholten Duplikaten oder Abbruchwunsch stoppen. Alle begonnenen Fälle samt Fehlversuchen und Kosten abschließen oder als offen markieren. Beim Neustart keine ausstehende Bestätigung erfinden. Neue Beobachtungen gegen die aktuelle Revision prüfen.
+
+Private Unterrichtsinhalte bleiben in ihrem erlaubten Bereich. Für den ersten Versuch reichen erfundene, lokal erzeugte Daten. Externe Nachrichten, Recherche oder Ausführung von selbst erzeugtem Code sind kein Bestandteil dieses Plans. Keine Übernahme von Rechten, Werten oder Freigaberegeln durch Abstimmung, Fantasie oder Mutation.
+
+## Wie sich das Träumen selbst weiterentwickeln soll
+
+Ein selbst erfundener Lehrplan kann zu leicht werden. Der Aufgabensteller könnte seine Trefferquote erhöhen, indem er vertraute Fragen wiederholt. Deshalb erhält er erst nach einer getrennten Prüfung eine Rückmeldung über den späteren Nutzen für den Lernenden.
+
+| Veränderlicher Teil | Mögliche Verbesserung | Getrennte Kontrolle |
+|---|---|---|
+| Erzeugung von Welten | Andere Mechanismen und lehrreiche Grenzfälle entdecken | Namenstausch, Duplikate, unlösbare oder widersprüchliche Aufgaben erfassen |
+| Bildung von Thesen | Präzise, widerlegbare Alternativen mit Bedingungen erzeugen | Verdeckte Variation der tatsächlichen Ursache und Gegenbeispiel zur bevorzugten These |
+| Wahl der nächsten Frage | Mit weniger Hilfe zwischen Rivalen unterscheiden | Zufällige Frage, feste Heuristik und vorherige Strategie bei gleichem Budget |
+| Auswahl von Übungen | Lücken schließen und ältere Fähigkeiten erhalten | Gleich viel Wiederholung und direkter Unterricht, spätere unbekannte Prüfung |
+| Soziale Zusammenarbeit | Geeignete Partner einladen, Kritik aufnehmen, nutzlose Schleifen beenden | Beiträge einzeln entziehen und Wirkung auf Vorhersagen und Kosten messen |
+
+**Zuerst die Wirkung einer einzelnen Änderung isolieren.** Zwei identische Kopien des Lernenden erhalten Aufgaben der alten bzw. der neuen Strategie. Lernregel, verfügbare Belege, Prüfer und Budget bleiben gleich. Für die Frageauswahl erhalten beide dieselben zurückgehaltenen Welten in unabhängig zurückgesetzten Sitzungen. Für die Aufgabenerzeugung dürfen sich die Übungen unterscheiden. Die spätere Prüfung bleibt identisch und verborgen. In einer zweiten Reihe die Strategie fixieren und nur den Lernenden wechseln. Schließlich beide Varianten über Kreuz kombinieren. So lässt sich erkennen, ob der Aufgabensteller, der Lernende oder nur ein eingespieltes Paar besser wurde.
+
+Liegt ein belastbarer Zugewinn vor, kann er lokale Erfahrung und soziale Gewichtung beeinflussen. Bei anhaltenden Lücken Varianten durch Mutation oder Rekombination in getrennten Nachkommen untersuchen. Ausgangsstrategie, unveränderte Kopie und direkte Alternativen erhalten. Über mehrere Generationen auf unbekannten Aufgabenfamilien und mit einem anderen Lernenden nachprüfen. Ein Verlauf mit wachsender Anzahl von Ideen kann trotzdem ohne messbaren Lerngewinn enden. Der externe Prüfmaßstab bleibt während eines Vergleichs unverändert.
+
+### Welche Rückmeldung der Aufgabensteller bekommt
+
+Für die Entwicklung erhält der Aufgabensteller nur die Ergebnisse eigens dafür reservierter Zwischenprüfungen. Wir zählen, welche anfangs ungelösten Fälle ein Lernender nach der Übung und nach einem Abstand selbstständig bewältigt. Davon unterscheiden wir gewonnene Fähigkeiten, die beim Vergleichslernenden mit einer einfachen Wiederholung ebenfalls entstanden sind. Verlorene Fähigkeiten, falsche Sicherheit und verbrauchte Hilfe getrennt ausweisen. Der Aufgabensteller erhält weder die verdeckten Zielantworten noch Rückmeldungen aus der Abschlussprüfung. Prüfungsfälle, die eine Änderung der Strategie beeinflusst haben, sind für die Abnahme verbraucht.
+
+Ein Beispiel für spätere Übernahme wäre ein Experte, der nach einer Fehlvorhersage häufiger nur eine Bedingung abwandelt. Vorübergehend darf er dieses Vorgehen in einer Kopie ausprobieren. Erst wenn andere Lernende damit wiederholt mehr neue Fälle lösen und frühere Fähigkeiten behalten, kommt eine dauerhafte Übernahme in Betracht. Weder subjektive Überraschung noch bloße Uneinigkeit liefern dafür einen Erfolgswert.
+
+## Erster Vergleich nach den technischen Vorarbeiten
+
+**Vorschlag für PT09.** Die kleinste sinnvolle Frage ist, ob der Lernende bei gleichem Informationsbudget häufiger eine entscheidende Beobachtung anfordert als ein Zufallsverfahren. Im ersten Versuch stellt eine getrennte Instanz die unbekannten Regeln. Spätere Versuche öffnen die Erzeugung eigener Welten. Vor dem ersten Lauf Anzahl und Aufteilung der Fälle, Startwerte, Zeitgrenzen, Schwellen und Auswertung festschreiben.
+
+- **Aufgabe.** Zwei anfangs gleich plausible Hypothesen und ein kleiner Vorrat möglicher Eingriffe. Einige Eingriffe unterscheiden die Vorhersagen. Andere liefern beiden recht. Zusätzliche Fälle enthalten keine trennende Frage oder eine wahre Regel außerhalb des vorgeschlagenen Paars. Verdeckte Umkehrungen ändern die richtige Antwort bei vergleichbarem Wortlaut.
+- **Vergleiche.** Ohne zusätzliche Beobachtung, mit zufälliger Wahl, mit einer festen Auswahl nach unterschiedlicher Vorhersage und mit der zu prüfenden Strategie. Direkter Unterricht mit demselben ausgewählten Beobachtungsergebnis dient als Kontrolle für die Verwertung der Information. Ein Vergleich mit einer neuen Strategie folgt erst nach einer getrennten Entwicklungsphase.
+- **Budget.** In den fragenden Varianten pro Fall höchstens eine angeforderte Beobachtung mit gleichem Antwortformat. Nur die Untersuchung der Fragewahl nutzt dieses Ein-Frage-Limit. Es berechtigt zu keiner dauerhaften Revision. Auswahlaufwand, selbst erzeugte Fehlversuche und Hilfen mitzählen. Die Variante ohne Beobachtung liefert den Ausgangswert.
+- **Messung.** Zuerst den Anteil trennender Fragen unter allen begonnenen Fällen mit möglicher Trennung berichten. Danach vollständige Vorhersagen an neuen Eingriffen, Begründungen, angemessene Enthaltungen, falsche Sicherheit und Kosten getrennt bewerten. Alle gestarteten Fälle einschließlich Abbrüchen ausweisen. Pro Welt gepaarte Unterschiede und Unsicherheit berichten. Wiederholungen derselben Welt sind keine zusätzlichen unabhängigen Welten.
+- **Schutzproben.** Reihenfolgen vertauschen, Namen und Metadaten maskieren, Hinweise aus Aufgabentexten ausschließen, Antworten zurückhalten oder widersprechen lassen. Die Bewertung kennt die Strategie nicht. Der Lernende sieht weder den verborgenen Mechanismus noch die spätere Prüfung. Keine Änderung realer Fakten, fremder Sitzungen oder unberührter Fähigkeiten. Bei einem Übergriff die Übernahme stoppen und den ersten fehlerhaften Übergang untersuchen.
+
+Eine feste Regel kann das einfache Problem bereits optimal lösen. Dann ist der Versuch ein Funktionstest. Ein Entwicklungsgewinn wäre erst an schwierigeren neuen Aufgaben mit mehreren konkurrierenden Prüfwegen und gleicher Ressourcengrenze belegt. Ein Vorteil gegenüber Zufall allein genügt dafür nicht.
+
+### Anschluss an den vorhandenen Stand
+
+- [world_belief.py](../src/vibeweights/world_belief.py) protokolliert Hypothesen, Vorhersagen, Beobachtungen, Konflikte und Revisionen mit expliziter Berechtigung. [world_competition.py](../src/vibeweights/world_competition.py) vergleicht Kandidaten an gemeinsamen Beobachtungen zu einem bestehenden Konflikt. Das sind mögliche Anschlusspunkte. Ein ungeprüfter Traum bleibt außerhalb des aktiven Wissensstands.
+- Der [Vergleich nach dev491](DEVELOPMENT_CONTINUATION_DEV491.md) verlangt mehrere Szenarien und getrennt bezeichnete Quellengruppen. Ein eindeutiger Sieger bleibt Arbeitshypothese. Zwei Kennungen belegen keine echte Unabhängigkeit. Für die isolierte Frageprobe werden keine Konflikte, Quellen oder Bestätigungen erfunden.
+- [dev499](DEVELOPMENT_CONTINUATION_DEV499.md) zeigte bereits das Risiko zweier ähnlich klingender, unzureichend getrennter Erklärungen und unbegründeter Konsequenzen. [PT06N](PT06N_INQUIRY.md) verlangt bei bestimmten Sprachvarianten zusätzliche Beispiele. [PT06S](PT06S_RESULTS.md) grenzt bestätigte Korrekturen ein. Keine dieser Messungen belegt den hier geplanten selbstständigen Zyklus.
+
+Pro Versuch mindestens Herkunft, Welt und Revision, auslösende Beobachtung oder Zufallsstart, Strategie und Elternstand, vorgeschlagene Varianten, vorab erwartete Folgen, gewählte Frage, tatsächliche Antwortquelle, Konflikte, Kosten, Abbruchgrund und späteren Transfer dokumentieren. Eine widerlegte Annahme darf weder über eine selbst erzeugte Übung noch über eine Kopie wieder als gesicherte Quelle auftauchen.

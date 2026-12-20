@@ -1,0 +1,107 @@
+# Vom Sprachunterricht zum überprüfbaren Weltbild
+
+20. Dezember 2026 · [Aktive Roadmap](ACTIVE_ROADMAP.md) · [Eigene Lernaufgaben und Gegenwelten](DREAMING_AND_SELF_TEACHING.md) · [Ausgangspunkt PT06S](PT06S_RESULTS.md)
+
+**Planungsentscheidung.** VibeWeights soll schrittweise Unterricht von der Vorschule bis zur Oberstufe durchlaufen. Die Leitfrage lautet, ob die Population dabei Wissen aus verschiedenen Fächern so verbindet, dass sie neue Situationen vorhersagen, Fehler eingrenzen und ihr Verständnis revidieren kann. Eine bestandene Prüfung allein beantwortet diese Frage noch nicht. Der Schulversuch ist geplant. Es gibt noch keinen vollständigen Korpus, keine zugewiesenen Schulnoten und keinen laufenden Unterricht.
+
+## Welche Art von Weltbild suchen wir?
+
+Ein brauchbares Weltmodell lässt sich an seinen Folgen erkennen. Vor einer Beobachtung nennt der Lernende seine Erwartung, die Bedingungen, eine Begründung und gegebenenfalls die fehlende Information. Wir ändern gezielt **eine** Bedingung. Ändert sich die Vorhersage an der richtigen Stelle? Bleibt die Erklärung für die anderen Fälle gültig? Kann die Population sagen, welche Beobachtung zwischen zwei Erklärungen entscheiden würde?
+
+Die Analogie zur menschlichen Psyche betrifft Erwartungen, Konflikte, Gedächtnis und die unterschiedliche Stabilität von Überzeugungen. Sie enthält keine Annahme über subjektives Erleben. Mehrere lokale Modelle dürfen sich ergänzen oder einen Widerspruch offenlassen. Eine einzige, in sich stimmige Geschichte kann falsch sein. Die [Population](POPULATION_FIRST_LEARNING_ARCHITECTURE.md) bleibt Trägerin des Lernens. Die Fächer strukturieren den Unterricht. Sie schreiben keine Aufteilung der Experten vor.
+
+### Was die bisherigen Versuche tragen
+
+| Befund | Konsequenz für die Planung |
+|---|---|
+| [PT05](PT05_RESULTS.md) wählt einen von vier vorgegebenen Wegen für zwei Schritte. Die Faktenspeicher besitzen je 64 Adressen. | Vor größerem Unterricht Kapazität, längere Abhängigkeiten und bisher unbekannte Beziehungsarten prüfen. |
+| [PT06N](PT06N_RESULTS.md) erfragt fehlende Sprachbelege. In getrennten Versuchen lösen gelernte Teams und eigens erzeugte Nachkommen Aufgaben. Direkter Unterricht mit zugänglichen Fakten erreicht ebenfalls alle Treffer. | Sprachlernen, Soziallernen und Mutation einzeln messen. Ihr Zusammenspiel im freien Gespräch ist offen. |
+| [PT06S](PT06S_RESULTS.md) trennt Einzelfall und Partnerwahl auf Anweisung. Nach dem Wechsel 16/16 gegenüber 8/16 bei gleicher Zahl von Textaufrufen mit drei Hinweisen pro Form. Gemeinsam falsche Rückmeldung und Kontrolle führen im betroffenen Thema zu 0/4. | Die Reichweite wird bisher erfragt. Herkunft der Belege, eigene Diagnose und Übertragung auf reale Sachfragen fehlen. |
+| [Native Gewichtsänderung in dev526](DEVELOPMENT_CONTINUATION_DEV526.md) ergibt 4/4 direkte und umformulierte Regelantworten, 0/4 vollständige kausale Übertragungen und Verluste bei früheren Aufgaben. | Wiedergeben, Anwenden und Behalten getrennt bewerten. Eine Gewichtsänderung allein belegt kein Verständnis. |
+| [Frühere Weltmodellversuche](DEVELOPMENT_CONTINUATION_DEV493.md) trennen registrierte Erwartungen, Beobachtung und Revision. Die verwendete Ersatzregel kam im beschriebenen Revisionsversuch von außen. | Unterscheiden, wer die Erklärung fand, wer sie prüfte und wer sie später selbstständig nutzte. |
+
+Die [Vorprüfung in #921](https://github.com/Griggelor/VibeWeights/pull/921) übersetzte 16 umformulierte Fragen auf ihre alten Positionen im Sensor und wies alle 16 Verneinungen ab. Bekanntes Material und eine gemeinsame Grammatik begrenzen die Aussage. PT06T muss das Ergebnis erst an getrennten Lesern mit frischem Material, Korrekturen und Widerruf zeigen.
+
+## Wie sich ein stabiler Kern herausbilden könnte
+
+Wir prüfen die Vermutung, dass tragende Prinzipien mit zunehmender Bewährung stabiler werden. Die Folge **Beobachtung → Vermutung → lokaler Fakt → Regel → übergreifendes Prinzip** dient als Denkhilfe. Es gibt keinen automatischen Aufstieg durch Zeit oder Wiederholung. Eine neue Messung kann einen sehr gut belegten Einzelwert liefern. Eine alte, häufig benutzte Annahme kann falsch sein.
+
+Der [Vertrag zum Wissensschutz](KNOWLEDGE_RELIABILITY_AND_LANGUAGE.md) trennt Gültigkeit und Erhaltung. Für jede Revision wollen wir drei Größen getrennt beobachten.
+
+| Frage | Beobachtbare Größen |
+|---|---|
+| Wie belastbar ist die Aussage? | Herkunft, Unabhängigkeit der Belege, Vorhersageerfolg an neuen Fällen, Gegenbelege, offene Bedingungen und Unsicherheit |
+| Welche Folgen hat ihre Änderung? | Abhängige Schlüsse, betroffene Fächer, tatsächlich genutzte Experten und Ausfall bei einem kontrollierten Entzug |
+| Wie gut hat sie sich erhalten? | Wiederverwendung nach Zeitabstand, Neustart, Fachwechsel und konkurrierender Lektion, jeweils mit und ohne Abruf |
+
+**Leicht korrigierbar** heißt, dass eine Änderung örtlich begrenzt und nachvollziehbar bleibt. **Schützenswert** heißt, dass wir die Folgen einer Änderung genauer prüfen. Ein widerlegter Grundsatz muss sofort aus gesicherten Antworten und Lehrmaterial verschwinden können. Die betroffenen Folgerungen werden bis zur erneuten Prüfung als unsicher behandelt. Andere Fähigkeiten sollen verfügbar bleiben. Weder die Zahl zustimmender Experten noch viele Kopien derselben Quelle liefern unabhängige Bestätigung. Sachwissen, Hypothesen und normative Vorgaben bleiben getrennt.
+
+### Versuch zum Kernwissen
+
+1. Vor dem Eingriff aus dem Unterricht vorhersagen, welche Folgerungen von einer Erkenntnis abhängen. Vorwissen, Nutzungshäufigkeit, Alter und Zahl der bisherigen Bestätigungen erfassen.
+2. Identische Kopien eines gespeicherten Zustands vergleichen. In einer Kopie eine tragende Beziehung gezielt ausblenden, in weiteren einen ähnlich oft verwendeten lokalen Fakt oder eine unbeteiligte Beziehung. Eine unveränderte Kopie dient als Kontrolle. Die historische Quelle bleibt intakt.
+3. Beispielsweise die Verwendung der Multiplikation beim Flächeninhalt, bei Stückpreisen und bei gleichförmiger Bewegung prüfen. Das Ausblenden einer einzelnen Jahreszahl dient als anschaulicher Kontrast. Aussagekräftiger sind gleich häufig benötigte, unterschiedlich stark vernetzte Inhalte innerhalb desselben Fachs.
+4. Den Eingriff rückgängig machen. Prüfen, ob gerade die erwarteten Leistungen zurückkehren. Einen Ausfall der Spracheingabe, des Abrufs oder der gesamten Rechenfähigkeit getrennt ausweisen. Ein Leistungseinbruch bei gesperrtem Speicherzugang belegt zunächst nur eine Abhängigkeit von diesem Zugang.
+5. In einer zweiten Reihe gleich starke schwache Einwände und dann echte Gegenbelege geben. Erhält die Population gut gestützte Aussagen bei bloßem Widerspruch? Revidiert sie auch eine zentrale falsche Annahme bei starker Evidenz? Ein von Hand höher gesetzter Schutzschwellwert wäre eine implementierte Regel. Als entstandene Stabilität zählt nur ein Unterschied unter denselben Revisionsregeln und bei vergleichbarer Evidenz.
+
+Ein stabiler Kern wäre plausibel, wenn diese Abhängigkeiten über Fächer, neue Beispiele und mehrere Entwicklungsstände vorhersagbar sind. Für eine Behauptung über neuronale Konsolidierung braucht es zusätzlich einen Test ohne ursprüngliches Gespräch, Lehrperson, Aufgabenlösung oder externen Faktenabruf.
+
+## Bildungsweg und Fächer
+
+Die Stufen dienen der Versuchsplanung. Die konkrete Auswahl mehrerer Lehrpläne, Fassungen und Schulformen folgt vor der Materialerstellung. Für jede Kompetenz ihre Quelle, Voraussetzungen, Klassenstufe, Unterschiede zwischen Lehrplänen und den prüfbaren Lerngegenstand erfassen. Gleiche Lehrinhalte aus verschiedenen Plänen zusammenführen. Abweichende Definitionen, historische Zeitstände und regionale Regeln mit ihrem Geltungsbereich bewahren. Pro Fach und Stufe Abdeckung und Lücken ausweisen. Eine Auswahl von Beispielen gilt nicht als vollständiger Lehrplan.
+
+| Phase | Unterrichtsschwerpunkte | Beispiel für eine unbekannte Aufgabe |
+|---|---|---|
+| PT11 · Vorschule | Objekte, Identität, Mengen, Eigenschaften, Raum, Zeit, Ursache und Wirkung | Ein verdecktes und umbenanntes Objekt verfolgen |
+| PT11 · Klassen 1–2 | Lesen, Sprechen, Grundrechenarten, einfache Beobachtungen | Aus einer neuen Sachgeschichte die passende Handlung ableiten |
+| PT12 · Klassen 3–4 | Maße, Zeit, Sachunterricht, Vergleiche und erste Begründungen | Einen unbekannten Tagesablauf mit Wegzeiten auf Widersprüche prüfen |
+| PT13 · Klassen 5–6 | Brüche, Karten, biologische Zusammenhänge und historische Quellen | Entfernungen auf zwei Karten unterschiedlicher Maßstäbe vergleichen |
+| PT13 · Klassen 7–8 | Algebra, Kräfte, Stoffe, Ökosysteme und Gesellschaft | Eine Ursache isoliert verändern und konkurrierende Erklärungen vergleichen |
+| PT13 · Klassen 9–10 | Funktionen, Energie, Quellenkritik und Versuchsplanung | Einen scheinbaren Widerspruch zwischen zwei Messreihen untersuchen |
+| PT14 · Oberstufe | Analysis, komplexe Modelle, Argumentation und interdisziplinärer Transfer | Modellgrenzen und Fehlannahmen einer eigenen Prognose bestimmen |
+| PT15 · Weiterlernen | Eigene Fragen, Hypothesen, Versuche und Revisionen | Einen unbekannten Mechanismus durch möglichst wenige aussagekräftige Versuche eingrenzen |
+
+Der Fächerplan umfasst Deutsch und Sprachwissenschaft, Mathematik, Physik, Chemie, Biologie, Geografie, Geschichte, Politik und Gesellschaft, Wirtschaft, Informatik, Englisch und weitere Fremdsprachen, Philosophie, Ethik und Religion, Kunst, Musik sowie Sporttheorie und Bewegungslehre. Je nach Lehrplan kommen weitere Fächer und Wahlbereiche hinzu. Praktische, visuelle oder akustische Kompetenzen bleiben offen, solange lediglich Text geprüft wurde. Bei Interpretationen und Wertfragen konkurrierende begründete Perspektiven zulassen. Fachlich prüfbare Behauptungen, Quellenqualität und Argumentation getrennt beurteilen.
+
+**Beispiel Wasserkreislauf.** Physik behandelt Energie und Phasenwechsel, Chemie gelöste Stoffe, Geografie das Einzugsgebiet, Biologie die Vegetation und Mathematik die Bilanz. Die spätere Prüfaufgabe gibt ein neues Einzugsgebiet mit geänderter Bodenbedeckung vor. Die Population soll eine begründete Prognose abgeben, fehlende Größen benennen und eine Messung vorschlagen. Die vollständige Lösung bleibt im Unterricht zurückgehalten.
+
+## Eine Unterrichtseinheit
+
+1. **Vorwissen erfassen.** Vortrainierte Experten können Schulstoff bereits kennen. Erst ohne Hilfen prüfen, dann Unterricht anbieten. Neue reale Aufgaben und eine ausdrücklich fiktive Gegenwelt mit veränderten kausalen Folgen getrennt führen.
+2. **Erklären und beobachten.** Eine Erklärung, Beispiele und selbst beobachtete Fälle getrennt protokollieren. Den Lernenden in eigenen Worten erklären, vorhersagen und nachfragen lassen. Rückfragen mit ihrem tatsächlichen Informationsgehalt und Aufwand erfassen.
+3. **Prüfen.** Neue Namen, Formulierungen, Bedingungen und Kombinationen ohne Feedback verwenden. Eine Ursache ändern, die Konsequenz und die Begründung prüfen. Unbestimmte Fälle und falsche Behauptungen einstreuen. Aufgaben mit mehreren vertretbaren Antworten vorab mit Bewertungsmaßstab versehen.
+4. **Irrtümer bearbeiten.** Bei einem scheinbar schwebenden Magneten können Stützung, ein Magnetfeld oder eine unvollständige Beobachtung in Betracht kommen. Die Population soll eine Prüfung vorschlagen, die zwischen diesen Erklärungen unterscheidet. Die Reichweite der Korrektur, betroffene Schlüsse und offene Fragen dokumentieren.
+5. **Behalten prüfen.** Nach Neustart, nach einem Fachwechsel und in späteren Stufen auf neue Aufgaben zurückkommen. Übungen mit zeitlichem Abstand und selbst entworfene Aufgaben gegen gleich teuren direkten Unterricht vergleichen.
+
+Anknüpfungspunkte sind das frühere [Learning Lab mit elf Modulen](https://github.com/Griggelor/VibeWeights/blob/66f2a615618e6ec3d00b9e4d22a4237927ca888e/docs/LEARNING_LAB_PLAN.md) auf seinem eigenen Dokumentationszweig sowie die [Physikfolge P0–P5](EVOLUTIONARY_WORLD_MODEL.md). Der erste Geschwindigkeitsversuch im Learning Lab gab in allen 40 Aufrufen dieselbe Enthaltung aus. Die technische Reproduzierbarkeit war gegeben. Der Lernnachweis blieb aus.
+
+## Wie wir Entwicklung messen
+
+Nach jeder Einheit eine rekonstruierbare Revision mit Quellen, Eingaben, Antworten, Kosten und unveränderten Prüfkriterien sichern. An jeder Stufengrenze einen vollständigen wiederherstellbaren Stand einschließlich der Population, der Lernstrategien und der Abhängigkeiten prüfen. Ganze Aufgabenfamilien und Welten vor dem Unterricht zurückhalten. Nach Einsicht werden sie zu Regressionstests. Der nächste Nachweis braucht neues Material.
+
+| Messbereich | Getrennt ausweisen |
+|---|---|
+| Lernen und Erhalt | Neu gelöst, bereits vorher gelöst, verloren, falsche Antwort, angemessene und unnötige Enthaltung, neue Fehler nach Korrektur |
+| Verständnis | Vorhersage vor Beobachtung, Begründung, gezielte Änderung einer Ursache, unbekannte Kombination, fremdes Fach, reale Welt und Gegenwelt |
+| Entwicklung des Netzes | Experten und Spezialisierung, Einladungen und tatsächlicher Nachrichtennutzen, Empfang, Gruppenbildung, Mutation und Abstammung, Denktiefe, Zeit und Speicher je erhaltener Fähigkeit |
+| Wissensstruktur | Unabhängig gestützte Aussagen, offene Konflikte, Folgen einer Revision, überprüfte Abhängigkeiten, fächerübergreifende Ausfälle und Wiederherstellung |
+| Selbstunterricht | Eigene neue Aufgaben, gegensätzliche Vorhersagen, hilfreiche Fragen, Anteil fremder Hilfe, Lerngewinn je Budget und Erhalt nach Abschalten des Aufgabenstellers |
+
+Vom selben Ausgangsstand aus zunächst ohne Unterricht, mit Gesprächskontext, mit bestätigtem Abruf und mit vollständigem Lernpfad vergleichen. Bei Bedarf Gewichtsänderungen ohne Abruf prüfen. Dann jeweils einen Mechanismus gezielt ausschalten oder durch eine gleich teure Alternative ersetzen. Aktivierung, Einladung, Empfang und Austausch, Rekursion, lokales Lernen, Mutation, Rekombination und Auswahl erhalten nur dann eine Erfolgszuschreibung, wenn ihr Beitrag nachweisbar ist. Tatsächliche Nutzung, Rechenaufwand und Informationszugang separat belegen. Ein ausgebliebener Nachkomme ist ein zulässiges Ergebnis.
+
+## Geplante Arbeitsteilung
+
+Terra kann je nach Phase sechs getrennte Aufgaben übernehmen. Die Rollen sind Arbeitsaufträge für die Entwicklung und keine Experten des späteren Modells.
+
+| Aufgabe | Verantwortung |
+|---|---|
+| Lehrplanung | Kompetenzen, Quellen, Voraussetzungen und Überlappungen |
+| Mathematik, Physik und Informatik | Herleitungen, Gegenwelten und objektive Kontrollen |
+| Chemie, Biologie und Geografie | Fachliche Zusammenhänge und Beobachtungsaufgaben |
+| Sprachen, Geschichte und Gesellschaft | Ausdruck, Quellenkritik, Politik und Wirtschaft |
+| Philosophie, Ethik und Transfer | Perspektiven, Kunst, Musik, Bewegungslehre und fachübergreifende Aufgaben |
+| Unabhängige Prüfung | Zurückgehaltene Fälle, Gegenbeispiele und Fehleranalyse ohne Weitergabe der Lösungen an Lehrende |
+
+Luna kann wiederholbare Varianten und Konsistenzprüfungen vorbereiten. Deterministische Abläufe gehören in reproduzierbare Skripte. Die Projektleitung verantwortet Architektur, Prüfplan, Integration und Freigabe. Gleiche Modellherkunft zwischen Lehrenden und Prüfern offenlegen. Mehrere Agenten ersetzen keine voneinander unabhängigen Belege.
+
+**Unmittelbar als Nächstes steht PT06T an.** Vor jedem Versuch Eingaben, Grenzen, Vergleichsgruppen, Bewertung, Abbruchbedingungen und den Umgang mit Fehlschlägen festlegen. Scheitert eine Voraussetzung, zuerst den frühesten fehlerhaften Schritt untersuchen. Schulstoff erst nach den jeweiligen Vorprüfungen ausweiten.

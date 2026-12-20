@@ -4,6 +4,8 @@
 
 **Nächstes Ziel ist ein verlässlicher, per Sprache unterrichtbarer lokaler Experte.** Bestätigte Regeln sollen über einen Neustart hinweg anwendbar, korrigierbar und widerrufbar bleiben. Neue Situationen müssen auch dann richtig beantwortet werden, wenn die fertige Antwort nie vorgegeben wurde. Unbekannte oder mehrdeutige Fälle sollen zu einer Enthaltung oder Rückfrage führen. Eine einzige Lernlinie hat Vorrang.
 
+**Langfristiges Ziel ist eine Population, die aus Unterricht ein überprüfbares Weltbild entwickelt und selbst sinnvolle Fragen findet.** Der [Bildungsweg bis zur Oberstufe](EDUCATION_AND_WORLD_MODEL.md) und das [„Träumen“ in Gegenwelten](DREAMING_AND_SELF_TEACHING.md) sind Forschungspläne. Der aktuelle Unterricht bleibt auf die gemessenen Teilaufgaben begrenzt.
+
 ## Was bereits funktioniert
 
 - [PT03](PT03_SCOPE_RESULTS.md) übergibt die passende bestätigte Regel in beiden Reihenfolgen an Phi. Seine freie Anwendung gelingt bei 16/16 Beispielen je Reihenfolge. Die Auswahl ist auf feste englische Frageformen begrenzt.
@@ -23,18 +25,39 @@
 
 - [PT06R](PT06R_RESULTS.md) stellt in derselben Sitzung nach zwei verschiedenen Belegen die Einladung um. Je 16/16 nach Wechsel und Rückkehr gegenüber 8/16 ohne Korrektur. Alle 24 Wechsel an wiederholten Fragen gelungen, alle 72 Kontrollen erhalten. Zwei konsistente Falschangaben lenkten den Leser um. Der [Versuchsdialog](PT06R_DIALOG.md) nimmt einzelne bestätigte Wörter zur Bewertung an und arbeitet nur mit vorbereiteten Profilen. In einer getrennten Dreierpopulation verhinderte eine vorhandene Lösung die Mutation.
 
-- [PT06S](PT06S_RESULTS.md) klärt die Reichweite einer Korrektur sprachlich. Nach dem Laden 8/8 lokale Ausnahmen und 16/16 unveränderte Fragen. Nach zwei bestätigten und zwei abgelehnten Wechseln 16/16 gegenüber 8/16 bei PT06R mit denselben drei Hinweisen und demselben Gesamtaufwand. Selektiver Widerruf in der bestehenden Sitzung gelang. Eine gemeinsam falsche Kontrolle und Lehre ergaben 0/4 bis zum Widerruf. Der [neue Dialog](PT06S_DIALOG.md) bietet eine speicherbare Übung mit zwei vorab festgelegten Kontrollfällen.
+- [PT06S](PT06S_RESULTS.md) klärt die Reichweite einer Korrektur sprachlich. Nach dem Laden 8/8 lokale Ausnahmen und 16/16 unveränderte Fragen. Nach zwei bestätigten und zwei abgelehnten Wechseln 16/16 gegenüber 8/16 bei PT06R mit denselben drei Hinweisen und insgesamt gleich vielen Textaufrufen. Selektiver Widerruf in der bestehenden Sitzung gelang. Als Unterricht und Kontrolle denselben Fehler stützten, blieben bis zum Widerruf 0/4 Antworten richtig. Der [neue Dialog](PT06S_DIALOG.md) bietet eine speicherbare Übung mit zwei vorab festgelegten Kontrollfällen.
 
 ## Nächste Entwicklungsschritte
 
-| Schritt | Experiment | Bedingung für den nächsten Schritt |
-|---|---|---|
-| PT06 fortsetzen · Rückfragen | Kosten der zwei Nachfragen messen, auch bei unbekannter Wortfolge, gleichzeitig unsicheren Beobachtungen und widersprüchlicher Korrektur. Gegen einfachen direkten Unterricht bei gleicher Zahl von Belegen prüfen. | Mindestens 75 % je Kategorie und insgesamt an frischen Beispielen, keine falsche aktivierte Bedeutung und alle Schutzkontrollen. Keine Änderung ohne bestätigten Vorschlag. |
-| PT07 · Langzeitstabilität | Mehrere Sitzungen, abwechselnde Aufgaben, unabhängige Dialoge, konkurrierende Korrekturen und Wiederherstellung nach Abbruch. | Alle unberührten Zuordnungen und Kontrollfähigkeiten bleiben erhalten. Veraltete Modellstände erkennbar machen. Die aktuelle Fassung gibt widerrufene Inhalte nicht mehr als gültig aus. |
-| Unterricht zusammenführen | Eine neu gelernte Formulierung aus PT06N mit der korrigierbaren Partnerwahl aus PT06S verbinden. Mehrere Formulierungen für denselben Fakt und Widersprüche bei fehlenden Kontrollfällen prüfen. | Eine Ausnahme gilt über die verstandenen Formulierungen derselben Adresse hinweg. Eine sprachliche Änderung darf keine bestehende Einladung auf eine andere Frage verschieben. Neustart, Rückfrage und Widerruf an frischen Daten prüfen. |
-| Integration | Nachkommen nur bei einer verbleibenden Lücke untersuchen. Vergleich mit direktem Unterricht, vollständiger Suche über dieselben Möglichkeiten und einer vorhandenen Zusammenarbeit. | Eigenständigen Nutzen bei gleichen Informationen und Kosten zeigen. Verlust alter Fähigkeiten und Fehlantworten erfassen. Anschließend physische Zielprüfung unter Windows auf Strix Halo. |
+**PT06T ist der nächste Implementierungsschritt.** Entwicklungsstand ist der [Forschungsentwurf #921](https://github.com/Griggelor/VibeWeights/pull/921) mit PT06S. Die folgenden Stufen beschreiben den Plan. Der jeweilige Nachweis muss vor dem Aufstieg erbracht werden. Die [vorige Roadmap](https://github.com/Griggelor/VibeWeights/blob/b01ae40044da04e6a22e2e831e77ef5d1ca27002/docs/ACTIVE_ROADMAP.md) bleibt einsehbar.
 
-In Entwicklungsrunden keine Testpakete erstellen. Nur auf ausdrückliche Anfrage werden neue Nutzertests als vollständiges portables Windows-x64-Paket mit eigener geprüfter Python-Laufzeit, Anleitung, Übung und Selbsttest ausgeliefert. PT07 und Integration sind Planungsvorschläge. Vor neuen Läufen sind Aufgaben, Kontrollen, erlaubte Eingaben, Schwellen und Abbruchbedingungen zu fixieren. Bei einem Fehler wird an der ersten falschen Entscheidung angesetzt. Die bisherige Evidenz bleibt erhalten.
+### Verlässlicher Unterricht und eigenes Fragen
+
+| Schritt | Experiment | Woran wir Fortschritt erkennen |
+|---|---|---|
+| PT06T · Unterricht zusammenführen | Neue Formulierungen aus PT06N mit getrennten Lesern und der adressbezogenen Korrektur aus PT06S verbinden. Alte Sensorpositionen bewahren. Rückfragen bei unbekannter Wortfolge, gleichzeitig unsicheren Beobachtungen, widersprüchlichem Unterricht und fehlenden Kontrollen prüfen. | Mehrere Formulierungen erreichen dieselbe Bedeutung und dieselbe Ausnahme. Keine Verschiebung der Einladungen durch eine neue Formulierung. Sprachform, Ausnahme und Partnerwechsel getrennt widerrufbar, auch nach Neustart. |
+| PT07 · Langzeitstabilität | Sitzungen, Fächer und Lehrpersonen abwechseln. Konkurrierende Korrekturen, veraltete Vorschläge, Abbruch, Neuöffnung und zeitlich versetzte Prüfungen einschließen. | Alle unberührten Kontrollen und gültigen Änderungen bleiben erhalten. Widerrufenes Wissen gilt auch nach Wiederherstellung als inaktiv. |
+| PT08 · Gedächtnis und Abhängigkeiten | Die heutigen Kapazitätsgrenzen messen und erweitern. Aussagen, Quellen, Welt, Zeit, Gültigkeit und abhängige Schlüsse mit dem bestehenden Wissensjournal verbinden. Kontext, Abruf und neuronales Lernen getrennt prüfen. | Größere wiederherstellbare Bestände, keine stillen Überschreibungen. Nach Revisionen werden genau die betroffenen Folgerungen zur erneuten Prüfung markiert. Kosten und Grenzen für jede Größenstufe offenlegen. |
+| PT09 · Weltmodell und Kernwissen | [Abhängigkeiten gezielt prüfen](EDUCATION_AND_WORLD_MODEL.md) und konkurrierende Vorhersagen vor einer Beobachtung registrieren. [Erste selbst gewählte Frage](DREAMING_AND_SELF_TEACHING.md) in isolierten Gegenwelten gegen Zufall und feste Auswahl vergleichen. | Eine Intervention ändert die passenden Erwartungen. Neue Gegenbelege revidieren auch tragende Annahmen. Unentscheidbare Fälle dürfen offenbleiben. Keine Fiktion gelangt als Beleg in die reale Welt. |
+| PT10 · Automatisierte Lehrumgebung | Unterricht, eigene Aufgabenvorschläge, zulässige Rückfragen, verdeckte Prüfungen, Wiederholung, Versionsstände und Kostenerfassung verbinden. | Jeder Entwicklungsschritt ist rekonstruierbar. Lehrende, Lernende und Prüfverfahren haben getrennte Rollen. Auch Fehlversuche, fremde Hilfe und Folgeschäden bleiben sichtbar. |
+
+Für PT06T gilt die bisherige Sprachprüfung weiter. Mindestens 75 % je Kategorie und insgesamt an frischen Beispielen, keine falsche aktivierte Bedeutung und alle Schutzkontrollen. Keine Änderung ohne bestätigten Vorschlag. Die Kosten der zwei Nachfragen messen und bei gleicher Zahl von Belegen gegen einfachen direkten Unterricht prüfen. Die lokale Vorprüfung in #921 nutzte bekanntes Material und eine gemeinsame Grammatik. Beim Hinzufügen eines Musters verschoben sich dort alle vier alten Positionen im neu aufgebauten Sensor. Eine Rückübersetzung auf die alten Positionen gelang für 16/16 Varianten. Das genügt noch nicht für die integrierte Abnahme.
+
+### Vom ersten Schultag zum Selbstunterricht
+
+Der [Bildungsplan](EDUCATION_AND_WORLD_MODEL.md) beschreibt Fächer, Vergleich mehrerer Lehrpläne, Voraussetzungen und Prüfungen. Die [Planung für selbst erzeugte Aufgaben](DREAMING_AND_SELF_TEACHING.md) beginnt mit PT09 im Kleinen. Im Schulversuch sollen sich sowohl die fachlichen Fähigkeiten als auch die Fähigkeit, lohnende Fragen zu finden, weiterentwickeln.
+
+| Schritt | Bildungsabschnitt | Zusätzlicher Nachweis |
+|---|---|---|
+| PT11 | Vorschule und Klassen 1–2 | Identität, Mengen, einfache Sprache und Beziehungen an veränderten Situationen bewahren. |
+| PT12 | Gesamte Grundschule | Frühere Fähigkeiten nach Fachwechsel erhalten. Aus Beispielen eine neue Aufgabe mit eigener Begründung lösen. |
+| PT13 | Sekundarstufe I | Abstraktion, Quellenkritik und kausale Übertragung über mehrere Fächer. Bekannte und fiktive Mechanismen auseinanderhalten. |
+| PT14 | Oberstufe | Komplexe Probleme neu kombinieren, konkurrierende Erklärungen prüfen, Unsicherheit und Grenzen begründen. Abdeckung und Lücken je Lehrplan offenlegen. |
+| PT15 | Selbstständiges Weiterlernen | Neue Probleme entdecken, prüfbare Thesen bilden und das eigene Fragen über mehrere Generationen verbessern. Zugewinn bei gleicher Hilfe und gleichem Budget auch mit fremden Lernenden und ungesehenen Welten zeigen. |
+
+**Integration bleibt Teil der Lernlinie.** Nachkommen bei einer verbleibenden Lücke gegen direkten Unterricht, vollständige Suche über dieselben Möglichkeiten und bereits verfügbare Zusammenarbeit prüfen. Den eigenständigen Nutzen bei gleichen Informationen und Kosten zeigen. Verlust alter Fähigkeiten und Fehlantworten erfassen. Anschließend die physische Zielprüfung unter Windows auf Strix Halo durchführen. Neutrale Exploration bleibt im Forschungsbudget möglich.
+
+Vor neuen Läufen Aufgaben, Kontrollen, erlaubte Eingaben, Schwellen und Abbruchbedingungen fixieren. Bei einem Fehler an der ersten falschen Entscheidung ansetzen und bisherige Evidenz erhalten. In Entwicklungsrunden keine Testpakete erstellen. Nur auf ausdrückliche Anfrage werden neue Nutzertests als vollständiges portables Windows-x64-Paket mit eigener geprüfter Python-Laufzeit, Anleitung, Übung und Selbsttest ausgeliefert.
 
 ## Grenzen und Wiederaufnahme
 
