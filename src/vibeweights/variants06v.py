@@ -49,24 +49,48 @@ def _stems(word):
                      if word.endswith(e) and len(word) - len(e) >= 3}
 
 
+def _related(x, y):
+    return x == y or (x.isalpha() and y.isalpha() and bool(_stems(x) & _stems(y)))
+
+
 def _possessive(pattern, other):
-    # Compare one dative prepositional phrase against an attested genitive.
-    # Preserve the preposition everywhere else, including at application.
-    if pattern.count("von") + pattern.count("vom") != 1:
+    # Only abstract the case marker if the other demonstration attests
+    # a matching genitive noun group, including any intervening adjectives.
+    candidates = []
+    for i, t in enumerate(pattern):
+        if t in ("vom", "am", "im", "beim", "zum"):
+            size, article = 1, "des"
+        elif (t in ("von", "an", "auf", "in", "bei", "zu") and i+1 < len(pattern)
+              and pattern[i+1] in ("dem", "der")):
+            size, article = 2, "des" if pattern[i+1] == "dem" else "der"
+        else:
+            continue
+        for j, u in enumerate(other):
+            if u != article:
+                continue
+            for n in (1, 2, 3):
+                x, y = pattern[i+size:i+size+n], other[j+1:j+1+n]
+                if (len(x) == len(y) == n and all(w.isalpha() for w in x+y)
+                        and all(_related(a, b) for a, b in zip(x, y, strict=True))
+                        and (article == "der" or y[-1].endswith("s"))):
+                    candidates.append((i, size))
+    if len(set(candidates)) != 1:
         return pattern
-    i = next(i for i, t in enumerate(pattern) if t in ("von", "vom"))
-    size = 1 if pattern[i] == "vom" else 2
-    if size == 2 and pattern[i+1:i+2] not in (("dem",), ("der",)):
-        return pattern
-    if i + size >= len(pattern):
-        return pattern
-    article = "der" if size == 2 and pattern[i+1] == "der" else "des"
-    noun = pattern[i+size]
-    if noun.isalpha() and any(
-            t == article and u.isalpha() and _stems(noun) & _stems(u)
-            for t, u in zip(other, other[1:])):
-        return pattern[:i] + pattern[i+size:]
-    return pattern
+    i, size = candidates[0]
+    return pattern[:i] + pattern[i+size:]
+
+
+def _same_inventory(x, y):
+    # Remove identical occurrences first. Do not decide a tie between two
+    # different lexical stems. Roles and punctuation have no suffix variants.
+    left, right = Counter(x), Counter(y)
+    remaining = list((right-left).elements())
+    for word in (left-right).elements():
+        options = {u for u in remaining if _related(word, u)}
+        if len(options) != 1:
+            return False
+        remaining.remove(options.pop())
+    return not remaining
 
 
 def compatible(a, b):
@@ -86,11 +110,10 @@ def compatible(a, b):
         return False
     # Identical surrounding words cannot explain a role swap. Moving a
     # constituent must move some lexical material or the slot positions.
-    if all((t in ROLES and u in ROLES) or t == u or
-           (t.isalpha() and u.isalpha() and _stems(t) & _stems(u))
+    if all((t in ROLES and u in ROLES) or _related(t, u)
            for t, u in zip(x, y, strict=True)):
         return all(t == u for t, u in zip(x, y, strict=True) if t in ROLES)
-    return Counter(x) == Counter(y)
+    return _same_inventory(x, y) and _same_inventory(y, x)
 
 
 def _ground(model, observation):

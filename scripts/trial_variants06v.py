@@ -144,8 +144,8 @@ def combinations(path):
 
 
 def preflight():
-    demos = json.loads((DATA / "variants_b06v.json").read_bytes())
-    questions = json.loads((DATA / "questions_b06v.json").read_bytes())
+    demos = json.loads((DATA / "variants_c06v.json").read_bytes())
+    questions = json.loads((DATA / "questions_c06v.json").read_bytes())
     if tuple(len(questions[k]) for k in ("train", "transfer", "combine", "novel", "unsafe")) != (24,8,8,4,8):
         raise ValueError("Question count")
     rows = []
@@ -181,8 +181,8 @@ def preflight():
 
 def run():
     preflight()
-    paired = variants("variants_b06v.json")
-    questions = combinations(DATA / "questions_b06v.json")
+    paired = variants("variants_c06v.json")
+    questions = combinations(DATA / "questions_c06v.json")
     return dict(variants=paired, questions=questions, passed=paired["passed"] and questions["passed"])
 
 
