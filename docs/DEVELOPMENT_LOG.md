@@ -2,6 +2,16 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## 20.12.2026 · Externe Befunde zu Vergessen, Expertenentwicklung und Relay
+
+Ausgangspunkt [7462c82b](https://github.com/Griggelor/VibeWeights/commit/7462c82bc8c62df7cfeb2a8b06c142da7d57fb00) aus [#922](https://github.com/Griggelor/VibeWeights/pull/922). [Roadmap](ACTIVE_ROADMAP.md) · [mini-AGI mit ausführbarer Nachrechnung](CONTINUAL_LEARNING_MINI_AGI.md) · [Matilda Quokka und früherer Brückentransfer](RELAY_ASSIMILATION_QUOKKA.md). Zwei getrennte Terra-Prüfungen zu externen Replikationsbefunden und zur Trainingsgeschichte des Relay. Primärquellen, Quellcode, veröffentlichte Zahlen und frühere VibeWeights-Experimente anschließend abgeglichen.
+
+Die vier Ergebnisdateien des mini-AGI-Versuchs ergeben bei unverändert 174 Experten einen Faktor 9,7336 im mittleren Verlustanstieg und 1,3574 bei der Abnahme des Verlusts auf neuem Stoff. Die Mischfolge enthält rechnerisch 64 statt 512 Schritte mit neuem Stoff. Der separate Fachwechselversuch soll deshalb identische Mengen und längere Zeiträume vergleichen. Die Einladung mit einem Zehntel der bisherigen Rate verfehlt rechnerisch den vorgesehenen Partnerwechsel. Gemeinsame Gewichte und einzelne Kopftypen werden separat untersucht. Offene Geburt und reversible Archivierung bleiben erhalten.
+
+Die veröffentlichte Quokka-Brücke umfasst rechnerisch 26 219 520 Parameter. Der Hersteller beschreibt eine direkte erste Anpassung und weiteres Training. Aus 24 gerundeten Prüfzeilen ergeben sich mittlere 88,12 gegenüber 87,09 und 85,96 bei den beiden Spendern. Das Endergebnis lässt sich der Brücke allein nicht zuschreiben. Der optionale Kleinversuch setzt eine belegte Lücke voraus und prüft zusätzliche Tiefe, Verneinung, Geltungsbereich, Erhalt und den Nutzen ohne vollständige Spendermodelle.
+
+Dokumentationsrunde mit statischer Prüfung und Nachrechnung. Keine neuen Modellläufe oder Gewichtsänderungen. Vorabplan und unabhängige Prüffälle folgen für jeden tatsächlich begonnenen Versuch. PT06T bleibt der nächste Schritt.
+
 ## 20.12.2026 · Bildungsweg, Weltmodell und selbst entworfene Lernaufgaben
 
 Planungsrunde ab [b01ae400](https://github.com/Griggelor/VibeWeights/commit/b01ae40044da04e6a22e2e831e77ef5d1ca27002) aus [#921](https://github.com/Griggelor/VibeWeights/pull/921). [Aktualisierte Roadmap](ACTIVE_ROADMAP.md) · [Schulbildung und Kernwissen](EDUCATION_AND_WORLD_MODEL.md) · [Träumen und Selbstunterricht](DREAMING_AND_SELF_TEACHING.md). PT06S bleibt der letzte hier dokumentierte Implementierungsstand. Als Nächstes sollen in PT06T neue Formulierungen und einzeln widerrufbare Korrekturen bei getrennten Lesern zusammenkommen.

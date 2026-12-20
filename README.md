@@ -2,6 +2,8 @@
 
 > **Research plan · 20 December 2026.** [Roadmap through PT15](docs/ACTIVE_ROADMAP.md) · [School curriculum and world models](docs/EDUCATION_AND_WORLD_MODEL.md) · [Self-directed questions and imagined worlds](docs/DREAMING_AND_SELF_TEACHING.md). PT06T is next. The school programme and autonomous learning cycles remain proposals.
 
+> **Research notes · 20 December 2026.** [Rechecking mini-AGI and planning retention tests](docs/CONTINUAL_LEARNING_MINI_AGI.md) · [Quokka and a controlled experiment with pretrained layers](docs/RELAY_ASSIMILATION_QUOKKA.md). These notes distinguish external results from proposed VibeWeights experiments.
+
 > **Research branch · 20 December 2026.** [PT06S measurements](docs/PT06S_RESULTS.md) · [Resumable German classroom](docs/PT06S_DIALOG.md) · [Active roadmap](docs/ACTIVE_ROADMAP.md). Confirm or retract one fact or a partner change for a question pattern. Checking before the update yielded 16/16 correct answers versus 8/16 for PT06R with the same three labels per pattern and the same total number of text calls. Consistently false supervision can still mislead the system. Synthetic classroom only.
 
 > **Earlier research · 20 December 2026.** [PT06R measurements](docs/PT06R_RESULTS.md) · [Temporary German classroom](docs/PT06R_DIALOG.md) · [Active roadmap](docs/ACTIVE_ROADMAP.md). Two verified examples changed the reader’s invitation in an existing journal. After each switch the four peers solved 16/16 synthetic questions. Two consistent false corrections could also misdirect the reader. No automatic release or test package.

@@ -75,6 +75,14 @@ Der Fächerplan umfasst Deutsch und Sprachwissenschaft, Mathematik, Physik, Chem
 
 Anknüpfungspunkte sind das frühere [Learning Lab mit elf Modulen](https://github.com/Griggelor/VibeWeights/blob/66f2a615618e6ec3d00b9e4d22a4237927ca888e/docs/LEARNING_LAB_PLAN.md) auf seinem eigenen Dokumentationszweig sowie die [Physikfolge P0–P5](EVOLUTIONARY_WORLD_MODEL.md). Der erste Geschwindigkeitsversuch im Learning Lab gab in allen 40 Aufrufen dieselbe Enthaltung aus. Die technische Reproduzierbarkeit war gegeben. Der Lernnachweis blieb aus.
 
+## Was bringt der Fachwechsel?
+
+Die [Auswertung von mini-AGI](CONTINUAL_LEARNING_MINI_AGI.md) motiviert zwei getrennte Versuche. Zuerst dieselben Lektionen mit identischer Zahl an Beispielen und Lernschritten unterschiedlich ordnen. Danach bei fester Reihenfolge den Anteil alten Stoffs variieren. Umfang des neuen Stoffs, Wiederholung, Gesamtzeit und Schritte je Unterrichtsmenge offenlegen. Wo eine Konstanthaltung aller Größen unmöglich ist, nach gleicher Gesamtarbeit und nach gleicher Menge neuen Stoffs getrennt auswerten.
+
+Ein Beispiel sind Brüche, Kartenmaßstab und eine Sprachaufgabe. Aus demselben gespeicherten Stand zunächst lange Fachblöcke, abwechselnd kurze Einheiten und zufällig gemischte Aufgaben vergleichen. Nur Beispiele mit bereits erfüllten Voraussetzungen umordnen. In allen Varianten denselben unveränderten Aufgabensatz zurückhalten. Eine weitere alte Fähigkeit im Unterricht vollständig auslassen. Den Abstand seit ihrer letzten Übung, den Stand nach einem Neustart und die spätere Prüfung ohne Hilfe festhalten.
+
+Der adaptive Lehrplan in PT10 kann auf Rückfälle und Fortschritte in Entwicklungsaufgaben reagieren. Gelegenheit für seltene Fächer erhalten. Erst der Vergleich mit einer festen Mischung zeigt, ob die Anpassung selbst nützt. Über die folgenden Stufen neue Probleme, vergessene Fälle und das schlechteste Fach neben dem Durchschnitt veröffentlichen.
+
 ## Wie wir Entwicklung messen
 
 Nach jeder Einheit eine rekonstruierbare Revision mit Quellen, Eingaben, Antworten, Kosten und unveränderten Prüfkriterien sichern. An jeder Stufengrenze einen vollständigen wiederherstellbaren Stand einschließlich der Population, der Lernstrategien und der Abhängigkeiten prüfen. Ganze Aufgabenfamilien und Welten vor dem Unterricht zurückhalten. Nach Einsicht werden sie zu Regressionstests. Der nächste Nachweis braucht neues Material.

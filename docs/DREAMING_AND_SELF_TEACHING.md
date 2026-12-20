@@ -83,6 +83,10 @@ Für die Entwicklung erhält der Aufgabensteller nur die Ergebnisse eigens dafü
 
 Ein Beispiel für spätere Übernahme wäre ein Experte, der nach einer Fehlvorhersage häufiger nur eine Bedingung abwandelt. Vorübergehend darf er dieses Vorgehen in einer Kopie ausprobieren. Erst wenn andere Lernende damit wiederholt mehr neue Fälle lösen und frühere Fähigkeiten behalten, kommt eine dauerhafte Übernahme in Betracht. Weder subjektive Überraschung noch bloße Uneinigkeit liefern dafür einen Erfolgswert.
 
+### Gegenprobe für selbst entworfene Übungen
+
+Nach dem ersten Versuch zur Fragewahl dieselben Ausgangsstände mit festen Wiederholungen, systematischem Fachwechsel und selbst erzeugten Aufgaben weiterlernen lassen. Gleiche Zahl an geprüften Lerngelegenheiten und getrennt den Aufwand für Entwurf, verworfene Fragen, Prüfung und Training erfassen. Im zweiten Vergleich ein identisches Gesamtbudget vorgeben. Die [Analyse zum Fachwechsel](CONTINUAL_LEARNING_MINI_AGI.md) zeigt, warum zusätzliche Wiederholungen wie ein Erfolg des Aufgabenstellers aussehen können. Auch nach seiner Abschaltung und an einer ungeübten Altkompetenz prüfen. Neue Themen aus erfundenen Welten bleiben an ihren Geltungsbereich gebunden.
+
 ## Erster Vergleich nach den technischen Vorarbeiten
 
 **Vorschlag für PT09.** Die kleinste sinnvolle Frage ist, ob der Lernende bei gleichem Informationsbudget häufiger eine entscheidende Beobachtung anfordert als ein Zufallsverfahren. Im ersten Versuch stellt eine getrennte Instanz die unbekannten Regeln. Spätere Versuche öffnen die Erzeugung eigener Welten. Vor dem ersten Lauf Anzahl und Aufteilung der Fälle, Startwerte, Zeitgrenzen, Schwellen und Auswertung festschreiben.
