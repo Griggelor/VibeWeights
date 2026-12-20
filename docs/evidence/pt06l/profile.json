@@ -1,0 +1,30 @@
+[
+  {
+    "canonical_retained": 16,
+    "cold_answers": 16,
+    "confirmed_forms": 16,
+    "earlier_snapshot_retained": 16,
+    "grammar_sha256": "c8e9b277463c79d226c20a1e10833f5d167c7c76418fbcf4be0019ea86d9dbee",
+    "initial_unknown": 16,
+    "new_facts": 16,
+    "processes": 8,
+    "removed_kind": "sign",
+    "revoked_questions": 2,
+    "seen_facts": 16,
+    "unaffected": 14
+  },
+  {
+    "canonical_retained": 16,
+    "cold_answers": 16,
+    "confirmed_forms": 16,
+    "earlier_snapshot_retained": 16,
+    "grammar_sha256": "c8e9b277463c79d226c20a1e10833f5d167c7c76418fbcf4be0019ea86d9dbee",
+    "initial_unknown": 16,
+    "new_facts": 16,
+    "processes": 8,
+    "removed_kind": "evening",
+    "revoked_questions": 2,
+    "seen_facts": 16,
+    "unaffected": 14
+  }
+]
