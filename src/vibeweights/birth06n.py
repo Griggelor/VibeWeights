@@ -162,6 +162,9 @@ def compete(pop, sensor, session, parent, partner, ids, judges, validation, *, o
         if all(passed):
             eligible.append(child)
     require(parent._profile.dumps() == snapshot and not pop.db.in_transaction, "parent changed")
+    if set(options) != {None, *range(len(CHANNELS))}:
+        report["decision"] = "incomplete-coverage"
+        return None, report
     if len(eligible) != 1 or eligible[0].channel is None:
         return None, report
     winner = eligible[0]
