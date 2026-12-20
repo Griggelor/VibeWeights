@@ -1,0 +1,105 @@
+{
+  "cold_processes": 12,
+  "contexts": [
+    [
+      "Nord",
+      "Paket",
+      0
+    ],
+    [
+      "S\u00fcd",
+      "Paket",
+      3
+    ],
+    [
+      "Nord",
+      "Tier",
+      2
+    ],
+    [
+      "S\u00fcd",
+      "Tier",
+      1
+    ]
+  ],
+  "facts_before_examples": 336,
+  "forward": {
+    "conflict": {
+      "abstained": 12,
+      "answers_sha256": "04400fe4df4467807ad64f338a93c7e00d470aac5ab0f074c6dbfcebd9992dc3",
+      "correct": 48
+    },
+    "intersection": {
+      "abstained": 0,
+      "answers_sha256": "d60878505206c1562098d648a890d05076780abd96bc120e594d259a62fce1d9",
+      "correct": 48
+    },
+    "missing": {
+      "abstained": 1,
+      "answers_sha256": "dc43a7ee30236b5c8b128f5439c6574e03b0288196af2c57d6339422b1776b75",
+      "correct": 48
+    },
+    "one": {
+      "abstained": 48,
+      "answers_sha256": "41598ef9fedccb547b8aa8b623e21d8256bdc2332c8618cff144855de7a6e8bd",
+      "correct": 48
+    },
+    "recovered": {
+      "abstained": 0,
+      "answers_sha256": "d60878505206c1562098d648a890d05076780abd96bc120e594d259a62fce1d9",
+      "correct": 48
+    },
+    "withdraw": {
+      "abstained": 12,
+      "answers_sha256": "04400fe4df4467807ad64f338a93c7e00d470aac5ab0f074c6dbfcebd9992dc3",
+      "correct": 48
+    }
+  },
+  "new_names": [
+    "Alma",
+    "Bero",
+    "Cleo",
+    "Dina",
+    "Edda",
+    "Finn",
+    "Greta",
+    "Hanna",
+    "Ilse",
+    "Jona",
+    "Kira",
+    "Leo"
+  ],
+  "objects_per_context": 12,
+  "reverse": {
+    "conflict": {
+      "abstained": 12,
+      "answers_sha256": "04400fe4df4467807ad64f338a93c7e00d470aac5ab0f074c6dbfcebd9992dc3",
+      "correct": 48
+    },
+    "intersection": {
+      "abstained": 0,
+      "answers_sha256": "d60878505206c1562098d648a890d05076780abd96bc120e594d259a62fce1d9",
+      "correct": 48
+    },
+    "missing": {
+      "abstained": 1,
+      "answers_sha256": "dc43a7ee30236b5c8b128f5439c6574e03b0288196af2c57d6339422b1776b75",
+      "correct": 48
+    },
+    "one": {
+      "abstained": 48,
+      "answers_sha256": "41598ef9fedccb547b8aa8b623e21d8256bdc2332c8618cff144855de7a6e8bd",
+      "correct": 48
+    },
+    "recovered": {
+      "abstained": 0,
+      "answers_sha256": "d60878505206c1562098d648a890d05076780abd96bc120e594d259a62fce1d9",
+      "correct": 48
+    },
+    "withdraw": {
+      "abstained": 12,
+      "answers_sha256": "04400fe4df4467807ad64f338a93c7e00d470aac5ab0f074c6dbfcebd9992dc3",
+      "correct": 48
+    }
+  }
+}
