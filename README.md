@@ -1,6 +1,8 @@
 # VibeWeights
 
-> **Research branch · 20 December 2026.** [PT06R measurements](docs/PT06R_RESULTS.md) · [Temporary German classroom](docs/PT06R_DIALOG.md) · [Active roadmap](docs/ACTIVE_ROADMAP.md). Two verified examples changed the reader’s invitation in an existing journal. After each switch the four peers solved 16/16 synthetic questions. Two consistent false corrections could also misdirect the reader. No automatic release or test package.
+> **Research branch · 20 December 2026.** [PT06S measurements](docs/PT06S_RESULTS.md) · [Resumable German classroom](docs/PT06S_DIALOG.md) · [Active roadmap](docs/ACTIVE_ROADMAP.md). Confirm or retract one fact or a partner change for a question pattern. Checking before the update yielded 16/16 correct answers versus 8/16 for PT06R with the same three labels per pattern and the same total number of text calls. Consistently false supervision can still mislead the system. Synthetic classroom only.
+
+> **Earlier research · 20 December 2026.** [PT06R measurements](docs/PT06R_RESULTS.md) · [Temporary German classroom](docs/PT06R_DIALOG.md) · [Active roadmap](docs/ACTIVE_ROADMAP.md). Two verified examples changed the reader’s invitation in an existing journal. After each switch the four peers solved 16/16 synthetic questions. Two consistent false corrections could also misdirect the reader. No automatic release or test package.
 
 > **Earlier research · 20 December 2026.** [PT06N findings and evidence](docs/PT06N_RESULTS.md) · [Teaching dialogue](docs/PT06N_INQUIRY.md) · [Active roadmap](docs/ACTIVE_ROADMAP.md). The dialogue requests supporting demonstrations before committing uncertain forms. In a separate experiment, learned participation and invitation solved 16/16 synthetic questions with four competing peers. Mutated offspring matched direct instruction when facts were locally accessible. No automatic release or test package.
 

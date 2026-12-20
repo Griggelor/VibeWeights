@@ -1,13 +1,5 @@
 name: PT06S scoped corrections
 on:
-  push:
-    branches: ['research/pt06-scoped-corrections']
-    paths:
-      - '.github/workflows/pt06s.yml'
-      - 'src/vibeweights/*06s.py'
-      - 'scripts/*06s.py'
-      - 'tests/test_*06s.py'
-      - 'docs/evidence/pt06s/courses06s.json'
   pull_request:
     paths:
       - '.github/workflows/pt06s.yml'
@@ -15,6 +7,10 @@ on:
       - 'scripts/*06s.py'
       - 'tests/test_*06s.py'
       - 'docs/evidence/pt06s/*.json'
+      - 'src/vibeweights/relearn06r.py'
+      - 'scripts/trial_relearn06r.py'
+      - 'src/vibeweights/network06n.py'
+      - 'src/vibeweights/perception06n.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,6 +46,7 @@ jobs:
         run: |
           cmp results/scope.json docs/evidence/pt06s/scope_scores.json
           python scripts/trial_panel06s.py > results/panel.json
+          cmp results/panel.json docs/evidence/pt06s/panel_scores.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
