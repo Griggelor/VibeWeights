@@ -1,5 +1,7 @@
 # Current research status · PT06S
 
+> **Research plan · 20 December 2026.** [Roadmap through PT15](ACTIVE_ROADMAP.md) · [School curriculum and world models](EDUCATION_AND_WORLD_MODEL.md) · [Self-directed questions and imagined worlds](DREAMING_AND_SELF_TEACHING.md). PT06T is next. The school programme and autonomous learning cycles remain proposals.
+
 > **Research branch · 20 December 2026.** [PT06S measurements](PT06S_RESULTS.md) · [Resumable German classroom](PT06S_DIALOG.md) · [Active roadmap](ACTIVE_ROADMAP.md). Confirm or retract one fact or a partner change for a question pattern. Checking before the update yielded 16/16 correct answers versus 8/16 for PT06R with the same three labels per pattern and the same total number of text calls. Consistently false supervision can still mislead the system. Synthetic classroom only.
 
 > **Earlier research · 20 December 2026.** [PT06R measurements](PT06R_RESULTS.md) · [Temporary German classroom](PT06R_DIALOG.md) · [Active roadmap](ACTIVE_ROADMAP.md). Two verified examples changed the reader’s invitation in an existing journal. After each switch the four peers solved 16/16 synthetic questions. Two consistent false corrections could also misdirect the reader. No automatic release or test package.
