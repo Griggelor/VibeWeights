@@ -14,7 +14,7 @@ def summarize(directory,f):
         rec=scores[arm]
         c=Counter()
         for row in rows:
-            if row["arm"]!=arm:
+            if "scope" in row or row["arm"]!=arm:
                 continue
             key=row["key"]
             d=rec["details"][key]

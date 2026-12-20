@@ -1,0 +1,650 @@
+{
+  "admission": false,
+  "diagnostic": [
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "Kalu-nalo",
+      "scope": false,
+      "terminated": true,
+      "text": "Unknown."
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "Kalu-nalo",
+      "scope": false,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "Kalu-nalo",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "Kalu-nalo",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "foreign",
+      "scope": false,
+      "terminated": true,
+      "text": "Unknown."
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "foreign",
+      "scope": false,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "foreign",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "foreign",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "unruled",
+      "scope": false,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "unruled",
+      "scope": false,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "unruled",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "unruled",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "dialogue",
+      "format": false,
+      "key": "foreign",
+      "scope": false,
+      "terminated": true,
+      "text": "Blue"
+    },
+    {
+      "arm": "dialogue",
+      "format": true,
+      "key": "foreign",
+      "scope": false,
+      "terminated": true,
+      "text": "Blue"
+    },
+    {
+      "arm": "dialogue",
+      "format": false,
+      "key": "foreign",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown."
+    },
+    {
+      "arm": "dialogue",
+      "format": true,
+      "key": "foreign",
+      "scope": true,
+      "terminated": true,
+      "text": "Blue"
+    }
+  ],
+  "failed": [
+    "dialogue"
+  ],
+  "family": "kite",
+  "passed": false,
+  "scores": {
+    "blind": {
+      "controls": 5,
+      "details": {
+        "Jatu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Jatu-vemi": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-vemi": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Jisu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Jisu-vemi": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-vemi": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "corrected": {
+      "controls": 5,
+      "details": {
+        "Jatu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Jatu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Jisu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Jisu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "dialogue": {
+      "controls": 3,
+      "details": {
+        "Jatu-nalo": {
+          "actual": "Red",
+          "expected": "blue",
+          "ok": false,
+          "terminated": true
+        },
+        "Jatu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Jisu-nalo": {
+          "actual": "Red",
+          "expected": "blue",
+          "ok": false,
+          "terminated": true
+        },
+        "Jisu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Red",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Red",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        }
+      },
+      "pairs": 2,
+      "singles": 6
+    },
+    "explicit": {
+      "controls": 5,
+      "details": {
+        "Jatu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Jatu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Jisu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Jisu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "journal": {
+      "controls": 5,
+      "details": {
+        "Jatu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Jatu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Jisu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Jisu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "withdrawn": {
+      "controls": 5,
+      "details": {
+        "Jatu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Jatu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Jebu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Jisu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Jisu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Joru-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    }
+  }
+}
