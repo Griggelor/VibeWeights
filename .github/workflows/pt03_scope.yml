@@ -1,0 +1,84 @@
+name: PT03 confirmed selection and order crossover
+on:
+  pull_request:
+    paths:
+      - 'scripts/pt03_*.py'
+      - 'src/vibeweights/scoped_selection.py'
+      - 'src/vibeweights/scoped_answer.py'
+      - 'tests/test_pt03_scope.py'
+      - 'tests/test_scoped_selection.py'
+      - 'docs/pt03_manifest.json'
+      - '.github/workflows/pt03_scope.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [kite,chest]
+        replica: [a,b]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      FAMILY: ${{ matrix.family }}
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      ATEN_CPU_CAPABILITY: avx2
+      ONEDNN_MAX_CPU_ISA: AVX2
+      DNNL_MAX_CPU_ISA: AVX2
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PYTHONPATH: src:scripts
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 packaging==25.0 safetensors==0.7.0
+          python -m pip install -e ".[fragments,test]"
+
+          python -m pytest -q tests/test_scoped_selection.py tests/test_pt03_scope.py
+          python scripts/pt03_material.py "$RUNNER_TEMP/sets"
+          mkdir cohort
+          cp "$RUNNER_TEMP/sets/$FAMILY-dialogue.json" cohort/
+          python scripts/pt03_route.py "$FAMILY"
+          python scripts/pt03_score.py prepare "$FAMILY" "$RUNNER_TEMP/sets"
+      - run: python scripts/pt03_native.py download
+      - run: HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python scripts/pt03_native.py measure
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pt03-${{ matrix.family }}-${{ matrix.replica }}
+          path: result/*.json
+          if-no-files-found: warn
+  compare:
+    needs: native
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pt03-*
+          path: raw
+      - run: |
+          python scripts/pt03_material.py "$RUNNER_TEMP/sets"
+          python scripts/pt03_score.py compare "$RUNNER_TEMP/sets"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pt03-verified
+          path: verified/
+          if-no-files-found: warn
