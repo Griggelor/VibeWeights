@@ -1,6 +1,8 @@
-# Current research status · PT06S
+# Current research status · PT07, PT08 and PT09 pilot
 
-> **Research plan · 20 December 2026.** [Roadmap through PT15](ACTIVE_ROADMAP.md) · [School curriculum and world models](EDUCATION_AND_WORLD_MODEL.md) · [Self-directed questions and imagined worlds](DREAMING_AND_SELF_TEACHING.md). PT06T is next. The school programme and autonomous learning cycles remain proposals.
+> **Research update · 21 December 2026.** [PT06T](PT06T_RESULTS.md) passed the bounded second language course. [PT07](PT07_RESULTS.md) measured interference and partner changes. The first switch scored 16/16 at the existing invitation rate and 4/16 at one tenth. [PT08](PT08_CAPACITY_RESULTS.md) restored 1,024 private addresses and tracked invalidated conclusions. [Offspring](PT08_PROBATION.md) tied direct lessons and exhaustive channel search. In [PT09](PT09_QUESTIONS.md) a fixed rule matched information gain at lower cost. [Next experiment](GROUNDING_AND_TASK_SELECTION.md) · [Roadmap](ACTIVE_ROADMAP.md) · [Development log](DEVELOPMENT_LOG.md). Synthetic experiments only. No production admission or hardware qualification. The dated entries below preserve earlier decisions.
+
+> **Research plan · 20 December 2026.** [Roadmap through PT15](ACTIVE_ROADMAP.md) · [School curriculum and world models](EDUCATION_AND_WORLD_MODEL.md) · [Self-directed questions and imagined worlds](DREAMING_AND_SELF_TEACHING.md). PT06T was next at this checkpoint. The school programme and autonomous learning cycles remain proposals.
 
 > **Research branch · 20 December 2026.** [PT06S measurements](PT06S_RESULTS.md) · [Resumable German classroom](PT06S_DIALOG.md) · [Active roadmap](ACTIVE_ROADMAP.md). Confirm or retract one fact or a partner change for a question pattern. Checking before the update yielded 16/16 correct answers versus 8/16 for PT06R with the same three labels per pattern and the same total number of text calls. Consistently false supervision can still mislead the system. Synthetic classroom only.
 

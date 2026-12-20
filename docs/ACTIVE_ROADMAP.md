@@ -1,6 +1,6 @@
 # VibeWeights · Entwicklungsroadmap
 
-20. Dezember 2026 · [PT06S](PT06S_RESULTS.md) · [Korrekturdialog](PT06S_DIALOG.md) · [PT06R](PT06R_RESULTS.md) · [Versuchsdialog](PT06R_DIALOG.md) · [PT06N](PT06N_RESULTS.md) · [Unterricht](PT06N_INQUIRY.md) · [Varianten](PT06V_RESULTS.md) · [Lernmechanismen](PT06M_MECHANISMS.md) · [Sprachlernen](PT06L_RESULTS.md) · [Übergabe](HANDOFF_PT06L.md) · [Bisheriger Stand](HANDOFF_PT06.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
+21. Dezember 2026 · [Ergebnisse PT07](PT07_RESULTS.md) · [Wissensrevision](PT08_CAPACITY_RESULTS.md) · [Evolution](PT08_PROBATION.md) · [Fragewahl](PT09_QUESTIONS.md) · [Forschungsfunde](GROUNDING_AND_TASK_SELECTION.md) · [PT06S](PT06S_RESULTS.md) · [Korrekturdialog](PT06S_DIALOG.md) · [PT06R](PT06R_RESULTS.md) · [Versuchsdialog](PT06R_DIALOG.md) · [PT06N](PT06N_RESULTS.md) · [Unterricht](PT06N_INQUIRY.md) · [Varianten](PT06V_RESULTS.md) · [Lernmechanismen](PT06M_MECHANISMS.md) · [Sprachlernen](PT06L_RESULTS.md) · [Übergabe](HANDOFF_PT06L.md) · [Bisheriger Stand](HANDOFF_PT06.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
 
 **Nächstes Ziel ist ein verlässlicher, per Sprache unterrichtbarer lokaler Experte.** Bestätigte Regeln sollen über einen Neustart hinweg anwendbar, korrigierbar und widerrufbar bleiben. Neue Situationen müssen auch dann richtig beantwortet werden, wenn die fertige Antwort nie vorgegeben wurde. Unbekannte oder mehrdeutige Fälle sollen zu einer Enthaltung oder Rückfrage führen. Eine einzige Lernlinie hat Vorrang.
 
@@ -27,13 +27,19 @@
 
 - [PT06S](PT06S_RESULTS.md) klärt die Reichweite einer Korrektur sprachlich. Nach dem Laden 8/8 lokale Ausnahmen und 16/16 unveränderte Fragen. Nach zwei bestätigten und zwei abgelehnten Wechseln 16/16 gegenüber 8/16 bei PT06R mit denselben drei Hinweisen und insgesamt gleich vielen Textaufrufen. Selektiver Widerruf in der bestehenden Sitzung gelang. Als Unterricht und Kontrolle denselben Fehler stützten, blieben bis zum Widerruf 0/4 Antworten richtig. Der [neue Dialog](PT06S_DIALOG.md) bietet eine speicherbare Übung mit zwei vorab festgelegten Kontrollfällen.
 
+- [PT06T](PT06T_RESULTS.md) hat den begrenzten Sprachtest bestanden. 32/32 Varianten und 16/16 ursprüngliche Fragen im zweiten Kurs. Die Fakten waren den Partnern bekannt.
+- [PT07](PT07_RESULTS.md) hat die selektiven Raten erst im isolierten Netz, dann auf sozialen Köpfen und schließlich im deutschen Kurs geprüft. Beim ersten Partnerwechsel 16/16 mit 0,2 und 4/16 mit 0,02. Kein allgemeiner Sieg des Wechselunterrichts. Reale Langzeitbeobachtung bleibt offen.
+- [PT08A/B](PT08_CAPACITY_RESULTS.md) hat 256 Korrekturen in zwei Formulierungen und getrennt davon 1.024 belegte Adressen über 16 Seiten geprüft. Die Revision eines Ausgangsfakts sperrt genau drei abhängige Schlüsse im Testgraphen. Herkunftsgruppen werden vom Host vorgegeben.
+- [PT08 Erprobung](PT08_PROBATION.md) erreicht 16/16 bei Nachkommen, vollständiger Kanalsuche und direktem Unterricht. Vier Wiederherstellungen gelungen. Ein eigenständiger Mutationsvorteil bleibt offen.
+- [PT09 Vorstudie](PT09_QUESTIONS.md) stellt in 96/96 unterscheidbaren Fällen eine trennende Frage. Die feste Regel erzielt dasselbe günstiger. Dauerhaftes Weltwissen und selbstständige Unterrichtsgestaltung sind weiter Forschungsziele.
+
 ## Nächste Entwicklungsschritte
 
-**PT06T ist der nächste Implementierungsschritt.** Entwicklungsstand ist der [Forschungsentwurf #921](https://github.com/Griggelor/VibeWeights/pull/921) mit PT06S. Die folgenden Stufen beschreiben den Plan. Der jeweilige Nachweis muss vor dem Aufstieg erbracht werden. Die [vorige Roadmap](https://github.com/Griggelor/VibeWeights/blob/b01ae40044da04e6a22e2e831e77ef5d1ca27002/docs/ACTIVE_ROADMAP.md) bleibt einsehbar.
+**Nächster Versuch** – Prüfen, ob ein Lernender bei gleichem Gesamtaufwand aus einer selbst gewählten Aufgabe später mehr lernt als aus der ersten trennenden Frage. Bei fehlender Unterscheidbarkeit vor der Beobachtung anhalten. Zusätzlich seltene Altkompetenzen und widersprüchliche Quellen prüfen. [Versuchsaufbau und Literatur](GROUNDING_AND_TASK_SELECTION.md). Die Tabellen unten beschreiben den gesamten Weg mit bereits begonnenen Stufen. Schulprogramm und autonome Selbstverbesserung bleiben offen.
 
 ### Was die externen Befunde am Plan ändern
 
-Die [Nachrechnung zu mini-AGI](CONTINUAL_LEARNING_MINI_AGI.md) macht die unterschiedliche Lerngeschwindigkeit gemeinsam und lokal genutzter Gewichte zu einer prüfbaren Hypothese. Die [Analyse von Matilda Quokka](RELAY_ASSIMILATION_QUOKKA.md) ergänzt einen gezielten Versuch zur Verbindung kompatibler vortrainierter Abschnitte. Beides sind Vorschläge für die folgende Lernlinie. Der letzte VibeWeights-Messstand bleibt PT06S.
+Die [Nachrechnung zu mini-AGI](CONTINUAL_LEARNING_MINI_AGI.md) macht die unterschiedliche Lerngeschwindigkeit gemeinsam und lokal genutzter Gewichte zu einer prüfbaren Hypothese. Die [Analyse von Matilda Quokka](RELAY_ASSIMILATION_QUOKKA.md) ergänzt einen gezielten Versuch zur Verbindung kompatibler vortrainierter Abschnitte. Beides sind Vorschläge für die folgende Lernlinie. Die ersten eigenen Ergebnisse zu Erhalt und Erprobung stehen oben.
 
 | Wann | Neue Entscheidung | Erforderliche Gegenprobe |
 |---|---|---|
@@ -44,7 +50,7 @@ Die [Nachrechnung zu mini-AGI](CONTINUAL_LEARNING_MINI_AGI.md) macht die untersc
 | PT10–PT15 | Unterricht nach Lernfortschritt und Rückfällen erproben. Eigene Traumaufgaben gegen gleich teure Wiederholung und Fachwechsel testen. | Eine alte Fähigkeit vollständig aussparen. Abschlussdaten bleiben der Unterrichtssteuerung verborgen. Die Wirkung nach längeren Pausen erneut messen. |
 | Bei nachgewiesener Lücke | Einen kleinen neuen Experten mit einer affinen Relay-Schicht zwischen kompatiblen Spenderabschnitten prüfen. | Gegen Identität, ungepaarte Anker, zusätzliche Tiefe desselben Elternteils, direkten Unterricht und soziale Kooperation vergleichen. Nutzung ohne vollständige Spendermodelle nachweisen. |
 
-**Priorität.** Mit PT06T die Voraussetzungen für belastbare Messungen schaffen. Danach zuerst Fachreihenfolge und selektive Lernraten untersuchen. Die Übernahme zusätzlicher Gewichte bleibt an einen konkreten Bedarf gebunden. Die [Planung aus #922](https://github.com/Griggelor/VibeWeights/pull/922) bleibt nachvollziehbar.
+**Priorität** – Die bewährte Einladungsrate beibehalten. Das ausgesparte Fach braucht einen eigenen Schutztest. Das nächste Experiment verbindet gültige Wissenspfade und die Fragewahl. Zusätzliche Fremdgewichte bleiben an einen konkreten Kompetenzbedarf gebunden.
 
 ### Verlässlicher Unterricht und eigenes Fragen
 

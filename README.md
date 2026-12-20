@@ -1,6 +1,8 @@
 # VibeWeights
 
-> **Research plan · 20 December 2026.** [Roadmap through PT15](docs/ACTIVE_ROADMAP.md) · [School curriculum and world models](docs/EDUCATION_AND_WORLD_MODEL.md) · [Self-directed questions and imagined worlds](docs/DREAMING_AND_SELF_TEACHING.md). PT06T is next. The school programme and autonomous learning cycles remain proposals.
+> **Research update · 21 December 2026.** [PT06T](docs/PT06T_RESULTS.md) passed the bounded second language course. [PT07](docs/PT07_RESULTS.md) measured interference and partner changes. The first switch scored 16/16 at the existing invitation rate and 4/16 at one tenth. [PT08](docs/PT08_CAPACITY_RESULTS.md) restored 1,024 private addresses and tracked invalidated conclusions. [Offspring](docs/PT08_PROBATION.md) tied direct lessons and exhaustive channel search. In [PT09](docs/PT09_QUESTIONS.md) a fixed rule matched information gain at lower cost. [Next experiment](docs/GROUNDING_AND_TASK_SELECTION.md) · [Roadmap](docs/ACTIVE_ROADMAP.md) · [Development log](docs/DEVELOPMENT_LOG.md). Synthetic experiments only. No production admission or hardware qualification. The dated entries below preserve earlier decisions.
+
+> **Research plan · 20 December 2026.** [Roadmap through PT15](docs/ACTIVE_ROADMAP.md) · [School curriculum and world models](docs/EDUCATION_AND_WORLD_MODEL.md) · [Self-directed questions and imagined worlds](docs/DREAMING_AND_SELF_TEACHING.md). PT06T was next at this checkpoint. The school programme and autonomous learning cycles remain proposals.
 
 > **Research notes · 20 December 2026.** [Rechecking mini-AGI and planning retention tests](docs/CONTINUAL_LEARNING_MINI_AGI.md) · [Quokka and a controlled experiment with pretrained layers](docs/RELAY_ASSIMILATION_QUOKKA.md). These notes distinguish external results from proposed VibeWeights experiments.
 
