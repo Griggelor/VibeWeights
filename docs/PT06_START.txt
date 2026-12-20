@@ -1,0 +1,164 @@
+VibeWeights  |  PT06  |  Windows x64
+=====================================
+
+1. ZIP vollständig in einen eigenen beschreibbaren Ordner entpacken.
+2. DEMO.cmd doppelt anklicken. Die Übung macht Änderungen sichtbar.
+3. START.cmd für den eigenen Unterricht öffnen. Etwas lernen, mit Ende
+   beenden und noch einmal starten. Einmal bestätigte Aussagen bleiben da.
+
+Das Paket enthält Python und die benötigten Module. Kein Installieren,
+kein Konto und kein Internetzugriff im Betrieb. Bitte die Startdateien
+und die Unterordner zusammen lassen. Alle Beispiele sind frei erfunden.
+Der Dialog verarbeitet getipptes Deutsch nach festen Satzmustern.
+
+DEMO.cmd      Übungsraum. Zwölf Fakten sind schon vorbereitet. Die Demo
+              zeigt eine neue Antwort, eine Korrektur und einen Widerruf.
+              Danach selbst weiterprobieren. Keine Speicherung.
+START.cmd     Persönlicher Unterricht. Jede Änderung mit Ja bestätigen.
+              Nein oder Abbruch verwirft den Vorschlag. Ende schließt.
+SELBSTTEST.cmd  Lokale Prüfung mit einem separaten, temporären Lernstand.
+PT05.cmd      Übung mit der gelernten Kettenwahl und festen Satzmustern.
+              Keine Speicherung, keine Ergänzung der Welt im Dialog.
+PT04.cmd      Frühere Version mit fester Paketregel zum Vergleich.
+              Übung ohne Speicherung. Mit Hilfe die alten Sätze anzeigen.
+
+KURZER START MIT EIGENEN DATEN
+-------------------------------
+Öffne START.cmd. Gib diese Zeilen nacheinander ein. Die erste Aussage
+lässt die Welt offen. Warte auf die Rückfrage, bevor du Nord eingibst.
+
+Das Paket Mira trägt das Zeichen Stern.
+Nord
+Ja
+Welches Zeichen trägt das Paket Mira in Nord?
+Ende
+
+Öffne START.cmd erneut. Frage jetzt ohne Welt.
+
+Welches Zeichen hat Paket Mira?
+In Nord.
+
+Erwartet wird Stern. Dasselbe Paket in Süd bleibt unbekannt. Die Welt
+muss bei jeder Frage oder Aussage ausdrücklich angegeben werden.
+Wenn du die lange Übung weiter unten machst, ist das Zeichen von Mira
+schon bekannt. In diesem Fall ist keine weitere Bestätigung nötig.
+
+Auch diese Formulierungen sind möglich.
+
+Das Tier Fina spielt in Wald mit Ball.
+Ja
+Womit spielt Tier Fina in Wald?
+Bitte, wer betreut das Tier Fina in Wald?
+
+Das Spielzeug ist Ball. Für die Betreuung fehlt noch der Unterricht.
+Das Programm errät keine Personen oder Welten. Eine unklare neue Eingabe
+während der Bestätigung verwirft den Entwurf. Bitte den Satz wiederholen.
+Der Wortschatz ist begrenzt. Gib Ja und Nein jeweils als eigenes Wort ein.
+Bei einem Problem kannst du die Sätze unten wörtlich verwenden.
+
+ERSTER VERSUCH IN DER DEMO
+---------------------------
+Nach DEMO OK diese drei Zeilen nacheinander eingeben.
+
+Beispiel: In Nord geht Paket Mira nach Köln.
+Ja
+Wohin geht Paket Luna in Nord?
+
+Erwartet wird Dresden. Die Kette folgt dem Zeichen und dem Expressversand.
+Die Erklärung zeigt beide gelernten Zwischenschritte.
+
+Erkläre: Wohin geht Paket Luna in Nord?
+
+Die Antwort für Luna wurde nie als Beispiel vorgegeben. Korrigiere Miras
+Ziel und prüfe noch einmal, was sich bei Luna ändert.
+
+Korrektur: Beispiel: In Nord geht Paket Mira nach Bonn.
+Ja
+Wohin geht Paket Luna in Nord?
+
+Jetzt sollte Bremen erscheinen. Beim Widerruf bleibt das Wissen über
+Zeichen, Farben und Versandarten erhalten.
+
+Vergiss das Beispiel für Paket Mira in Nord.
+Ja
+Wohin geht Paket Luna in Nord?
+
+Erwartet wird Unbekannt. Es fehlt das Beispiel.
+
+SELBST UNTERRICHTEN MIT START.cmd
+----------------------------------
+Nach jeder Aussage einzeln Ja eingeben. Vor dem Bestätigen prüfen, welche
+Änderung vorgeschlagen wird. Bei Fragen ist kein Ja erforderlich.
+Jeder Name besteht aus einem Wort mit höchstens 32 Buchstaben.
+
+In Nord trägt Paket Mira das Zeichen Stern.
+In Nord hat Paket Mira die Farbe Rot.
+In Nord führt Stern im Standardversand nach Berlin.
+In Nord führt Stern im Expressversand nach Köln.
+In Nord führt Rot im Standardversand nach Bonn.
+In Nord führt Rot im Expressversand nach Mainz.
+Beispiel: In Nord geht Paket Mira nach Mainz.
+
+Für dieses Beispiel kommt nur die Farbe mit dem Expressversand infrage.
+Jetzt genügt dieser Weg bei einem neuen Paket.
+
+In Nord hat Paket Luna die Farbe Blau.
+In Nord führt Blau im Expressversand nach Kiel.
+Wohin geht Paket Luna in Nord?
+Erkläre: Wohin geht Paket Luna in Nord?
+
+Auch bei Tieren gibt es vier mögliche Wege.
+
+In Wald hat Tier Fina das Futter Heu.
+In Wald hat Tier Fina das Spielzeug Ball.
+In Wald führt Heu am Morgen zu Anna.
+In Wald führt Heu am Abend zu Erik.
+In Wald führt Ball am Morgen zu Ida.
+In Wald führt Ball am Abend zu Finn.
+Beispiel: In Wald betreut Finn das Tier Fina.
+In Wald hat Tier Lilo das Spielzeug Seil.
+In Wald führt Seil am Abend zu Emma.
+Wer betreut Tier Lilo in Wald?
+
+Erwartet wird Emma. Die Tierbeispiele und die Paketbeispiele sind getrennt.
+Bei jedem Lehrbeispiel müssen alle vier Wege bekannt sein. Nur ein Weg
+darf zu allen Beispielen derselben Welt und Aufgabe passen. Mehrdeutiges,
+Widersprüche und fehlende Teilregeln führen zu Unbekannt.
+
+Hilfe   zeigt Satzmuster
+Stand   zeigt die Belegung der zehn Bereiche, jeweils bis zu 64 Einträge
+Ende    beendet die Sitzung, offene Vorschläge verfallen
+
+WEITERE SATZMUSTER
+------------------
+Welches Zeichen trägt Paket Mira in Nord?
+Welche Farbe hat Paket Mira in Nord?
+Wohin führt Rot im Expressversand in Nord?
+Was frisst Tier Fina in Wald?
+Womit spielt Tier Fina in Wald?
+Wohin führt Ball am Abend in Wald?
+Korrektur: In Nord führt Blau im Expressversand nach München.
+Vergiss die Farbe von Paket Luna in Nord.
+Vergiss den Standardversand für Stern in Nord.
+Vergiss das Beispiel für Tier Fina in Wald.
+Vergiss das Ziel von Ball am Abend in Wald.
+
+LERNSTAND UND SICHERUNG
+-----------------------
+START.cmd speichert nach Ja sofort in Daten\lernstand.json. Die Datei enthält
+Namen, gelernte Gewichte und Beispielinformationen. Sie ist nicht verschlüsselt.
+Bitte nur Testdaten verwenden. Keine Übertragung an einen Server.
+Die Datei sitzung.lock darf nach dem Beenden bestehen bleiben.
+
+Sichern      Alle Unterrichtsfenster schließen und den Ordner Daten kopieren.
+Neu beginnen Den Ordner Daten bei geschlossenem Programm umbenennen.
+Fortsetzen   Den gesicherten Ordner wieder unter dem Namen Daten einsetzen.
+             Für dieses PT06-Paket mit PT05-Gewichtsformat. PT04-Dateien sind inkompatibel.
+
+Ein Widerruf verändert den aktuellen Stand. Alte Sicherungen bleiben erhalten.
+Ein beschädigter Stand wird nicht automatisch überschrieben. In diesem Fall
+zuerst sichern und dann eine intakte Kopie verwenden. Keine parallelen Änderungen
+an derselben Datei vornehmen.
+
+Python-Lizenz in python\LICENSE.txt. VibeWeights-Lizenz in LICENSE.
+Forschungsprototyp mit Texteingabe. Kein Mikrofon und kein großes Sprachmodell.

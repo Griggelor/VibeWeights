@@ -1,6 +1,6 @@
-# Current research status · PT04
+# Current research status · PT06
 
-> **Research branch · 20 December 2026.** [Start the German classroom](PT04_TRIAL.md) · [Verified handoff](HANDOFF_PT04.md) · [Active roadmap](ACTIVE_ROADMAP.md). PT04 learns two scoped associations from confirmed examples and combines them using a fixed operation. [The separate Phi trial](PT03_NATIVE.md) stopped on practice. Earlier snapshots below retain their original scope.
+> **Research branch · 20 December 2026.** [Portable Windows classroom](PT06_START.txt) · [Handoff](HANDOFF_PT06.md) · [Active roadmap](ACTIVE_ROADMAP.md). [PT05](PT05_RESULTS.md) selects one of four two-step paths from confirmed examples. [PT06](PT06_RESULTS.md) adds explicit clarification. Both blind language trials missed their targets. Corrected replays cover 36 known phrases. [Phi](PT03_NATIVE.md) stopped on practice. Earlier snapshots below retain their original scope.
 
 ## Historical snapshot · 7 December 2026
 
