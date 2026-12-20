@@ -169,6 +169,6 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--worker"]:
         print(json.dumps(worker(json.load(sys.stdin))))
     else:
-        reports = [experiment(k) for k in ("blind", "challenge")]
+        reports = [experiment(k) for k in (sys.argv[1:] or ("blind", "challenge"))]
         print(json.dumps(reports, sort_keys=True, ensure_ascii=True, separators=(",", ":")))
         raise SystemExit(0 if all(r["limited_pass"] for r in reports) else 1)

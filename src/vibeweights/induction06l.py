@@ -118,18 +118,46 @@ def _changes(source, target):
                  if op != "equal")
 
 
-def _combine(pivot, a, b):
-    # A moved constituent may produce two edits. No deletion can consume
-    # another edit. Two insertions at the same boundary have no known order.
-    edits = sorted((*a, *b))
+def _transport(pivot, moved, change):
+    """Move a learned lexical alternative with a uniquely tracked constituent."""
+    if len(change) != 1:
+        return None
+    start, end, new = change[0]
+    old = pivot[start:end]
+    if not old or not new or any(t in ROLES for t in old + new):
+        return None
+
+    def positions(words):
+        return [i for i in range(len(words) - len(old) + 1) if words[i:i + len(old)] == old]
+
+    indices = positions(moved)
+    if len(indices) != 1 or len(positions(pivot)) != 1:
+        return None
+    i = indices[0]
+    return moved[:i] + new + moved[i + len(old):]
+
+
+def _combine(pivot, left, a, right, b):
+    # A pure reordering is a permutation of the exact tokens and roles.
+    order_a = sorted(pivot) == sorted(left)
+    order_b = sorted(pivot) == sorted(right)
+    if order_a and order_b:
+        return None
+    if order_a:
+        return _transport(pivot, left, b)
+    if order_b:
+        return _transport(pivot, right, a)
+    # A modifier at either edge of a substitution might refer to the
+    # very phrase being replaced. Do not silently combine such edits.
+    for i, j, _ in a:
+        for x, y, _ in b:
+            if (i == j and x <= i <= y) or (x == y and i <= x <= j):
+                return None
     stop = 0
-    inserted = set()
     out = []
-    for start, end, new in edits:
-        if start < stop or (start == end and start in inserted):
+    for start, end, new in sorted((*a, *b)):
+        if start < stop:
             return None
-        if start == end:
-            inserted.add(start)
         out.extend(pivot[stop:start])
         out.extend(new)
         stop = end
@@ -151,7 +179,7 @@ def _expand(forms, blocked):
             alternatives = [(rule, _changes(base.pattern, rule.pattern))
                             for rule in group if rule != base]
             for (a, edit_a), (b, edit_b) in combinations(alternatives, 2):
-                merged = _combine(base.pattern, edit_a, edit_b)
+                merged = _combine(base.pattern, a.pattern, edit_a, b.pattern, edit_b)
                 if merged is None:
                     continue
                 new = Form(base.action, base.kind, merged)

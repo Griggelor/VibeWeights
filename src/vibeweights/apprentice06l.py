@@ -6,11 +6,11 @@ from pathlib import Path
 import sys
 
 from .dialogue06 import Tutor, GUIDE
-from .induction06l import Grammar, Reading, align, tokens
+from .induction06l import Grammar, Reading, align, tokens, MAX_BYTES
 from .lesson_weights import canonical
 from .link_chat import NAMES, dialog, load_model
 from .link_weights import Links, LIMIT
-from .phrasing06 import clean, parse
+from .phrasing06 import Request, clean, parse
 
 HELP = """Du kannst mir eine eigene Formulierung erklären.
   Formulierung: Im Gebiet Nord kennzeichnet Stern die Sendung Mira.
@@ -21,11 +21,13 @@ Damit lerne ich die Satzform für alle Welten deines Profils. Die Aussage
   Im Gebiet Süd kennzeichnet Mond die Sendung Jona.
   Ja
   Welches Zeichen trägt Paket Jona in Süd?
+Unmittelbar nach einem bestätigten Fakt kannst du mir mit „Anders gesagt: “
+eine alternative Form zeigen. Auch diese Spracheingabe erfordert ein Ja.
 Auch möglich sind Ändere Formulierung, Vergiss Formulierung und Prüfmodus
 mit „Prüfe Formulierung: “ vor dem Satz. Sprache und Fakten bleiben getrennt.
 
 """ + GUIDE
-LANGUAGE_LIMIT = 400_000
+LANGUAGE_LIMIT = MAX_BYTES
 ACTIONS = {"teach": "Aussage", "ask": "Frage", "example": "Beispiel"}
 SOURCE = {"direct": "Gelernte Form", "composed": "Neue Kombination", "fixed": "Grundform"}
 
@@ -57,9 +59,9 @@ class Apprentice(Tutor):
         self._teaching = None
         self._proposal = None
         self._unparsed = None
+        self._last_fact = None
 
-    def _explain(self, phrase, meaning, replace):
-        q = parse(meaning)
+    def _explain(self, phrase, q, replace):
         if q.why or q.item.action not in ACTIONS or not q.item.world:
             raise ValueError("Bitte eine vollständige Grundform mit Welt verwenden.")
         base = understand(Grammar(), phrase)
@@ -77,15 +79,19 @@ class Apprentice(Tutor):
                 f"{mode}? Die Beispieldaten werden nicht übernommen. Ja/Nein")
 
     def reply(self, text):
-        last = self._unparsed
-        self._unparsed = None
+        last, confirmed = self._unparsed, self._last_fact
+        self._unparsed = self._last_fact = None
         try:
             cmd = clean(text)
         except ValueError:
             self._teaching = self._proposal = self.pending = self.clarification = None
             return "Ungültige Eingabe. Offene Schritte verworfen."
         if self.pending is not None or self.clarification is not None:
-            return super().reply(text)
+            previous = self.pending
+            answer = super().reply(text)
+            if previous and cmd == "ja" and previous[0].action in ("teach", "example"):
+                self._last_fact = previous[0]
+            return answer
         if self._proposal:
             grammar, message = self._proposal
             self._proposal = None
@@ -102,6 +108,10 @@ class Apprentice(Tutor):
                 return HELP
             if cmd == "stand":
                 return f"Sprachformen {len(self.grammar.forms)} | " + super().reply(text)
+            if cmd.startswith("anders gesagt: "):
+                if confirmed is None or self.frozen:
+                    return "Bitte direkt nach einem bestätigten Eintrag umformulieren."
+                return self._explain(cmd.split(": ", 1)[1], Request(confirmed), False)
             if cmd.startswith("prüfe formulierung: "):
                 reading = understand(self.grammar, cmd.split(": ", 1)[1])
                 if reading.result is None:
@@ -116,7 +126,7 @@ class Apprentice(Tutor):
                     if teaching is None and last is None:
                         return "Bitte zuerst die neue Formulierung eingeben."
                     phrase, replace = teaching or (last, False)
-                    return self._explain(phrase, payload, replace)
+                    return self._explain(phrase, parse(payload), replace)
                 tokens(payload)
                 if cmd.startswith("vergiss formulierung: "):
                     child = self.grammar.forget(payload)
