@@ -1,0 +1,18 @@
+# PT05 · Vorabprotokoll der unabhängigen Blackbox-Prüfung
+
+Dieses Protokoll wird vor den Modellversuchen festgelegt. Geprüft wird ausschließlich die öffentliche Dialogschnittstelle in frischen Python-Prozessen mit UTF-8 und `PYTHONPATH=src`. Trainings-, Prüf- und Kontrollentscheidungen werden nicht aus der Implementierung abgeleitet. Pro Dialogzug muss genau eine Ausgabezeile erscheinen. Bestätigte Fakten und Beispiele müssen nach Vorschlag und `Ja` mit `Gelernt.` quittiert werden, Widerrufe mit `Widerrufen.`. Antworten auf Fragen müssen exakt der erwartete Name oder `Unbekannt.` sein. Abweichungen, Prozessfehler, zusätzliche oder fehlende Zeilen sind Fehler und werden protokolliert.
+
+## Aufgabe und Material
+
+Zwei getrennte Domänen verwenden jeweils zwei erste und zwei zweite Beziehungen: Paket (Zeichen/Farbe × Standardversand/Expressversand), Tier (Futter/Spielzeug × Morgen/Abend). Jede der vier Ketten wird in einer eigenen Welt und einem eigenen Modellzustand unterrichtet. Ein Lehrname besitzt vier vollständig vorbereitete Kandidaten mit paarweise verschiedenen Zielnamen; ein einziges bestätigtes Beispiel identifiziert die gewünschte Kette. Die Prüfobjekte haben frische Namen und vollständig vorbereitete Aufgabenfakten. Ihre vier Kandidaten sind ebenfalls verschieden; ihre fertigen Antworten erscheinen nie als Fakten oder Beispiele. Für Gegenpaare bleiben die Prüfungsfakten gleich, während das Beispiel eine andere Kette auswählt. Dazu gehören alle vier Ketten in beiden Domänen. Namen bestehen ausschließlich aus Buchstaben und sind einzelne deutsche Wörter. Je Faktart und Modell werden höchstens 64 Fakten, je Domäne höchstens 64 Beispiele bestätigt.
+
+## Ablauf und Kontrollen
+
+1. Fakten und Beispiel mit `python -m vibeweights.link_chat --save DATEI` unterrichten, mit `Ende` beenden. Im frischen Prozess mit `--model DATEI` die frischen Prüfobjekte abfragen. Jede Kette wird unabhängig neu aufgebaut; die gleichen Prüfungsfakten erlauben den Gegenvergleich.
+2. Dieselben vollständigen Aufgabenfakten ohne Beispiel müssen `Unbekannt.` ergeben. Fehlende erforderliche Teilfakten müssen zur Enthaltung führen. Ein Beispiel, dessen Ziel über mindestens zwei Ketten erreichbar ist, darf keine Kette auswählen und muss bei der Prüfaufgabe zur Enthaltung führen.
+3. Ein bestätigtes neues Beispiel für denselben Lehrnamen korrigiert die Kettenwahl; ein erneuter Neustart muss die neue Antwort liefern. Widerruf des Beispiels und Widerruf einer benötigten Teilrelation müssen nach erneutem Laden Enthaltung bewirken. Mehrdeutige Korrektur darf keine unbegründete neue Kette erzeugen; ihr konkretes Ergebnis wird streng gegen Enthaltung geprüft.
+4. Die echte PT04-Kontrolle verwendet `vibeweights.lesson_chat` und eine ausdrücklich gekennzeichnete Projektion auf die jeweils erste Relation jeder Stufe. Sie misst die feste erste Kette, nicht die PT05-Kettenwahl. Die Resultate der anderen drei Ketten werden gegen diese feste Projektion verglichen.
+
+## Bewertung und Abbruch
+
+Ausgegeben wird ein kompaktes reproduzierbares JSON mit Fällen, erwarteten und tatsächlichen Antworten, Prozessstatus, Dialogvalidierung und aggregierter Fehlerzahl. Erfolg erfordert alle Gegenpaare nach Neustart korrekt und alle festgelegten Enthaltungen; keine Teilpunktzahl ersetzt diese Schwelle. Auch unerwartete, fehlerhafte und fehlende Ausgaben zählen als Fehler. Bei Protokollverletzungen oder der ersten falschen Entscheidung wird der Fehler dokumentiert und keine Umdeutung des Solls vorgenommen; unabhängige Kontrollen dürfen zur Eingrenzung weiterlaufen. Keine Änderungen an der geprüften Lösung und kein Blick in deren Implementierung. Vorhandene Evidenz wird nicht verändert.
