@@ -45,6 +45,11 @@ jobs:
       - name: Measure scope against PT06R with two and three labels
         if: always()
         run: python scripts/trial_scope06s.py > results/scope.json
+      - name: Compare original evidence and measure independent checks
+        if: always()
+        run: |
+          cmp results/scope.json docs/evidence/pt06s/scope_scores.json
+          python scripts/trial_panel06s.py > results/panel.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -57,12 +57,14 @@ def _facts(events):
 class Classroom:
     """Single-writer diagnostic session. Independent checks are predeclared."""
 
-    def __init__(self, pop, sensor, session, controls=()):
+    def __init__(self, pop, sensor, session, controls=(), *, review="after"):
         _setup(pop)
         require(type(sensor) is Sensor and pop.impulse_source_sha256 == sensor.identity,
                 "sensor identity")
         self.pop, self.sensor = pop, sensor
         self.db, self.session = pop.db, identifier(session)
+        require(review in ("after", "before", "both"), "unknown review method")
+        self.review = review
         self.controls = {}
         for question, value in controls:
             pos, _ = self.identify(question)
@@ -78,12 +80,15 @@ class Classroom:
         try:
             if self._tip() is None:
                 self._append(0, "", dict(type="origin", population=pin(pop.spec),
-                                         checks=pin(sorted(self.controls.items()))))
+                                         checks=self._schedule()))
             self._load()
             self.db.commit()
         except BaseException:
             self.db.rollback()
             raise
+
+    def _schedule(self):
+        return pin([self.review, sorted(self.controls.items())])
 
     def _tip(self):
         return self.db.execute("SELECT number,sha FROM scope_tip06s WHERE session=?",
@@ -117,7 +122,7 @@ class Classroom:
             require(n == i and prior == previous and pin([self.session, n, prior, item]) == sha,
                     "changed scope journal")
             if n == 0 or item["type"] == "topic":
-                require(item["checks"] == pin(sorted(self.controls.items())), "changed control schedule")
+                require(item["checks"] == self._schedule(), "changed control schedule")
             if n == 0:
                 require(item["population"] == pin(self.pop.spec), "changed scope origin")
             else:
@@ -126,7 +131,7 @@ class Classroom:
                 events.append(item)
             previous = sha
         require(item["heads"] == self._heads(), "heads changed outside classroom")
-        return events, pin([previous, sorted(self.controls.items())])
+        return events, pin([previous, self._schedule()])
 
     def version(self):
         return self._load()[1]
@@ -206,9 +211,11 @@ class Classroom:
         pos, first = self.identify(pairs[0][0])
         # A retraction never lets a later teacher select a different witness.
         used = sum(e["type"] == "topic" and e["pos"] == pos for e in events)
-        if used >= len(self.controls.get(pos, ())):
-            raise Refused("Für diese Form fehlt eine unabhängige Gegenprobe.")
-        examples = [*pairs, self.controls[pos][used]]
+        count = 2 if self.review == "both" else 1
+        checks = self.controls.get(pos, ())[count*used:count*(used+1)]
+        if len(checks) != count:
+            raise Refused("Für diese Form fehlen unabhängige Gegenproben.")
+        examples = [*pairs, *checks]
         addresses, bank = set(), _facts(events)
         for text, value in examples:
             coord, q = self.identify(text)
@@ -217,8 +224,12 @@ class Classroom:
                     or bank.answer(q) is not None):
                 raise Refused("Die drei Fälle müssen unabhängig und frei von Ausnahmen sein.")
             addresses.update((q.world, q.key))
-        evidence, route, ids = [], None, []
-        for i, (text, value) in enumerate(examples):
+        evidence, route, ids = [], None, {}
+        order = list(range(len(examples)))
+        if self.review != "after":
+            order = order[2:] + order[:2]
+        for i in order:
+            text, value = examples[i]
             uid = self._uid()
             records, status, candidate = _assess(self.pop, self.sensor, self.session,
                                                   uid, text, assess(value), 0)
@@ -226,19 +237,21 @@ class Classroom:
             self.last["oracle_calls"] += sum(r["oracle_calls"] for r in records)
             self.last["outcomes"].append(status)
             if not candidate or (route and candidate != route):
-                if i == 2:
+                if i >= 2:
                     raise Refused("Die unabhängige Gegenprobe bestätigt den Wechsel nicht.")
                 raise Refused("Die Beispiele belegen keinen eindeutigen Partnerwechsel.")
             route = candidate
-            ids.append(uid)
+            ids[i] = uid
             evidence.extend([[r["episode"], _hash({k:v for k,v in r.items() if k != "historical"})]
                              for r in records])
-        item = dict(type="topic", pos=pos, kind=first.kind, route=route, ids=ids[:2],
-                    check=ids[2], evidence=evidence, checks=pin(sorted(self.controls.items())),
+        teaching_ids = [ids[0], ids[1]]
+        item = dict(type="topic", pos=pos, kind=first.kind, route=route, ids=teaching_ids,
+                    check=ids[2], witnesses=[ids[i] for i in range(2, len(examples))],
+                    evidence=evidence, checks=self._schedule(),
                     prior=self._outgoing(route[0], pos))
         x = torch.tensor(self.sensor.impulse(pairs[0][0]), dtype=torch.float32)
         def apply(events, number):
-            return _apply(self.pop, self.session, x, pos, route, ids[:2])
+            return _apply(self.pop, self.session, x, pos, route, teaching_ids)
         return self._commit(version, item, apply)
 
     def _target(self, number):
@@ -248,8 +261,15 @@ class Classroom:
             raise Refused("Dafür gibt es keine aktive Korrektur.")
         return active[number]
 
+    def describe_active(self):
+        events, _ = self._load()
+        return [self._describe(n, item) for n, item in _active(events).items()]
+
     def preview(self, number):
-        item = self._target(number)
+        return self._describe(number, self._target(number))
+
+    @staticmethod
+    def _describe(number, item):
         if item["type"] == "local":
             f = item["fact"]
             return (f"Ereignis {number} betrifft nur {NAMES[f['kind']]} "

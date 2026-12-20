@@ -27,13 +27,13 @@ def course(tmp_path):
         lessons = [supervision(r) for f in tasks for r in (f["teach"][0], *f["practice"])]
         rehearse(pop, sensor, lessons, session=LIVE, control="control")
     @contextmanager
-    def open_session(controls=(), *, fresh=None):
+    def open_session(controls=(), *, fresh=None, review="after"):
         target = path
         if fresh is not None:
             target = tmp_path / f"separate-{fresh}.db"
             copyfile(path, target)
         with laboratory(target, snapshots, sensor) as pop:
-            yield Classroom(pop, sensor, LIVE, controls)
+            yield Classroom(pop, sensor, LIVE, controls, review=review)
     return {f["kind"]:f for f in tasks}, open_session
 
 
@@ -204,3 +204,17 @@ def test_retract_first_of_three_different_fact_sources(tmp_path):
         assert e.check(d["text"],"Quarz") and "gamma" in e.last["members"]
         e.withdraw(last, e.version())
         assert e.check(*pair(d)) and "alpha" in e.last["members"]
+
+
+def test_two_checks_must_be_disjoint_and_agree(course):
+    data, reopen = course
+    a,b,c,d = data["sign"]["before"]
+    hints = [pair(a,True), pair(b,True)]
+    for i, controls in enumerate(([pair(c,True)], [pair(c,True),pair(c,True)],
+                                  [pair(c,True),pair(d)], [pair(c),pair(d,True)])):
+        with reopen(controls, fresh=10+i, review="both") as e:
+            before = e.version()
+            with pytest.raises(Refused):
+                e.topic(hints, before)
+            assert before == e.version()
+            assert e.last["calls"] == (0,0,24,6)[i]
