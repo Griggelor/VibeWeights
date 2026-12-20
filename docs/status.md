@@ -1,6 +1,8 @@
-# Development status · PT06N
+# Development status · PT06R
 
-> **Research branch · 20 December 2026.** [PT06N findings and evidence](PT06N_RESULTS.md) · [Teaching dialogue](PT06N_INQUIRY.md) · [Active roadmap](ACTIVE_ROADMAP.md). The dialogue requests supporting demonstrations before committing uncertain forms. In a separate experiment, learned participation and invitation solved 16/16 synthetic questions with four competing peers. Mutated offspring matched direct instruction when facts were locally accessible. No automatic release or test package.
+> **Research branch · 20 December 2026.** [PT06R measurements](PT06R_RESULTS.md) · [Temporary German classroom](PT06R_DIALOG.md) · [Active roadmap](ACTIVE_ROADMAP.md). Two verified examples changed the reader’s invitation in an existing journal. After each switch the four peers solved 16/16 synthetic questions. Two consistent false corrections could also misdirect the reader. No automatic release or test package.
+
+> **Earlier research · 20 December 2026.** [PT06N findings and evidence](PT06N_RESULTS.md) · [Teaching dialogue](PT06N_INQUIRY.md) · [Active roadmap](ACTIVE_ROADMAP.md). The dialogue requests supporting demonstrations before committing uncertain forms. In a separate experiment, learned participation and invitation solved 16/16 synthetic questions with four competing peers. Mutated offspring matched direct instruction when facts were locally accessible. No automatic release or test package.
 
 > **Earlier research · 20 December 2026.** [PT06V language trials](PT06V_RESULTS.md) · [PT06M learning mechanisms and network experiment](PT06M_MECHANISMS.md) · [Active roadmap](ACTIVE_ROADMAP.md). The last held variant trial reached 24/32 and missed subgroup thresholds. Changing a word inside a moved phrase worked on 8/8 held questions. The two-peer social experiment is separate from the single-user dialogue. No production promotion or test package.
 
