@@ -14,6 +14,7 @@ from effects06l import fixture
 from vibeweights.apprentice06l import Apprentice, understand
 from vibeweights.induction06l import align
 from vibeweights.link_de import parse
+from vibeweights.phrasing06 import parse as fixed
 from vibeweights.link_weights import Links
 from vibeweights.variants06v import VariantApprentice
 
@@ -51,8 +52,8 @@ def family_case(family, swap):
                 previous_correct=sum(p["ok"] for p in old))
 
 
-def variants():
-    raw = (DATA / "variants06v.json").read_bytes()
+def variants(filename="variants06v.json"):
+    raw = (DATA / filename).read_bytes()
     tasks = json.loads(raw)
     if (len({t["id"] for t in tasks}) != 16 or len(tasks) != 16 or
             any(len(t[k]) != 2 for t in tasks for k in ("demonstrations", "tests"))):
@@ -142,9 +143,46 @@ def combinations(path):
                 reverse_identical=same, cases=cases)
 
 
+def preflight():
+    demos = json.loads((DATA / "variants_b06v.json").read_bytes())
+    questions = json.loads((DATA / "questions_b06v.json").read_bytes())
+    if tuple(len(questions[k]) for k in ("train", "transfer", "combine", "novel", "unsafe")) != (24,8,8,4,8):
+        raise ValueError("Question count")
+    rows = []
+    def form(r):
+        return align(r["text"], parse(r["meaning"]))
+    def names(group):
+        return {word for row in group for item in (parse(row["meaning"]),)
+                for word in (item.world, item.key, item.value) if word}
+    for task in demos:
+        group, tests = task["demonstrations"], task["tests"]
+        rows.extend(group + tests)
+        if (len(set(map(form, group))) != 2 or set(map(form, group)) != set(map(form, tests))
+                or names(group) & names(tests)):
+            raise ValueError(("Invalid variants", task["id"]))
+    learned = set(map(form, questions["train"]))
+    if len(learned) != 24:
+        raise ValueError("Duplicate training form")
+    for split in ("train", "transfer", "combine", "novel", "unsafe"):
+        rows.extend(questions[split])
+        if split in ("transfer", "combine", "novel"):
+            if names(questions["train"]) & names(questions[split]):
+                raise ValueError(("Reused names", split))
+            for r in questions[split]:
+                if (form(r) in learned) != (split == "transfer"):
+                    raise ValueError(("Invalid split", r["id"]))
+    for r in rows:
+        try:
+            fixed(r["text"])
+        except ValueError:
+            continue
+        raise ValueError(("Previously known", r["text"]))
+
+
 def run():
-    paired = variants()
-    questions = combinations(DATA / "novelquestions06v.json")
+    preflight()
+    paired = variants("variants_b06v.json")
+    questions = combinations(DATA / "questions_b06v.json")
     return dict(variants=paired, questions=questions, passed=paired["passed"] and questions["passed"])
 
 

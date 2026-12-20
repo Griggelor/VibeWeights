@@ -49,10 +49,37 @@ def _stems(word):
                      if word.endswith(e) and len(word) - len(e) >= 3}
 
 
+def _possessive(pattern, other):
+    # Compare one dative prepositional phrase against an attested genitive.
+    # Preserve the preposition everywhere else, including at application.
+    if pattern.count("von") + pattern.count("vom") != 1:
+        return pattern
+    i = next(i for i, t in enumerate(pattern) if t in ("von", "vom"))
+    size = 1 if pattern[i] == "vom" else 2
+    if size == 2 and pattern[i+1:i+2] not in (("dem",), ("der",)):
+        return pattern
+    if i + size >= len(pattern):
+        return pattern
+    article = "der" if size == 2 and pattern[i+1] == "der" else "des"
+    noun = pattern[i+size]
+    if noun.isalpha() and any(
+            t == article and u.isalpha() and _stems(noun) & _stems(u)
+            for t, u in zip(other, other[1:])):
+        return pattern[:i] + pattern[i+size:]
+    return pattern
+
+
 def compatible(a, b):
-    def core(pattern):
-        return [t for t in pattern if t not in _ARTICLES and t not in _SEPARATORS]
-    x, y = core(a.pattern), core(b.pattern)
+    def core(pattern, other):
+        p = _possessive(pattern, other)
+        if p.count("–") == 2 and other.count(",") == 2:
+            dashes = [i for i, t in enumerate(p) if t == "–"]
+            commas = [i for i, t in enumerate(other) if t == ","]
+            inside = p[dashes[0]+1:dashes[1]]
+            if inside and inside == other[commas[0]+1:commas[1]]:
+                p = tuple(t for t in p if t != "–")
+        return [t for t in p if t not in _ARTICLES and t not in _SEPARATORS]
+    x, y = core(a.pattern, b.pattern), core(b.pattern, a.pattern)
     if (a.kind, a.action) != (b.kind, b.action) or len(x) != len(y):
         return False
     if sum(t.isalpha() for t in x) < 2:
