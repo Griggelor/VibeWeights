@@ -8,10 +8,11 @@ import random
 from .apprentice06l import understand
 from .birth06n import compete
 from .dialogue_learning import require
+from .environment import identifier
 from .link_chat import UNKNOWN
 from .network06n import episode, pair_seeds
 from .peer06m import ClassroomPeer
-from .perception06n import contrast
+from .perception06n import Sensor, contrast
 
 
 def propose(pop, sensor, session, observations, validation, *, parent, partner,
@@ -19,9 +20,11 @@ def propose(pop, sensor, session, observations, validation, *, parent, partner,
     """Exhaust every existing pair on both observations, then optionally compete.
 
     observations and validation each contain two (question, independent judge)
-    pairs. The caller supplies an unused session in a separate experiment store.
+    pairs. Require an unused coordinate in a trusted experiment session.
     Returns (candidate or None, review report); a candidate is not admitted.
     """
+    identifier(session)
+    identifier(owner)
     peers = pop.cores
     require(2 <= len(peers) <= 3 and all(type(p) is ClassroomPeer for p in peers.values())
             and parent in peers and partner in peers and parent != partner
@@ -32,19 +35,19 @@ def propose(pop, sensor, session, observations, validation, *, parent, partner,
     shape = contrast(*texts)
     require(all(callable(judge) for _, judge in tuple(observations) + tuple(validation)),
             "independent judges required")
-    require(pop.impulse_source_sha256 == sensor.identity, "wrong sensor")
+    require(type(sensor) is Sensor and pop.impulse_source_sha256 == sensor.identity, "wrong sensor")
     impulses = [sensor.impulse(text) for text in texts]
     require(impulses[0] == impulses[1] and impulses[0][-1] == 0., "one supported channel required")
     coordinate = impulses[0].index(1.)
-    require(not pop.db.execute("SELECT 1 FROM social_episodes_v1 WHERE session=? LIMIT 1", (session,)).fetchone(),
-            "fresh experimental session required")
+    require(sensor.patterns[coordinate] == shape, "mismatched contrast")
+    prefix = f"gap-{coordinate}-"
     for peer in peers.values():
         peer.assert_live()
-        require(float(pop._head(session, peer.id, "")[0][coordinate]) == 0., "cold channel required")
+        require(all(float(pop._head(session, peer.id, other)[0][coordinate]) == 0.
+                    for other in [""] + sorted(set(peers) - {peer.id})), "cold channel required")
     report = dict(decision="existing-ability", pairs=[], core_calls=0, episodes=0)
-    if any(understand(peer._profile.grammar, text).source != "unknown"
-           for peer in peers.values() for text in texts):
-        return None, report
+    known = any(understand(peer._profile.grammar, text).source != "unknown"
+                for peer in peers.values() for text in texts)
     seeds = pair_seeds(peers)
     expected = set(combinations(sorted(peers), 2))
     draws = {tuple(sorted(random.Random(seed).sample(sorted(peers), 2))): seed for seed in seeds}
@@ -52,9 +55,9 @@ def propose(pop, sensor, session, observations, validation, *, parent, partner,
     parent_pair = tuple(sorted((parent, partner)))
     parent_ids = []
     clean = True
-    for pair in sorted(expected):
+    for number, pair in enumerate(sorted(expected)):
         for i, (text, judge) in enumerate(observations):
-            uid = f"gap-{sorted(expected).index(pair)}-{i}"
+            uid = f"{prefix}{number}-{i}"
             result = episode(pop, sensor, session, uid, text, judge, shots=2,
                              seed=draws[pair], recall=False)
             require(tuple(result["members"]) == pair and result["core_calls"] == 6
@@ -66,7 +69,7 @@ def propose(pop, sensor, session, observations, validation, *, parent, partner,
             clean &= not result["verified"] and all(t == UNKNOWN for t in result["candidate"])
             if pair == parent_pair:
                 parent_ids.append(uid)
-    if not clean:
+    if not clean or known:
         return None, report
     child, competition = compete(pop, sensor, session, peers[parent], peers[partner],
                                  tuple(parent_ids), [j for _, j in observations], validation,

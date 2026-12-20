@@ -45,7 +45,7 @@ def test_third_peer_knows_form_without_mutation(tmp_path, monkeypatch):
         child, report = gap06r.propose(pop, sensor, "gap", observations, validation,
                                        parent="parent", partner="facts")
         assert child is None and report["decision"] == "existing-ability"
-        assert report["episodes"] == 0
+        assert report["episodes"] == 6 and any(p["verified"] for p in report["pairs"])
 
 
 def test_response_from_any_pair_blocks_mutation(tmp_path, monkeypatch):

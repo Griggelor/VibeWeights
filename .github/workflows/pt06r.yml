@@ -45,6 +45,11 @@ jobs:
       - name: Compare live corrections and two control journals
         if: always()
         run: python scripts/trial_relearn06r.py > results/relearn.json
+      - name: Verify the original measurement and test repeated reversals
+        if: always()
+        run: |
+          cmp results/relearn.json docs/evidence/pt06r/relearn_scores.json
+          python scripts/trial_endurance06r.py > results/endurance.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
