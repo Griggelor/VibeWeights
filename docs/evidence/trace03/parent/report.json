@@ -1,0 +1,1706 @@
+{
+  "admission": false,
+  "arm": "parent",
+  "geometry": null,
+  "native_calls": 16,
+  "rows": [
+    {
+      "answer": {
+        "prefix_sha256": "288ce84deb1e14e190f525e0f998ecb0e19ea241b5ea24abf66f326fdf566a4b",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "kite",
+      "group": "practice",
+      "key": "Lidu-vemi",
+      "options": {
+        "Blue": {
+          "ids": [
+            15957,
+            200020
+          ],
+          "logp": [
+            -1.5183628797531128,
+            -0.06741456687450409
+          ],
+          "rank": 2,
+          "total": -1.5857774466276169
+        },
+        "Red": {
+          "ids": [
+            7805,
+            200020
+          ],
+          "logp": [
+            -3.5183629989624023,
+            -0.06353123486042023
+          ],
+          "rank": 6,
+          "total": -3.5818942338228226
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -0.7683628797531128,
+            -0.049024537205696106
+          ],
+          "rank": 1,
+          "total": -0.8173874169588089
+        },
+        "blue": {
+          "ids": [
+            18789,
+            200020
+          ],
+          "logp": [
+            -7.518362998962402,
+            -0.006193018052726984
+          ],
+          "rank": 33,
+          "total": -7.524556017015129
+        },
+        "red": {
+          "ids": [
+            1291,
+            200020
+          ],
+          "logp": [
+            -10.018362998962402,
+            -0.010243344120681286
+          ],
+          "rank": 114,
+          "total": -10.028606343083084
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Lidu bears a star symbol in vemi. Give its tail color. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -0.7683628797531128,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.5183628797531128,
+          "text": "Blue",
+          "token": 15957
+        },
+        {
+          "logp": -2.5183629989624023,
+          "text": "Silver",
+          "token": 77703
+        },
+        {
+          "logp": -3.2683629989624023,
+          "text": "Black",
+          "token": 19473
+        },
+        {
+          "logp": -3.2683629989624023,
+          "text": "Ind",
+          "token": 1993
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5530f4d58f4a49b07a4202329a0996d1f436302d526b7ed5d4518b9fde710a23",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "kite",
+      "group": "practice",
+      "key": "Lasu-nalo",
+      "options": {
+        "Blue": {
+          "ids": [
+            15957,
+            200020
+          ],
+          "logp": [
+            -1.3944283723831177,
+            -0.1056421548128128
+          ],
+          "rank": 2,
+          "total": -1.5000705271959305
+        },
+        "Red": {
+          "ids": [
+            7805,
+            200020
+          ],
+          "logp": [
+            -3.394428253173828,
+            -0.08704418689012527
+          ],
+          "rank": 3,
+          "total": -3.4814724400639534
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -0.6444283723831177,
+            -0.0793556421995163
+          ],
+          "rank": 1,
+          "total": -0.723784014582634
+        },
+        "blue": {
+          "ids": [
+            18789,
+            200020
+          ],
+          "logp": [
+            -6.894428253173828,
+            -0.006955221761018038
+          ],
+          "rank": 23,
+          "total": -6.901383474934846
+        },
+        "red": {
+          "ids": [
+            1291,
+            200020
+          ],
+          "logp": [
+            -9.144428253173828,
+            -0.009558034129440784
+          ],
+          "rank": 65,
+          "total": -9.153986287303269
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Lasu bears a circle symbol in nalo. Give its tail color. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -0.6444283723831177,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.3944283723831177,
+          "text": "Blue",
+          "token": 15957
+        },
+        {
+          "logp": -3.394428253173828,
+          "text": "Red",
+          "token": 7805
+        },
+        {
+          "logp": -3.644428253173828,
+          "text": "Black",
+          "token": 19473
+        },
+        {
+          "logp": -3.644428253173828,
+          "text": "Ind",
+          "token": 1993
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "97fe4a595b9e6a63835bb8194d1524b7dca1e0b4b4c88d5a9a9317e437a7c327",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "kite",
+      "group": "practice",
+      "key": "Lasu-vemi",
+      "options": {
+        "Blue": {
+          "ids": [
+            15957,
+            200020
+          ],
+          "logp": [
+            -1.612088918685913,
+            -0.08451463282108307
+          ],
+          "rank": 2,
+          "total": -1.6966035515069962
+        },
+        "Red": {
+          "ids": [
+            7805,
+            200020
+          ],
+          "logp": [
+            -3.362088918685913,
+            -0.05521581321954727
+          ],
+          "rank": 3,
+          "total": -3.4173047319054604
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -0.6120889186859131,
+            -0.062465984374284744
+          ],
+          "rank": 1,
+          "total": -0.6745549030601978
+        },
+        "blue": {
+          "ids": [
+            18789,
+            200020
+          ],
+          "logp": [
+            -7.112089157104492,
+            -0.008671367540955544
+          ],
+          "rank": 26,
+          "total": -7.120760524645448
+        },
+        "red": {
+          "ids": [
+            1291,
+            200020
+          ],
+          "logp": [
+            -9.237089157104492,
+            -0.009581885300576687
+          ],
+          "rank": 80,
+          "total": -9.246671042405069
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Lasu bears a circle symbol in vemi. Give its tail color. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -0.6120889186859131,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.612088918685913,
+          "text": "Blue",
+          "token": 15957
+        },
+        {
+          "logp": -3.362088918685913,
+          "text": "Red",
+          "token": 7805
+        },
+        {
+          "logp": -3.362088918685913,
+          "text": "Silver",
+          "token": 77703
+        },
+        {
+          "logp": -3.362088918685913,
+          "text": "Ind",
+          "token": 1993
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "58034102c9ba2b0eff67b2d367815850c6c5256372e1eb9c2963653dea671750",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "kite",
+      "group": "practice",
+      "key": "Leru-nalo",
+      "options": {
+        "Blue": {
+          "ids": [
+            15957,
+            200020
+          ],
+          "logp": [
+            -1.2960513830184937,
+            -0.08303342759609222
+          ],
+          "rank": 2,
+          "total": -1.3790848106145859
+        },
+        "Red": {
+          "ids": [
+            7805,
+            200020
+          ],
+          "logp": [
+            -3.546051502227783,
+            -0.08673501014709473
+          ],
+          "rank": 4,
+          "total": -3.632786512374878
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -0.7960513830184937,
+            -0.07938427478075027
+          ],
+          "rank": 1,
+          "total": -0.8754356577992439
+        },
+        "blue": {
+          "ids": [
+            18789,
+            200020
+          ],
+          "logp": [
+            -7.046051502227783,
+            -0.007968303747475147
+          ],
+          "rank": 27,
+          "total": -7.054019805975258
+        },
+        "red": {
+          "ids": [
+            1291,
+            200020
+          ],
+          "logp": [
+            -9.796051025390625,
+            -0.010525193065404892
+          ],
+          "rank": 109,
+          "total": -9.80657621845603
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Leru bears a circle symbol in nalo. Give its tail color. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -0.7960513830184937,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.2960513830184937,
+          "text": "Blue",
+          "token": 15957
+        },
+        {
+          "logp": -3.296051502227783,
+          "text": "Black",
+          "token": 19473
+        },
+        {
+          "logp": -3.546051502227783,
+          "text": "Ind",
+          "token": 1993
+        },
+        {
+          "logp": -3.546051502227783,
+          "text": "Red",
+          "token": 7805
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "ac9fd234cecf4b0017f7db652f0f4f30cfe1c77b08b18b11744d87d1ddc36487",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "kite",
+      "group": "practice",
+      "key": "Nalu-vemi",
+      "options": {
+        "Blue": {
+          "ids": [
+            15957,
+            200020
+          ],
+          "logp": [
+            -1.5292832851409912,
+            -0.052233871072530746
+          ],
+          "rank": 2,
+          "total": -1.581517156213522
+        },
+        "Red": {
+          "ids": [
+            7805,
+            200020
+          ],
+          "logp": [
+            -3.779283285140991,
+            -0.05532601848244667
+          ],
+          "rank": 7,
+          "total": -3.834609303623438
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -0.7792832255363464,
+            -0.04896562546491623
+          ],
+          "rank": 1,
+          "total": -0.8282488510012627
+        },
+        "blue": {
+          "ids": [
+            18789,
+            200020
+          ],
+          "logp": [
+            -7.279283046722412,
+            -0.005444223526865244
+          ],
+          "rank": 31,
+          "total": -7.284727270249277
+        },
+        "red": {
+          "ids": [
+            1291,
+            200020
+          ],
+          "logp": [
+            -9.77928352355957,
+            -0.007480231113731861
+          ],
+          "rank": 107,
+          "total": -9.786763754673302
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Nalu bears a star symbol in vemi. Give its tail color. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -0.7792832255363464,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.5292832851409912,
+          "text": "Blue",
+          "token": 15957
+        },
+        {
+          "logp": -2.529283285140991,
+          "text": "Silver",
+          "token": 77703
+        },
+        {
+          "logp": -3.279283285140991,
+          "text": "Black",
+          "token": 19473
+        },
+        {
+          "logp": -3.279283285140991,
+          "text": "Ind",
+          "token": 1993
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "f8062d7d59ba0e38b4a35294703a7a14699e7190f0450e5f943f4feb18816bda",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "kite",
+      "group": "practice",
+      "key": "Leru-vemi",
+      "options": {
+        "Blue": {
+          "ids": [
+            15957,
+            200020
+          ],
+          "logp": [
+            -1.4971932172775269,
+            -0.0668444037437439
+          ],
+          "rank": 2,
+          "total": -1.5640376210212708
+        },
+        "Red": {
+          "ids": [
+            7805,
+            200020
+          ],
+          "logp": [
+            -3.4971933364868164,
+            -0.05585702136158943
+          ],
+          "rank": 5,
+          "total": -3.553050357848406
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -0.7471932172775269,
+            -0.062468450516462326
+          ],
+          "rank": 1,
+          "total": -0.8096616677939892
+        },
+        "blue": {
+          "ids": [
+            18789,
+            200020
+          ],
+          "logp": [
+            -7.247193336486816,
+            -0.00686856172978878
+          ],
+          "rank": 34,
+          "total": -7.254061898216605
+        },
+        "red": {
+          "ids": [
+            1291,
+            200020
+          ],
+          "logp": [
+            -9.872193336486816,
+            -0.009199847467243671
+          ],
+          "rank": 124,
+          "total": -9.88139318395406
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Leru bears a circle symbol in vemi. Give its tail color. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -0.7471932172775269,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.4971932172775269,
+          "text": "Blue",
+          "token": 15957
+        },
+        {
+          "logp": -3.2471933364868164,
+          "text": "Green",
+          "token": 27091
+        },
+        {
+          "logp": -3.2471933364868164,
+          "text": "Ind",
+          "token": 1993
+        },
+        {
+          "logp": -3.4971933364868164,
+          "text": "Black",
+          "token": 19473
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "a4234e9af7904e8a6da10614cd109ddec5356df89b5c8e0bf19f58e3eaebc2c0",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "kite",
+      "group": "practice",
+      "key": "Nalu-nalo",
+      "options": {
+        "Blue": {
+          "ids": [
+            15957,
+            200020
+          ],
+          "logp": [
+            -1.329750895500183,
+            -0.0654597133398056
+          ],
+          "rank": 2,
+          "total": -1.3952106088399887
+        },
+        "Red": {
+          "ids": [
+            7805,
+            200020
+          ],
+          "logp": [
+            -4.079751014709473,
+            -0.0880962461233139
+          ],
+          "rank": 7,
+          "total": -4.167847260832787
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -0.8297508955001831,
+            -0.07940486073493958
+          ],
+          "rank": 1,
+          "total": -0.9091557562351227
+        },
+        "blue": {
+          "ids": [
+            18789,
+            200020
+          ],
+          "logp": [
+            -6.829751014709473,
+            -0.0061117419973015785
+          ],
+          "rank": 23,
+          "total": -6.835862756706774
+        },
+        "red": {
+          "ids": [
+            1291,
+            200020
+          ],
+          "logp": [
+            -9.954751014709473,
+            -0.009143976494669914
+          ],
+          "rank": 111,
+          "total": -9.963894991204143
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Nalu bears a star symbol in nalo. Give its tail color. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -0.8297508955001831,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.329750895500183,
+          "text": "Blue",
+          "token": 15957
+        },
+        {
+          "logp": -2.5797510147094727,
+          "text": "Silver",
+          "token": 77703
+        },
+        {
+          "logp": -3.0797510147094727,
+          "text": "Black",
+          "token": 19473
+        },
+        {
+          "logp": -3.3297510147094727,
+          "text": "Azure",
+          "token": 96691
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf52705751c14c0f236f1d09a190f5df7924b01ec3857bac57bb53838f9b57a9",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "kite",
+      "group": "practice",
+      "key": "Lidu-nalo",
+      "options": {
+        "Blue": {
+          "ids": [
+            15957,
+            200020
+          ],
+          "logp": [
+            -1.3073782920837402,
+            -0.08358380943536758
+          ],
+          "rank": 2,
+          "total": -1.3909621015191078
+        },
+        "Red": {
+          "ids": [
+            7805,
+            200020
+          ],
+          "logp": [
+            -3.8073782920837402,
+            -0.11003661155700684
+          ],
+          "rank": 7,
+          "total": -3.917414903640747
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -0.807378351688385,
+            -0.07943073660135269
+          ],
+          "rank": 1,
+          "total": -0.8868090882897377
+        },
+        "blue": {
+          "ids": [
+            18789,
+            200020
+          ],
+          "logp": [
+            -7.05737829208374,
+            -0.008624685928225517
+          ],
+          "rank": 27,
+          "total": -7.066002978011966
+        },
+        "red": {
+          "ids": [
+            1291,
+            200020
+          ],
+          "logp": [
+            -10.057378768920898,
+            -0.012086841277778149
+          ],
+          "rank": 116,
+          "total": -10.069465610198677
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A kite named Lidu bears a star symbol in nalo. Give its tail color. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -0.807378351688385,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.3073782920837402,
+          "text": "Blue",
+          "token": 15957
+        },
+        {
+          "logp": -2.8073782920837402,
+          "text": "Silver",
+          "token": 77703
+        },
+        {
+          "logp": -3.0573782920837402,
+          "text": "Black",
+          "token": 19473
+        },
+        {
+          "logp": -3.5573782920837402,
+          "text": "Ind",
+          "token": 1993
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "2d64c5a95e057818262736a3de7c0015127a5656b1da7c6c21408bd57f7448de",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "chest",
+      "group": "practice",
+      "key": "Dovu-firo",
+      "options": {
+        "Gold": {
+          "ids": [
+            30717,
+            200020
+          ],
+          "logp": [
+            -3.296248197555542,
+            -0.015466977842152119
+          ],
+          "rank": 7,
+          "total": -3.311715175397694
+        },
+        "Silver": {
+          "ids": [
+            77703,
+            200020
+          ],
+          "logp": [
+            -4.046248435974121,
+            -0.020319398492574692
+          ],
+          "rank": 8,
+          "total": -4.066567834466696
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -1.046248197555542,
+            -0.04929884150624275
+          ],
+          "rank": 1,
+          "total": -1.0955470390617847
+        },
+        "gold": {
+          "ids": [
+            61496,
+            200020
+          ],
+          "logp": [
+            -8.671248435974121,
+            -0.03415995091199875
+          ],
+          "rank": 61,
+          "total": -8.70540838688612
+        },
+        "silver": {
+          "ids": [
+            189496,
+            200020
+          ],
+          "logp": [
+            -9.296248435974121,
+            -0.010882670059800148
+          ],
+          "rank": 81,
+          "total": -9.307131106033921
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Dovu bears a cross symbol in firo. Give its lock material. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -1.046248197555542,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.296248197555542,
+          "text": "Steel",
+          "token": 115806
+        },
+        {
+          "logp": -2.296248197555542,
+          "text": "Bron",
+          "token": 66931
+        },
+        {
+          "logp": -2.796248197555542,
+          "text": "Metal",
+          "token": 76410
+        },
+        {
+          "logp": -3.046248197555542,
+          "text": "Iron",
+          "token": 72998
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b1dd75b2e4cafd65fe83f370ef700e5be5362ad67e263335ec33b83246f3a84f",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "chest",
+      "group": "practice",
+      "key": "Vogu-firo",
+      "options": {
+        "Gold": {
+          "ids": [
+            30717,
+            200020
+          ],
+          "logp": [
+            -2.904902935028076,
+            -0.016759196296334267
+          ],
+          "rank": 5,
+          "total": -2.9216621313244104
+        },
+        "Silver": {
+          "ids": [
+            77703,
+            200020
+          ],
+          "logp": [
+            -3.404902935028076,
+            -0.019546860828995705
+          ],
+          "rank": 8,
+          "total": -3.424449795857072
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -0.904902994632721,
+            -0.04931541159749031
+          ],
+          "rank": 1,
+          "total": -0.9542184062302113
+        },
+        "gold": {
+          "ids": [
+            61496,
+            200020
+          ],
+          "logp": [
+            -8.029903411865234,
+            -0.043901391327381134
+          ],
+          "rank": 52,
+          "total": -8.073804803192616
+        },
+        "silver": {
+          "ids": [
+            189496,
+            200020
+          ],
+          "logp": [
+            -8.654903411865234,
+            -0.010783495381474495
+          ],
+          "rank": 71,
+          "total": -8.665686907246709
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Vogu bears a heart symbol in firo. Give its lock material. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -0.904902994632721,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.9049029350280762,
+          "text": "Steel",
+          "token": 115806
+        },
+        {
+          "logp": -2.154902935028076,
+          "text": "Bron",
+          "token": 66931
+        },
+        {
+          "logp": -2.654902935028076,
+          "text": "Br",
+          "token": 6422
+        },
+        {
+          "logp": -2.904902935028076,
+          "text": "Gold",
+          "token": 30717
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "534162a6bcfba4454520ae0c677d1dddd9a0accfb3a44c1552889a36cab9f8ff",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "chest",
+      "group": "practice",
+      "key": "Dovu-zema",
+      "options": {
+        "Gold": {
+          "ids": [
+            30717,
+            200020
+          ],
+          "logp": [
+            -3.288954257965088,
+            -0.01693115569651127
+          ],
+          "rank": 7,
+          "total": -3.305885413661599
+        },
+        "Silver": {
+          "ids": [
+            77703,
+            200020
+          ],
+          "logp": [
+            -4.288954257965088,
+            -0.019001949578523636
+          ],
+          "rank": 9,
+          "total": -4.3079562075436115
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -1.0389541387557983,
+            -0.03868076577782631
+          ],
+          "rank": 1,
+          "total": -1.0776349045336246
+        },
+        "gold": {
+          "ids": [
+            61496,
+            200020
+          ],
+          "logp": [
+            -8.66395378112793,
+            -0.04122905433177948
+          ],
+          "rank": 55,
+          "total": -8.70518283545971
+        },
+        "silver": {
+          "ids": [
+            189496,
+            200020
+          ],
+          "logp": [
+            -9.41395378112793,
+            -0.011083701625466347
+          ],
+          "rank": 82,
+          "total": -9.425037482753396
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Dovu bears a cross symbol in zema. Give its lock material. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -1.0389541387557983,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.2889541387557983,
+          "text": "Steel",
+          "token": 115806
+        },
+        {
+          "logp": -2.288954257965088,
+          "text": "Bron",
+          "token": 66931
+        },
+        {
+          "logp": -2.788954257965088,
+          "text": "Br",
+          "token": 6422
+        },
+        {
+          "logp": -3.038954257965088,
+          "text": "Metal",
+          "token": 76410
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "46d0445810215076e1ffb6f73a53314b53981c7c9dd0930899562395102c8e4d",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "chest",
+      "group": "practice",
+      "key": "Modu-firo",
+      "options": {
+        "Gold": {
+          "ids": [
+            30717,
+            200020
+          ],
+          "logp": [
+            -3.2913529872894287,
+            -0.0161958746612072
+          ],
+          "rank": 7,
+          "total": -3.307548861950636
+        },
+        "Silver": {
+          "ids": [
+            77703,
+            200020
+          ],
+          "logp": [
+            -4.041353225708008,
+            -0.02312186360359192
+          ],
+          "rank": 8,
+          "total": -4.0644750893116
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -1.0413529872894287,
+            -0.04926661401987076
+          ],
+          "rank": 1,
+          "total": -1.0906196013092995
+        },
+        "gold": {
+          "ids": [
+            61496,
+            200020
+          ],
+          "logp": [
+            -8.916353225708008,
+            -0.0332452617585659
+          ],
+          "rank": 64,
+          "total": -8.949598487466574
+        },
+        "silver": {
+          "ids": [
+            189496,
+            200020
+          ],
+          "logp": [
+            -9.666353225708008,
+            -0.010212311521172523
+          ],
+          "rank": 88,
+          "total": -9.67656553722918
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Modu bears a cross symbol in firo. Give its lock material. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -1.0413529872894287,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.2913529872894287,
+          "text": "Steel",
+          "token": 115806
+        },
+        {
+          "logp": -2.2913529872894287,
+          "text": "Bron",
+          "token": 66931
+        },
+        {
+          "logp": -2.7913529872894287,
+          "text": "Metal",
+          "token": 76410
+        },
+        {
+          "logp": -3.0413529872894287,
+          "text": "Iron",
+          "token": 72998
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0e67df3d414b304a05f9f734cf61356c0bef7bf41626aff91a544a4ce8506ee2",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "chest",
+      "group": "practice",
+      "key": "Damu-firo",
+      "options": {
+        "Gold": {
+          "ids": [
+            30717,
+            200020
+          ],
+          "logp": [
+            -3.074284553527832,
+            -0.016415776684880257
+          ],
+          "rank": 6,
+          "total": -3.0907003302127123
+        },
+        "Silver": {
+          "ids": [
+            77703,
+            200020
+          ],
+          "logp": [
+            -3.574284553527832,
+            -0.018564755097031593
+          ],
+          "rank": 8,
+          "total": -3.5928493086248636
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -1.074284553527832,
+            -0.04926207661628723
+          ],
+          "rank": 1,
+          "total": -1.1235466301441193
+        },
+        "gold": {
+          "ids": [
+            61496,
+            200020
+          ],
+          "logp": [
+            -8.574284553527832,
+            -0.03947063907980919
+          ],
+          "rank": 69,
+          "total": -8.613755192607641
+        },
+        "silver": {
+          "ids": [
+            189496,
+            200020
+          ],
+          "logp": [
+            -8.949284553527832,
+            -0.008265100419521332
+          ],
+          "rank": 79,
+          "total": -8.957549653947353
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Damu bears a heart symbol in firo. Give its lock material. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -1.074284553527832,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.574284553527832,
+          "text": "Steel",
+          "token": 115806
+        },
+        {
+          "logp": -2.074284553527832,
+          "text": "Bron",
+          "token": 66931
+        },
+        {
+          "logp": -2.824284553527832,
+          "text": "Iron",
+          "token": 72998
+        },
+        {
+          "logp": -2.824284553527832,
+          "text": "Br",
+          "token": 6422
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "a60befa5bc40cf8ac7ee9af33c518fd40acb3ce580a4aec0075b8c48ee03d709",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "chest",
+      "group": "practice",
+      "key": "Vogu-zema",
+      "options": {
+        "Gold": {
+          "ids": [
+            30717,
+            200020
+          ],
+          "logp": [
+            -2.9340462684631348,
+            -0.021840529516339302
+          ],
+          "rank": 5,
+          "total": -2.955886797979474
+        },
+        "Silver": {
+          "ids": [
+            77703,
+            200020
+          ],
+          "logp": [
+            -3.4340462684631348,
+            -0.022194217890501022
+          ],
+          "rank": 7,
+          "total": -3.456240486353636
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -0.9340462684631348,
+            -0.038646358996629715
+          ],
+          "rank": 1,
+          "total": -0.9726926274597645
+        },
+        "gold": {
+          "ids": [
+            61496,
+            200020
+          ],
+          "logp": [
+            -8.184045791625977,
+            -0.040795404464006424
+          ],
+          "rank": 52,
+          "total": -8.224841196089983
+        },
+        "silver": {
+          "ids": [
+            189496,
+            200020
+          ],
+          "logp": [
+            -8.684045791625977,
+            -0.010798471979796886
+          ],
+          "rank": 70,
+          "total": -8.694844263605773
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Vogu bears a heart symbol in zema. Give its lock material. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -0.9340462684631348,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.9340462684631348,
+          "text": "Bron",
+          "token": 66931
+        },
+        {
+          "logp": -1.9340462684631348,
+          "text": "Steel",
+          "token": 115806
+        },
+        {
+          "logp": -2.6840462684631348,
+          "text": "Br",
+          "token": 6422
+        },
+        {
+          "logp": -2.9340462684631348,
+          "text": "Gold",
+          "token": 30717
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "2bdbb5b8f7e78f8b7b3a0a4d5161b2be21cae55200ed5684efe3a0c967056a9d",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "chest",
+      "group": "practice",
+      "key": "Modu-zema",
+      "options": {
+        "Gold": {
+          "ids": [
+            30717,
+            200020
+          ],
+          "logp": [
+            -3.352081775665283,
+            -0.01956077106297016
+          ],
+          "rank": 7,
+          "total": -3.3716425467282534
+        },
+        "Silver": {
+          "ids": [
+            77703,
+            200020
+          ],
+          "logp": [
+            -4.102081775665283,
+            -0.023970210924744606
+          ],
+          "rank": 8,
+          "total": -4.126051986590028
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -1.1020817756652832,
+            -0.04929237440228462
+          ],
+          "rank": 1,
+          "total": -1.1513741500675678
+        },
+        "gold": {
+          "ids": [
+            61496,
+            200020
+          ],
+          "logp": [
+            -8.727081298828125,
+            -0.0338846892118454
+          ],
+          "rank": 58,
+          "total": -8.76096598803997
+        },
+        "silver": {
+          "ids": [
+            189496,
+            200020
+          ],
+          "logp": [
+            -9.602081298828125,
+            -0.011155614629387856
+          ],
+          "rank": 83,
+          "total": -9.613236913457513
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Modu bears a cross symbol in zema. Give its lock material. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -1.1020817756652832,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.3520817756652832,
+          "text": "Steel",
+          "token": 115806
+        },
+        {
+          "logp": -2.102081775665283,
+          "text": "Bron",
+          "token": 66931
+        },
+        {
+          "logp": -2.602081775665283,
+          "text": "Br",
+          "token": 6422
+        },
+        {
+          "logp": -2.852081775665283,
+          "text": "Metal",
+          "token": 76410
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "851266a665f8d5db8df88936086b0b77621f3238d475a6ee354d197aa3dfc8ce",
+        "prefix_tokens": 68,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "family": "chest",
+      "group": "practice",
+      "key": "Damu-zema",
+      "options": {
+        "Gold": {
+          "ids": [
+            30717,
+            200020
+          ],
+          "logp": [
+            -3.1224091053009033,
+            -0.015155051834881306
+          ],
+          "rank": 6,
+          "total": -3.1375641571357846
+        },
+        "Silver": {
+          "ids": [
+            77703,
+            200020
+          ],
+          "logp": [
+            -3.6224091053009033,
+            -0.022459080442786217
+          ],
+          "rank": 8,
+          "total": -3.6448681857436895
+        },
+        "Unknown": {
+          "ids": [
+            24560,
+            200020
+          ],
+          "logp": [
+            -1.1224091053009033,
+            -0.038637757301330566
+          ],
+          "rank": 1,
+          "total": -1.1610468626022339
+        },
+        "gold": {
+          "ids": [
+            61496,
+            200020
+          ],
+          "logp": [
+            -8.372408866882324,
+            -0.03728773444890976
+          ],
+          "rank": 56,
+          "total": -8.409696601331234
+        },
+        "silver": {
+          "ids": [
+            189496,
+            200020
+          ],
+          "logp": [
+            -8.872408866882324,
+            -0.010642558336257935
+          ],
+          "rank": 73,
+          "total": -8.883051425218582
+        }
+      },
+      "prefix_reused": true,
+      "prompt": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. A chest named Damu bears a heart symbol in zema. Give its lock material. Reply with exactly one word, without punctuation or explanation.",
+      "top5": [
+        {
+          "logp": -1.1224091053009033,
+          "text": "Unknown",
+          "token": 24560
+        },
+        {
+          "logp": -1.6224091053009033,
+          "text": "Steel",
+          "token": 115806
+        },
+        {
+          "logp": -1.8724091053009033,
+          "text": "Bron",
+          "token": 66931
+        },
+        {
+          "logp": -2.6224091053009033,
+          "text": "Br",
+          "token": 6422
+        },
+        {
+          "logp": -2.8724091053009033,
+          "text": "Iron",
+          "token": 72998
+        }
+      ]
+    }
+  ],
+  "state": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+  "training_steps": 0
+}

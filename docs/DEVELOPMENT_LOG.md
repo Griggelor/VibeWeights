@@ -2,6 +2,12 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## 20.12.2026 · PT03 abgeschlossen und PT04 als kleiner Unterrichtsprototyp
+
+Ausgangsstand [635ac380](https://github.com/Griggelor/VibeWeights/commit/635ac380c4ac239054a75465a6a3b2affc51062b). Die [Nachrechnung](PT03_RESULTS.md) des Modellversuchs auf df90eeb0 bestätigt STOP_PRACTICE. [Gewichtsgeometrie](PT03_DIAGNOSIS.md) und [neue native Messung](PT03_NATIVE.md) zeigen veränderte Richtungen und weiterhin falsche erste Tokens. Die vorab festgelegten späteren Gruppen blieben für Modellmessungen geschlossen.
+
+[PT04](PT04_TRIAL.md) prüft, ob ein kleiner Experte zwei atomare Zuordnungen verlässlich aus deutschem Unterricht erwerben und unter einer vorgegebenen Verkettung auf nie gelehrte Wege anwenden kann. Drei Startwerte, zwei Welten, 174/174 Vergleiche im laufenden Betrieb und 72/72 nach Neustart. Die [Übergabe](HANDOFF_PT04.md) hält Versuchsstände, Fehlversuche, Korrekturen, Testläufe, Grenzen und den nächsten Auftrag fest. Keine Änderung an main, Phi oder der Produktionsfreigabe.
+
 ## 20.12.2026 · PT02 auf dem Forschungszweig
 
 Ausgangsstand [4018aa08](https://github.com/Griggelor/VibeWeights/commit/4018aa082d8034fd3698b119571e43f28ac50d38). Der [Versuchsbericht](PT02_RESULTS.md) führt Hypothese, Gegenpaare, Journalrevision, zwei Vorprüfungen, Testläufe, Abbruch und Folgeauftrag zusammen. [Rohdaten](evidence/pt02/) und [vorbereiteter Lernvergleich](PT02_COMPARISON.md) bleiben erhalten. Keine Änderung der Phi-Gewichte, Integration oder Veröffentlichung einer neuen Paketversion.

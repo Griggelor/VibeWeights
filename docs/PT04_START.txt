@@ -1,0 +1,66 @@
+VibeWeights · Unterricht auf Deutsch
+Forschungsprototyp PT04 · 20. Dezember 2026
+
+Zum Ausprobieren reicht Python 3.10 oder neuer. Das Programm läuft lokal
+ohne Netzwerk, externe Modelle und Paketinstallation. Bitte fiktive Daten
+verwenden. Die Modelldatei enthält die gelernten Namen und Zuordnungen.
+
+In Windows PowerShell den Download-Ordner öffnen. Die ZIP-Datei lässt
+sich direkt als Programm verwenden. Bei Bedarf py durch python oder
+python3 ersetzen.
+
+    py VibeWeights-PT04.zip --save erste.json
+
+Diese Zeilen einzeln eingeben. Die beiden Ja bestätigen den Unterricht.
+
+    In Nord trägt Paket Mira das Zeichen Stern.
+    Ja
+    In Nord gehen Pakete mit Stern nach Berlin.
+    Ja
+    Wohin geht Paket Mira in Nord?
+    Ende
+
+Jetzt kennt der Experte Berlin. Ende schreibt die Datei. Die originale
+Version bleibt beim Weiterlernen erhalten. Immer einen neuen Namen wählen.
+
+    py VibeWeights-PT04.zip --resume erste.json --save zweite.json
+
+    Korrektur: In Nord gehen Pakete mit Stern nach Bonn.
+    Ja
+    Wohin geht Paket Mira in Nord?
+    Vergiss das Ziel für Stern in Nord.
+    Ja
+    Wohin geht Paket Mira in Nord?
+    Ende
+
+Die beiden Antworten sollten Bonn und Unbekannt. sein. Eine gespeicherte
+Version kann für Fragen ohne Unterricht geladen werden.
+
+    py VibeWeights-PT04.zip --model erste.json
+
+    Wohin geht Paket Mira in Nord?
+    Wohin geht Paket Mira in Süd?
+    Ende
+
+In Nord gilt in der ersten Datei weiterhin Berlin. Süd ist unbekannt.
+Ein Widerruf in einem neueren Modell ändert keine alten Dateien.
+
+Weitere Beispiele
+
+    Paket Nova hat in Süd das Zeichen Mond.
+    Pakete mit Mond gehen in Süd nach Köln.
+    Welches Zeichen trägt Paket Nova in Süd?
+    Wohin gehen Pakete mit Mond in Süd?
+    In Süd: Wohin geht Paket Nova?
+    Vergiss das Zeichen von Paket Nova in Süd.
+
+Jede Aussage mit Ja bestätigen oder mit Nein verwerfen. Ein Name besteht
+aus einem Wort mit höchstens 32 Buchstaben. Der Experte unterstützt 64
+aktive Zuordnungen. Er lernt die Zuordnungen in den Gewichten. Die
+Satzmuster und die Kombination aus Zeichen und Ziel sind vorgegeben.
+Es gibt keine Mikrofonfunktion. Für das Journal ist das GitHub-Projekt
+erforderlich. Die Modellprüfung erkennt versehentliche Änderungen, sie
+bestätigt keine Herkunft. Nur eigene Modelle laden.
+
+https://github.com/Griggelor/VibeWeights/pull/914
+Apache License 2.0 · https://www.apache.org/licenses/LICENSE-2.0
