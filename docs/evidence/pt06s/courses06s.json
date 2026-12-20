@@ -1,0 +1,342 @@
+[
+  {
+    "kind": "sign",
+    "teach": [
+      {
+        "text": "Welche Angabe zu Paket Ada in Albrecht nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Albrecht trägt Paket Ada das Zeichen Stern.",
+        "decoy": "In Albrecht trägt Paket Ada das Zeichen Kreuz."
+      },
+      {
+        "text": "Welche Angabe zu Paket Benno in Britta nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Britta trägt Paket Benno das Zeichen Welle.",
+        "decoy": "In Britta trägt Paket Benno das Zeichen Pfeil."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Angabe zu Paket Clara in Cosima nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Cosima trägt Paket Clara das Zeichen Raute.",
+        "decoy": "In Cosima trägt Paket Clara das Zeichen Spirale."
+      },
+      {
+        "text": "Welche Angabe zu Paket David in Dora nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Dora trägt Paket David das Zeichen Segel.",
+        "decoy": "In Dora trägt Paket David das Zeichen Mond."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Angabe zu Paket Elina in Edgar nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Edgar trägt Paket Elina das Zeichen Sonne.",
+        "decoy": "In Edgar trägt Paket Elina das Zeichen Baum."
+      },
+      {
+        "text": "Welche Angabe zu Paket Fiete in Fiona nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Fiona trägt Paket Fiete das Zeichen Blume.",
+        "decoy": "In Fiona trägt Paket Fiete das Zeichen Wolkenkranz."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Angabe zu Paket Greta in Gunnar nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Gunnar trägt Paket Greta das Zeichen Schlüssel.",
+        "decoy": "In Gunnar trägt Paket Greta das Zeichen Schirm."
+      },
+      {
+        "text": "Welche Angabe zu Paket Hugo in Helene nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Helene trägt Paket Hugo das Zeichen Berg.",
+        "decoy": "In Helene trägt Paket Hugo das Zeichen Brücke."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Angabe zu Paket Ilka in Irma nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Irma trägt Paket Ilka das Zeichen Leuchtturm.",
+        "decoy": "In Irma trägt Paket Ilka das Zeichen Blattkranz."
+      },
+      {
+        "text": "Welche Angabe zu Paket Joris in Jule nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Jule trägt Paket Joris das Zeichen Kelch.",
+        "decoy": "In Jule trägt Paket Joris das Zeichen Haus."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Angabe zu Paket Kira in Konrad nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Konrad trägt Paket Kira das Zeichen Blitz.",
+        "decoy": "In Konrad trägt Paket Kira das Zeichen Flügel."
+      },
+      {
+        "text": "Welche Angabe zu Paket Linus in Livia nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Livia trägt Paket Linus das Zeichen Säule.",
+        "decoy": "In Livia trägt Paket Linus das Zeichen Fahnenmast."
+      },
+      {
+        "text": "Welche Angabe zu Paket Mara in Mats nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Mats trägt Paket Mara das Zeichen Gabel.",
+        "decoy": "In Mats trägt Paket Mara das Zeichen Leiter."
+      },
+      {
+        "text": "Welche Angabe zu Paket Niko in Nora nennt das Zeichen, wenn die Farbe bekannt ist?",
+        "fact": "In Nora trägt Paket Niko das Zeichen Buch.",
+        "decoy": "In Nora trägt Paket Niko das Zeichen Pinsel."
+      }
+    ]
+  },
+  {
+    "kind": "color",
+    "teach": [
+      {
+        "text": "Welche Angabe zu Paket Ada in Albrecht nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Albrecht hat Paket Ada die Farbe Rot.",
+        "decoy": "In Albrecht hat Paket Ada die Farbe Blau."
+      },
+      {
+        "text": "Welche Angabe zu Paket Benno in Britta nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Britta hat Paket Benno die Farbe Gelb.",
+        "decoy": "In Britta hat Paket Benno die Farbe Grün."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Angabe zu Paket Clara in Cosima nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Cosima hat Paket Clara die Farbe Weiß.",
+        "decoy": "In Cosima hat Paket Clara die Farbe Schwarz."
+      },
+      {
+        "text": "Welche Angabe zu Paket David in Dora nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Dora hat Paket David die Farbe Lila.",
+        "decoy": "In Dora hat Paket David die Farbe Orange."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Angabe zu Paket Elina in Edgar nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Edgar hat Paket Elina die Farbe Grau.",
+        "decoy": "In Edgar hat Paket Elina die Farbe Braun."
+      },
+      {
+        "text": "Welche Angabe zu Paket Fiete in Fiona nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Fiona hat Paket Fiete die Farbe Rosa.",
+        "decoy": "In Fiona hat Paket Fiete die Farbe Violett."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Angabe zu Paket Greta in Gunnar nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Gunnar hat Paket Greta die Farbe Türkis.",
+        "decoy": "In Gunnar hat Paket Greta die Farbe Beige."
+      },
+      {
+        "text": "Welche Angabe zu Paket Hugo in Helene nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Helene hat Paket Hugo die Farbe Koralle.",
+        "decoy": "In Helene hat Paket Hugo die Farbe Ocker."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Angabe zu Paket Ilka in Irma nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Irma hat Paket Ilka die Farbe Purpur.",
+        "decoy": "In Irma hat Paket Ilka die Farbe Silber."
+      },
+      {
+        "text": "Welche Angabe zu Paket Joris in Jule nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Jule hat Paket Joris die Farbe Gold.",
+        "decoy": "In Jule hat Paket Joris die Farbe Bronze."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Angabe zu Paket Kira in Konrad nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Konrad hat Paket Kira die Farbe Indigo.",
+        "decoy": "In Konrad hat Paket Kira die Farbe Azur."
+      },
+      {
+        "text": "Welche Angabe zu Paket Linus in Livia nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Livia hat Paket Linus die Farbe Oliv.",
+        "decoy": "In Livia hat Paket Linus die Farbe Mint."
+      },
+      {
+        "text": "Welche Angabe zu Paket Mara in Mats nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Mats hat Paket Mara die Farbe Petrol.",
+        "decoy": "In Mats hat Paket Mara die Farbe Magenta."
+      },
+      {
+        "text": "Welche Angabe zu Paket Niko in Nora nennt die Farbe, wenn das Zeichen bekannt ist?",
+        "fact": "In Nora hat Paket Niko die Farbe Flieder.",
+        "decoy": "In Nora hat Paket Niko die Farbe Kupfer."
+      }
+    ]
+  },
+  {
+    "kind": "food",
+    "teach": [
+      {
+        "text": "Welche Angabe zu Tier Odin in Olaf nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Olaf hat Tier Odin das Futter Apfel.",
+        "decoy": "In Olaf hat Tier Odin das Futter Birne."
+      },
+      {
+        "text": "Welche Angabe zu Tier Paula in Pia nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Pia hat Tier Paula das Futter Möhre.",
+        "decoy": "In Pia hat Tier Paula das Futter Hafer."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Angabe zu Tier Rieke in Richard nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Richard hat Tier Rieke das Futter Hirse.",
+        "decoy": "In Richard hat Tier Rieke das Futter Klee."
+      },
+      {
+        "text": "Welche Angabe zu Tier Sören in Saskia nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Saskia hat Tier Sören das Futter Salat.",
+        "decoy": "In Saskia hat Tier Sören das Futter Kürbis."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Angabe zu Tier Tabea in Theo nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Theo hat Tier Tabea das Futter Banane.",
+        "decoy": "In Theo hat Tier Tabea das Futter Beere."
+      },
+      {
+        "text": "Welche Angabe zu Tier Ulf in Ulrike nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Ulrike hat Tier Ulf das Futter Brokkoli.",
+        "decoy": "In Ulrike hat Tier Ulf das Futter Erbse."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Angabe zu Tier Vera in Volker nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Volker hat Tier Vera das Futter Fenchel.",
+        "decoy": "In Volker hat Tier Vera das Futter Gerste."
+      },
+      {
+        "text": "Welche Angabe zu Tier Wilma in Wiebke nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Wiebke hat Tier Wilma das Futter Gurke.",
+        "decoy": "In Wiebke hat Tier Wilma das Futter Himbeere."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Angabe zu Tier Xenia in Yara nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Yara hat Tier Xenia das Futter Kartoffel.",
+        "decoy": "In Yara hat Tier Xenia das Futter Kirsche."
+      },
+      {
+        "text": "Welche Angabe zu Tier Yannik in Zacharias nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Zacharias hat Tier Yannik das Futter Kohl.",
+        "decoy": "In Zacharias hat Tier Yannik das Futter Mais."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Angabe zu Tier Zelda in Agnes nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Agnes hat Tier Zelda das Futter Mango.",
+        "decoy": "In Agnes hat Tier Zelda das Futter Melone."
+      },
+      {
+        "text": "Welche Angabe zu Tier Anton in Boris nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Boris hat Tier Anton das Futter Nuss.",
+        "decoy": "In Boris hat Tier Anton das Futter Paprika."
+      },
+      {
+        "text": "Welche Angabe zu Tier Bela in Cora nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Cora hat Tier Bela das Futter Pflaume.",
+        "decoy": "In Cora hat Tier Bela das Futter Quitte."
+      },
+      {
+        "text": "Welche Angabe zu Tier Cecilie in Dagmar nennt das Futter, wenn das Spielzeug bekannt ist?",
+        "fact": "In Dagmar hat Tier Cecilie das Futter Rettich.",
+        "decoy": "In Dagmar hat Tier Cecilie das Futter Sellerie."
+      }
+    ]
+  },
+  {
+    "kind": "toy",
+    "teach": [
+      {
+        "text": "Welche Angabe zu Tier Odin in Olaf nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Olaf hat Tier Odin das Spielzeug Ball.",
+        "decoy": "In Olaf hat Tier Odin das Spielzeug Seil."
+      },
+      {
+        "text": "Welche Angabe zu Tier Paula in Pia nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Pia hat Tier Paula das Spielzeug Puppe.",
+        "decoy": "In Pia hat Tier Paula das Spielzeug Würfel."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Angabe zu Tier Rieke in Richard nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Richard hat Tier Rieke das Spielzeug Ring.",
+        "decoy": "In Richard hat Tier Rieke das Spielzeug Trommel."
+      },
+      {
+        "text": "Welche Angabe zu Tier Sören in Saskia nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Saskia hat Tier Sören das Spielzeug Bauklotz.",
+        "decoy": "In Saskia hat Tier Sören das Spielzeug Kreisel."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Angabe zu Tier Tabea in Theo nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Theo hat Tier Tabea das Spielzeug Auto.",
+        "decoy": "In Theo hat Tier Tabea das Spielzeug Boot."
+      },
+      {
+        "text": "Welche Angabe zu Tier Ulf in Ulrike nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Ulrike hat Tier Ulf das Spielzeug Drachen.",
+        "decoy": "In Ulrike hat Tier Ulf das Spielzeug Eimer."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Angabe zu Tier Vera in Volker nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Volker hat Tier Vera das Spielzeug Fahne.",
+        "decoy": "In Volker hat Tier Vera das Spielzeug Flöte."
+      },
+      {
+        "text": "Welche Angabe zu Tier Wilma in Wiebke nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Wiebke hat Tier Wilma das Spielzeug Schaukel.",
+        "decoy": "In Wiebke hat Tier Wilma das Spielzeug Hütchen."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Angabe zu Tier Xenia in Yara nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Yara hat Tier Xenia das Spielzeug Jojo.",
+        "decoy": "In Yara hat Tier Xenia das Spielzeug Kaleidoskop."
+      },
+      {
+        "text": "Welche Angabe zu Tier Yannik in Zacharias nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Zacharias hat Tier Yannik das Spielzeug Kegel.",
+        "decoy": "In Zacharias hat Tier Yannik das Spielzeug Kette."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Angabe zu Tier Zelda in Agnes nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Agnes hat Tier Zelda das Spielzeug Klapper.",
+        "decoy": "In Agnes hat Tier Zelda das Spielzeug Laterne."
+      },
+      {
+        "text": "Welche Angabe zu Tier Anton in Boris nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Boris hat Tier Anton das Spielzeug Murmel.",
+        "decoy": "In Boris hat Tier Anton das Spielzeug Puzzle."
+      },
+      {
+        "text": "Welche Angabe zu Tier Bela in Cora nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Cora hat Tier Bela das Spielzeug Rassel.",
+        "decoy": "In Cora hat Tier Bela das Spielzeug Roboter."
+      },
+      {
+        "text": "Welche Angabe zu Tier Cecilie in Dagmar nennt das Spielzeug, wenn das Futter bekannt ist?",
+        "fact": "In Dagmar hat Tier Cecilie das Spielzeug Roller.",
+        "decoy": "In Dagmar hat Tier Cecilie das Spielzeug Schlitten."
+      }
+    ]
+  }
+]
