@@ -1,0 +1,358 @@
+[
+  {
+    "kind": "sign",
+    "forms": [
+      "An welchem Zeichen erkennt man Paket {key} im Bestand von {world}?",
+      "In {world} liegt Paket {key}: Was ist sein Zeichen?"
+    ],
+    "teach": [
+      {
+        "text": "Welche Notiz zu Paket Abelo in Aduno bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Aduno trägt Paket Abelo das Zeichen Schneeflocke.",
+        "decoy": "In Aduno trägt Paket Abelo das Zeichen Herz."
+      },
+      {
+        "text": "Welche Notiz zu Paket Bafira in Benuro bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Benuro trägt Paket Bafira das Zeichen Fisch.",
+        "decoy": "In Benuro trägt Paket Bafira das Zeichen Vogel."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Notiz zu Paket Cazeli in Cedavo bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Cedavo trägt Paket Cazeli das Zeichen Sternschnuppe.",
+        "decoy": "In Cedavo trägt Paket Cazeli das Zeichen Hufeisen."
+      },
+      {
+        "text": "Welche Notiz zu Paket Dofina in Dusaro bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Dusaro trägt Paket Dofina das Zeichen Sonneblume.",
+        "decoy": "In Dusaro trägt Paket Dofina das Zeichen Kleeblatt."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Notiz zu Paket Efali in Enavo bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Enavo trägt Paket Efali das Zeichen Fackel.",
+        "decoy": "In Enavo trägt Paket Efali das Zeichen Tamburin."
+      },
+      {
+        "text": "Welche Notiz zu Paket Fadeli in Fenura bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Fenura trägt Paket Fadeli das Zeichen Schloss.",
+        "decoy": "In Fenura trägt Paket Fadeli das Zeichen Zahnrad."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Notiz zu Paket Gabelo in Genira bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Genira trägt Paket Gabelo das Zeichen Kompass.",
+        "decoy": "In Genira trägt Paket Gabelo das Zeichen Notenschlüssel."
+      },
+      {
+        "text": "Welche Notiz zu Paket Hafilo in Henavo bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Henavo trägt Paket Hafilo das Zeichen Wimpel.",
+        "decoy": "In Henavo trägt Paket Hafilo das Zeichen Leier."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Notiz zu Paket Ibaro in Inela bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Inela trägt Paket Ibaro das Zeichen Mühle.",
+        "decoy": "In Inela trägt Paket Ibaro das Zeichen Pfote."
+      },
+      {
+        "text": "Welche Notiz zu Paket Jofira in Junavo bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Junavo trägt Paket Jofira das Zeichen Regenbogen.",
+        "decoy": "In Junavo trägt Paket Jofira das Zeichen Sandale."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Notiz zu Paket Kafilo in Kenura bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Kenura trägt Paket Kafilo das Zeichen Flagge.",
+        "decoy": "In Kenura trägt Paket Kafilo das Zeichen Ruder."
+      },
+      {
+        "text": "Welche Notiz zu Paket Lafiro in Lunavo bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Lunavo trägt Paket Lafiro das Zeichen Schneeball.",
+        "decoy": "In Lunavo trägt Paket Lafiro das Zeichen Schwan."
+      },
+      {
+        "text": "Welche Notiz zu Paket Mabelo in Menira bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Menira trägt Paket Mabelo das Zeichen Taube.",
+        "decoy": "In Menira trägt Paket Mabelo das Zeichen Trompete."
+      },
+      {
+        "text": "Welche Notiz zu Paket Nofira in Nunavo bestimmt das Zeichen, während die Farbe schon festliegt?",
+        "fact": "In Nunavo trägt Paket Nofira das Zeichen Violine.",
+        "decoy": "In Nunavo trägt Paket Nofira das Zeichen Würfelzucker."
+      }
+    ]
+  },
+  {
+    "kind": "color",
+    "forms": [
+      "Für Paket {key} im Verzeichnis von {world}: Welche Farbe ist eingetragen?",
+      "Welche Farbangabe gehört in {world} zu Paket {key}?"
+    ],
+    "teach": [
+      {
+        "text": "Welche Notiz zu Paket Abelo in Aduno bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Aduno hat Paket Abelo die Farbe Himmelblau.",
+        "decoy": "In Aduno hat Paket Abelo die Farbe Kirschrot."
+      },
+      {
+        "text": "Welche Notiz zu Paket Bafira in Benuro bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Benuro hat Paket Bafira die Farbe Grasgrün.",
+        "decoy": "In Benuro hat Paket Bafira die Farbe Creme."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Notiz zu Paket Cazeli in Cedavo bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Cedavo hat Paket Cazeli die Farbe Honiggelb.",
+        "decoy": "In Cedavo hat Paket Cazeli die Farbe Eisblau."
+      },
+      {
+        "text": "Welche Notiz zu Paket Dofina in Dusaro bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Dusaro hat Paket Dofina die Farbe Dunkelrot.",
+        "decoy": "In Dusaro hat Paket Dofina die Farbe Hellgrün."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Notiz zu Paket Efali in Enavo bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Enavo hat Paket Efali die Farbe Sepia.",
+        "decoy": "In Enavo hat Paket Efali die Farbe Terrakotta."
+      },
+      {
+        "text": "Welche Notiz zu Paket Fadeli in Fenura bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Fenura hat Paket Fadeli die Farbe Zinnober.",
+        "decoy": "In Fenura hat Paket Fadeli die Farbe Ultramarin."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Notiz zu Paket Gabelo in Genira bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Genira hat Paket Gabelo die Farbe Perlgrau.",
+        "decoy": "In Genira hat Paket Gabelo die Farbe Saphirblau."
+      },
+      {
+        "text": "Welche Notiz zu Paket Hafilo in Henavo bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Henavo hat Paket Hafilo die Farbe Tintenblau.",
+        "decoy": "In Henavo hat Paket Hafilo die Farbe Limettengrün."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Notiz zu Paket Ibaro in Inela bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Inela hat Paket Ibaro die Farbe Rostrot.",
+        "decoy": "In Inela hat Paket Ibaro die Farbe Himmelgrau."
+      },
+      {
+        "text": "Welche Notiz zu Paket Jofira in Junavo bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Junavo hat Paket Jofira die Farbe Maisgelb.",
+        "decoy": "In Junavo hat Paket Jofira die Farbe Brombeerrot."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Notiz zu Paket Kafilo in Kenura bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Kenura hat Paket Kafilo die Farbe Apfelgrün.",
+        "decoy": "In Kenura hat Paket Kafilo die Farbe Flaschengrün."
+      },
+      {
+        "text": "Welche Notiz zu Paket Lafiro in Lunavo bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Lunavo hat Paket Lafiro die Farbe Dunkelviolett.",
+        "decoy": "In Lunavo hat Paket Lafiro die Farbe Hellblau."
+      },
+      {
+        "text": "Welche Notiz zu Paket Mabelo in Menira bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Menira hat Paket Mabelo die Farbe Ozeanblau.",
+        "decoy": "In Menira hat Paket Mabelo die Farbe Stahlgrau."
+      },
+      {
+        "text": "Welche Notiz zu Paket Nofira in Nunavo bestimmt die Farbe, während das Zeichen schon festliegt?",
+        "fact": "In Nunavo hat Paket Nofira die Farbe Schiefergrau.",
+        "decoy": "In Nunavo hat Paket Nofira die Farbe Mandarinorange."
+      }
+    ]
+  },
+  {
+    "kind": "food",
+    "forms": [
+      "Was bekommt Tier {key} im Bereich {world} als Futter?",
+      "In {world} wird Tier {key} versorgt; welches Futter erhält es?"
+    ],
+    "teach": [
+      {
+        "text": "Welche Notiz zu Tier Obelio in Orunia bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Orunia hat Tier Obelio das Futter Löwenzahn.",
+        "decoy": "In Orunia hat Tier Obelio das Futter Luzerne."
+      },
+      {
+        "text": "Welche Notiz zu Tier Pafiro in Penula bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Penula hat Tier Pafiro das Futter Brennnessel.",
+        "decoy": "In Penula hat Tier Pafiro das Futter Wegerich."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Notiz zu Tier Qamiro in Qenila bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Qenila hat Tier Qamiro das Futter Kamille.",
+        "decoy": "In Qenila hat Tier Qamiro das Futter Maiskolben."
+      },
+      {
+        "text": "Welche Notiz zu Tier Rofino in Runela bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Runela hat Tier Rofino das Futter Weizenkorn.",
+        "decoy": "In Runela hat Tier Rofino das Futter Roggenkorn."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Notiz zu Tier Safiro in Senulo bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Senulo hat Tier Safiro das Futter Dill.",
+        "decoy": "In Senulo hat Tier Safiro das Futter Basilikum."
+      },
+      {
+        "text": "Welche Notiz zu Tier Tafina in Teniro bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Teniro hat Tier Tafina das Futter Minze.",
+        "decoy": "In Teniro hat Tier Tafina das Futter Thymian."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Notiz zu Tier Ubelio in Unaria bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Unaria hat Tier Ubelio das Futter Oregano.",
+        "decoy": "In Unaria hat Tier Ubelio das Futter Rosmarin."
+      },
+      {
+        "text": "Welche Notiz zu Tier Vafilo in Venura bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Venura hat Tier Vafilo das Futter Rucola.",
+        "decoy": "In Venura hat Tier Vafilo das Futter Feldsalat."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Notiz zu Tier Wafino in Wenula bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Wenula hat Tier Wafino das Futter Endivie.",
+        "decoy": "In Wenula hat Tier Wafino das Futter Mangold."
+      },
+      {
+        "text": "Welche Notiz zu Tier Xafiro in Xenula bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Xenula hat Tier Xafiro das Futter Stachelbeere.",
+        "decoy": "In Xenula hat Tier Xafiro das Futter Preiselbeere."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Notiz zu Tier Yafino in Yenula bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Yenula hat Tier Yafino das Futter Holunderbeere.",
+        "decoy": "In Yenula hat Tier Yafino das Futter Maulbeere."
+      },
+      {
+        "text": "Welche Notiz zu Tier Zafiro in Zenula bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Zenula hat Tier Zafiro das Futter Hagebutte.",
+        "decoy": "In Zenula hat Tier Zafiro das Futter Sanddorn."
+      },
+      {
+        "text": "Welche Notiz zu Tier Bofira in Bunelo bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Bunelo hat Tier Bofira das Futter Kürbiskern.",
+        "decoy": "In Bunelo hat Tier Bofira das Futter Sonnenblumenkern."
+      },
+      {
+        "text": "Welche Notiz zu Tier Colino in Cunera bestimmt das Futter, während das Spielzeug schon festliegt?",
+        "fact": "In Cunera hat Tier Colino das Futter Leinsamen.",
+        "decoy": "In Cunera hat Tier Colino das Futter Sesam."
+      }
+    ]
+  },
+  {
+    "kind": "toy",
+    "forms": [
+      "Mit welchem Spielzeug beschäftigt sich Tier {key} in {world}?",
+      "In {world} wartet auf Tier {key} ein Spielzeug; welches ist es?"
+    ],
+    "teach": [
+      {
+        "text": "Welche Notiz zu Tier Obelio in Orunia bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Orunia hat Tier Obelio das Spielzeug Beißring.",
+        "decoy": "In Orunia hat Tier Obelio das Spielzeug Futterball."
+      },
+      {
+        "text": "Welche Notiz zu Tier Pafiro in Penula bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Penula hat Tier Pafiro das Spielzeug Schnüffelmatte.",
+        "decoy": "In Penula hat Tier Pafiro das Spielzeug Spielmaus."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Notiz zu Tier Qamiro in Qenila bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Qenila hat Tier Qamiro das Spielzeug Stoffknochen.",
+        "decoy": "In Qenila hat Tier Qamiro das Spielzeug Filzball."
+      },
+      {
+        "text": "Welche Notiz zu Tier Rofino in Runela bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Runela hat Tier Rofino das Spielzeug Quietscheente.",
+        "decoy": "In Runela hat Tier Rofino das Spielzeug Zerrtau."
+      }
+    ],
+    "local": [
+      {
+        "text": "Welche Notiz zu Tier Safiro in Senulo bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Senulo hat Tier Safiro das Spielzeug Kauspielzeug.",
+        "decoy": "In Senulo hat Tier Safiro das Spielzeug Rascheltunnel."
+      },
+      {
+        "text": "Welche Notiz zu Tier Tafina in Teniro bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Teniro hat Tier Tafina das Spielzeug Kletterturm.",
+        "decoy": "In Teniro hat Tier Tafina das Spielzeug Kratzbaum."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Notiz zu Tier Ubelio in Unaria bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Unaria hat Tier Ubelio das Spielzeug Federwedel.",
+        "decoy": "In Unaria hat Tier Ubelio das Spielzeug Spielangel."
+      },
+      {
+        "text": "Welche Notiz zu Tier Vafilo in Venura bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Venura hat Tier Vafilo das Spielzeug Buddelkiste.",
+        "decoy": "In Venura hat Tier Vafilo das Spielzeug Versteckhaus."
+      }
+    ],
+    "check": [
+      {
+        "text": "Welche Notiz zu Tier Wafino in Wenula bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Wenula hat Tier Wafino das Spielzeug Holzbrücke.",
+        "decoy": "In Wenula hat Tier Wafino das Spielzeug Wippe."
+      },
+      {
+        "text": "Welche Notiz zu Tier Xafiro in Xenula bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Xenula hat Tier Xafiro das Spielzeug Laufball.",
+        "decoy": "In Xenula hat Tier Xafiro das Spielzeug Kautau."
+      }
+    ],
+    "held": [
+      {
+        "text": "Welche Notiz zu Tier Yafino in Yenula bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Yenula hat Tier Yafino das Spielzeug Denkspiel.",
+        "decoy": "In Yenula hat Tier Yafino das Spielzeug Futterwürfel."
+      },
+      {
+        "text": "Welche Notiz zu Tier Zafiro in Zenula bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Zenula hat Tier Zafiro das Spielzeug Sisalrolle.",
+        "decoy": "In Zenula hat Tier Zafiro das Spielzeug Plüschmaus."
+      },
+      {
+        "text": "Welche Notiz zu Tier Bofira in Bunelo bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Bunelo hat Tier Bofira das Spielzeug Spieltunnel.",
+        "decoy": "In Bunelo hat Tier Bofira das Spielzeug Kletterseil."
+      },
+      {
+        "text": "Welche Notiz zu Tier Colino in Cunera bestimmt das Spielzeug, während das Futter schon festliegt?",
+        "fact": "In Cunera hat Tier Colino das Spielzeug Kuschelkissen.",
+        "decoy": "In Cunera hat Tier Colino das Spielzeug Holzring."
+      }
+    ]
+  }
+]
