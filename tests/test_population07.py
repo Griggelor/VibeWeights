@@ -72,3 +72,18 @@ def test_real_cooperation_switch_and_no_recall_control():
     assert result['normal']['after']['verified']
     assert result['slow']['after']['members'] == ['alpha', 'beta']
     assert not result['slow']['after']['verified']
+
+
+def test_diagnostic_tolerance_is_not_an_accuracy_tolerance(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
+    from compare_population07 import compare
+    for field in ("mse", "accuracy"):
+        def row(v):
+            return {"summary": {"a": {field: v}}}
+        if field == "mse":
+            compare(row(.5), row(.500001))
+        else:
+            with pytest.raises(ValueError):
+                compare(row(.5), row(.500001))
+        with pytest.raises(ValueError):
+            compare(row(.5), row(.50001))

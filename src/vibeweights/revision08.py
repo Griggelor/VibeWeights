@@ -64,8 +64,10 @@ class RevisionBook:
     """One private expert, explicit world and logical time. No simulation import."""
     topic = "pt08.revision"
 
-    def __init__(self, ledger, expert):
+    def __init__(self, ledger, expert, classroom=None):
         self.ledger, self.db = ledger, ledger.db
+        self.classroom = classroom
+        check(classroom is None or classroom.db is self.db, "shared connection required")
         self.access = Access(expert)
         self.scope = "private:" + expert
         check(not self.db.in_transaction, "idle ledger required")
@@ -101,10 +103,41 @@ class RevisionBook:
                                      value=fact.value, start=tick, until=until,
                                      evidence=[asdict(w) for w in witnesses]), expected)
 
+    def _class_facts(self):
+        from .scope06s import _active
+        events, version = self.classroom._load()
+        current = {}
+        for number, item in _active(events).items():
+            if item["type"] == "local":
+                fact = Lesson(**item["fact"])
+                key = address(fact.world, (fact.kind,), fact.key)
+                current[key] = (number, fact)
+        return current, version
+
+    def from_class(self, number, version, other, *, tick, until, expected=None):
+        """Require the effective lesson in the live classroom and a second receipt."""
+        with self._at(tick):
+            check(self.classroom is not None, "classroom required")
+            facts, actual = self._class_facts()
+            check(actual == version, "stale classroom proposal")
+            number = integer(number)
+            matches = [f for n, f in facts.values() if n == number]
+            check(len(matches) == 1, "inactive lesson")
+            witnesses = (Witness("classroom", "teacher", matches[0], tick), other)
+            fact = supported(witnesses, tick)
+            check(integer(until) > tick, "empty validity")
+            session = self.classroom.session
+            digest, = self.db.execute("SELECT sha FROM scope_events06s WHERE session=? AND number=?",
+                                      (session, number)).fetchone()
+            return self._append(dict(world=fact.world, path=[fact.kind], key=fact.key,
+                                     value=fact.value, start=tick, until=until,
+                                     lesson=[session, number, digest],
+                                     evidence=[asdict(w) for w in witnesses]), expected)
+
     def _heads(self, tick):
         # Append-only, with parents always older than children. A topological
         # scan excludes descendants of any missing, revised or expired head.
-        live, pending = {}, {}
+        live, pending, facts = {}, {}, None
         rows = self.db.execute("""SELECT k.* FROM knowledge_v1 k
             JOIN knowledge_heads_v1 h ON h.id=k.id
             WHERE k.scope=? AND k.topic=? ORDER BY k.id""", (self.scope, self.topic))
@@ -122,6 +155,17 @@ class RevisionBook:
                 continue
             if tick >= d["until"]:
                 continue
+            if "lesson" in d:
+                check(self.classroom is not None, "classroom required")
+                if facts is None:
+                    facts, _ = self._class_facts()
+                session, number, digest = d["lesson"]
+                check(self.classroom.session == session, "wrong classroom")
+                event = self.db.execute("SELECT sha FROM scope_events06s WHERE session=? AND number=?",
+                                        (session, number)).fetchone()
+                if event != (digest,) or facts.get(rec.key) != (
+                        number, Lesson("teach", d["world"], d["path"][0], d["key"], d["value"])):
+                    continue
             if rec.parents:
                 a, b = (live[p] for p in rec.parents)
                 check(self._join(a, b, d["start"]) == d, "inconsistent inference")
@@ -175,9 +219,10 @@ class RevisionBook:
         return Projection(self, stamp, Pages(events), conclusions, pending)
 
     def _stamp(self):
-        return self.db.execute("""SELECT tick, (SELECT max(id) FROM knowledge_v1
+        state = self.db.execute("""SELECT tick, (SELECT max(id) FROM knowledge_v1
             WHERE scope=? AND topic=?) FROM pt08_clock WHERE scope=?""",
             (self.scope, self.topic, self.scope)).fetchone()
+        return state, self.classroom._tip() if self.classroom is not None else None
 
 
 @dataclass(frozen=True)
