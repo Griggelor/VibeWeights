@@ -18,11 +18,11 @@ _NEG = set("""
     oder und sowie beide beides diese dieses diesem diesen dieser solche so hierzu ihnen jener jenem
     jenen jene jenes deins meins unsere ihres deren besagtes derselbe beiden keins
     deines ihres jener einer eines wem dieselbe dasselbe jedermann gleichzeitig eventuell
-    ihn ihnen ihr ihre ihrer ihres ihren ihrem sein seine seiner seinen seinem dessen
+    ihn ihr ihre ihrer ihres ihren ihrem sein seine seiner seinen seinem dessen
     deren dasselbe dort hier dortige dasjenige andere anderes anderen selber selbst
     es sie er man jemand irgendwas irgendwo etwas alles irgendein irgendwie
     dass das ein einer bitte weg falsch unbekannt abbruch warum welche wo welches
-    welt beispiel beispiele etwa wohin ob ebenfalls auch wieder weder wohl aus im am
+    welt beispiel beispiele beispielsweise circa etwa wohin ob ebenfalls auch wieder weder wohl aus im am
     in zu von als ja nein jaa hilfe stand ende jetzt noch stimmt richtig ok
 """.split())
 _P = r"(?:das )?paket {k}"
@@ -76,7 +76,8 @@ for kind, noun, entity, article, verbs in (
     rule("ask", kind, question + " " + verbs + " " + entity,
          question + " ist " + attr + " (?:von|für) " + entity,
          "(?:was|wie|welches|welche) (?:ist|heißt|lautet) " + attr + " (?:von|für) " + entity,
-         "was " + verbs + " " + entity + " als " + attr)
+         "was " + verbs + " " + entity + " als " + attr,
+         question + " " + entity + " " + verbs)
     rule("withdraw", kind, "(?:vergiss|lösche|entferne) " + attr + " (?:von|für) " + entity)
 
 rule("teach", "sign", "{p} ist mit (?:dem zeichen )?{v} (?:markiert|gekennzeichnet)",
@@ -115,19 +116,24 @@ rule("example", "journey", "{p} (?:geht|kommt|reist|soll) nach {v}",
      "(?:geht|kommt|reist|soll) {p} nach {v}",
      "{p} wird nach {v} (?:geschickt|versandt|geliefert)",
      "wird {p} nach {v} (?:geschickt|versandt|geliefert)",
-     "(?:das )?ziel (?:von|für) {p} ist {v}")
+     "(?:das )?ziel (?:von|für) {p} ist {v}",
+     "nach {v} (?:geht|kommt|reist|soll) {p}",
+     "nach {v} wird {p} (?:geschickt|versandt|geliefert)")
 rule("example", "care", "{v} (?:betreut|versorgt|pflegt) {t}",
      "(?:betreut|versorgt|pflegt) {v} {t}",
      "{t} wird von {v} (?:betreut|versorgt|gepflegt)",
      "wird {t} von {v} (?:betreut|versorgt|gepflegt)",
      "{v} kümmert sich um {t}", "kümmert sich {v} um {t}")
-rule("ask", "journey", "(?:wohin|nach welchem ort|zu welchem ziel) (?:geht|kommt|reist|soll) {p}",
+_WHERE = "(?:wohin|nach welchem ort|an welchen ort|zu welchem ziel|in welche stadt)"
+rule("ask", "journey", _WHERE + " (?:geht|kommt|reist|soll) {p}",
+     _WHERE + " {p} (?:geht|kommt|reist|soll)",
      "wohin wird {p} (?:geschickt|versandt|geliefert)",
      "(?:was|welches) ist das ziel (?:von|für) {p}", "welches ziel hat {p}",
      "wohin geht die reise (?:von|für) {p}")
 rule("ask", "care", "wer (?:betreut|versorgt|pflegt) {t}",
      "wer kümmert sich um {t}", "von wem wird {t} (?:betreut|versorgt|gepflegt)",
-     "wer ist für {t} zuständig")
+     "wer ist für {t} zuständig", "wer {t} (?:betreut|versorgt|pflegt)",
+     "wer sich um {t} kümmert", "von wem {t} (?:betreut|versorgt|gepflegt) wird")
 for kind, entity in (("journey", "{p}"), ("care", "{t}")):
     rule("withdraw", kind, "(?:vergiss|lösche|entferne) (?:das )?beispiel für " + entity)
 
@@ -147,8 +153,7 @@ def parse(text):
     why = line.startswith("erkläre: ")
     if why:
         line = line[9:]
-    # Canonical forms keep their existing meanings. No unknown name can be
-    # silently reinterpreted as a pronoun or placeholder in this interface.
+    # Keep canonical forms but reject reserved placeholder names in PT06.
     try:
         q = canonical(line)
     except ValueError:
@@ -164,15 +169,23 @@ def parse(text):
     correction = line.startswith("korrektur: ")
     if correction:
         line = line[len("korrektur: "):]
-    example = re.match(r"(?:(?:ein |als |zum |lehr)?beispiel[:,]? )", line)
+    # Separate the speech act from its slots. An indirect question must
+    # never turn into a teaching proposal, even when it ends in a period.
+    line = re.sub(r"^bitte[:,]? ", "", line)
+    indirect = re.match(r"(?:(?:sag|sage|verrate|erzähl|erzähle) mir(?: bitte)?|"
+                        r"kannst du mir(?: bitte)? sagen|weißt du)[:,]? ", line)
+    if indirect:
+        line = line[indirect.end():]
+    example = re.match(r"(?:(?:lerne|lern|merke dir) )?(?:(?:ein |als |zum |lehr)?beispiel[:,]? )", line)
     if example:
         line = line[example.end():]
-    line = re.sub(r"^(?:(?:bitte|sag mir(?: bitte)?|sage mir(?: bitte)?|"
-                  r"kannst du mir(?: bitte)? sagen|weißt du)[:,]? )", "", line)
+
     line = re.sub(r",? bitte(?=[.?]?$)", "", line)
     mark = line[-1:] if line.endswith((".", "?")) else ""
     if mark:
         line = line[:-1]
+    if indirect:
+        mark = "?"
     # Interrogative "in welche Stadt" does not name a world.
     line = re.sub(r"^in welche stadt ", "wohin ", line)
     line = re.sub(r"^in welcher farbe ", "wie ", line)
@@ -189,7 +202,7 @@ def parse(text):
         line = " ".join(_WORLD.sub("", line).split())
     found = set()
     for action, kind, pattern in _RULES:
-        if (bool(example) != (action == "example") or (why and action != "ask")
+        if (bool(example) != (action == "example") or ((why or indirect) and action != "ask")
                 or (correction and action not in ("teach", "example"))
                 or (mark and mark != ("?" if action == "ask" else "."))):
             continue
