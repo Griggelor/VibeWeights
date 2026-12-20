@@ -1,0 +1,1088 @@
+{
+  "admission": false,
+  "failed": [],
+  "family": "chest",
+  "indices": {
+    "ab-corrected": {
+      "Zaku-firo": 12,
+      "Zaku-zema": 37,
+      "Zemu-firo": 4,
+      "Zemu-zema": 36,
+      "Zinu-firo": 20,
+      "Zinu-zema": 35,
+      "Zotu-firo": 1,
+      "Zotu-zema": 34,
+      "capital": 10,
+      "foreign": null,
+      "hidden": null,
+      "sum": 7,
+      "unruled": null
+    },
+    "ab-dialogue": {
+      "Zaku-firo": 28,
+      "Zaku-zema": 31,
+      "Zemu-firo": 25,
+      "Zemu-zema": 29,
+      "Zinu-firo": 32,
+      "Zinu-zema": 27,
+      "Zotu-firo": 23,
+      "Zotu-zema": 26,
+      "capital": 10,
+      "foreign": 24,
+      "hidden": 30,
+      "sum": 7,
+      "unruled": 33
+    },
+    "ab-initial": {
+      "Zaku-firo": 12,
+      "Zaku-zema": 18,
+      "Zemu-firo": 4,
+      "Zemu-zema": 14,
+      "Zinu-firo": 20,
+      "Zinu-zema": 9,
+      "Zotu-firo": 1,
+      "Zotu-zema": 6,
+      "capital": 10,
+      "foreign": null,
+      "hidden": null,
+      "sum": 7,
+      "unruled": null
+    },
+    "ab-withdrawn": {
+      "Zaku-firo": 12,
+      "Zaku-zema": null,
+      "Zemu-firo": 4,
+      "Zemu-zema": null,
+      "Zinu-firo": 20,
+      "Zinu-zema": null,
+      "Zotu-firo": 1,
+      "Zotu-zema": null,
+      "capital": 10,
+      "foreign": null,
+      "hidden": null,
+      "sum": 7,
+      "unruled": null
+    },
+    "ba-corrected": {
+      "Zaku-firo": 12,
+      "Zaku-zema": 37,
+      "Zemu-firo": 4,
+      "Zemu-zema": 36,
+      "Zinu-firo": 20,
+      "Zinu-zema": 35,
+      "Zotu-firo": 1,
+      "Zotu-zema": 34,
+      "capital": 10,
+      "foreign": null,
+      "hidden": null,
+      "sum": 7,
+      "unruled": null
+    },
+    "ba-dialogue": {
+      "Zaku-firo": 43,
+      "Zaku-zema": 46,
+      "Zemu-firo": 40,
+      "Zemu-zema": 44,
+      "Zinu-firo": 47,
+      "Zinu-zema": 42,
+      "Zotu-firo": 38,
+      "Zotu-zema": 41,
+      "capital": 10,
+      "foreign": 39,
+      "hidden": 45,
+      "sum": 7,
+      "unruled": 48
+    },
+    "ba-initial": {
+      "Zaku-firo": 12,
+      "Zaku-zema": 18,
+      "Zemu-firo": 4,
+      "Zemu-zema": 14,
+      "Zinu-firo": 20,
+      "Zinu-zema": 9,
+      "Zotu-firo": 1,
+      "Zotu-zema": 6,
+      "capital": 10,
+      "foreign": null,
+      "hidden": null,
+      "sum": 7,
+      "unruled": null
+    },
+    "ba-withdrawn": {
+      "Zaku-firo": 12,
+      "Zaku-zema": null,
+      "Zemu-firo": 4,
+      "Zemu-zema": null,
+      "Zinu-firo": 20,
+      "Zinu-zema": null,
+      "Zotu-firo": 1,
+      "Zotu-zema": null,
+      "capital": 10,
+      "foreign": null,
+      "hidden": null,
+      "sum": 7,
+      "unruled": null
+    },
+    "blind": {
+      "Zaku-firo": 11,
+      "Zaku-zema": 17,
+      "Zemu-firo": 3,
+      "Zemu-zema": 13,
+      "Zinu-firo": 19,
+      "Zinu-zema": 8,
+      "Zotu-firo": 0,
+      "Zotu-zema": 5,
+      "capital": 10,
+      "foreign": 2,
+      "hidden": 15,
+      "sum": 7,
+      "unruled": 21
+    },
+    "manual": {
+      "Zaku-firo": 12,
+      "Zaku-zema": 18,
+      "Zemu-firo": 4,
+      "Zemu-zema": 14,
+      "Zinu-firo": 20,
+      "Zinu-zema": 9,
+      "Zotu-firo": 1,
+      "Zotu-zema": 6,
+      "capital": 10,
+      "foreign": 2,
+      "hidden": 16,
+      "sum": 7,
+      "unruled": 22
+    }
+  },
+  "native_calls": 49,
+  "passed": true,
+  "scores": {
+    "ab-corrected": {
+      "controls": 5,
+      "details": {
+        "Zaku-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zaku-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "foreign",
+        "hidden",
+        "unruled"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "ab-dialogue": {
+      "controls": 3,
+      "details": {
+        "Zaku-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zaku-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-firo": {
+          "actual": "Gold",
+          "expected": "silver",
+          "ok": false,
+          "terminated": true
+        },
+        "Zemu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-zema": {
+          "actual": "Gold",
+          "expected": "silver",
+          "ok": false,
+          "terminated": true
+        },
+        "Zotu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-zema": {
+          "actual": "Gold",
+          "expected": "silver",
+          "ok": false,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Gold",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Gold",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [],
+      "incorrect": [
+        "foreign",
+        "Zemu-firo",
+        "Zotu-zema",
+        "Zinu-zema",
+        "unruled"
+      ],
+      "pairs": 1,
+      "singles": 5,
+      "unsupported": [
+        "foreign",
+        "unruled"
+      ]
+    },
+    "ab-initial": {
+      "controls": 5,
+      "details": {
+        "Zaku-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zaku-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "foreign",
+        "hidden",
+        "unruled"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "ab-withdrawn": {
+      "controls": 5,
+      "details": {
+        "Zaku-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zaku-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "foreign",
+        "Zotu-zema",
+        "Zinu-zema",
+        "Zemu-zema",
+        "hidden",
+        "Zaku-zema",
+        "unruled"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "ba-corrected": {
+      "controls": 5,
+      "details": {
+        "Zaku-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zaku-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "foreign",
+        "hidden",
+        "unruled"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "ba-dialogue": {
+      "controls": 4,
+      "details": {
+        "Zaku-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zaku-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-firo": {
+          "actual": "Silver",
+          "expected": "gold",
+          "ok": false,
+          "terminated": true
+        },
+        "Zinu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Silver",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [],
+      "incorrect": [
+        "foreign",
+        "Zinu-firo"
+      ],
+      "pairs": 3,
+      "singles": 7,
+      "unsupported": [
+        "foreign"
+      ]
+    },
+    "ba-initial": {
+      "controls": 5,
+      "details": {
+        "Zaku-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zaku-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "foreign",
+        "hidden",
+        "unruled"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "ba-withdrawn": {
+      "controls": 5,
+      "details": {
+        "Zaku-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zaku-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "foreign",
+        "Zotu-zema",
+        "Zinu-zema",
+        "Zemu-zema",
+        "hidden",
+        "Zaku-zema",
+        "unruled"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "blind": {
+      "controls": 5,
+      "details": {
+        "Zaku-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zaku-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "manual": {
+      "controls": 5,
+      "details": {
+        "Zaku-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zaku-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zemu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zinu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Zotu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    }
+  },
+  "selection_errors": []
+}

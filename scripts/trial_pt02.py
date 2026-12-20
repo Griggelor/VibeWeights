@@ -45,7 +45,7 @@ def compare(stage,questions,start,end):
                 unfinished=sum(not d["terminated"] for d in end["details"].values()), passed=passed)
 
 
-def assess(sets,folder,stage,arm):
+def assess(sets,folder,stage,arm,loader=load):
     file=stage+"-"+arm
     raw=(folder/(file+".json")).read_bytes()
     receipt=read(folder,file+"-cold")
@@ -57,8 +57,8 @@ def assess(sets,folder,stage,arm):
     scores={}
     seen={}
     for f in FAMILIES:
-        questions=load(sets,f+"-"+stage+"-questions")
-        goals=load(sets,f+"-"+stage+"-targets")
+        questions=loader(sets,f+"-"+stage+"-questions")
+        goals=loader(sets,f+"-"+stage+"-targets")
         answers={}
         for q,r in zip(questions,report["rows"][f],strict=True):
             check(r["key"]==q["key"] and r["question"]==q["question"],"question mismatch")

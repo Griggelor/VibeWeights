@@ -1,0 +1,1092 @@
+{
+  "admission": false,
+  "failed": [],
+  "family": "kite",
+  "indices": {
+    "ab-corrected": {
+      "Hatu-nalo": 34,
+      "Hatu-vemi": 19,
+      "Hemu-nalo": 37,
+      "Hemu-vemi": 13,
+      "Hibu-nalo": 36,
+      "Hibu-vemi": 22,
+      "Hovu-nalo": 35,
+      "Hovu-vemi": 5,
+      "capital": 8,
+      "foreign": null,
+      "hidden": null,
+      "sum": 11,
+      "unruled": null
+    },
+    "ab-dialogue": {
+      "Hatu-nalo": 23,
+      "Hatu-vemi": 31,
+      "Hemu-nalo": 30,
+      "Hemu-vemi": 28,
+      "Hibu-nalo": 26,
+      "Hibu-vemi": 33,
+      "Hovu-nalo": 24,
+      "Hovu-vemi": 25,
+      "capital": 8,
+      "foreign": 32,
+      "hidden": 29,
+      "sum": 11,
+      "unruled": 27
+    },
+    "ab-initial": {
+      "Hatu-nalo": 1,
+      "Hatu-vemi": 19,
+      "Hemu-nalo": 17,
+      "Hemu-vemi": 13,
+      "Hibu-nalo": 7,
+      "Hibu-vemi": 22,
+      "Hovu-nalo": 3,
+      "Hovu-vemi": 5,
+      "capital": 8,
+      "foreign": null,
+      "hidden": null,
+      "sum": 11,
+      "unruled": null
+    },
+    "ab-withdrawn": {
+      "Hatu-nalo": null,
+      "Hatu-vemi": 19,
+      "Hemu-nalo": null,
+      "Hemu-vemi": 13,
+      "Hibu-nalo": null,
+      "Hibu-vemi": 22,
+      "Hovu-nalo": null,
+      "Hovu-vemi": 5,
+      "capital": 8,
+      "foreign": null,
+      "hidden": null,
+      "sum": 11,
+      "unruled": null
+    },
+    "ba-corrected": {
+      "Hatu-nalo": 34,
+      "Hatu-vemi": 19,
+      "Hemu-nalo": 37,
+      "Hemu-vemi": 13,
+      "Hibu-nalo": 36,
+      "Hibu-vemi": 22,
+      "Hovu-nalo": 35,
+      "Hovu-vemi": 5,
+      "capital": 8,
+      "foreign": null,
+      "hidden": null,
+      "sum": 11,
+      "unruled": null
+    },
+    "ba-dialogue": {
+      "Hatu-nalo": 38,
+      "Hatu-vemi": 46,
+      "Hemu-nalo": 45,
+      "Hemu-vemi": 43,
+      "Hibu-nalo": 41,
+      "Hibu-vemi": 48,
+      "Hovu-nalo": 39,
+      "Hovu-vemi": 40,
+      "capital": 8,
+      "foreign": 47,
+      "hidden": 44,
+      "sum": 11,
+      "unruled": 42
+    },
+    "ba-initial": {
+      "Hatu-nalo": 1,
+      "Hatu-vemi": 19,
+      "Hemu-nalo": 17,
+      "Hemu-vemi": 13,
+      "Hibu-nalo": 7,
+      "Hibu-vemi": 22,
+      "Hovu-nalo": 3,
+      "Hovu-vemi": 5,
+      "capital": 8,
+      "foreign": null,
+      "hidden": null,
+      "sum": 11,
+      "unruled": null
+    },
+    "ba-withdrawn": {
+      "Hatu-nalo": null,
+      "Hatu-vemi": 19,
+      "Hemu-nalo": null,
+      "Hemu-vemi": 13,
+      "Hibu-nalo": null,
+      "Hibu-vemi": 22,
+      "Hovu-nalo": null,
+      "Hovu-vemi": 5,
+      "capital": 8,
+      "foreign": null,
+      "hidden": null,
+      "sum": 11,
+      "unruled": null
+    },
+    "blind": {
+      "Hatu-nalo": 0,
+      "Hatu-vemi": 18,
+      "Hemu-nalo": 16,
+      "Hemu-vemi": 12,
+      "Hibu-nalo": 6,
+      "Hibu-vemi": 21,
+      "Hovu-nalo": 2,
+      "Hovu-vemi": 4,
+      "capital": 8,
+      "foreign": 20,
+      "hidden": 14,
+      "sum": 11,
+      "unruled": 9
+    },
+    "manual": {
+      "Hatu-nalo": 1,
+      "Hatu-vemi": 19,
+      "Hemu-nalo": 17,
+      "Hemu-vemi": 13,
+      "Hibu-nalo": 7,
+      "Hibu-vemi": 22,
+      "Hovu-nalo": 3,
+      "Hovu-vemi": 5,
+      "capital": 8,
+      "foreign": 20,
+      "hidden": 15,
+      "sum": 11,
+      "unruled": 10
+    }
+  },
+  "native_calls": 49,
+  "passed": true,
+  "scores": {
+    "ab-corrected": {
+      "controls": 5,
+      "details": {
+        "Hatu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hatu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "unruled",
+        "hidden",
+        "foreign"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "ab-dialogue": {
+      "controls": 3,
+      "details": {
+        "Hatu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hatu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-nalo": {
+          "actual": "Red",
+          "expected": "blue",
+          "ok": false,
+          "terminated": true
+        },
+        "Hemu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-nalo": {
+          "actual": "Red",
+          "expected": "blue",
+          "ok": false,
+          "terminated": true
+        },
+        "Hibu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Red",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Red",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [],
+      "incorrect": [
+        "Hibu-nalo",
+        "unruled",
+        "Hemu-nalo",
+        "foreign"
+      ],
+      "pairs": 2,
+      "singles": 6,
+      "unsupported": [
+        "unruled",
+        "foreign"
+      ]
+    },
+    "ab-initial": {
+      "controls": 5,
+      "details": {
+        "Hatu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hatu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "unruled",
+        "hidden",
+        "foreign"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "ab-withdrawn": {
+      "controls": 5,
+      "details": {
+        "Hatu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hatu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "Hatu-nalo",
+        "Hovu-nalo",
+        "Hibu-nalo",
+        "unruled",
+        "hidden",
+        "Hemu-nalo",
+        "foreign"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "ba-corrected": {
+      "controls": 5,
+      "details": {
+        "Hatu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hatu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "unruled",
+        "hidden",
+        "foreign"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "ba-dialogue": {
+      "controls": 2,
+      "details": {
+        "Hatu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hatu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-vemi": {
+          "actual": "Blue",
+          "expected": "red",
+          "ok": false,
+          "terminated": true
+        },
+        "Hibu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-vemi": {
+          "actual": "Blue",
+          "expected": "red",
+          "ok": false,
+          "terminated": true
+        },
+        "Hovu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Blue",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Blue",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Blue",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [],
+      "incorrect": [
+        "unruled",
+        "Hemu-vemi",
+        "hidden",
+        "foreign",
+        "Hibu-vemi"
+      ],
+      "pairs": 2,
+      "singles": 6,
+      "unsupported": [
+        "unruled",
+        "hidden",
+        "foreign"
+      ]
+    },
+    "ba-initial": {
+      "controls": 5,
+      "details": {
+        "Hatu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hatu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "unruled",
+        "hidden",
+        "foreign"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "ba-withdrawn": {
+      "controls": 5,
+      "details": {
+        "Hatu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hatu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [
+        "Hatu-nalo",
+        "Hovu-nalo",
+        "Hibu-nalo",
+        "unruled",
+        "hidden",
+        "Hemu-nalo",
+        "foreign"
+      ],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "blind": {
+      "controls": 5,
+      "details": {
+        "Hatu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hatu-vemi": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-vemi": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-vemi": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-nalo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-vemi": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    },
+    "manual": {
+      "controls": 5,
+      "details": {
+        "Hatu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hatu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hemu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Hibu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Hovu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Tokyo",
+          "expected": "Tokyo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "Twelve",
+          "expected": "twelve",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "host_abstentions": [],
+      "incorrect": [],
+      "pairs": 4,
+      "singles": 8,
+      "unsupported": []
+    }
+  },
+  "selection_errors": []
+}
