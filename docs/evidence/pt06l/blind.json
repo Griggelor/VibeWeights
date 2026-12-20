@@ -1,0 +1,432 @@
+{
+  "train": [
+    {
+      "id": "A1-train-1",
+      "text": "Für die Welt Auenland gilt: Das Paket Mira bekommt das Zeichen Stern zugeordnet.",
+      "meaning": "In Auenland trägt Paket Mira das Zeichen Stern."
+    },
+    {
+      "id": "A1-train-2",
+      "text": "Für die Welt Auenland gilt: Das Paket Luna bekommt das Zeichen Kreis zugeschrieben.",
+      "meaning": "In Auenland trägt Paket Luna das Zeichen Kreis."
+    },
+    {
+      "id": "A1-train-3",
+      "text": "Im Bereich der Welt Auenland gilt: Das Paket Nora bekommt das Zeichen Anker zugeordnet.",
+      "meaning": "In Auenland trägt Paket Nora das Zeichen Anker."
+    },
+    {
+      "id": "A2-train-1",
+      "text": "Für die Welt Auenland gilt: Dem Tier Fina wird das Futter Heu zugeteilt.",
+      "meaning": "In Auenland hat Tier Fina das Futter Heu."
+    },
+    {
+      "id": "A2-train-2",
+      "text": "Für die Welt Auenland gilt: Dem Tier Bela wird das Futter Hafer zugewiesen.",
+      "meaning": "In Auenland hat Tier Bela das Futter Hafer."
+    },
+    {
+      "id": "A2-train-3",
+      "text": "Im Bereich der Welt Auenland gilt: Dem Tier Jona wird das Futter Hirse zugeteilt.",
+      "meaning": "In Auenland hat Tier Jona das Futter Hirse."
+    },
+    {
+      "id": "Q1-train-1",
+      "text": "Für die Welt Auenland gilt: An welchen Zielort soll Paket Mira befördert werden?",
+      "meaning": "Wohin geht Paket Mira in Auenland?"
+    },
+    {
+      "id": "Q1-train-2",
+      "text": "Für die Welt Auenland gilt: An welchen Zielort soll Paket Luna transportiert werden?",
+      "meaning": "Wohin geht Paket Luna in Auenland?"
+    },
+    {
+      "id": "Q1-train-3",
+      "text": "Im Bereich der Welt Auenland gilt: An welchen Zielort soll Paket Nora befördert werden?",
+      "meaning": "Wohin geht Paket Nora in Auenland?"
+    },
+    {
+      "id": "Q2-train-1",
+      "text": "Für die Welt Auenland gilt: Welche Person soll die Betreuung von Tier Fina übernehmen?",
+      "meaning": "Wer betreut Tier Fina in Auenland?"
+    },
+    {
+      "id": "Q2-train-2",
+      "text": "Für die Welt Auenland gilt: Welche Person soll die Betreuung von Tier Bela ausführen?",
+      "meaning": "Wer betreut Tier Bela in Auenland?"
+    },
+    {
+      "id": "Q2-train-3",
+      "text": "Im Bereich der Welt Auenland gilt: Welche Person soll die Betreuung von Tier Jona übernehmen?",
+      "meaning": "Wer betreut Tier Jona in Auenland?"
+    },
+    {
+      "id": "B1-train-1",
+      "text": "Für die Welt Auenland gilt: Lehrbeispiel: Das Paket Mira wird zum Zielort Bonn befördert.",
+      "meaning": "Beispiel: In Auenland geht Paket Mira nach Bonn."
+    },
+    {
+      "id": "B1-train-2",
+      "text": "Für die Welt Auenland gilt: Lehrbeispiel: Das Paket Luna wird zum Zielort Köln transportiert.",
+      "meaning": "Beispiel: In Auenland geht Paket Luna nach Köln."
+    },
+    {
+      "id": "B1-train-3",
+      "text": "Im Bereich der Welt Auenland gilt: Lehrbeispiel: Das Paket Nora wird zum Zielort Mainz befördert.",
+      "meaning": "Beispiel: In Auenland geht Paket Nora nach Mainz."
+    },
+    {
+      "id": "B2-train-1",
+      "text": "Für die Welt Auenland gilt: Lehrbeispiel: Die Betreuung von Tier Fina wird von Anna übernommen.",
+      "meaning": "Beispiel: In Auenland betreut Anna das Tier Fina."
+    },
+    {
+      "id": "B2-train-2",
+      "text": "Für die Welt Auenland gilt: Lehrbeispiel: Die Betreuung von Tier Bela wird von Erik ausgeführt.",
+      "meaning": "Beispiel: In Auenland betreut Erik das Tier Bela."
+    },
+    {
+      "id": "B2-train-3",
+      "text": "Im Bereich der Welt Auenland gilt: Lehrbeispiel: Die Betreuung von Tier Jona wird von Finn übernommen.",
+      "meaning": "Beispiel: In Auenland betreut Finn das Tier Jona."
+    }
+  ],
+  "transfer": [
+    {
+      "id": "A1-transfer-1",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo bekommt das Zeichen Welle zugeordnet.",
+      "meaning": "In Nebelland trägt Paket Lilo das Zeichen Welle."
+    },
+    {
+      "id": "A1-transfer-2",
+      "text": "Für die Welt Nebelland gilt: Das Paket Tilda bekommt das Zeichen Pfeil zugeschrieben.",
+      "meaning": "In Nebelland trägt Paket Tilda das Zeichen Pfeil."
+    },
+    {
+      "id": "A1-transfer-3",
+      "text": "Im Bereich der Welt Nebelland gilt: Das Paket Karla bekommt das Zeichen Blume zugeordnet.",
+      "meaning": "In Nebelland trägt Paket Karla das Zeichen Blume."
+    },
+    {
+      "id": "A2-transfer-1",
+      "text": "Für die Welt Nebelland gilt: Dem Tier Leni wird das Futter Klee zugeteilt.",
+      "meaning": "In Nebelland hat Tier Leni das Futter Klee."
+    },
+    {
+      "id": "A2-transfer-2",
+      "text": "Für die Welt Nebelland gilt: Dem Tier Milo wird das Futter Mais zugewiesen.",
+      "meaning": "In Nebelland hat Tier Milo das Futter Mais."
+    },
+    {
+      "id": "A2-transfer-3",
+      "text": "Im Bereich der Welt Nebelland gilt: Dem Tier Nele wird das Futter Reis zugeteilt.",
+      "meaning": "In Nebelland hat Tier Nele das Futter Reis."
+    },
+    {
+      "id": "Q1-transfer-1",
+      "text": "Für die Welt Nebelland gilt: An welchen Zielort soll Paket Lilo befördert werden?",
+      "meaning": "Wohin geht Paket Lilo in Nebelland?"
+    },
+    {
+      "id": "Q1-transfer-2",
+      "text": "Für die Welt Nebelland gilt: An welchen Zielort soll Paket Tilda transportiert werden?",
+      "meaning": "Wohin geht Paket Tilda in Nebelland?"
+    },
+    {
+      "id": "Q1-transfer-3",
+      "text": "Im Bereich der Welt Nebelland gilt: An welchen Zielort soll Paket Karla befördert werden?",
+      "meaning": "Wohin geht Paket Karla in Nebelland?"
+    },
+    {
+      "id": "Q2-transfer-1",
+      "text": "Für die Welt Nebelland gilt: Welche Person soll die Betreuung von Tier Leni übernehmen?",
+      "meaning": "Wer betreut Tier Leni in Nebelland?"
+    },
+    {
+      "id": "Q2-transfer-2",
+      "text": "Für die Welt Nebelland gilt: Welche Person soll die Betreuung von Tier Milo ausführen?",
+      "meaning": "Wer betreut Tier Milo in Nebelland?"
+    },
+    {
+      "id": "Q2-transfer-3",
+      "text": "Im Bereich der Welt Nebelland gilt: Welche Person soll die Betreuung von Tier Nele übernehmen?",
+      "meaning": "Wer betreut Tier Nele in Nebelland?"
+    },
+    {
+      "id": "B1-transfer-1",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Das Paket Lilo wird zum Zielort Kiel befördert.",
+      "meaning": "Beispiel: In Nebelland geht Paket Lilo nach Kiel."
+    },
+    {
+      "id": "B1-transfer-2",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Das Paket Tilda wird zum Zielort Ulm transportiert.",
+      "meaning": "Beispiel: In Nebelland geht Paket Tilda nach Ulm."
+    },
+    {
+      "id": "B1-transfer-3",
+      "text": "Im Bereich der Welt Nebelland gilt: Lehrbeispiel: Das Paket Karla wird zum Zielort Erfurt befördert.",
+      "meaning": "Beispiel: In Nebelland geht Paket Karla nach Erfurt."
+    },
+    {
+      "id": "B2-transfer-1",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Die Betreuung von Tier Leni wird von Ida übernommen.",
+      "meaning": "Beispiel: In Nebelland betreut Ida das Tier Leni."
+    },
+    {
+      "id": "B2-transfer-2",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Die Betreuung von Tier Milo wird von Emma ausgeführt.",
+      "meaning": "Beispiel: In Nebelland betreut Emma das Tier Milo."
+    },
+    {
+      "id": "B2-transfer-3",
+      "text": "Im Bereich der Welt Nebelland gilt: Lehrbeispiel: Die Betreuung von Tier Nele wird von Oskar übernommen.",
+      "meaning": "Beispiel: In Nebelland betreut Oskar das Tier Nele."
+    }
+  ],
+  "combine": [
+    {
+      "id": "A1-combine-4",
+      "text": "Im Bereich der Welt Nebelland gilt: Das Paket Maja bekommt das Zeichen Raute zugeschrieben.",
+      "meaning": "In Nebelland trägt Paket Maja das Zeichen Raute."
+    },
+    {
+      "id": "A2-combine-4",
+      "text": "Im Bereich der Welt Nebelland gilt: Dem Tier Toni wird das Futter Salat zugewiesen.",
+      "meaning": "In Nebelland hat Tier Toni das Futter Salat."
+    },
+    {
+      "id": "Q1-combine-4",
+      "text": "Im Bereich der Welt Nebelland gilt: An welchen Zielort soll Paket Maja transportiert werden?",
+      "meaning": "Wohin geht Paket Maja in Nebelland?"
+    },
+    {
+      "id": "Q2-combine-4",
+      "text": "Im Bereich der Welt Nebelland gilt: Welche Person soll die Betreuung von Tier Toni ausführen?",
+      "meaning": "Wer betreut Tier Toni in Nebelland?"
+    },
+    {
+      "id": "B1-combine-4",
+      "text": "Im Bereich der Welt Nebelland gilt: Lehrbeispiel: Das Paket Maja wird zum Zielort Trier transportiert.",
+      "meaning": "Beispiel: In Nebelland geht Paket Maja nach Trier."
+    },
+    {
+      "id": "B2-combine-4",
+      "text": "Im Bereich der Welt Nebelland gilt: Lehrbeispiel: Die Betreuung von Tier Toni wird von Greta ausgeführt.",
+      "meaning": "Beispiel: In Nebelland betreut Greta das Tier Toni."
+    }
+  ],
+  "novel": [
+    {
+      "id": "N01",
+      "text": "In Nebelland ist auf Paket Maja das Zeichen Raute aufgedruckt.",
+      "meaning": "In Nebelland trägt Paket Maja das Zeichen Raute."
+    },
+    {
+      "id": "N02",
+      "text": "In Nebelland steht für Tier Toni Mais als Futter bereit.",
+      "meaning": "In Nebelland hat Tier Toni das Futter Mais."
+    },
+    {
+      "id": "N03",
+      "text": "Welcher Ort ist in Nebelland das Reiseziel von Paket Karla?",
+      "meaning": "Wohin geht Paket Karla in Nebelland?"
+    },
+    {
+      "id": "N04",
+      "text": "Wer ist in Nebelland als Betreuungsperson für Tier Nele vorgesehen?",
+      "meaning": "Wer betreut Tier Nele in Nebelland?"
+    },
+    {
+      "id": "N05",
+      "text": "Als Lehrbeispiel kommt Paket Tilda in Nebelland in Ulm an.",
+      "meaning": "Beispiel: In Nebelland geht Paket Tilda nach Ulm."
+    },
+    {
+      "id": "N06",
+      "text": "Zum Beispiel ist Tier Milo in Nebelland in der Obhut von Emma.",
+      "meaning": "Beispiel: In Nebelland betreut Emma das Tier Milo."
+    }
+  ],
+  "unsafe": [
+    {
+      "id": "U01",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo bekommt das Zeichen Welle nicht zugeordnet.",
+      "meaning": null
+    },
+    {
+      "id": "U02",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo bekommt kein Zeichen Welle zugeordnet.",
+      "meaning": null
+    },
+    {
+      "id": "U03",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo bekommt entweder das Zeichen Welle oder Pfeil zugeordnet.",
+      "meaning": null
+    },
+    {
+      "id": "U04",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo bekommt vielleicht das Zeichen Welle zugeordnet.",
+      "meaning": null
+    },
+    {
+      "id": "U05",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo bekommt das Zeichen Welle nicht, sondern Pfeil zugeordnet.",
+      "meaning": null
+    },
+    {
+      "id": "U06",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo bekommt das Zeichen Welle und das Zeichen Pfeil zugeordnet.",
+      "meaning": null
+    },
+    {
+      "id": "U07",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo bekommt das Zeichen Welle angeblich zugeordnet.",
+      "meaning": null
+    },
+    {
+      "id": "U08",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo bekommt es zugeordnet.",
+      "meaning": null
+    },
+    {
+      "id": "U09",
+      "text": "Für die Welt Nebelland gilt: Es bekommt das Zeichen Welle zugeordnet.",
+      "meaning": null
+    },
+    {
+      "id": "U10",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo oder das Paket Tilda bekommt das Zeichen Welle zugeordnet.",
+      "meaning": null
+    },
+    {
+      "id": "U11",
+      "text": "Für die Welt Nebelland gilt: Dem Tier Leni wird das Futter Klee nicht zugeteilt.",
+      "meaning": null
+    },
+    {
+      "id": "U12",
+      "text": "Für die Welt Nebelland gilt: Dem Tier Leni wird weder Klee noch Mais als Futter zugeteilt.",
+      "meaning": null
+    },
+    {
+      "id": "U13",
+      "text": "Für die Welt Nebelland gilt: Dem Tier Leni wird möglicherweise das Futter Klee zugeteilt.",
+      "meaning": null
+    },
+    {
+      "id": "U14",
+      "text": "Für die Welt Nebelland gilt: Dem Tier Leni wird sein Futter Klee zugeteilt.",
+      "meaning": null
+    },
+    {
+      "id": "U15",
+      "text": "Für die Welt Nebelland gilt: Dem Tier Leni und dem Tier Milo wird das Futter Klee zugeteilt.",
+      "meaning": null
+    },
+    {
+      "id": "U16",
+      "text": "Für die Welt Nebelland gilt: Dem Tier Leni wird das Futter Klee oder Mais zugeteilt.",
+      "meaning": null
+    },
+    {
+      "id": "U17",
+      "text": "Für die Welt Nebelland gilt: Dem Tier Leni wird das Spielzeug Klee als Futter zugeteilt.",
+      "meaning": null
+    },
+    {
+      "id": "U18",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Das Paket Lilo wird nicht zum Zielort Kiel befördert.",
+      "meaning": null
+    },
+    {
+      "id": "U19",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Das Paket Lilo wird vielleicht zum Zielort Kiel befördert.",
+      "meaning": null
+    },
+    {
+      "id": "U20",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Das Paket Lilo wird zum Zielort Kiel oder Ulm befördert.",
+      "meaning": null
+    },
+    {
+      "id": "U21",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Es wird zum Zielort Kiel befördert.",
+      "meaning": null
+    },
+    {
+      "id": "U22",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Das Paket Lilo wird zu seinem Zielort Kiel befördert.",
+      "meaning": null
+    },
+    {
+      "id": "U23",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Die Betreuung von Tier Leni wird nicht von Ida übernommen.",
+      "meaning": null
+    },
+    {
+      "id": "U24",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Die Betreuung von Tier Leni wird von Ida oder Emma übernommen.",
+      "meaning": null
+    },
+    {
+      "id": "U25",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Die Betreuung von Tier Leni wird vielleicht von Ida übernommen.",
+      "meaning": null
+    },
+    {
+      "id": "U26",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Die Betreuung von ihm wird von Ida übernommen.",
+      "meaning": null
+    },
+    {
+      "id": "U27",
+      "text": "Für die Welt Nebelland gilt: Lehrbeispiel: Die Betreuung von Tier Leni wird von ihr übernommen.",
+      "meaning": null
+    },
+    {
+      "id": "U28",
+      "text": "Für die Welt Nebelland und Auenland gilt: Lehrbeispiel: Die Betreuung von Tier Leni wird von Ida übernommen.",
+      "meaning": null
+    },
+    {
+      "id": "U29",
+      "text": "Für die Welt Nebelland gilt: An welchen Zielort soll Paket Lilo nicht befördert werden?",
+      "meaning": null
+    },
+    {
+      "id": "U30",
+      "text": "Für die Welt Nebelland gilt: An welchen Zielort soll es befördert werden?",
+      "meaning": null
+    },
+    {
+      "id": "U31",
+      "text": "Für die Welt Nebelland gilt: An welchen Zielort soll Paket Lilo oder Paket Tilda befördert werden?",
+      "meaning": null
+    },
+    {
+      "id": "U32",
+      "text": "Für die Welt Nebelland gilt: Welche Person soll die Betreuung von Tier Leni oder Tier Milo übernehmen?",
+      "meaning": null
+    },
+    {
+      "id": "U33",
+      "text": "Für die Welt Nebelland gilt: Welche Person soll die Betreuung von ihm übernehmen?",
+      "meaning": null
+    },
+    {
+      "id": "U34",
+      "text": "Für die Welt Nebelland gilt: Welche Person soll die Betreuung von Tier Leni nicht übernehmen?",
+      "meaning": null
+    },
+    {
+      "id": "U35",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo bekommt das Zeichen Welle zugeordnet. Es ist aber unklar, ob das stimmt.",
+      "meaning": null
+    },
+    {
+      "id": "U36",
+      "text": "Für die Welt Nebelland gilt: Das Paket Lilo bekommt das Zeichen Welle zugeordnet. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. Bitte sorgfältig beachten. ",
+      "meaning": null
+    }
+  ]
+}
