@@ -222,7 +222,7 @@ class Classroom:
             assess(value)
             if (coord != pos or q.kind != first.kind or {q.world, q.key} & addresses
                     or bank.answer(q) is not None):
-                raise Refused("Die drei Fälle müssen unabhängig und frei von Ausnahmen sein.")
+                raise Refused("Lehrbeispiele und Kontrollfälle müssen unabhängig und frei von Ausnahmen sein.")
             addresses.update((q.world, q.key))
         evidence, route, ids = [], None, {}
         order = list(range(len(examples)))

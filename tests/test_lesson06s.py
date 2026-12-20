@@ -37,7 +37,9 @@ def test_scope_lesson_processes(tmp_path):
                                *check(held,"Blitz"), *check(local,"Quarz")])
     assert second.count("Prüfung bestanden.") == 3
     assert any("Ereignis 2" in line and "Partnerwahl" in line for line in second)
-    third = run("--weiter", [*check(held,"Blitz"), "Widerrufe 1", "Ja",
+    # Neither a retraction nor reopening may free the two witnesses.
+    third = run("--weiter", [*training, *check(held,"Blitz"), "Widerrufe 1", "Ja",
                               *check(local,"Sonne"), "Stand"])
+    assert "Für diese Form fehlen unabhängige Gegenproben. Keine Änderung." in third
     assert third.count("Prüfung bestanden.") == 2
     assert third[-1] == "Keine aktive Korrektur."

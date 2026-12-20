@@ -214,7 +214,9 @@ def test_two_checks_must_be_disjoint_and_agree(course):
                                   [pair(c,True),pair(d)], [pair(c),pair(d,True)])):
         with reopen(controls, fresh=10+i, review="both") as e:
             before = e.version()
-            with pytest.raises(Refused):
+            with pytest.raises(Refused) as refused:
                 e.topic(hints, before)
+            if i == 1:
+                assert "Lehrbeispiele und Kontrollfälle" in str(refused.value)
             assert before == e.version()
             assert e.last["calls"] == (0,0,24,6)[i]
