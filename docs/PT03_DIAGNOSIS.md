@@ -41,3 +41,18 @@ Beide Updates haben eine relative Frobenius-Normgrenze von 0,03 für die ausgew�
 ## Schreibweisen und tatsächliche Antworten
 
 Im lokalen Ziel werden die klein geschriebenen Klassennamen (`red`, `blue`, `gold`, `silver`) tokenisiert und mit EOS bewertet; die Gegensequenz wird ebenso konstruiert. Die gespeicherten Sequenz-Odds summieren keine Varianten wie `Blue`, führende Leerzeichen oder andere Tokenisierungen. Die native Bewertung akzeptiert laut `pt02_score.py` normalisierte Schreibweisen; etwa `Blue` wird als `blue` gezählt. In CE entstehen für vier Kite-Fälle korrekte großgeschriebene Antworten, während die Gegenwelt dreimal `Unknown` und einmal ebenfalls `Blue` liefert. Bei Chest werden unter anderem `Steel` und `Unknown` erzeugt. Contrast erzeugt für alle Anwendungen `Unknown`. Daher kann ein positives Odd zwischen zwei klein geschriebenen Klassen mit einer anderen tatsächlich erzeugten Antwort zusammenfallen. Ohne die vollständige Verteilung und passende Sequenzscores weiterer Varianten bleibt deren Einfluss unbestimmt.
+
+## Gemessene Geometrie der tatsächlich gespeicherten Änderungen
+
+Die [Nachrechnung](../scripts/verify_weights03.py) prüft beide ursprünglichen ZIP-Hashes, alle vier inneren Dateien und beide BF16-Tensoren gegen die ursprünglichen Belege. Mit NumPy und den unveränderten Archiven `weights-ce.zip` und `weights-contrast.zip` im selben Verzeichnis lässt sie sich über `python scripts/verify_weights03.py VERZEICHNIS` wiederholen.
+
+| Messwert | CE | Kontrast |
+|---|---:|---:|
+| Geänderte Elemente von 25.165.824 | 15.562.045 | 20.325.493 |
+| Anteil | 61,84 % | 80,77 % |
+| Frobeniusnorm des Deltas | 3,65079 | 3,65237 |
+| Effektive Zahl energetischer Richtungen | 2,193 | 3,229 |
+
+Die [Zahlen](evidence/transfer03/geometry.json) stammen aus den gerundeten Änderungen. Für G = ΔΔᵀ ist das Beteiligungsverhältnis tr(G)²/tr(G²). Wenige Richtungen tragen einen großen Teil der Energie. Das ist keine Aussage über den exakten Rang. Der Kosinus beider flach betrachteten Änderungen beträgt 0,483. Die Lernziele erzeugen merklich unterschiedliche Gewichtsänderungen bei ähnlich großer Norm.
+
+Bei Rückrechnung der jeweiligen Eingabe als Gewicht minus Delta weichen fünf von 25.165.824 FP32-Werten voneinander ab, maximal um 4,66 × 10⁻¹⁰. Der Grund für die Vorsicht bei dieser Rechnung ist der mögliche Genauigkeitsverlust beim Subtrahieren fast gleich großer Zahlen. Ein gemeinsamer BF16-Kandidat reproduziert beide Dateien in beiden Rechenrichtungen exakt. Seine Kennung belegt Kompatibilität und ersetzt keinen Abgleich mit dem Originalcheckpoint. Für die native Rekonstruktion ist die Richtung vom fixierten Original plus Delta maßgeblich.

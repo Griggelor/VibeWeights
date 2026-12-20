@@ -1,0 +1,20 @@
+{
+  "ce": {
+    "changed": 15562045,
+    "elements": 25165824,
+    "fraction": 0.6183801094690958,
+    "frobenius": 3.6507886039350685,
+    "participation": 2.1934214710081785
+  },
+  "reverse_disagreements": 5,
+  "max_reverse_discrepancy": 4.656612873077393e-10,
+  "contrast": {
+    "changed": 20325493,
+    "elements": 25165824,
+    "fraction": 0.8076625267664591,
+    "frobenius": 3.6523717470478783,
+    "participation": 3.2286821222541366
+  },
+  "cosine": 0.48292569455887385,
+  "compatible_input_fp32_le_sha256": "df06dd719d51bd14faba9f269381cbb7b76029f5ad39345bcb0c6fa2e12351d4"
+}
