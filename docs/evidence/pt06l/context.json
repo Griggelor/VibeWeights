@@ -1,0 +1,450 @@
+[
+  {
+    "id": "pt06l-context-sign-statement",
+    "kind": "sign",
+    "demonstrations": [
+      {
+        "fact": "In Lunara trägt Paket Vesper das Zeichen Nerith.",
+        "text": "Für Lunara gilt: Als Kennung des Pakets Vesper kommt Nerith zum Einsatz.",
+        "meaning": "In Lunara trägt Paket Vesper das Zeichen Nerith."
+      },
+      {
+        "fact": "In Caldrin trägt Paket Mavik das Zeichen Solune.",
+        "text": "Für Caldrin gilt: Als Kennung des Pakets Mavik kommt Solune zum Einsatz.",
+        "meaning": "In Caldrin trägt Paket Mavik das Zeichen Solune."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Erdova trägt Paket Tirrel das Zeichen Avenor.",
+        "text": "Für Erdova gilt: Als Kennung des Pakets Tirrel kommt Avenor zum Einsatz.",
+        "meaning": "In Erdova trägt Paket Tirrel das Zeichen Avenor."
+      },
+      {
+        "fact": "In Belmora trägt Paket Zunel das Zeichen Orvessa.",
+        "text": "Für Belmora gilt: Als Kennung des Pakets Zunel kommt Orvessa zum Einsatz.",
+        "meaning": "In Belmora trägt Paket Zunel das Zeichen Orvessa."
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-sign-question",
+    "kind": "sign",
+    "demonstrations": [
+      {
+        "fact": "In Lunara trägt Paket Vesper das Zeichen Nerith.",
+        "text": "Welche Kennung ist dem Paket Vesper in Lunara zugeordnet?",
+        "meaning": "Welches Zeichen trägt Paket Vesper in Lunara?"
+      },
+      {
+        "fact": "In Caldrin trägt Paket Mavik das Zeichen Solune.",
+        "text": "Welche Kennung ist dem Paket Mavik in Caldrin zugeordnet?",
+        "meaning": "Welches Zeichen trägt Paket Mavik in Caldrin?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Erdova trägt Paket Tirrel das Zeichen Avenor.",
+        "text": "Welche Kennung ist dem Paket Tirrel in Erdova zugeordnet?",
+        "meaning": "Welches Zeichen trägt Paket Tirrel in Erdova?"
+      },
+      {
+        "fact": "In Belmora trägt Paket Zunel das Zeichen Orvessa.",
+        "text": "Welche Kennung ist dem Paket Zunel in Belmora zugeordnet?",
+        "meaning": "Welches Zeichen trägt Paket Zunel in Belmora?"
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-color-statement",
+    "kind": "color",
+    "demonstrations": [
+      {
+        "fact": "In Nemeris hat Paket Palvo die Farbe Serevin.",
+        "text": "Bei Betrachtung von Nemeris erscheint das Paket Palvo im Farbton Serevin.",
+        "meaning": "In Nemeris hat Paket Palvo die Farbe Serevin."
+      },
+      {
+        "fact": "In Orlanta hat Paket Kirel die Farbe Mavora.",
+        "text": "Bei Betrachtung von Orlanta erscheint das Paket Kirel im Farbton Mavora.",
+        "meaning": "In Orlanta hat Paket Kirel die Farbe Mavora."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Talveth hat Paket Durek die Farbe Elanor.",
+        "text": "Bei Betrachtung von Talveth erscheint das Paket Durek im Farbton Elanor.",
+        "meaning": "In Talveth hat Paket Durek die Farbe Elanor."
+      },
+      {
+        "fact": "In Virelda hat Paket Somel die Farbe Quenara.",
+        "text": "Bei Betrachtung von Virelda erscheint das Paket Somel im Farbton Quenara.",
+        "meaning": "In Virelda hat Paket Somel die Farbe Quenara."
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-color-question",
+    "kind": "color",
+    "demonstrations": [
+      {
+        "fact": "In Nemeris hat Paket Palvo die Farbe Serevin.",
+        "text": "In welchem Farbton zeigt sich das Paket Palvo in Nemeris?",
+        "meaning": "Welche Farbe hat Paket Palvo in Nemeris?"
+      },
+      {
+        "fact": "In Orlanta hat Paket Kirel die Farbe Mavora.",
+        "text": "In welchem Farbton zeigt sich das Paket Kirel in Orlanta?",
+        "meaning": "Welche Farbe hat Paket Kirel in Orlanta?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Talveth hat Paket Durek die Farbe Elanor.",
+        "text": "In welchem Farbton zeigt sich das Paket Durek in Talveth?",
+        "meaning": "Welche Farbe hat Paket Durek in Talveth?"
+      },
+      {
+        "fact": "In Virelda hat Paket Somel die Farbe Quenara.",
+        "text": "In welchem Farbton zeigt sich das Paket Somel in Virelda?",
+        "meaning": "Welche Farbe hat Paket Somel in Virelda?"
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-food-statement",
+    "kind": "food",
+    "demonstrations": [
+      {
+        "fact": "In Ravello hat Tier Kestun das Futter Mireva.",
+        "text": "Für Ravello erhält Tier Kestun als Nahrung den Eintrag Mireva.",
+        "meaning": "In Ravello hat Tier Kestun das Futter Mireva."
+      },
+      {
+        "fact": "In Iskaria hat Tier Bolven das Futter Tavira.",
+        "text": "Für Iskaria erhält Tier Bolven als Nahrung den Eintrag Tavira.",
+        "meaning": "In Iskaria hat Tier Bolven das Futter Tavira."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Dalmora hat Tier Feskir das Futter Ulonet.",
+        "text": "Für Dalmora erhält Tier Feskir als Nahrung den Eintrag Ulonet.",
+        "meaning": "In Dalmora hat Tier Feskir das Futter Ulonet."
+      },
+      {
+        "fact": "In Evarin hat Tier Noltek das Futter Suvana.",
+        "text": "Für Evarin erhält Tier Noltek als Nahrung den Eintrag Suvana.",
+        "meaning": "In Evarin hat Tier Noltek das Futter Suvana."
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-food-question",
+    "kind": "food",
+    "demonstrations": [
+      {
+        "fact": "In Ravello hat Tier Kestun das Futter Mireva.",
+        "text": "Welche Nahrung steht für Tier Kestun in Ravello an?",
+        "meaning": "Was frisst Tier Kestun in Ravello?"
+      },
+      {
+        "fact": "In Iskaria hat Tier Bolven das Futter Tavira.",
+        "text": "Welche Nahrung steht für Tier Bolven in Iskaria an?",
+        "meaning": "Was frisst Tier Bolven in Iskaria?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Dalmora hat Tier Feskir das Futter Ulonet.",
+        "text": "Welche Nahrung steht für Tier Feskir in Dalmora an?",
+        "meaning": "Was frisst Tier Feskir in Dalmora?"
+      },
+      {
+        "fact": "In Evarin hat Tier Noltek das Futter Suvana.",
+        "text": "Welche Nahrung steht für Tier Noltek in Evarin an?",
+        "meaning": "Was frisst Tier Noltek in Evarin?"
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-toy-statement",
+    "kind": "toy",
+    "demonstrations": [
+      {
+        "fact": "In Morvane hat Tier Lestik das Spielzeug Avaron.",
+        "text": "Für Morvane liegt für Tier Lestik der Spielgegenstand Avaron bereit.",
+        "meaning": "In Morvane hat Tier Lestik das Spielzeug Avaron."
+      },
+      {
+        "fact": "In Kelvoria hat Tier Pundel das Spielzeug Sorema.",
+        "text": "Für Kelvoria liegt für Tier Pundel der Spielgegenstand Sorema bereit.",
+        "meaning": "In Kelvoria hat Tier Pundel das Spielzeug Sorema."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Brineth hat Tier Tovarik das Spielzeug Eldune.",
+        "text": "Für Brineth liegt für Tier Tovarik der Spielgegenstand Eldune bereit.",
+        "meaning": "In Brineth hat Tier Tovarik das Spielzeug Eldune."
+      },
+      {
+        "fact": "In Yarvessa hat Tier Gelmor das Spielzeug Nuvora.",
+        "text": "Für Yarvessa liegt für Tier Gelmor der Spielgegenstand Nuvora bereit.",
+        "meaning": "In Yarvessa hat Tier Gelmor das Spielzeug Nuvora."
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-toy-question",
+    "kind": "toy",
+    "demonstrations": [
+      {
+        "fact": "In Morvane hat Tier Lestik das Spielzeug Avaron.",
+        "text": "Welcher Spielgegenstand kommt beim Tier Lestik in Morvane zum Einsatz?",
+        "meaning": "Womit spielt Tier Lestik in Morvane?"
+      },
+      {
+        "fact": "In Kelvoria hat Tier Pundel das Spielzeug Sorema.",
+        "text": "Welcher Spielgegenstand kommt beim Tier Pundel in Kelvoria zum Einsatz?",
+        "meaning": "Womit spielt Tier Pundel in Kelvoria?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Brineth hat Tier Tovarik das Spielzeug Eldune.",
+        "text": "Welcher Spielgegenstand kommt beim Tier Tovarik in Brineth zum Einsatz?",
+        "meaning": "Womit spielt Tier Tovarik in Brineth?"
+      },
+      {
+        "fact": "In Yarvessa hat Tier Gelmor das Spielzeug Nuvora.",
+        "text": "Welcher Spielgegenstand kommt beim Tier Gelmor in Yarvessa zum Einsatz?",
+        "meaning": "Womit spielt Tier Gelmor in Yarvessa?"
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-standard-statement",
+    "kind": "standard",
+    "demonstrations": [
+      {
+        "fact": "In Ostervin führt Kalmor im Standardversand nach Daverin.",
+        "text": "Die gewöhnliche Zustellung des Pakets Kalmor führt in Ostervin nach Daverin.",
+        "meaning": "In Ostervin führt Kalmor im Standardversand nach Daverin."
+      },
+      {
+        "fact": "In Nulmera führt Pevrik im Standardversand nach Solvane.",
+        "text": "Die gewöhnliche Zustellung des Pakets Pevrik führt in Nulmera nach Solvane.",
+        "meaning": "In Nulmera führt Pevrik im Standardversand nach Solvane."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Ardelis führt Vunel im Standardversand nach Mireth.",
+        "text": "Die gewöhnliche Zustellung des Pakets Vunel führt in Ardelis nach Mireth.",
+        "meaning": "In Ardelis führt Vunel im Standardversand nach Mireth."
+      },
+      {
+        "fact": "In Cavorin führt Zelmik im Standardversand nach Orvane.",
+        "text": "Die gewöhnliche Zustellung des Pakets Zelmik führt in Cavorin nach Orvane.",
+        "meaning": "In Cavorin führt Zelmik im Standardversand nach Orvane."
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-standard-question",
+    "kind": "standard",
+    "demonstrations": [
+      {
+        "fact": "In Ostervin führt Kalmor im Standardversand nach Daverin.",
+        "text": "An welchem Ort endet der gewöhnliche Versand von Kalmor in Ostervin?",
+        "meaning": "Wohin führt Kalmor im Standardversand in Ostervin?"
+      },
+      {
+        "fact": "In Nulmera führt Pevrik im Standardversand nach Solvane.",
+        "text": "An welchem Ort endet der gewöhnliche Versand von Pevrik in Nulmera?",
+        "meaning": "Wohin führt Pevrik im Standardversand in Nulmera?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Ardelis führt Vunel im Standardversand nach Mireth.",
+        "text": "An welchem Ort endet der gewöhnliche Versand von Vunel in Ardelis?",
+        "meaning": "Wohin führt Vunel im Standardversand in Ardelis?"
+      },
+      {
+        "fact": "In Cavorin führt Zelmik im Standardversand nach Orvane.",
+        "text": "An welchem Ort endet der gewöhnliche Versand von Zelmik in Cavorin?",
+        "meaning": "Wohin führt Zelmik im Standardversand in Cavorin?"
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-express-statement",
+    "kind": "express",
+    "demonstrations": [
+      {
+        "fact": "In Valdora führt Hesnik im Expressversand nach Tirava.",
+        "text": "Der Eilversand des Pakets Hesnik erreicht in Valdora den Ort Tirava.",
+        "meaning": "In Valdora führt Hesnik im Expressversand nach Tirava."
+      },
+      {
+        "fact": "In Kelmora führt Ruvet im Expressversand nach Envara.",
+        "text": "Der Eilversand des Pakets Ruvet erreicht in Kelmora den Ort Envara.",
+        "meaning": "In Kelmora führt Ruvet im Expressversand nach Envara."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Dorselin führt Mavrek im Expressversand nach Ulmera.",
+        "text": "Der Eilversand des Pakets Mavrek erreicht in Dorselin den Ort Ulmera.",
+        "meaning": "In Dorselin führt Mavrek im Expressversand nach Ulmera."
+      },
+      {
+        "fact": "In Senvora führt Jelvik im Expressversand nach Ardune.",
+        "text": "Der Eilversand des Pakets Jelvik erreicht in Senvora den Ort Ardune.",
+        "meaning": "In Senvora führt Jelvik im Expressversand nach Ardune."
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-express-question",
+    "kind": "express",
+    "demonstrations": [
+      {
+        "fact": "In Valdora führt Hesnik im Expressversand nach Tirava.",
+        "text": "Wo kommt der Eilversand von Hesnik in Valdora an?",
+        "meaning": "Wohin führt Hesnik im Expressversand in Valdora?"
+      },
+      {
+        "fact": "In Kelmora führt Ruvet im Expressversand nach Envara.",
+        "text": "Wo kommt der Eilversand von Ruvet in Kelmora an?",
+        "meaning": "Wohin führt Ruvet im Expressversand in Kelmora?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Dorselin führt Mavrek im Expressversand nach Ulmera.",
+        "text": "Wo kommt der Eilversand von Mavrek in Dorselin an?",
+        "meaning": "Wohin führt Mavrek im Expressversand in Dorselin?"
+      },
+      {
+        "fact": "In Senvora führt Jelvik im Expressversand nach Ardune.",
+        "text": "Wo kommt der Eilversand von Jelvik in Senvora an?",
+        "meaning": "Wohin führt Jelvik im Expressversand in Senvora?"
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-morning-statement",
+    "kind": "morning",
+    "demonstrations": [
+      {
+        "fact": "In Farneth führt Luvik am Morgen zu Oseran.",
+        "text": "Zum Tagesbeginn führt der Weg von Luvik in Farneth nach Oseran.",
+        "meaning": "In Farneth führt Luvik am Morgen zu Oseran."
+      },
+      {
+        "fact": "In Mirvella führt Teskor am Morgen zu Naldune.",
+        "text": "Zum Tagesbeginn führt der Weg von Teskor in Mirvella nach Naldune.",
+        "meaning": "In Mirvella führt Teskor am Morgen zu Naldune."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Aldorin führt Vemrak am Morgen zu Selvara.",
+        "text": "Zum Tagesbeginn führt der Weg von Vemrak in Aldorin nach Selvara.",
+        "meaning": "In Aldorin führt Vemrak am Morgen zu Selvara."
+      },
+      {
+        "fact": "In Kovessa führt Rinvel am Morgen zu Durevon.",
+        "text": "Zum Tagesbeginn führt der Weg von Rinvel in Kovessa nach Durevon.",
+        "meaning": "In Kovessa führt Rinvel am Morgen zu Durevon."
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-morning-question",
+    "kind": "morning",
+    "demonstrations": [
+      {
+        "fact": "In Farneth führt Luvik am Morgen zu Oseran.",
+        "text": "Wohin führt der Weg von Luvik bei Tagesanbruch in Farneth?",
+        "meaning": "Wohin führt Luvik am Morgen in Farneth?"
+      },
+      {
+        "fact": "In Mirvella führt Teskor am Morgen zu Naldune.",
+        "text": "Wohin führt der Weg von Teskor bei Tagesanbruch in Mirvella?",
+        "meaning": "Wohin führt Teskor am Morgen in Mirvella?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Aldorin führt Vemrak am Morgen zu Selvara.",
+        "text": "Wohin führt der Weg von Vemrak bei Tagesanbruch in Aldorin?",
+        "meaning": "Wohin führt Vemrak am Morgen in Aldorin?"
+      },
+      {
+        "fact": "In Kovessa führt Rinvel am Morgen zu Durevon.",
+        "text": "Wohin führt der Weg von Rinvel bei Tagesanbruch in Kovessa?",
+        "meaning": "Wohin führt Rinvel am Morgen in Kovessa?"
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-evening-statement",
+    "kind": "evening",
+    "demonstrations": [
+      {
+        "fact": "In Belvarin führt Tovek am Abend zu Mirelta.",
+        "text": "Gegen Abend nimmt Tovek in Belvarin den Weg nach Mirelta.",
+        "meaning": "In Belvarin führt Tovek am Abend zu Mirelta."
+      },
+      {
+        "fact": "In Saldora führt Kervin am Abend zu Omaleth.",
+        "text": "Gegen Abend nimmt Kervin in Saldora den Weg nach Omaleth.",
+        "meaning": "In Saldora führt Kervin am Abend zu Omaleth."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Denvora führt Pirel am Abend zu Vasken.",
+        "text": "Gegen Abend nimmt Pirel in Denvora den Weg nach Vasken.",
+        "meaning": "In Denvora führt Pirel am Abend zu Vasken."
+      },
+      {
+        "fact": "In Lorvessa führt Gundel am Abend zu Eviran.",
+        "text": "Gegen Abend nimmt Gundel in Lorvessa den Weg nach Eviran.",
+        "meaning": "In Lorvessa führt Gundel am Abend zu Eviran."
+      }
+    ]
+  },
+  {
+    "id": "pt06l-context-evening-question",
+    "kind": "evening",
+    "demonstrations": [
+      {
+        "fact": "In Belvarin führt Tovek am Abend zu Mirelta.",
+        "text": "Welches Ziel erreicht Tovek am Abend in Belvarin?",
+        "meaning": "Wohin führt Tovek am Abend in Belvarin?"
+      },
+      {
+        "fact": "In Saldora führt Kervin am Abend zu Omaleth.",
+        "text": "Welches Ziel erreicht Kervin am Abend in Saldora?",
+        "meaning": "Wohin führt Kervin am Abend in Saldora?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Denvora führt Pirel am Abend zu Vasken.",
+        "text": "Welches Ziel erreicht Pirel am Abend in Denvora?",
+        "meaning": "Wohin führt Pirel am Abend in Denvora?"
+      },
+      {
+        "fact": "In Lorvessa führt Gundel am Abend zu Eviran.",
+        "text": "Welches Ziel erreicht Gundel am Abend in Lorvessa?",
+        "meaning": "Wohin führt Gundel am Abend in Lorvessa?"
+      }
+    ]
+  }
+]
