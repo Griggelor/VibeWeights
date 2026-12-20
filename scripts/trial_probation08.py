@@ -1,0 +1,153 @@
+"""Bounded PT08 probation; one compact JSON object, no production admission."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+
+from trial_birth06n import birth, state, test_questions
+from trial_teams06n import DATA, corpus, heads, laboratory, supervision, tutor
+from vibeweights.birth06n import BindingPeer, perturb
+from vibeweights.coalition import Cooperation
+from vibeweights.dialogue_learning import require
+from vibeweights.link_de import parse
+from vibeweights.network06n import episode, population, rehearse
+from vibeweights.perception06n import Sensor
+from vibeweights.probation08 import archive, unpack
+from vibeweights.qwen3_fragments import _hash
+from vibeweights.variants06v import VariantApprentice
+
+
+def run_family(course, known, directory):
+    kind = course["kind"]
+    inherited = tutor([known])
+    snapshots = {"parent": inherited, "facts": state(course, False)}
+    sensor = Sensor.fit([r["text"] for f in (course, known) for r in f["teach"]])
+    training = [supervision(r) for r in course["teach"]]
+    practice = [supervision(r) for r in course["practice"]]
+    path = directory / (kind + ".sqlite")
+    result = {"kind": kind, "status": "unresolved", "release": False}
+    with laboratory(path, snapshots, sensor) as pop:
+        original = dict(pop.identities)
+        initial = heads(pop)
+        child, birth_report = birth(pop, sensor, training, practice)
+        result["birth"] = birth_report
+        # All representatives and all two-case birth evaluations are counted,
+        # including the neutral control and unsuccessful options.
+        result["cost"] = {"gap_calls": 12,
+            "mutation_search_calls": 12 * len(birth_report["trials"]),
+            "validation_calls": 12 if "validation" in birth_report else 0}
+        require(dict(pop.identities) == original and heads(pop) == initial,
+                "birth modified existing population")
+        if child is None:
+            return result
+        before_material = child.dumps()
+        grown = pop.extend("plastic", [child], expected_sha=_hash(pop.spec), allow_reference=True)
+        require(all(grown.identities[k] == v for k, v in original.items()) and heads(grown) == initial,
+                "admission changed original material")
+        instruction = rehearse(grown, sensor, practice + [practice[0]],
+                               session="plastic", control="control")
+        result["cost"].update(probation_search_calls=sum(t["calls"] for a in instruction for t in a["trials"]),
+                              probation_learning_calls=sum(a["update_calls"] for a in instruction),
+                              frozen_replay_calls=sum(a["update_calls"] for a in instruction))
+        result["probation"] = instruction
+        learned = heads(grown)
+        old, oracle = supervision(known["teach"][0])
+        protected = oracle((child.propose_text(old, 192)["text"],))[0]
+        require(child.dumps() == before_material, "offspring material changed")
+        live_outputs = [child.propose_text(row["text"], 192)["text"] for row in course["held"]]
+        raw, digest = archive(child, sensor, grown.db)
+        result["archive"] = {"sha256": digest, "bytes": len(raw), "protected_before": protected}
+    restored, restored_sensor_raw, image = unpack(raw, digest)
+    restored_sensor = Sensor.loads(restored_sensor_raw)
+    restored_path = directory / (kind + "-restore.sqlite")
+    restored_path.write_bytes(image)
+    with laboratory(restored_path, snapshots, restored_sensor, [restored]) as pop:
+        require(heads(pop) == learned and pop.identities["offspring"] == child.artifact_sha256,
+                "learning state not restored")
+        protected_after = oracle((restored.propose_text(old, 192)["text"],))[0]
+        restored_outputs = [restored.propose_text(row["text"], 192)["text"] for row in course["held"]]
+        require(restored_outputs == live_outputs, "restored offspring behavior changed")
+        cases = test_questions(pop, restored_sensor, course["held"])
+        require(heads(pop) == learned, "held evaluation changed learning")
+    # Exhaustive channel enumeration has the same number of representatives,
+    # cases and six-call budget as the mutation search. It is an independent
+    # rerun of search, never scored on held questions before selection.
+    candidates = []
+    for trial in birth_report["trials"]:
+        option = BindingPeer("enumerated", inherited, "parent", restored.shape,
+                             restored.evidence, trial["seed"], perturb(trial["seed"]))
+        store = Cooperation()
+        try:
+            from vibeweights.peer06m import ClassroomPeer
+            facts = ClassroomPeer("facts", snapshots["facts"])
+            group = population(store, [option, facts], sensor)
+            checks = [episode(group, sensor, "enum", f"q-{i}", text, judge, all_active=True)
+                      for i, (text, judge) in enumerate(training)]
+            require(all(r["core_calls"] == 6 for r in checks), "unequal enumeration budget")
+            if all(r["verified"] for r in checks):
+                candidates.append(trial["seed"])
+        finally:
+            store.close()
+    enum_validation = []
+    enum_held = []
+    if len(candidates) == 1 and candidates[0] is not None:
+        option = BindingPeer("enumerated", inherited, "parent", restored.shape,
+                             restored.evidence, candidates[0], perturb(candidates[0]))
+        with laboratory(directory / (kind + "-enum-winner.sqlite"),
+                        {"facts": snapshots["facts"]}, sensor, [option]) as pop:
+            enum_validation = [episode(pop, sensor, "enum", f"validate-{i}", text, judge,
+                                       all_active=True) for i, (text, judge) in enumerate(practice)]
+            if all(r["verified"] for r in enum_validation):
+                enum_held = [episode(pop, sensor, "enum", f"held-{i}", *supervision(row),
+                                     all_active=True) for i, row in enumerate(course["held"])]
+    # The unchanged neutral offspring is a matched two-member frozen control.
+    null = BindingPeer("copy", inherited, "parent", restored.shape, restored.evidence,
+                       None, perturb(None))
+    with laboratory(directory / (kind + "-null.sqlite"), {"facts": snapshots["facts"]}, sensor, [null]) as pop:
+        clone = [episode(pop, sensor, "clone", f"q-{i}", *supervision(row), all_active=True)
+                 for i, row in enumerate(course["held"])]
+    # Existing cooperation with the unchanged parent and the same facts.
+    with laboratory(directory / (kind + "-parent.sqlite"), snapshots, sensor) as pop:
+        parent_held = [episode(pop, sensor, "parent", f"q-{i}", *supervision(row), all_active=True)
+                       for i, row in enumerate(course["held"])]
+    # Direct teaching has the same two labelled observations and local facts.
+    direct = VariantApprentice.loads(snapshots["facts"])
+    for row in course["teach"]:
+        q = parse(row["fact"])
+        direct.reply(f"Beobachtung mit Antwort {q.value}: " + row["text"])
+    direct.reply("Ja")
+    direct_hits = [direct.reply(r["text"]) == parse(r["fact"]).value for r in course["held"]]
+    result.update(status="archived", held=cases, null=[r["verified"] for r in clone],
+                  direct=direct_hits, existing_cooperation=[r["verified"] for r in parent_held],
+                  enumeration={"eligible_seeds": candidates,
+                    "validation": [r["verified"] for r in enum_validation],
+                    "held": [r["verified"] for r in enum_held]},
+                  archive={**result["archive"], "restored_heads_equal": True,
+                    "protected_after": protected_after, "restored_behavior_equal": True},
+                  correct=sum(r["correct"] for r in cases),
+                  wrong=sum(r["wrong"] for r in cases))
+    result["cost"].update(held_calls=sum(r["core_calls"] for r in cases),
+                          null_calls=sum(r["core_calls"] for r in clone),
+                          existing_cooperation_calls=sum(r["core_calls"] for r in parent_held),
+                          enumeration_search_calls=12 * len(birth_report["trials"]),
+                          enumeration_validation_calls=sum(r["core_calls"] for r in enum_validation),
+                          enumeration_held_calls=sum(r["core_calls"] for r in enum_held),
+                          direct_demonstrations=2)
+    return result
+
+
+def run():
+    courses = corpus()
+    with tempfile.TemporaryDirectory() as tmp:
+        results = [run_family(f, courses[(i + 1) % len(courses)], Path(tmp))
+                   for i, f in enumerate(courses)]
+    return {"experiment": "PT08", "release": False, "data_sha256": sha256(DATA.read_bytes()).hexdigest(),
+            "families": results}
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(), sort_keys=True, ensure_ascii=False, separators=(",", ":")))
