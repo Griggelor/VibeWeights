@@ -37,6 +37,14 @@ jobs:
           python -m pip install -e . safetensors==0.7.0 pytest==9.0.2
           python -m pip check
           mkdir results
+      - name: revision08
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_revision08.py
+          python scripts/trial_revision08.py > results/revision08.json
+          python -m json.tool results/revision08.json > /dev/null
+          ref=docs/evidence/pt08/revision08.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/revision08.json; fi
       - name: population07
         if: ${{ !cancelled() }}
         run: |
