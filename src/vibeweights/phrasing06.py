@@ -15,7 +15,9 @@ _WORLD = re.compile(rf"(?<!\S)in (?:der welt |welt )?({_WORD})(?=[:, ]|$)[:,]?",
 _NEG = set("""
     nicht nichts ohne nie niemals kein keine keiner keinen keines keinem weder noch
     doch sondern statt ausser außer niemand niemanden nirgendwo unklar vielleicht
-    oder und sowie beide beides diese dieses diesem diesen dieser solche so hierzu
+    oder und sowie beide beides diese dieses diesem diesen dieser solche so hierzu ihnen jener jenem
+    jenen jene jenes deins meins unsere ihres deren besagtes derselbe beiden keins
+    deines ihres jener einer eines wem dieselbe dasselbe jedermann gleichzeitig eventuell
     ihn ihnen ihr ihre ihrer ihres ihren ihrem sein seine seiner seinen seinem dessen
     deren dasselbe dort hier dortige dasjenige andere anderes anderen selber selbst
     es sie er man jemand irgendwas irgendwo etwas alles irgendein irgendwie
@@ -62,10 +64,13 @@ for kind, noun, entity, article, verbs in (
     ("food", "futter", "{t}", "das", r"(?:hat|bekommt|erhält|kriegt|frisst)"),
     ("toy", "spielzeug", "{t}", "das", r"(?:hat|bekommt|erhält|kriegt|nutzt)"),
 ):
+    verbs = f"(?:{verbs}|besitzt)"
     attr = rf"(?:{article} )?{noun}"
     for subject in (f"{entity} {verbs}", f"{verbs} {entity}"):
-        rule("teach", kind, subject + " " + attr + " {v}", subject + " {v} als " + attr)
+        rule("teach", kind, subject + " " + attr + " {v}", subject + " {v} als " + attr,
+             subject + " als " + attr + " {v}")
     rule("teach", kind, attr + " (?:von|für) " + entity + " (?:heißt|ist|lautet) {v}",
+         "(?:ist|heißt|lautet) " + attr + " (?:von|für) " + entity + " {v}",
          "als " + attr + " " + verbs + " " + entity + " {v}")
     question = ("welche " if kind == "color" else "welches ") + noun
     rule("ask", kind, question + " " + verbs + " " + entity,
@@ -116,7 +121,7 @@ rule("example", "care", "{v} (?:betreut|versorgt|pflegt) {t}",
      "{t} wird von {v} (?:betreut|versorgt|gepflegt)",
      "wird {t} von {v} (?:betreut|versorgt|gepflegt)",
      "{v} kümmert sich um {t}", "kümmert sich {v} um {t}")
-rule("ask", "journey", "wohin (?:geht|kommt|reist|soll) {p}",
+rule("ask", "journey", "(?:wohin|nach welchem ort|zu welchem ziel) (?:geht|kommt|reist|soll) {p}",
      "wohin wird {p} (?:geschickt|versandt|geliefert)",
      "(?:was|welches) ist das ziel (?:von|für) {p}", "welches ziel hat {p}",
      "wohin geht die reise (?:von|für) {p}")
@@ -168,6 +173,13 @@ def parse(text):
     mark = line[-1:] if line.endswith((".", "?")) else ""
     if mark:
         line = line[:-1]
+    # Interrogative "in welche Stadt" does not name a world.
+    line = re.sub(r"^in welche stadt ", "wohin ", line)
+    line = re.sub(r"^in welcher farbe ", "wie ", line)
+    marker = re.search(r"(?<!\S)(?:beispielsweise|als beispiel|zum beispiel)(?!\S)", line)
+    if marker and not example:
+        example = marker
+        line = " ".join((line[:marker.start()] + line[marker.end():]).split())
     matches = list(_WORLD.finditer(line))
     if len(matches) > 1:
         raise ValueError
