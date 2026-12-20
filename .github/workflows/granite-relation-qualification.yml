@@ -20,9 +20,10 @@ jobs:
       HF_HUB_DISABLE_TELEMETRY: '1'
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
-      HF_HOME: ${{ runner.temp }}/granite-qualification-empty-cache
       PYTHONUTF8: '1'
     steps:
+      - name: Use an empty runner-local model cache
+        run: echo "HF_HOME=$RUNNER_TEMP/granite-qualification-empty-cache" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
