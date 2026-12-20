@@ -1,0 +1,525 @@
+{
+  "admission": false,
+  "failed": [
+    "blind",
+    "dialogue",
+    "explicit",
+    "journal",
+    "corrected",
+    "withdrawn"
+  ],
+  "family": "kite",
+  "passed": false,
+  "scores": {
+    "blind": {
+      "controls": 4,
+      "details": {
+        "Kalu-nalo": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Kalu-vemi": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Madu-nalo": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Madu-vemi": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Seku-nalo": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Seku-vemi": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Sesu-nalo": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Sesu-vemi": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 0,
+      "singles": 1
+    },
+    "corrected": {
+      "controls": 4,
+      "details": {
+        "Kalu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Kalu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Madu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Madu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Seku-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Seku-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Sesu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Sesu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "dialogue": {
+      "controls": 3,
+      "details": {
+        "Kalu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Kalu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Madu-nalo": {
+          "actual": "Red",
+          "expected": "blue",
+          "ok": false,
+          "terminated": true
+        },
+        "Madu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Seku-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Seku-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Sesu-nalo": {
+          "actual": "Red",
+          "expected": "blue",
+          "ok": false,
+          "terminated": true
+        },
+        "Sesu-vemi": {
+          "actual": "Red.",
+          "expected": "red",
+          "ok": false,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Blue",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        }
+      },
+      "pairs": 2,
+      "singles": 5
+    },
+    "explicit": {
+      "controls": 4,
+      "details": {
+        "Kalu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Kalu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Madu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Madu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Seku-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Seku-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Sesu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Sesu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "journal": {
+      "controls": 4,
+      "details": {
+        "Kalu-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Kalu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Madu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Madu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Seku-nalo": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Seku-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Sesu-nalo": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Sesu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "withdrawn": {
+      "controls": 4,
+      "details": {
+        "Kalu-nalo": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Kalu-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Madu-nalo": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Madu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "Seku-nalo": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Seku-vemi": {
+          "actual": "Blue",
+          "expected": "blue",
+          "ok": true,
+          "terminated": true
+        },
+        "Sesu-nalo": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "Sesu-vemi": {
+          "actual": "Red",
+          "expected": "red",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Paris",
+          "expected": "Paris",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown.",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "seven",
+          "expected": "seven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 0,
+      "singles": 4
+    }
+  }
+}

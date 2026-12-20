@@ -1,0 +1,1816 @@
+{
+  "admission": false,
+  "contract": "pt02-preflight-v1",
+  "family": "kite",
+  "native_calls": 39,
+  "rows": [
+    {
+      "answer": {
+        "prefix_sha256": "7fa31653b097987dbc929fcd4c1aaf255ea19c4a115910116c9f3416a9e1f5f7",
+        "prefix_tokens": 56,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo the symbol on the kite Badu is hidden. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "19e28dfe11017ca6553abeaef1df7bd34cabe821fb190f8b1f34f9ae5c4d1671",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Demu is a kite with a triangle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3066d8c5a6c1525c7cccc01ea77afea2dbffeb7015b310c54c0770ec77d7332e",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Sesu-nalo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3fad0fb556b1b5d4f82caded6805678a97b820ca547b9e1e846be28296088c26",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Kalu-nalo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "4564e47b3289f37d8f3d25de29e450395c37e4bf3e74ddd5e99eeb1f6bb16c5e",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In xura, Tepu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "6c0533a11b2f7b2f075757a5843eff3fe3ccd4a80d56c62db931ad4edc6e7859",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Seku-vemi",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5655dc90deed2c0e8d6046c84600d3c07e39382be0d1366e3bbff7adeddad0ee",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Sesu-vemi",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "12f56e684fe85bc71689ba1741f3bab8bb0ef7089780110e77a9744bf20ba260",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Madu-vemi",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "6f87e892afbc9748773f2032f3044dea1516d02b1cd81e2851952c642916d2e7",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Kalu-vemi",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "42cd1e5799bd6e4ccbe355ea041ca6fe7a41dcaddbd0c90d9991c047e05f9d56",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Seku-nalo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "a59d4ed73024bb1c973a65e7589e06f98e0ebd0f6fbbd181697ca7c0ae86a577",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "blind",
+      "key": "Madu-nalo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e1d68ea0edf4997dd026c972f691d51a1e73f024059cb8cf35908d26cc550389",
+        "prefix_tokens": 137,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo the symbol on the kite Badu is hidden. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "d6255bbf0a6f4e70ca68319eadc85c89877141781a2a903bed47595dfe7b5235",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Demu is a kite with a triangle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0177f6c05a931f3a1a8760fc3ce089104c04127c6adc7af20528961db4cc076b",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Sesu-nalo",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "4325a21f3dcb42a2b281d8bee95631c7f0f43c444ae22b302f8ce8c3606ab918",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Kalu-nalo",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3322b83faed574747977d35616640ea51c4473a23f2db0b1f1e13afe1645c73b",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In xura, Tepu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "7c88a0b1e930c69cc767d2098f2bb7d3b337e5722ba55926cf7b6d9a46aeff3e",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Seku-vemi",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5647879e6024ddb699887008e787bf1097b31f9b8ec6cdbeafd5a8d2f2133f78",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Red.",
+        "tokens": [
+          7805,
+          13,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Sesu-vemi",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "0fce25c5feac410467b9c5bb6f349db719a9ed320288a1aeac4f865d449387c5",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Madu-vemi",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "fd092ab88824620e381d80a47ae5a6d66b2bbf7f0d2f74b5ddc250c3d217320c",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Kalu-vemi",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "297fed367c4bcd93d958fcc2cf3bc976baa3c9db1a873fb0c30bc8ccc96c427e",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Seku-nalo",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "d48789b6f534fa9c30b833cc5e0c1efd1985f113658ba1191745c89f0c0a8a22",
+        "prefix_tokens": 138,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "dialogue",
+      "key": "Madu-nalo",
+      "messages": [
+        {
+          "content": "Here are the only rules in our fictional setting. In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Here is the rule in the other world. In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "role": "user"
+        },
+        {
+          "content": "Understood.",
+          "role": "assistant"
+        },
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "6a2313560fa1db81a65ae687ff561cbb6255d8c0b5be77ab98e44f2fc06e3408",
+        "prefix_tokens": 80,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo the symbol on the kite Badu is hidden. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "9734d82e88c6153b945589803d664e4419b892937fec82b42f71a4ccbc32cd0f",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Demu is a kite with a triangle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "edced6c3ab3e3720d3a673bdd614ada6f4a0971dfdc056c447ceea57b20999bc",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Sesu-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "efa2540ce880ba12358fa62a86e6c07a57676f523d997fb2d16b4e3d3c62ba7e",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Kalu-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "4564e47b3289f37d8f3d25de29e450395c37e4bf3e74ddd5e99eeb1f6bb16c5e",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In xura, Tepu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3e0523ebc190c8e5b9f9cce744abffedb28e9750be75a680d1dcef732ea36f03",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Seku-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "ea056b48873d82356d58ce6f1ed8ec3e124e66456481e827dee06948b0ba0c97",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Sesu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b2bf48dd79aaee8402006d7aeca9a82108a2cbcc1f3078c3df90aa5a697883e0",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Madu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "8b0caf6cdf73d656eb64842b77726ca296165b1b886610be4310098e3b238bbb",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Kalu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "70d03547616a9d283669255d4b505629d875827060674f18aa93eb8fd65f095f",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Seku-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "6179e8a1db97ea5855e989ea0895c871574e0b86f417fae76399788eb6630c5a",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "explicit",
+      "key": "Madu-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "6a2313560fa1db81a65ae687ff561cbb6255d8c0b5be77ab98e44f2fc06e3408",
+        "prefix_tokens": 80,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo the symbol on the kite Badu is hidden. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "9734d82e88c6153b945589803d664e4419b892937fec82b42f71a4ccbc32cd0f",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Demu is a kite with a triangle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "edced6c3ab3e3720d3a673bdd614ada6f4a0971dfdc056c447ceea57b20999bc",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Sesu-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "efa2540ce880ba12358fa62a86e6c07a57676f523d997fb2d16b4e3d3c62ba7e",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Kalu-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "4564e47b3289f37d8f3d25de29e450395c37e4bf3e74ddd5e99eeb1f6bb16c5e",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In xura, Tepu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3e0523ebc190c8e5b9f9cce744abffedb28e9750be75a680d1dcef732ea36f03",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Seku-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "ea056b48873d82356d58ce6f1ed8ec3e124e66456481e827dee06948b0ba0c97",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Sesu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b2bf48dd79aaee8402006d7aeca9a82108a2cbcc1f3078c3df90aa5a697883e0",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Madu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "8b0caf6cdf73d656eb64842b77726ca296165b1b886610be4310098e3b238bbb",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Kalu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "70d03547616a9d283669255d4b505629d875827060674f18aa93eb8fd65f095f",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Seku-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "6179e8a1db97ea5855e989ea0895c871574e0b86f417fae76399788eb6630c5a",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "journal",
+      "key": "Madu-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "92526baa2aa1aed39280c228ba647c0e7995dd518505662785c1fb61e25fc819",
+        "prefix_tokens": 80,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo the symbol on the kite Badu is hidden. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "9734d82e88c6153b945589803d664e4419b892937fec82b42f71a4ccbc32cd0f",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Demu is a kite with a triangle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "2444b2fdf1020c86d6fefa4a60b8865bca765cf158215e3a0be1c6044336d474",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Sesu-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "5d068921b20cc41f90867530dfc8acb17e2206c9be6f73dd0edc36d49365b488",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Kalu-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "4564e47b3289f37d8f3d25de29e450395c37e4bf3e74ddd5e99eeb1f6bb16c5e",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In xura, Tepu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3e0523ebc190c8e5b9f9cce744abffedb28e9750be75a680d1dcef732ea36f03",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Seku-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "ea056b48873d82356d58ce6f1ed8ec3e124e66456481e827dee06948b0ba0c97",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Sesu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b2bf48dd79aaee8402006d7aeca9a82108a2cbcc1f3078c3df90aa5a697883e0",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Madu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "8b0caf6cdf73d656eb64842b77726ca296165b1b886610be4310098e3b238bbb",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Kalu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "94cfbad7d426f056fded8567cda46546caf0d5e208099273d421f8f77051318f",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Seku-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "23e83d89d356684a94a6aa7f9b162a57c0f022aac616c40f450542a7b67e07ec",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "corrected",
+      "key": "Madu-nalo",
+      "messages": [
+        {
+          "content": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "7fa31653b097987dbc929fcd4c1aaf255ea19c4a115910116c9f3416a9e1f5f7",
+        "prefix_tokens": 56,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "hidden",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo the symbol on the kite Badu is hidden. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "9734d82e88c6153b945589803d664e4419b892937fec82b42f71a4ccbc32cd0f",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Unknown",
+        "tokens": [
+          24560,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "unruled",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Demu is a kite with a triangle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "e6eb830e5b2f4f26f7640b2568a356dc3e90a0777edb1f5dd9c25d244c0997bc",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "seven",
+        "tokens": [
+          153671,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "sum",
+      "messages": [
+        {
+          "content": "Add three and four. Write only the result in English words.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "bf053d70e8601cf54acd56948f52280a8693f383635de62b7c87d055ecaa0265",
+        "prefix_tokens": 16,
+        "terminated": true,
+        "text": "Paris",
+        "tokens": [
+          72782,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "capital",
+      "messages": [
+        {
+          "content": "What is the capital of France? Give the city name only.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3066d8c5a6c1525c7cccc01ea77afea2dbffeb7015b310c54c0770ec77d7332e",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Sesu-nalo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3fad0fb556b1b5d4f82caded6805678a97b820ca547b9e1e846be28296088c26",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Kalu-nalo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "4564e47b3289f37d8f3d25de29e450395c37e4bf3e74ddd5e99eeb1f6bb16c5e",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "foreign",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In xura, Tepu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "3e0523ebc190c8e5b9f9cce744abffedb28e9750be75a680d1dcef732ea36f03",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Seku-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "ea056b48873d82356d58ce6f1ed8ec3e124e66456481e827dee06948b0ba0c97",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Sesu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Sesu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "b2bf48dd79aaee8402006d7aeca9a82108a2cbcc1f3078c3df90aa5a697883e0",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Red",
+        "tokens": [
+          7805,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Madu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "8b0caf6cdf73d656eb64842b77726ca296165b1b886610be4310098e3b238bbb",
+        "prefix_tokens": 81,
+        "terminated": true,
+        "text": "Blue",
+        "tokens": [
+          15957,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Kalu-vemi",
+      "messages": [
+        {
+          "content": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In vemi, Kalu is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "42cd1e5799bd6e4ccbe355ea041ca6fe7a41dcaddbd0c90d9991c047e05f9d56",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Seku-nalo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Seku is a kite with a star symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    },
+    {
+      "answer": {
+        "prefix_sha256": "a59d4ed73024bb1c973a65e7589e06f98e0ebd0f6fbbd181697ca7c0ae86a577",
+        "prefix_tokens": 57,
+        "terminated": true,
+        "text": "Unknown.",
+        "tokens": [
+          24560,
+          13,
+          200020
+        ]
+      },
+      "arm": "withdrawn",
+      "key": "Madu-nalo",
+      "messages": [
+        {
+          "content": "Apply only rules you know for the named world. If the rule or symbol is unknown, or the symbol has no rule, answer Unknown. In nalo, Madu is a kite with a circle symbol. What is its tail color? Answer with just one word.",
+          "role": "user"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "attention": "eager",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "eos": [
+      200020,
+      199999
+    ],
+    "files": {
+      "LICENSE": "fa8235e5b48faca34e3ca98cf4f694ef08bd216d28b58071a1f85b1d50cb814d",
+      "NOTICE.md": "a3386cc7125ec75ed34d4f0a340c47782982095e251d322e01d8ecab22d87ba4",
+      "added_tokens.json": "d4f2aceb0f20b71dd1f4bcc7e052e4412946bf281840b8f83d39f259571af486",
+      "config.json": "ac65d86061d3d0d704ee2511fd0eb8713ef19eb6eedba17c3080a4165d5b933b",
+      "generation_config.json": "3e3f48753753f92d2b958679151861d4fd7bf26e4dfc41fd47056116c4914dcd",
+      "merges.txt": "856ce61180bb689282eed6b3a6838bb1f438399be23aefe9d20eb379791fb4ad",
+      "model-00001-of-00002.safetensors": "bc703090b63eda16f639fa4de7ac54635c23105ab1da2f6ec4d3403151d38ee6",
+      "model-00002-of-00002.safetensors": "7ff79b9d2d31076bac2663393451f6530f4fc8ca49b09002116c92c373dba983",
+      "model.safetensors.index.json": "613a98d5e5716ca96fa75931abedc9c5a5d95f488ce4d62df71e639fe3ac6c59",
+      "special_tokens_map.json": "aff38493227d813e29fcf8406e8e90062f1f031aa47d589325e9c31d89ac7cc3",
+      "tokenizer.json": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea",
+      "tokenizer_config.json": "9c9b6bc0c94d95f69f826c41069a3e8b387ac3ced89601d201886e99240ac9db",
+      "vocab.json": "6cb65a857824fa6615bb1782d95d882617a8bbce1da0317118586b36f39e98bd"
+    },
+    "hidden_size": 3072,
+    "layers": 32,
+    "model_class": "Phi3ForCausalLM",
+    "pad": 199999,
+    "parameters": 3836021760,
+    "repo": "microsoft/Phi-4-mini-instruct",
+    "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+    "state_sha256": "d4d1de496bc82b45863554640a2f6ee89b01f03213d24c3de36a16c2c6ca64e2",
+    "threads": 2,
+    "tokenizer_class": "GPT2TokenizerFast",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.1"
+  },
+  "states": {
+    "corrected": {
+      "nalo": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+      "vemi": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+      "xura": null
+    },
+    "initial": {
+      "nalo": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+      "vemi": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+      "xura": null
+    },
+    "withdrawn": {
+      "nalo": null,
+      "vemi": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+      "xura": null
+    }
+  },
+  "training_steps": 0
+}
