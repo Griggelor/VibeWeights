@@ -1,0 +1,53 @@
+name: PT06R live relearning
+on:
+  push:
+    branches: ['research/pt06-live-relearning']
+    paths:
+      - '.github/workflows/pt06r.yml'
+      - 'src/vibeweights/*06r.py'
+      - 'scripts/trial_*06r.py'
+      - 'tests/test_*06r.py'
+      - 'docs/evidence/pt06r/courses06r.json'
+  pull_request:
+    paths:
+      - '.github/workflows/pt06r.yml'
+      - 'src/vibeweights/*06r.py'
+      - 'scripts/trial_*06r.py'
+      - 'tests/test_*06r.py'
+      - 'docs/evidence/pt06r/*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trials:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . safetensors==0.7.0 packaging==25.0 pytest==9.0.2
+          python -m pip check
+      - name: Check intervention, journal and growth guards
+        run: |
+          mkdir -p results
+          python -m pytest -q tests/test_*06r.py tests/test_*06n.py
+      - name: Compare live corrections and two control journals
+        if: always()
+        run: python scripts/trial_relearn06r.py > results/relearn.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-pt06r
+          path: results/*.json
+          if-no-files-found: error
