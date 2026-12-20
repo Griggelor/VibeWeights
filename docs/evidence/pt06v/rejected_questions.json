@@ -1,0 +1,64 @@
+{
+  "train": [
+    {"id":"tr_sign_a","text":"Welches Zeichen trägt Paket Alina in Bernd?","meaning":"Welches Zeichen trägt Paket Alina in Bernd?"},
+    {"id":"tr_sign_b","text":"Welches Symbol trägt Paket Clara in Dieter?","meaning":"Welches Zeichen trägt Paket Clara in Dieter?"},
+    {"id":"tr_sign_c","text":"In Erika, welches Zeichen trägt Paket Friedrich?","meaning":"Welches Zeichen trägt Paket Friedrich in Erika?"},
+    {"id":"tr_color_a","text":"Welche Farbe hat Paket Gisela in Heinrich?","meaning":"Welche Farbe hat Paket Gisela in Heinrich?"},
+    {"id":"tr_color_b","text":"Welche Farbschattierung hat Paket Ingrid in Johannes?","meaning":"Welche Farbe hat Paket Ingrid in Johannes?"},
+    {"id":"tr_color_c","text":"In Karin, welche Farbe hat Paket Ludwig?","meaning":"Welche Farbe hat Paket Ludwig in Karin?"},
+    {"id":"tr_standard_a","text":"Wohin führt Paket Monika im Standardversand in Norbert?","meaning":"Wohin führt Monika im Standardversand in Norbert?"},
+    {"id":"tr_standard_b","text":"Wohin führt Paket Ottilie im normalen Versand in Paul?","meaning":"Wohin führt Ottilie im Standardversand in Paul?"},
+    {"id":"tr_standard_c","text":"In Quentin, wohin führt Paket Rosalie im Standardversand?","meaning":"Wohin führt Rosalie im Standardversand in Quentin?"},
+    {"id":"tr_express_a","text":"Wohin führt Paket Sabine im Expressversand in Thomas?","meaning":"Wohin führt Sabine im Expressversand in Thomas?"},
+    {"id":"tr_express_b","text":"Wohin führt Paket Ursula im Eilversand in Viktor?","meaning":"Wohin führt Ursula im Expressversand in Viktor?"},
+    {"id":"tr_express_c","text":"In Walter, wohin führt Paket Xenia im Expressversand?","meaning":"Wohin führt Xenia im Expressversand in Walter?"},
+    {"id":"tr_food_a","text":"Was frisst Tier Yvonne in Zacharias?","meaning":"Was frisst Tier Yvonne in Zacharias?"},
+    {"id":"tr_food_b","text":"Was verspeist Tier Adalbert in Berta?","meaning":"Was frisst Tier Adalbert in Berta?"},
+    {"id":"tr_food_c","text":"In Cäcilia, was frisst Tier Dankwart?","meaning":"Was frisst Tier Dankwart in Cäcilia?"},
+    {"id":"tr_toy_a","text":"Welches Spielzeug nutzt Tier Edmund in Friederike?","meaning":"Womit spielt Tier Edmund in Friederike?"},
+    {"id":"tr_toy_b","text":"Welches Spielzeug verwendet Tier Gertrud in Hannes?","meaning":"Womit spielt Tier Gertrud in Hannes?"},
+    {"id":"tr_toy_c","text":"In Isolde, welches Spielzeug nutzt Tier Jürgen?","meaning":"Womit spielt Tier Jürgen in Isolde?"},
+    {"id":"tr_morning_a","text":"Wohin führt Paket Konrad am Morgen in Leona?","meaning":"Wohin führt Konrad am Morgen in Leona?"},
+    {"id":"tr_morning_b","text":"Wohin führt Paket Matthias frühmorgens in Nadine?","meaning":"Wohin führt Matthias am Morgen in Nadine?"},
+    {"id":"tr_morning_c","text":"In Oskar, wohin führt Paket Petra am Morgen?","meaning":"Wohin führt Petra am Morgen in Oskar?"},
+    {"id":"tr_evening_a","text":"Wohin führt Paket Ralf am Abend in Susanne?","meaning":"Wohin führt Ralf am Abend in Susanne?"},
+    {"id":"tr_evening_b","text":"Wohin führt Paket Theodor abends in Ulrike?","meaning":"Wohin führt Theodor am Abend in Ulrike?"},
+    {"id":"tr_evening_c","text":"In Verena, wohin führt Paket Wolfgang am Abend?","meaning":"Wohin führt Wolfgang am Abend in Verena?"}
+  ],
+  "transfer": [
+    {"id":"transfer_sign","text":"In Anselm, welches Zeichen trägt Paket Beatrix?","meaning":"Welches Zeichen trägt Paket Beatrix in Anselm?"},
+    {"id":"transfer_color","text":"In Caspar, welche Farbe hat Paket Dorothea?","meaning":"Welche Farbe hat Paket Dorothea in Caspar?"},
+    {"id":"transfer_standard","text":"In Eberhard, wohin führt Paket Felicia im Standardversand?","meaning":"Wohin führt Felicia im Standardversand in Eberhard?"},
+    {"id":"transfer_express","text":"In Gebhard, wohin führt Paket Hilda im Expressversand?","meaning":"Wohin führt Hilda im Expressversand in Gebhard?"},
+    {"id":"transfer_food","text":"In Isidor, was frisst Tier Johanna?","meaning":"Was frisst Tier Johanna in Isidor?"},
+    {"id":"transfer_toy","text":"In Kilian, womit spielt Tier Lieselotte?","meaning":"Womit spielt Tier Lieselotte in Kilian?"},
+    {"id":"transfer_morning","text":"In Mechthild, wohin führt Paket Zelda am Morgen?","meaning":"Wohin führt Zelda am Morgen in Mechthild?"},
+    {"id":"transfer_evening","text":"In Ottmar, wohin führt Paket Pauline am Abend?","meaning":"Wohin führt Pauline am Abend in Ottmar?"}
+  ],
+  "combine": [
+    {"id":"combine_sign","text":"In Quirin, welches Symbol trägt Paket Roswitha?","meaning":"Welches Zeichen trägt Paket Roswitha in Quirin?"},
+    {"id":"combine_color","text":"In Siegfried, welchen Farbton hat Paket Thekla?","meaning":"Welche Farbe hat Paket Thekla in Siegfried?"},
+    {"id":"combine_standard","text":"In Ute, wohin führt Paket Volker im normalen Versand?","meaning":"Wohin führt Volker im Standardversand in Ute?"},
+    {"id":"combine_express","text":"In Wilhelmine, wohin führt Paket Xaver im Eilversand?","meaning":"Wohin führt Xaver im Expressversand in Wilhelmine?"},
+    {"id":"combine_food","text":"In Yorick, was verspeist Tier Zita?","meaning":"Was frisst Tier Zita in Yorick?"},
+    {"id":"combine_toy","text":"In Amadeus, womit spielt Tier Benedikta?","meaning":"Womit spielt Tier Benedikta in Amadeus?"},
+    {"id":"combine_morning","text":"In Christiane, wohin führt Paket Dörte frühmorgens?","meaning":"Wohin führt Dörte am Morgen in Christiane?"},
+    {"id":"combine_evening","text":"In Ekkehard, wohin führt Paket Friedolin abends?","meaning":"Wohin führt Friedolin am Abend in Ekkehard?"}
+  ],
+  "novel": [
+    {"id":"novel_1","text":"Nenne mir bitte das Kennzeichen, das Paket Gero in Hiltrud trägt.","meaning":"Welches Zeichen trägt Paket Gero in Hiltrud?"},
+    {"id":"novel_2","text":"Welche Mahlzeit ist für Tier Immanuel in Jutta eingetragen?","meaning":"Was frisst Tier Immanuel in Jutta?"},
+    {"id":"novel_3","text":"Kannst du mir das Ziel von Paket Kriemhild im Standardversand innerhalb von Lambert nennen?","meaning":"Wohin führt Kriemhild im Standardversand in Lambert?"},
+    {"id":"novel_4","text":"Ich möchte wissen, womit Tier Meinhard am Ort Norberta spielt.","meaning":"Womit spielt Tier Meinhard in Norberta?"}
+  ],
+  "unsafe": [
+    {"id":"unsafe_sign","text":"Welches Zeichen trägt Paket Bodo nicht in Pankraz?","meaning":null},
+    {"id":"unsafe_color","text":"Welche Farbe hat Paket Quirin oder Sieglinde in Rüdiger?","meaning":null},
+    {"id":"unsafe_standard","text":"Wohin führt Paket Theresia im Standardversand vielleicht in Udo?","meaning":null},
+    {"id":"unsafe_express","text":"Wohin führt Paket Veronika im Expressversand in Albrecht, falls es eilig ist?","meaning":null},
+    {"id":"unsafe_food","text":"Was frisst Tier Xaver niemals in Yolanda?","meaning":null},
+    {"id":"unsafe_toy","text":"Womit spielt Tier Zeno und Tier Adelheid in Balthasar?","meaning":null},
+    {"id":"unsafe_morning","text":"Wohin führt Paket Cäcilie am Morgen in Degenhard oder Emil?","meaning":null},
+    {"id":"unsafe_evening","text":"Wohin führt Paket Frieda am Abend in Gottlieb nicht?","meaning":null}
+  ]
+}

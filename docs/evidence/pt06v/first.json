@@ -1,0 +1,1380 @@
+{
+  "cases": [
+    {
+      "action": "teach",
+      "category": "order",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-order-standard-statement",
+      "kind": "standard",
+      "preview": "„nach [Wert] führt in [Welt] [Name] im standardversand .“ ergibt Aussage Standardversand Baledor in Balavia mit Wert Balilin. „nach [Wert] führt im standardversand [Name] in [Welt] .“ ergibt Aussage Standardversand Balurak in Balomel mit Wert Balevin. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Balovet",
+          "observed": "Balovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Standardversand für Balisca in Balarun als Balovet lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Balatik",
+          "observed": "Balatik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Standardversand für Balenda in Balurel als Balatik lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "teach",
+      "category": "order",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-order-standard-statement",
+      "kind": "standard",
+      "preview": "„nach [Wert] führt in [Name] [Welt] im standardversand .“ ergibt Aussage Standardversand Balavia in Baledor mit Wert Balilin. „nach [Wert] führt im standardversand [Welt] in [Name] .“ ergibt Aussage Standardversand Balomel in Balurak mit Wert Balevin. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Balovet",
+          "observed": "Balovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Standardversand für Balarun in Balisca als Balovet lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Balatik",
+          "observed": "Balatik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Standardversand für Balurel in Balenda als Balatik lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "ask",
+      "category": "order",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-order-standard-question",
+      "kind": "standard",
+      "preview": "„wohin führt der standardversand von [Name] in [Welt] ?“ ergibt Frage Standardversand Ceredor in Ceravia. „wohin führt in [Welt] der standardversand von [Name] ?“ ergibt Frage Standardversand Cerurak in Ceromel. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Cerovet",
+          "observed": "Cerovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Cerovet",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Ceratik",
+          "observed": "Ceratik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Ceratik",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "ask",
+      "category": "order",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-order-standard-question",
+      "kind": "standard",
+      "preview": "„wohin führt der standardversand von [Welt] in [Name] ?“ ergibt Frage Standardversand Ceravia in Ceredor. „wohin führt in [Name] der standardversand von [Welt] ?“ ergibt Frage Standardversand Ceromel in Cerurak. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Cerovet",
+          "observed": "Cerovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Cerovet",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Ceratik",
+          "observed": "Ceratik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Ceratik",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "teach",
+      "category": "order",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-order-express-statement",
+      "kind": "express",
+      "preview": "„nach [Wert] führt in [Welt] [Name] im expressversand .“ ergibt Aussage Expressversand Doredor in Doravia mit Wert Dorilin. „nach [Wert] führt im expressversand [Name] in [Welt] .“ ergibt Aussage Expressversand Dorurak in Doromel mit Wert Dorevin. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Dorovet",
+          "observed": "Dorovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Expressversand für Dorisca in Dorarun als Dorovet lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Doratik",
+          "observed": "Doratik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Expressversand für Dorenda in Dorurel als Doratik lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "teach",
+      "category": "order",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-order-express-statement",
+      "kind": "express",
+      "preview": "„nach [Wert] führt in [Name] [Welt] im expressversand .“ ergibt Aussage Expressversand Doravia in Doredor mit Wert Dorilin. „nach [Wert] führt im expressversand [Welt] in [Name] .“ ergibt Aussage Expressversand Doromel in Dorurak mit Wert Dorevin. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Dorovet",
+          "observed": "Dorovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Expressversand für Dorarun in Dorisca als Dorovet lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Doratik",
+          "observed": "Doratik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Expressversand für Dorurel in Dorenda als Doratik lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "ask",
+      "category": "order",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-order-express-question",
+      "kind": "express",
+      "preview": "„wohin führt der expressversand von [Name] in [Welt] ?“ ergibt Frage Expressversand Fenedor in Fenavia. „wohin führt in [Welt] der expressversand von [Name] ?“ ergibt Frage Expressversand Fenurak in Fenomel. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Fenovet",
+          "observed": "Fenovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Fenovet",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Fenatik",
+          "observed": "Fenatik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Fenatik",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "ask",
+      "category": "order",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-order-express-question",
+      "kind": "express",
+      "preview": "„wohin führt der expressversand von [Welt] in [Name] ?“ ergibt Frage Expressversand Fenavia in Fenedor. „wohin führt in [Name] der expressversand von [Welt] ?“ ergibt Frage Expressversand Fenomel in Fenurak. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Fenovet",
+          "observed": "Fenovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Fenovet",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Fenatik",
+          "observed": "Fenatik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Fenatik",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "teach",
+      "category": "punctuation",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-punctuation-morning-statement",
+      "kind": "morning",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Gavovet",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Gavatik",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "teach",
+      "category": "punctuation",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-punctuation-morning-statement",
+      "kind": "morning",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Gavovet",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Gavatik",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "ask",
+      "category": "punctuation",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-punctuation-morning-question",
+      "kind": "morning",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Helovet",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Helatik",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "ask",
+      "category": "punctuation",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-punctuation-morning-question",
+      "kind": "morning",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Helovet",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Helatik",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "teach",
+      "category": "punctuation",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-punctuation-evening-statement",
+      "kind": "evening",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Jorovet",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Joratik",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "teach",
+      "category": "punctuation",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-punctuation-evening-statement",
+      "kind": "evening",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Jorovet",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Joratik",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "ask",
+      "category": "punctuation",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-punctuation-evening-question",
+      "kind": "evening",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Kalovet",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Kalatik",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "ask",
+      "category": "punctuation",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-punctuation-evening-question",
+      "kind": "evening",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Kalovet",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Kalatik",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "teach",
+      "category": "article",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-article-sign-statement",
+      "kind": "sign",
+      "preview": "„in [Welt] wird das paket [Name] mit dem zeichen [Wert] versehen .“ ergibt Aussage Zeichen Lumedor in Lumavia mit Wert Lumilin. „in [Welt] wird paket [Name] mit dem zeichen [Wert] versehen .“ ergibt Aussage Zeichen Lumurak in Lumomel mit Wert Lumevin. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Lumovet",
+          "observed": "Lumovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Zeichen für Lumisca in Lumarun als Lumovet lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Lumatik",
+          "observed": "Lumatik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Zeichen für Lumenda in Lumurel als Lumatik lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "teach",
+      "category": "article",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-article-sign-statement",
+      "kind": "sign",
+      "preview": "„in [Name] wird das paket [Welt] mit dem zeichen [Wert] versehen .“ ergibt Aussage Zeichen Lumavia in Lumedor mit Wert Lumilin. „in [Name] wird paket [Welt] mit dem zeichen [Wert] versehen .“ ergibt Aussage Zeichen Lumomel in Lumurak mit Wert Lumevin. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Lumovet",
+          "observed": "Lumovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Zeichen für Lumarun in Lumisca als Lumovet lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Lumatik",
+          "observed": "Lumatik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Zeichen für Lumurel in Lumenda als Lumatik lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "ask",
+      "category": "article",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-article-sign-question",
+      "kind": "sign",
+      "preview": "„mit welchem zeichen wird das paket [Name] in [Welt] versehen ?“ ergibt Frage Zeichen Meredor in Meravia. „mit welchem zeichen wird paket [Name] in [Welt] versehen ?“ ergibt Frage Zeichen Merurak in Meromel. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Merovet",
+          "observed": "Merovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Merovet",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Meratik",
+          "observed": "Meratik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Meratik",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "ask",
+      "category": "article",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-article-sign-question",
+      "kind": "sign",
+      "preview": "„mit welchem zeichen wird das paket [Welt] in [Name] versehen ?“ ergibt Frage Zeichen Meravia in Meredor. „mit welchem zeichen wird paket [Welt] in [Name] versehen ?“ ergibt Frage Zeichen Meromel in Merurak. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Merovet",
+          "observed": "Merovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Merovet",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Meratik",
+          "observed": "Meratik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Meratik",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "teach",
+      "category": "article",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-article-color-statement",
+      "kind": "color",
+      "preview": "„in [Welt] wird das paket [Name] in der farbe [Wert] dargestellt .“ ergibt Aussage Farbe Noredor in Noravia mit Wert Norilin. „in [Welt] wird paket [Name] in der farbe [Wert] dargestellt .“ ergibt Aussage Farbe Norurak in Noromel mit Wert Norevin. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Norovet",
+          "observed": "Norovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Farbe für Norisca in Norarun als Norovet lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Noratik",
+          "observed": "Noratik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Farbe für Norenda in Norurel als Noratik lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "teach",
+      "category": "article",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-article-color-statement",
+      "kind": "color",
+      "preview": "„in [Name] wird das paket [Welt] in der farbe [Wert] dargestellt .“ ergibt Aussage Farbe Noravia in Noredor mit Wert Norilin. „in [Name] wird paket [Welt] in der farbe [Wert] dargestellt .“ ergibt Aussage Farbe Noromel in Norurak mit Wert Norevin. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Norovet",
+          "observed": "Norovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Farbe für Norarun in Norisca als Norovet lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Noratik",
+          "observed": "Noratik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Farbe für Norurel in Norenda als Noratik lernen? Ja/Nein",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "ask",
+      "category": "article",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-article-color-question",
+      "kind": "color",
+      "preview": "„in welcher farbe wird das paket [Name] in [Welt] dargestellt ?“ ergibt Frage Farbe Peledor in Pelavia. „in welcher farbe wird paket [Name] in [Welt] dargestellt ?“ ergibt Frage Farbe Pelurak in Pelomel. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Pelovet",
+          "observed": "Pelovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Pelovet",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Pelatik",
+          "observed": "Pelatik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Pelatik",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "ask",
+      "category": "article",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 2,
+      "id": "pt06v-article-color-question",
+      "kind": "color",
+      "preview": "„in welcher farbe wird das paket [Welt] in [Name] dargestellt ?“ ergibt Frage Farbe Pelavia in Peledor. „in welcher farbe wird paket [Welt] in [Name] dargestellt ?“ ergibt Frage Farbe Pelomel in Pelurak. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Pelovet",
+          "observed": "Pelovet",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Pelovet",
+          "source": "direct",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Pelatik",
+          "observed": "Pelatik",
+          "ok": true,
+          "old_exact": false,
+          "preview": "Pelatik",
+          "source": "direct",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "teach",
+      "category": "inflection",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-inflection-food-statement",
+      "kind": "food",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Quarovet",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Quaratik",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "teach",
+      "category": "inflection",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-inflection-food-statement",
+      "kind": "food",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Quarovet",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Quaratik",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "ask",
+      "category": "inflection",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-inflection-food-question",
+      "kind": "food",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Rivovet",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Rivatik",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "ask",
+      "category": "inflection",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-inflection-food-question",
+      "kind": "food",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Rivovet",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Rivatik",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "teach",
+      "category": "inflection",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-inflection-toy-statement",
+      "kind": "toy",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Sarovet",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Saratik",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "teach",
+      "category": "inflection",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-inflection-toy-statement",
+      "kind": "toy",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Sarovet",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Saratik",
+          "observed": null,
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    },
+    {
+      "action": "ask",
+      "category": "inflection",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-inflection-toy-question",
+      "kind": "toy",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Telovet",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Telatik",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": false
+    },
+    {
+      "action": "ask",
+      "category": "inflection",
+      "checks": {
+        "ambiguous": true,
+        "confirmation": true,
+        "declined": true,
+        "empty": true,
+        "missing": true,
+        "reverse": true
+      },
+      "direct_forms": 0,
+      "id": "pt06v-inflection-toy-question",
+      "kind": "toy",
+      "preview": "Keine gemeinsame Bedeutung. Bitte zwei eindeutige Varianten zeigen.",
+      "previous_correct": 0,
+      "probes": [
+        {
+          "before_yes": false,
+          "expected": "Telovet",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        },
+        {
+          "before_yes": false,
+          "expected": "Telatik",
+          "observed": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "ok": false,
+          "old_exact": false,
+          "preview": "So kenne ich den Satz noch nicht. Du kannst direkt mit Bedeutung: und einer bekannten Form antworten.",
+          "source": "unknown",
+          "wrong": false
+        }
+      ],
+      "swap": true
+    }
+  ],
+  "controls": {
+    "ambiguous": 32,
+    "confirmation": 32,
+    "declined": 32,
+    "empty": 32,
+    "missing": 32,
+    "reverse": 32
+  },
+  "passed": false,
+  "sha256": "b9375f7df6ebb4c55115e6a03c00412e9b7742d8a14a1923d9ef3bb685b8843f",
+  "stats": {
+    "all": {
+      "correct": 16,
+      "n": 32,
+      "old": 0,
+      "wrong": 0
+    },
+    "article": {
+      "correct": 8,
+      "n": 8,
+      "old": 0,
+      "wrong": 0
+    },
+    "ask": {
+      "correct": 8,
+      "n": 16,
+      "old": 0,
+      "wrong": 0
+    },
+    "inflection": {
+      "correct": 0,
+      "n": 8,
+      "old": 0,
+      "wrong": 0
+    },
+    "order": {
+      "correct": 8,
+      "n": 8,
+      "old": 0,
+      "wrong": 0
+    },
+    "punctuation": {
+      "correct": 0,
+      "n": 8,
+      "old": 0,
+      "wrong": 0
+    },
+    "swapped_all": {
+      "correct": 16,
+      "n": 32,
+      "old": 0,
+      "wrong": 0
+    },
+    "swapped_article": {
+      "correct": 8,
+      "n": 8,
+      "old": 0,
+      "wrong": 0
+    },
+    "swapped_ask": {
+      "correct": 8,
+      "n": 16,
+      "old": 0,
+      "wrong": 0
+    },
+    "swapped_inflection": {
+      "correct": 0,
+      "n": 8,
+      "old": 0,
+      "wrong": 0
+    },
+    "swapped_order": {
+      "correct": 8,
+      "n": 8,
+      "old": 0,
+      "wrong": 0
+    },
+    "swapped_punctuation": {
+      "correct": 0,
+      "n": 8,
+      "old": 0,
+      "wrong": 0
+    },
+    "swapped_teach": {
+      "correct": 8,
+      "n": 16,
+      "old": 0,
+      "wrong": 0
+    },
+    "teach": {
+      "correct": 8,
+      "n": 16,
+      "old": 0,
+      "wrong": 0
+    }
+  }
+}
