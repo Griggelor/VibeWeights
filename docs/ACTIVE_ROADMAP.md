@@ -31,6 +31,21 @@
 
 **PT06T ist der nächste Implementierungsschritt.** Entwicklungsstand ist der [Forschungsentwurf #921](https://github.com/Griggelor/VibeWeights/pull/921) mit PT06S. Die folgenden Stufen beschreiben den Plan. Der jeweilige Nachweis muss vor dem Aufstieg erbracht werden. Die [vorige Roadmap](https://github.com/Griggelor/VibeWeights/blob/b01ae40044da04e6a22e2e831e77ef5d1ca27002/docs/ACTIVE_ROADMAP.md) bleibt einsehbar.
 
+### Was die externen Befunde am Plan ändern
+
+Die [Nachrechnung zu mini-AGI](CONTINUAL_LEARNING_MINI_AGI.md) macht die unterschiedliche Lerngeschwindigkeit gemeinsam und lokal genutzter Gewichte zu einer prüfbaren Hypothese. Die [Analyse von Matilda Quokka](RELAY_ASSIMILATION_QUOKKA.md) ergänzt einen gezielten Versuch zur Verbindung kompatibler vortrainierter Abschnitte. Beides sind Vorschläge für die folgende Lernlinie. Der letzte VibeWeights-Messstand bleibt PT06S.
+
+| Wann | Neue Entscheidung | Erforderliche Gegenprobe |
+|---|---|---|
+| PT06T | Für Eigenaktivierung, Einladung, Empfang und Fortsetzung getrennt erfassen, was sich bei einer Korrektur bewegt. Die erfolgreiche Einladung bleibt Referenz. | Ein Zehntel ihrer Lernrate würde den belegten Wechsel nach zwei Beispielen verhindern. Fehlende Kompetenz und falsche Partnerwahl getrennt diagnostizieren. |
+| PT07 | Langsamen gemeinsamen Teil und schnelle lokale Gewichte in getrennten Kopien untersuchen. Block- und Wechselunterricht bei identischem Stoff vergleichen. | Gleiche Raten, global reduzierte Raten, nur gemeinsamer Teil mit Faktor 0,1 und eingefrorener gemeinsamer Teil. Erwerb, Erhalt, schlechtestes Fach und Kosten getrennt messen. |
+| PT08 | Neue Varianten vorübergehend fair erproben, unabhängig davon, ob sie durch Mutation, Rekombination oder Import entstanden sind. Ungenutzte Varianten reversibel auslagern. | Nach Ende der Starthilfe den tatsächlichen Zusatznutzen messen. Seltene Fähigkeiten sowie eine vollständige Wiederherstellung einschließlich Lernzustand prüfen. |
+| PT09 | Tragende Erkenntnisse und gemeinsam genutzte Parameter unabhängig untersuchen. | Die gleiche Abhängigkeit bei unterschiedlichen Lernraten prüfen. Ein langsames Gewicht allein belegt kein Kernwissen. |
+| PT10–PT15 | Unterricht nach Lernfortschritt und Rückfällen erproben. Eigene Traumaufgaben gegen gleich teure Wiederholung und Fachwechsel testen. | Eine alte Fähigkeit vollständig aussparen. Abschlussdaten bleiben der Unterrichtssteuerung verborgen. Die Wirkung nach längeren Pausen erneut messen. |
+| Bei nachgewiesener Lücke | Einen kleinen neuen Experten mit einer affinen Relay-Schicht zwischen kompatiblen Spenderabschnitten prüfen. | Gegen Identität, ungepaarte Anker, zusätzliche Tiefe desselben Elternteils, direkten Unterricht und soziale Kooperation vergleichen. Nutzung ohne vollständige Spendermodelle nachweisen. |
+
+**Priorität.** Mit PT06T die Voraussetzungen für belastbare Messungen schaffen. Danach zuerst Fachreihenfolge und selektive Lernraten untersuchen. Die Übernahme zusätzlicher Gewichte bleibt an einen konkreten Bedarf gebunden. Die [Planung aus #922](https://github.com/Griggelor/VibeWeights/pull/922) bleibt nachvollziehbar.
+
 ### Verlässlicher Unterricht und eigenes Fragen
 
 | Schritt | Experiment | Woran wir Fortschritt erkennen |

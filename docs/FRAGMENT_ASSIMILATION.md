@@ -69,3 +69,7 @@ A1 dev26: p16-combined 16/16 disjunkte Holdouts und experimentell freigegeben, a
 ## Zielpräzisierung: emergente soziale Struktur
 
 Die spätere Nutzerpräzisierung ersetzt die Vorstellung, eine Kompetenzkartierung sei Voraussetzung der Assimilation. Fragmente sollen sich durch Nutzung, lokale Köpfe und bewertete eigene Beiträge selbst zu Arbeitsimpulsen und Kooperationen zuordnen. Externe Kartierung bleibt optionaler Forschungs-/Kontrollpfad. [Zielvertrag und erster Versuch](EMERGENT_SOCIAL_HEADS.md). Keine Implementierungs- oder Abnahmebehauptung.
+
+## Anschluss vom 20. Dezember 2026 · Relay zwischen vortrainierten Schichten
+
+Der [Quokka-Vergleich](RELAY_ASSIMILATION_QUOKKA.md) ergänzt einen bedingten Geburtsweg. Zuerst an der bekannten Qwen3-Grenze Originaltreue und den Effekt zusätzlicher Tiefe messen. Bei belegter Lücke zwei kompatible Materialstände verbinden. Die Anpassung pro Token, ein späteres Weitertraining und die soziale Aufnahme erhalten jeweils eigene Kontrollen. Die bisherigen Ergebnisse zu fehlender Verneinung und unzureichender Brückentreue bleiben erhalten. Die [aktive Lernlinie](ACTIVE_ROADMAP.md) hat Vorrang.
