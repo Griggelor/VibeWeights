@@ -1,6 +1,8 @@
 name: PT03 gated parametric comparison
 on:
   pull_request:
+    # One registered scientific trial per new PR. Routine edits still run the full CPU CI.
+    types: [opened]
     paths:
       - 'scripts/transfer03.py'
       - '.github/workflows/transfer03.yml'

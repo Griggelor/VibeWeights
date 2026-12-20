@@ -45,7 +45,7 @@ def review(home=HOME):
 
 
 def pins(home):
-    return {str(p.relative_to(home)):sha256(p.read_bytes()).hexdigest()
+    return {p.relative_to(home).as_posix():sha256(p.read_bytes()).hexdigest()
             for p in sorted(home.glob("pt03-*/*.json"))}
 
 
