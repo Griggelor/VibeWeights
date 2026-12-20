@@ -1,5 +1,7 @@
 # VibeWeights · Übergabe nach der Diagnose von PT01
 
+> **Aktualisierung vom 20. Dezember 2026.** Die [aktive Roadmap](ACTIVE_ROADMAP.md) ersetzt die damalige Empfehlung zum parallelen Modellversuch. Der [Entscheidungsvermerk](LEARNING_DECISION_08.md) begründet den Vorrang für das Lernen. Der folgende Stand bleibt als historische Referenz erhalten.
+
 **Fortsetzungspunkt ist dieser Dokumentationszweig auf Basis von [#906](https://github.com/Griggelor/VibeWeights/pull/906).** Ausgangspunkt war die [Übergabe nach PT01](HANDOFF_PT01.md). Beide Entwürfe bauen auf diesem Stand auf. Keine Änderung an main, keine neue Parameteroptimierung, keine produktive Aufnahme. Die bisherige Kalibrierung und die Abschlussfragen wurden keinem Modell vorgelegt.
 
 ## Entscheidungen

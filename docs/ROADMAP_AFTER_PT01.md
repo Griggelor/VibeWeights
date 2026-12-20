@@ -1,5 +1,7 @@
 # Weiterentwicklung von VibeWeights nach PT01
 
+> **Aktualisierung vom 20. Dezember 2026.** Die [aktive Roadmap](ACTIVE_ROADMAP.md) ersetzt die damalige Empfehlung zum parallelen Modellversuch. Der [Entscheidungsvermerk](LEARNING_DECISION_08.md) begründet den Vorrang für das Lernen. Der folgende Stand bleibt als historische Referenz erhalten.
+
 **Arbeitsvorschlag auf dem Forschungszweig.** Die [fünf ursprünglichen Ziele](VISION_ARCHITEKTUR_v05.md), die [Populationsarchitektur](POPULATION_FIRST_LEARNING_ARCHITECTURE.md) und die [Priorität für Lernen aus Sprache](EVOLUTIONARY_CONVERSATIONAL_LEARNING.md) bleiben erhalten. Die [letzte Übergabe](HANDOFF_PT01.md) dokumentiert den ersten Versuch mit den PT01-Daten. Der [neue Vergleich](HANDOFF_DIAGNOSIS07.md) trennt vier Fähigkeiten, die beim Begriff Assimilation leicht vermischt werden.
 
 | Was soll das System können? | Heutiger Nachweis | Was für das Ziel noch fehlt |
