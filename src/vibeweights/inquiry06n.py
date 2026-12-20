@@ -1,7 +1,6 @@
 """PT06N: Nachfrage für zwei unabhängig belegte Formulierungen."""
 from .apprentice06l import describe, main, render, understand
 from .context06l import Observation
-from .induction06l import align
 from .phrasing06 import clean
 from .variants06v import VariantApprentice, _ground
 
@@ -9,6 +8,23 @@ from .variants06v import VariantApprentice, _ground
 def _unique(model, observation):
     found = set(_ground(model, observation))
     return next(iter(found)) if len(found) == 1 else None
+
+
+def _anchors(model, first, second):
+    """Narrow one relation ambiguity only to *request* independent evidence.
+
+    All initial role bindings must already agree within each observation.
+    An anchor never substitutes for the unique A2 and B2 checks in reply().
+    """
+    left, right = (set(_ground(model, obs)) for obs in (first, second))
+    if min(len(left), len(right)) != 1:
+        return None
+    for candidates in (left, right):
+        if len({form.pattern for _, form in candidates}) != 1:
+            return None
+    common = [(a, b) for a in left for b in right
+              if (a[0].action, a[0].kind) == (b[0].action, b[0].kind)]
+    return common[0] if len(common) == 1 else None
 
 
 def _different(a, b):
@@ -30,13 +46,11 @@ class Inquiry(VariantApprentice):
 
     def _no_pair(self, first, second):
         result = super()._no_pair(first, second)
-        a, b = _unique(self.model, first), _unique(self.model, second)
-        if not a or not b:
+        anchors = _anchors(self.model, first, second)
+        if anchors is None:
             return result
-        qa, fa = a
-        qb, fb = b
-        if ((qa.action, qa.kind) != (qb.action, qb.kind) or not _different(qa, qb)
-                or fa == fb or (fa.shape == fb.shape and fa.pattern != fb.pattern)):
+        (qa, fa), (qb, fb) = anchors
+        if not _different(qa, qb) or fa.shape == fb.shape:
             return result
         for obs, item in ((first, qa), (second, qb)):
             known = understand(self.grammar, obs.text)

@@ -1,4 +1,5 @@
 """An externally authored question/statement set. Ground through public turns."""
+from dataclasses import replace
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -29,7 +30,7 @@ def unchanged(model, turns, *, restart=False):
     return original == chat.dumps()
 
 
-def case(family):
+def case(family, distractor=None):
     demos, held = family["demonstrations"], family["tests"]
     if len(demos) != 4 or len(held) != 2:
         raise ValueError("Invalid split")
@@ -49,6 +50,8 @@ def case(family):
         turns.append(prefix + row["text"])
     a, b, a2, b2 = turns
 
+    if distractor is not None:
+        model = model.revise(alternate(facts[distractor]))
     chat = Inquiry(model)
     before = chat.dumps()
     prompts = []
@@ -81,18 +84,29 @@ def case(family):
         competitor=unchanged(model.revise(alternate(facts[2])), turns),
         restart=all(unchanged(model, turns[:i], restart=True) for i in range(1,5)),
     )
+    if distractor is not None:
+        q = facts[distractor]
+        other = model.revise(alternate(facts[1 - distractor]))
+        reversed_roles = model.revise(replace(q, world=q.key, key=q.world))
+        wrong = model.revise(replace(facts[2], action="withdraw", value=None)).revise(alternate(facts[2]))
+        checks.update(
+            both_ambiguous=unchanged(other, turns),
+            two_role_bindings=unchanged(reversed_roles, turns),
+            wrong_support=unchanged(wrong, turns),
+            competing_second_support=unchanged(model.revise(alternate(facts[3])), turns),
+        )
     return dict(id=family["id"], kind=family["kind"], action=forms[0].action,
                 prompts=prompts, checks=checks, probes=active,
                 old=sum(probe(old, r, False)["ok"] for r in held),
                 separate=sum(probe(separate, r, False)["ok"] for r in held))
 
 
-def run():
-    raw = (DATA / "inquiry06n.json").read_bytes()
+def run(filename="inquiry06n.json", distractor=None):
+    raw = (DATA / filename).read_bytes()
     tasks = json.loads(raw)
     if len(tasks) != 8 or {t["kind"] for t in tasks} != set(KINDS[:8]):
         raise ValueError("Wrong coverage")
-    cases = [case(t) for t in tasks]
+    cases = [case(t, distractor) for t in tasks]
     stats = {}
     for mode in ("teach", "ask"):
         selected = [c for c in cases if c["action"] == mode]
