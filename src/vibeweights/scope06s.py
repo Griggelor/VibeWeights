@@ -136,6 +136,8 @@ class Classroom:
     def version(self):
         return self._load()[1]
 
+    _material = staticmethod(_facts)
+
     def _commit(self, version, item, effect=None):
         require(not self.db.in_transaction, "another transaction is active")
         self.db.execute("BEGIN IMMEDIATE")
@@ -145,7 +147,7 @@ class Classroom:
             for uid, digest in item.get("evidence", []):
                 _read(self.db, self.session, uid, digest)
             number = len(events) + 1
-            _facts(events + [item])  # Validate the resulting material before any head writes.
+            self._material(events + [item])  # Validate the resulting material before any head writes.
             if effect:
                 item["updates"] = effect(events, number)
             self._append(number, self._tip()[1], item)
@@ -154,6 +156,10 @@ class Classroom:
         except BaseException:
             self.db.rollback()
             raise
+
+    def _surface(self, text):
+        """Question sent to a frozen reader. PT06S always uses the input verbatim."""
+        return text
 
     def identify(self, text):
         x = self.sensor.impulse(text)
@@ -178,9 +184,10 @@ class Classroom:
     def diagnose(self, text, value):
         """Single classroom answer path. Internal evidence only, never automatic release."""
         events, _ = self._load()
+        text = self._surface(text)
         _, q = self.identify(text)
         judge = assess(value)
-        local = _facts(events).answer(q)
+        local = self._material(events).answer(q)
         if local is not None:
             return dict(source="local", correct=local == value, calls=0,
                         members=[], answers=[local], released=None)
@@ -195,10 +202,14 @@ class Classroom:
         return self.last["correct"]
 
     def local(self, text, value, version):
+        original, text = text, self._surface(text)
         pos, q = self.identify(text)
         assess(value)
         fact = replace(q, action="teach", value=value)
-        return self._commit(version, dict(type="local", pos=pos, fact=asdict(fact)))
+        item = dict(type="local", pos=pos, fact=asdict(fact))
+        if original != text:
+            item["projection"] = [[original, text]]
+        return self._commit(version, item)
 
     def _outgoing(self, owner, pos):
         return {p:float(self.pop._head(self.session, owner, p)[0][pos])
@@ -208,6 +219,8 @@ class Classroom:
         self.last = dict(calls=0, oracle_calls=0, outcomes=[])
         events, current = self._load()
         require(current == version and len(pairs) == 2, "stale or incomplete lesson")
+        originals = [question for question, _ in pairs]
+        pairs = [(self._surface(question), value) for question, value in pairs]
         pos, first = self.identify(pairs[0][0])
         # A retraction never lets a later teacher select a different witness.
         used = sum(e["type"] == "topic" and e["pos"] == pos for e in events)
@@ -216,7 +229,7 @@ class Classroom:
         if len(checks) != count:
             raise Refused("Für diese Form fehlen unabhängige Gegenproben.")
         examples = [*pairs, *checks]
-        addresses, bank = set(), _facts(events)
+        addresses, bank = set(), self._material(events)
         for text, value in examples:
             coord, q = self.identify(text)
             assess(value)
@@ -249,6 +262,8 @@ class Classroom:
                     check=ids[2], witnesses=[ids[i] for i in range(2, len(examples))],
                     evidence=evidence, checks=self._schedule(),
                     prior=self._outgoing(route[0], pos))
+        if any(a != b for a, (b, _) in zip(originals, pairs)):
+            item["projection"] = [[a, b] for a, (b, _) in zip(originals, pairs)]
         x = torch.tensor(self.sensor.impulse(pairs[0][0]), dtype=torch.float32)
         def apply(events, number):
             return _apply(self.pop, self.session, x, pos, route, teaching_ids)
