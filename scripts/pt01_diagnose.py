@@ -88,7 +88,7 @@ def restore(model, meta, delta_path):
     return module, d
 
 
-def measure(m, tok, info, row, trace):
+def measure(m, tok, info, row, trace, *, labels=None):
     import torch
     from probe_scoped_causal_learning import prompt
     from probe_native_bootstrap_comparison import tensor_hash
@@ -124,7 +124,7 @@ def measure(m, tok, info, row, trace):
         return result, None
     cache = getattr(out, "past_key_values", None)
     use_prefix = callable(getattr(cache, "crop", None)) and cache.get_seq_length() >= n
-    choices = LABELS[row["family"]]
+    choices = (LABELS if labels is None else labels)[row["family"]]
     result["options"] = {}
     for word in (*choices, *(w.capitalize() for w in choices), "Unknown"):
         tokens = tok.encode(word, add_special_tokens=False)

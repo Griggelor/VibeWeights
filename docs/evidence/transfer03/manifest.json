@@ -1,0 +1,212 @@
+{
+  "artifacts": [
+    {
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17362235623/zip",
+      "created_at": "2026-12-20T10:51:06Z",
+      "digest": "sha256:f0d381f3b151a069af42f7e070c2ed2a74e9301588f0d08a2531a7dbd3ee3ebe",
+      "expired": false,
+      "expires_at": "2027-03-20T10:00:23Z",
+      "id": 17362235623,
+      "name": "contrast-a",
+      "size_in_bytes": 2118,
+      "updated_at": "2026-12-20T10:51:06Z",
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17362235623",
+      "workflow_run": {
+        "head_branch": "research/pt03-gated-learning",
+        "head_repository_id": 1474366666,
+        "head_sha": "df90eeb06f8ec82adafbbe46700fb6f12426a9e8",
+        "id": 50610663989,
+        "repository_id": 1474366666
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17362191285/zip",
+      "created_at": "2026-12-20T10:53:47Z",
+      "digest": "sha256:a3962ca6c8134993cd2c54c8bda36a749757e3aca087c6ef382dbdff51420889",
+      "expired": false,
+      "expires_at": "2027-03-20T10:00:23Z",
+      "id": 17362191285,
+      "name": "transfer03-result",
+      "size_in_bytes": 18575,
+      "updated_at": "2026-12-20T10:53:47Z",
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17362191285",
+      "workflow_run": {
+        "head_branch": "research/pt03-gated-learning",
+        "head_repository_id": 1474366666,
+        "head_sha": "df90eeb06f8ec82adafbbe46700fb6f12426a9e8",
+        "id": 50610663989,
+        "repository_id": 1474366666
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17362050820/zip",
+      "created_at": "2026-12-20T10:50:57Z",
+      "digest": "sha256:2b8ca1b8471c6154319a21b5ad38b1d992880f0b18d3e3aa93bcb025d22f82a6",
+      "expired": false,
+      "expires_at": "2027-03-20T10:00:23Z",
+      "id": 17362050820,
+      "name": "ce-b",
+      "size_in_bytes": 2149,
+      "updated_at": "2026-12-20T10:50:57Z",
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17362050820",
+      "workflow_run": {
+        "head_branch": "research/pt03-gated-learning",
+        "head_repository_id": 1474366666,
+        "head_sha": "df90eeb06f8ec82adafbbe46700fb6f12426a9e8",
+        "id": 50610663989,
+        "repository_id": 1474366666
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17361781076/zip",
+      "created_at": "2026-12-20T10:45:37Z",
+      "digest": "sha256:2247227f9eb27b4cf6cc00d97cb53feb6a815de83adf0c1c09622a705eaa9ad1",
+      "expired": false,
+      "expires_at": "2027-03-20T10:00:23Z",
+      "id": 17361781076,
+      "name": "transfer03-fit",
+      "size_in_bytes": 12752,
+      "updated_at": "2026-12-20T10:45:37Z",
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17361781076",
+      "workflow_run": {
+        "head_branch": "research/pt03-gated-learning",
+        "head_repository_id": 1474366666,
+        "head_sha": "df90eeb06f8ec82adafbbe46700fb6f12426a9e8",
+        "id": 50610663989,
+        "repository_id": 1474366666
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17361558804/zip",
+      "created_at": "2026-12-20T10:50:47Z",
+      "digest": "sha256:1be60c68858cc0a80bd393399a2d201cc2feb51999f6abfa327bad9ea068074b",
+      "expired": false,
+      "expires_at": "2027-03-20T10:00:23Z",
+      "id": 17361558804,
+      "name": "ce-a",
+      "size_in_bytes": 2149,
+      "updated_at": "2026-12-20T10:50:47Z",
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17361558804",
+      "workflow_run": {
+        "head_branch": "research/pt03-gated-learning",
+        "head_repository_id": 1474366666,
+        "head_sha": "df90eeb06f8ec82adafbbe46700fb6f12426a9e8",
+        "id": 50610663989,
+        "repository_id": 1474366666
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17361536692/zip",
+      "created_at": "2026-12-20T10:45:44Z",
+      "digest": "sha256:c02bb2e8f0b77fc7d084e242f8cc84204ad6fbd737da0c62ca49684e9ead7a3a",
+      "expired": false,
+      "expires_at": "2027-03-20T10:00:23Z",
+      "id": 17361536692,
+      "name": "weights-ce",
+      "size_in_bytes": 64066700,
+      "updated_at": "2026-12-20T10:45:44Z",
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17361536692",
+      "workflow_run": {
+        "head_branch": "research/pt03-gated-learning",
+        "head_repository_id": 1474366666,
+        "head_sha": "df90eeb06f8ec82adafbbe46700fb6f12426a9e8",
+        "id": 50610663989,
+        "repository_id": 1474366666
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17361474538/zip",
+      "created_at": "2026-12-20T10:52:50Z",
+      "digest": "sha256:e4280477284e26fd400019833a67966e7c800c5863b37dd86d642b0ba1b1c6c7",
+      "expired": false,
+      "expires_at": "2027-03-20T10:00:23Z",
+      "id": 17361474538,
+      "name": "contrast-b",
+      "size_in_bytes": 2118,
+      "updated_at": "2026-12-20T10:52:50Z",
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17361474538",
+      "workflow_run": {
+        "head_branch": "research/pt03-gated-learning",
+        "head_repository_id": 1474366666,
+        "head_sha": "df90eeb06f8ec82adafbbe46700fb6f12426a9e8",
+        "id": 50610663989,
+        "repository_id": 1474366666
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17361078291/zip",
+      "created_at": "2026-12-20T10:45:53Z",
+      "digest": "sha256:dbc9fd6b0c66ea8138db66e7f2f715e58946c58cd930ca968ab6c84a276ad530",
+      "expired": false,
+      "expires_at": "2027-03-20T10:00:23Z",
+      "id": 17361078291,
+      "name": "weights-contrast",
+      "size_in_bytes": 69369506,
+      "updated_at": "2026-12-20T10:45:53Z",
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17361078291",
+      "workflow_run": {
+        "head_branch": "research/pt03-gated-learning",
+        "head_repository_id": 1474366666,
+        "head_sha": "df90eeb06f8ec82adafbbe46700fb6f12426a9e8",
+        "id": 50610663989,
+        "repository_id": 1474366666
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17359709846/zip",
+      "created_at": "2026-12-20T10:10:16Z",
+      "digest": "sha256:61d7a9951d69e163f4929422d66fa3bc90cc9cb6df76a1709d4f4b88340fc813",
+      "expired": false,
+      "expires_at": "2027-03-20T10:00:23Z",
+      "id": 17359709846,
+      "name": "parent-b",
+      "size_in_bytes": 2113,
+      "updated_at": "2026-12-20T10:10:16Z",
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17359709846",
+      "workflow_run": {
+        "head_branch": "research/pt03-gated-learning",
+        "head_repository_id": 1474366666,
+        "head_sha": "df90eeb06f8ec82adafbbe46700fb6f12426a9e8",
+        "id": 50610663989,
+        "repository_id": 1474366666
+      }
+    },
+    {
+      "archive_download_url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17359608388/zip",
+      "created_at": "2026-12-20T10:10:16Z",
+      "digest": "sha256:61d7a9951d69e163f4929422d66fa3bc90cc9cb6df76a1709d4f4b88340fc813",
+      "expired": false,
+      "expires_at": "2027-03-20T10:00:23Z",
+      "id": 17359608388,
+      "name": "parent-a",
+      "size_in_bytes": 2113,
+      "updated_at": "2026-12-20T10:10:16Z",
+      "url": "https://api.github.com/repos/Griggelor/VibeWeights/actions/artifacts/17359608388",
+      "workflow_run": {
+        "head_branch": "research/pt03-gated-learning",
+        "head_repository_id": 1474366666,
+        "head_sha": "df90eeb06f8ec82adafbbe46700fb6f12426a9e8",
+        "id": 50610663989,
+        "repository_id": 1474366666
+      }
+    }
+  ],
+  "code_snapshot": "635ac380c4ac239054a75465a6a3b2affc51062b",
+  "files": {
+    "decision.json": "7a562ba637f716f3cb382530cfb44a663f282e8101de361fbc043b1ed4af0bd6",
+    "practice-ce-cold.json": "71c7ec5f3d4378734bda1083b1a09acabaaee201fe5e994a4c7407027708e7a0",
+    "practice-ce-score.json": "ded3938488f0bfc54c038f65a1e6e7cf2449a70567d8d4e16ff8669073d19987",
+    "practice-ce.json": "117ec00f3bed704541d9c7b14f4e2a71d3b93379d4a20993dfafb75730107350",
+    "practice-contrast-cold.json": "1345ef6a93ae983eeef8759e0f0e5c42cde63ff18fd10dd00901bec9254b1339",
+    "practice-contrast-score.json": "bda02cd5ed4d5229cf7ca9748a1b7e340a3974712014f869251cb369832c8099",
+    "practice-contrast.json": "6f4466264053b58c545aca94356575931599351b1510011381be01ac4ea17558",
+    "practice-parent-cold.json": "714d5b3a6b7b66183b4f33283a35c103cdd96fe9f74c9ccd0ffb89b7b504efa8",
+    "practice-parent-score.json": "63d426faf30d0aaaa7c247870cddc9c8aa0a8a939b475807080fd06d3dfb663f",
+    "practice-parent.json": "264c6a690478e1c60754b4e91d31bd61894dde10f25b6237c5bbcbd6ca0b3445",
+    "training.json": "1b40261983c6a05d35236a20f2888b520323521751bcca664fe72235ddb4ff7b"
+  },
+  "pull_request": 912,
+  "repository": "Griggelor/VibeWeights",
+  "run_head": "df90eeb06f8ec82adafbbe46700fb6f12426a9e8",
+  "run_id": 50610663989
+}
