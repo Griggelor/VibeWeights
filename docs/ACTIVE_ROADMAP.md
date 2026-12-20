@@ -1,6 +1,6 @@
 # VibeWeights · Entwicklungsroadmap
 
-20. Dezember 2026 · [Portabler Unterricht](PT06_START.txt) · [Übergabe](HANDOFF_PT06.md) · [Bisheriger Stand](HANDOFF_PT04.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
+20. Dezember 2026 · [Sprachlernen](PT06L_RESULTS.md) · [Übergabe](HANDOFF_PT06L.md) · [Bisheriger Stand](HANDOFF_PT06.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
 
 **Nächstes Ziel ist ein verlässlicher, per Sprache unterrichtbarer lokaler Experte.** Bestätigte Regeln sollen über einen Neustart hinweg anwendbar, korrigierbar und widerrufbar bleiben. Neue Situationen müssen auch dann richtig beantwortet werden, wenn die fertige Antwort nie vorgegeben wurde. Unbekannte oder mehrdeutige Fälle sollen zu einer Enthaltung oder Rückfrage führen. Eine einzige Lernlinie hat Vorrang.
 
@@ -13,15 +13,18 @@
 - [PT05](PT05_RESULTS.md) lernt aus den Beispielen einer Welt, welche der vier vorgegebenen Ketten gilt. Alle acht gegensätzlichen Entscheidungen korrekt, alle erforderlichen Enthaltungen eingehalten. Zwei für sich unzureichende Beispiele ergeben bei zwölf Namen in vier Kontexten zusammen 48 korrekte Ziele. Die Auswahl wird beim Widerruf neu berechnet.
 - [PT06](PT06_RESULTS.md) ergänzt Welt-Rückfragen und deutsche Satzvarianten. Die zwei Blindprüfungen erreichten 8/12 und 18/24. Beide verfehlten die Mindestquote je Kategorie. Die 36 nachgebesserten Fälle bleiben als Regressionstests erhalten. Der Dialog ist zum Testen bereit. Die Abnahme mit neuem Sprachmaterial ist offen.
 
+- [PT06L](PT06L_RESULTS.md) übernimmt Formulierungen aus einer bestätigten Bedeutung und kombiniert passende Änderungen. Auf dem letzten unabhängigen Bestand 24/24 mit anderen Namen und 10/12 neue Kombinationen. Die Untergruppe der Fragen verfehlte mit 2/4 die Vorgabe. Bei gänzlich neuen Konstruktionen ohne passende Beobachtung bleibt die Deutung offen.
+- [PT06G](PT06G_PLAN.md) ermittelt die Bedeutung aus zwei Beobachtungen und dem vorhandenen Faktenmodell. 16 neue Formen, 32/32 neue Eingaben und 32/32 bei geänderter Rollenzuordnung. Die Form beider Demonstrationen muss bis auf die Namen übereinstimmen. Das Ergebnis gilt für diese engere Lernaufgabe.
+
 ## Nächste Entwicklungsschritte
 
 | Schritt | Experiment | Bedingung für den nächsten Schritt |
 |---|---|---|
-| PT06 fortsetzen · neue Spracheingaben | Unabhängig erhobene neue Formulierungen vorab trennen. Die bisher fehlgeschlagenen Fälle bleiben Entwicklungsdaten. Rückfragen, Ablehnungen, Fehler beim Verstehen und falsche Übernahmen getrennt ausweisen. | Vorab mindestens 75 % pro Kategorie und insgesamt, alle Pflicht-, Sicherheits- und kanonischen Kontrollen. Keine nachträgliche Schwellenänderung. Bei Nichterreichen Fehler dokumentieren und keine Freigabe zur Verallgemeinerung. |
+| PT06 fortsetzen · variierende Beobachtungen | Aus mehreren bekannten Situationen auch bei veränderter Wortfolge, Zeichensetzung und Flexion dieselben Rollen erschließen. Bedeutungstragende Änderungen getrennt prüfen. Neu erhobene Sätze von früheren Fehlern trennen. | Mindestens 75 % pro Kategorie und insgesamt in einer neuen unabhängigen Messung, alle Schutz- und kanonischen Kontrollen. Keine falsche aktivierte Bedeutung. Bei Unsicherheit nachfragen. |
 | PT07 · Langzeitstabilität | Mehrere Sitzungen, abwechselnde Aufgaben, unabhängige Dialoge, konkurrierende Korrekturen und Wiederherstellung nach Abbruch. | Alle unberührten Zuordnungen und Kontrollfähigkeiten bleiben erhalten. Veraltete Modellstände erkennbar machen. Die aktuelle Fassung gibt widerrufene Inhalte nicht mehr als gültig aus. |
 | Integration | Den Experten als eigenen Nachkommen in der bestehenden Population prüfen. Bisherige Sprach- und Gedächtniswege weiter messen. | Neue richtige Antworten müssen bei Entfernung des Experten verschwinden. Ressourcen, Fehlantworten und verlorene Fähigkeiten mit ausweisen. Anschließend physische Zielprüfung unter Windows auf Strix Halo. |
 
-Neue Nutzertests werden als vollständiges portables Windows-x64-Paket mit eigener geprüfter Python-Laufzeit, Anleitung, Übung und Selbsttest ausgeliefert. PT07 und Integration sind Planungsvorschläge. Vor neuen Läufen sind Aufgaben, Kontrollen, erlaubte Eingaben, Schwellen und Abbruchbedingungen zu fixieren. Bei einem Fehler wird an der ersten falschen Entscheidung angesetzt. Die bisherige Evidenz bleibt erhalten.
+In Entwicklungsrunden keine Testpakete erstellen. Nur auf ausdrückliche Anfrage werden neue Nutzertests als vollständiges portables Windows-x64-Paket mit eigener geprüfter Python-Laufzeit, Anleitung, Übung und Selbsttest ausgeliefert. PT07 und Integration sind Planungsvorschläge. Vor neuen Läufen sind Aufgaben, Kontrollen, erlaubte Eingaben, Schwellen und Abbruchbedingungen zu fixieren. Bei einem Fehler wird an der ersten falschen Entscheidung angesetzt. Die bisherige Evidenz bleibt erhalten.
 
 ## Grenzen und Wiederaufnahme
 

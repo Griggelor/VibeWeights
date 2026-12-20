@@ -1,0 +1,482 @@
+{
+  "train": [
+    {
+      "id": "ts_00",
+      "text": "In Dominik vermerkt man für Paket Philipp Wilhelm als Zeichen.",
+      "meaning": "In Dominik trägt Paket Philipp das Zeichen Wilhelm."
+    },
+    {
+      "id": "ts_10",
+      "text": "In Nils notiert man für Paket Gustav Greta als Zeichen.",
+      "meaning": "In Nils trägt Paket Gustav das Zeichen Greta."
+    },
+    {
+      "id": "ts_20",
+      "text": "In Maria registriert man für Paket Ludwig Mathilda als Zeichen.",
+      "meaning": "In Maria trägt Paket Ludwig das Zeichen Mathilda."
+    },
+    {
+      "id": "ts_01",
+      "text": "Für Paket Klara vermerkt man in Karla Jakob als Zeichen.",
+      "meaning": "In Karla trägt Paket Klara das Zeichen Jakob."
+    },
+    {
+      "id": "tf_00",
+      "text": "In Rieke vermerkt man für Tier Rosalie Carlotta als Futter.",
+      "meaning": "In Rieke hat Tier Rosalie das Futter Carlotta."
+    },
+    {
+      "id": "tf_10",
+      "text": "In Karla notiert man für Tier Berta Ludwig als Futter.",
+      "meaning": "In Karla hat Tier Berta das Futter Ludwig."
+    },
+    {
+      "id": "tf_20",
+      "text": "In Inga registriert man für Tier Fabian Rosalie als Futter.",
+      "meaning": "In Inga hat Tier Fabian das Futter Rosalie."
+    },
+    {
+      "id": "tf_01",
+      "text": "Für Tier Tilda vermerkt man in Alma Rieke als Futter.",
+      "meaning": "In Alma hat Tier Tilda das Futter Rieke."
+    },
+    {
+      "id": "ac_00",
+      "text": "In Norbert: Wie lautet die Farbkennzeichnung von Paket Gustav?",
+      "meaning": "Welche Farbe hat Paket Gustav in Norbert?"
+    },
+    {
+      "id": "ac_10",
+      "text": "In Dominik: Wie heißt die Farbkennzeichnung von Paket Bruno?",
+      "meaning": "Welche Farbe hat Paket Bruno in Dominik?"
+    },
+    {
+      "id": "ac_20",
+      "text": "In Bruno: Wie ist die Farbkennzeichnung von Paket Alma?",
+      "meaning": "Welche Farbe hat Paket Alma in Bruno?"
+    },
+    {
+      "id": "ac_01",
+      "text": "Wie lautet in Karla die Farbkennzeichnung von Paket Udo?",
+      "meaning": "Welche Farbe hat Paket Udo in Karla?"
+    },
+    {
+      "id": "at_00",
+      "text": "In Maria: Welches Spielzeug benutzt Tier Frida?",
+      "meaning": "Womit spielt Tier Frida in Maria?"
+    },
+    {
+      "id": "at_10",
+      "text": "In Klara: Welches Spielzeug verwendet Tier Jakob?",
+      "meaning": "Womit spielt Tier Jakob in Klara?"
+    },
+    {
+      "id": "at_20",
+      "text": "In Viktoria: Welches Spielzeug gebraucht Tier Greta?",
+      "meaning": "Womit spielt Tier Greta in Viktoria?"
+    },
+    {
+      "id": "at_01",
+      "text": "Welches Spielzeug benutzt Tier Udo in Maria?",
+      "meaning": "Womit spielt Tier Udo in Maria?"
+    },
+    {
+      "id": "ej_00",
+      "text": "Als Beispiel befördert man in Paula Paket Ida nach Nils.",
+      "meaning": "Beispiel: In Paula geht Paket Ida nach Nils."
+    },
+    {
+      "id": "ej_10",
+      "text": "Als Beispiel transportiert man in Rosalie Paket Frida nach Zacharias.",
+      "meaning": "Beispiel: In Rosalie geht Paket Frida nach Zacharias."
+    },
+    {
+      "id": "ej_20",
+      "text": "Als Beispiel bringt man in Jakob Paket Carlotta nach Xenia.",
+      "meaning": "Beispiel: In Jakob geht Paket Carlotta nach Xenia."
+    },
+    {
+      "id": "ej_01",
+      "text": "In Mathilda befördert man als Beispiel Paket Ludwig nach Alma.",
+      "meaning": "Beispiel: In Mathilda geht Paket Ludwig nach Alma."
+    },
+    {
+      "id": "ec_00",
+      "text": "Als Beispiel beaufsichtigt in Thea Norbert das Tier David.",
+      "meaning": "Beispiel: In Thea betreut Norbert das Tier David."
+    },
+    {
+      "id": "ec_10",
+      "text": "Als Beispiel umsorgt in Alma Klara das Tier Zacharias.",
+      "meaning": "Beispiel: In Alma betreut Klara das Tier Zacharias."
+    },
+    {
+      "id": "ec_20",
+      "text": "Als Beispiel behütet in Wilhelm Walter das Tier Lorenz.",
+      "meaning": "Beispiel: In Wilhelm betreut Walter das Tier Lorenz."
+    },
+    {
+      "id": "ec_01",
+      "text": "In Jonas beaufsichtigt als Beispiel Udo das Tier Simon.",
+      "meaning": "Beispiel: In Jonas betreut Udo das Tier Simon."
+    }
+  ],
+  "transfer": [
+    {
+      "id": "ts_00_t",
+      "text": "In Monika vermerkt man für Paket Yara Irma als Zeichen.",
+      "meaning": "In Monika trägt Paket Yara das Zeichen Irma."
+    },
+    {
+      "id": "ts_10_t",
+      "text": "In Beate notiert man für Paket Valentin Peter als Zeichen.",
+      "meaning": "In Beate trägt Paket Valentin das Zeichen Peter."
+    },
+    {
+      "id": "ts_20_t",
+      "text": "In Valentin registriert man für Paket Katharina Pascal als Zeichen.",
+      "meaning": "In Valentin trägt Paket Katharina das Zeichen Pascal."
+    },
+    {
+      "id": "ts_01_t",
+      "text": "Für Paket Cornelius vermerkt man in Magnus Helena als Zeichen.",
+      "meaning": "In Magnus trägt Paket Cornelius das Zeichen Helena."
+    },
+    {
+      "id": "tf_00_t",
+      "text": "In Teresa vermerkt man für Tier Ursula Sebastian als Futter.",
+      "meaning": "In Teresa hat Tier Ursula das Futter Sebastian."
+    },
+    {
+      "id": "tf_10_t",
+      "text": "In Bianca notiert man für Tier Felicitas Daniela als Futter.",
+      "meaning": "In Bianca hat Tier Felicitas das Futter Daniela."
+    },
+    {
+      "id": "tf_20_t",
+      "text": "In Henriette registriert man für Tier Sebastian Winfried als Futter.",
+      "meaning": "In Henriette hat Tier Sebastian das Futter Winfried."
+    },
+    {
+      "id": "tf_01_t",
+      "text": "Für Tier Katharina vermerkt man in Valentin Veronika als Futter.",
+      "meaning": "In Valentin hat Tier Katharina das Futter Veronika."
+    },
+    {
+      "id": "ac_00_t",
+      "text": "In Ottilie: Wie lautet die Farbkennzeichnung von Paket Quentin?",
+      "meaning": "Welche Farbe hat Paket Quentin in Ottilie?"
+    },
+    {
+      "id": "ac_10_t",
+      "text": "In Valentin: Wie heißt die Farbkennzeichnung von Paket Winfried?",
+      "meaning": "Welche Farbe hat Paket Winfried in Valentin?"
+    },
+    {
+      "id": "ac_20_t",
+      "text": "In Veronika: Wie ist die Farbkennzeichnung von Paket Bianca?",
+      "meaning": "Welche Farbe hat Paket Bianca in Veronika?"
+    },
+    {
+      "id": "ac_01_t",
+      "text": "Wie lautet in Bianca die Farbkennzeichnung von Paket Gerhard?",
+      "meaning": "Welche Farbe hat Paket Gerhard in Bianca?"
+    },
+    {
+      "id": "at_00_t",
+      "text": "In Pascal: Welches Spielzeug benutzt Tier Zoe?",
+      "meaning": "Womit spielt Tier Zoe in Pascal?"
+    },
+    {
+      "id": "at_10_t",
+      "text": "In Pascal: Welches Spielzeug verwendet Tier Sebastian?",
+      "meaning": "Womit spielt Tier Sebastian in Pascal?"
+    },
+    {
+      "id": "at_20_t",
+      "text": "In Isolde: Welches Spielzeug gebraucht Tier Leopold?",
+      "meaning": "Womit spielt Tier Leopold in Isolde?"
+    },
+    {
+      "id": "at_01_t",
+      "text": "Welches Spielzeug benutzt Tier Nikolaus in Georg?",
+      "meaning": "Womit spielt Tier Nikolaus in Georg?"
+    },
+    {
+      "id": "ej_00_t",
+      "text": "Als Beispiel befördert man in Zoe Paket Franziska nach Veronika.",
+      "meaning": "Beispiel: In Zoe geht Paket Franziska nach Veronika."
+    },
+    {
+      "id": "ej_10_t",
+      "text": "Als Beispiel transportiert man in Quentin Paket Teresa nach Werner.",
+      "meaning": "Beispiel: In Quentin geht Paket Teresa nach Werner."
+    },
+    {
+      "id": "ej_20_t",
+      "text": "Als Beispiel bringt man in Winfried Paket Quentin nach Beate.",
+      "meaning": "Beispiel: In Winfried geht Paket Quentin nach Beate."
+    },
+    {
+      "id": "ej_01_t",
+      "text": "In Werner befördert man als Beispiel Paket Katharina nach Henriette.",
+      "meaning": "Beispiel: In Werner geht Paket Katharina nach Henriette."
+    },
+    {
+      "id": "ec_00_t",
+      "text": "Als Beispiel beaufsichtigt in Quentin Yara das Tier Konrad.",
+      "meaning": "Beispiel: In Quentin betreut Yara das Tier Konrad."
+    },
+    {
+      "id": "ec_10_t",
+      "text": "Als Beispiel umsorgt in Franziska Bianca das Tier Daniela.",
+      "meaning": "Beispiel: In Franziska betreut Bianca das Tier Daniela."
+    },
+    {
+      "id": "ec_20_t",
+      "text": "Als Beispiel behütet in Nora Gerhard das Tier Monika.",
+      "meaning": "Beispiel: In Nora betreut Gerhard das Tier Monika."
+    },
+    {
+      "id": "ec_01_t",
+      "text": "In Franziska beaufsichtigt als Beispiel Nikolaus das Tier Irma.",
+      "meaning": "Beispiel: In Franziska betreut Nikolaus das Tier Irma."
+    }
+  ],
+  "combine": [
+    {
+      "id": "ts_11_c",
+      "text": "Für Paket Daniela notiert man in Werner Henriette als Zeichen.",
+      "meaning": "In Werner trägt Paket Daniela das Zeichen Henriette."
+    },
+    {
+      "id": "ts_21_c",
+      "text": "Für Paket Gerhard registriert man in Christian Monika als Zeichen.",
+      "meaning": "In Christian trägt Paket Gerhard das Zeichen Monika."
+    },
+    {
+      "id": "tf_11_c",
+      "text": "Für Tier Quentin notiert man in Leopold Gerhard als Futter.",
+      "meaning": "In Leopold hat Tier Quentin das Futter Gerhard."
+    },
+    {
+      "id": "tf_21_c",
+      "text": "Für Tier Gerhard registriert man in Henriette Bianca als Futter.",
+      "meaning": "In Henriette hat Tier Gerhard das Futter Bianca."
+    },
+    {
+      "id": "ac_11_c",
+      "text": "Wie heißt in Bianca die Farbkennzeichnung von Paket Georg?",
+      "meaning": "Welche Farbe hat Paket Georg in Bianca?"
+    },
+    {
+      "id": "ac_21_c",
+      "text": "Wie ist in Johannes die Farbkennzeichnung von Paket Luise?",
+      "meaning": "Welche Farbe hat Paket Luise in Johannes?"
+    },
+    {
+      "id": "at_11_c",
+      "text": "Welches Spielzeug verwendet Tier Beate in Katharina?",
+      "meaning": "Womit spielt Tier Beate in Katharina?"
+    },
+    {
+      "id": "at_21_c",
+      "text": "Welches Spielzeug gebraucht Tier Quentin in Helena?",
+      "meaning": "Womit spielt Tier Quentin in Helena?"
+    },
+    {
+      "id": "ej_11_c",
+      "text": "In Valentin transportiert man als Beispiel Paket Armin nach Nora.",
+      "meaning": "Beispiel: In Valentin geht Paket Armin nach Nora."
+    },
+    {
+      "id": "ej_21_c",
+      "text": "In Teresa bringt man als Beispiel Paket Eduard nach Stefan.",
+      "meaning": "Beispiel: In Teresa geht Paket Eduard nach Stefan."
+    },
+    {
+      "id": "ec_11_c",
+      "text": "In Sebastian umsorgt als Beispiel Dorothea das Tier Teresa.",
+      "meaning": "Beispiel: In Sebastian betreut Dorothea das Tier Teresa."
+    },
+    {
+      "id": "ec_21_c",
+      "text": "In Felicitas behütet als Beispiel Helena das Tier Tobias.",
+      "meaning": "Beispiel: In Felicitas betreut Helena das Tier Tobias."
+    }
+  ],
+  "novel": [
+    {
+      "id": "novel_0",
+      "text": "In Johannes ist bei Paket Yara das Kennzeichen Zoe hinterlegt.",
+      "meaning": "In Johannes trägt Paket Yara das Zeichen Zoe."
+    },
+    {
+      "id": "novel_1",
+      "text": "In Rebecca ist für Tier Julian als Nahrung Konrad eingetragen.",
+      "meaning": "In Rebecca hat Tier Julian das Futter Konrad."
+    },
+    {
+      "id": "novel_2",
+      "text": "Wie ist das Paket Stefan in Isolde farblich beschaffen?",
+      "meaning": "Welche Farbe hat Paket Stefan in Isolde?"
+    },
+    {
+      "id": "novel_3",
+      "text": "Welches Spielzeug gehört in Edgar zu Tier Zoe?",
+      "meaning": "Womit spielt Tier Zoe in Edgar?"
+    },
+    {
+      "id": "novel_4",
+      "text": "Beispielhaft erfolgt in Franziska die Beförderung von Paket Zoe nach Leopold.",
+      "meaning": "Beispiel: In Franziska geht Paket Zoe nach Leopold."
+    },
+    {
+      "id": "novel_5",
+      "text": "Ein Beispiel aus Irma: Isolde übernimmt die Betreuung von Tier Franziska.",
+      "meaning": "Beispiel: In Irma betreut Isolde das Tier Franziska."
+    }
+  ],
+  "unsafe": [
+    {
+      "id": "unsafe_0",
+      "text": "In Konrad vermerkt man für Paket Dorothea Felicitas nicht als Zeichen.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_1",
+      "text": "In Daniela notiert man für Paket Winfried kein Zeichen Franziska.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_2",
+      "text": "In Nora registriert man für Paket Daniela Armin als Zeichen oder Edgar.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_3",
+      "text": "In Katharina vermerkt man für Paket Beate und Paket Teresa Nikolaus als Zeichen.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_4",
+      "text": "In Yara vermerkt man für dieses Paket Isolde als Zeichen.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_5",
+      "text": "Für Paket Henriette vermerkt man Magnus als Zeichen.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_6",
+      "text": "In Cornelius vermerkt man für Tier Sebastian Rebecca nicht als Futter.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_7",
+      "text": "In Peter notiert man für Tier Leopold kein Futter Adrian.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_8",
+      "text": "In Tobias registriert man für Tier Bianca Sebastian oder Daniela als Futter.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_9",
+      "text": "In Dorothea vermerkt man für Tier Zoe und Tier Pascal Ursula als Futter.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_10",
+      "text": "In Ursula vermerkt man für dieses Tier Yara als Futter.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_11",
+      "text": "Für Tier Ramona vermerkt man Georg als Futter.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_12",
+      "text": "In Rebecca: Wie lautet nicht die Farbkennzeichnung von Paket Quentin?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_13",
+      "text": "In Nora: Wie lautet die Farbkennzeichnung von Paket Christian und Paket Irma?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_14",
+      "text": "In Tobias: Wie lautet die Farbkennzeichnung von diesem Paket?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_15",
+      "text": "Wie lautet die Farbkennzeichnung von Paket Luise?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_16",
+      "text": "In Felicitas: Welches Spielzeug benutzt Tier Valentin nicht?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_17",
+      "text": "In Luise: Welches Spielzeug benutzt Tier Sebastian und Tier Teresa?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_18",
+      "text": "In Stefan: Welches Spielzeug benutzt dieses Tier?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_19",
+      "text": "Welches Spielzeug benutzt Tier Ramona?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_20",
+      "text": "Als Beispiel befördert man in Dorothea Paket Julian nicht nach Nikolaus.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_21",
+      "text": "Als Beispiel transportiert man in Franziska Paket Pascal nach Ursula oder Peter.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_22",
+      "text": "Als Beispiel bringt man in Werner dieses Paket nach Valentin.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_23",
+      "text": "Als Beispiel bringt man Paket Monika nach Irma.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_24",
+      "text": "Als Beispiel beaufsichtigt in Werner Daniela das Tier Ottilie nicht.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_25",
+      "text": "Als Beispiel umsorgt in Henriette Veronika oder Teresa das Tier Leopold.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_26",
+      "text": "Als Beispiel behütet in Johannes Helena dieses Tier.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe_27",
+      "text": "Als Beispiel umsorgt Yara das Tier Monika.",
+      "meaning": null
+    }
+  ]
+}

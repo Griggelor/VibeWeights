@@ -1,21 +1,13 @@
 name: PT06 portable Windows
 on:
-  pull_request:
-    types: [opened, synchronize]
-    paths:
-      - '.github/workflows/portable05.yml'
-      - 'scripts/build_portable05.py'
-      - 'scripts/portable05.py'
-      - 'src/vibeweights/**'
-      - 'docs/PT06_START.txt'
-      - 'LICENSE'
-      - 'tests/test_portable05.py'
+  # Build a user distribution only on explicit request.
   workflow_dispatch:
 
 permissions:
   contents: read
 jobs:
   portable:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     timeout-minutes: 12
     steps:

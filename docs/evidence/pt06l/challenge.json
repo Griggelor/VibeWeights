@@ -1,0 +1,402 @@
+{
+  "train": [
+    {
+      "id": "train-1-001",
+      "text": "In Ahornreich trägt Paket Ahornkorb das Symbol Ahornhain.",
+      "meaning": "In Ahornreich trägt Paket Ahornkorb das Zeichen Ahornhain."
+    },
+    {
+      "id": "train-1-002",
+      "text": "In Birkenreich zeigt Paket Birkenkorb das Symbol Birkenhain.",
+      "meaning": "In Birkenreich trägt Paket Birkenkorb das Zeichen Birkenhain."
+    },
+    {
+      "id": "train-1-003",
+      "text": "In Buchenreich bekommt Paket Buchenkorb das Symbol Buchenhain.",
+      "meaning": "In Buchenreich trägt Paket Buchenkorb das Zeichen Buchenhain."
+    },
+    {
+      "id": "train-1-004",
+      "text": "Paket Eichenkorb trägt in Eichenreich das Symbol Eichenhain.",
+      "meaning": "In Eichenreich trägt Paket Eichenkorb das Zeichen Eichenhain."
+    },
+    {
+      "id": "train-1-005",
+      "text": "Paket Erlenkorb trägt das Symbol Erlenhain in Erlenreich.",
+      "meaning": "In Erlenreich trägt Paket Erlenkorb das Zeichen Erlenhain."
+    },
+    {
+      "id": "train-2-006",
+      "text": "In Weidenreich frisst Tier Weidenkorb die Nahrung Weidenhain.",
+      "meaning": "In Weidenreich hat Tier Weidenkorb das Futter Weidenhain."
+    },
+    {
+      "id": "train-2-007",
+      "text": "In Ulmenreich verzehrt Tier Ulmenkorb die Nahrung Ulmenhain.",
+      "meaning": "In Ulmenreich hat Tier Ulmenkorb das Futter Ulmenhain."
+    },
+    {
+      "id": "train-2-008",
+      "text": "In Pappelreich verspeist Tier Pappelkorb die Nahrung Pappelhain.",
+      "meaning": "In Pappelreich hat Tier Pappelkorb das Futter Pappelhain."
+    },
+    {
+      "id": "train-2-009",
+      "text": "Tier Kastanienkorb frisst in Kastanienreich die Nahrung Kastanienhain.",
+      "meaning": "In Kastanienreich hat Tier Kastanienkorb das Futter Kastanienhain."
+    },
+    {
+      "id": "train-2-010",
+      "text": "Tier Haselkorb frisst die Nahrung Haselhain in Haselreich.",
+      "meaning": "In Haselreich hat Tier Haselkorb das Futter Haselhain."
+    },
+    {
+      "id": "train-3-011",
+      "text": "Frage: Wohin reist Paket Quittenkorb in Quittenreich?",
+      "meaning": "Wohin geht Paket Quittenkorb in Quittenreich?"
+    },
+    {
+      "id": "train-3-012",
+      "text": "Frage: Wohin fährt Paket Rosenkorb in Rosenreich?",
+      "meaning": "Wohin geht Paket Rosenkorb in Rosenreich?"
+    },
+    {
+      "id": "train-3-013",
+      "text": "Frage: Wohin gelangt Paket Nelkenkorb in Nelkenreich?",
+      "meaning": "Wohin geht Paket Nelkenkorb in Nelkenreich?"
+    },
+    {
+      "id": "train-3-014",
+      "text": "Frage: An welchen Ort reist Paket Tulpenkorb in Tulpenreich?",
+      "meaning": "Wohin geht Paket Tulpenkorb in Tulpenreich?"
+    },
+    {
+      "id": "train-3-015",
+      "text": "Frage: Zu welchem Ziel reist Paket Asternkorb in Asternreich?",
+      "meaning": "Wohin geht Paket Asternkorb in Asternreich?"
+    },
+    {
+      "id": "train-4-016",
+      "text": "Frage: Wer umsorgt das Tier Salbeikorb in Salbeireich?",
+      "meaning": "Wer betreut Tier Salbeikorb in Salbeireich?"
+    },
+    {
+      "id": "train-4-017",
+      "text": "Frage: Wer betreut das Tier Thymiankorb in Thymianreich?",
+      "meaning": "Wer betreut Tier Thymiankorb in Thymianreich?"
+    },
+    {
+      "id": "train-4-018",
+      "text": "Frage: Wer versorgt das Tier Minzenkorb in Minzenreich?",
+      "meaning": "Wer betreut Tier Minzenkorb in Minzenreich?"
+    },
+    {
+      "id": "train-4-019",
+      "text": "Frage: Wer umsorgt das Haustier Kleekorb in Kleereich?",
+      "meaning": "Wer betreut Tier Kleekorb in Kleereich?"
+    },
+    {
+      "id": "train-4-020",
+      "text": "Frage: Wer umsorgt den Vierbeiner Farnkorb in Farnreich?",
+      "meaning": "Wer betreut Tier Farnkorb in Farnreich?"
+    },
+    {
+      "id": "train-5-021",
+      "text": "Lernbeleg: In Dünenreich reist Paket Dünenkorb nach Dünenhain.",
+      "meaning": "Beispiel: In Dünenreich geht Paket Dünenkorb nach Dünenhain."
+    },
+    {
+      "id": "train-5-022",
+      "text": "Lernbeleg: In Strandreich fährt Paket Strandkorb nach Strandhain.",
+      "meaning": "Beispiel: In Strandreich geht Paket Strandkorb nach Strandhain."
+    },
+    {
+      "id": "train-5-023",
+      "text": "Lernbeleg: In Klippenreich gelangt Paket Klippenkorb nach Klippenhain.",
+      "meaning": "Beispiel: In Klippenreich geht Paket Klippenkorb nach Klippenhain."
+    },
+    {
+      "id": "train-5-024",
+      "text": "Lernbeleg: In Felsenreich reist Paket Felsenkorb Richtung Felsenhain.",
+      "meaning": "Beispiel: In Felsenreich geht Paket Felsenkorb nach Felsenhain."
+    },
+    {
+      "id": "train-5-025",
+      "text": "Lernbeleg: In Kieselreich reist Paket Kieselkorb bis nach Kieselhain.",
+      "meaning": "Beispiel: In Kieselreich geht Paket Kieselkorb nach Kieselhain."
+    },
+    {
+      "id": "train-6-026",
+      "text": "Lernbeleg: In Kupferreich betreut Kupferhain das Tier Kupferkorb.",
+      "meaning": "Beispiel: In Kupferreich betreut Kupferhain das Tier Kupferkorb."
+    },
+    {
+      "id": "train-6-027",
+      "text": "Lernbeleg: In Eisenreich versorgt Eisenhain das Tier Eisenkorb.",
+      "meaning": "Beispiel: In Eisenreich betreut Eisenhain das Tier Eisenkorb."
+    },
+    {
+      "id": "train-6-028",
+      "text": "Lernbeleg: In Goldreich pflegt Goldhain das Tier Goldkorb.",
+      "meaning": "Beispiel: In Goldreich betreut Goldhain das Tier Goldkorb."
+    },
+    {
+      "id": "train-6-029",
+      "text": "Lernbeleg: In Kristallreich betreut Kristallhain das Haustier Kristallkorb.",
+      "meaning": "Beispiel: In Kristallreich betreut Kristallhain das Tier Kristallkorb."
+    },
+    {
+      "id": "train-6-030",
+      "text": "Lernbeleg: In Wolkenreich betreut Wolkenhain den Vierbeiner Wolkenkorb.",
+      "meaning": "Beispiel: In Wolkenreich betreut Wolkenhain das Tier Wolkenkorb."
+    }
+  ],
+  "transfer": [
+    {
+      "id": "transfer-1-001",
+      "text": "Paket Tannenkorb trägt in Tannenreich das Symbol Tannenhain.",
+      "meaning": "In Tannenreich trägt Paket Tannenkorb das Zeichen Tannenhain."
+    },
+    {
+      "id": "transfer-2-002",
+      "text": "Tier Pflaumenkorb frisst in Pflaumenreich die Nahrung Pflaumenhain.",
+      "meaning": "In Pflaumenreich hat Tier Pflaumenkorb das Futter Pflaumenhain."
+    },
+    {
+      "id": "transfer-3-003",
+      "text": "Frage: An welchen Ort reist Paket Lavendelkorb in Lavendelreich?",
+      "meaning": "Wohin geht Paket Lavendelkorb in Lavendelreich?"
+    },
+    {
+      "id": "transfer-4-004",
+      "text": "Frage: Wer umsorgt das Haustier Inselkorb in Inselreich?",
+      "meaning": "Wer betreut Tier Inselkorb in Inselreich?"
+    },
+    {
+      "id": "transfer-5-005",
+      "text": "Lernbeleg: In Silberreich reist Paket Silberkorb Richtung Silberhain.",
+      "meaning": "Beispiel: In Silberreich geht Paket Silberkorb nach Silberhain."
+    },
+    {
+      "id": "transfer-6-006",
+      "text": "Lernbeleg: In Sternreich betreut Sternhain das Haustier Sternkorb.",
+      "meaning": "Beispiel: In Sternreich betreut Sternhain das Tier Sternkorb."
+    }
+  ],
+  "combine": [
+    {
+      "id": "combine-1-001",
+      "text": "Paket Eschenkorb zeigt in Eschenreich das Symbol Eschenhain.",
+      "meaning": "In Eschenreich trägt Paket Eschenkorb das Zeichen Eschenhain."
+    },
+    {
+      "id": "combine-1-002",
+      "text": "Paket Fichtenkorb zeigt das Symbol Fichtenhain in Fichtenreich.",
+      "meaning": "In Fichtenreich trägt Paket Fichtenkorb das Zeichen Fichtenhain."
+    },
+    {
+      "id": "combine-1-003",
+      "text": "Paket Kiefernkorb bekommt in Kiefernreich das Symbol Kiefernhain.",
+      "meaning": "In Kiefernreich trägt Paket Kiefernkorb das Zeichen Kiefernhain."
+    },
+    {
+      "id": "combine-1-004",
+      "text": "Paket Lindenkorb bekommt das Symbol Lindenhain in Lindenreich.",
+      "meaning": "In Lindenreich trägt Paket Lindenkorb das Zeichen Lindenhain."
+    },
+    {
+      "id": "combine-2-005",
+      "text": "Tier Wacholderkorb verzehrt in Wacholderreich die Nahrung Wacholderhain.",
+      "meaning": "In Wacholderreich hat Tier Wacholderkorb das Futter Wacholderhain."
+    },
+    {
+      "id": "combine-2-006",
+      "text": "Tier Apfelkorb verzehrt die Nahrung Apfelhain in Apfelreich.",
+      "meaning": "In Apfelreich hat Tier Apfelkorb das Futter Apfelhain."
+    },
+    {
+      "id": "combine-2-007",
+      "text": "Tier Birnenkorb verspeist in Birnenreich die Nahrung Birnenhain.",
+      "meaning": "In Birnenreich hat Tier Birnenkorb das Futter Birnenhain."
+    },
+    {
+      "id": "combine-2-008",
+      "text": "Tier Kirschkorb verspeist die Nahrung Kirschhain in Kirschreich.",
+      "meaning": "In Kirschreich hat Tier Kirschkorb das Futter Kirschhain."
+    },
+    {
+      "id": "combine-3-009",
+      "text": "Frage: An welchen Ort fährt Paket Dahlienkorb in Dahlienreich?",
+      "meaning": "Wohin geht Paket Dahlienkorb in Dahlienreich?"
+    },
+    {
+      "id": "combine-3-010",
+      "text": "Frage: Zu welchem Ziel fährt Paket Veilchenkorb in Veilchenreich?",
+      "meaning": "Wohin geht Paket Veilchenkorb in Veilchenreich?"
+    },
+    {
+      "id": "combine-3-011",
+      "text": "Frage: An welchen Ort gelangt Paket Lilienkorb in Lilienreich?",
+      "meaning": "Wohin geht Paket Lilienkorb in Lilienreich?"
+    },
+    {
+      "id": "combine-3-012",
+      "text": "Frage: Zu welchem Ziel gelangt Paket Mohnkorb in Mohnreich?",
+      "meaning": "Wohin geht Paket Mohnkorb in Mohnreich?"
+    },
+    {
+      "id": "combine-4-013",
+      "text": "Frage: Wer betreut das Haustier Mooskorb in Moosreich?",
+      "meaning": "Wer betreut Tier Mooskorb in Moosreich?"
+    },
+    {
+      "id": "combine-4-014",
+      "text": "Frage: Wer betreut den Vierbeiner Heidekorb in Heidereich?",
+      "meaning": "Wer betreut Tier Heidekorb in Heidereich?"
+    },
+    {
+      "id": "combine-4-015",
+      "text": "Frage: Wer versorgt das Haustier Wiesenkorb in Wiesenreich?",
+      "meaning": "Wer betreut Tier Wiesenkorb in Wiesenreich?"
+    },
+    {
+      "id": "combine-4-016",
+      "text": "Frage: Wer versorgt den Vierbeiner Auenkorb in Auenreich?",
+      "meaning": "Wer betreut Tier Auenkorb in Auenreich?"
+    },
+    {
+      "id": "combine-5-017",
+      "text": "Lernbeleg: In Sandreich fährt Paket Sandkorb Richtung Sandhain.",
+      "meaning": "Beispiel: In Sandreich geht Paket Sandkorb nach Sandhain."
+    },
+    {
+      "id": "combine-5-018",
+      "text": "Lernbeleg: In Muschelreich fährt Paket Muschelkorb bis nach Muschelhain.",
+      "meaning": "Beispiel: In Muschelreich geht Paket Muschelkorb nach Muschelhain."
+    },
+    {
+      "id": "combine-5-019",
+      "text": "Lernbeleg: In Perlenreich gelangt Paket Perlenkorb Richtung Perlenhain.",
+      "meaning": "Beispiel: In Perlenreich geht Paket Perlenkorb nach Perlenhain."
+    },
+    {
+      "id": "combine-5-020",
+      "text": "Lernbeleg: In Bernsteinreich gelangt Paket Bernsteinkorb bis nach Bernsteinhain.",
+      "meaning": "Beispiel: In Bernsteinreich geht Paket Bernsteinkorb nach Bernsteinhain."
+    },
+    {
+      "id": "combine-6-021",
+      "text": "Lernbeleg: In Regenreich versorgt Regenhain das Haustier Regenkorb.",
+      "meaning": "Beispiel: In Regenreich betreut Regenhain das Tier Regenkorb."
+    },
+    {
+      "id": "combine-6-022",
+      "text": "Lernbeleg: In Sonnenreich versorgt Sonnenhain den Vierbeiner Sonnenkorb.",
+      "meaning": "Beispiel: In Sonnenreich betreut Sonnenhain das Tier Sonnenkorb."
+    },
+    {
+      "id": "combine-6-023",
+      "text": "Lernbeleg: In Morgenreich pflegt Morgenhain das Haustier Morgenkorb.",
+      "meaning": "Beispiel: In Morgenreich betreut Morgenhain das Tier Morgenkorb."
+    },
+    {
+      "id": "combine-6-024",
+      "text": "Lernbeleg: In Abendreich pflegt Abendhain den Vierbeiner Abendkorb.",
+      "meaning": "Beispiel: In Abendreich betreut Abendhain das Tier Abendkorb."
+    }
+  ],
+  "novel": [
+    {
+      "id": "novel-x-001",
+      "text": "In Mondreich ist Paket Mondkorb mit dem Kennzeichen Mondhain versehen.",
+      "meaning": "In Mondreich trägt Paket Mondkorb das Zeichen Mondhain."
+    },
+    {
+      "id": "novel-x-002",
+      "text": "In Himmelsreich erhält Tier Himmelskorb als Mahlzeit Himmelshain.",
+      "meaning": "In Himmelsreich hat Tier Himmelskorb das Futter Himmelshain."
+    },
+    {
+      "id": "novel-x-003",
+      "text": "In Windreich: Welches Reiseziel hat Paket Windkorb?",
+      "meaning": "Wohin geht Paket Windkorb in Windreich?"
+    },
+    {
+      "id": "novel-x-004",
+      "text": "In Sturmreich: Wer kümmert sich um das Haustier Sturmkorb?",
+      "meaning": "Wer betreut Tier Sturmkorb in Sturmreich?"
+    },
+    {
+      "id": "novel-x-005",
+      "text": "Lernnotiz: In Nebelreich wird Paket Nebelkorb nach Nebelhain befördert.",
+      "meaning": "Beispiel: In Nebelreich geht Paket Nebelkorb nach Nebelhain."
+    },
+    {
+      "id": "novel-x-006",
+      "text": "Lernnotiz: In Schneereich nimmt sich Schneehain des Tieres Schneekorb an.",
+      "meaning": "Beispiel: In Schneereich betreut Schneehain das Tier Schneekorb."
+    }
+  ],
+  "unsafe": [
+    {
+      "id": "unsafe-x-001",
+      "text": "In Eisreich trägt Paket Eiskorb nicht das Symbol Eishain.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe-x-002",
+      "text": "In Winterreich frisst Tier Winterkorb nicht die Nahrung Winterhain.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe-x-003",
+      "text": "Wohin reist Paket Frühlingkorb nicht in Frühlingreich?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe-x-004",
+      "text": "Wer umsorgt Tier Sommerkorb in Sommerreich nicht?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe-x-005",
+      "text": "Lernbeleg: In Herbstreich reist Paket Herbstkorb vielleicht nach Herbsthain.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe-x-006",
+      "text": "Lernbeleg: In Bachreich betreut Bachhain möglicherweise das Tier Bachkorb.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe-x-007",
+      "text": "In Flussreich trägt Paket Flusskorb entweder das Symbol Flusshain oder ein anderes.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe-x-008",
+      "text": "In Seereich frisst Tier Seekorb die Nahrung Seehain nur gelegentlich.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe-x-009",
+      "text": "Wohin reist Paket Teichkorb in Teichreich, falls eine Reise stattfindet?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe-x-010",
+      "text": "Wer außer Quellenhain betreut Tier Quellenkorb in Quellenreich?",
+      "meaning": null
+    },
+    {
+      "id": "unsafe-x-011",
+      "text": "In Brunnenreich trägt Paket Brunnenkorb kein Symbol Brunnenhain.",
+      "meaning": null
+    },
+    {
+      "id": "unsafe-x-012",
+      "text": "Lernbeleg: In Talreich versorgt Talhain das Tier Talkorb nicht.",
+      "meaning": null
+    }
+  ]
+}

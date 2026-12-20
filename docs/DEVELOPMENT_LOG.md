@@ -2,6 +2,14 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## 20.12.2026 · PT06L und PT06G · Sprachmuster aus Beispielen und Situationen
+
+Ausgangscommit [c2b6996f](https://github.com/Griggelor/VibeWeights/commit/c2b6996f21870de1e613488c33848a798a4ce913) aus [#916](https://github.com/Griggelor/VibeWeights/pull/916). Die bisherige Grammatik bleibt als Kontrolle unverändert. Sechs Agenten arbeiteten getrennt an Versuchsmaterial, Gewichtsvergleich und unabhängigen Dialogtests. Integration, Strukturinduktion, Wissenstransfer und Abnahme sind im Forschungszweig research/pt06-learn-language zusammengeführt.
+
+[PT06L-Vorabplan](PT06L_PLAN.md). Drei Beispiele können die vierte Konstruktion begründen. Der erste Stand verfehlte 8 der 30 neuen Kombinationen, weil umgestellte Verben ihren Bezug verloren. Nach [Analyse und Korrektur](PT06L_SECOND.md) bestanden die bekannten 30 Fälle. Die unabhängige Abschlussprüfung ergab 10/12, darunter nur 2/4 Fragen. Die Mindestquote bleibt verfehlt. Keine nachträgliche Anpassung an diesen Bestand. Der reine Gewichtsvergleich bleibt wegen seiner falschen Deutungen eine Vergleichsbedingung.
+
+[PT06G-Vorabplan](PT06G_PLAN.md). In einem getrennten Versuch konnten zwei bekannte Situationen die Rollen und die Relation der neuen Form bestimmen. 16/16 Formen, 32/32 Folgeeingaben und sämtliche 32 Gegenproben mit vertauschten Rollen bestanden. [Ergebnisbericht mit Messdaten, Grenzen, Versionen und reproduzierbaren Kontrollen](PT06L_RESULTS.md) und [Übergabe](HANDOFF_PT06L.md). Der zugehörige PR enthält den finalen CPU-Nachweis. Nächstes Ziel sind variierende Beobachtungen mit kontrollierter Enthaltung. Keine Änderung an main, Phi oder der produktiven Population. Der automatische Bau von Testpaketen entfällt zugunsten einer ausdrücklichen Anforderung.
+
 ## 20.12.2026 · PT05 und PT06 · Verknüpfungen und portabler Deutschunterricht
 
 Ausgangspunkt [9066a71e](https://github.com/Griggelor/VibeWeights/commit/9066a71e4b47eb60196d73722f4160eace744dbf) aus [#915](https://github.com/Griggelor/VibeWeights/pull/915). Der [neue Entwurf #916](https://github.com/Griggelor/VibeWeights/pull/916) führt dieselbe Lernlinie weiter. Agenten bearbeiteten Grammatik, Paketbau und getrennte Gegenproben. Änderungen, Integration, Prüfungen und Bewertung liegen im gemeinsamen Entwurf.
