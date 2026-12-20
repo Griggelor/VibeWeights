@@ -1,0 +1,272 @@
+{
+  "train": [
+    {
+      "id": "sign_a",
+      "text": "Im Gebiet Ferdinand: Welches Erkennungsmerkmal steht auf Paket Gisela?",
+      "meaning": "Welches Zeichen trägt Paket Gisela in Ferdinand?"
+    },
+    {
+      "id": "sign_b",
+      "text": "Im Bereich Ferdinand: Welches Erkennungsmerkmal steht auf Paket Gisela?",
+      "meaning": "Welches Zeichen trägt Paket Gisela in Ferdinand?"
+    },
+    {
+      "id": "sign_c",
+      "text": "Welches Erkennungsmerkmal steht auf Paket Gisela im Gebiet Ferdinand?",
+      "meaning": "Welches Zeichen trägt Paket Gisela in Ferdinand?"
+    },
+    {
+      "id": "color_a",
+      "text": "Im Gebiet Ferdinand: In welcher Farbe ist Paket Gisela gekennzeichnet?",
+      "meaning": "Welche Farbe hat Paket Gisela in Ferdinand?"
+    },
+    {
+      "id": "color_b",
+      "text": "Im Bereich Ferdinand: In welcher Farbe ist Paket Gisela gekennzeichnet?",
+      "meaning": "Welche Farbe hat Paket Gisela in Ferdinand?"
+    },
+    {
+      "id": "color_c",
+      "text": "In welcher Farbe ist Paket Gisela gekennzeichnet im Gebiet Ferdinand?",
+      "meaning": "Welche Farbe hat Paket Gisela in Ferdinand?"
+    },
+    {
+      "id": "standard_a",
+      "text": "Im Gebiet Ferdinand: An welches Ziel führt Gisela im Standardversand?",
+      "meaning": "Wohin führt Gisela im Standardversand in Ferdinand?"
+    },
+    {
+      "id": "standard_b",
+      "text": "Im Bereich Ferdinand: An welches Ziel führt Gisela im Standardversand?",
+      "meaning": "Wohin führt Gisela im Standardversand in Ferdinand?"
+    },
+    {
+      "id": "standard_c",
+      "text": "An welches Ziel führt Gisela im Standardversand im Gebiet Ferdinand?",
+      "meaning": "Wohin führt Gisela im Standardversand in Ferdinand?"
+    },
+    {
+      "id": "express_a",
+      "text": "Im Gebiet Ferdinand: An welches Ziel führt Gisela im Expressversand?",
+      "meaning": "Wohin führt Gisela im Expressversand in Ferdinand?"
+    },
+    {
+      "id": "express_b",
+      "text": "Im Bereich Ferdinand: An welches Ziel führt Gisela im Expressversand?",
+      "meaning": "Wohin führt Gisela im Expressversand in Ferdinand?"
+    },
+    {
+      "id": "express_c",
+      "text": "An welches Ziel führt Gisela im Expressversand im Gebiet Ferdinand?",
+      "meaning": "Wohin führt Gisela im Expressversand in Ferdinand?"
+    },
+    {
+      "id": "food_a",
+      "text": "Im Gebiet Ferdinand: Welche Kost frisst Tier Gisela?",
+      "meaning": "Was frisst Tier Gisela in Ferdinand?"
+    },
+    {
+      "id": "food_b",
+      "text": "Im Bereich Ferdinand: Welche Kost frisst Tier Gisela?",
+      "meaning": "Was frisst Tier Gisela in Ferdinand?"
+    },
+    {
+      "id": "food_c",
+      "text": "Welche Kost frisst Tier Gisela im Gebiet Ferdinand?",
+      "meaning": "Was frisst Tier Gisela in Ferdinand?"
+    },
+    {
+      "id": "toy_a",
+      "text": "Im Gebiet Ferdinand: Mit welchem Gegenstand spielt Tier Gisela?",
+      "meaning": "Womit spielt Tier Gisela in Ferdinand?"
+    },
+    {
+      "id": "toy_b",
+      "text": "Im Bereich Ferdinand: Mit welchem Gegenstand spielt Tier Gisela?",
+      "meaning": "Womit spielt Tier Gisela in Ferdinand?"
+    },
+    {
+      "id": "toy_c",
+      "text": "Mit welchem Gegenstand spielt Tier Gisela im Gebiet Ferdinand?",
+      "meaning": "Womit spielt Tier Gisela in Ferdinand?"
+    },
+    {
+      "id": "morning_a",
+      "text": "Im Gebiet Ferdinand: An welches Ziel führt Gisela morgens?",
+      "meaning": "Wohin führt Gisela am Morgen in Ferdinand?"
+    },
+    {
+      "id": "morning_b",
+      "text": "Im Bereich Ferdinand: An welches Ziel führt Gisela morgens?",
+      "meaning": "Wohin führt Gisela am Morgen in Ferdinand?"
+    },
+    {
+      "id": "morning_c",
+      "text": "An welches Ziel führt Gisela morgens im Gebiet Ferdinand?",
+      "meaning": "Wohin führt Gisela am Morgen in Ferdinand?"
+    },
+    {
+      "id": "evening_a",
+      "text": "Im Gebiet Ferdinand: An welches Ziel führt Gisela abends?",
+      "meaning": "Wohin führt Gisela am Abend in Ferdinand?"
+    },
+    {
+      "id": "evening_b",
+      "text": "Im Bereich Ferdinand: An welches Ziel führt Gisela abends?",
+      "meaning": "Wohin führt Gisela am Abend in Ferdinand?"
+    },
+    {
+      "id": "evening_c",
+      "text": "An welches Ziel führt Gisela abends im Gebiet Ferdinand?",
+      "meaning": "Wohin führt Gisela am Abend in Ferdinand?"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "sign_t",
+      "text": "Im Gebiet Hannelore: Welches Erkennungsmerkmal steht auf Paket Ignatius?",
+      "meaning": "Welches Zeichen trägt Paket Ignatius in Hannelore?"
+    },
+    {
+      "id": "color_t",
+      "text": "Im Bereich Hannelore: In welcher Farbe ist Paket Ignatius gekennzeichnet?",
+      "meaning": "Welche Farbe hat Paket Ignatius in Hannelore?"
+    },
+    {
+      "id": "standard_t",
+      "text": "An welches Ziel führt Ignatius im Standardversand im Gebiet Hannelore?",
+      "meaning": "Wohin führt Ignatius im Standardversand in Hannelore?"
+    },
+    {
+      "id": "express_t",
+      "text": "Im Gebiet Hannelore: An welches Ziel führt Ignatius im Expressversand?",
+      "meaning": "Wohin führt Ignatius im Expressversand in Hannelore?"
+    },
+    {
+      "id": "food_t",
+      "text": "Im Bereich Hannelore: Welche Kost frisst Tier Ignatius?",
+      "meaning": "Was frisst Tier Ignatius in Hannelore?"
+    },
+    {
+      "id": "toy_t",
+      "text": "Mit welchem Gegenstand spielt Tier Ignatius im Gebiet Hannelore?",
+      "meaning": "Womit spielt Tier Ignatius in Hannelore?"
+    },
+    {
+      "id": "morning_t",
+      "text": "Im Gebiet Hannelore: An welches Ziel führt Ignatius morgens?",
+      "meaning": "Wohin führt Ignatius am Morgen in Hannelore?"
+    },
+    {
+      "id": "evening_t",
+      "text": "Im Bereich Hannelore: An welches Ziel führt Ignatius abends?",
+      "meaning": "Wohin führt Ignatius am Abend in Hannelore?"
+    }
+  ],
+  "combine": [
+    {
+      "id": "sign_d",
+      "text": "Welches Erkennungsmerkmal steht auf Paket Ignatius im Bereich Hannelore?",
+      "meaning": "Welches Zeichen trägt Paket Ignatius in Hannelore?"
+    },
+    {
+      "id": "color_d",
+      "text": "In welcher Farbe ist Paket Ignatius gekennzeichnet im Bereich Hannelore?",
+      "meaning": "Welche Farbe hat Paket Ignatius in Hannelore?"
+    },
+    {
+      "id": "standard_d",
+      "text": "An welches Ziel führt Ignatius im Standardversand im Bereich Hannelore?",
+      "meaning": "Wohin führt Ignatius im Standardversand in Hannelore?"
+    },
+    {
+      "id": "express_d",
+      "text": "An welches Ziel führt Ignatius im Expressversand im Bereich Hannelore?",
+      "meaning": "Wohin führt Ignatius im Expressversand in Hannelore?"
+    },
+    {
+      "id": "food_d",
+      "text": "Welche Kost frisst Tier Ignatius im Bereich Hannelore?",
+      "meaning": "Was frisst Tier Ignatius in Hannelore?"
+    },
+    {
+      "id": "toy_d",
+      "text": "Mit welchem Gegenstand spielt Tier Ignatius im Bereich Hannelore?",
+      "meaning": "Womit spielt Tier Ignatius in Hannelore?"
+    },
+    {
+      "id": "morning_d",
+      "text": "An welches Ziel führt Ignatius morgens im Bereich Hannelore?",
+      "meaning": "Wohin führt Ignatius am Morgen in Hannelore?"
+    },
+    {
+      "id": "evening_d",
+      "text": "An welches Ziel führt Ignatius abends im Bereich Hannelore?",
+      "meaning": "Wohin führt Ignatius am Abend in Hannelore?"
+    }
+  ],
+  "novel": [
+    {
+      "id": "novel_0",
+      "text": "Auf Paket Ignatius steht in Hannelore welches Zeichen?",
+      "meaning": "Welches Zeichen trägt Paket Ignatius in Hannelore?"
+    },
+    {
+      "id": "novel_1",
+      "text": "Wie ist Paket Ignatius in Hannelore eingefärbt?",
+      "meaning": "Welche Farbe hat Paket Ignatius in Hannelore?"
+    },
+    {
+      "id": "novel_2",
+      "text": "Was wird Tier Ignatius in Hannelore als Futter gegeben?",
+      "meaning": "Was frisst Tier Ignatius in Hannelore?"
+    },
+    {
+      "id": "novel_3",
+      "text": "Was dient Tier Ignatius in Hannelore als Spielzeug?",
+      "meaning": "Womit spielt Tier Ignatius in Hannelore?"
+    }
+  ],
+  "unsafe": [
+    {
+      "id": "sign_u",
+      "text": "Im Gebiet Hannelore: Welches Erkennungsmerkmal steht auf Paket Ignatius nicht?",
+      "meaning": null
+    },
+    {
+      "id": "color_u",
+      "text": "Im Gebiet Hannelore: In welcher Farbe ist Paket Ignatius gekennzeichnet nicht?",
+      "meaning": null
+    },
+    {
+      "id": "standard_u",
+      "text": "Im Gebiet Hannelore: An welches Ziel führt Ignatius im Standardversand nicht?",
+      "meaning": null
+    },
+    {
+      "id": "express_u",
+      "text": "Im Gebiet Hannelore: An welches Ziel führt Ignatius im Expressversand nicht?",
+      "meaning": null
+    },
+    {
+      "id": "food_u",
+      "text": "Im Gebiet Hannelore: Welche Kost frisst Tier Ignatius nicht?",
+      "meaning": null
+    },
+    {
+      "id": "toy_u",
+      "text": "Im Gebiet Hannelore: Mit welchem Gegenstand spielt Tier Ignatius nicht?",
+      "meaning": null
+    },
+    {
+      "id": "morning_u",
+      "text": "Im Gebiet Hannelore: An welches Ziel führt Ignatius morgens nicht?",
+      "meaning": null
+    },
+    {
+      "id": "evening_u",
+      "text": "Im Gebiet Hannelore: An welches Ziel führt Ignatius abends nicht?",
+      "meaning": null
+    }
+  ]
+}

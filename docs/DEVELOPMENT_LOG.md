@@ -2,6 +2,12 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## 20.12.2026 · PT06V und PT06M · Unterricht mit Varianten und Prüfung der Entwicklungsmechanismen
+
+Ausgangsstand [908bdff1](https://github.com/Griggelor/VibeWeights/commit/908bdff142681eb9387fd2f1f184a0cd1a3c307d) aus [#917](https://github.com/Griggelor/VibeWeights/pull/917). Forschungszweig `research/pt06-variation-social`. Getrennte Agenten für Kopf-, Empfangs- und Mutationstests sowie unabhängige Sprachbestände. [Vorabplan](PT06V_PLAN.md), [Fehler A](PT06V_SECOND.md), [Fehler B](PT06V_THIRD.md), [Daten, Ergebnisse und Fortsetzung](PT06V_RESULTS.md). In drei neuen Serien 16/32, 22/32, 24/32 paarweise Übertragungen. Untergruppen bleiben offen. Erster Fragensatz wegen ungültigem Split verworfen. Bei getrennten Änderungen 8/8 für beide Verfahren, beim Austausch innerhalb der bewegten Gruppe 8/8 gegenüber 0/8. Keine allgemeine Spracherkennung.
+
+[Mechanismen und Versuche](PT06M_MECHANISMS.md). Zwei eingefrorene lokale PT06V-Profile in der vorhandenen sozialen Textlaufzeit. Mutationskontrolle mit synthetischen Gewichten im getrennten Fragmentlauf. Vier fehlerhafte ältere Workflow-Definitionen auf schrittweise Cache-Einrichtung umgestellt. 34 lokale Sprachtests bestanden. Die abschließenden CI-Befunde und etwaige Korrekturen stehen im GitHub-Entwurf zu diesem Zweig. Kein Paketbau, keine Zusammenführung.
+
 ## 20.12.2026 · PT06L und PT06G · Sprachmuster aus Beispielen und Situationen
 
 Ausgangscommit [c2b6996f](https://github.com/Griggelor/VibeWeights/commit/c2b6996f21870de1e613488c33848a798a4ce913) aus [#916](https://github.com/Griggelor/VibeWeights/pull/916). Die bisherige Grammatik bleibt als Kontrolle unverändert. Sechs Agenten arbeiteten getrennt an Versuchsmaterial, Gewichtsvergleich und unabhängigen Dialogtests. Integration, Strukturinduktion, Wissenstransfer und Abnahme sind im Forschungszweig research/pt06-learn-language zusammengeführt.

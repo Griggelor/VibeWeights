@@ -60,9 +60,14 @@ def render(form):
 
 
 class Apprentice(Tutor):
+    grammar_type = Grammar
+    session_id = "PT06L-session-1"
+    title = "PT06L"
+    help_text = HELP
+
     def __init__(self, model=None, grammar=None, *, frozen=False):
         super().__init__(model, frozen=frozen)
-        self.grammar = grammar if grammar is not None else Grammar()
+        self.grammar = grammar if grammar is not None else self.grammar_type()
         self._teaching = None
         self._proposal = None
         self._unparsed = None
@@ -145,7 +150,7 @@ class Apprentice(Tutor):
             if observing:
                 return self._observe(observation, cmd)
             if cmd == "hilfe":
-                return HELP
+                return self.help_text
             if cmd == "stand":
                 return f"Sprachformen {len(self.grammar.forms)} | " + super().reply(text)
             if cmd.startswith("anders gesagt: "):
@@ -195,7 +200,7 @@ class Apprentice(Tutor):
 
     def dumps(self):
         # Never persist raw turns, incomplete requests or pending approvals.
-        body = {"format": "PT06L-session-1", "facts": json.loads(self.model.dumps()),
+        body = {"format": self.session_id, "facts": json.loads(self.model.dumps()),
                 "language": json.loads(self.grammar.dumps())}
         return canonical(dict(session=body, sha256=sha256(canonical(body)).hexdigest())) + b"\n"
 
@@ -206,7 +211,7 @@ class Apprentice(Tutor):
         try:
             data = json.loads(raw)["session"]
             facts = Links.loads(canonical(data["facts"]) + b"\n")
-            language = Grammar.loads(canonical(data["language"]) + b"\n")
+            language = cls.grammar_type.loads(canonical(data["language"]) + b"\n")
             obj = cls(facts, language, frozen=frozen)
             if obj.dumps() != raw:
                 raise ValueError
@@ -215,7 +220,7 @@ class Apprentice(Tutor):
             raise ValueError("Ungültige oder beschädigte Sitzung.") from exc
 
 
-def main():
+def main(learner=Apprentice):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--resume", type=Path, help="Mit bestehender Sitzung weiterlernen")
@@ -229,17 +234,17 @@ def main():
         path = args.model or args.resume
         if path:
             with path.open("rb") as f:
-                chat = Apprentice.loads(f.read(LIMIT + LANGUAGE_LIMIT + 513), frozen=bool(args.model))
+                chat = learner.loads(f.read(LIMIT + LANGUAGE_LIMIT + 513), frozen=bool(args.model))
         else:
-            chat = Apprentice(load_model(args.facts) if args.facts else None)
+            chat = learner(load_model(args.facts) if args.facts else None)
         if sys.stdin.isatty():
-            print("PT06L · lokaler Forschungsdialog. Hilfe zeigt Beispiele. Ende beendet.")
+            print(f"{learner.title} · lokaler Forschungsdialog. Hilfe zeigt Beispiele. Ende beendet.")
             print("Nur Fragen." if args.model else (
                 f"Bei Ende speichern in {args.save}" if args.save else "Übung ohne Speicherung."))
         dialog(chat)
         if args.save:
             raw = chat.dumps()
-            Apprentice.loads(raw)
+            learner.loads(raw)
             with args.save.open("xb") as f:
                 f.write(raw)
     except (OSError, ValueError) as exc:

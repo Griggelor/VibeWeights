@@ -1,6 +1,6 @@
 # VibeWeights · Entwicklungsroadmap
 
-20. Dezember 2026 · [Sprachlernen](PT06L_RESULTS.md) · [Übergabe](HANDOFF_PT06L.md) · [Bisheriger Stand](HANDOFF_PT06.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
+20. Dezember 2026 · [Varianten](PT06V_RESULTS.md) · [Lernmechanismen](PT06M_MECHANISMS.md) · [Sprachlernen](PT06L_RESULTS.md) · [Übergabe](HANDOFF_PT06L.md) · [Bisheriger Stand](HANDOFF_PT06.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
 
 **Nächstes Ziel ist ein verlässlicher, per Sprache unterrichtbarer lokaler Experte.** Bestätigte Regeln sollen über einen Neustart hinweg anwendbar, korrigierbar und widerrufbar bleiben. Neue Situationen müssen auch dann richtig beantwortet werden, wenn die fertige Antwort nie vorgegeben wurde. Unbekannte oder mehrdeutige Fälle sollen zu einer Enthaltung oder Rückfrage führen. Eine einzige Lernlinie hat Vorrang.
 
@@ -16,12 +16,16 @@
 - [PT06L](PT06L_RESULTS.md) übernimmt Formulierungen aus einer bestätigten Bedeutung und kombiniert passende Änderungen. Auf dem letzten unabhängigen Bestand 24/24 mit anderen Namen und 10/12 neue Kombinationen. Die Untergruppe der Fragen verfehlte mit 2/4 die Vorgabe. Bei gänzlich neuen Konstruktionen ohne passende Beobachtung bleibt die Deutung offen.
 - [PT06G](PT06G_PLAN.md) ermittelt die Bedeutung aus zwei Beobachtungen und dem vorhandenen Faktenmodell. 16 neue Formen, 32/32 neue Eingaben und 32/32 bei geänderter Rollenzuordnung. Die Form beider Demonstrationen muss bis auf die Namen übereinstimmen. Das Ergebnis gilt für diese engere Lernaufgabe.
 
+- [PT06V](PT06V_RESULTS.md) beantwortet 8/8 neu kombinierte Fragen mit Wortwechsel innerhalb des verschobenen Ausdrucks. Nach variierenden Beobachtungen 24/32 im dritten neuen Bestand. Die Freigabe bleibt wegen der Untergruppen offen.
+- [PT06M](PT06M_MECHANISMS.md) prüft in einem getrennten Versuch die bisherige lokale Sprachkompetenz zusammen mit realen sozialen Köpfen. Dazu kommen Interventionen an Aktivierung, Einladung, Textempfang und Mutation. Die reale Generationsroutine ist im normalen Sprachdialog inaktiv.
+
 ## Nächste Entwicklungsschritte
 
 | Schritt | Experiment | Bedingung für den nächsten Schritt |
 |---|---|---|
-| PT06 fortsetzen · variierende Beobachtungen | Aus mehreren bekannten Situationen auch bei veränderter Wortfolge, Zeichensetzung und Flexion dieselben Rollen erschließen. Bedeutungstragende Änderungen getrennt prüfen. Neu erhobene Sätze von früheren Fehlern trennen. | Mindestens 75 % pro Kategorie und insgesamt in einer neuen unabhängigen Messung, alle Schutz- und kanonischen Kontrollen. Keine falsche aktivierte Bedeutung. Bei Unsicherheit nachfragen. |
+| PT06 fortsetzen · variierende Beobachtungen | Bei zusätzlichem Wortwechsel eine gezielte dritte Vorführung erfragen und gegen konkurrierende Lesarten prüfen. Wirkung des zusätzlichen Beispiels durch Entzug messen. Neu erhobene Sätze von früheren Fehlern trennen. | Mindestens 75 % pro Kategorie und insgesamt in einer neuen unabhängigen Messung, alle Schutz- und kanonischen Kontrollen. Keine falsche aktivierte Bedeutung. Bei Unsicherheit nachfragen. |
 | PT07 · Langzeitstabilität | Mehrere Sitzungen, abwechselnde Aufgaben, unabhängige Dialoge, konkurrierende Korrekturen und Wiederherstellung nach Abbruch. | Alle unberührten Zuordnungen und Kontrollfähigkeiten bleiben erhalten. Veraltete Modellstände erkennbar machen. Die aktuelle Fassung gibt widerrufene Inhalte nicht mehr als gültig aus. |
+| Sozialer Anschluss | Nach dem konstanten Impuls nun mehrere Themen, vertauschte Partnerschaften und überflüssige Teilnehmer kontrollieren. | Erlernte Teilnahme muss besser sein als eingefrorene oder beliebige Teilnahme mit gleichem Aufrufbudget. Keine automatische Freigabe. |
 | Integration | Den Experten als eigenen Nachkommen in der bestehenden Population prüfen. Bisherige Sprach- und Gedächtniswege weiter messen. | Neue richtige Antworten müssen bei Entfernung des Experten verschwinden. Ressourcen, Fehlantworten und verlorene Fähigkeiten mit ausweisen. Anschließend physische Zielprüfung unter Windows auf Strix Halo. |
 
 In Entwicklungsrunden keine Testpakete erstellen. Nur auf ausdrückliche Anfrage werden neue Nutzertests als vollständiges portables Windows-x64-Paket mit eigener geprüfter Python-Laufzeit, Anleitung, Übung und Selbsttest ausgeliefert. PT07 und Integration sind Planungsvorschläge. Vor neuen Läufen sind Aufgaben, Kontrollen, erlaubte Eingaben, Schwellen und Abbruchbedingungen zu fixieren. Bei einem Fehler wird an der ersten falschen Entscheidung angesetzt. Die bisherige Evidenz bleibt erhalten.

@@ -1,0 +1,466 @@
+[
+  {
+    "id": "pt06v-order-sign-statement",
+    "kind": "sign",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Balaben trägt Paket Baladel das Zeichen Balafik.",
+        "text": "Für Balaben gilt: Paket Baladel ist mit dem Zeichen Balafik versehen.",
+        "meaning": "In Balaben trägt Paket Baladel das Zeichen Balafik."
+      },
+      {
+        "fact": "In Balagan trägt Paket Balahar das Zeichen Balajik.",
+        "text": "Mit dem Zeichen Balajik ist Paket Balahar in Balagan versehen.",
+        "meaning": "In Balagan trägt Paket Balahar das Zeichen Balajik."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Balakel trägt Paket Balalor das Zeichen Balamen.",
+        "text": "Für Balakel gilt: Paket Balalor ist mit dem Zeichen Balamen versehen.",
+        "meaning": "In Balakel trägt Paket Balalor das Zeichen Balamen."
+      },
+      {
+        "fact": "In Balanar trägt Paket Balapel das Zeichen Balarik.",
+        "text": "Mit dem Zeichen Balarik ist Paket Balapel in Balanar versehen.",
+        "meaning": "In Balanar trägt Paket Balapel das Zeichen Balarik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-order-sign-question",
+    "kind": "sign",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Balasen trägt Paket Balator das Zeichen Balavik.",
+        "text": "Welches Zeichen ist in Balasen auf Paket Balator zu sehen?",
+        "meaning": "Welches Zeichen trägt Paket Balator in Balasen?"
+      },
+      {
+        "fact": "In Balawen trägt Paket Ceraben das Zeichen Ceradel.",
+        "text": "Auf Paket Ceraben ist in Balawen welches Zeichen zu sehen?",
+        "meaning": "Welches Zeichen trägt Paket Ceraben in Balawen?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Cerafik trägt Paket Ceragan das Zeichen Cerahar.",
+        "text": "Welches Zeichen ist in Cerafik auf Paket Ceragan zu sehen?",
+        "meaning": "Welches Zeichen trägt Paket Ceragan in Cerafik?"
+      },
+      {
+        "fact": "In Cerajik trägt Paket Cerakel das Zeichen Ceralor.",
+        "text": "Auf Paket Cerakel ist in Cerajik welches Zeichen zu sehen?",
+        "meaning": "Welches Zeichen trägt Paket Cerakel in Cerajik?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-order-color-statement",
+    "kind": "color",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Ceramen hat Paket Ceranar die Farbe Cerapel.",
+        "text": "In Ceramen erscheint Paket Ceranar in der Farbe Cerapel.",
+        "meaning": "In Ceramen hat Paket Ceranar die Farbe Cerapel."
+      },
+      {
+        "fact": "In Cerarik hat Paket Cerasen die Farbe Cerator.",
+        "text": "In der Farbe Cerator erscheint Paket Cerasen in Cerarik.",
+        "meaning": "In Cerarik hat Paket Cerasen die Farbe Cerator."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Ceravik hat Paket Cerawen die Farbe Daroben.",
+        "text": "In Ceravik erscheint Paket Cerawen in der Farbe Daroben.",
+        "meaning": "In Ceravik hat Paket Cerawen die Farbe Daroben."
+      },
+      {
+        "fact": "In Darodel hat Paket Darofik die Farbe Darogan.",
+        "text": "In der Farbe Darogan erscheint Paket Darofik in Darodel.",
+        "meaning": "In Darodel hat Paket Darofik die Farbe Darogan."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-order-color-question",
+    "kind": "color",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Darohar hat Paket Darojik die Farbe Darokel.",
+        "text": "In welcher Farbe erscheint Paket Darojik in Darohar?",
+        "meaning": "Welche Farbe hat Paket Darojik in Darohar?"
+      },
+      {
+        "fact": "In Darolor hat Paket Daromen die Farbe Daronar.",
+        "text": "Paket Daromen erscheint in Darolor in welcher Farbe?",
+        "meaning": "Welche Farbe hat Paket Daromen in Darolor?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Daropel hat Paket Darorik die Farbe Darosen.",
+        "text": "In welcher Farbe erscheint Paket Darorik in Daropel?",
+        "meaning": "Welche Farbe hat Paket Darorik in Daropel?"
+      },
+      {
+        "fact": "In Darotor hat Paket Darovik die Farbe Darowen.",
+        "text": "Paket Darovik erscheint in Darotor in welcher Farbe?",
+        "meaning": "Welche Farbe hat Paket Darovik in Darotor?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-punctuation-food-statement",
+    "kind": "food",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Feluben hat Tier Feludel das Futter Felufik.",
+        "text": "Das Futter für Tier Feludel, bezogen auf Feluben, heißt Felufik.",
+        "meaning": "In Feluben hat Tier Feludel das Futter Felufik."
+      },
+      {
+        "fact": "In Felugan hat Tier Feluhar das Futter Felujik.",
+        "text": "Das Futter für Tier Feluhar – bezogen auf Felugan – heißt Felujik.",
+        "meaning": "In Felugan hat Tier Feluhar das Futter Felujik."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Felukel hat Tier Felulor das Futter Felumen.",
+        "text": "Das Futter für Tier Felulor, bezogen auf Felukel, heißt Felumen.",
+        "meaning": "In Felukel hat Tier Felulor das Futter Felumen."
+      },
+      {
+        "fact": "In Felunar hat Tier Felupel das Futter Felurik.",
+        "text": "Das Futter für Tier Felupel – bezogen auf Felunar – heißt Felurik.",
+        "meaning": "In Felunar hat Tier Felupel das Futter Felurik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-punctuation-food-question",
+    "kind": "food",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Felusen hat Tier Felutor das Futter Feluvik.",
+        "text": "Wie heißt das Futter für Tier Felutor, bezogen auf Felusen, genau?",
+        "meaning": "Was frisst Tier Felutor in Felusen?"
+      },
+      {
+        "fact": "In Feluwen hat Tier Giraben das Futter Giradel.",
+        "text": "Wie heißt das Futter für Tier Giraben – bezogen auf Feluwen – genau?",
+        "meaning": "Was frisst Tier Giraben in Feluwen?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Girafik hat Tier Giragan das Futter Girahar.",
+        "text": "Wie heißt das Futter für Tier Giragan, bezogen auf Girafik, genau?",
+        "meaning": "Was frisst Tier Giragan in Girafik?"
+      },
+      {
+        "fact": "In Girajik hat Tier Girakel das Futter Giralor.",
+        "text": "Wie heißt das Futter für Tier Girakel – bezogen auf Girajik – genau?",
+        "meaning": "Was frisst Tier Girakel in Girajik?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-punctuation-toy-statement",
+    "kind": "toy",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Giramen hat Tier Giranar das Spielzeug Girapel.",
+        "text": "Das Spielzeug für Tier Giranar, bezogen auf Giramen, heißt Girapel.",
+        "meaning": "In Giramen hat Tier Giranar das Spielzeug Girapel."
+      },
+      {
+        "fact": "In Girarik hat Tier Girasen das Spielzeug Girator.",
+        "text": "Das Spielzeug für Tier Girasen – bezogen auf Girarik – heißt Girator.",
+        "meaning": "In Girarik hat Tier Girasen das Spielzeug Girator."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Giravik hat Tier Girawen das Spielzeug Havoben.",
+        "text": "Das Spielzeug für Tier Girawen, bezogen auf Giravik, heißt Havoben.",
+        "meaning": "In Giravik hat Tier Girawen das Spielzeug Havoben."
+      },
+      {
+        "fact": "In Havodel hat Tier Havofik das Spielzeug Havogan.",
+        "text": "Das Spielzeug für Tier Havofik – bezogen auf Havodel – heißt Havogan.",
+        "meaning": "In Havodel hat Tier Havofik das Spielzeug Havogan."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-punctuation-toy-question",
+    "kind": "toy",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Havohar hat Tier Havojik das Spielzeug Havokel.",
+        "text": "Wie heißt das Spielzeug für Tier Havojik, bezogen auf Havohar, genau?",
+        "meaning": "Womit spielt Tier Havojik in Havohar?"
+      },
+      {
+        "fact": "In Havolor hat Tier Havomen das Spielzeug Havonar.",
+        "text": "Wie heißt das Spielzeug für Tier Havomen – bezogen auf Havolor – genau?",
+        "meaning": "Womit spielt Tier Havomen in Havolor?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Havopel hat Tier Havorik das Spielzeug Havosen.",
+        "text": "Wie heißt das Spielzeug für Tier Havorik, bezogen auf Havopel, genau?",
+        "meaning": "Womit spielt Tier Havorik in Havopel?"
+      },
+      {
+        "fact": "In Havotor hat Tier Havovik das Spielzeug Havowen.",
+        "text": "Wie heißt das Spielzeug für Tier Havovik – bezogen auf Havotor – genau?",
+        "meaning": "Womit spielt Tier Havovik in Havotor?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-article-standard-statement",
+    "kind": "standard",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Jenaben führt Jenadel im Standardversand nach Jenafik.",
+        "text": "Der Standardversand von Jenadel erreicht in Jenaben das Ziel Jenafik.",
+        "meaning": "In Jenaben führt Jenadel im Standardversand nach Jenafik."
+      },
+      {
+        "fact": "In Jenagan führt Jenahar im Standardversand nach Jenajik.",
+        "text": "Ein Standardversand von Jenahar erreicht in Jenagan das Ziel Jenajik.",
+        "meaning": "In Jenagan führt Jenahar im Standardversand nach Jenajik."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Jenakel führt Jenalor im Standardversand nach Jenamen.",
+        "text": "Der Standardversand von Jenalor erreicht in Jenakel das Ziel Jenamen.",
+        "meaning": "In Jenakel führt Jenalor im Standardversand nach Jenamen."
+      },
+      {
+        "fact": "In Jenanar führt Jenapel im Standardversand nach Jenarik.",
+        "text": "Ein Standardversand von Jenapel erreicht in Jenanar das Ziel Jenarik.",
+        "meaning": "In Jenanar führt Jenapel im Standardversand nach Jenarik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-article-standard-question",
+    "kind": "standard",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Jenasen führt Jenator im Standardversand nach Jenavik.",
+        "text": "Welches Ziel erreicht der Standardversand von Jenator in Jenasen?",
+        "meaning": "Wohin führt Jenator im Standardversand in Jenasen?"
+      },
+      {
+        "fact": "In Jenawen führt Koriben im Standardversand nach Koridel.",
+        "text": "Welches Ziel erreicht ein Standardversand von Koriben in Jenawen?",
+        "meaning": "Wohin führt Koriben im Standardversand in Jenawen?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Korifik führt Korigan im Standardversand nach Korihar.",
+        "text": "Welches Ziel erreicht der Standardversand von Korigan in Korifik?",
+        "meaning": "Wohin führt Korigan im Standardversand in Korifik?"
+      },
+      {
+        "fact": "In Korijik führt Korikel im Standardversand nach Korilor.",
+        "text": "Welches Ziel erreicht ein Standardversand von Korikel in Korijik?",
+        "meaning": "Wohin führt Korikel im Standardversand in Korijik?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-article-express-statement",
+    "kind": "express",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Korimen führt Korinar im Expressversand nach Koripel.",
+        "text": "Der Expressversand von Korinar erreicht in Korimen das Ziel Koripel.",
+        "meaning": "In Korimen führt Korinar im Expressversand nach Koripel."
+      },
+      {
+        "fact": "In Koririk führt Korisen im Expressversand nach Koritor.",
+        "text": "Ein Expressversand von Korisen erreicht in Koririk das Ziel Koritor.",
+        "meaning": "In Koririk führt Korisen im Expressversand nach Koritor."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Korivik führt Koriwen im Expressversand nach Lumaben.",
+        "text": "Der Expressversand von Koriwen erreicht in Korivik das Ziel Lumaben.",
+        "meaning": "In Korivik führt Koriwen im Expressversand nach Lumaben."
+      },
+      {
+        "fact": "In Lumadel führt Lumafik im Expressversand nach Lumagan.",
+        "text": "Ein Expressversand von Lumafik erreicht in Lumadel das Ziel Lumagan.",
+        "meaning": "In Lumadel führt Lumafik im Expressversand nach Lumagan."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-article-express-question",
+    "kind": "express",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Lumahar führt Lumajik im Expressversand nach Lumakel.",
+        "text": "Welches Ziel erreicht der Expressversand von Lumajik in Lumahar?",
+        "meaning": "Wohin führt Lumajik im Expressversand in Lumahar?"
+      },
+      {
+        "fact": "In Lumalor führt Lumamen im Expressversand nach Lumanar.",
+        "text": "Welches Ziel erreicht ein Expressversand von Lumamen in Lumalor?",
+        "meaning": "Wohin führt Lumamen im Expressversand in Lumalor?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Lumapel führt Lumarik im Expressversand nach Lumasen.",
+        "text": "Welches Ziel erreicht der Expressversand von Lumarik in Lumapel?",
+        "meaning": "Wohin führt Lumarik im Expressversand in Lumapel?"
+      },
+      {
+        "fact": "In Lumator führt Lumavik im Expressversand nach Lumawen.",
+        "text": "Welches Ziel erreicht ein Expressversand von Lumavik in Lumator?",
+        "meaning": "Wohin führt Lumavik im Expressversand in Lumator?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-inflection-morning-statement",
+    "kind": "morning",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Meraben führt Meradel am Morgen zu Merafik.",
+        "text": "Das Ziel des morgendlichen Weges von Meradel in Meraben ist Merafik.",
+        "meaning": "In Meraben führt Meradel am Morgen zu Merafik."
+      },
+      {
+        "fact": "In Meragan führt Merahar am Morgen zu Merajik.",
+        "text": "Auf dem morgendlichen Weg von Merahar in Meragan ist Merajik das Ziel.",
+        "meaning": "In Meragan führt Merahar am Morgen zu Merajik."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Merakel führt Meralor am Morgen zu Meramen.",
+        "text": "Das Ziel des morgendlichen Weges von Meralor in Merakel ist Meramen.",
+        "meaning": "In Merakel führt Meralor am Morgen zu Meramen."
+      },
+      {
+        "fact": "In Meranar führt Merapel am Morgen zu Merarik.",
+        "text": "Auf dem morgendlichen Weg von Merapel in Meranar ist Merarik das Ziel.",
+        "meaning": "In Meranar führt Merapel am Morgen zu Merarik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-inflection-morning-question",
+    "kind": "morning",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Merasen führt Merator am Morgen zu Meravik.",
+        "text": "Wie heißt das Ziel des morgendlichen Weges von Merator in Merasen?",
+        "meaning": "Wohin führt Merator am Morgen in Merasen?"
+      },
+      {
+        "fact": "In Merawen führt Noviben am Morgen zu Novidel.",
+        "text": "Wie heißt das Ziel auf dem morgendlichen Weg von Noviben in Merawen?",
+        "meaning": "Wohin führt Noviben am Morgen in Merawen?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Novifik führt Novigan am Morgen zu Novihar.",
+        "text": "Wie heißt das Ziel des morgendlichen Weges von Novigan in Novifik?",
+        "meaning": "Wohin führt Novigan am Morgen in Novifik?"
+      },
+      {
+        "fact": "In Novijik führt Novikel am Morgen zu Novilor.",
+        "text": "Wie heißt das Ziel auf dem morgendlichen Weg von Novikel in Novijik?",
+        "meaning": "Wohin führt Novikel am Morgen in Novijik?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-inflection-evening-statement",
+    "kind": "evening",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Novimen führt Novinar am Abend zu Novipel.",
+        "text": "Das Ziel des abendlichen Weges von Novinar in Novimen ist Novipel.",
+        "meaning": "In Novimen führt Novinar am Abend zu Novipel."
+      },
+      {
+        "fact": "In Novirik führt Novisen am Abend zu Novitor.",
+        "text": "Auf dem abendlichen Weg von Novisen in Novirik ist Novitor das Ziel.",
+        "meaning": "In Novirik führt Novisen am Abend zu Novitor."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Novivik führt Noviwen am Abend zu Pelaben.",
+        "text": "Das Ziel des abendlichen Weges von Noviwen in Novivik ist Pelaben.",
+        "meaning": "In Novivik führt Noviwen am Abend zu Pelaben."
+      },
+      {
+        "fact": "In Peladel führt Pelafik am Abend zu Pelagan.",
+        "text": "Auf dem abendlichen Weg von Pelafik in Peladel ist Pelagan das Ziel.",
+        "meaning": "In Peladel führt Pelafik am Abend zu Pelagan."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-inflection-evening-question",
+    "kind": "evening",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Pelahar führt Pelajik am Abend zu Pelakel.",
+        "text": "Wie heißt das Ziel des abendlichen Weges von Pelajik in Pelahar?",
+        "meaning": "Wohin führt Pelajik am Abend in Pelahar?"
+      },
+      {
+        "fact": "In Pelalor führt Pelamen am Abend zu Pelanar.",
+        "text": "Wie heißt das Ziel auf dem abendlichen Weg von Pelamen in Pelalor?",
+        "meaning": "Wohin führt Pelamen am Abend in Pelalor?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Pelapel führt Pelarik am Abend zu Pelasen.",
+        "text": "Wie heißt das Ziel des abendlichen Weges von Pelarik in Pelapel?",
+        "meaning": "Wohin führt Pelarik am Abend in Pelapel?"
+      },
+      {
+        "fact": "In Pelator führt Pelavik am Abend zu Pelawen.",
+        "text": "Wie heißt das Ziel auf dem abendlichen Weg von Pelavik in Pelator?",
+        "meaning": "Wohin führt Pelavik am Abend in Pelator?"
+      }
+    ]
+  }
+]

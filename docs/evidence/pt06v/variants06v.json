@@ -1,0 +1,466 @@
+[
+  {
+    "id": "pt06v-order-standard-statement",
+    "kind": "standard",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Balavia führt Baledor im Standardversand nach Balilin.",
+        "text": "Nach Balilin führt in Balavia Baledor im Standardversand.",
+        "meaning": "In Balavia führt Baledor im Standardversand nach Balilin."
+      },
+      {
+        "fact": "In Balomel führt Balurak im Standardversand nach Balevin.",
+        "text": "Nach Balevin führt im Standardversand Balurak in Balomel.",
+        "meaning": "In Balomel führt Balurak im Standardversand nach Balevin."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Balarun führt Balisca im Standardversand nach Balovet.",
+        "text": "Nach Balovet führt in Balarun Balisca im Standardversand.",
+        "meaning": "In Balarun führt Balisca im Standardversand nach Balovet."
+      },
+      {
+        "fact": "In Balurel führt Balenda im Standardversand nach Balatik.",
+        "text": "Nach Balatik führt im Standardversand Balenda in Balurel.",
+        "meaning": "In Balurel führt Balenda im Standardversand nach Balatik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-order-standard-question",
+    "kind": "standard",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Ceravia führt Ceredor im Standardversand nach Cerilin.",
+        "text": "Wohin führt der Standardversand von Ceredor in Ceravia?",
+        "meaning": "Wohin führt Ceredor im Standardversand in Ceravia?"
+      },
+      {
+        "fact": "In Ceromel führt Cerurak im Standardversand nach Cerevin.",
+        "text": "Wohin führt in Ceromel der Standardversand von Cerurak?",
+        "meaning": "Wohin führt Cerurak im Standardversand in Ceromel?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Cerarun führt Cerisca im Standardversand nach Cerovet.",
+        "text": "Wohin führt der Standardversand von Cerisca in Cerarun?",
+        "meaning": "Wohin führt Cerisca im Standardversand in Cerarun?"
+      },
+      {
+        "fact": "In Cerurel führt Cerenda im Standardversand nach Ceratik.",
+        "text": "Wohin führt in Cerurel der Standardversand von Cerenda?",
+        "meaning": "Wohin führt Cerenda im Standardversand in Cerurel?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-order-express-statement",
+    "kind": "express",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Doravia führt Doredor im Expressversand nach Dorilin.",
+        "text": "Nach Dorilin führt in Doravia Doredor im Expressversand.",
+        "meaning": "In Doravia führt Doredor im Expressversand nach Dorilin."
+      },
+      {
+        "fact": "In Doromel führt Dorurak im Expressversand nach Dorevin.",
+        "text": "Nach Dorevin führt im Expressversand Dorurak in Doromel.",
+        "meaning": "In Doromel führt Dorurak im Expressversand nach Dorevin."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Dorarun führt Dorisca im Expressversand nach Dorovet.",
+        "text": "Nach Dorovet führt in Dorarun Dorisca im Expressversand.",
+        "meaning": "In Dorarun führt Dorisca im Expressversand nach Dorovet."
+      },
+      {
+        "fact": "In Dorurel führt Dorenda im Expressversand nach Doratik.",
+        "text": "Nach Doratik führt im Expressversand Dorenda in Dorurel.",
+        "meaning": "In Dorurel führt Dorenda im Expressversand nach Doratik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-order-express-question",
+    "kind": "express",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Fenavia führt Fenedor im Expressversand nach Fenilin.",
+        "text": "Wohin führt der Expressversand von Fenedor in Fenavia?",
+        "meaning": "Wohin führt Fenedor im Expressversand in Fenavia?"
+      },
+      {
+        "fact": "In Fenomel führt Fenurak im Expressversand nach Fenevin.",
+        "text": "Wohin führt in Fenomel der Expressversand von Fenurak?",
+        "meaning": "Wohin führt Fenurak im Expressversand in Fenomel?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Fenarun führt Fenisca im Expressversand nach Fenovet.",
+        "text": "Wohin führt der Expressversand von Fenisca in Fenarun?",
+        "meaning": "Wohin führt Fenisca im Expressversand in Fenarun?"
+      },
+      {
+        "fact": "In Fenurel führt Fenenda im Expressversand nach Fenatik.",
+        "text": "Wohin führt in Fenurel der Expressversand von Fenenda?",
+        "meaning": "Wohin führt Fenenda im Expressversand in Fenurel?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-punctuation-morning-statement",
+    "kind": "morning",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Gavavia führt Gavedor am Morgen zu Gavilin.",
+        "text": "Der Weg von Gavedor führt , in Gavavia , am Morgen zu Gavilin.",
+        "meaning": "In Gavavia führt Gavedor am Morgen zu Gavilin."
+      },
+      {
+        "fact": "In Gavomel führt Gavurak am Morgen zu Gavevin.",
+        "text": "Der Weg von Gavurak führt – in Gavomel – am Morgen zu Gavevin.",
+        "meaning": "In Gavomel führt Gavurak am Morgen zu Gavevin."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Gavarun führt Gavisca am Morgen zu Gavovet.",
+        "text": "Der Weg von Gavisca führt , in Gavarun , am Morgen zu Gavovet.",
+        "meaning": "In Gavarun führt Gavisca am Morgen zu Gavovet."
+      },
+      {
+        "fact": "In Gavurel führt Gavenda am Morgen zu Gavatik.",
+        "text": "Der Weg von Gavenda führt – in Gavurel – am Morgen zu Gavatik.",
+        "meaning": "In Gavurel führt Gavenda am Morgen zu Gavatik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-punctuation-morning-question",
+    "kind": "morning",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Helavia führt Heledor am Morgen zu Helilin.",
+        "text": "Wohin führt der Weg von Heledor , in Helavia , am Morgen?",
+        "meaning": "Wohin führt Heledor am Morgen in Helavia?"
+      },
+      {
+        "fact": "In Helomel führt Helurak am Morgen zu Helevin.",
+        "text": "Wohin führt der Weg von Helurak – in Helomel – am Morgen?",
+        "meaning": "Wohin führt Helurak am Morgen in Helomel?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Helarun führt Helisca am Morgen zu Helovet.",
+        "text": "Wohin führt der Weg von Helisca , in Helarun , am Morgen?",
+        "meaning": "Wohin führt Helisca am Morgen in Helarun?"
+      },
+      {
+        "fact": "In Helurel führt Helenda am Morgen zu Helatik.",
+        "text": "Wohin führt der Weg von Helenda – in Helurel – am Morgen?",
+        "meaning": "Wohin führt Helenda am Morgen in Helurel?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-punctuation-evening-statement",
+    "kind": "evening",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Joravia führt Joredor am Abend zu Jorilin.",
+        "text": "Der Weg von Joredor führt , in Joravia , am Abend zu Jorilin.",
+        "meaning": "In Joravia führt Joredor am Abend zu Jorilin."
+      },
+      {
+        "fact": "In Joromel führt Jorurak am Abend zu Jorevin.",
+        "text": "Der Weg von Jorurak führt – in Joromel – am Abend zu Jorevin.",
+        "meaning": "In Joromel führt Jorurak am Abend zu Jorevin."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Jorarun führt Jorisca am Abend zu Jorovet.",
+        "text": "Der Weg von Jorisca führt , in Jorarun , am Abend zu Jorovet.",
+        "meaning": "In Jorarun führt Jorisca am Abend zu Jorovet."
+      },
+      {
+        "fact": "In Jorurel führt Jorenda am Abend zu Joratik.",
+        "text": "Der Weg von Jorenda führt – in Jorurel – am Abend zu Joratik.",
+        "meaning": "In Jorurel führt Jorenda am Abend zu Joratik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-punctuation-evening-question",
+    "kind": "evening",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Kalavia führt Kaledor am Abend zu Kalilin.",
+        "text": "Wohin führt der Weg von Kaledor , in Kalavia , am Abend?",
+        "meaning": "Wohin führt Kaledor am Abend in Kalavia?"
+      },
+      {
+        "fact": "In Kalomel führt Kalurak am Abend zu Kalevin.",
+        "text": "Wohin führt der Weg von Kalurak – in Kalomel – am Abend?",
+        "meaning": "Wohin führt Kalurak am Abend in Kalomel?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Kalarun führt Kalisca am Abend zu Kalovet.",
+        "text": "Wohin führt der Weg von Kalisca , in Kalarun , am Abend?",
+        "meaning": "Wohin führt Kalisca am Abend in Kalarun?"
+      },
+      {
+        "fact": "In Kalurel führt Kalenda am Abend zu Kalatik.",
+        "text": "Wohin führt der Weg von Kalenda – in Kalurel – am Abend?",
+        "meaning": "Wohin führt Kalenda am Abend in Kalurel?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-article-sign-statement",
+    "kind": "sign",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Lumavia trägt Paket Lumedor das Zeichen Lumilin.",
+        "text": "In Lumavia wird das Paket Lumedor mit dem Zeichen Lumilin versehen.",
+        "meaning": "In Lumavia trägt Paket Lumedor das Zeichen Lumilin."
+      },
+      {
+        "fact": "In Lumomel trägt Paket Lumurak das Zeichen Lumevin.",
+        "text": "In Lumomel wird Paket Lumurak mit dem Zeichen Lumevin versehen.",
+        "meaning": "In Lumomel trägt Paket Lumurak das Zeichen Lumevin."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Lumarun trägt Paket Lumisca das Zeichen Lumovet.",
+        "text": "In Lumarun wird das Paket Lumisca mit dem Zeichen Lumovet versehen.",
+        "meaning": "In Lumarun trägt Paket Lumisca das Zeichen Lumovet."
+      },
+      {
+        "fact": "In Lumurel trägt Paket Lumenda das Zeichen Lumatik.",
+        "text": "In Lumurel wird Paket Lumenda mit dem Zeichen Lumatik versehen.",
+        "meaning": "In Lumurel trägt Paket Lumenda das Zeichen Lumatik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-article-sign-question",
+    "kind": "sign",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Meravia trägt Paket Meredor das Zeichen Merilin.",
+        "text": "Mit welchem Zeichen wird das Paket Meredor in Meravia versehen?",
+        "meaning": "Welches Zeichen trägt Paket Meredor in Meravia?"
+      },
+      {
+        "fact": "In Meromel trägt Paket Merurak das Zeichen Merevin.",
+        "text": "Mit welchem Zeichen wird Paket Merurak in Meromel versehen?",
+        "meaning": "Welches Zeichen trägt Paket Merurak in Meromel?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Merarun trägt Paket Merisca das Zeichen Merovet.",
+        "text": "Mit welchem Zeichen wird das Paket Merisca in Merarun versehen?",
+        "meaning": "Welches Zeichen trägt Paket Merisca in Merarun?"
+      },
+      {
+        "fact": "In Merurel trägt Paket Merenda das Zeichen Meratik.",
+        "text": "Mit welchem Zeichen wird Paket Merenda in Merurel versehen?",
+        "meaning": "Welches Zeichen trägt Paket Merenda in Merurel?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-article-color-statement",
+    "kind": "color",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Noravia hat Paket Noredor die Farbe Norilin.",
+        "text": "In Noravia wird das Paket Noredor in der Farbe Norilin dargestellt.",
+        "meaning": "In Noravia hat Paket Noredor die Farbe Norilin."
+      },
+      {
+        "fact": "In Noromel hat Paket Norurak die Farbe Norevin.",
+        "text": "In Noromel wird Paket Norurak in der Farbe Norevin dargestellt.",
+        "meaning": "In Noromel hat Paket Norurak die Farbe Norevin."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Norarun hat Paket Norisca die Farbe Norovet.",
+        "text": "In Norarun wird das Paket Norisca in der Farbe Norovet dargestellt.",
+        "meaning": "In Norarun hat Paket Norisca die Farbe Norovet."
+      },
+      {
+        "fact": "In Norurel hat Paket Norenda die Farbe Noratik.",
+        "text": "In Norurel wird Paket Norenda in der Farbe Noratik dargestellt.",
+        "meaning": "In Norurel hat Paket Norenda die Farbe Noratik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-article-color-question",
+    "kind": "color",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Pelavia hat Paket Peledor die Farbe Pelilin.",
+        "text": "In welcher Farbe wird das Paket Peledor in Pelavia dargestellt?",
+        "meaning": "Welche Farbe hat Paket Peledor in Pelavia?"
+      },
+      {
+        "fact": "In Pelomel hat Paket Pelurak die Farbe Pelevin.",
+        "text": "In welcher Farbe wird Paket Pelurak in Pelomel dargestellt?",
+        "meaning": "Welche Farbe hat Paket Pelurak in Pelomel?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Pelarun hat Paket Pelisca die Farbe Pelovet.",
+        "text": "In welcher Farbe wird das Paket Pelisca in Pelarun dargestellt?",
+        "meaning": "Welche Farbe hat Paket Pelisca in Pelarun?"
+      },
+      {
+        "fact": "In Pelurel hat Paket Pelenda die Farbe Pelatik.",
+        "text": "In welcher Farbe wird Paket Pelenda in Pelurel dargestellt?",
+        "meaning": "Welche Farbe hat Paket Pelenda in Pelurel?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-inflection-food-statement",
+    "kind": "food",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Quaravia hat Tier Quaredor das Futter Quarilin.",
+        "text": "In Quaravia ist das Futter von dem Tier Quaredor Quarilin.",
+        "meaning": "In Quaravia hat Tier Quaredor das Futter Quarilin."
+      },
+      {
+        "fact": "In Quaromel hat Tier Quarurak das Futter Quarevin.",
+        "text": "In Quaromel ist das Futter des Tieres Quarurak Quarevin.",
+        "meaning": "In Quaromel hat Tier Quarurak das Futter Quarevin."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Quararun hat Tier Quarisca das Futter Quarovet.",
+        "text": "In Quararun ist das Futter von dem Tier Quarisca Quarovet.",
+        "meaning": "In Quararun hat Tier Quarisca das Futter Quarovet."
+      },
+      {
+        "fact": "In Quarurel hat Tier Quarenda das Futter Quaratik.",
+        "text": "In Quarurel ist das Futter des Tieres Quarenda Quaratik.",
+        "meaning": "In Quarurel hat Tier Quarenda das Futter Quaratik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-inflection-food-question",
+    "kind": "food",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Rivavia hat Tier Rivedor das Futter Rivilin.",
+        "text": "Was ist in Rivavia das Futter von dem Tier Rivedor?",
+        "meaning": "Was frisst Tier Rivedor in Rivavia?"
+      },
+      {
+        "fact": "In Rivomel hat Tier Rivurak das Futter Rivevin.",
+        "text": "Was ist in Rivomel das Futter des Tieres Rivurak?",
+        "meaning": "Was frisst Tier Rivurak in Rivomel?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Rivarun hat Tier Rivisca das Futter Rivovet.",
+        "text": "Was ist in Rivarun das Futter von dem Tier Rivisca?",
+        "meaning": "Was frisst Tier Rivisca in Rivarun?"
+      },
+      {
+        "fact": "In Rivurel hat Tier Rivenda das Futter Rivatik.",
+        "text": "Was ist in Rivurel das Futter des Tieres Rivenda?",
+        "meaning": "Was frisst Tier Rivenda in Rivurel?"
+      }
+    ]
+  },
+  {
+    "id": "pt06v-inflection-toy-statement",
+    "kind": "toy",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Saravia hat Tier Saredor das Spielzeug Sarilin.",
+        "text": "In Saravia ist das Spielzeug von dem Tier Saredor Sarilin.",
+        "meaning": "In Saravia hat Tier Saredor das Spielzeug Sarilin."
+      },
+      {
+        "fact": "In Saromel hat Tier Sarurak das Spielzeug Sarevin.",
+        "text": "In Saromel ist das Spielzeug des Tieres Sarurak Sarevin.",
+        "meaning": "In Saromel hat Tier Sarurak das Spielzeug Sarevin."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Sararun hat Tier Sarisca das Spielzeug Sarovet.",
+        "text": "In Sararun ist das Spielzeug von dem Tier Sarisca Sarovet.",
+        "meaning": "In Sararun hat Tier Sarisca das Spielzeug Sarovet."
+      },
+      {
+        "fact": "In Sarurel hat Tier Sarenda das Spielzeug Saratik.",
+        "text": "In Sarurel ist das Spielzeug des Tieres Sarenda Saratik.",
+        "meaning": "In Sarurel hat Tier Sarenda das Spielzeug Saratik."
+      }
+    ]
+  },
+  {
+    "id": "pt06v-inflection-toy-question",
+    "kind": "toy",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Telavia hat Tier Teledor das Spielzeug Telilin.",
+        "text": "Was ist in Telavia das Spielzeug von dem Tier Teledor?",
+        "meaning": "Womit spielt Tier Teledor in Telavia?"
+      },
+      {
+        "fact": "In Telomel hat Tier Telurak das Spielzeug Televin.",
+        "text": "Was ist in Telomel das Spielzeug des Tieres Telurak?",
+        "meaning": "Womit spielt Tier Telurak in Telomel?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Telarun hat Tier Telisca das Spielzeug Telovet.",
+        "text": "Was ist in Telarun das Spielzeug von dem Tier Telisca?",
+        "meaning": "Womit spielt Tier Telisca in Telarun?"
+      },
+      {
+        "fact": "In Telurel hat Tier Telenda das Spielzeug Telatik.",
+        "text": "Was ist in Telurel das Spielzeug des Tieres Telenda?",
+        "meaning": "Womit spielt Tier Telenda in Telurel?"
+      }
+    ]
+  }
+]

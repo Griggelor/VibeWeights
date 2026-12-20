@@ -164,7 +164,7 @@ def _combine(pivot, left, a, right, b):
     return tuple(out) + pivot[stop:]
 
 
-def _expand(forms, blocked):
+def _expand(forms, blocked, combine=_combine):
     """One induction step. Never treat a generated form as new supervision."""
     groups = {}
     seen = set(forms)
@@ -179,7 +179,7 @@ def _expand(forms, blocked):
             alternatives = [(rule, _changes(base.pattern, rule.pattern))
                             for rule in group if rule != base]
             for (a, edit_a), (b, edit_b) in combinations(alternatives, 2):
-                merged = _combine(base.pattern, a.pattern, edit_a, b.pattern, edit_b)
+                merged = combine(base.pattern, a.pattern, edit_a, b.pattern, edit_b)
                 if merged is None:
                     continue
                 new = Form(base.action, base.kind, merged)
@@ -205,6 +205,9 @@ class Reading:
 class Grammar:
     """Immutable updates and disposable, deterministic derivations."""
 
+    format_id = "PT06L-1"
+    combine = staticmethod(_combine)
+
     def __init__(self, forms=(), blocked=()):
         self.forms = tuple(sorted(forms))
         self.blocked = frozenset(blocked)
@@ -220,7 +223,7 @@ class Grammar:
                 raise ValueError("Dieselbe Satzform hätte mehrere Bedeutungen.")
             seen.add(f.shape)
             self._index.setdefault(len(f.pattern), []).append((f, (f,)))
-        for rule, proof in _expand(self.forms, self.blocked):
+        for rule, proof in _expand(self.forms, self.blocked, self.combine):
             self._index.setdefault(len(rule.pattern), []).append((rule, proof))
 
     @classmethod
@@ -235,7 +238,7 @@ class Grammar:
         if prior and prior[0] != f and not replace:
             raise ValueError("Andere Bedeutung vorhanden. Bitte die Form explizit ändern.")
         forms = set(self.forms).difference(prior) | {f}
-        return Grammar(forms, self.blocked - {f.fingerprint})
+        return type(self)(forms, self.blocked - {f.fingerprint})
 
     def _matches(self, text, *, combine=True):
         words = tokens(text)
@@ -251,8 +254,8 @@ class Grammar:
         if not matches or len({f.shape for f in matches}) != 1:
             raise ValueError("Keine eindeutige gelernte Form gefunden.")
         # A re-derived alternative must not resurrect the revoked construction.
-        return Grammar(set(self.forms) - matches,
-                       self.blocked | {f.fingerprint for f in matches})
+        return type(self)(set(self.forms) - matches,
+                          self.blocked | {f.fingerprint for f in matches})
 
     def read(self, text, *, combine=True):
         try:
@@ -270,7 +273,7 @@ class Grammar:
         return self.read(text, combine=combine).result
 
     def dumps(self):
-        body = dict(format="PT06L-1", forms=[(f.action, f.kind, f.pattern) for f in self.forms],
+        body = dict(format=self.format_id, forms=[(f.action, f.kind, f.pattern) for f in self.forms],
                     blocked=sorted(self.blocked))
         return canonical(dict(grammar=body, sha256=sha256(canonical(body)).hexdigest())) + b"\n"
 

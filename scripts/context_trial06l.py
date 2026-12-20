@@ -35,8 +35,8 @@ def state_and_inputs(samples, swap):
     return model, facts, turns
 
 
-def learn(model, turns, yes=True):
-    chat = Apprentice(model)
+def learn(model, turns, yes=True, *, learner=Apprentice):
+    chat = learner(model)
     before = chat.dumps()
     first = chat.reply(turns[0])
     untouched = chat.dumps() == before and chat._proposal is None
@@ -46,7 +46,7 @@ def learn(model, turns, yes=True):
     answer = chat.reply("Ja" if yes else "Nein")
     if not untouched or "Ja/Nein" in first or model.dumps() != chat.model.dumps():
         raise ValueError("Premature update")
-    return Apprentice.loads(chat.dumps()), proposed, answer, proposal
+    return learner.loads(chat.dumps()), proposed, answer, proposal
 
 
 def check_reject(model, turns):
@@ -68,7 +68,7 @@ def probe(profile, row, swap):
         raise ValueError("Probe address already seen")
     if question:
         facts = facts.revise(item)
-    chat = Apprentice(facts, profile.grammar)
+    chat = type(profile)(facts, profile.grammar)
     before = chat.dumps()
     reading = understand(chat.grammar, row["text"])
     old = understand(Grammar(), row["text"])

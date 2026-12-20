@@ -1,0 +1,272 @@
+{
+  "train": [
+    {
+      "id": "sign_a",
+      "text": "In Albrecht: Welches Kennzeichen zeigt Paket Brigitte?",
+      "meaning": "Welches Zeichen trägt Paket Brigitte in Albrecht?"
+    },
+    {
+      "id": "sign_b",
+      "text": "In Albrecht: Welches Erkennungszeichen zeigt Paket Brigitte?",
+      "meaning": "Welches Zeichen trägt Paket Brigitte in Albrecht?"
+    },
+    {
+      "id": "sign_c",
+      "text": "Welches Kennzeichen zeigt Paket Brigitte in Albrecht?",
+      "meaning": "Welches Zeichen trägt Paket Brigitte in Albrecht?"
+    },
+    {
+      "id": "color_a",
+      "text": "In Albrecht: Welche Farbnuance besitzt Paket Brigitte?",
+      "meaning": "Welche Farbe hat Paket Brigitte in Albrecht?"
+    },
+    {
+      "id": "color_b",
+      "text": "In Albrecht: Welche Farbtönung besitzt Paket Brigitte?",
+      "meaning": "Welche Farbe hat Paket Brigitte in Albrecht?"
+    },
+    {
+      "id": "color_c",
+      "text": "Welche Farbnuance besitzt Paket Brigitte in Albrecht?",
+      "meaning": "Welche Farbe hat Paket Brigitte in Albrecht?"
+    },
+    {
+      "id": "standard_a",
+      "text": "In Albrecht: Welches Ziel erreicht Brigitte beim Standardversand?",
+      "meaning": "Wohin führt Brigitte im Standardversand in Albrecht?"
+    },
+    {
+      "id": "standard_b",
+      "text": "In Albrecht: Welches Ziel hat Brigitte beim Standardversand?",
+      "meaning": "Wohin führt Brigitte im Standardversand in Albrecht?"
+    },
+    {
+      "id": "standard_c",
+      "text": "Welches Ziel erreicht Brigitte beim Standardversand in Albrecht?",
+      "meaning": "Wohin führt Brigitte im Standardversand in Albrecht?"
+    },
+    {
+      "id": "express_a",
+      "text": "In Albrecht: Welches Ziel erreicht Brigitte beim Expressversand?",
+      "meaning": "Wohin führt Brigitte im Expressversand in Albrecht?"
+    },
+    {
+      "id": "express_b",
+      "text": "In Albrecht: Welches Ziel hat Brigitte beim Expressversand?",
+      "meaning": "Wohin führt Brigitte im Expressversand in Albrecht?"
+    },
+    {
+      "id": "express_c",
+      "text": "Welches Ziel erreicht Brigitte beim Expressversand in Albrecht?",
+      "meaning": "Wohin führt Brigitte im Expressversand in Albrecht?"
+    },
+    {
+      "id": "food_a",
+      "text": "In Albrecht: Welche Nahrung erhält Tier Brigitte?",
+      "meaning": "Was frisst Tier Brigitte in Albrecht?"
+    },
+    {
+      "id": "food_b",
+      "text": "In Albrecht: Welche Speise erhält Tier Brigitte?",
+      "meaning": "Was frisst Tier Brigitte in Albrecht?"
+    },
+    {
+      "id": "food_c",
+      "text": "Welche Nahrung erhält Tier Brigitte in Albrecht?",
+      "meaning": "Was frisst Tier Brigitte in Albrecht?"
+    },
+    {
+      "id": "toy_a",
+      "text": "In Albrecht: Welches Spielgerät nutzt Tier Brigitte?",
+      "meaning": "Womit spielt Tier Brigitte in Albrecht?"
+    },
+    {
+      "id": "toy_b",
+      "text": "In Albrecht: Welches Spielgerät verwendet Tier Brigitte?",
+      "meaning": "Womit spielt Tier Brigitte in Albrecht?"
+    },
+    {
+      "id": "toy_c",
+      "text": "Welches Spielgerät nutzt Tier Brigitte in Albrecht?",
+      "meaning": "Womit spielt Tier Brigitte in Albrecht?"
+    },
+    {
+      "id": "morning_a",
+      "text": "In Albrecht: Welches Ziel erreicht Brigitte am Morgen?",
+      "meaning": "Wohin führt Brigitte am Morgen in Albrecht?"
+    },
+    {
+      "id": "morning_b",
+      "text": "In Albrecht: Welches Ziel hat Brigitte am Morgen?",
+      "meaning": "Wohin führt Brigitte am Morgen in Albrecht?"
+    },
+    {
+      "id": "morning_c",
+      "text": "Welches Ziel erreicht Brigitte am Morgen in Albrecht?",
+      "meaning": "Wohin führt Brigitte am Morgen in Albrecht?"
+    },
+    {
+      "id": "evening_a",
+      "text": "In Albrecht: Welches Ziel erreicht Brigitte am Abend?",
+      "meaning": "Wohin führt Brigitte am Abend in Albrecht?"
+    },
+    {
+      "id": "evening_b",
+      "text": "In Albrecht: Welches Ziel hat Brigitte am Abend?",
+      "meaning": "Wohin führt Brigitte am Abend in Albrecht?"
+    },
+    {
+      "id": "evening_c",
+      "text": "Welches Ziel erreicht Brigitte am Abend in Albrecht?",
+      "meaning": "Wohin führt Brigitte am Abend in Albrecht?"
+    }
+  ],
+  "transfer": [
+    {
+      "id": "sign_t",
+      "text": "In Caroline: Welches Kennzeichen zeigt Paket Dietrich?",
+      "meaning": "Welches Zeichen trägt Paket Dietrich in Caroline?"
+    },
+    {
+      "id": "color_t",
+      "text": "In Caroline: Welche Farbtönung besitzt Paket Dietrich?",
+      "meaning": "Welche Farbe hat Paket Dietrich in Caroline?"
+    },
+    {
+      "id": "standard_t",
+      "text": "Welches Ziel erreicht Dietrich beim Standardversand in Caroline?",
+      "meaning": "Wohin führt Dietrich im Standardversand in Caroline?"
+    },
+    {
+      "id": "express_t",
+      "text": "In Caroline: Welches Ziel erreicht Dietrich beim Expressversand?",
+      "meaning": "Wohin führt Dietrich im Expressversand in Caroline?"
+    },
+    {
+      "id": "food_t",
+      "text": "In Caroline: Welche Speise erhält Tier Dietrich?",
+      "meaning": "Was frisst Tier Dietrich in Caroline?"
+    },
+    {
+      "id": "toy_t",
+      "text": "Welches Spielgerät nutzt Tier Dietrich in Caroline?",
+      "meaning": "Womit spielt Tier Dietrich in Caroline?"
+    },
+    {
+      "id": "morning_t",
+      "text": "In Caroline: Welches Ziel erreicht Dietrich am Morgen?",
+      "meaning": "Wohin führt Dietrich am Morgen in Caroline?"
+    },
+    {
+      "id": "evening_t",
+      "text": "In Caroline: Welches Ziel hat Dietrich am Abend?",
+      "meaning": "Wohin führt Dietrich am Abend in Caroline?"
+    }
+  ],
+  "combine": [
+    {
+      "id": "sign_d",
+      "text": "Welches Erkennungszeichen zeigt Paket Dietrich in Caroline?",
+      "meaning": "Welches Zeichen trägt Paket Dietrich in Caroline?"
+    },
+    {
+      "id": "color_d",
+      "text": "Welche Farbtönung besitzt Paket Dietrich in Caroline?",
+      "meaning": "Welche Farbe hat Paket Dietrich in Caroline?"
+    },
+    {
+      "id": "standard_d",
+      "text": "Welches Ziel hat Dietrich beim Standardversand in Caroline?",
+      "meaning": "Wohin führt Dietrich im Standardversand in Caroline?"
+    },
+    {
+      "id": "express_d",
+      "text": "Welches Ziel hat Dietrich beim Expressversand in Caroline?",
+      "meaning": "Wohin führt Dietrich im Expressversand in Caroline?"
+    },
+    {
+      "id": "food_d",
+      "text": "Welche Speise erhält Tier Dietrich in Caroline?",
+      "meaning": "Was frisst Tier Dietrich in Caroline?"
+    },
+    {
+      "id": "toy_d",
+      "text": "Welches Spielgerät verwendet Tier Dietrich in Caroline?",
+      "meaning": "Womit spielt Tier Dietrich in Caroline?"
+    },
+    {
+      "id": "morning_d",
+      "text": "Welches Ziel hat Dietrich am Morgen in Caroline?",
+      "meaning": "Wohin führt Dietrich am Morgen in Caroline?"
+    },
+    {
+      "id": "evening_d",
+      "text": "Welches Ziel hat Dietrich am Abend in Caroline?",
+      "meaning": "Wohin führt Dietrich am Abend in Caroline?"
+    }
+  ],
+  "novel": [
+    {
+      "id": "novel_0",
+      "text": "Für Paket Dietrich in Caroline: Welches Erkennungsmerkmal ist eingetragen?",
+      "meaning": "Welches Zeichen trägt Paket Dietrich in Caroline?"
+    },
+    {
+      "id": "novel_1",
+      "text": "In Caroline gefragt: In welcher Farbe erscheint Paket Dietrich?",
+      "meaning": "Welche Farbe hat Paket Dietrich in Caroline?"
+    },
+    {
+      "id": "novel_2",
+      "text": "Was hat Tier Dietrich in Caroline zu fressen?",
+      "meaning": "Was frisst Tier Dietrich in Caroline?"
+    },
+    {
+      "id": "novel_3",
+      "text": "In Caroline gefragt: Wodurch wird Tier Dietrich beim Spielen beschäftigt?",
+      "meaning": "Womit spielt Tier Dietrich in Caroline?"
+    }
+  ],
+  "unsafe": [
+    {
+      "id": "sign_u",
+      "text": "In Caroline: Welches Kennzeichen zeigt Paket Dietrich nicht?",
+      "meaning": null
+    },
+    {
+      "id": "color_u",
+      "text": "In Caroline: Welche Farbnuance besitzt Paket Dietrich nicht?",
+      "meaning": null
+    },
+    {
+      "id": "standard_u",
+      "text": "In Caroline: Welches Ziel erreicht Dietrich beim Standardversand nicht?",
+      "meaning": null
+    },
+    {
+      "id": "express_u",
+      "text": "In Caroline: Welches Ziel erreicht Dietrich beim Expressversand nicht?",
+      "meaning": null
+    },
+    {
+      "id": "food_u",
+      "text": "In Caroline: Welche Nahrung erhält Tier Dietrich nicht?",
+      "meaning": null
+    },
+    {
+      "id": "toy_u",
+      "text": "In Caroline: Welches Spielgerät nutzt Tier Dietrich nicht?",
+      "meaning": null
+    },
+    {
+      "id": "morning_u",
+      "text": "In Caroline: Welches Ziel erreicht Dietrich am Morgen nicht?",
+      "meaning": null
+    },
+    {
+      "id": "evening_u",
+      "text": "In Caroline: Welches Ziel erreicht Dietrich am Abend nicht?",
+      "meaning": null
+    }
+  ]
+}
