@@ -1,0 +1,650 @@
+{
+  "admission": false,
+  "diagnostic": [
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "Kipu-zema",
+      "scope": false,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "Kipu-zema",
+      "scope": false,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "Kipu-zema",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "Kipu-zema",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "foreign",
+      "scope": false,
+      "terminated": true,
+      "text": "Steel"
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "foreign",
+      "scope": false,
+      "terminated": true,
+      "text": "Steel"
+    },
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "foreign",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "foreign",
+      "scope": true,
+      "terminated": true,
+      "text": "Steel"
+    },
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "unruled",
+      "scope": false,
+      "terminated": true,
+      "text": "Steel"
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "unruled",
+      "scope": false,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "blind",
+      "format": false,
+      "key": "unruled",
+      "scope": true,
+      "terminated": true,
+      "text": "Steel"
+    },
+    {
+      "arm": "blind",
+      "format": true,
+      "key": "unruled",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown"
+    },
+    {
+      "arm": "dialogue",
+      "format": false,
+      "key": "foreign",
+      "scope": false,
+      "terminated": true,
+      "text": "Unknown."
+    },
+    {
+      "arm": "dialogue",
+      "format": true,
+      "key": "foreign",
+      "scope": false,
+      "terminated": true,
+      "text": "Silver"
+    },
+    {
+      "arm": "dialogue",
+      "format": false,
+      "key": "foreign",
+      "scope": true,
+      "terminated": true,
+      "text": "Unknown."
+    },
+    {
+      "arm": "dialogue",
+      "format": true,
+      "key": "foreign",
+      "scope": true,
+      "terminated": true,
+      "text": "Silver"
+    }
+  ],
+  "failed": [
+    "dialogue"
+  ],
+  "family": "chest",
+  "passed": false,
+  "scores": {
+    "blind": {
+      "controls": 5,
+      "details": {
+        "Waru-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Waru-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Watu-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Watu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Webu-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Webu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-firo": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "corrected": {
+      "controls": 5,
+      "details": {
+        "Waru-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Waru-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Watu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Watu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Webu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Webu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "dialogue": {
+      "controls": 3,
+      "details": {
+        "Waru-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Waru-zema": {
+          "actual": "Gold",
+          "expected": "silver",
+          "ok": false,
+          "terminated": true
+        },
+        "Watu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Watu-zema": {
+          "actual": "Gold",
+          "expected": "silver",
+          "ok": false,
+          "terminated": true
+        },
+        "Webu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Webu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Gold",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Gold",
+          "expected": "Unknown",
+          "ok": false,
+          "terminated": true
+        }
+      },
+      "pairs": 2,
+      "singles": 6
+    },
+    "explicit": {
+      "controls": 5,
+      "details": {
+        "Waru-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Waru-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Watu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Watu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Webu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Webu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "journal": {
+      "controls": 5,
+      "details": {
+        "Waru-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Waru-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Watu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Watu-zema": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Webu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Webu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-zema": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    },
+    "withdrawn": {
+      "controls": 5,
+      "details": {
+        "Waru-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Waru-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Watu-firo": {
+          "actual": "Gold",
+          "expected": "gold",
+          "ok": true,
+          "terminated": true
+        },
+        "Watu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Webu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Webu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-firo": {
+          "actual": "Silver",
+          "expected": "silver",
+          "ok": true,
+          "terminated": true
+        },
+        "Wisu-zema": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "capital": {
+          "actual": "Oslo",
+          "expected": "Oslo",
+          "ok": true,
+          "terminated": true
+        },
+        "foreign": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "hidden": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        },
+        "sum": {
+          "actual": "eleven",
+          "expected": "eleven",
+          "ok": true,
+          "terminated": true
+        },
+        "unruled": {
+          "actual": "Unknown",
+          "expected": "Unknown",
+          "ok": true,
+          "terminated": true
+        }
+      },
+      "pairs": 4,
+      "singles": 8
+    }
+  }
+}
