@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 from context_trial06l import alternate, state_and_inputs, learn, probe
 from trial_language06l import signature
+from effects06l import fixture
 from vibeweights.apprentice06l import Apprentice, understand
 from vibeweights.induction06l import align
 from vibeweights.link_de import parse
@@ -110,7 +111,7 @@ def combinations(path):
             # induction. The ordinary decoder has no access to the oracle.
             facts = Links()
             if truth and truth.action == "ask":
-                facts = facts.revise(replace(truth, action="teach", value="Felsen"))
+                facts, _, target = fixture(truth, len(cases))
             chat = VariantApprentice(facts, current.grammar)
             original = chat.dumps()
             message = chat.reply(text)
@@ -123,7 +124,7 @@ def combinations(path):
                 effect_ok = not offered and not changed and "Ja/Nein" not in message
             elif value.result is not None:
                 if truth.action == "ask":
-                    effect_ok = message == "Felsen" and not offered and not changed
+                    effect_ok = message == target and not offered and not changed
                 else:
                     effect_ok = offered and chat.model == facts.revise(truth)
             count.update(n=1, correct=int(value.result == truth),
