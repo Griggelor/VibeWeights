@@ -21,8 +21,8 @@ def text(f, row, variant):
     return f["forms"][variant].format(world=q.world, key=q.key)
 
 
-def corpus():
-    tasks = json.loads(DATA.read_bytes())
+def corpus(data=DATA):
+    tasks = json.loads(data.read_bytes())
     require(len(tasks) == 4 and {f["kind"] for f in tasks} == set(ROLES), "coverage")
     seen = set()
     for part, size in PARTS.items():
@@ -242,8 +242,8 @@ def run_arm(path, profiles, sensor, tasks, flipped, direct):
     return report
 
 
-def run():
-    tasks = corpus()
+def run(data=DATA):
+    tasks = corpus(data)
     results = []
     for flipped in (False, True):
         profiles, sensor = setup(tasks, flipped)
@@ -256,7 +256,7 @@ def run():
             for arm in ("direct", "inquiry"):
                 results.append(run_arm(root/(arm+".db"), profiles, sensor, tasks, flipped,
                                        arm == "direct"))
-    return dict(course=sha256(DATA.read_bytes()).hexdigest(), arms=results)
+    return dict(course=sha256(data.read_bytes()).hexdigest(), arms=results)
 
 
 if __name__ == "__main__":

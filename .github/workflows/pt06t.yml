@@ -3,7 +3,7 @@ on:
   push:
     branches: ['research/pt06t-unterricht']
     paths:
-      - 'docs/evidence/pt06t/course.json'
+      - 'docs/evidence/pt06t/novel.json'
       - 'scripts/trial_retention07.py'
       - 'src/vibeweights/transfer06t.py'
   pull_request:
@@ -49,6 +49,11 @@ jobs:
         run: |
           python scripts/trial_transfer06t.py > results/transfer.json
           if test -f docs/evidence/pt06t/transfer.json; then cmp results/transfer.json docs/evidence/pt06t/transfer.json; fi
+      - name: New language outside all predefined forms
+        if: always() && hashFiles('docs/evidence/pt06t/novel.json') != ''
+        run: |
+          python scripts/trial_novel06t.py > results/novel_scores.json
+          if test -f docs/evidence/pt06t/novel_scores.json; then cmp results/novel_scores.json docs/evidence/pt06t/novel_scores.json; fi
       - name: Isolated rate experiment
         if: always() && hashFiles('scripts/trial_rates07.py') != ''
         run: |
