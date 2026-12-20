@@ -1,18 +1,15 @@
 name: PT06R live relearning
 on:
-  push:
-    branches: ['research/pt06-live-relearning']
-    paths:
-      - '.github/workflows/pt06r.yml'
-      - 'src/vibeweights/*06r.py'
-      - 'scripts/trial_*06r.py'
-      - 'tests/test_*06r.py'
-      - 'docs/evidence/pt06r/courses06r.json'
   pull_request:
     paths:
       - '.github/workflows/pt06r.yml'
       - 'src/vibeweights/*06r.py'
       - 'scripts/trial_*06r.py'
+      - 'scripts/lesson06r.py'
+      - 'src/vibeweights/network06n.py'
+      - 'src/vibeweights/birth06n.py'
+      - 'src/vibeweights/perception06n.py'
+      - 'src/vibeweights/peer06m.py'
       - 'tests/test_*06r.py'
       - 'docs/evidence/pt06r/*.json'
   workflow_dispatch:
@@ -50,6 +47,7 @@ jobs:
         run: |
           cmp results/relearn.json docs/evidence/pt06r/relearn_scores.json
           python scripts/trial_endurance06r.py > results/endurance.json
+          cmp results/endurance.json docs/evidence/pt06r/endurance_scores.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
