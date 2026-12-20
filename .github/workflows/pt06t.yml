@@ -3,13 +3,13 @@ on:
   push:
     branches: ['research/pt06t-unterricht']
     paths:
-      - 'docs/evidence/pt06t/novel.json'
       - 'scripts/trial_retention07.py'
       - 'src/vibeweights/transfer06t.py'
   pull_request:
     paths:
       - '.github/workflows/pt06t.yml'
       - 'src/vibeweights/*06t.py'
+      - 'src/vibeweights/retention07.py'
       - 'src/vibeweights/scope06s.py'
       - 'scripts/*06t.py'
       - 'scripts/*07.py'
@@ -23,7 +23,7 @@ permissions:
 jobs:
   trials:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     env:
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
@@ -43,23 +43,29 @@ jobs:
       - name: Language acquisition, restart, corrections and previous sessions
         run: |
           mkdir -p results
-          python -m pytest -q tests/test_*06t.py tests/test_*06s.py tests/test_inquiry06n.py
+          python -m pytest -q tests/test_*06t.py tests/test_*06s.py tests/test_inquiry06n.py tests/test_retention07.py
       - name: Transfer on separate readers
-        if: always() && hashFiles('docs/evidence/pt06t/course.json') != ''
+        if: github.event_name != 'push'
         run: |
           python scripts/trial_transfer06t.py > results/transfer.json
           if test -f docs/evidence/pt06t/transfer.json; then cmp results/transfer.json docs/evidence/pt06t/transfer.json; fi
       - name: New language outside all predefined forms
-        if: always() && hashFiles('docs/evidence/pt06t/novel.json') != ''
+        if: github.event_name != 'push'
         run: |
           python scripts/trial_novel06t.py > results/novel_scores.json
           if test -f docs/evidence/pt06t/novel_scores.json; then cmp results/novel_scores.json docs/evidence/pt06t/novel_scores.json; fi
-      - name: Isolated rate experiment
-        if: always() && hashFiles('scripts/trial_rates07.py') != ''
+      - name: Compare teaching order, conflicts and recovery
         run: |
-          python -m pytest -q tests/test_rates07.py
+          python scripts/trial_retention07.py > results/retention.json
+          if test -f docs/evidence/pt07/retention.json; then cmp results/retention.json docs/evidence/pt07/retention.json; fi
+      - name: Isolated rate experiment
+        if: always()
+        run: |
+          python -m pytest -q tests/test_rates07.py tests/test_matched07.py
           python scripts/trial_rates07.py > results/rates.json
           if test -f docs/evidence/pt07/rates.json; then cmp results/rates.json docs/evidence/pt07/rates.json; fi
+          python scripts/trial_matched07.py --timing > results/matched.json
+          cmp results/matched.json docs/evidence/pt07/matched.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

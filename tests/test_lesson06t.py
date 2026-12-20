@@ -51,3 +51,29 @@ def test_preserve_other_files(tmp_path, foreign):
     run(path, "--weiter", ok=False)
     run(path, "--neu", ok=False)
     assert path.read_bytes() == before
+
+
+def test_reopen_requires_known_retraction(tmp_path):
+    import re
+    import shutil
+
+    path, stale = tmp_path / "live.db", tmp_path / "old.db"
+    question = "Welche Angabe zu Paket Elina in Edgar nennt das Zeichen, wenn die Farbe bekannt ist?"
+    out = run(path, "--neu", question, "Richtig ist Baum.", "Nur dieser Fall", "Ja", "Stand")
+    earlier, = re.findall(r"Standkennung (\S+)", out)
+    shutil.copyfile(path, stale)
+    out = run(path, "--weiter", "Widerrufe 1", "Ja", "Stand")
+    latest, = re.findall(r"Standkennung (\S+)", out)
+    assert latest != earlier
+
+    def restart(db, expected):
+        return subprocess.run([sys.executable, str(SCRIPT), "--weiter", str(db),
+                               "--mindestens", expected], input="Stand\nEnde\n", text=True,
+                              capture_output=True, encoding="utf-8", timeout=120,
+                              env=dict(os.environ, PYTHONUTF8="1", OMP_NUM_THREADS="1"))
+
+    result = restart(path, earlier)
+    assert result.returncode == 0 and latest in result.stdout
+    result = restart(stale, latest)
+    assert result.returncode != 0 and "geforderte Stand fehlt" in result.stderr
+    assert "Standkennung" not in result.stdout

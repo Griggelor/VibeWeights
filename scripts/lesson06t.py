@@ -8,10 +8,11 @@ import sys
 import tempfile
 
 from trial_scope06s import LIVE, corpus, laboratory, pair, setup, start
+from vibeweights.retention07 import marker, require_marker
 from vibeweights.transfer06t import Classroom, Dialog, grounding
 
 
-def lesson(path, resume):
+def lesson(path, resume, expected=None):
     tasks = corpus()
     profiles, sensor = setup(tasks, False)
     controls = [pair(r, f["kind"] in {"sign", "toy"})
@@ -35,6 +36,8 @@ def lesson(path, resume):
         if not resume:
             start(pop, sensor, tasks, 0)
         classroom = Classroom(pop, sensor, LIVE, grounding(tasks), controls, review="both")
+        if expected is not None:
+            require_marker(classroom, expected)
         dialog = Dialog(classroom)
         print("PT06T · Bitte nur Übungsdaten eingeben. Das Journal ist unverschlüsselt.")
         print("Neue Frage mit „Beobachtung mit Antwort Stern: …?“ zeigen. Belege einzeln eingeben. ")
@@ -47,6 +50,7 @@ def lesson(path, resume):
                 break
             if command == "stand":
                 dialog = Dialog(classroom)
+                print("Standkennung", marker(classroom))
                 print("Offene Eingaben verworfen. Bestätigte Korrekturen bleiben gültig.")
                 print("\n".join(classroom.describe_active()) or "Keine aktive Korrektur.", flush=True)
                 continue
@@ -58,10 +62,13 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--neu", type=Path, help="Neue Übungsdatei anlegen")
     group.add_argument("--weiter", type=Path, help="PT06T-Übung fortsetzen")
+    parser.add_argument("--mindestens", help="Bei --weiter die separat verwahrte Standkennung prüfen")
     args = parser.parse_args()
+    if args.mindestens is not None and not args.weiter:
+        parser.error("--mindestens erfordert --weiter")
     try:
         if args.neu or args.weiter:
-            lesson(args.neu or args.weiter, args.weiter is not None)
+            lesson(args.neu or args.weiter, args.weiter is not None, args.mindestens)
         else:
             with tempfile.TemporaryDirectory() as tmp:
                 print("Temporäre Sitzung. Der Stand wird beim Beenden gelöscht.")
