@@ -1,0 +1,470 @@
+[
+  {
+    "kind": "sign",
+    "teach": [
+      {
+        "text": "Welche Angabe zu Paket Arvid in Adela ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Adela trägt Paket Arvid das Zeichen Anker.",
+        "decoy": "In Adela trägt Paket Arvid das Zeichen Bogen."
+      },
+      {
+        "text": "Welche Angabe zu Paket Bastian in Beate ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Beate trägt Paket Bastian das Zeichen Diamant.",
+        "decoy": "In Beate trägt Paket Bastian das Zeichen Eichel."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Angabe zu Paket Corvin in Celine ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Celine trägt Paket Corvin das Zeichen Feder.",
+        "decoy": "In Celine trägt Paket Corvin das Zeichen Glocke."
+      },
+      {
+        "text": "Welche Angabe zu Paket Dieter in Delia ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Delia trägt Paket Dieter das Zeichen Herz.",
+        "decoy": "In Delia trägt Paket Dieter das Zeichen Insel."
+      }
+    ],
+    "before": [
+      {
+        "text": "Welche Angabe zu Paket Enno in Esther ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Esther trägt Paket Enno das Zeichen Krone.",
+        "decoy": "In Esther trägt Paket Enno das Zeichen Laterne."
+      },
+      {
+        "text": "Welche Angabe zu Paket Fabian in Frieda ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Frieda trägt Paket Fabian das Zeichen Muschel.",
+        "decoy": "In Frieda trägt Paket Fabian das Zeichen Nadel."
+      },
+      {
+        "text": "Welche Angabe zu Paket Gustav in Gisela ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Gisela trägt Paket Gustav das Zeichen Oval.",
+        "decoy": "In Gisela trägt Paket Gustav das Zeichen Palme."
+      },
+      {
+        "text": "Welche Angabe zu Paket Hagen in Hilda ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Hilda trägt Paket Hagen das Zeichen Quelle.",
+        "decoy": "In Hilda trägt Paket Hagen das Zeichen Rose."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Angabe zu Paket Isidor in Ines ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Ines trägt Paket Isidor das Zeichen Schiff.",
+        "decoy": "In Ines trägt Paket Isidor das Zeichen Turm."
+      },
+      {
+        "text": "Welche Angabe zu Paket Jasper in Johanna ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Johanna trägt Paket Jasper das Zeichen Uhr.",
+        "decoy": "In Johanna trägt Paket Jasper das Zeichen Vogel."
+      }
+    ],
+    "after": [
+      {
+        "text": "Welche Angabe zu Paket Kaspar in Klara ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Klara trägt Paket Kaspar das Zeichen Wolke.",
+        "decoy": "In Klara trägt Paket Kaspar das Zeichen Zacken."
+      },
+      {
+        "text": "Welche Angabe zu Paket Leander in Luise ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Luise trägt Paket Leander das Zeichen Ahorn.",
+        "decoy": "In Luise trägt Paket Leander das Zeichen Blatt."
+      },
+      {
+        "text": "Welche Angabe zu Paket Magnus in Mathilda ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Mathilda trägt Paket Magnus das Zeichen Dreieck.",
+        "decoy": "In Mathilda trägt Paket Magnus das Zeichen Fisch."
+      },
+      {
+        "text": "Welche Angabe zu Paket Nils in Nadine ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Nadine trägt Paket Nils das Zeichen Garbe.",
+        "decoy": "In Nadine trägt Paket Nils das Zeichen Hammer."
+      }
+    ],
+    "return": [
+      {
+        "text": "Welche Angabe zu Paket Oskar in Ortrud ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Ortrud trägt Paket Oskar das Zeichen Komet.",
+        "decoy": "In Ortrud trägt Paket Oskar das Zeichen Lilie."
+      },
+      {
+        "text": "Welche Angabe zu Paket Peer in Petra ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Petra trägt Paket Peer das Zeichen Mühle.",
+        "decoy": "In Petra trägt Paket Peer das Zeichen Note."
+      }
+    ],
+    "last": [
+      {
+        "text": "Welche Angabe zu Paket Quentin in Rosalie ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Rosalie trägt Paket Quentin das Zeichen Pfeiler.",
+        "decoy": "In Rosalie trägt Paket Quentin das Zeichen Quadrat."
+      },
+      {
+        "text": "Welche Angabe zu Paket Ruben in Sabine ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Sabine trägt Paket Ruben das Zeichen Rad.",
+        "decoy": "In Sabine trägt Paket Ruben das Zeichen Sichel."
+      },
+      {
+        "text": "Welche Angabe zu Paket Silvan in Tilda ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Tilda trägt Paket Silvan das Zeichen Tropfen.",
+        "decoy": "In Tilda trägt Paket Silvan das Zeichen Waage."
+      },
+      {
+        "text": "Welche Angabe zu Paket Torben in Ursula ist das Zeichen, wenn die Farbe feststeht?",
+        "fact": "In Ursula trägt Paket Torben das Zeichen Zirkel.",
+        "decoy": "In Ursula trägt Paket Torben das Zeichen Flamme."
+      }
+    ]
+  },
+  {
+    "kind": "color",
+    "teach": [
+      {
+        "text": "Welche Angabe zu Paket Arvid in Adela ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Adela hat Paket Arvid die Farbe Rot.",
+        "decoy": "In Adela hat Paket Arvid die Farbe Blau."
+      },
+      {
+        "text": "Welche Angabe zu Paket Bastian in Beate ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Beate hat Paket Bastian die Farbe Gelb.",
+        "decoy": "In Beate hat Paket Bastian die Farbe Grün."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Angabe zu Paket Corvin in Celine ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Celine hat Paket Corvin die Farbe Weiß.",
+        "decoy": "In Celine hat Paket Corvin die Farbe Schwarz."
+      },
+      {
+        "text": "Welche Angabe zu Paket Dieter in Delia ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Delia hat Paket Dieter die Farbe Lila.",
+        "decoy": "In Delia hat Paket Dieter die Farbe Orange."
+      }
+    ],
+    "before": [
+      {
+        "text": "Welche Angabe zu Paket Enno in Esther ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Esther hat Paket Enno die Farbe Grau.",
+        "decoy": "In Esther hat Paket Enno die Farbe Braun."
+      },
+      {
+        "text": "Welche Angabe zu Paket Fabian in Frieda ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Frieda hat Paket Fabian die Farbe Rosa.",
+        "decoy": "In Frieda hat Paket Fabian die Farbe Violett."
+      },
+      {
+        "text": "Welche Angabe zu Paket Gustav in Gisela ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Gisela hat Paket Gustav die Farbe Türkis.",
+        "decoy": "In Gisela hat Paket Gustav die Farbe Beige."
+      },
+      {
+        "text": "Welche Angabe zu Paket Hagen in Hilda ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Hilda hat Paket Hagen die Farbe Koralle.",
+        "decoy": "In Hilda hat Paket Hagen die Farbe Ocker."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Angabe zu Paket Isidor in Ines ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Ines hat Paket Isidor die Farbe Purpur.",
+        "decoy": "In Ines hat Paket Isidor die Farbe Silber."
+      },
+      {
+        "text": "Welche Angabe zu Paket Jasper in Johanna ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Johanna hat Paket Jasper die Farbe Gold.",
+        "decoy": "In Johanna hat Paket Jasper die Farbe Bronze."
+      }
+    ],
+    "after": [
+      {
+        "text": "Welche Angabe zu Paket Kaspar in Klara ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Klara hat Paket Kaspar die Farbe Indigo.",
+        "decoy": "In Klara hat Paket Kaspar die Farbe Azur."
+      },
+      {
+        "text": "Welche Angabe zu Paket Leander in Luise ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Luise hat Paket Leander die Farbe Oliv.",
+        "decoy": "In Luise hat Paket Leander die Farbe Mint."
+      },
+      {
+        "text": "Welche Angabe zu Paket Magnus in Mathilda ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Mathilda hat Paket Magnus die Farbe Petrol.",
+        "decoy": "In Mathilda hat Paket Magnus die Farbe Magenta."
+      },
+      {
+        "text": "Welche Angabe zu Paket Nils in Nadine ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Nadine hat Paket Nils die Farbe Flieder.",
+        "decoy": "In Nadine hat Paket Nils die Farbe Sand."
+      }
+    ],
+    "return": [
+      {
+        "text": "Welche Angabe zu Paket Oskar in Ortrud ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Ortrud hat Paket Oskar die Farbe Creme.",
+        "decoy": "In Ortrud hat Paket Oskar die Farbe Kupfer."
+      },
+      {
+        "text": "Welche Angabe zu Paket Peer in Petra ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Petra hat Paket Peer die Farbe Rubin.",
+        "decoy": "In Petra hat Paket Peer die Farbe Safran."
+      }
+    ],
+    "last": [
+      {
+        "text": "Welche Angabe zu Paket Quentin in Rosalie ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Rosalie hat Paket Quentin die Farbe Smaragd.",
+        "decoy": "In Rosalie hat Paket Quentin die Farbe Lavendel."
+      },
+      {
+        "text": "Welche Angabe zu Paket Ruben in Sabine ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Sabine hat Paket Ruben die Farbe Karmesin.",
+        "decoy": "In Sabine hat Paket Ruben die Farbe Zinnober."
+      },
+      {
+        "text": "Welche Angabe zu Paket Silvan in Tilda ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Tilda hat Paket Silvan die Farbe Sepia.",
+        "decoy": "In Tilda hat Paket Silvan die Farbe Elfenbein."
+      },
+      {
+        "text": "Welche Angabe zu Paket Torben in Ursula ist die Farbe, wenn das Zeichen feststeht?",
+        "fact": "In Ursula hat Paket Torben die Farbe Anthrazit.",
+        "decoy": "In Ursula hat Paket Torben die Farbe Himmelblau."
+      }
+    ]
+  },
+  {
+    "kind": "food",
+    "teach": [
+      {
+        "text": "Welche Angabe zu Tier Aaron in Alina ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Alina hat Tier Aaron das Futter Apfel.",
+        "decoy": "In Alina hat Tier Aaron das Futter Birne."
+      },
+      {
+        "text": "Welche Angabe zu Tier Bruno in Bianca ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Bianca hat Tier Bruno das Futter Möhre.",
+        "decoy": "In Bianca hat Tier Bruno das Futter Hafer."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Angabe zu Tier Cedric in Carina ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Carina hat Tier Cedric das Futter Hirse.",
+        "decoy": "In Carina hat Tier Cedric das Futter Klee."
+      },
+      {
+        "text": "Welche Angabe zu Tier Damian in Dorina ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Dorina hat Tier Damian das Futter Salat.",
+        "decoy": "In Dorina hat Tier Damian das Futter Kürbis."
+      }
+    ],
+    "before": [
+      {
+        "text": "Welche Angabe zu Tier Emil in Emilia ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Emilia hat Tier Emil das Futter Banane.",
+        "decoy": "In Emilia hat Tier Emil das Futter Beere."
+      },
+      {
+        "text": "Welche Angabe zu Tier Felix in Fenja ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Fenja hat Tier Felix das Futter Brokkoli.",
+        "decoy": "In Fenja hat Tier Felix das Futter Erbse."
+      },
+      {
+        "text": "Welche Angabe zu Tier Gregor in Gesine ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Gesine hat Tier Gregor das Futter Fenchel.",
+        "decoy": "In Gesine hat Tier Gregor das Futter Gerste."
+      },
+      {
+        "text": "Welche Angabe zu Tier Henrik in Hannah ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Hannah hat Tier Henrik das Futter Gurke.",
+        "decoy": "In Hannah hat Tier Henrik das Futter Himbeere."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Angabe zu Tier Jakob in Ida ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Ida hat Tier Jakob das Futter Johannisbeere.",
+        "decoy": "In Ida hat Tier Jakob das Futter Kartoffel."
+      },
+      {
+        "text": "Welche Angabe zu Tier Kilian in Josefine ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Josefine hat Tier Kilian das Futter Kirsche.",
+        "decoy": "In Josefine hat Tier Kilian das Futter Kohl."
+      }
+    ],
+    "after": [
+      {
+        "text": "Welche Angabe zu Tier Lennart in Katja ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Katja hat Tier Lennart das Futter Mais.",
+        "decoy": "In Katja hat Tier Lennart das Futter Mango."
+      },
+      {
+        "text": "Welche Angabe zu Tier Marlon in Lotta ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Lotta hat Tier Marlon das Futter Melone.",
+        "decoy": "In Lotta hat Tier Marlon das Futter Nuss."
+      },
+      {
+        "text": "Welche Angabe zu Tier Niklas in Melina ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Melina hat Tier Niklas das Futter Paprika.",
+        "decoy": "In Melina hat Tier Niklas das Futter Pflaume."
+      },
+      {
+        "text": "Welche Angabe zu Tier Pascal in Nele ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Nele hat Tier Pascal das Futter Quitte.",
+        "decoy": "In Nele hat Tier Pascal das Futter Rettich."
+      }
+    ],
+    "return": [
+      {
+        "text": "Welche Angabe zu Tier Ramon in Odetta ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Odetta hat Tier Ramon das Futter Rübe.",
+        "decoy": "In Odetta hat Tier Ramon das Futter Sellerie."
+      },
+      {
+        "text": "Welche Angabe zu Tier Samuel in Pauline ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Pauline hat Tier Samuel das Futter Spinat.",
+        "decoy": "In Pauline hat Tier Samuel das Futter Tomate."
+      }
+    ],
+    "last": [
+      {
+        "text": "Welche Angabe zu Tier Tristan in Romina ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Romina hat Tier Tristan das Futter Traube.",
+        "decoy": "In Romina hat Tier Tristan das Futter Weizen."
+      },
+      {
+        "text": "Welche Angabe zu Tier Valentin in Selina ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Selina hat Tier Valentin das Futter Zucchini.",
+        "decoy": "In Selina hat Tier Valentin das Futter Aprikose."
+      },
+      {
+        "text": "Welche Angabe zu Tier Wenzel in Tamara ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Tamara hat Tier Wenzel das Futter Brombeere.",
+        "decoy": "In Tamara hat Tier Wenzel das Futter Dattel."
+      },
+      {
+        "text": "Welche Angabe zu Tier Yorick in Viola ist das Futter, wenn das Spielzeug feststeht?",
+        "fact": "In Viola hat Tier Yorick das Futter Feige.",
+        "decoy": "In Viola hat Tier Yorick das Futter Pastinake."
+      }
+    ]
+  },
+  {
+    "kind": "toy",
+    "teach": [
+      {
+        "text": "Welche Angabe zu Tier Aaron in Alina ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Alina hat Tier Aaron das Spielzeug Ball.",
+        "decoy": "In Alina hat Tier Aaron das Spielzeug Seil."
+      },
+      {
+        "text": "Welche Angabe zu Tier Bruno in Bianca ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Bianca hat Tier Bruno das Spielzeug Puppe.",
+        "decoy": "In Bianca hat Tier Bruno das Spielzeug Würfel."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Welche Angabe zu Tier Cedric in Carina ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Carina hat Tier Cedric das Spielzeug Ring.",
+        "decoy": "In Carina hat Tier Cedric das Spielzeug Trommel."
+      },
+      {
+        "text": "Welche Angabe zu Tier Damian in Dorina ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Dorina hat Tier Damian das Spielzeug Bauklotz.",
+        "decoy": "In Dorina hat Tier Damian das Spielzeug Kreisel."
+      }
+    ],
+    "before": [
+      {
+        "text": "Welche Angabe zu Tier Emil in Emilia ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Emilia hat Tier Emil das Spielzeug Auto.",
+        "decoy": "In Emilia hat Tier Emil das Spielzeug Boot."
+      },
+      {
+        "text": "Welche Angabe zu Tier Felix in Fenja ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Fenja hat Tier Felix das Spielzeug Drachen.",
+        "decoy": "In Fenja hat Tier Felix das Spielzeug Eimer."
+      },
+      {
+        "text": "Welche Angabe zu Tier Gregor in Gesine ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Gesine hat Tier Gregor das Spielzeug Fahne.",
+        "decoy": "In Gesine hat Tier Gregor das Spielzeug Flöte."
+      },
+      {
+        "text": "Welche Angabe zu Tier Henrik in Hannah ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Hannah hat Tier Henrik das Spielzeug Glockenspiel.",
+        "decoy": "In Hannah hat Tier Henrik das Spielzeug Schaukel."
+      }
+    ],
+    "change": [
+      {
+        "text": "Welche Angabe zu Tier Jakob in Ida ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Ida hat Tier Jakob das Spielzeug Hütchen.",
+        "decoy": "In Ida hat Tier Jakob das Spielzeug Jojo."
+      },
+      {
+        "text": "Welche Angabe zu Tier Kilian in Josefine ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Josefine hat Tier Kilian das Spielzeug Kaleidoskop.",
+        "decoy": "In Josefine hat Tier Kilian das Spielzeug Kegel."
+      }
+    ],
+    "after": [
+      {
+        "text": "Welche Angabe zu Tier Lennart in Katja ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Katja hat Tier Lennart das Spielzeug Kette.",
+        "decoy": "In Katja hat Tier Lennart das Spielzeug Klapper."
+      },
+      {
+        "text": "Welche Angabe zu Tier Marlon in Lotta ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Lotta hat Tier Marlon das Spielzeug Laterne.",
+        "decoy": "In Lotta hat Tier Marlon das Spielzeug Murmel."
+      },
+      {
+        "text": "Welche Angabe zu Tier Niklas in Melina ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Melina hat Tier Niklas das Spielzeug Puzzle.",
+        "decoy": "In Melina hat Tier Niklas das Spielzeug Rassel."
+      },
+      {
+        "text": "Welche Angabe zu Tier Pascal in Nele ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Nele hat Tier Pascal das Spielzeug Roboter.",
+        "decoy": "In Nele hat Tier Pascal das Spielzeug Roller."
+      }
+    ],
+    "return": [
+      {
+        "text": "Welche Angabe zu Tier Ramon in Odetta ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Odetta hat Tier Ramon das Spielzeug Schaufel.",
+        "decoy": "In Odetta hat Tier Ramon das Spielzeug Schlitten."
+      },
+      {
+        "text": "Welche Angabe zu Tier Samuel in Pauline ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Pauline hat Tier Samuel das Spielzeug Springseil.",
+        "decoy": "In Pauline hat Tier Samuel das Spielzeug Stofftier."
+      }
+    ],
+    "last": [
+      {
+        "text": "Welche Angabe zu Tier Tristan in Romina ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Romina hat Tier Tristan das Spielzeug Teddybär.",
+        "decoy": "In Romina hat Tier Tristan das Spielzeug Traktor."
+      },
+      {
+        "text": "Welche Angabe zu Tier Valentin in Selina ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Selina hat Tier Valentin das Spielzeug Trampolin.",
+        "decoy": "In Selina hat Tier Valentin das Spielzeug Trompete."
+      },
+      {
+        "text": "Welche Angabe zu Tier Wenzel in Tamara ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Tamara hat Tier Wenzel das Spielzeug Wagen.",
+        "decoy": "In Tamara hat Tier Wenzel das Spielzeug Windrad."
+      },
+      {
+        "text": "Welche Angabe zu Tier Yorick in Viola ist das Spielzeug, wenn das Futter feststeht?",
+        "fact": "In Viola hat Tier Yorick das Spielzeug Wippe.",
+        "decoy": "In Viola hat Tier Yorick das Spielzeug Xylophon."
+      }
+    ]
+  }
+]
