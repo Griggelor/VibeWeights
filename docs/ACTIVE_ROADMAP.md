@@ -1,40 +1,30 @@
 # VibeWeights · Entwicklungsroadmap
 
-20. Dezember 2026 · Forschungszweig · [Aktueller Stand PT02](PT02_RESULTS.md) · [Entscheidungsgrundlage und Prüfplan](LEARNING_DECISION_08.md) · [Bisherige Messungen](HANDOFF_DIAGNOSIS07.md) · [Chronik](ROADMAP_HISTORY_PT01.md)
+20. Dezember 2026 · [Start und Ergebnisse des Prototyps](PT04_TRIAL.md) · [Übergabe](HANDOFF_PT04.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
 
-**Jetzt hat parametrisches Lernen aus bestätigten Gesprächsinhalten Vorrang.** Ein unabhängig gespeicherter Nachkomme soll eine neue Regel nach einem Neustart ohne Gespräch, Journal oder Lehrer auf neue Fälle anwenden. Ändert sich nur die Welt, muss sich bei entgegengesetzten Regeln die Antwort ändern. Wo die Regel nicht gilt, soll er sich enthalten.
+**Nächstes Ziel ist ein verlässlicher, per Sprache unterrichtbarer lokaler Experte.** Bestätigte Regeln sollen über einen Neustart hinweg anwendbar, korrigierbar und widerrufbar bleiben. Neue Situationen müssen auch dann richtig beantwortet werden, wenn die fertige Antwort nie vorgegeben wurde. Unbekannte oder mehrdeutige Fälle sollen zu einer Enthaltung oder Rückfrage führen. Eine einzige Lernlinie hat Vorrang.
 
-## Stand nach PT02
+## Was bereits funktioniert
 
-**Schritt 1 endet mit STOP_SCOPE.** Auf den neuen Fällen funktionieren ausgewählte Regel, erneutes Laden, Korrektur und Widerruf in beiden Familien vollständig. Im Gespräch mit beiden Regeln gelingen zusammen 4/8 Paare. Bei fremder Welt und ungeregeltem Merkmal nennt Phi in beiden Familien eine Klasse. Die [Auswertung](PT02_RESULTS.md) trennt diese inhaltlichen Fehler von den Formatfehlern der ersten Runde. [Gewichtsvergleich](PT02_COMPARISON.md) implementiert und an kleinen künstlichen Tensoren getestet. Null Lernschritte an Phi. Alle späteren Prüfgruppen bleiben geschlossen.
+- [PT03](PT03_SCOPE_RESULTS.md) übergibt die passende bestätigte Regel in beiden Reihenfolgen an Phi. Seine freie Anwendung gelingt bei 16/16 Beispielen je Reihenfolge. Die Auswahl ist auf feste englische Frageformen begrenzt.
+- [PT03 ohne Abruf](PT03_RESULTS.md) endet bei beiden veränderten Phi-Zuständen mit **STOP_PRACTICE**. Die Entwicklung, Kalibrierung und Abschlussprüfung bleiben geschlossen. [Geometrie und Lernziele](PT03_DIAGNOSIS.md) und [native Messung](PT03_NATIVE.md) erklären, welche Konkurrenz bei der Ausgabe tatsächlich vorliegt.
+- [PT04](PT04_TRIAL.md) verbindet kontrollierte deutsche Aussagen mit einem eigenen kleinen Gewichtsspeicher. Zwei unabhängig unterrichtete Zuordnungen ergeben einen zuvor ungeübten Weg. Die Grammatik, die Typen und die Reihenfolge der beiden Schritte sind vorgegeben. Der Versuch beantwortet eine andere Frage als PT03. Er ersetzt keines der dortigen Prüfkriterien.
 
-## Warum diese Reihenfolge?
+## Nächste Entwicklungsschritte
 
-Phi löst mit der passenden Regel 8/8 Anwendungen. Sein trainierter Nachkomme erreicht schon bei den wortgleichen Übungen nur 4/8 und verliert alle sechs korrekten Enthaltungen. Bei den 16 deutschen Fragen mit Gesprächsinhalt löst keines der beiden anderen Modelle einen zusätzlichen Fall gegenüber Phi. Das spricht dafür, den Erwerb der Regel unter kontrollierten Bedingungen zu prüfen. Aus den kleinen Versuchen lässt sich keine allgemeine Leistungsgrenze von Phi ableiten.
+| Schritt | Experiment | Bedingung für den nächsten Schritt |
+|---|---|---|
+| PT05 · Lernen der Verknüpfung | Eine zweite, vorab getrennte Domäne mit neuen Bezeichnungen und einer Alternativrelation. Der Unterricht legt fest, welche zwei Beziehungen zusammengehören. Die fertigen Antworten fehlen im Lernmaterial. | In beiden Domänen nach neuem Laden alle vorab festgelegten Gegenpaare richtig. Ohne erforderliche Teilregel oder bei zwei unaufgelösten Wegen keine erfundene Antwort. Die feste PT04-Kette und ein Modell ohne die neuen Lernschritte sind Kontrollen. |
+| PT06 · Deutsch mit Rückfragen | Ungeübte Umschreibungen, Verneinungen, ähnliche Namen, wechselnde Welten und Korrekturen im mehrstufigen Dialog. Der Nutzer sieht vor der Bestätigung, was übernommen wird. | Kein falscher Eintrag nach Ablehnung oder unklarem Bezug. Erkennungsrate gültiger Aussagen und Fehlerquote der Rückfragen getrennt ausweisen. Keine Verbesserung durch bloßes Ablehnen aller Eingaben. |
+| PT07 · Langzeitstabilität | Mehrere Sitzungen, abwechselnde Aufgaben, unabhängige Dialoge, konkurrierende Korrekturen und Wiederherstellung nach Abbruch. | Alle unberührten Zuordnungen und Kontrollfähigkeiten bleiben erhalten. Veraltete Modellstände erkennbar machen. Die aktuelle Fassung gibt widerrufene Inhalte nicht mehr als gültig aus. |
+| Integration | Den Experten als eigenen Nachkommen in der bestehenden Population prüfen. Bisherige Sprach- und Gedächtniswege weiter messen. | Neue richtige Antworten müssen bei Entfernung des Experten verschwinden. Ressourcen, Fehlantworten und verlorene Fähigkeiten mit ausweisen. Anschließend physische Zielprüfung unter Windows auf Strix Halo. |
 
-## Reihenfolge und Entscheidungen
+Die Nummern ab PT05 sind Planungsvorschläge. Vor neuen Läufen sind Aufgaben, Kontrollen, erlaubte Eingaben, Schwellen und Abbruchbedingungen zu fixieren. Bei einem Fehler wird an der ersten falschen Entscheidung angesetzt. Die bisherige Evidenz bleibt erhalten.
 
-Jeder Schritt setzt den vorherigen voraus. Die Grenzwerte von PT02 bleiben für den gescheiterten Lauf verbindlich. Ein Folgeversuch benötigt neue Fälle und eine vorab festgelegte Prüfung.
+## Grenzen und Wiederaufnahme
 
-| Schritt | Liefergegenstand | Weiter, wenn … | Bei Fehlschlag |
-|---|---|---|---|
-| **1 · Verstehen prüfen** | Zwei neue Aufgabenfamilien aus fiktiven Dialogen. Phi, unveränderte Kopie und gezielt ausgewählter aktueller Journaleintrag. | Mit passender Regel je Familie 4/4 vollständige Gegenpaare und 5/5 Kontrollen. Korrektur und Widerruf wirken im richtigen Geltungsbereich. | Fehler zwischen Gespräch, Auswahl und Anwendung lokalisieren. Kein Training auf ungeklärten Beispielen. |
-| **2 · Erwerb nachweisen** | Ein festgelegter Lernvergleich bei gleichem Budget. Prüfung am genauen Übungswortlaut ohne Abruf. | Der Kandidat löst je Familie alle vier Übungspaare frei und behält die fünf unabhängigen Kontrollen. | Hier stoppen. Keine Optimiererserie und keine Auswertung der zurückgehaltenen Fälle. |
-| **3 · Übertragung prüfen** | Neue Objekte und Formulierungen, danach einmalige Kalibrierung und Abschlussprüfung mit festem Kandidaten. | Je Familie und Stufe mindestens 3/4 vollständige Paare, mindestens zwei neue Paartreffer, kein Verlust und 5/5 Kontrollen. Exakte Wiederholung nach Neustart. | Gute Übung bei schlechtem Transfer als Überanpassung dokumentieren. Unbenutzte Stufen geschlossen halten. |
-| **4 · Korrigierbarkeit prüfen** | Neue unabhängige Dialoge. Eine Regel korrigieren, eine widerrufen, andere Welten und bisherige Fähigkeiten erneut abfragen. | Alter Wert wird nicht mehr als gültig ausgegeben. Korrektur, Enthaltung und unveränderte Nebenfähigkeiten bestehen auch nach Neustart und in einer unabhängigen Wiederholung. | Keine dauerhafte Übernahme des Nachkommen. Letzten geprüften Stand und Journal erhalten. |
+**Phi.** Die native Anschlussfrage betrifft die freie Wahl des ersten Tokens. Ein neuer Versuch muss die beabsichtigte Antwort gegenüber dem tatsächlichen Vokabular und der Enthaltung bewerten. Vor jeder Optimierung die Trennbarkeit von gültigen und ungültigen Fällen am eingefrorenen Modell untersuchen. Bei einer Intervention den Spielraum der letzten Projektion, die trainierte Schreibweise, die Gegenklasse und die Enthaltung getrennt prüfen. Kein pauschales Erhöhen der Normgrenze. Die ursprünglichen PT03-Fragen bleiben Diagnosematerial.
 
-**Ein vollständiges Paar zählt nur bei zwei richtigen Antworten.** Derselbe Gegenstand trägt dasselbe Merkmal. Die beiden Fragen unterscheiden sich allein in der Weltkennung. Innerhalb jeder Welt kommen beide Zielklassen gleich häufig vor. Ein fixer Tipp je Thema oder je Welt kann den Versuch so nicht bestehen.
+**Fremdgewichte und weitere Modelle.** Direkte Assimilation bleibt ein Reserveweg, falls der bestehende Experte eine konkret benötigte Fähigkeit auch mit korrekter Evidenz nicht beherrscht und ein Quellmodell sie reproduzierbar zeigt. Dann den Beitrag des isolierten Fragments bei entferntem Quellmodell messen. Keine parallele Entwicklung eines Ensembles zur Antwortwahl.
 
-## Was bis dahin ruht
-
-- **Direkte Gewichtsassimilation.** Wieder aufnehmen, wenn eine konkret fehlende Fähigkeit den Lernversuch blockiert und ein verfügbares Quellmodell genau diese Fähigkeit auf denselben neuen Fällen verlässlich zeigt. Der entscheidende Vergleich entfernt das vollständige Quellmodell und prüft, welchen Nutzen die übernommenen Gewichte selbst liefern.
-- **Zusammenarbeit weiterer Modelle.** Kein paralleles Projekt für die gemeinsame Antwortwahl oder gegenseitiges Anlernen. Ein neuer Versuch braucht wiederholbare, exklusive Treffer bei inhaltlichen Fragen und eine Möglichkeit, den Nutzen des Beitrags in der bestehenden Population zu messen.
-- **Breitere Optimierung, weitere Generationen, Recherche und Exploration.** Diese Ziele bleiben auf der [langfristigen Roadmap](VISION_ARCHITEKTUR_v05.md). Ihr nächster Anschluss hängt von einem belastbaren Lernerfolg ab.
-
-## Nächster Arbeitsauftrag
-
-**Nächster Versuch innerhalb von Schritt 1.** Mit frischen Objekten beide Reihenfolgen derselben zwei bestätigten Regeln kreuzen. Im selben Versuch die zuständige Regel aus dem Gespräch anhand der Welt und des Merkmals auswählen. Die Auswahl vor der Antwort protokollieren und gegen das wiedergeöffnete Journal prüfen. Welt und Zeichen aus dem Fragetext gewinnen. Weder Sollklasse noch versteckte Prüfkennung an die Auswahl übergeben. Vollständigen Dialog, kontrollierte Auswahl und handgeprüfte Einzelregel bei sonst gleicher Frage getrennt messen. Falsche oder fehlende Zuordnung, korrekte Zuordnung bei falscher Anwendung und falsche Behauptung ohne Beleg getrennt zählen.
-
-Vorab die aktive Verarbeitungskette und ihre Kontrollen festlegen. Pro Familie und Reihenfolge vier vollständige Paare und alle fünf Kontrollen, korrekte Revision und identische Wiederholung nach Neustart verlangen. Der PT02-Stopp bleibt bestehen. Erst nach einer bestandenen unabhängigen Vorprüfung den vorbereiteten Lernvergleich an die dann festgeschriebenen Materialien anbinden und die unveränderte Übungsreferenz prüfen. Keine dritte Formulierungsvariante der bisherigen Gegenprobe, kein Modellwechsel und keine neue Serie von Lernraten.
-
-Die [Populationsarchitektur](POPULATION_FIRST_LEARNING_ARCHITECTURE.md) bleibt erhalten. Der isolierte Versuch prüft eine Teilfähigkeit. Die eigenständige Gewinnung einer Regel aus einem freien Gespräch, der dauerhafte Transfer und der Nutzen für die Population brauchen eigene Nachweise.
+**Langfristiges Ziel.** [Population, eigenständige Nachkommen und Kooperation](POPULATION_FIRST_LEARNING_ARCHITECTURE.md), [Sprachlernen](EVOLUTIONARY_CONVERSATIONAL_LEARNING.md), Recherche und Exploration bleiben erhalten. Ein Spezialist kann eine lokal eng begrenzte Aufgabe erfüllen, ohne alle Fähigkeiten selbst zu besitzen. Produktive Verantwortung setzt einen eigenständigen Nachweis voraus.

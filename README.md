@@ -1,9 +1,11 @@
 # VibeWeights
 
+> **Research branch · 20 December 2026.** [Start the German classroom](docs/PT04_TRIAL.md) · [Verified handoff](docs/HANDOFF_PT04.md) · [Active roadmap](docs/ACTIVE_ROADMAP.md). PT04 learns two scoped associations from confirmed examples and combines them using a fixed operation. [The separate Phi trial](docs/PT03_NATIVE.md) stopped on practice. Earlier snapshots below retain their original scope.
+
 **A self-organizing, self-learning, self-optimizing and self-scaling neural ecosystem**
 
 ![Research prototype](https://img.shields.io/badge/status-research%20prototype-orange)
-![Research stage](https://img.shields.io/badge/research-dev244-candidate-blue)
+![Research stage](https://img.shields.io/badge/research-PT04-blue)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue)
 
 **Local-first AI research · Decentralized neural experts · Weight-space programming · Continual learning**
@@ -25,8 +27,6 @@ The long-term ambition is a system that becomes more capable through use, with l
 **Architecture objective (13.12.2026):** [LLM Generator Model](docs/LLM_GENERATOR_MODEL.md) — generate numerical expert candidates on demand from a competence specification or experience; ultimately direct generation without task-specific training. Research objective, not yet demonstrated; independent evaluation and additive integration remain mandatory.
 
 ## Current research status
-
-> **Research branch · 20 December 2026.** [PT02 results](docs/PT02_RESULTS.md) · [Active roadmap](docs/ACTIVE_ROADMAP.md). The preflight stopped before any Phi weight update. The integrated version and release status below remain unchanged.
 
 **Current pointer (07.12.2026): dev218 integrated; dev244 regular application dialogue component PASS, full DL1 open.** dev242 bounded numerical phase closed (official revision4 and156 persistent continuation episodes,24 local SGD updates,102/102 fresh held). dev243 formal dialogue component measured (16/16 cold recall,8/8 invalidated old results). dev244 connects existing Application, SessionJournal, LearningLedger, Environment and KnowledgeLedger on one atomic journal connection, with explicitly authorized loopback teacher extraction and separate hypothesis adoption. Actual scripted HTTP fixture15 requests,3 initial cold recalls,3 corrected cold recalls,3 invalidations,41 linked journal answers,115 object hashes,12 proof receipts,72/72 targeted tests; no actual LLM or weight updates. Typed cold recall requires neither original dialogue prompt nor teacher nor recomputation. Full free-language DL1 remains open: no local model is available in measurement environment. [Continuation](https://github.com/Griggelor/VibeWeights/blob/18fc7be9de1893a1a0330928ace6b02fa9df41c6/docs/DEVELOPMENT_CONTINUATION_DEV244.md), [actual evidence](https://github.com/Griggelor/VibeWeights/blob/18fc7be9de1893a1a0330928ace6b02fa9df41c6/evidence/v08-dev244-dialogue-application-actual.json). dev218 main merged after40/40 CI; dev243 CPU1/1; latest measured dev244 candidate not merged. Next: actual authorized local language-model evaluation with preregistered paraphrase/correction/abstention, matched reasoning controls, then DL2–4 as specified in [Dialogic Learning](docs/DIALOGIC_LEARNING.md). Objective1, production/physical target GPU/UMA, generalized self-scaling and autonomous research remain unaccepted. Earlier entries below are historical snapshots.
 

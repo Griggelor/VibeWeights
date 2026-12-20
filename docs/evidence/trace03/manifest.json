@@ -1,0 +1,32 @@
+{
+  "ce": {
+    "artifact": 17364512202,
+    "commit": "90f8a69399a6a2b0b667c6e86e97f406891025b5",
+    "files": [
+      "171a17fc4181d7151b53f3ce3c420d21f46534a4acba07b733b708ea30c926cf",
+      "6d042e1536ff9a47eb418abdc5202cce5bb9120da50d51fb820eee04e11e2b44"
+    ],
+    "run": 50620744575,
+    "zip_sha256": "0e91d400c3dc8920398345675a5507f07bfc7554f0d1375c9e1afa7c49fae111"
+  },
+  "contrast": {
+    "artifact": 17364127512,
+    "commit": "90f8a69399a6a2b0b667c6e86e97f406891025b5",
+    "files": [
+      "7fedcfb638c60f1dbb82067e0b41226a059f8c18e4bafd60f46b71c03bf40561",
+      "7affa91f9b29d5ec44cd42b78c26ce9837985127777fe7369d213bfeb58bb302"
+    ],
+    "run": 50620744575,
+    "zip_sha256": "bd622fea3a832c0bd38adf823dfb2687198cbc1dae2474a03663ce04dbd5b3e1"
+  },
+  "parent": {
+    "artifact": 17364630250,
+    "commit": "90f8a69399a6a2b0b667c6e86e97f406891025b5",
+    "files": [
+      "3b13dd96280e57bf3916e49128f294ab307e4657061fb9f3f272717acbd60ebe",
+      "98a4521c8bb7d86bb10d5bff48215822e551365aede7c45d4711878381868e72"
+    ],
+    "run": 50620744575,
+    "zip_sha256": "196dc5eb3e155bfabd2d854460edcb5627a0538c7c36c0bedc81214e2dc3f508"
+  }
+}

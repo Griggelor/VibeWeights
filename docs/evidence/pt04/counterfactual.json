@@ -1,0 +1,54 @@
+{
+  "addresses": 64,
+  "admission": false,
+  "cold_processes": 8,
+  "forwards": {
+    "corrected": {
+      "changed_from_initial": 1,
+      "empty_world": 16,
+      "pairs": 16
+    },
+    "learned": {
+      "changed_from_initial": 0,
+      "empty_world": 16,
+      "pairs": 16
+    },
+    "reused": {
+      "changed_from_initial": 1,
+      "empty_world": 16,
+      "pairs": 16
+    },
+    "withdrawn": {
+      "changed_from_initial": 1,
+      "empty_world": 16,
+      "pairs": 16
+    }
+  },
+  "reverse": {
+    "corrected": {
+      "changed_from_initial": 1,
+      "empty_world": 16,
+      "pairs": 16
+    },
+    "learned": {
+      "changed_from_initial": 0,
+      "empty_world": 16,
+      "pairs": 16
+    },
+    "reused": {
+      "changed_from_initial": 1,
+      "empty_world": 16,
+      "pairs": 16
+    },
+    "withdrawn": {
+      "changed_from_initial": 1,
+      "empty_world": 16,
+      "pairs": 16
+    }
+  },
+  "worlds": [
+    "Hafen",
+    "Wald",
+    "Berg"
+  ]
+}
