@@ -1,6 +1,8 @@
-# Development status · PT06V and PT06M
+# Development status · PT06N
 
-> **Research branch · 20 December 2026.** [PT06V language trials](PT06V_RESULTS.md) · [PT06M learning mechanisms and network experiment](PT06M_MECHANISMS.md) · [Active roadmap](ACTIVE_ROADMAP.md). The last held variant trial reached 24/32 and missed subgroup thresholds. Changing a word inside a moved phrase worked on 8/8 held questions. The two-peer social experiment is separate from the single-user dialogue. No production promotion or test package.
+> **Research branch · 20 December 2026.** [PT06N findings and evidence](PT06N_RESULTS.md) · [Teaching dialogue](PT06N_INQUIRY.md) · [Active roadmap](ACTIVE_ROADMAP.md). The dialogue requests supporting demonstrations before committing uncertain forms. In a separate experiment, learned participation and invitation solved 16/16 synthetic questions with four competing peers. Mutated offspring matched direct instruction when facts were locally accessible. No automatic release or test package.
+
+> **Earlier research · 20 December 2026.** [PT06V language trials](PT06V_RESULTS.md) · [PT06M learning mechanisms and network experiment](PT06M_MECHANISMS.md) · [Active roadmap](ACTIVE_ROADMAP.md). The last held variant trial reached 24/32 and missed subgroup thresholds. Changing a word inside a moved phrase worked on 8/8 held questions. The two-peer social experiment is separate from the single-user dialogue. No production promotion or test package.
 
 > **Earlier research · 20 December 2026.** [Learned language patterns](PT06L_RESULTS.md) · [Development dialogue](HANDOFF_PT06L.md) · [Active roadmap](ACTIVE_ROADMAP.md). PT06G inferred 16 constructions from pairs of known situations. The independent PT06L test still missed its question threshold. Earlier [PT06](PT06_RESULTS.md) and [Phi](PT03_NATIVE.md) results remain separate. No distribution or production promotion.
 
