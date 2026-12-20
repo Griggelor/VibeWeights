@@ -10,12 +10,13 @@ ARMS = ("ce", "contrast")
 SEED = 525
 
 
-def training_rows(sets, family):
+def training_rows(sets, family, loader=None):
     """Controller only. No test cases or scoped controls enter the fit payload."""
     from pt02_data import load, FAMILIES
-    questions = load(sets, family+"-practice-questions")
-    goals = load(sets, family+"-practice-targets")
-    negatives = load(sets, family+"-lessons")
+    read_data = loader or load
+    questions = read_data(sets, family+"-practice-questions")
+    goals = read_data(sets, family+"-practice-targets")
+    negatives = read_data(sets, family+"-lessons")
     classes = FAMILIES[family][3]
     rows = []
     for pair in sorted({q["pair"] for q in questions if q["pair"]}):
@@ -29,9 +30,9 @@ def training_rows(sets, family):
     return rows, [dict(**q, key=family+"-negative-"+str(i)) for i,q in enumerate(negatives)]
 
 
-def payload(sets):
+def payload(sets, loader=None):
     from pt02_data import FAMILIES
-    a,b = zip(*(training_rows(sets,f) for f in FAMILIES))
+    a,b = zip(*(training_rows(sets,f,loader) for f in FAMILIES))
     return sum(a,[]) + sum(b,[])
 
 

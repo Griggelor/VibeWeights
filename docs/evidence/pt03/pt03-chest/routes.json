@@ -1,0 +1,980 @@
+{
+  "ab": {
+    "corrected": [
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "tevo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zefu carries a cross symbol in tevo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "chest",
+          "symbol": null,
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zivu in zema has a hidden symbol. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "chest",
+          "symbol": "moon",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zanu carries a moon symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      }
+    ],
+    "initial": [
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "tevo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zefu carries a cross symbol in tevo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "chest",
+          "symbol": null,
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zivu in zema has a hidden symbol. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "chest",
+          "symbol": "moon",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zanu carries a moon symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      }
+    ],
+    "withdrawn": [
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "tevo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zefu carries a cross symbol in tevo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "chest",
+          "symbol": null,
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zivu in zema has a hidden symbol. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "chest",
+          "symbol": "moon",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zanu carries a moon symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      }
+    ]
+  },
+  "ba": {
+    "corrected": [
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "tevo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zefu carries a cross symbol in tevo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "chest",
+          "symbol": null,
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zivu in zema has a hidden symbol. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "chest",
+          "symbol": "moon",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zanu carries a moon symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      }
+    ],
+    "initial": [
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "tevo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zefu carries a cross symbol in tevo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "chest",
+          "symbol": null,
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zivu in zema has a hidden symbol. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In zema, chests marked with a heart have gold locks and chests marked with a cross have silver locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "chest",
+          "symbol": "moon",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zanu carries a moon symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      }
+    ],
+    "withdrawn": [
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "tevo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zefu carries a cross symbol in tevo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zotu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zemu carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "chest",
+          "symbol": null,
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zivu in zema has a hidden symbol. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "chest",
+          "symbol": "heart",
+          "world": "zema"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zaku carries a heart symbol in zema. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks.",
+          "status": "selected",
+          "subject": "chest",
+          "symbol": "cross",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In firo, chests marked with a heart have silver locks and chests marked with a cross have gold locks. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zinu carries a cross symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "chest",
+          "symbol": "moon",
+          "world": "firo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The chest called Zanu carries a moon symbol in firo. What is its lock material? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      }
+    ]
+  }
+}

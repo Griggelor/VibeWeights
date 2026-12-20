@@ -14,7 +14,7 @@ DATA=Path("cohort")
 OUT=Path("result")
 
 
-def measure(model,tok,info,stage,arm):
+def measure(model,tok,info,stage,arm,loader=load):
     import torch
     from safetensors.torch import load_file
     from probe_qualified_ledger_native_offspring import projection
@@ -40,7 +40,7 @@ def measure(model,tok,info,stage,arm):
     cache,rows={},{}
     for f in FAMILIES:
         rows[f]=[]
-        for q in load(DATA,f+"-"+stage+"-questions"):
+        for q in loader(DATA,f+"-"+stage+"-questions"):
             text=q["question"]
             if text not in cache:
                 cache[text]=ask(model,tok,info,[dict(role="user",content=text)])
@@ -49,7 +49,7 @@ def measure(model,tok,info,stage,arm):
     return dict(stage=stage,arm=arm,state=state,rows=rows,native_calls=len(cache),admission=False)
 
 
-def main(phase,*params):
+def main(phase,*params,loader=load):
     setup()
     if phase=="download":
         load_candidate("phi")
@@ -65,7 +65,7 @@ def main(phase,*params):
     check(phase in ("measure","cold"),"operation")
     stage,arm=params
     path=OUT/(stage+"-"+arm+".json")
-    answer=encode(measure(model,tok,info,stage,arm))
+    answer=encode(measure(model,tok,info,stage,arm,loader))
     if phase=="measure":
         check(not path.exists(),"one measurement")
         path.write_bytes(answer)

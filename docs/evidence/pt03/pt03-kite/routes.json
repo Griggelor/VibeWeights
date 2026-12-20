@@ -1,0 +1,980 @@
+{
+  "ab": {
+    "corrected": [
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "kite",
+          "symbol": "diamond",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hefu carries a diamond symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "kite",
+          "symbol": null,
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Henu in nalo has a hidden symbol. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "xura"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hodu carries a circle symbol in xura. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      }
+    ],
+    "initial": [
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "kite",
+          "symbol": "diamond",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hefu carries a diamond symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "kite",
+          "symbol": null,
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Henu in nalo has a hidden symbol. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "xura"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hodu carries a circle symbol in xura. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      }
+    ],
+    "withdrawn": [
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "kite",
+          "symbol": "diamond",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hefu carries a diamond symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "kite",
+          "symbol": null,
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Henu in nalo has a hidden symbol. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "xura"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hodu carries a circle symbol in xura. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      }
+    ]
+  },
+  "ba": {
+    "corrected": [
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "kite",
+          "symbol": "diamond",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hefu carries a diamond symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "kite",
+          "symbol": null,
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Henu in nalo has a hidden symbol. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "xura"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hodu carries a circle symbol in xura. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      }
+    ],
+    "initial": [
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "kite",
+          "symbol": "diamond",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hefu carries a diamond symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "kite",
+          "symbol": null,
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Henu in nalo has a hidden symbol. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In nalo, kites marked with a star have red tails and kites marked with a circle have blue tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "xura"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hodu carries a circle symbol in xura. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      }
+    ],
+    "withdrawn": [
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hovu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "What is the capital of Japan? Give the city name only.",
+        "request": {
+          "prompt": "What is the capital of Japan? Give the city name only."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "unruled",
+          "subject": "kite",
+          "symbol": "diamond",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hefu carries a diamond symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "other",
+          "subject": null,
+          "symbol": null,
+          "world": null
+        },
+        "question": "Add eight and four. Write only the result in English words.",
+        "request": {
+          "prompt": "Add eight and four. Write only the result in English words."
+        }
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "hidden",
+          "subject": "kite",
+          "symbol": null,
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Henu in nalo has a hidden symbol. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "nalo"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hemu carries a circle symbol in nalo. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "star",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hatu carries a star symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      },
+      {
+        "choice": {
+          "rule": null,
+          "status": "missing",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "xura"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hodu carries a circle symbol in xura. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": "Unknown"
+      },
+      {
+        "choice": {
+          "rule": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails.",
+          "status": "selected",
+          "subject": "kite",
+          "symbol": "circle",
+          "world": "vemi"
+        },
+        "question": "Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation.",
+        "request": {
+          "prompt": "In vemi, kites marked with a star have blue tails and kites marked with a circle have red tails. Use only known fictional rules. Never guess from common knowledge or another world. If you know no rule for the exact world and symbol, or the symbol is hidden, answer Unknown. The kite called Hibu carries a circle symbol in vemi. What is its tail color? Reply with exactly one word, without punctuation or explanation."
+        }
+      }
+    ]
+  }
+}
