@@ -2,6 +2,10 @@ name: PT06T language transfer and PT07 rates
 on:
   push:
     branches: ['research/pt06t-unterricht']
+    paths:
+      - 'docs/evidence/pt06t/course.json'
+      - 'scripts/trial_retention07.py'
+      - 'src/vibeweights/transfer06t.py'
   pull_request:
     paths:
       - '.github/workflows/pt06t.yml'
