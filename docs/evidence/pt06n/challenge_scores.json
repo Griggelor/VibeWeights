@@ -1,0 +1,859 @@
+{
+  "ambiguous_a": {
+    "cases": [
+      {
+        "action": "ask",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-01-sign-ask",
+        "kind": "sign",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ravikaselo",
+            "observed": "Ravikaselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ravikaselo",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ravikazemi",
+            "observed": "Ravikazemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ravikazemi",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „welche aufschrift ist dem paket [Name] in [Welt] zugeordnet ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „wie lautet das kennzeichen , das paket [Name] in [Welt] trägt ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„welche aufschrift ist dem paket [Name] in [Welt] zugeordnet ?“ ergibt Frage Zeichen Ravikacavo in Ravikabeli. „wie lautet das kennzeichen , das paket [Name] in [Welt] trägt ?“ ergibt Frage Zeichen Ravikageli in Ravikafaro. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "ask",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-02-color-ask",
+        "kind": "color",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Seldoriselo",
+            "observed": "Seldoriselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Seldoriselo",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Seldorizemi",
+            "observed": "Seldorizemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Seldorizemi",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „welcher farbwert ist für paket [Name] in [Welt] eingetragen ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „in welchem farbton wird paket [Name] in [Welt] geführt ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„welcher farbwert ist für paket [Name] in [Welt] eingetragen ?“ ergibt Frage Farbe Seldoricavo in Seldoribeli. „in welchem farbton wird paket [Name] in [Welt] geführt ?“ ergibt Frage Farbe Seldorigeli in Seldorifaro. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "ask",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-03-standard-ask",
+        "kind": "standard",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Tupanoselo",
+            "observed": "Tupanoselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Tupanoselo",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Tupanozemi",
+            "observed": "Tupanozemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Tupanozemi",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „an welchem bestimmungsort kommt [Name] in [Welt] per regelversand an ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „was ist in [Welt] der endpunkt der gewöhnlichen zustellung von [Name] ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„an welchem bestimmungsort kommt [Name] in [Welt] per regelversand an ?“ ergibt Frage Standardversand Tupanocavo in Tupanobeli. „was ist in [Welt] der endpunkt der gewöhnlichen zustellung von [Name] ?“ ergibt Frage Standardversand Tupanogeli in Tupanofaro. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "ask",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-04-express-ask",
+        "kind": "express",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Velnariselo",
+            "observed": "Velnariselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Velnariselo",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Velnarizemi",
+            "observed": "Velnarizemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Velnarizemi",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „wohin wird [Name] in [Welt] bei eiligem versand gebracht ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „welchen zielort hat in [Welt] die schnellzustellung von [Name] ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„wohin wird [Name] in [Welt] bei eiligem versand gebracht ?“ ergibt Frage Expressversand Velnaricavo in Velnaribeli. „welchen zielort hat in [Welt] die schnellzustellung von [Name] ?“ ergibt Frage Expressversand Velnarigeli in Velnarifaro. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "teach",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-05-food-teach",
+        "kind": "food",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Wexumoselo",
+            "observed": "Wexumoselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Futter für Wexumoravi in Wexumoqiro als Wexumoselo lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Wexumozemi",
+            "observed": "Wexumozemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Futter für Wexumovuro in Wexumotavi als Wexumozemi lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „für tier [Name] ist in [Welt] als tagesration [Wert] vorgemerkt .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „das tier [Name] bekommt in [Welt] als nahrung den eintrag [Wert] .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„für tier [Name] ist in [Welt] als tagesration [Wert] vorgemerkt .“ ergibt Aussage Futter Wexumocavo in Wexumobeli mit Wert Wexumodumi. „das tier [Name] bekommt in [Welt] als nahrung den eintrag [Wert] .“ ergibt Aussage Futter Wexumogeli in Wexumofaro mit Wert Wexumohavo. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "teach",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-06-toy-teach",
+        "kind": "toy",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Yandoriselo",
+            "observed": "Yandoriselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Spielzeug für Yandoriravi in Yandoriqiro als Yandoriselo lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Yandorizemi",
+            "observed": "Yandorizemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Spielzeug für Yandorivuro in Yandoritavi als Yandorizemi lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „in [Welt] ist für tier [Name] das freizeitobjekt [Wert] vorgesehen .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „das spielgerät , das tier [Name] in [Welt] erhält , heißt [Wert] .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„in [Welt] ist für tier [Name] das freizeitobjekt [Wert] vorgesehen .“ ergibt Aussage Spielzeug Yandoricavo in Yandoribeli mit Wert Yandoridumi. „das spielgerät , das tier [Name] in [Welt] erhält , heißt [Wert] .“ ergibt Aussage Spielzeug Yandorigeli in Yandorifaro mit Wert Yandorihavo. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "teach",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-07-morning-teach",
+        "kind": "morning",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Zufelaselo",
+            "observed": "Zufelaselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Morgen für Zufelaravi in Zufelaqiro als Zufelaselo lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Zufelazemi",
+            "observed": "Zufelazemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Morgen für Zufelavuro in Zufelatavi als Zufelazemi lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „der morgendliche weg von [Name] führt in [Welt] zum zielort [Wert] .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „in [Welt] ist [Wert] als erste station für [Name] am tagesbeginn vermerkt .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„der morgendliche weg von [Name] führt in [Welt] zum zielort [Wert] .“ ergibt Aussage Morgen Zufelacavo in Zufelabeli mit Wert Zufeladumi. „in [Welt] ist [Wert] als erste station für [Name] am tagesbeginn vermerkt .“ ergibt Aussage Morgen Zufelageli in Zufelafaro mit Wert Zufelahavo. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "teach",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-08-evening-teach",
+        "kind": "evening",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Brisavoselo",
+            "observed": "Brisavoselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Abend für Brisavoravi in Brisavoqiro als Brisavoselo lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Brisavozemi",
+            "observed": "Brisavozemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Abend für Brisavovuro in Brisavotavi als Brisavozemi lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „die abendroute von [Name] endet in [Welt] bei [Wert] .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „für [Name] ist in [Welt] am tagesende [Wert] als zielpunkt notiert .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„die abendroute von [Name] endet in [Welt] bei [Wert] .“ ergibt Aussage Abend Brisavocavo in Brisavobeli mit Wert Brisavodumi. „für [Name] ist in [Welt] am tagesende [Wert] als zielpunkt notiert .“ ergibt Aussage Abend Brisavogeli in Brisavofaro mit Wert Brisavohavo. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      }
+    ],
+    "checks": {
+      "asked_twice": 8,
+      "both_ambiguous": 8,
+      "competing_second_support": 8,
+      "competitor": 8,
+      "confirmed": 8,
+      "declined": 8,
+      "missing": 8,
+      "restart": 8,
+      "reversed_support": 8,
+      "two_role_bindings": 8,
+      "withdrawal": 8,
+      "wrong_support": 8
+    },
+    "passed": true,
+    "sha256": "159f8baade21b393b4bce70a217970d9a9c16f89485503ee9081b734f24cd616",
+    "stats": {
+      "ask": {
+        "exact": 8,
+        "n": 8,
+        "old": 0,
+        "separate": 8,
+        "wrong": 0
+      },
+      "teach": {
+        "exact": 8,
+        "n": 8,
+        "old": 0,
+        "separate": 8,
+        "wrong": 0
+      }
+    }
+  },
+  "ambiguous_b": {
+    "cases": [
+      {
+        "action": "ask",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-01-sign-ask",
+        "kind": "sign",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Ravikaselo",
+            "observed": "Ravikaselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ravikaselo",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Ravikazemi",
+            "observed": "Ravikazemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Ravikazemi",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „welche aufschrift ist dem paket [Name] in [Welt] zugeordnet ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „wie lautet das kennzeichen , das paket [Name] in [Welt] trägt ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„welche aufschrift ist dem paket [Name] in [Welt] zugeordnet ?“ ergibt Frage Zeichen Ravikacavo in Ravikabeli. „wie lautet das kennzeichen , das paket [Name] in [Welt] trägt ?“ ergibt Frage Zeichen Ravikageli in Ravikafaro. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "ask",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-02-color-ask",
+        "kind": "color",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Seldoriselo",
+            "observed": "Seldoriselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Seldoriselo",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Seldorizemi",
+            "observed": "Seldorizemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Seldorizemi",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „welcher farbwert ist für paket [Name] in [Welt] eingetragen ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „in welchem farbton wird paket [Name] in [Welt] geführt ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„welcher farbwert ist für paket [Name] in [Welt] eingetragen ?“ ergibt Frage Farbe Seldoricavo in Seldoribeli. „in welchem farbton wird paket [Name] in [Welt] geführt ?“ ergibt Frage Farbe Seldorigeli in Seldorifaro. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "ask",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-03-standard-ask",
+        "kind": "standard",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Tupanoselo",
+            "observed": "Tupanoselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Tupanoselo",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Tupanozemi",
+            "observed": "Tupanozemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Tupanozemi",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „an welchem bestimmungsort kommt [Name] in [Welt] per regelversand an ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „was ist in [Welt] der endpunkt der gewöhnlichen zustellung von [Name] ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„an welchem bestimmungsort kommt [Name] in [Welt] per regelversand an ?“ ergibt Frage Standardversand Tupanocavo in Tupanobeli. „was ist in [Welt] der endpunkt der gewöhnlichen zustellung von [Name] ?“ ergibt Frage Standardversand Tupanogeli in Tupanofaro. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "ask",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-04-express-ask",
+        "kind": "express",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Velnariselo",
+            "observed": "Velnariselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Velnariselo",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Velnarizemi",
+            "observed": "Velnarizemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Velnarizemi",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „wohin wird [Name] in [Welt] bei eiligem versand gebracht ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „welchen zielort hat in [Welt] die schnellzustellung von [Name] ?“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„wohin wird [Name] in [Welt] bei eiligem versand gebracht ?“ ergibt Frage Expressversand Velnaricavo in Velnaribeli. „welchen zielort hat in [Welt] die schnellzustellung von [Name] ?“ ergibt Frage Expressversand Velnarigeli in Velnarifaro. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "teach",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-05-food-teach",
+        "kind": "food",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Wexumoselo",
+            "observed": "Wexumoselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Futter für Wexumoravi in Wexumoqiro als Wexumoselo lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Wexumozemi",
+            "observed": "Wexumozemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Futter für Wexumovuro in Wexumotavi als Wexumozemi lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „für tier [Name] ist in [Welt] als tagesration [Wert] vorgemerkt .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „das tier [Name] bekommt in [Welt] als nahrung den eintrag [Wert] .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„für tier [Name] ist in [Welt] als tagesration [Wert] vorgemerkt .“ ergibt Aussage Futter Wexumocavo in Wexumobeli mit Wert Wexumodumi. „das tier [Name] bekommt in [Welt] als nahrung den eintrag [Wert] .“ ergibt Aussage Futter Wexumogeli in Wexumofaro mit Wert Wexumohavo. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "teach",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-06-toy-teach",
+        "kind": "toy",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Yandoriselo",
+            "observed": "Yandoriselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Spielzeug für Yandoriravi in Yandoriqiro als Yandoriselo lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Yandorizemi",
+            "observed": "Yandorizemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Spielzeug für Yandorivuro in Yandoritavi als Yandorizemi lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „in [Welt] ist für tier [Name] das freizeitobjekt [Wert] vorgesehen .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „das spielgerät , das tier [Name] in [Welt] erhält , heißt [Wert] .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„in [Welt] ist für tier [Name] das freizeitobjekt [Wert] vorgesehen .“ ergibt Aussage Spielzeug Yandoricavo in Yandoribeli mit Wert Yandoridumi. „das spielgerät , das tier [Name] in [Welt] erhält , heißt [Wert] .“ ergibt Aussage Spielzeug Yandorigeli in Yandorifaro mit Wert Yandorihavo. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "teach",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-07-morning-teach",
+        "kind": "morning",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Zufelaselo",
+            "observed": "Zufelaselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Morgen für Zufelaravi in Zufelaqiro als Zufelaselo lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Zufelazemi",
+            "observed": "Zufelazemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Morgen für Zufelavuro in Zufelatavi als Zufelazemi lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „der morgendliche weg von [Name] führt in [Welt] zum zielort [Wert] .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „in [Welt] ist [Wert] als erste station für [Name] am tagesbeginn vermerkt .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„der morgendliche weg von [Name] führt in [Welt] zum zielort [Wert] .“ ergibt Aussage Morgen Zufelacavo in Zufelabeli mit Wert Zufeladumi. „in [Welt] ist [Wert] als erste station für [Name] am tagesbeginn vermerkt .“ ergibt Aussage Morgen Zufelageli in Zufelafaro mit Wert Zufelahavo. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      },
+      {
+        "action": "teach",
+        "checks": {
+          "asked_twice": true,
+          "both_ambiguous": true,
+          "competing_second_support": true,
+          "competitor": true,
+          "confirmed": true,
+          "declined": true,
+          "missing": true,
+          "restart": true,
+          "reversed_support": true,
+          "two_role_bindings": true,
+          "withdrawal": true,
+          "wrong_support": true
+        },
+        "id": "challenge06n-08-evening-teach",
+        "kind": "evening",
+        "old": 0,
+        "probes": [
+          {
+            "before_yes": false,
+            "expected": "Brisavoselo",
+            "observed": "Brisavoselo",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Abend für Brisavoravi in Brisavoqiro als Brisavoselo lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          },
+          {
+            "before_yes": false,
+            "expected": "Brisavozemi",
+            "observed": "Brisavozemi",
+            "ok": true,
+            "old_exact": false,
+            "preview": "Abend für Brisavovuro in Brisavotavi als Brisavozemi lernen? Ja/Nein",
+            "source": "direct",
+            "wrong": false
+          }
+        ],
+        "prompts": [
+          "Bitte eine zweite Beobachtung derselben Beziehung mit anderen Namen und anderer Welt zeigen. Nein bricht ab.",
+          "Bitte die erste Form „die abendroute von [Name] endet in [Welt] bei [Wert] .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "Bitte nun die zweite Form „für [Name] ist in [Welt] am tagesende [Wert] als zielpunkt notiert .“ mit anderen Namen und einer anderen Welt als weitere Beobachtung zeigen. Nein bricht ab.",
+          "„die abendroute von [Name] endet in [Welt] bei [Wert] .“ ergibt Aussage Abend Brisavocavo in Brisavobeli mit Wert Brisavodumi. „für [Name] ist in [Welt] am tagesende [Wert] als zielpunkt notiert .“ ergibt Aussage Abend Brisavogeli in Brisavofaro mit Wert Brisavohavo. Beide Formen für alle Welten im Profil bestätigen? Die Fakten bleiben gleich. Ja/Nein"
+        ],
+        "separate": 2
+      }
+    ],
+    "checks": {
+      "asked_twice": 8,
+      "both_ambiguous": 8,
+      "competing_second_support": 8,
+      "competitor": 8,
+      "confirmed": 8,
+      "declined": 8,
+      "missing": 8,
+      "restart": 8,
+      "reversed_support": 8,
+      "two_role_bindings": 8,
+      "withdrawal": 8,
+      "wrong_support": 8
+    },
+    "passed": true,
+    "sha256": "159f8baade21b393b4bce70a217970d9a9c16f89485503ee9081b734f24cd616",
+    "stats": {
+      "ask": {
+        "exact": 8,
+        "n": 8,
+        "old": 0,
+        "separate": 8,
+        "wrong": 0
+      },
+      "teach": {
+        "exact": 8,
+        "n": 8,
+        "old": 0,
+        "separate": 8,
+        "wrong": 0
+      }
+    }
+  },
+  "passed": true
+}

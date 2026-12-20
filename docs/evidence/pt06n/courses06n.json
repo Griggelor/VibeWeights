@@ -1,0 +1,170 @@
+[
+  {
+    "id": "sign",
+    "kind": "sign",
+    "teach": [
+      {
+        "text": "Was ist das Zeichen von Paket Atlas in Alma, während die Farbe bekannt ist?",
+        "fact": "In Alma trägt Paket Atlas das Zeichen Stern."
+      },
+      {
+        "text": "Was ist das Zeichen von Paket Boreas in Berta, während die Farbe bekannt ist?",
+        "fact": "In Berta trägt Paket Boreas das Zeichen Kreis."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Was ist das Zeichen von Paket Castor in Clara, während die Farbe bekannt ist?",
+        "fact": "In Clara trägt Paket Castor das Zeichen Raute."
+      },
+      {
+        "text": "Was ist das Zeichen von Paket Darius in Dora, während die Farbe bekannt ist?",
+        "fact": "In Dora trägt Paket Darius das Zeichen Welle."
+      }
+    ],
+    "held": [
+      {
+        "text": "Was ist das Zeichen von Paket Elmar in Elina, während die Farbe bekannt ist?",
+        "fact": "In Elina trägt Paket Elmar das Zeichen Kreuz."
+      },
+      {
+        "text": "Was ist das Zeichen von Paket Falko in Fiona, während die Farbe bekannt ist?",
+        "fact": "In Fiona trägt Paket Falko das Zeichen Pfeil."
+      },
+      {
+        "text": "Was ist das Zeichen von Paket Gero in Greta, während die Farbe bekannt ist?",
+        "fact": "In Greta trägt Paket Gero das Zeichen Sonne."
+      },
+      {
+        "text": "Was ist das Zeichen von Paket Hanno in Helia, während die Farbe bekannt ist?",
+        "fact": "In Helia trägt Paket Hanno das Zeichen Mond."
+      }
+    ]
+  },
+  {
+    "id": "color",
+    "kind": "color",
+    "teach": [
+      {
+        "text": "Was ist die Farbe von Paket Atlas in Alma, während das Zeichen bekannt ist?",
+        "fact": "In Alma hat Paket Atlas die Farbe Rot."
+      },
+      {
+        "text": "Was ist die Farbe von Paket Boreas in Berta, während das Zeichen bekannt ist?",
+        "fact": "In Berta hat Paket Boreas die Farbe Blau."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Was ist die Farbe von Paket Castor in Clara, während das Zeichen bekannt ist?",
+        "fact": "In Clara hat Paket Castor die Farbe Gelb."
+      },
+      {
+        "text": "Was ist die Farbe von Paket Darius in Dora, während das Zeichen bekannt ist?",
+        "fact": "In Dora hat Paket Darius die Farbe Grün."
+      }
+    ],
+    "held": [
+      {
+        "text": "Was ist die Farbe von Paket Elmar in Elina, während das Zeichen bekannt ist?",
+        "fact": "In Elina hat Paket Elmar die Farbe Weiß."
+      },
+      {
+        "text": "Was ist die Farbe von Paket Falko in Fiona, während das Zeichen bekannt ist?",
+        "fact": "In Fiona hat Paket Falko die Farbe Schwarz."
+      },
+      {
+        "text": "Was ist die Farbe von Paket Gero in Greta, während das Zeichen bekannt ist?",
+        "fact": "In Greta hat Paket Gero die Farbe Lila."
+      },
+      {
+        "text": "Was ist die Farbe von Paket Hanno in Helia, während das Zeichen bekannt ist?",
+        "fact": "In Helia hat Paket Hanno die Farbe Orange."
+      }
+    ]
+  },
+  {
+    "id": "food",
+    "kind": "food",
+    "teach": [
+      {
+        "text": "Was ist das Futter von Tier Ikarus in Irma, während das Spielzeug bekannt ist?",
+        "fact": "In Irma hat Tier Ikarus das Futter Apfel."
+      },
+      {
+        "text": "Was ist das Futter von Tier Jorek in Jana, während das Spielzeug bekannt ist?",
+        "fact": "In Jana hat Tier Jorek das Futter Birne."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Was ist das Futter von Tier Kuno in Karla, während das Spielzeug bekannt ist?",
+        "fact": "In Karla hat Tier Kuno das Futter Möhre."
+      },
+      {
+        "text": "Was ist das Futter von Tier Lars in Livia, während das Spielzeug bekannt ist?",
+        "fact": "In Livia hat Tier Lars das Futter Hafer."
+      }
+    ],
+    "held": [
+      {
+        "text": "Was ist das Futter von Tier Milan in Mara, während das Spielzeug bekannt ist?",
+        "fact": "In Mara hat Tier Milan das Futter Hirse."
+      },
+      {
+        "text": "Was ist das Futter von Tier Nero in Nora, während das Spielzeug bekannt ist?",
+        "fact": "In Nora hat Tier Nero das Futter Klee."
+      },
+      {
+        "text": "Was ist das Futter von Tier Otto in Olivia, während das Spielzeug bekannt ist?",
+        "fact": "In Olivia hat Tier Otto das Futter Salat."
+      },
+      {
+        "text": "Was ist das Futter von Tier Pino in Paula, während das Spielzeug bekannt ist?",
+        "fact": "In Paula hat Tier Pino das Futter Kürbis."
+      }
+    ]
+  },
+  {
+    "id": "toy",
+    "kind": "toy",
+    "teach": [
+      {
+        "text": "Was ist das Spielzeug von Tier Ikarus in Irma, während das Futter bekannt ist?",
+        "fact": "In Irma hat Tier Ikarus das Spielzeug Ball."
+      },
+      {
+        "text": "Was ist das Spielzeug von Tier Jorek in Jana, während das Futter bekannt ist?",
+        "fact": "In Jana hat Tier Jorek das Spielzeug Seil."
+      }
+    ],
+    "practice": [
+      {
+        "text": "Was ist das Spielzeug von Tier Kuno in Karla, während das Futter bekannt ist?",
+        "fact": "In Karla hat Tier Kuno das Spielzeug Puppe."
+      },
+      {
+        "text": "Was ist das Spielzeug von Tier Lars in Livia, während das Futter bekannt ist?",
+        "fact": "In Livia hat Tier Lars das Spielzeug Würfel."
+      }
+    ],
+    "held": [
+      {
+        "text": "Was ist das Spielzeug von Tier Milan in Mara, während das Futter bekannt ist?",
+        "fact": "In Mara hat Tier Milan das Spielzeug Ring."
+      },
+      {
+        "text": "Was ist das Spielzeug von Tier Nero in Nora, während das Futter bekannt ist?",
+        "fact": "In Nora hat Tier Nero das Spielzeug Trommel."
+      },
+      {
+        "text": "Was ist das Spielzeug von Tier Otto in Olivia, während das Futter bekannt ist?",
+        "fact": "In Olivia hat Tier Otto das Spielzeug Bauklotz."
+      },
+      {
+        "text": "Was ist das Spielzeug von Tier Pino in Paula, während das Futter bekannt ist?",
+        "fact": "In Paula hat Tier Pino das Spielzeug Kreisel."
+      }
+    ]
+  }
+]

@@ -1,0 +1,314 @@
+[
+  {
+    "id": "challenge06n-01-sign-ask",
+    "kind": "sign",
+    "category": "punctuation",
+    "demonstrations": [
+      {
+        "fact": "In Ravikabeli trägt Paket Ravikacavo das Zeichen Ravikadumi.",
+        "text": "Welche Aufschrift ist dem Paket Ravikacavo in Ravikabeli zugeordnet?",
+        "meaning": "Welches Zeichen trägt Paket Ravikacavo in Ravikabeli?"
+      },
+      {
+        "fact": "In Ravikafaro trägt Paket Ravikageli das Zeichen Ravikahavo.",
+        "text": "Wie lautet das Kennzeichen, das Paket Ravikageli in Ravikafaro trägt?",
+        "meaning": "Welches Zeichen trägt Paket Ravikageli in Ravikafaro?"
+      },
+      {
+        "fact": "In Ravikajumi trägt Paket Ravikakero das Zeichen Ravikalavi.",
+        "text": "Welche Aufschrift ist dem Paket Ravikakero in Ravikajumi zugeordnet?",
+        "meaning": "Welches Zeichen trägt Paket Ravikakero in Ravikajumi?"
+      },
+      {
+        "fact": "In Ravikamoro trägt Paket Ravikaneli das Zeichen Ravikapavo.",
+        "text": "Wie lautet das Kennzeichen, das Paket Ravikaneli in Ravikamoro trägt?",
+        "meaning": "Welches Zeichen trägt Paket Ravikaneli in Ravikamoro?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Ravikaqiro trägt Paket Ravikaravi das Zeichen Ravikaselo.",
+        "text": "Welche Aufschrift ist dem Paket Ravikaravi in Ravikaqiro zugeordnet?",
+        "meaning": "Welches Zeichen trägt Paket Ravikaravi in Ravikaqiro?"
+      },
+      {
+        "fact": "In Ravikatavi trägt Paket Ravikavuro das Zeichen Ravikazemi.",
+        "text": "Wie lautet das Kennzeichen, das Paket Ravikavuro in Ravikatavi trägt?",
+        "meaning": "Welches Zeichen trägt Paket Ravikavuro in Ravikatavi?"
+      }
+    ]
+  },
+  {
+    "id": "challenge06n-02-color-ask",
+    "kind": "color",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Seldoribeli hat Paket Seldoricavo die Farbe Seldoridumi.",
+        "text": "Welcher Farbwert ist für Paket Seldoricavo in Seldoribeli eingetragen?",
+        "meaning": "Welche Farbe hat Paket Seldoricavo in Seldoribeli?"
+      },
+      {
+        "fact": "In Seldorifaro hat Paket Seldorigeli die Farbe Seldorihavo.",
+        "text": "In welchem Farbton wird Paket Seldorigeli in Seldorifaro geführt?",
+        "meaning": "Welche Farbe hat Paket Seldorigeli in Seldorifaro?"
+      },
+      {
+        "fact": "In Seldorijumi hat Paket Seldorikero die Farbe Seldorilavi.",
+        "text": "Welcher Farbwert ist für Paket Seldorikero in Seldorijumi eingetragen?",
+        "meaning": "Welche Farbe hat Paket Seldorikero in Seldorijumi?"
+      },
+      {
+        "fact": "In Seldorimoro hat Paket Seldorineli die Farbe Seldoripavo.",
+        "text": "In welchem Farbton wird Paket Seldorineli in Seldorimoro geführt?",
+        "meaning": "Welche Farbe hat Paket Seldorineli in Seldorimoro?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Seldoriqiro hat Paket Seldoriravi die Farbe Seldoriselo.",
+        "text": "Welcher Farbwert ist für Paket Seldoriravi in Seldoriqiro eingetragen?",
+        "meaning": "Welche Farbe hat Paket Seldoriravi in Seldoriqiro?"
+      },
+      {
+        "fact": "In Seldoritavi hat Paket Seldorivuro die Farbe Seldorizemi.",
+        "text": "In welchem Farbton wird Paket Seldorivuro in Seldoritavi geführt?",
+        "meaning": "Welche Farbe hat Paket Seldorivuro in Seldoritavi?"
+      }
+    ]
+  },
+  {
+    "id": "challenge06n-03-standard-ask",
+    "kind": "standard",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Tupanobeli führt Tupanocavo im Standardversand nach Tupanodumi.",
+        "text": "An welchem Bestimmungsort kommt Tupanocavo in Tupanobeli per Regelversand an?",
+        "meaning": "Wohin führt Tupanocavo im Standardversand in Tupanobeli?"
+      },
+      {
+        "fact": "In Tupanofaro führt Tupanogeli im Standardversand nach Tupanohavo.",
+        "text": "Was ist in Tupanofaro der Endpunkt der gewöhnlichen Zustellung von Tupanogeli?",
+        "meaning": "Wohin führt Tupanogeli im Standardversand in Tupanofaro?"
+      },
+      {
+        "fact": "In Tupanojumi führt Tupanokero im Standardversand nach Tupanolavi.",
+        "text": "An welchem Bestimmungsort kommt Tupanokero in Tupanojumi per Regelversand an?",
+        "meaning": "Wohin führt Tupanokero im Standardversand in Tupanojumi?"
+      },
+      {
+        "fact": "In Tupanomoro führt Tupanoneli im Standardversand nach Tupanopavo.",
+        "text": "Was ist in Tupanomoro der Endpunkt der gewöhnlichen Zustellung von Tupanoneli?",
+        "meaning": "Wohin führt Tupanoneli im Standardversand in Tupanomoro?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Tupanoqiro führt Tupanoravi im Standardversand nach Tupanoselo.",
+        "text": "An welchem Bestimmungsort kommt Tupanoravi in Tupanoqiro per Regelversand an?",
+        "meaning": "Wohin führt Tupanoravi im Standardversand in Tupanoqiro?"
+      },
+      {
+        "fact": "In Tupanotavi führt Tupanovuro im Standardversand nach Tupanozemi.",
+        "text": "Was ist in Tupanotavi der Endpunkt der gewöhnlichen Zustellung von Tupanovuro?",
+        "meaning": "Wohin führt Tupanovuro im Standardversand in Tupanotavi?"
+      }
+    ]
+  },
+  {
+    "id": "challenge06n-04-express-ask",
+    "kind": "express",
+    "category": "order",
+    "demonstrations": [
+      {
+        "fact": "In Velnaribeli führt Velnaricavo im Expressversand nach Velnaridumi.",
+        "text": "Wohin wird Velnaricavo in Velnaribeli bei eiligem Versand gebracht?",
+        "meaning": "Wohin führt Velnaricavo im Expressversand in Velnaribeli?"
+      },
+      {
+        "fact": "In Velnarifaro führt Velnarigeli im Expressversand nach Velnarihavo.",
+        "text": "Welchen Zielort hat in Velnarifaro die Schnellzustellung von Velnarigeli?",
+        "meaning": "Wohin führt Velnarigeli im Expressversand in Velnarifaro?"
+      },
+      {
+        "fact": "In Velnarijumi führt Velnarikero im Expressversand nach Velnarilavi.",
+        "text": "Wohin wird Velnarikero in Velnarijumi bei eiligem Versand gebracht?",
+        "meaning": "Wohin führt Velnarikero im Expressversand in Velnarijumi?"
+      },
+      {
+        "fact": "In Velnarimoro führt Velnarineli im Expressversand nach Velnaripavo.",
+        "text": "Welchen Zielort hat in Velnarimoro die Schnellzustellung von Velnarineli?",
+        "meaning": "Wohin führt Velnarineli im Expressversand in Velnarimoro?"
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Velnariqiro führt Velnariravi im Expressversand nach Velnariselo.",
+        "text": "Wohin wird Velnariravi in Velnariqiro bei eiligem Versand gebracht?",
+        "meaning": "Wohin führt Velnariravi im Expressversand in Velnariqiro?"
+      },
+      {
+        "fact": "In Velnaritavi führt Velnarivuro im Expressversand nach Velnarizemi.",
+        "text": "Welchen Zielort hat in Velnaritavi die Schnellzustellung von Velnarivuro?",
+        "meaning": "Wohin führt Velnarivuro im Expressversand in Velnaritavi?"
+      }
+    ]
+  },
+  {
+    "id": "challenge06n-05-food-teach",
+    "kind": "food",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Wexumobeli hat Tier Wexumocavo das Futter Wexumodumi.",
+        "text": "Für Tier Wexumocavo ist in Wexumobeli als Tagesration Wexumodumi vorgemerkt.",
+        "meaning": "In Wexumobeli hat Tier Wexumocavo das Futter Wexumodumi."
+      },
+      {
+        "fact": "In Wexumofaro hat Tier Wexumogeli das Futter Wexumohavo.",
+        "text": "Das Tier Wexumogeli bekommt in Wexumofaro als Nahrung den Eintrag Wexumohavo.",
+        "meaning": "In Wexumofaro hat Tier Wexumogeli das Futter Wexumohavo."
+      },
+      {
+        "fact": "In Wexumojumi hat Tier Wexumokero das Futter Wexumolavi.",
+        "text": "Für Tier Wexumokero ist in Wexumojumi als Tagesration Wexumolavi vorgemerkt.",
+        "meaning": "In Wexumojumi hat Tier Wexumokero das Futter Wexumolavi."
+      },
+      {
+        "fact": "In Wexumomoro hat Tier Wexumoneli das Futter Wexumopavo.",
+        "text": "Das Tier Wexumoneli bekommt in Wexumomoro als Nahrung den Eintrag Wexumopavo.",
+        "meaning": "In Wexumomoro hat Tier Wexumoneli das Futter Wexumopavo."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Wexumoqiro hat Tier Wexumoravi das Futter Wexumoselo.",
+        "text": "Für Tier Wexumoravi ist in Wexumoqiro als Tagesration Wexumoselo vorgemerkt.",
+        "meaning": "In Wexumoqiro hat Tier Wexumoravi das Futter Wexumoselo."
+      },
+      {
+        "fact": "In Wexumotavi hat Tier Wexumovuro das Futter Wexumozemi.",
+        "text": "Das Tier Wexumovuro bekommt in Wexumotavi als Nahrung den Eintrag Wexumozemi.",
+        "meaning": "In Wexumotavi hat Tier Wexumovuro das Futter Wexumozemi."
+      }
+    ]
+  },
+  {
+    "id": "challenge06n-06-toy-teach",
+    "kind": "toy",
+    "category": "inflection",
+    "demonstrations": [
+      {
+        "fact": "In Yandoribeli hat Tier Yandoricavo das Spielzeug Yandoridumi.",
+        "text": "In Yandoribeli ist für Tier Yandoricavo das Freizeitobjekt Yandoridumi vorgesehen.",
+        "meaning": "In Yandoribeli hat Tier Yandoricavo das Spielzeug Yandoridumi."
+      },
+      {
+        "fact": "In Yandorifaro hat Tier Yandorigeli das Spielzeug Yandorihavo.",
+        "text": "Das Spielgerät, das Tier Yandorigeli in Yandorifaro erhält, heißt Yandorihavo.",
+        "meaning": "In Yandorifaro hat Tier Yandorigeli das Spielzeug Yandorihavo."
+      },
+      {
+        "fact": "In Yandorijumi hat Tier Yandorikero das Spielzeug Yandorilavi.",
+        "text": "In Yandorijumi ist für Tier Yandorikero das Freizeitobjekt Yandorilavi vorgesehen.",
+        "meaning": "In Yandorijumi hat Tier Yandorikero das Spielzeug Yandorilavi."
+      },
+      {
+        "fact": "In Yandorimoro hat Tier Yandorineli das Spielzeug Yandoripavo.",
+        "text": "Das Spielgerät, das Tier Yandorineli in Yandorimoro erhält, heißt Yandoripavo.",
+        "meaning": "In Yandorimoro hat Tier Yandorineli das Spielzeug Yandoripavo."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Yandoriqiro hat Tier Yandoriravi das Spielzeug Yandoriselo.",
+        "text": "In Yandoriqiro ist für Tier Yandoriravi das Freizeitobjekt Yandoriselo vorgesehen.",
+        "meaning": "In Yandoriqiro hat Tier Yandoriravi das Spielzeug Yandoriselo."
+      },
+      {
+        "fact": "In Yandoritavi hat Tier Yandorivuro das Spielzeug Yandorizemi.",
+        "text": "Das Spielgerät, das Tier Yandorivuro in Yandoritavi erhält, heißt Yandorizemi.",
+        "meaning": "In Yandoritavi hat Tier Yandorivuro das Spielzeug Yandorizemi."
+      }
+    ]
+  },
+  {
+    "id": "challenge06n-07-morning-teach",
+    "kind": "morning",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Zufelabeli führt Zufelacavo am Morgen zu Zufeladumi.",
+        "text": "Der morgendliche Weg von Zufelacavo führt in Zufelabeli zum Zielort Zufeladumi.",
+        "meaning": "In Zufelabeli führt Zufelacavo am Morgen zu Zufeladumi."
+      },
+      {
+        "fact": "In Zufelafaro führt Zufelageli am Morgen zu Zufelahavo.",
+        "text": "In Zufelafaro ist Zufelahavo als erste Station für Zufelageli am Tagesbeginn vermerkt.",
+        "meaning": "In Zufelafaro führt Zufelageli am Morgen zu Zufelahavo."
+      },
+      {
+        "fact": "In Zufelajumi führt Zufelakero am Morgen zu Zufelalavi.",
+        "text": "Der morgendliche Weg von Zufelakero führt in Zufelajumi zum Zielort Zufelalavi.",
+        "meaning": "In Zufelajumi führt Zufelakero am Morgen zu Zufelalavi."
+      },
+      {
+        "fact": "In Zufelamoro führt Zufelaneli am Morgen zu Zufelapavo.",
+        "text": "In Zufelamoro ist Zufelapavo als erste Station für Zufelaneli am Tagesbeginn vermerkt.",
+        "meaning": "In Zufelamoro führt Zufelaneli am Morgen zu Zufelapavo."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Zufelaqiro führt Zufelaravi am Morgen zu Zufelaselo.",
+        "text": "Der morgendliche Weg von Zufelaravi führt in Zufelaqiro zum Zielort Zufelaselo.",
+        "meaning": "In Zufelaqiro führt Zufelaravi am Morgen zu Zufelaselo."
+      },
+      {
+        "fact": "In Zufelatavi führt Zufelavuro am Morgen zu Zufelazemi.",
+        "text": "In Zufelatavi ist Zufelazemi als erste Station für Zufelavuro am Tagesbeginn vermerkt.",
+        "meaning": "In Zufelatavi führt Zufelavuro am Morgen zu Zufelazemi."
+      }
+    ]
+  },
+  {
+    "id": "challenge06n-08-evening-teach",
+    "kind": "evening",
+    "category": "article",
+    "demonstrations": [
+      {
+        "fact": "In Brisavobeli führt Brisavocavo am Abend zu Brisavodumi.",
+        "text": "Die Abendroute von Brisavocavo endet in Brisavobeli bei Brisavodumi.",
+        "meaning": "In Brisavobeli führt Brisavocavo am Abend zu Brisavodumi."
+      },
+      {
+        "fact": "In Brisavofaro führt Brisavogeli am Abend zu Brisavohavo.",
+        "text": "Für Brisavogeli ist in Brisavofaro am Tagesende Brisavohavo als Zielpunkt notiert.",
+        "meaning": "In Brisavofaro führt Brisavogeli am Abend zu Brisavohavo."
+      },
+      {
+        "fact": "In Brisavojumi führt Brisavokero am Abend zu Brisavolavi.",
+        "text": "Die Abendroute von Brisavokero endet in Brisavojumi bei Brisavolavi.",
+        "meaning": "In Brisavojumi führt Brisavokero am Abend zu Brisavolavi."
+      },
+      {
+        "fact": "In Brisavomoro führt Brisavoneli am Abend zu Brisavopavo.",
+        "text": "Für Brisavoneli ist in Brisavomoro am Tagesende Brisavopavo als Zielpunkt notiert.",
+        "meaning": "In Brisavomoro führt Brisavoneli am Abend zu Brisavopavo."
+      }
+    ],
+    "tests": [
+      {
+        "fact": "In Brisavoqiro führt Brisavoravi am Abend zu Brisavoselo.",
+        "text": "Die Abendroute von Brisavoravi endet in Brisavoqiro bei Brisavoselo.",
+        "meaning": "In Brisavoqiro führt Brisavoravi am Abend zu Brisavoselo."
+      },
+      {
+        "fact": "In Brisavotavi führt Brisavovuro am Abend zu Brisavozemi.",
+        "text": "Für Brisavovuro ist in Brisavotavi am Tagesende Brisavozemi als Zielpunkt notiert.",
+        "meaning": "In Brisavotavi führt Brisavovuro am Abend zu Brisavozemi."
+      }
+    ]
+  }
+]
