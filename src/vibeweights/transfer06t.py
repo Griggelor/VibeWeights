@@ -71,17 +71,19 @@ def _form(item):
 
 
 class Classroom(Scope):
+    format_tag = FORMAT
+
     def __init__(self, pop, sensor, session, references, controls=(), *, review="both"):
         require(type(references) is Links and review == "both", "PT06T needs two controls")
         self.references = references
         super().__init__(pop, sensor, session, controls, review=review)
 
     def _schedule(self):
-        return pin([FORMAT, super()._schedule(), sha256(self.references.dumps()).hexdigest()])
+        return pin([self.format_tag, super()._schedule(), sha256(self.references.dumps()).hexdigest()])
 
     def _append(self, number, previous, item):
         if not number:
-            item["transfer"] = FORMAT
+            item["transfer"] = self.format_tag
         super()._append(number, previous, item)
 
     @staticmethod

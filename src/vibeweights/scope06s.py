@@ -136,6 +136,8 @@ class Classroom:
     def version(self):
         return self._load()[1]
 
+    _material = staticmethod(_facts)
+
     def _commit(self, version, item, effect=None):
         require(not self.db.in_transaction, "another transaction is active")
         self.db.execute("BEGIN IMMEDIATE")
@@ -145,7 +147,7 @@ class Classroom:
             for uid, digest in item.get("evidence", []):
                 _read(self.db, self.session, uid, digest)
             number = len(events) + 1
-            _facts(events + [item])  # Validate the resulting material before any head writes.
+            self._material(events + [item])  # Validate the resulting material before any head writes.
             if effect:
                 item["updates"] = effect(events, number)
             self._append(number, self._tip()[1], item)
@@ -185,7 +187,7 @@ class Classroom:
         text = self._surface(text)
         _, q = self.identify(text)
         judge = assess(value)
-        local = _facts(events).answer(q)
+        local = self._material(events).answer(q)
         if local is not None:
             return dict(source="local", correct=local == value, calls=0,
                         members=[], answers=[local], released=None)
@@ -227,7 +229,7 @@ class Classroom:
         if len(checks) != count:
             raise Refused("Für diese Form fehlen unabhängige Gegenproben.")
         examples = [*pairs, *checks]
-        addresses, bank = set(), _facts(events)
+        addresses, bank = set(), self._material(events)
         for text, value in examples:
             coord, q = self.identify(text)
             assess(value)
