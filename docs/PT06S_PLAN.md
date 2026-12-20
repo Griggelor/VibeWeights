@@ -1,0 +1,23 @@
+# PT06S · Wie weit darf eine Korrektur reichen?
+
+20. Dezember 2026 · [Ausgangspunkt #920](https://github.com/Griggelor/VibeWeights/pull/920) bei [5fa249e8](https://github.com/Griggelor/VibeWeights/commit/5fa249e8cf6dfc9d1dfc80872e1fbc9397ecb339) · [Befund PT06R](PT06R_RESULTS.md)
+
+Zwei übereinstimmende falsche Rückmeldungen konnten eine ganze Frageform umlenken. Ein Fehler einer einzelnen Quelle und ein Wechsel für die gesamte Form lassen sich aus zwei passenden Fällen allein nicht sicher unterscheiden. Der nächste Dialog soll die Reichweite ausdrücklich erfragen. Eine Änderung der Partnerwahl braucht zusätzlich einen unabhängigen, vor der Lektion bestimmten Kontrollfall. Beide Arten der Korrektur müssen nach einem Neustart einzeln widerrufbar sein.
+
+## Vorab festgelegtes Verhalten
+
+- **Nur dieser Fall.** Eine bestätigte Antwort gilt für genau eine semantische Adresse aus Welt, Beziehung und Schlüssel. Sie geht als lokale Ausnahme in den bestehenden Faktenlerner ein. Der Leser muss die Frage bereits verstehen. Die sozialen Köpfe und sonstigen Adressen bleiben gleich. Beim Widerruf zählt für dieselbe Adresse der jüngste noch gültige Eintrag. Ohne Eintrag entscheidet wieder die Population.
+- **Ganze Frageform.** Zwei verschiedene Fragen desselben Musters müssen denselben eindeutigen Wechsel stützen. Zusätzlich muss eine getrennt bereitgestellte Kontrollfrage mit eigenen Namen denselben Wechsel ergeben. Der Benutzer kann diese Frage im Unterricht nicht bestimmen. Keine Übernahme bei unbekannter, fehlender, überlappender oder entgegenstehender Kontrolle. Nur die beiden Lehrbeispiele ändern die Einladungsgewichte. Die Kontrolle gibt keine Trainingsbeispiele an die Köpfe. Bereits bestätigte Ausnahmen bleiben vorrangig. Alle weiteren Themen bleiben unberührt.
+- Die Auswahl wird vor der Übernahme in deutscher Sprache bestätigt. Unklare Antwort, Abbruch, veralteter Stand oder fehlende Bestätigung dürfen keine Änderung bewirken. Ein Widerruf benötigt die Nummer und eine Bestätigung. Das Journal bleibt erhalten. Keine ungeprüfte Ausgabe und keine automatische Aufnahme von Nachkommen.
+
+## Datentrennung und Vergleich
+
+Vier neue Fragefamilien mit paarweise gleichem Wortbestand und anderer Wortstellung. Pro Familie zwei Vorführungen, zwei Übungen, zwei lokale Ausnahmen, zwei Hinweise auf einen Wechsel, zwei Kontrollfragen und vier neue Prüfungsfragen mit getrennten Namen und Werten. Zwei Faktenpartner besitzen unterschiedliche Werte. Dieselben Daten nochmals mit vertauschten Quellen und anderem Startwert prüfen. Material von einer getrennten Instanz erstellen lassen. Lern- und Messcode vor Einsicht festschreiben.
+
+1. Für jede Familie zwei lokale Ausnahmen bestätigen. Alle acht Werte müssen nach dem Laden stimmen. Alle 16 neuen Fragen müssen weiterhin an den ursprünglichen Partner gehen. Beim Entzug genau einer Ausnahme bleiben alle anderen erhalten.
+2. Dieselben Hinweise auf einen Wechsel geben, während die separate Kontrolle in zwei Themen die bisherige Quelle und in zwei Themen die neue Quelle stützt. Die Partnerwahl darf sich nur bei den zwei bestätigten Wechseln ändern. Prüfung nach Neustart mit allen 16 neuen Fragen und den lokalen Ausnahmen. In einer zweiten Anordnung die beiden Gruppen vertauschen. Die richtigen Teamwechsel, tatsächlichen Werte und Lernkosten je Form offenlegen.
+3. PT06R auf demselben Ausgangsstand mit denselben zwei Rückmeldungen vergleichen. Zusätzlich PT06R auch den dritten Kontrollfall als regulären Unterricht geben. Dies trennt den Vorteil zusätzlicher Information von der Wirkung einer Prüfung vor dem Schreiben. Die Reihenfolge und die Kosten dieser Kontrolle offenlegen.
+4. Eine globale Änderung mit späteren unabhängigen Einträgen widerrufen. Nur die zugehörigen Gewichte dürfen zum noch gültigen Stand zurückkehren. Nach Widerruf aller Änderungen müssen die Ausgangsantworten und Gewichte wiederhergestellt sein. Zusätzliche Kontrollen mit gestapelten Einträgen, Abbruch beim Schreiben, beschädigter Historie und doppeltem Widerruf.
+5. Die Grenze der Methode sichtbar machen. Sind Unterricht und Kontrollquelle gemeinsam falsch, kann eine falsche Auswahl weiterhin akzeptiert werden. Diese Gegenprobe getrennt berichten. Fehlende Kontrollen müssen eine globale Übernahme verhindern.
+
+Mindestens 3/4 je Thema und 12/16 insgesamt bei den unabhängigen Prüfungsfragen. Keine falsche Änderung außerhalb der bestätigten Reichweite. Vollständiger Erhalt der Ausnahmen, Kontrollen und des noch gültigen Zustands beim Widerruf. Höchstens 54 Textaufrufe je Antrag mit zwei gezeigten Fällen und einer Kontrollfrage. Kein Testpaket. Keine Zusammenführung in main.
