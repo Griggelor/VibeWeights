@@ -1,6 +1,6 @@
 # Lernfähigkeit über die jeweilige Schulstufe hinaus
 
-21. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [PT11I](PT11I_RESULTS.md) · [PT11H](PT11H_RESULTS.md)
+21. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [PT11J](PT11J_RESULTS.md) · [PT11I](PT11I_RESULTS.md) · [PT11H](PT11H_RESULTS.md)
 
 **Eine Grenze des aktuellen Versuchs darf nicht stillschweigend zur dauerhaften Grenze des Netzes werden.** Die Köpfe sollen erlernte Fähigkeiten behalten und ihre bisherigen Lernstrategien übertreffen können. Diese Leitlinie gilt für die folgenden Entwicklungsrunden.
 
@@ -29,5 +29,7 @@ Der Schutz des Weltbildkerns legt fest, **wer welche Änderung übernehmen darf*
 - [PT11H6](PT11H_GROWTH.md) erweitert den privaten Ausgang mit trainierbaren radialen Neuronen. Das Modul hat keine feste Obergrenze der Breite und akzeptiert unterschiedliche Eingabedimensionen. Der Versuch verwendet vier Eingabewerte einschließlich Bias, einen kleinen Ausgangskopf, zwei Radien und höchstens eine Erweiterung je Runde. Die Breite wird gewählt. Die neuronale Bauform und der Lehrplan stammen weiterhin von außen.
 - [PT11I1–6](PT11I_PLAN.md) erlaubt weitere Kandidaten mit eigener Kennung. Jeder neue Weg darf ohne vorherige Bewertung gewinnen. Die Köpfe lernen eine Korrektur aus getrennten späteren Aufgaben, auch für verworfene Vorschläge. Diese Korrektur hilft bislang nicht zuverlässig in jeder Lage.
 - [PT11I7](PT11I_COMPOSITION.md) erprobt, wie die Köpfe selbst neue Folgen aus beobachteten Schritten bilden. Der Versuch finanziert eine Folge mit bis zu vier Schritten pro Runde ab der zweiten. Die Vorschlagsfunktion akzeptiert größere Budgets und neue Operationen. Die Ausführung verwendet ausschließlich vom Host bereitgestellte Operationen. Der Gewinn gegenüber festen und zufälligen Angeboten trägt in der nichtlinearen Lage.
+- [PT11J1–5](PT11J_PLAN.md) erlaubt neue Kandidaten und unterschiedliche Prüfbreiten. Ein früher abgelehnter Weg bleibt erreichbar. Der Host bereitet dieselben sechs privaten Modelle vor. Der Kopf entscheidet, welche davon wie viele Belege erhalten. Eine kurze und eine um vier Runden versetzte Gegenprobe vergleichen ihre Güte.
+- [PT11J6](PT11J_FUNDING.md) trennt die zeitliche Verteilung eines festgelegten Trainingsbudgets von der Wahl der Operation. In [PT11J7](PT11J_OPTIONAL.md) darf der Kopf selbst auf angebotene Zusatzarbeit verzichten. Er macht davon mit dem vorgegebenen Bonus selten Gebrauch. Die Erlaubnis zum Verzicht ist technisch belegt. Ein allgemeiner Vorteil dieser Entscheidung bleibt offen.
 
-**Nächste offene Frage.** Wie entscheidet ein Kopf, ob er zusätzliche Möglichkeiten prüfen oder zunächst länger beobachten sollte? Eine erfolglose Wahl darf nicht zum dauerhaften Ausschluss einer Methode führen. Beim Vergleich müssen auch die Kosten verworfener Kandidaten und spätere verlorene Entscheidungen zählen.
+**Nächste offene Frage.** Wie lernt der Kopf, seine Erkundung und den Zeitraum zur Beurteilung einer Entscheidung an die beobachtete Entwicklung anzupassen? Eine kurzfristig vorteilhafte Aktualisierung kann das spätere Wiedererkennen einer Regel beeinträchtigen.

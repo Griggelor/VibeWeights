@@ -1,0 +1,56 @@
+name: PT11J strategy, delayed evidence and optional spending
+on:
+  push:
+    branches: ['research/pt11j-strategy']
+    paths: ['src/vibeweights/*11j.py', 'scripts/*11j.py', 'tests/*11j.py', '.github/workflows/pt11j.yml']
+  pull_request:
+    paths:
+      - '.github/workflows/pt11j.yml'
+      - 'src/vibeweights/*11*.py'
+      - 'src/vibeweights/*10.py'
+      - 'scripts/*11*.py'
+      - 'scripts/trial_*10.py'
+      - 'scripts/trial_rates07.py'
+      - 'tests/*11*.py'
+      - 'docs/evidence/pt1[01]/*.json'
+      - 'docs/PT11J_RESULTS.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [strategy11j, funding11j, optional11j]
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      TRIAL: ${{ matrix.trial }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test all preschool stages
+        if: matrix.trial == 'strategy11j'
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Verify the PT11J tables
+        if: matrix.trial == 'strategy11j'
+        run: python tests/check_tables11j.py
+      - name: Recompute and compare the entire report
+        run: |
+          python "scripts/trial_$TRIAL.py" --journal-dir "$RUNNER_TEMP/records" > "$RUNNER_TEMP/$TRIAL.json"
+          cmp "$RUNNER_TEMP/$TRIAL.json" "docs/evidence/pt11/$TRIAL.json"
+      - name: Check learned states with a second implementation
+        run: |
+          replay=tests/replay_funding11j.py
+          if [ "$TRIAL" = strategy11j ]; then replay=tests/replay11j.py; fi
+          python "$replay" --journal-dir "$RUNNER_TEMP/records" --report "docs/evidence/pt11/$TRIAL.json"
+      - name: Compare lost decisions and later candidate errors
+        if: matrix.trial == 'strategy11j'
+        run: |
+          python tests/diagnose11j.py --journal-dir "$RUNNER_TEMP/records" --report "docs/evidence/pt11/$TRIAL.json" > "$RUNNER_TEMP/review.json"
+          cmp "$RUNNER_TEMP/review.json" "docs/evidence/pt11/review_$TRIAL.json"
