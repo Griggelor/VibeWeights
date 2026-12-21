@@ -2,7 +2,7 @@
 
 20. Dezember 2026 · [Aktive Roadmap](ACTIVE_ROADMAP.md) · [Eigene Lernaufgaben und Gegenwelten](DREAMING_AND_SELF_TEACHING.md) · [Ausgangspunkt PT06S](PT06S_RESULTS.md)
 
-> **Stand 21. Dezember 2026.** [PT11A/B](PT11_RESULTS.md) verbindet den gelernten Schalter mit der deutschen Mengenaufgabe. Die erste beaufsichtigte Vorschulstunde erreicht 2.940 von 3.072 vollständigen Treffern auf neuen Geschichten. Die gezielte Auswahl der nächsten Beobachtung hilft in einem getrennten Versuch. Breiter Schulunterricht und selbstständiges Lehren bleiben offen. Die folgende Planung vom 20. Dezember beschreibt den größeren Bildungsweg.
+> **Stand 21. Dezember 2026.** [PT11A/B](PT11_RESULTS.md) verbindet Wortbelege und Schalter. In [PT11C](PT11C_RESULTS.md) bleiben alte Antworten durch eine vorgegebene Trennung erhalten. Vier zusätzliche lokale Gewichte genügen in der einzelnen Schalteraufgabe für den festgelegten Vergleich mit einer vollen Kopie. Gezielte Fragewahl hilft. Das freie Erfinden von Übungen bleibt offen. Der folgende Bildungsplan beschreibt das weiter reichende Ziel.
 
 **Planungsentscheidung.** VibeWeights soll schrittweise Unterricht von der Vorschule bis zur Oberstufe durchlaufen. Die Leitfrage lautet, ob die Population dabei Wissen aus verschiedenen Fächern so verbindet, dass sie neue Situationen vorhersagen, Fehler eingrenzen und ihr Verständnis revidieren kann. Eine bestandene Prüfung allein beantwortet diese Frage noch nicht. Der umfassende Schulversuch ist geplant. Es gibt noch keinen vollständigen Korpus und keine zugewiesenen Schulnoten.
 
