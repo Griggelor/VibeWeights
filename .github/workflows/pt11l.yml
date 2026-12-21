@@ -1,0 +1,53 @@
+name: PT11L private trust, active questions and new ranking rules
+on:
+  push:
+    branches: ['research/pt11l-trust']
+    paths: ['src/vibeweights/*11l.py', 'scripts/*11l.py', 'tests/*11l.py', '.github/workflows/pt11l.yml']
+  pull_request:
+    paths:
+      - '.github/workflows/pt11l.yml'
+      - 'src/vibeweights/*11*.py'
+      - 'src/vibeweights/*10.py'
+      - 'scripts/*11*.py'
+      - 'scripts/trial_*10.py'
+      - 'scripts/trial_rates07.py'
+      - 'tests/*11*.py'
+      - 'docs/evidence/pt1[01]/*.json'
+      - 'docs/PT11L_RESULTS.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [trust11l, questions11l, invent11l, scale11l]
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      TRIAL: ${{ matrix.trial }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test all preschool stages
+        if: matrix.trial == 'trust11l'
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Verify the PT11L tables
+        if: matrix.trial == 'trust11l'
+        run: python tests/check_tables11l.py
+      - name: Recompute and compare the entire report
+        run: |
+          python "scripts/trial_$TRIAL.py" --journal-dir "$RUNNER_TEMP/records" > "$RUNNER_TEMP/$TRIAL.json"
+          cmp "$RUNNER_TEMP/$TRIAL.json" "docs/evidence/pt11/$TRIAL.json"
+      - name: Check learned states with a second implementation
+        run: |
+          python tests/replay11l.py --journal-dir "$RUNNER_TEMP/records" --report "docs/evidence/pt11/$TRIAL.json"
+      - name: Check rejected advice, question selection and rule diversity
+        run: |
+          python tests/diagnose11l.py --journal-dir "$RUNNER_TEMP/records" --report "docs/evidence/pt11/$TRIAL.json" > "$RUNNER_TEMP/review.json"
+          cmp "$RUNNER_TEMP/review.json" "docs/evidence/pt11/audit_$TRIAL.json"

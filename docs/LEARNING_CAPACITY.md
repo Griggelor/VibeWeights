@@ -1,6 +1,6 @@
 # Lernfähigkeit über die jeweilige Schulstufe hinaus
 
-21. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [PT11K](PT11K_RESULTS.md) · [PT11J](PT11J_RESULTS.md) · [PT11I](PT11I_RESULTS.md) · [PT11H](PT11H_RESULTS.md)
+21. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [PT11L](PT11L_RESULTS.md) · [PT11K](PT11K_RESULTS.md) · [PT11J](PT11J_RESULTS.md) · [PT11I](PT11I_RESULTS.md) · [PT11H](PT11H_RESULTS.md)
 
 **Eine Grenze des aktuellen Versuchs darf nicht stillschweigend zur dauerhaften Grenze des Netzes werden.** Die Köpfe sollen erlernte Fähigkeiten behalten und ihre bisherigen Lernstrategien übertreffen können. Diese Leitlinie gilt für die folgenden Entwicklungsrunden.
 
@@ -34,5 +34,8 @@ Der Schutz des Weltbildkerns legt fest, **wer welche Änderung übernehmen darf*
 - [PT11K1–5](PT11K_PLAN.md) trennt den veränderlichen Prüfzeitraum vom dauerhaften Zugriff auf eigene frühere Fähigkeiten. Ein neuer Abschnitt beendet den direkten Vergleich mit alten Kontrollfällen. Alte Modelle bleiben für eine erneute Prüfung verfügbar.
 - [PT11K6](PT11K_CRITERION.md) erlaubt einer privaten Bewertungsfunktion, mit abgeschlossenen Beobachtungen zu wachsen. Die Köpfe wählen selbst, wann sie ein Urteil verwenden. Die spätere unabhängige Prüfung und das gemeinsame Wissen bleiben unter Kontrolle des Hosts. Der gelernte Rang verschlechtert die gemeinsame Endleistung in allen vier Lagen.
 - [PT11K7](PT11K_OPEN.md) öffnet mit jeder Runde eine weitere Rückblickdauer. Die Köpfe nutzen 544 Mal mehr als acht Runden. Schon der Preis von 0,001 je angeforderter Runde senkt die Zahl auf 18. Eine Kostenannahme kann eine formal offene Möglichkeit praktisch verdrängen. [Ergebnisse](PT11K_RESULTS.md).
+- [PT11L1–4](PT11L_PLAN.md) prüft frühere und abgelehnte Empfehlungen auch nach ihrer Ablehnung weiter. Eine zeitweise ungeeignete Methode darf sich erneut bewähren. Der Vergleich mit dauerhaften Sperren fällt gemischt aus. [PT11L5](PT11L_QUESTIONS.md) trennt den Wert einer Frage von der Uneinigkeit der angebotenen Lösungen. Der größte Widerspruch liefert im Versuch häufig weniger Nutzen als die Auswahl bei geringer Uneinigkeit.
+- [PT11L6](PT11L_INVENT.md) lernt für jedes vollständige Urteil eine zusätzliche Bewertungsregel. Es gibt keine feste Zahl speicherbarer Fassungen. Die Klasse der Bewertungen und die sieben Eingaben des Versuchs sind vorgegeben. Gegenüber dem Zugriff auf nur die neueste Fassung lohnt sich das Behalten älterer Regeln in allen vier Lagen. Die Kosten des Vergleichs wachsen mit.
+- [PT11L7](PT11L_SCALE.md) lernt selbst, wie viel Einfluss eine eigene Fehlerkorrektur erhalten soll. Der Faktor kann negativ sein oder über eins liegen. Diese Freiheit verändert die Auswahl am selben Stand in 115 Fällen gegenüber einer Begrenzung auf null bis eins. Ein allgemeiner Vorteil bleibt aus. [Ergebnisse](PT11L_RESULTS.md).
 
-**Nächste offene Frage.** Wie kann ein Kopf aus späteren Gegenproben lernen, welche eigenen Erinnerungen und Bewerter er in einer veränderten Lage erneut einsetzen sollte?
+**Nächste offene Frage.** Wie kann ein Kopf aus getrennten, gleich behandelten Lernverläufen lernen, welche seiner Entscheidungen und Fragen ihm auch später helfen?
