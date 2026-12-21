@@ -1,0 +1,53 @@
+name: PT11E counterexamples and paired permissions
+on:
+  push:
+    branches: ['research/pt11e-peer-evidence']
+    paths: ['src/vibeweights/*11e.py', 'scripts/*11e.py', 'tests/*11e.py', '.github/workflows/pt11e.yml']
+  pull_request:
+    paths:
+      - '.github/workflows/pt11e.yml'
+      - 'src/vibeweights/*11*.py'
+      - 'src/vibeweights/*10.py'
+      - 'scripts/*11*.py'
+      - 'scripts/trial_*10.py'
+      - 'scripts/trial_rates07.py'
+      - 'tests/*11*.py'
+      - 'docs/evidence/pt1[01]/*.json'
+      - 'docs/PT11E_RESULTS.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [permission11e, offers11e, mixed11e]
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      TRIAL: ${{ matrix.trial }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test all preschool stages
+        if: matrix.trial == 'permission11e'
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Check all six result tables
+        if: matrix.trial == 'permission11e'
+        run: python tests/check_tables11e.py
+      - name: Recompute and compare the entire report
+        run: |
+          python "scripts/trial_$TRIAL.py" --journal-dir "$RUNNER_TEMP/records" > "$RUNNER_TEMP/$TRIAL.json"
+          cmp "$RUNNER_TEMP/$TRIAL.json" "docs/evidence/pt11/$TRIAL.json"
+      - name: Check learned states with a second implementation
+        run: |
+          case "$TRIAL" in
+            permission11e) python tests/replay11e.py --journal-dir "$RUNNER_TEMP/records" ;;
+            offers11e) python tests/replay_offers11e.py --journal-dir "$RUNNER_TEMP/records" ;;
+            mixed11e) python tests/replay_offers11e.py --mixed --journal-dir "$RUNNER_TEMP/records" ;;
+          esac
