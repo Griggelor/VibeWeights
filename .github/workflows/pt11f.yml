@@ -1,0 +1,54 @@
+name: PT11F peer questions and independent learning
+on:
+  push:
+    branches: ['research/pt11f-peer-questions']
+    paths: ['src/vibeweights/*11f.py', 'scripts/*11f.py', 'tests/*11f.py', '.github/workflows/pt11f.yml']
+  pull_request:
+    paths:
+      - '.github/workflows/pt11f.yml'
+      - 'src/vibeweights/*11*.py'
+      - 'src/vibeweights/*10.py'
+      - 'scripts/*11*.py'
+      - 'scripts/trial_*10.py'
+      - 'scripts/trial_rates07.py'
+      - 'tests/*11*.py'
+      - 'docs/evidence/pt1[01]/*.json'
+      - 'docs/PT11F_RESULTS.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [questions11f, feedback11f, requests11f, direction11f]
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      TRIAL: ${{ matrix.trial }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test all preschool stages
+        if: matrix.trial == 'questions11f'
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Verify the seven result tables
+        if: matrix.trial == 'questions11f'
+        run: python tests/check_tables11f.py
+      - name: Recompute and compare the entire report
+        run: |
+          python "scripts/trial_$TRIAL.py" --journal-dir "$RUNNER_TEMP/records" > "$RUNNER_TEMP/$TRIAL.json"
+          cmp "$RUNNER_TEMP/$TRIAL.json" "docs/evidence/pt11/$TRIAL.json"
+      - name: Check learned states with a second implementation
+        run: |
+          case "$TRIAL" in
+            questions11f) python tests/replay11f.py --journal-dir "$RUNNER_TEMP/records" --report docs/evidence/pt11/questions11f.json ;;
+            feedback11f) python tests/replay_feedback11f.py --journal-dir "$RUNNER_TEMP/records" ;;
+            requests11f) python tests/replay_requests11f.py --journal-dir "$RUNNER_TEMP/records" ;;
+            direction11f) python tests/replay_direction11f.py --journal-dir "$RUNNER_TEMP/records" ;;
+          esac
