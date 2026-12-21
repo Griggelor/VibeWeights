@@ -1,4 +1,6 @@
-# Current research status · PT11G
+# Current research status · PT11H
+
+> **PT11H · 21 December 2026.** [Changing evidence and private growth](PT11H_RESULTS.md) · [Design principles](LEARNING_CAPACITY.md). Learners questioned surprising answers, revisited older states and added private radial units. On a nonlinear task, all 32 heads exceeded four added units and reached 5,410 joint hits versus 5,143 with a four-unit limit. A fresh private start helped after lasting reversals. Large archives hurt in stable settings. The shared core stayed frozen, 49,152 old decisions were unchanged and 240 withdrawals matched retraining. Preschool research only.
 
 > **PT11G · 21 December 2026.** [Can a head judge its own learning?](PT11G_RESULTS.md) · [Local revision trial](evidence/pt11/revision11g.json). With their own paid checks, two heads identified the direction of progress in 4,942 of 6,912 observations. Predicting the next useful source remained unreliable. Choosing whether to keep, skip or repeat a local update reduced immediate Brier loss in all 18 comparisons against a single pass. Final joint accuracy still suffered under some changes in observation conditions. The frozen core, 49,152 old decisions and all 699 withdrawal replays passed their checks. Preschool research only.
 
