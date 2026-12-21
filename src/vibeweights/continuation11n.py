@@ -76,12 +76,17 @@ class Pupil:
         require(obj.save() == (payload, expected), "unbound projection or evidence")
         return obj
 
+    def represent(self, text, x):
+        """Adapters may expose additional raw observations without replacing existing inputs."""
+        return x
+
     def inputs(self, text):
         x = features(text, self.meanings)
         if x is None:
             return None
         if self.arm == "blind":
             x = {k: v for k, v in x.items() if not k.startswith("meaning_")}
+        x = self.represent(text, x)
         signal = (x["number_0"], x["number_1"], x.get("meaning_0", 0.), 1.)
         for k, row in enumerate(self.projection):
             x[f"core:{k}"] = tanh(sum(a*b for a, b in zip(row, signal, strict=True)))
