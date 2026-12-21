@@ -10,7 +10,7 @@ import trial_rates07
 from vibeweights.school10 import digest, encode, require
 
 
-def propose(model, pool):
+def propose(model, pool, mixed=False):
     """Interpolate endpoint logits once. No label, verifier or extra forward."""
     validate(model, pool)
     logits = []
@@ -25,8 +25,12 @@ def propose(model, pool):
     negative = [i for i in order if logits[i] < 0]
     positive = sorted((i for i in order if logits[i] > 0), key=lambda i: -logits[i])
 
-    queries, used = [], set()
+    uncertain = sorted(range(32), key=lambda j: abs(logits[j]))
+    originals = uncertain[:4] if mixed else []
+    queries, used = [], set(originals)
     for lo, hi in zip(negative[:8], positive[:8]):
+        if len(queries) == 8-len(originals):
+            break
         width = logits[hi]-logits[lo]
         require(math.isfinite(width), "logit span overflow")
         t = -logits[lo]/width
@@ -37,35 +41,37 @@ def propose(model, pool):
     synthetic = len(queries)
     # Include the least certain unused observations when a pair is unavailable
     # or degenerates into a zero vector, duplicate or existing candidate.
-    for i in sorted(range(32), key=lambda j: abs(logits[j])):
-        if len(queries) == 8:
+    for i in uncertain:
+        if len(queries) == 8-len(originals):
             break
         if i not in used:
             queries.append(pool[i])
-    return queries, synthetic
+    return [pool[i] for i in originals]+queries, synthetic
 
 
-def train_generated(start, seed, inventory):
+def train_generated(start, seed, inventory, *, rate=.1, mixed=False):
     """Use the same menus and eight supervised updates per round as core11c."""
-    require(type(seed) is int, "invalid seed")
+    require(type(seed) is int and type(rate) is float and rate in (.1, 1.)
+            and type(mixed) is bool, "invalid design")
     menu = list(core11c.pools(seed))
     offered = {x for pool in menu for x in pool}
     require(len(menu) == 24 and len(offered) == 768 and offered.isdisjoint(inventory),
             "repeated or reserved signal")
-    origin = digest([core11c.VERSION, seed, .1, "generated", start, menu])
+    origin = digest([core11c.VERSION, seed, rate, "mixed" if mixed else "generated", start, menu])
     model = deepcopy(start)
     states, queries, labels = {}, [], []
     synthetic = 0
     for n, pool in enumerate(menu, 1):
-        batch, made = propose(model, pool)
+        batch, made = propose(model, pool, mixed)
+        offset = 4 if mixed else 0
         require(len(batch) == len(set(batch)) == 8 and
                 set(batch).isdisjoint(queries) and set(batch).isdisjoint(inventory) and
-                offered.isdisjoint(batch[:made]), "duplicate or reserved question")
+                offered.isdisjoint(batch[offset:offset+made]), "duplicate or reserved question")
         for x in batch:
             a, b, c, _ = x
             y = check("switch", x)
             require(type(y) is int and y == int(5*a-7*b+3*c > 0), "unverified label")
-            trial_rates07.step(model, "switch", (x, y), .1, 1.)
+            trial_rates07.step(model, "switch", (x, y), rate, 1.)
             labels.append(y)
         synthetic += made
         queries.extend(batch)
