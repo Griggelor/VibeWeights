@@ -81,7 +81,7 @@ def teach(base, head, event, probe, outage, ask, o, n, remove):
     return revised
 
 
-def course(base,seed,origin,mode,material,ask,*,resume=None,remove=None,selector=decide):
+def course(base,seed,origin,mode,material,ask,*,resume=None,remove=None,selector=decide,review=None):
     rows,orders,_ = material
     require(len(rows)==24, "wrong duration")
     token = digest([origin,mode])
@@ -106,9 +106,15 @@ def course(base,seed,origin,mode,material,ask,*,resume=None,remove=None,selector
             s,v,xs = selector(base,heads[o],mode,orders[o],past[o],pools[o],
                               incoming[o],axes[o],blocked)
             event[o] = dict(axis=axes[o],offer=offers[o],source=s,estimate=v,points=xs)
+        previous = heads
         heads = {o:teach(base,heads[o],event[o],probes[o],outage[o],ask,o,n,remove)
                  for o in ROLES}
         for o in ROLES:
+            if review is not None:
+                # The review sees only this learner's paid checks through this round.
+                pairs = [(row[1][o],e[o]["probe"]) for row,e in
+                         zip(rows[:n],events+[event],strict=True)]
+                event[o]["gain"] = review(base,previous[o],heads[o],pairs,mode)
             past[o].append((event[o]["source"],event[o]["gain"]))
         events.append(event)
         states.append(heads)
@@ -135,7 +141,7 @@ def cost(events,rows):
     return [updates,outage,invalid]
 
 
-def diagnose(base,seed,run,ask,seen,version=VERSION):
+def diagnose(base,seed,run,ask,seen,version=VERSION,alternatives=None):
     """Separate offline panels. These calls must never enter the policy history."""
     r = rng(version,"audit",seed)
     results = {o:[0]*7 for o in ROLES}
@@ -149,6 +155,8 @@ def diagnose(base,seed,run,ask,seen,version=VERSION):
             truth = [ask(o,x) for x in panel]
             actual = fsum((p-y)**2-(q-y)**2
                           for p,q,y in zip(before,after,truth,strict=True))/len(panel)
+            if alternatives is not None:
+                alternatives(n,o,actual)
             m = event[o]["gain"]
             log = results[o]
             log[0] += actual*m>0
