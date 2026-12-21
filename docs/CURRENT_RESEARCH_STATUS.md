@@ -1,4 +1,6 @@
-# Current research status · PT11E
+# Current research status · PT11F
+
+> **PT11F · 21 December 2026.** [Which questions help another learner?](PT11F_RESULTS.md) · [Final trial](evidence/pt11/direction11f.json). Two heads detected gaps in their observations and chose questions for their own teachers. With complementary gaps, adaptive selection beat restricted solo practice in 46 of 48 paired comparisons. With the same gap, both generated questions locally and won all 48. A consistent advantage over local generation remains unproven. The shared core and 65,536 old decisions stayed unchanged. Preschool research only.
 
 > **PT11E · 21 December 2026.** [When may two learners share examples?](PT11E_RESULTS.md) · [Final trial](evidence/pt11/mixed11e.json). Two local heads inferred all 64 anonymous role assignments from selected questions. Combining surprise with spatial coverage admitted 45 paired offers with 2,160 correct labels and blocked 34 clean remainders. An unseen exception can still pass. Free practice won in both compatible worlds. The shared core stayed frozen. No autonomous release.
 
