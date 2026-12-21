@@ -2,7 +2,9 @@
 
 20. Dezember 2026 · [Aktive Roadmap](ACTIVE_ROADMAP.md) · [Eigene Lernaufgaben und Gegenwelten](DREAMING_AND_SELF_TEACHING.md) · [Ausgangspunkt PT06S](PT06S_RESULTS.md)
 
-**Planungsentscheidung.** VibeWeights soll schrittweise Unterricht von der Vorschule bis zur Oberstufe durchlaufen. Die Leitfrage lautet, ob die Population dabei Wissen aus verschiedenen Fächern so verbindet, dass sie neue Situationen vorhersagen, Fehler eingrenzen und ihr Verständnis revidieren kann. Eine bestandene Prüfung allein beantwortet diese Frage noch nicht. Der Schulversuch ist geplant. Es gibt noch keinen vollständigen Korpus, keine zugewiesenen Schulnoten und keinen laufenden Unterricht.
+> **Stand 21. Dezember 2026.** [PT10F–J](PT10_FJ_RESULTS.md) erfüllt die vorab festgelegten Bedingungen für eine kleine beaufsichtigte PT11-Lektion. Die bisherigen Versuche prüfen ein kleines Netz und einen getrennten symbolischen Sprachleser. Die folgende Planung vom 20. Dezember beschreibt den größeren Bildungsweg.
+
+**Planungsentscheidung.** VibeWeights soll schrittweise Unterricht von der Vorschule bis zur Oberstufe durchlaufen. Die Leitfrage lautet, ob die Population dabei Wissen aus verschiedenen Fächern so verbindet, dass sie neue Situationen vorhersagen, Fehler eingrenzen und ihr Verständnis revidieren kann. Eine bestandene Prüfung allein beantwortet diese Frage noch nicht. Der umfassende Schulversuch ist geplant. Es gibt noch keinen vollständigen Korpus und keine zugewiesenen Schulnoten.
 
 ## Welche Art von Weltbild suchen wir?
 

@@ -73,7 +73,7 @@ def _loss(p, y):
     return -math.log(max(1.e-15, p if y else 1.-p))
 
 
-def choose(model, batch, strategy, step, probability, seed):
+def choose(model, batch, strategy, step, probability, seed, *, diagnosis=None):
     """No final scoring function or evaluation split is visible during choice."""
     menu, n = batch.menu, batch.round
     cost = {"updates": 0, "forwards": 0, "copies": 0, "kept_updates": 0}
@@ -115,7 +115,25 @@ def choose(model, batch, strategy, step, probability, seed):
         cost["kept_updates"] = 60
         return chosen, "all", utilities, cost
     else:
-        if strategy == "cycle":
+        if strategy == "remedy":
+            if n % 4 == 0:
+                for block in batch.probes:
+                    losses = [_loss(probability(model, block.subject, x), y) for x,y in block.rows]
+                    utilities.append(math.fsum(losses) / len(losses))
+                    cost["forwards"] += len(losses)
+            else:
+                require(isinstance(diagnosis, list) and len(diagnosis) == len(menu) and
+                        all(math.isfinite(d) for d in diagnosis), "missing diagnosis")
+                utilities = list(diagnosis)
+            order = sorted(range(len(menu)), key=utilities.__getitem__, reverse=True)
+            index = order[1 if n % 4 == 2 else 0]
+        elif strategy in ("old_only", "spaced"):
+            # Offset the alternating old sequence by the number of reviews.
+            if strategy == "old_only":
+                index = n % 2
+            else:
+                index = 2 if n % 4 == 3 else (n - n//4) % 2
+        elif strategy == "cycle":
             index = n % len(menu)
         elif strategy in ("repeat", "new"):
             index = len(menu)-1
@@ -228,10 +246,27 @@ class School:
             proposal.validate(self.subjects, verify)
             units = {"progress": 120, "direct": 120, "uncertain": 40,
                      "sparse_margin": 22, "sparse_error": 22, "direct11": 22}.get(self.strategy, 16)
+            diagnosis = None
+            if self.strategy == "remedy":
+                if n % 4 == 0:
+                    units += 24
+                else:
+                    # SQLite rows are one-based after the initial state.
+                    # Read only this quartet's original diagnostic receipt.
+                    anchor = n - n % 4 + 1
+                    records = self.db.execute(
+                        "SELECT n,parent,payload,model,stamp FROM lessons10 WHERE n BETWEEN ? AND ? ORDER BY n DESC",
+                        (anchor,n)).fetchall()
+                    require(len(records) == n-anchor+1, "missing diagnostic records")
+                    latest = parent
+                    for i, link, payload, state, stamp in records:
+                        require(latest == stamp == digest([i, link, payload, state]), "damaged diagnosis")
+                        latest = link
+                    diagnosis = json.loads(records[-1][2])["utility"]
             require(spent + units <= self.budget, "budget exceeded")
             before = digest(model)
             chosen, subject, values, cost = choose(model, proposal, self.strategy, step,
-                                                  probability, self.seed)
+                                                  probability, self.seed, diagnosis=diagnosis)
             require(units == 2*cost["updates"] + cost["forwards"], "cost mismatch")
             require(before == digest(model) and proposal.source == current_source(),
                     "input changed during evaluation")

@@ -1,5 +1,7 @@
 # VibeWeights
 
+> **PT10F–J · 21 December 2026.** [Remediation, evidence and retention](docs/PT10_FJ_RESULTS.md) · [Decision record](docs/evidence/pt10/gate10.json). All 18 scoped checks support a supervised PT11 pilot. The next course remains inactive. After 96 additional rounds, 90.36% and 89.65% of fresh tasks have all three prerequisites correct. Tutoring misses the relative advantage criterion against rotation. Shared source errors still preclude unsupervised use. The earlier entries below preserve prior decisions.
+
 > **PT10A–E · 21 December 2026.** [School trials and limits](docs/PT10_RESULTS.md) · [Plan](docs/PT10_PLAN.md). Corrected journals match full retraining at all eight starts, saving six of 24 rounds in this setup. Both sparse selectors beat matched direct practice, yet cheaper subject rotation still leads them. Two linked courses score 84.18% and 92.09%. The joint progression criterion fails. Unrestricted mechanisms require new evidence. Synthetic trials only.
 
 > **PT09B–E and PT10 · 21 December 2026.** [The first automated school trial](docs/PT09_10_RESULTS.md) found a 0.90 percentage point gain over rotating subjects, but a 0.42 point deficit against direct practice at equal modeled cost. The adaptive policy misses its promotion criterion. [Evidence withdrawal](docs/PT09_CORE.md) predicted all observed losses. [A missing rule](docs/PT09_HYPOTHESES.md) exposed confident errors. Synthetic research only.

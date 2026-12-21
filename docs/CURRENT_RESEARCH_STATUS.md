@@ -1,4 +1,6 @@
-# Current research status · PT10A–E
+# Current research status · PT10F–J
+
+> **PT10F–J · 21 December 2026.** [Remediation, evidence and retention](PT10_FJ_RESULTS.md) · [Decision record](evidence/pt10/gate10.json). All 18 scoped checks support a supervised PT11 pilot. The next course remains inactive. After 96 additional rounds, 90.36% and 89.65% of fresh tasks have all three prerequisites correct. Tutoring misses the relative advantage criterion against rotation. Shared source errors still preclude unsupervised use. The earlier entries below preserve prior decisions.
 
 > **PT10A–E · 21 December 2026.** [School trials and limits](PT10_RESULTS.md) · [Plan](PT10_PLAN.md). Corrected journals match full retraining at all eight starts, saving six of 24 rounds in this setup. Both sparse selectors beat matched direct practice, yet cheaper subject rotation still leads them. Two linked courses score 84.18% and 92.09%. The joint progression criterion fails. Unrestricted mechanisms require new evidence. Synthetic trials only.
 
