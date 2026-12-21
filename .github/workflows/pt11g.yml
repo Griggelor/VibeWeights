@@ -1,0 +1,51 @@
+name: PT11G personal progress and local revision
+on:
+  push:
+    branches: ['research/pt11g-learning-progress']
+    paths: ['src/vibeweights/*11g.py', 'scripts/*11g.py', 'tests/*11g.py', '.github/workflows/pt11g.yml']
+  pull_request:
+    paths:
+      - '.github/workflows/pt11g.yml'
+      - 'src/vibeweights/*11*.py'
+      - 'src/vibeweights/*10.py'
+      - 'scripts/*11*.py'
+      - 'scripts/trial_*10.py'
+      - 'scripts/trial_rates07.py'
+      - 'tests/*11*.py'
+      - 'docs/evidence/pt1[01]/*.json'
+      - 'docs/PT11G_RESULTS.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [progress11g, memory11g, revision11g]
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      TRIAL: ${{ matrix.trial }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test all preschool stages
+        if: matrix.trial == 'progress11g'
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Recompute and compare the entire report
+        run: |
+          python "scripts/trial_$TRIAL.py" --journal-dir "$RUNNER_TEMP/records" > "$RUNNER_TEMP/$TRIAL.json"
+          cmp "$RUNNER_TEMP/$TRIAL.json" "docs/evidence/pt11/$TRIAL.json"
+      - name: Check learned states with a second implementation
+        run: |
+          case "$TRIAL" in
+            progress11g) replay=replay11g ;;
+            memory11g) replay=replay_memory11g ;;
+            revision11g) replay=replay_revision11g ;;
+          esac
+          python "tests/$replay.py" --journal-dir "$RUNNER_TEMP/records" --report "docs/evidence/pt11/$TRIAL.json"

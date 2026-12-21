@@ -131,7 +131,7 @@ def cost(events,rows):
     for event,(_,_,slots) in zip(events,rows,strict=True):
         for o,item in event.items():
             require(len(item["labels"])==6 and len(item["probe"])==2 and
-                    None not in item["probe"] and item["gain"] is not None,"missing evidence")
+                    None not in item["probe"] and ("passes" in item or item["gain"] is not None),"missing evidence")
             for j,(x,y) in enumerate(zip(item["points"],item["labels"],strict=True)):
                 valid = scene.feasible(x)
                 require((y is not None)==(valid and j!=slots[o]),"incorrect charge")
