@@ -1,6 +1,6 @@
 # Lernfähigkeit über die jeweilige Schulstufe hinaus
 
-21. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [PT11H](PT11H_RESULTS.md)
+21. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [PT11I](PT11I_RESULTS.md) · [PT11H](PT11H_RESULTS.md)
 
 **Eine Grenze des aktuellen Versuchs darf nicht stillschweigend zur dauerhaften Grenze des Netzes werden.** Die Köpfe sollen erlernte Fähigkeiten behalten und ihre bisherigen Lernstrategien übertreffen können. Diese Leitlinie gilt für die folgenden Entwicklungsrunden.
 
@@ -27,5 +27,7 @@ Der Schutz des Weltbildkerns legt fest, **wer welche Änderung übernehmen darf*
 - [PT11H1–4](PT11H_PLAN.md) verwendet beliebig lange Fehlerverläufe und getrennte Rückfragen. Der Wert für eine Trennung bleibt ein Versuchsparameter. Die zweite Lehrquelle gilt in diesem Aufbau als verlässlich.
 - [PT11H5](PT11H_ARCHIVE.md) bietet mit jeder Runde mehr frühere Stände an. Das vollständige Archiv kostet Zeit und ist anfällig für Fehlentscheidungen bei zu wenigen Kontrollfällen. Es ist kein allgemeiner Standard für den Betrieb.
 - [PT11H6](PT11H_GROWTH.md) erweitert den privaten Ausgang mit trainierbaren radialen Neuronen. Das Modul hat keine feste Obergrenze der Breite und akzeptiert unterschiedliche Eingabedimensionen. Der Versuch verwendet vier Eingabewerte einschließlich Bias, einen kleinen Ausgangskopf, zwei Radien und höchstens eine Erweiterung je Runde. Die Breite wird gewählt. Die neuronale Bauform und der Lehrplan stammen weiterhin von außen.
+- [PT11I1–6](PT11I_PLAN.md) erlaubt weitere Kandidaten mit eigener Kennung. Jeder neue Weg darf ohne vorherige Bewertung gewinnen. Die Köpfe lernen eine Korrektur aus getrennten späteren Aufgaben, auch für verworfene Vorschläge. Diese Korrektur hilft bislang nicht zuverlässig in jeder Lage.
+- [PT11I7](PT11I_COMPOSITION.md) erprobt, wie die Köpfe selbst neue Folgen aus beobachteten Schritten bilden. Der Versuch finanziert eine Folge mit bis zu vier Schritten pro Runde ab der zweiten. Die Vorschlagsfunktion akzeptiert größere Budgets und neue Operationen. Die Ausführung verwendet ausschließlich vom Host bereitgestellte Operationen. Der Gewinn gegenüber festen und zufälligen Angeboten trägt in der nichtlinearen Lage.
 
-**Nächste offene Frage.** Wie lernt ein Kopf, ob ihm ein zusätzlicher Parameter, eine neue Erfahrung oder ein früherer Stand mehr hilft? Das lässt sich erst beurteilen, wenn die zur Auswahl verwendeten Kontrollfälle von der späteren Erfolgsmessung getrennt bleiben.
+**Nächste offene Frage.** Wie entscheidet ein Kopf, ob er zusätzliche Möglichkeiten prüfen oder zunächst länger beobachten sollte? Eine erfolglose Wahl darf nicht zum dauerhaften Ausschluss einer Methode führen. Beim Vergleich müssen auch die Kosten verworfener Kandidaten und spätere verlorene Entscheidungen zählen.

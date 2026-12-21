@@ -1,4 +1,6 @@
-# Current research status · PT11H
+# Current research status · PT11I
+
+> **PT11I · 21 December 2026.** [Six learning choices and self-composed updates](PT11I_RESULTS.md) · [Design principles](LEARNING_CAPACITY.md). Heads can keep training, recall an earlier state, add neurons, start a specialist, ask for help or collect more evidence. On the nonlinear task, composing their own updates yielded 4,273 joint hits versus 4,010 with fixed options and 4,053 with random combinations. Fixed options still led in the other two settings. All 32,768 old decisions were unchanged and 256 withdrawals matched fresh training. Preschool research only.
 
 > **PT11H · 21 December 2026.** [Changing evidence and private growth](PT11H_RESULTS.md) · [Design principles](LEARNING_CAPACITY.md). Learners questioned surprising answers, revisited older states and added private radial units. On a nonlinear task, all 32 heads exceeded four added units and reached 5,410 joint hits versus 5,143 with a four-unit limit. A fresh private start helped after lasting reversals. Large archives hurt in stable settings. The shared core stayed frozen, 49,152 old decisions were unchanged and 240 withdrawals matched retraining. Preschool research only.
 
