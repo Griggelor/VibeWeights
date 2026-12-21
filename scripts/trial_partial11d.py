@@ -52,7 +52,7 @@ def detect(labels):
     return options[0] if len(options)==1 else None
 
 
-def schedule(seed, relation):
+def schedule(seed, relation, count=4):
     r = rng(VERSION,"offer",seed)
     result = []
     for _ in range(21):
@@ -62,7 +62,7 @@ def schedule(seed, relation):
             plane = []
             if relation is not None:
                 axis = relation[0]
-                plane = [x[:axis]+(0.,)+x[axis+1:] for x in raw[:16]]
+                plane = [x[:axis]+(0.,)+x[axis+1:] for x in raw[:4*count]]
             group[owner] = (raw,plane)
         result.append(group)
     return result
@@ -83,8 +83,8 @@ def choose(view, rows, size):
     return [rows[i] for i in sorted(ranked[:size])]
 
 
-def learn(base, start, menus, relation, mode, teacher):
-    require(mode in MODES and len(menus)==21, "incomplete course")
+def learn(base, start, menus, relation, mode, teacher, count=4):
+    require(mode in MODES and len(menus)==21 and count in (2,4), "incomplete course")
     state, forwarded, selections = deepcopy(start), [], []
     work = dict(forwards=0,labels=0,updates=0)
     for groups in menus:
@@ -92,10 +92,10 @@ def learn(base, start, menus, relation, mode, teacher):
         free = mode=="free" or relation is None
         for o in OWNERS:
             raw,plane = groups[o]
-            require(len(raw)==32 and (free or len(plane)==16), "wrong offer")
+            require(len(raw)==32 and (free or len(plane)==4*count), "wrong offer")
             view = local(base,*state[o])
             selected[o] = (choose(view,raw,8) if free else
-                           choose(view,plane,4)+choose(view,raw[16:],4))
+                           choose(view,plane,count)+choose(view,raw[4*count:],8-count))
             work["forwards"] += 32
         for o in OWNERS:
             labeled[o] = [(x,teacher(o,x)) for x in selected[o]]
@@ -104,16 +104,16 @@ def learn(base, start, menus, relation, mode, teacher):
         selections.append(selected)
         for o,peer in (("a","b"),("b","a")):
             own = labeled[o]
-            incoming = own[:4]
+            incoming = own[:count]
             if not free and mode in ("joint","to_"+o):
                 axis, inverse = relation
-                incoming = [(x, y ^ int(inverse)) for x,y in labeled[peer][:4]]
+                incoming = [(x, y ^ int(inverse)) for x,y in labeled[peer][:count]]
                 require(all(x[axis]==0 for x,_ in incoming), "outside supported plane")
                 forwarded.extend((o,x,y) for x,y in incoming)
-            batch = [sample for pair in zip(own[:4],incoming,strict=True) for sample in pair]+own[4:]
+            batch = [sample for pair in zip(own[:count],incoming,strict=True) for sample in pair]+own[count:]
             state[o] = update(base,state[o],batch)
             work["updates"] += len(batch)
-    require(work==dict(forwards=1344,labels=336,updates=504), "budget mismatch")
+    require(work==dict(forwards=1344,labels=336,updates=42*(8+count)), "budget mismatch")
     return json.loads(encode(state)), forwarded, digest(selections)
 
 
@@ -201,6 +201,10 @@ def decision(worlds):
                 axis,inverse = relation
                 require(type(axis) is int and axis in range(3) and type(inverse) is bool
                         and row["counterexample"] is True, "unsupported relation")
+            else:
+                require(row["counterexample"] is None and len(set(row["selections"].values()))==1
+                        and all(len({tuple(z) for z in row["scores"][p].values()})==1
+                                for p in ("after","fresh")), "fallback mismatch")
             for key,(n,wrong) in row["audit"].items():
                 expected = 0 if relation is None or key in ("free","repeat") else 168 if key=="joint" else 84
                 require(n==expected and type(wrong) is int and 0<=wrong<=n, "invalid audit")

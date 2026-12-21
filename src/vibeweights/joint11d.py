@@ -77,10 +77,7 @@ def check_row(row):
                 require(not changed and indices==offers==0, "peer leak")
 
 
-def check_stories(group):
-    stories = group["stories"]
-    require(set(stories)=={"gated","solo","blind","swapped","linear_gated","full","later"},
-            "missing story control")
+def check_panels(stories):
     for arms in stories.values():
         require(set(arms)=={"hard","selective","withdrawn","oracle","withdrawn_oracle"},
                 "missing story arm")
@@ -99,6 +96,13 @@ def check_stories(group):
         require(arms["oracle"]["strict"]==CASES and arms["hard"]["abstain"]==0
                 and arms["hard"]["wrong"]>=arms["selective"]["wrong"]>=arms["withdrawn"]["wrong"]
                 and arms["selective"]["abstain"]<=arms["withdrawn"]["abstain"], "invalid consensus")
+
+
+def check_stories(group):
+    stories = group["stories"]
+    require(set(stories)=={"gated","solo","blind","swapped","linear_gated","full","later"},
+            "missing story control")
+    check_panels(stories)
     for r in group["rows"]:
         counts(r["story"],768)
     paired = [sum(x) for x in zip(*(r["story"] for r in group["rows"]),strict=True)]
