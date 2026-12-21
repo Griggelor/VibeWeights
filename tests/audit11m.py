@@ -41,6 +41,8 @@ def audit(data):
     require(data.get("protocol") == "pt11m-v1", "protocol must be pt11m-v1")
     rows = data.get("rows")
     require(isinstance(rows, list) and len(rows) == 16, "rows must contain 16 starts")
+    require(data.get("autonomous_release") is False and data.get("grade_one") is False,
+            "unexpected release")
     seeds = set()
     totals = {a: 0 for a in ARMS}
     for ri, row in enumerate(rows):
@@ -51,7 +53,7 @@ def audit(data):
         seeds.add(seed)
         require(isinstance(row.get("base"), str) and len(row["base"]) == 64 and all(c in "0123456789abcdef" for c in row["base"]), f"{w}.base: expected lowercase 64-hex digest")
         require(row.get("old") == 1024 and type(row.get("old")) is int, f"{w}.old must be 1024")
-        require(row.get("withdrawals") == [True, True], f"{w}.withdrawals must be [true,true]")
+        require(row.get("withdrawals") == [True, True] and all(x is True for x in row["withdrawals"]), f"{w}.withdrawals must be [true,true]")
         require(row.get("restart") is True, f"{w}.restart must be true")
         arms = row.get("arms")
         require(isinstance(arms, dict) and set(arms) == set(ARMS), f"{w}.arms must contain exactly {ARMS}")
@@ -91,6 +93,8 @@ def audit(data):
                 require(type(n) is int and 0 <= n <= 128, f"{w}.{arm}.exam.{key}: expected integer in [0,128]")
             require(exam["exact"] == 128, f"{w}.{arm}.exam.exact must be 128")
             require(exam.get("unknown") is True, f"{w}.{arm}.exam.unknown must be true")
+            require(exam["a"] + exam["b"] - 128 <= exam["joint"] <= min(exam["a"], exam["b"]),
+                    "impossible joint score")
             totals[arm] += exam["joint"]
     comparisons = data.get("comparisons")
     require(isinstance(comparisons, dict) and set(comparisons) == set(ARMS) - {"long"}, "comparisons must cover every non-long arm")

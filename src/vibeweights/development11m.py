@@ -26,7 +26,8 @@ class Population:
         require(mode in ARMS, "unknown arm")
         self.base = digest(base)
         self.mode = mode
-        self.projection = tuple(tuple(w) for w in base["shared"])
+        self._source = encode(base)
+        self._projection = tuple(tuple(w) for w in base["shared"])
         require(self.projection and all(len(w) == 4 and all(isfinite(x) for x in w)
                                         for w in self.projection), "invalid shared input")
         self.words = Lexicon()
@@ -34,7 +35,30 @@ class Population:
         self.reused = [0, 0]
         self.active = [{0}, {0}]
 
+    @property
+    def projection(self):
+        return self._projection
+
+    def protected(self):
+        original = json.loads(self._source)
+        require(digest(original) == self.base and
+                self.projection == tuple(tuple(w) for w in original["shared"]), "changed projection")
+        return original
+
+    def retained(self, subject, signals):
+        """Read a pre-school head using the same immutable input as the new learners."""
+        from math import exp
+        saved = self.protected()
+        require(subject in saved["heads"], "unknown prior subject")
+        weights = saved["heads"][subject]
+        def decide(x):
+            hidden = [tanh(sum(a*b for a, b in zip(row, x, strict=True))) for row in self.projection]
+            z = sum(a*b for a, b in zip(weights[:-1], hidden, strict=True)) + weights[-1]
+            return int(1/(1+exp(-max(-40., min(40., z)))) >= .5)
+        return [decide(x) for x in signals]
+
     def state(self):
+        self.protected()
         return dict(base=self.base, mode=self.mode, words=self.words.state(),
                     heads=[h.state() for h in self.heads], reused=self.reused[:],
                     active=[sorted(s) for s in self.active])
@@ -94,12 +118,12 @@ class Population:
                 self.active[i].add(now)
 
 
-def choose(mode, history):
+def choose(mode, history, available=ACTIONS):
     if mode == "fixed":
-        return "a1"
+        return "a1" if "a1" in available else "skip1"
     key = "later" if mode == "long" else "first"
     losses = estimate((0.,), [((0.,), item[key]) for item in history], local=False)
-    return min(ACTIONS, key=lambda a: round(losses.get(a, 0.), 12))
+    return min(available, key=lambda a: round(losses.get(a, 0.), 12))
 
 
 def follow(start, action, block):
@@ -127,7 +151,6 @@ class Course:
         self.pupil = Population(base, mode)
         self._events = []
         self._history = []
-        self._ids = set()
         self._stamp = self._seal()
 
     def _seal(self):
@@ -141,24 +164,29 @@ class Course:
     def history(self):
         return deepcopy(self._history)
 
+    @property
+    def sources(self):
+        return frozenset(block["source"] for block, _ in self._events)
+
     def commit(self, block, *, parent, approved, forced=None):
         require(self._seal() == parent == self.receipt and digest(block) == approved,
                 "stale or unapproved lesson")
         mode = self.pupil.mode
         require(set(block) == {"source", "facts", "offers", "rows"} and
                 type(block["source"]) is str and block["source"].strip() and
-                block["source"] not in self._ids and type(block["facts"]) is list and
-                set(block["offers"]) == {"a", "b"} and type(block["rows"]) is list and
+                block["source"] not in self.sources and type(block["facts"]) is list and
+                type(block["offers"]) is dict and set(block["offers"]) <= {"a", "b"} and type(block["rows"]) is list and
                 block["rows"], "invalid or repeated lesson")
         start = deepcopy(self.pupil)
         for item in block["facts"]:
             require(start.words.observe(item), "invalid evidence")
         controlled = mode in ("linear", "blind")
-        require(forced in ACTIONS if controlled else forced is None, "invalid control")
-        action = forced if controlled else choose(mode, self._history)
+        options = tuple(a for a in ACTIONS if a.startswith("skip") or a[0] in block["offers"])
+        require(forced in options if controlled else forced is None, "invalid control")
+        action = forced if controlled else choose(mode, self._history, options)
         first, later = {}, {}
         work = 0
-        for option in ((action,) if controlled else ACTIONS):
+        for option in ((action,) if controlled else options):
             candidate, early, late = follow(start, option, block)
             work += sum(h.stats()["examples"]-p.stats()["examples"]
                         for h, p in zip(candidate.heads, start.heads, strict=True))
@@ -170,13 +198,12 @@ class Course:
                       retained=sum(h.stats()["examples"]-p.stats()["examples"]
                                    for h, p in zip(future.heads, start.heads, strict=True)),
                       extra=int(not action.startswith("skip")),
-                      exposed=(2 if not controlled else int(not action.startswith("skip"))),
+                      exposed=(len(block["offers"]) if not controlled else int(not action.startswith("skip"))),
                       tasks=len(block["rows"]), stream=digest(block["rows"]),
                       stats=[h.stats() for h in future.heads], reused=future.reused[:],
                       state=digest(future.state()))
         self._events.append([deepcopy(block), forced])
         self._history.append(record)
-        self._ids.add(block["source"])
         self.pupil = future
         self._stamp = self._seal()
         return self.receipt
@@ -202,13 +229,17 @@ class Course:
     def withdraw(self, base, source, field, index, *, parent):
         """Rebuild from the approved prefix and remaining teaching, including branch choices."""
         require(self._seal() == parent == self.receipt and self.pupil.base == digest(base)
-                and source in self._ids and field in ("rows", "facts")
-                and type(index) is int and index >= 0, "unauthorized revision")
+                and source in self.sources, "unauthorized revision")
+        require((field in ("rows", "facts") and type(index) is int and index >= 0) or
+                (field == "offers" and index in ("a", "b")), "invalid revocation")
         require(self.pupil.mode not in ("linear", "blind"), "rebuild controls from new choices")
         result = Course(base, self.school, self.pupil.mode)
         for block, _ in deepcopy(self._events):
             if block["source"] == source:
-                require(index < len(block[field]), "missing item")
+                require(index in block[field] if field == "offers" else index < len(block[field]),
+                        "missing item")
                 del block[field][index]
+                if not block["rows"]:
+                    continue  # revoke a block that no longer has a follow-up
             result.commit(block, parent=result.receipt, approved=digest(block))
         return result

@@ -142,6 +142,8 @@ def one(seed, folder=None):
 
     # Open the exam only after all choices, shadow trajectories and repairs are frozen.
     items = list(exam(seed))
+    if folder:
+        (folder/f"{seed}-exam.json").write_text(encode([base, items]), encoding="utf-8")
     arms = {}
     for mode, course in runs.items():
         record = course.history
@@ -153,6 +155,9 @@ def one(seed, folder=None):
             block["gained"] = sum(a < b for a, b in zip(previous, hits, strict=True))
             previous = hits
         require(result["exact"] == 128 and result["unknown"], "semantic reference failed")
+        for s, expected in zip(SUBJECTS, before, strict=True):
+            signals = [x for x, _ in examples(s, VERSION+"-old", 256, seed)]
+            require(course.pupil.retained(s, signals) == expected, "integrated old answer changed")
         saved = course.save()
         if folder:
             (folder/f"{seed}-{mode}.json").write_text(saved, encoding="utf-8")

@@ -1,4 +1,3 @@
-import copy
 import unittest
 
 import sys
@@ -32,7 +31,7 @@ def fixture():
         row_arms = {arm: {"blocks": blocks[arm], "exam": {"a": 110, "b": 110, "joint": 100, "exact": 128, "unknown": True}} for arm in ARMS}
         rows.append({"seed": seed, "base": f"{seed:064x}", "old": 1024, "withdrawals": [True, True], "restart": True, "arms": row_arms})
     comparisons = {arm: {"delta": 0, "wins": 0, "passed": False} for arm in ARMS if arm != "long"}
-    return {"protocol": "pt11m-v1", "rows": rows, "comparisons": comparisons}
+    return {"autonomous_release": False, "grade_one": False, "protocol": "pt11m-v1", "rows": rows, "comparisons": comparisons}
 
 
 class AuditTests(unittest.TestCase):
