@@ -1,0 +1,9 @@
+# PT11B · Gezielte Rückfragen zum Schalter
+
+21. Dezember 2026 · Zusatzversuch nach [PT11A](evidence/pt11/preschool11.json). Dort waren im neuen Satz 132 von 3.072 Schalterentscheidungen falsch, mit exakter Schalterinformation alle Geschichten richtig. Die früheren Messungen bleiben unverändert. Dieses Dokument legt vorab eine neue Prüfung fest.
+
+Von jedem der 16 verteilten PT11A-Stände nach Runde 96 drei Kopien bilden. Eine bleibt unverändert. Die anderen erhalten jeweils 24 neue Runden mit 32 neuen unabhängigen dreidimensionalen Signalen. Vor jeder Auswahl alle 32 Wahrscheinlichkeiten ermitteln. Acht Beispiele mit geringstem Abstand zu 0,5 gegen die ersten acht des zufälligen Stroms. Nur für diese acht die Lehrperson befragen. Ausgewählte Signale in ursprünglicher Reihenfolge lernen. Keine Prüfaufgabe zur Fragewahl. Pro übendem Arm 768 Vorhersagen und 192 Updates, kein Unterricht im ausgesparten Fach.
+
+Danach pro Start 128 neue Signalpaare mit umgekehrtem Vorzeichen in allen sechs Welten. Neue Namen. Abwechselnd nach der verdeckten Dose und einer anderen Dose fragen. Die Schilder wechseln vor der bedingten Handlung. Die Dosenidentität und die Anfangsmenge müssen trotz Ablenkung stimmen. Wie zuvor vollständige Treffer einschließlich Schalter messen und verdeckte Fehler ausweisen. Zusätzlich vor und nach den Übungen dasselbe ausgesparte Fach über je 256 neue Eingaben prüfen.
+
+Ein Vorteil der gezielten Rückfrage erfordert einen positiven Saldo und mindestens neun Startsiege gegenüber **beiden** Vergleichsarmen. Im ausgesparten Fach höchstens zwei Prozentpunkte Nettoverlust gegenüber dem unveränderten Stand. Vorherigen Versuch weder ersetzen noch umwerten. Kein automatischer Wechsel der Unterrichtsstrategie. Bei fehlerhafter Herkunft, Überschneidung, fehlenden Entscheidungen oder verändertem Ausgangsstand abbrechen.
