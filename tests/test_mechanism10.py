@@ -49,6 +49,34 @@ class MechanismTests(unittest.TestCase):
         else:
             self.fail("no ambiguous scenario")
 
+    def test_target_excluded_and_missing_information_specific(self):
+        for target in CASES:
+            for w in wirings():
+                h = Hardware("w",1,w.k,w.inner,w.outer)
+                seen = []
+                def observe(case):
+                    self.assertNotEqual(case,target)
+                    self.assertNotIn(case,seen)
+                    seen.append(case)
+                    return h.output(case)
+                result = run_session(target,observe,self.fail,"w",1,2,"none")
+                if result["answer"] is None:
+                    self.assertEqual(result["status"],"unidentifiable")
+                    self.assertTrue(result["missing_components"])
+                    self.assertEqual({m.output(target) for m in result["survivors"]},{0,1})
+                else:
+                    self.assertEqual(result["answer"],h.output(target))
+                seen.clear()
+                requested = []
+                def source(component):
+                    self.assertNotIn(component,requested)
+                    requested.append(component)
+                    return read_sources(h,component)
+                result = run_session(target,observe,source,"w",1,2,"adaptive")
+                self.assertEqual(result["answer"],h.output(target))
+                self.assertLessEqual(len(requested),3)
+                self.assertLessEqual(len(seen),4)
+
     def test_selector_lexical(self):
         self.assertEqual(choose_case(wirings(), reversed(CASES)), choose_case(wirings(), CASES))
 

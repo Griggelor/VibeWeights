@@ -126,6 +126,22 @@ jobs:
           python -m json.tool results/remedy10.json > /dev/null
           ref=docs/evidence/pt10/remedy10.json
           if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/remedy10.json; fi
+      - name: sensor10
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_sensor10.py
+          python scripts/trial_sensor10.py > results/sensor10.json
+          python -m json.tool results/sensor10.json > /dev/null
+          ref=docs/evidence/pt10/sensor10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/sensor10.json; fi
+      - name: gate10
+        if: ${{ !cancelled() }}
+        run: |
+          PT10_RESULTS_DIR=results python -m pytest -q tests/test_gate10.py
+          python scripts/trial_gate10.py --results results > results/gate10.json
+          python -m json.tool results/gate10.json > /dev/null
+          ref=docs/evidence/pt10/gate10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/gate10.json; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
