@@ -1,4 +1,6 @@
-# Development status · PT11I
+# Development status · PT11J
+
+> **PT11J · 21 December 2026.** [Choosing how much to verify and train](PT11J_RESULTS.md) · [Design principles](LEARNING_CAPACITY.md). Heads can revisit rejected alternatives and assess frozen updates four rounds later. At the same comparison budget, checking two paths thoroughly beat adaptive allocation by 427 joint hits after a switch. Optional extra training helped after that switch but hurt when a familiar rule returned. The open policy skipped only 20 of 4,096 opportunities. All 49,152 old decisions were unchanged and 624 withdrawals matched fresh training. Preschool research only.
 
 > **PT11I · 21 December 2026.** [Six learning choices and self-composed updates](PT11I_RESULTS.md) · [Design principles](LEARNING_CAPACITY.md). Heads can keep training, recall an earlier state, add neurons, start a specialist, ask for help or collect more evidence. On the nonlinear task, composing their own updates yielded 4,273 joint hits versus 4,010 with fixed options and 4,053 with random combinations. Fixed options still led in the other two settings. All 32,768 old decisions were unchanged and 256 withdrawals matched fresh training. Preschool research only.
 
