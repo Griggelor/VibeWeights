@@ -1,4 +1,6 @@
-# Development status · PT11M
+# Development status · PT11N
+
+> **PT11N · 22 December 2026.** [What transfers after 1,000 lessons?](PT11N_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 16 starts, active questioning produced 788 joint hits on 2,048 unseen two-step cases. Repeating known examples produced 822. In a separate experiment with a supplied event interface, carrying a learned state forward solved both sides of 722 of 1,024 causal pairs. Interrupting that handover reduced the count to 153. All 16,384 protected decisions and 80 withdrawal checks passed. Independent discovery of the event structure remains open.
 
 > **PT11M · 21 December 2026.** [Longitudinal teaching and private method discovery](PT11M_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Learned word effects added 242 joint hits on held-out pairs. Long-horizon choice trailed immediate feedback by 12. On a separate balanced task, composing numerical expressions yielded 1,869/2,048 joint hits with a strong arithmetic prior. Without absolute-value primitives, three of 16 new starts built a successful squared-sum test. Recursive search won only seven starts against flat search. All 49,152 old decisions and 64 withdrawal checks passed across three trials. Controlled preschool research only.
 
