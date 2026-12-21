@@ -1,0 +1,36 @@
+name: PT11 supervised preschool
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/preschool11.yml'
+      - 'src/vibeweights/*11.py'
+      - 'src/vibeweights/*10.py'
+      - 'scripts/*11.py'
+      - 'scripts/trial_*10.py'
+      - 'scripts/trial_rates07.py'
+      - 'tests/test_*11.py'
+      - 'docs/evidence/pt1[01]/*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check controls, withdrawal and journal integrity
+        run: python -m unittest discover -s tests -p 'test_*11.py'
+      - name: Reproduce both experiments from the PT10 learner
+        run: |
+          for name in preschool11 questions11
+          do
+            python "scripts/trial_$name.py" > "$RUNNER_TEMP/$name.json"
+            cmp "$RUNNER_TEMP/$name.json" "docs/evidence/pt11/$name.json"
+          done

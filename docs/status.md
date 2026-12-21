@@ -1,4 +1,6 @@
-# Development status · PT06S
+# Development status · PT11A/B
+
+> **PT11A/B · 21 December 2026.** [First supervised preschool lesson](PT11_RESULTS.md) · [Story scores](evidence/pt11/preschool11.json) · [Question selection](evidence/pt11/questions11.json). A learned switch controls one event in a German story. 2,940/3,072 complete answers on new stories, twelve fewer than nearest-example retrieval. In a separate follow-up, uncertainty sampling beats random practice by 138/24,576, with 42/4,096 fewer retained answers than before practice. Object tracking and arithmetic use fixed rules. Preschool continues under supervision. Earlier entries record previous decisions.
 
 > **Research plan · 20 December 2026.** [Roadmap through PT15](ACTIVE_ROADMAP.md) · [School curriculum and world models](EDUCATION_AND_WORLD_MODEL.md) · [Self-directed questions and imagined worlds](DREAMING_AND_SELF_TEACHING.md). PT06T is next. The school programme and autonomous learning cycles remain proposals.
 
