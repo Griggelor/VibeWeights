@@ -1,6 +1,6 @@
 # VibeWeights · Entwicklungsroadmap
 
-21. Dezember 2026 · [Ergebnisse PT07](PT07_RESULTS.md) · [Wissensrevision](PT08_CAPACITY_RESULTS.md) · [Evolution](PT08_PROBATION.md) · [Fragewahl](PT09_QUESTIONS.md) · [Forschungsfunde](GROUNDING_AND_TASK_SELECTION.md) · [PT06S](PT06S_RESULTS.md) · [Korrekturdialog](PT06S_DIALOG.md) · [PT06R](PT06R_RESULTS.md) · [Versuchsdialog](PT06R_DIALOG.md) · [PT06N](PT06N_RESULTS.md) · [Unterricht](PT06N_INQUIRY.md) · [Varianten](PT06V_RESULTS.md) · [Lernmechanismen](PT06M_MECHANISMS.md) · [Sprachlernen](PT06L_RESULTS.md) · [Übergabe](HANDOFF_PT06L.md) · [Bisheriger Stand](HANDOFF_PT06.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
+21. Dezember 2026 · [PT09B–E und PT10](PT09_10_RESULTS.md) · [Ergebnisse PT07](PT07_RESULTS.md) · [Wissensrevision](PT08_CAPACITY_RESULTS.md) · [Evolution](PT08_PROBATION.md) · [Fragewahl](PT09_QUESTIONS.md) · [Forschungsfunde](GROUNDING_AND_TASK_SELECTION.md) · [PT06S](PT06S_RESULTS.md) · [Korrekturdialog](PT06S_DIALOG.md) · [PT06R](PT06R_RESULTS.md) · [Versuchsdialog](PT06R_DIALOG.md) · [PT06N](PT06N_RESULTS.md) · [Unterricht](PT06N_INQUIRY.md) · [Varianten](PT06V_RESULTS.md) · [Lernmechanismen](PT06M_MECHANISMS.md) · [Sprachlernen](PT06L_RESULTS.md) · [Übergabe](HANDOFF_PT06L.md) · [Bisheriger Stand](HANDOFF_PT06.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
 
 **Nächstes Ziel ist ein verlässlicher, per Sprache unterrichtbarer lokaler Experte.** Bestätigte Regeln sollen über einen Neustart hinweg anwendbar, korrigierbar und widerrufbar bleiben. Neue Situationen müssen auch dann richtig beantwortet werden, wenn die fertige Antwort nie vorgegeben wurde. Unbekannte oder mehrdeutige Fälle sollen zu einer Enthaltung oder Rückfrage führen. Eine einzige Lernlinie hat Vorrang.
 
@@ -32,6 +32,7 @@
 - [PT08A/B](PT08_CAPACITY_RESULTS.md) hat 256 Korrekturen in zwei Formulierungen und getrennt davon 1.024 belegte Adressen über 16 Seiten geprüft. Die Revision eines Ausgangsfakts sperrt genau drei abhängige Schlüsse im Testgraphen. Herkunftsgruppen werden vom Host vorgegeben.
 - [PT08 Erprobung](PT08_PROBATION.md) erreicht 16/16 bei Nachkommen, vollständiger Kanalsuche und direktem Unterricht. Vier Wiederherstellungen gelungen. Ein eigenständiger Mutationsvorteil bleibt offen.
 - [PT09 Vorstudie](PT09_QUESTIONS.md) stellt in 96/96 unterscheidbaren Fällen eine trennende Frage. Die feste Regel erzielt dasselbe günstiger. Dauerhaftes Weltwissen und selbstständige Unterrichtsgestaltung sind weiter Forschungsziele.
+- [PT09B–E und PT10](PT09_10_RESULTS.md) zeigen, welche Antworten von einem Beleg abhängen, und stoppen unergiebige Fragen. Die erste Schule prüft Wiederaufnahme, Quellenwechsel und sieben Lehrpläne. Probeupdates verfehlen bei gleicher Modellarbeit die vorab gesetzte Hürde. Bei unbekannter Parität liegen alle fünf Prognosen der Informationsstrategie falsch.
 
 ## Nächste Entwicklungsschritte
 
@@ -50,7 +51,7 @@ Die [Nachrechnung zu mini-AGI](CONTINUAL_LEARNING_MINI_AGI.md) macht die untersc
 | PT10–PT15 | Unterricht nach Lernfortschritt und Rückfällen erproben. Eigene Traumaufgaben gegen gleich teure Wiederholung und Fachwechsel testen. | Eine alte Fähigkeit vollständig aussparen. Abschlussdaten bleiben der Unterrichtssteuerung verborgen. Die Wirkung nach längeren Pausen erneut messen. |
 | Bei nachgewiesener Lücke | Einen kleinen neuen Experten mit einer affinen Relay-Schicht zwischen kompatiblen Spenderabschnitten prüfen. | Gegen Identität, ungepaarte Anker, zusätzliche Tiefe desselben Elternteils, direkten Unterricht und soziale Kooperation vergleichen. Nutzung ohne vollständige Spendermodelle nachweisen. |
 
-**Priorität** – Die bewährte Einladungsrate beibehalten. Das ausgesparte Fach braucht einen eigenen Schutztest. Das nächste Experiment verbindet gültige Wissenspfade und die Fragewahl. Zusätzliche Fremdgewichte bleiben an einen konkreten Kompetenzbedarf gebunden.
+**Priorität** – Direktes Üben bleibt die Kostenreferenz. Als Nächstes falsch sichere Übertragungen bei unvollständigem Regelraum begrenzen und die Kosten zusätzlicher Gegenfragen mitzählen. Dann bereits gelernte Folgen eines Widerrufs prüfen. Das ausgesparte Fach und seltene Aufgaben bleiben getrennte Kontrollen. Die normale Einladungsrate bleibt erhalten. Zusätzliche Fremdgewichte bleiben an einen konkreten Kompetenzbedarf gebunden.
 
 ### Verlässlicher Unterricht und eigenes Fragen
 
