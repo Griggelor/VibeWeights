@@ -1,4 +1,6 @@
-# Development status · PT11K
+# Development status · PT11L
+
+> **PT11L · 21 December 2026.** [Trusting memories and private ranking rules](PT11L_RESULTS.md) · [Design principles](LEARNING_CAPACITY.md). Keeping earlier learned ranking rules alongside the latest one improved joint hits in all four settings, by 291 after the nonlinear switch. Against the three original advisers alone, results were mixed. High-disagreement questions lost to low-disagreement questions at the same answer budget in all four totals. The initial trust correction overused the archive. A learned multiplier reduced that effect. All 65,536 old decisions stayed unchanged and 832 withdrawals matched fresh training. Preschool research only.
 
 > **PT11K · 21 December 2026.** [When to trust a previous decision](PT11K_RESULTS.md) · [Design principles](LEARNING_CAPACITY.md). When a familiar rule returned, access to private archives added 1,489 joint hits in the first round and 151 at the end. Under sustained reversal, it cost 260 final hits. Growing private scoring functions changed 1,777 choices and reduced final joint hits in all four settings. Heads used more than eight rounds of evidence 544 times with an expanding review period. All 49,152 old decisions were unchanged. All 624 withdrawals matched fresh training. Preschool research only.
 
