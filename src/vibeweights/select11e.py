@@ -40,9 +40,23 @@ def coverage(offers, initial):
     require(type(initial) is list and len(initial) == 8 and all(map(_point, initial)),
             "expected eight calibration points")
     _check(offers, initial)
-    nearest = {i:min(_squared(x, y) for y in initial) for i, (x, _) in enumerate(offers)}
-    chosen = []
-    for _ in range(BUDGET):
+    return _extend(offers, initial, [])
+
+
+def mixed(offers, initial, probabilities):
+    """Prioritize 16 surprising messages, then fill the remaining spatial gaps."""
+    chosen = surprise(offers, probabilities)[:16]
+    require(type(initial) is list and len(initial)==8 and all(map(_point, initial)),
+            "expected eight calibration points")
+    _check(offers, initial)
+    return _extend(offers, initial, chosen)
+
+
+def _extend(offers, initial, chosen):
+    known = initial + [offers[i][0] for i in chosen]
+    nearest = {i:min(_squared(x, y) for y in known)
+               for i, (x, _) in enumerate(offers) if i not in chosen}
+    while len(chosen)<BUDGET:
         i = min(nearest, key=lambda j: (-round(nearest[j], 12), j))
         chosen.append(i)
         del nearest[i]

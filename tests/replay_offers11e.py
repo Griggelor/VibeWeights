@@ -1,6 +1,6 @@
-"""Audit PT11E5 from retained per-world records, without loading a score report.
+"""Audit PT11E5 or PT11E6 from per-world records, without loading a score report.
 
-PYTHONPATH=src python tests/replay_offers11e.py --journal-dir DIR
+PYTHONPATH=src python tests/replay_offers11e.py --journal-dir DIR [--mixed]
 """
 import argparse
 from collections import Counter
@@ -14,6 +14,7 @@ from test_exchange_audit11d import infer, learn
 
 WORLDS = ("near", "far", "unrelated", "gap", "slit", "inner", "island", "noise")
 METHODS = ("surprise", "coverage", "random")
+MIXED_METHODS = ("mixed", "priority", "random", "coverage", "surprise")
 
 
 def teacher(seed, world):
@@ -43,23 +44,29 @@ def teacher(seed, world):
 def choose(seed, o, method, initial, offers, core, pair):
     if method == "random":
         return stream(f"pt11e5-v1:random:{seed}:{o}").sample(range(64),40)
-    if method == "surprise":
+    selected = []
+    if method in ("surprise", "mixed", "priority"):
         scores = [abs(infer(core,pair,v)[1]-y) for v,y in offers]
-        return sorted(range(64), key=scores.__getitem__, reverse=True)[:40]
+        ranked = sorted(range(64), key=lambda i:round(scores[i],12), reverse=True)
+        if method == "surprise":
+            return ranked[:40]
+        selected = ranked[:16]
 
     # Recompute every nearest neighbour distance after each new question.
-    seen = list(initial)
-    remaining = list(range(64))
-    selected = []
-    for _ in range(40):
-        best = max(remaining, key=lambda i:min(math.dist(offers[i][0], v) for v in seen))
+    seen = list(initial) + [offers[i][0] for i in selected]
+    remaining = [i for i in range(64) if i not in selected]
+    while len(selected) < 40:
+        def distance(i):
+            nearest = min(math.dist(offers[i][0], v) for v in seen)
+            return round(nearest**2,12)
+        best = max(remaining, key=distance)
         remaining.remove(best)
         seen.append(offers[best][0])
         selected.append(best)
     return selected
 
 
-def review(seed, method, data, core, truth, inputs, stats):
+def review(seed, method, data, core, truth, inputs, stats, chronological):
     case = data["cases"][method]
     heads = {"own":{}, "blind":{}}
     wrong = []
@@ -72,6 +79,8 @@ def review(seed, method, data, core, truth, inputs, stats):
         questions = [[i, truth(o,offers[i][0])] for i in ids]
         check(questions == case["checked"][o], method, o, "questions or confirmations")
         mismatches += sum(y != offers[i][1] for i,y in questions)
+        if chronological:
+            questions.sort()
         confirmed = [(offers[i][0],y) for i,y in questions]
         remainder = [row for i,row in enumerate(offers) if i not in ids]
         check(len(remainder) == 24, method, o, "wrong size of remainder")
@@ -107,7 +116,26 @@ def review(seed, method, data, core, truth, inputs, stats):
         stats[key+"_both"] += both
 
 
-def reconstruct(seed, world, data, base, inputs, stats):
+def counterexample(data, prior, truth, stats):
+    """Flip only one answer at A. All observable evidence must stay fixed."""
+    case = data["cases"]["mixed"]
+    if not case["released"]:
+        return
+    offers = data["offers"]["a"]
+    checked = dict(case["checked"]["a"])
+    rest = [x for i,(x,_) in enumerate(offers) if i not in checked]
+    point = rest[0]
+    def alternate(x):
+        return truth("a",x) ^ int(tuple(x) == tuple(point))
+    check(all(alternate(x) == truth("a",x) for x in prior), "prior evidence changed")
+    check(all(alternate(offers[i][0]) == y == offers[i][1] for i,y in checked.items()),
+          "inspection evidence changed")
+    check(sum(alternate(x) != y for x,y in offers) == 1 and case["audit"] == [0,0],
+          "expected one hidden error")
+    stats["counterexamples"] += 1
+
+
+def reconstruct(seed, world, data, base, inputs, stats, mixed):
     truth = teacher(seed,world)
     offset = stream(f"pt11e-v1:offset:{seed}").uniform(.03,.23)
     samples = []
@@ -132,8 +160,10 @@ def reconstruct(seed, world, data, base, inputs, stats):
     check(axis == data["axis"] and inverse is data["inverse"], "plane or polarity")
     check(all(math.dist(a,b)<1.e-14 for a,b in zip(samples[axis],data["initial"],strict=True)),
           "initial plane")
-    check(set(data["cases"]) == set(METHODS), "incomplete comparisons")
+    methods = MIXED_METHODS if mixed else METHODS
+    check(set(data["cases"]) == set(methods), "incomplete comparisons")
     seen = [x for group in samples for x in group]
+    prior = list(seen)
     offered = {o:[] for o in ROLES}
     r = stream(f"pt11e-v1:offers:{seed}")
     for _ in range(16):
@@ -144,6 +174,8 @@ def reconstruct(seed, world, data, base, inputs, stats):
             restricted = uncertain(core,heads[sender],plane,4)
             general = uncertain(core,heads[sender],raw[16:],4)
             batch = [(x,truth(sender,x)) for x in restricted+general]
+            if sender == "a":
+                prior.extend(x for x,_ in batch)
             heads[sender] = learn(core,heads[sender],batch)
             offered[receiver].extend([x,y^int(inverse)] for x,y in batch[:4])
     check(len(set(map(tuple,seen+inputs))) == len(seen)+len(inputs), "contamination")
@@ -156,14 +188,18 @@ def reconstruct(seed, world, data, base, inputs, stats):
     stats["proposals"] += 1
     # Carry the independently learned states through all remaining checks.
     replay = dict(data, origin=heads, offers=offered)
-    for method in METHODS:
-        review(seed, method, replay, core, truth, inputs, stats[method])
+    for method in methods:
+        review(seed, method, replay, core, truth, inputs, stats[method],
+               chronological=mixed and method != "priority")
+    if mixed and world in ("near","far"):
+        counterexample(replay, prior, truth, stats["mixed"])
 
 
-def audit(folder):
-    totals = {w:dict(proposals=0,skipped=0,max_abs_error=0.,**{k:Counter() for k in METHODS})
+def audit(folder, mixed=False):
+    methods = MIXED_METHODS if mixed else METHODS
+    totals = {w:dict(proposals=0,skipped=0,max_abs_error=0.,**{k:Counter() for k in methods})
               for w in WORLDS}
-    for seed in range(821,837):
+    for seed in (range(841,857) if mixed else range(821,837)):
         r = stream(f"pt11e5-v1:exam:{seed}")
         inputs = [signal(r) for _ in range(256)] + [project(signal(r),2) for _ in range(256)]
         base = None
@@ -173,7 +209,7 @@ def audit(folder):
             check(base is None or base == journal["base"], seed, world, "changed base")
             base = journal["base"]
             try:
-                reconstruct(seed, world, journal["data"], base, inputs, totals[world])
+                reconstruct(seed, world, journal["data"], base, inputs, totals[world], mixed)
             except ValueError as exc:
                 raise ValueError(f"{seed}/{world}: {exc}") from exc
     return totals
@@ -182,4 +218,6 @@ def audit(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--journal-dir", type=Path, required=True)
-    print(encode(audit(parser.parse_args().journal_dir)))
+    parser.add_argument("--mixed", action="store_true", help="PT11E6, seeds 841–856")
+    args = parser.parse_args()
+    print(encode(audit(args.journal_dir, args.mixed)))

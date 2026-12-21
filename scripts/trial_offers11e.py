@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 
 import trial_permission11e as first
-from lesson11e import (OWNERS, calibrate, forecasts, free_start, initial, material,
+from lesson11e import (OWNERS, calibrate, forecasts, free_start, material,
                        menus, plane, raw, teacher)
 from preschool_course11 import freeze
 from trial_joint11d import reserve, ROOT
@@ -17,12 +17,13 @@ from vibeweights.guard11e import seal, restore
 from vibeweights.local11c import local
 from vibeweights.permit11e import authorize, release
 from vibeweights.school10 import digest, encode, require
-from vibeweights.select11e import surprise, coverage, DISTANCES
+from vibeweights.select11e import surprise, coverage, mixed, DISTANCES
 
 VERSION = "pt11e5-v1"
 SEEDS = tuple(range(821,837))
 WORLDS = first.WORLDS+("island","noise")
 MODES = ("surprise","coverage","random")
+MIXED = ("mixed","priority",*MODES)
 ARMS = ("own","blind","accepted")
 
 
@@ -88,12 +89,15 @@ def build_offers(seed,relation,lessons,corrupt):
     return offers
 
 
-def inspect(base,seed,ctx,origin,initial_rows,offers,ask,mode):
-    require(mode in MODES,"unknown strategy")
+def inspect(base,seed,ctx,origin,initial_rows,offers,ask,mode,chronological=False):
+    require(mode in MIXED,"unknown strategy")
     chosen = {}
     for o in OWNERS:
         rows = offers[o]
-        if mode=="surprise":
+        if mode in ("mixed","priority"):
+            probs = forecasts(base,origin[o],[x for x,_ in rows])
+            chosen[o] = mixed(rows,initial_rows,probs)
+        elif mode=="surprise":
             chosen[o] = surprise(rows,forecasts(base,origin[o],[x for x,_ in rows]))
         elif mode=="coverage":
             chosen[o] = coverage(rows,initial_rows)
@@ -113,7 +117,8 @@ def inspect(base,seed,ctx,origin,initial_rows,offers,ask,mode):
         raise ValueError("stale grant after withdrawal")
     require(release(context,offers,revoked,authorize(context,offers,revoked)) is None,
             "revoked evidence authorized transfer")
-    observed = {o:[(offers[o][i][0],y) for i,y in checked[o]] for o in OWNERS}
+    ordered = {o:sorted(checked[o]) if chronological else checked[o] for o in OWNERS}
+    observed = {o:[(offers[o][i][0],y) for i,y in ordered[o]] for o in OWNERS}
     current = {o:update(base,origin[o],observed[o]) for o in OWNERS}
     # Blind is a disposable control. The live path obtains its batch only from release().
     rest = {o:[v for i,v in enumerate(offers[o]) if i not in set(chosen[o])] for o in OWNERS}
@@ -126,7 +131,8 @@ def inspect(base,seed,ctx,origin,initial_rows,offers,ask,mode):
     return dict(models=models,checked=checked,released=approved is not None,receipt=receipt),rest
 
 
-def prepare(base,seed,world,inventory):
+def prepare(base,seed,world,inventory,revised=False):
+    modes = MIXED if revised else MODES
     stamp = digest(base)
     ask = oracle(seed,world)
     seen = inventory.copy()
@@ -141,7 +147,7 @@ def prepare(base,seed,world,inventory):
         for batch in group.values():
             for x in batch:
                 reserve(seen,x)
-    ctx = f"{VERSION}-{seed}-{world}"
+    ctx = f"{VERSION}-{seed}-{world}"+("-mixed" if revised else "")
     history,proof,rel = calibrate(base,seed,ctx,cal,ask)
     heads = restore(base,ctx,3,history,*proof)
     if rel is not None:
@@ -160,14 +166,15 @@ def prepare(base,seed,world,inventory):
     if rel is None:
         now,tail = study(base,origin,last,ask)
         final = practice(base,now,tail)
-        for m in MODES:
+        for m in modes:
             cases[m] = dict(models={k:final for k in ARMS},released=False,checked=None,
                             receipt=digest([context,tail]))
             remaining[m] = {o:[] for o in OWNERS}
     else:
         offers = build_offers(seed,rel,lessons,world=="noise")
-        for m in MODES:
-            cases[m],remaining[m] = inspect(base,seed,context,origin,cal[rel[0]],offers,ask,m)
+        for m in modes:
+            cases[m],remaining[m] = inspect(
+                base,seed,context,origin,cal[rel[0]],offers,ask,m,revised and m!="priority")
     for m,case in cases.items():
         events = history+[dict(origin=context,receipt=case["receipt"])]
         record = seal(base,ctx+m,4,case["models"]["accepted"],events)
@@ -197,6 +204,19 @@ def assess(base,seed,world,trial,folder):
         case.update(audit=audit,results={k:v[:3] for k,v in scores.items()})
         result["methods"][m] = dict(released=case["released"],audit=audit,found=found,
                                     results=scores,receipt=case["receipt"])
+    if "mixed" in cases:
+        require(cases["mixed"]["checked"]==cases["priority"]["checked"]
+                and cases["mixed"]["released"]==cases["priority"]["released"],
+                "order changed the decision")
+        if world in first.VALID and cases["mixed"]["released"]:
+            point,offered = remaining["mixed"]["a"][0]
+            inspected = [offers["a"][i][0] for i,_ in cases["mixed"]["checked"]["a"]]
+            def alternative(x):
+                return ask("a",x)^int(x==point)
+            # All original inputs were disjoint from the other head's offers.
+            require(point not in inspected and all(alternative(x)==ask("a",x) for x in inspected)
+                    and alternative(point)!=offered==ask("a",point), "invalid counterexample")
+            result["counterexample"] = True
     if folder is not None:
         data = (None if rel is None else dict(initial=cal[rel[0]],offers=offers,origin=origin,
                     cases=cases,axis=rel[0],inverse=rel[1]))
@@ -205,22 +225,24 @@ def assess(base,seed,world,trial,folder):
     return result
 
 
-def one(base,seed,inventory,folder=None):
+def one(base,seed,inventory,folder=None,revised=False):
     stamp = digest(base)
     before = first.legacy(base,seed,inventory)
-    frozen = {w:prepare(base,seed,w,inventory) for w in WORLDS}
+    frozen = {w:prepare(base,seed,w,inventory,revised) for w in WORLDS}
     require(stamp==digest(base) and before==first.legacy(base,seed,set()),"old subject changed")
     return {w:assess(base,seed,w,frozen[w],folder) for w in WORLDS}
 
 
-def decision(worlds):
+def decision(worlds,revised=False):
+    modes = MIXED if revised else MODES
+    seeds = tuple(range(841,857)) if revised else SEEDS
     require(set(worlds)==set(WORLDS),"missing worlds")
     summary = {}
     safe,better,learned = True,True,True
     for w,rows in worlds.items():
-        require([r["seed"] for r in rows]==list(SEEDS),"wrong starts")
+        require([r["seed"] for r in rows]==list(seeds),"wrong starts")
         for r in rows:
-            require(set(r["methods"])==set(MODES),"missing selection policy")
+            require(set(r["methods"])==set(modes),"missing selection policy")
             if r["relation"] is not None:
                 axis,inv = r["relation"]
                 require(type(axis) is int and axis in range(3) and type(inv) is bool,"bad proposal")
@@ -240,11 +262,17 @@ def decision(worlds):
                 for a,b,j,s,p in [r["free"],*results.values()]:
                     require(all(type(v) is int and 0<=v<=512 for v in (a,b,j,s,p))
                             and max(0,a+b-512)<=j<=min(a,b) and s+p==j and max(s,p)<=256,"scores")
-            require(evidence[0]==evidence[1]==evidence[2],"different offer populations")
+            require(all(x==evidence[0] for x in evidence),"different offer populations")
+            if revised:
+                methods = r["methods"]
+                require(all(methods["mixed"][k]==methods["priority"][k]
+                            for k in ("released","found","audit")),"changed inspection")
+                if w in first.VALID and methods["mixed"]["released"]:
+                    require(r["counterexample"] is True,"missing counterexample")
             if w=="noise":
                 require(evidence[0]==[1,1],"bad fault control")
         summary[w] = {}
-        for m in MODES:
+        for m in modes:
             cases = [r["methods"][m] for r in rows]
             stats = dict(grants=sum(c["released"] for c in cases),
                          unsafe=sum(c["released"] and any(c["audit"]) for c in cases),
@@ -257,7 +285,7 @@ def decision(worlds):
                      for r,c in zip(rows,cases,strict=True)]
                 stats[k] = dict(delta=sum(d),wins=sum(v>0 for v in d),ties=d.count(0))
             summary[w][m] = stats
-        main = summary[w]["surprise"]
+        main = summary[w]["mixed" if revised else "surprise"]
         safe &= main["unsafe"]==0
         if w in first.VALID:
             safe &= main["grants"]==16
@@ -268,8 +296,10 @@ def decision(worlds):
             better &= main["unsafe"]<=summary[w]["random"]["unsafe"]
     def unsafe(m):
         return sum(summary[w][m]["unsafe"] for w in WORLDS[3:])
+    wins = (all(unsafe("mixed")<unsafe(k) for k in MODES) if revised
+            else unsafe("surprise")<unsafe("random"))
     return dict(worlds=summary,safety_pass=safe,learning_pass=learned,
-                detection_pass=better and unsafe("surprise")<unsafe("random"),
+                detection_pass=better and wins,
                 autonomous_release=False,grade_one=False)
 
 
