@@ -9,6 +9,7 @@ from copy import deepcopy
 import json
 from math import fsum, isfinite, tanh
 
+from .discovery11m import Discovery
 from .meaning11m import Lexicon, parse_question
 from .method11m import Learner
 from .school10 import digest, encode, require
@@ -19,11 +20,14 @@ ACTIONS = ("a1", "a2", "b1", "b2", "skip1", "skip2")
 ARMS = ("long", "short", "fixed", "linear", "blind")
 
 
+EXTRA = ("compose", "single")
+
+
 class Population:
     """Copy only immutable input weights. No writable reference to the host model."""
 
     def __init__(self, base, mode):
-        require(mode in ARMS, "unknown arm")
+        require(mode in ARMS + EXTRA, "unknown arm")
         self.base = digest(base)
         self.mode = mode
         self._source = encode(base)
@@ -33,6 +37,7 @@ class Population:
         self.words = Lexicon()
         self.heads = [Learner(grow=mode != "linear") for _ in range(2)]
         self.reused = [0, 0]
+        self.discovery = [Discovery(mode == "compose") for _ in self.heads] if mode in EXTRA else []
         self.active = [{0}, {0}]
 
     @property
@@ -59,9 +64,13 @@ class Population:
 
     def state(self):
         self.protected()
-        return dict(base=self.base, mode=self.mode, words=self.words.state(),
+        state = dict(base=self.base, mode=self.mode, words=self.words.state(),
                     heads=[h.state() for h in self.heads], reused=self.reused[:],
                     active=[sorted(s) for s in self.active])
+
+        if self.discovery:
+            state["discovery"] = deepcopy([d.state() for d in self.discovery])
+        return state
 
     def features(self, text):
         parsed = parse_question(text)
@@ -101,7 +110,10 @@ class Population:
         pair = self.inputs(text)
         if pair is None:
             return None
-        return [h.predict(x) for h, x in zip(self.heads, pair, strict=True)]
+        neural = [h.predict(x) for h, x in zip(self.heads, pair, strict=True)]
+        if self.discovery:
+            return [d.predict(x, p) for d, x, p in zip(self.discovery, pair, neural, strict=True)]
+        return neural
 
     def teach(self, text, labels, passes):
         require(type(labels) is list and len(labels) == 2 and
@@ -112,6 +124,8 @@ class Population:
                 return
             for i, (h, x, y) in enumerate(zip(self.heads, pair, labels, strict=True)):
                 prior = h.stats()["selected"]
+                if self.discovery:
+                    self.discovery[i].observe(x, y, h.predict(x))
                 h.learn(x, y)
                 now = h.stats()["selected"]
                 self.reused[i] += int(now != prior and now in self.active[i])
@@ -119,7 +133,7 @@ class Population:
 
 
 def choose(mode, history, available=ACTIONS):
-    if mode == "fixed":
+    if mode == "fixed" or mode in EXTRA:
         return "a1" if "a1" in available else "skip1"
     key = "later" if mode == "long" else "first"
     losses = estimate((0.,), [((0.,), item[key]) for item in history], local=False)
@@ -186,11 +200,11 @@ class Course:
         action = forced if controlled else choose(mode, self._history, options)
         first, later = {}, {}
         work = 0
-        for option in ((action,) if controlled else options):
+        for option in ((action,) if controlled or mode in EXTRA else options):
             candidate, early, late = follow(start, option, block)
             work += sum(h.stats()["examples"]-p.stats()["examples"]
                         for h, p in zip(candidate.heads, start.heads, strict=True))
-            if not controlled:
+            if not controlled and mode not in EXTRA:
                 first[option], later[option] = early, late
             if option == action:
                 future = candidate
@@ -198,7 +212,7 @@ class Course:
                       retained=sum(h.stats()["examples"]-p.stats()["examples"]
                                    for h, p in zip(future.heads, start.heads, strict=True)),
                       extra=int(not action.startswith("skip")),
-                      exposed=(len(block["offers"]) if not controlled else int(not action.startswith("skip"))),
+                      exposed=(len(block["offers"]) if not controlled and mode not in EXTRA else int(not action.startswith("skip"))),
                       tasks=len(block["rows"]), stream=digest(block["rows"]),
                       stats=[h.stats() for h in future.heads], reused=future.reused[:],
                       state=digest(future.state()))

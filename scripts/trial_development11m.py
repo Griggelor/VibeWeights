@@ -113,7 +113,7 @@ def revision(base, course, blocks, n, field):
     revised = course.withdraw(base, blocks[n]["source"], field, 0, parent=course.receipt)
     amended = deepcopy(blocks)
     del amended[n][field][0]
-    independent, _ = study(base, course.school, "long", amended)
+    independent, _ = study(base, course.school, course.pupil.mode, amended)
     require(revised.save() == independent.save() and revised.receipt != course.receipt and
             revised.history[:n] == course.history[:n], "failed to rebuild")
     return revised
