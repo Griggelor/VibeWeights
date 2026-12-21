@@ -1,4 +1,6 @@
-# Development status · PT11A/B
+# Development status · PT11C
+
+> **PT11C · 21 December 2026.** [Protecting the shared core and choosing questions](PT11C_RESULTS.md) · [Final comparison](evidence/pt11/projected11c.json). In a controlled switch task, four local weights retained 7,951/8,192 correct decisions on new inputs after further lessons, versus 7,966 with a full private copy. Uncertainty sampling beat random selection. Self-designed exercises missed the criterion. Routing is given, and the teacher supplies labels. The next supervised preschool trial will test local updates in multi-event stories.
 
 > **PT11A/B · 21 December 2026.** [First supervised preschool lesson](PT11_RESULTS.md) · [Story scores](evidence/pt11/preschool11.json) · [Question selection](evidence/pt11/questions11.json). A learned switch controls one event in a German story. 2,940/3,072 complete answers on new stories, twelve fewer than nearest-example retrieval. In a separate follow-up, uncertainty sampling beats random practice by 138/24,576, with 42/4,096 fewer retained answers than before practice. Object tracking and arithmetic use fixed rules. Preschool continues under supervision. Earlier entries record previous decisions.
 

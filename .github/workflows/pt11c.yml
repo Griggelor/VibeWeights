@@ -1,0 +1,43 @@
+name: PT11C core protection and active inquiry
+on:
+  push:
+    branches: ['research/pt11c-core-inquiry']
+    paths: ['src/vibeweights/*11c.py', 'scripts/*11c.py', 'tests/test_*11c.py', '.github/workflows/pt11c.yml']
+  pull_request:
+    paths:
+      - '.github/workflows/pt11c.yml'
+      - 'src/vibeweights/*11*.py'
+      - 'src/vibeweights/*10.py'
+      - 'scripts/*11*.py'
+      - 'scripts/trial_*10.py'
+      - 'scripts/trial_rates07.py'
+      - 'tests/test_*11*.py'
+      - 'docs/evidence/pt1[01]/*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [pt11c, local11c, projected11c]
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check both preschool stages
+        if: matrix.trial == 'pt11c'
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Recompute and compare the entire report
+        env:
+          TRIAL: ${{ matrix.trial }}
+        run: |
+          python "scripts/trial_$TRIAL.py" > "$RUNNER_TEMP/$TRIAL.json"
+          cmp "$RUNNER_TEMP/$TRIAL.json" "docs/evidence/pt11/$TRIAL.json"
