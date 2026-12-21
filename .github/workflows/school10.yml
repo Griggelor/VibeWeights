@@ -54,6 +54,22 @@ jobs:
           python -m json.tool results/hypotheses09.json > /dev/null
           ref=docs/evidence/pt09/hypotheses09.json
           if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/hypotheses09.json; fi
+      - name: bridge10
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_bridge10.py
+          python scripts/trial_bridge10.py > results/bridge10.json
+          python -m json.tool results/bridge10.json > /dev/null
+          ref=docs/evidence/pt10/bridge10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/bridge10.json; fi
+      - name: school10
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_school10.py
+          python scripts/trial_school10.py > results/school10.json
+          python -m json.tool results/school10.json > /dev/null
+          ref=docs/evidence/pt10/school10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/school10.json; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
