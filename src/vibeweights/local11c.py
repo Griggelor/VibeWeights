@@ -1,7 +1,8 @@
 """One private change in the direction represented by the switch readout."""
 import math
+import json
 
-from .school10 import require
+from .school10 import digest, encode, require
 
 
 def direction(head):
@@ -32,3 +33,21 @@ def local(current, head, offset):
     rows = [[x+a*d for x,d in zip(row,offset,strict=True)]
             for row,a in zip(matrix(current),u,strict=True)]
     return dict(shared=rows, heads={"switch":list(head)})
+
+
+def pack(base, payload, selections, seed):
+    """Seal a local update for one origin. Keep the receipt with the trusted host."""
+    head, offset = json.loads(payload)
+    local(base, head, offset)
+    body = encode(["pt11c5-switch", seed, digest(base), selections, head, offset])
+    return body, digest(body)
+
+
+def restore(base, body, receipt, seed, selections):
+    """Load at the original parent. Applying it to a later core is a separate test."""
+    require(digest(body) == receipt, "damaged local update")
+    tag, origin, parent, queries, head, offset = json.loads(body)
+    require((tag,origin,parent,queries) == ("pt11c5-switch",seed,digest(base),selections),
+            "wrong local update")
+    local(base,head,offset)
+    return head, offset

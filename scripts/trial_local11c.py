@@ -4,6 +4,7 @@ from pathlib import Path
 import tempfile
 
 import core11c as core
+from vibeweights.pt11c import decision as validate_parent
 from imagine11c import train_generated
 from preschool_course11 import freeze
 from trial_pt11c import changes, flags, follow, panel, prerequisites
@@ -69,7 +70,7 @@ def assess(seed, frozen):
                 require(all(got[s]==control[s] for s in SUBJECT_ORDER[1:]), "leaked private state")
                 scores[phase][key] = changes(baseline["switch"],got["switch"])
             scores[phase]["old"] = [changes(baseline[s],control[s]) for s in SUBJECT_ORDER[1:]]
-    return dict(scores=scores, synthetic=counts)
+    return dict(seed=seed, scores=scores, synthetic=counts)
 
 
 def compare(rows, phase, left, right):
@@ -78,9 +79,15 @@ def compare(rows, phase, left, right):
 
 
 def decision(rows):
-    require(len(rows)==len(SEEDS), "missing start")
+    require(tuple(r["seed"] for r in rows)==SEEDS, "missing or repeated start")
     for row in rows:
+        require(set(row["synthetic"]) == {"generated","mixed"} and
+                all(type(row["synthetic"][k]) is int and 0 <= row["synthetic"][k] <= cap
+                    for k,cap in (("generated",192),("mixed",96))), "invalid design count")
         scores = row["scores"]
+        for name in ("fresh_before","same_before"):
+            require(len(scores[name]) == 5 and all(type(v) is int and 0 <= v <= size for v,size
+                    in zip(scores[name], [SWITCH]+[OLD]*4)), "invalid baseline")
         for phase in PHASES:
             source = scores["fresh_before" if phase=="fresh" else "same_before"]
             group = scores[phase]
@@ -112,7 +119,8 @@ def decision(rows):
 def aggregate(rows):
     parent = json.loads((Path(__file__).resolve().parents[1]/"docs/evidence/pt11/pt11c.json")
                         .read_text(encoding="utf-8"))
-    require(parent["parent"] == prerequisites() and not set(SEEDS).intersection(parent["seeds"]),
+    require(validate_parent(parent) == parent["decision"] and
+            parent["parent"] == prerequisites() and not set(SEEDS).intersection(parent["seeds"]),
             "wrong comparison")
     return dict(protocol="pt11c4-v1", parent=digest(parent), seeds=SEEDS, rows=rows,
                 subjects=SUBJECT_ORDER, decision=decision(rows))

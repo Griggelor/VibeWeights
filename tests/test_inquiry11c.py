@@ -15,7 +15,7 @@ finally:
 
 class InquiryTests(unittest.TestCase):
     def setUp(self):
-        self.model = net.initial(411)
+        self.model = net.initial(1411)
         self.model["heads"]["switch"] = [1., -2., 3., -4., 0.]
         stream = net.rng("inquiry11c-unit")
         self.pool = [tuple(stream.uniform(-1, 1) for _ in range(3))+(1.,)
@@ -89,7 +89,7 @@ class InquiryTests(unittest.TestCase):
             forward.assert_not_called()
 
     def test_broken_model_and_invalid_probabilities(self):
-        for bad in (None, {}, {"shared":[], "heads":{}}, net.initial(411)):
+        for bad in (None, {}, {"shared":[], "heads":{}}, net.initial(1411)):
             with self.assertRaises(ValueError):
                 policy.choose(bad, self.pool, "uncertain")
         for invalid in (float("nan"), float("inf"), -.1, 1.1, True):
