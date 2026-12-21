@@ -37,6 +37,9 @@ jobs:
       - name: Test all preschool stages
         if: matrix.trial == 'change11h'
         run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Verify the nine PT11H tables
+        if: matrix.trial == 'change11h'
+        run: python tests/check_tables11h.py
       - name: Recompute and compare the entire report
         run: |
           python "scripts/trial_$TRIAL.py" --journal-dir "$RUNNER_TEMP/records" > "$RUNNER_TEMP/$TRIAL.json"
