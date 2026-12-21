@@ -17,7 +17,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         python: ['3.12', '3.13']
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: ${{ matrix.os == 'windows-latest' && 35 || 20 }}
     env:
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
@@ -33,7 +33,23 @@ jobs:
           python -m pip install safetensors==0.7.0 pytest==9.0.2
           python -m pip install -e .
           python -m pip check
+      # Reproduce the unchanged BF16 case early. Scope the oneDNN ISA
+      # ceiling to pytest on hosted Windows runners, not application jobs.
+      - name: Windows CPU details and early PT02 BF16 check
+        if: runner.os == 'Windows'
+        env:
+          ONEDNN_MAX_CPU_ISA: AVX2
+        run: |
+          Get-CimInstance Win32_Processor | Select-Object Name, Manufacturer
+          python -c "import torch; print(torch.__version__, torch.backends.cpu.get_cpu_capability(), torch.backends.mkldnn.is_available())"
+          python -m pytest -q tests/test_learn_pt02.py::test_tiny_frozen_replay_and_updates
+      - name: Verify checked-in weights and run suite (Windows)
+        if: runner.os == 'Windows'
+        env:
+          ONEDNN_MAX_CPU_ISA: AVX2
+        run: python -m pytest -q --junitxml=ci-results.xml
       - name: Verify checked-in weights and run suite
+        if: runner.os != 'Windows'
         run: python -m pytest -q --junitxml=ci-results.xml
       - name: Explicit CPU device population probe
         run: python scripts/probe_population_device.py --device cpu --output device-probe.json
