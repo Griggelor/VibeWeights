@@ -1,7 +1,7 @@
-name: PT09 evidence and PT10 school and transfer
+name: PT09 evidence and PT10 school readiness
 on:
   push:
-    branches: ['research/pt10-transfer-repair']
+    branches: ['research/pt10-remediation-readiness']
     paths: ['src/vibeweights/**', 'scripts/**', 'tests/**', '.github/workflows/school10.yml']
   pull_request:
     paths:
@@ -21,7 +21,7 @@ permissions:
 jobs:
   trials:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       OMP_NUM_THREADS: '1'
       MKL_NUM_THREADS: '1'
@@ -102,6 +102,30 @@ jobs:
           python -m json.tool results/curriculum10.json > /dev/null
           ref=docs/evidence/pt10/curriculum10.json
           if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/curriculum10.json; fi
+      - name: mechanism10
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_mechanism10.py
+          python scripts/trial_mechanism10.py > results/mechanism10.json
+          python -m json.tool results/mechanism10.json > /dev/null
+          ref=docs/evidence/pt10/mechanism10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/mechanism10.json; fi
+      - name: readiness10
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_readiness10.py
+          python scripts/trial_readiness10.py > results/readiness10.json
+          python -m json.tool results/readiness10.json > /dev/null
+          ref=docs/evidence/pt10/readiness10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/readiness10.json; fi
+      - name: remedy10
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_remedy10.py
+          python scripts/trial_remedy10.py > results/remedy10.json
+          python -m json.tool results/remedy10.json > /dev/null
+          ref=docs/evidence/pt10/remedy10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/remedy10.json; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
