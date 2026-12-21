@@ -1,0 +1,54 @@
+name: PT11D joint learning and core isolation
+on:
+  push:
+    branches: ['research/pt11d-joint-preschool']
+    paths: ['src/vibeweights/*11d.py', 'scripts/*11d.py', 'tests/test_*11d.py', 'tests/replay11d.py', '.github/workflows/pt11d.yml']
+  pull_request:
+    paths:
+      - '.github/workflows/pt11d.yml'
+      - 'src/vibeweights/*11*.py'
+      - 'src/vibeweights/*10.py'
+      - 'scripts/*11*.py'
+      - 'scripts/trial_*10.py'
+      - 'scripts/trial_rates07.py'
+      - 'tests/test_*11*.py'
+      - 'tests/replay11d.py'
+      - 'tests/check_tables11d.py'
+      - 'docs/PT11D_RESULTS.md'
+      - 'docs/evidence/pt1[01]/*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [joint11d, partial11d, revision11d]
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check preschool stages
+        if: matrix.trial == 'joint11d'
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Verify the numeric report tables
+        if: matrix.trial == 'joint11d'
+        run: python tests/check_tables11d.py
+      - name: Recompute and compare the entire report
+        env:
+          TRIAL: ${{ matrix.trial }}
+        run: |
+          if [[ "$TRIAL" == joint11d ]]; then
+            python scripts/trial_joint11d.py --journal-dir "$RUNNER_TEMP/pt11d" > "$RUNNER_TEMP/$TRIAL.json"
+            python tests/replay11d.py --journal-dir "$RUNNER_TEMP/pt11d"
+          else
+            python "scripts/trial_$TRIAL.py" > "$RUNNER_TEMP/$TRIAL.json"
+          fi
+          cmp "$RUNNER_TEMP/$TRIAL.json" "docs/evidence/pt11/$TRIAL.json"
