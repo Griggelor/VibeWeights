@@ -1,4 +1,6 @@
-# Current research status · PT10F–J
+# Current research status · PT11A/B
+
+> **PT11A/B · 21 December 2026.** [First supervised preschool lesson](PT11_RESULTS.md) · [Story scores](evidence/pt11/preschool11.json) · [Question selection](evidence/pt11/questions11.json). A learned switch controls one event in a German story. 2,940/3,072 complete answers on new stories, twelve fewer than nearest-example retrieval. In a separate follow-up, uncertainty sampling beats random practice by 138/24,576, with 42/4,096 fewer retained answers than before practice. Object tracking and arithmetic use fixed rules. Preschool continues under supervision. Earlier entries record previous decisions.
 
 > **PT10F–J · 21 December 2026.** [Remediation, evidence and retention](PT10_FJ_RESULTS.md) · [Decision record](evidence/pt10/gate10.json). All 18 scoped checks support a supervised PT11 pilot. The next course remains inactive. After 96 additional rounds, 90.36% and 89.65% of fresh tasks have all three prerequisites correct. Tutoring misses the relative advantage criterion against rotation. Shared source errors still preclude unsupervised use. The earlier entries below preserve prior decisions.
 
