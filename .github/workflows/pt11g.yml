@@ -37,6 +37,9 @@ jobs:
       - name: Test all preschool stages
         if: matrix.trial == 'progress11g'
         run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Verify the ten PT11G tables
+        if: matrix.trial == 'progress11g'
+        run: python tests/check_tables11g.py
       - name: Recompute and compare the entire report
         run: |
           python "scripts/trial_$TRIAL.py" --journal-dir "$RUNNER_TEMP/records" > "$RUNNER_TEMP/$TRIAL.json"
@@ -49,3 +52,8 @@ jobs:
             revision11g) replay=replay_revision11g ;;
           esac
           python "tests/$replay.py" --journal-dir "$RUNNER_TEMP/records" --report "docs/evidence/pt11/$TRIAL.json"
+      - name: Check exploratory final Brier scores separately
+        if: matrix.trial == 'revision11g'
+        run: |
+          python tests/final_loss11g.py --journal-dir "$RUNNER_TEMP/records" --report docs/evidence/pt11/revision11g.json > "$RUNNER_TEMP/loss.json"
+          cmp "$RUNNER_TEMP/loss.json" docs/evidence/pt11/final_loss11g.json

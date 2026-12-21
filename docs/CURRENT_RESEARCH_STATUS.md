@@ -1,4 +1,6 @@
-# Current research status · PT11F
+# Current research status · PT11G
+
+> **PT11G · 21 December 2026.** [Can a head judge its own learning?](PT11G_RESULTS.md) · [Local revision trial](evidence/pt11/revision11g.json). With their own paid checks, two heads identified the direction of progress in 4,942 of 6,912 observations. Predicting the next useful source remained unreliable. Choosing whether to keep, skip or repeat a local update reduced immediate Brier loss in all 18 comparisons against a single pass. Final joint accuracy still suffered under some changes in observation conditions. The frozen core, 49,152 old decisions and all 699 withdrawal replays passed their checks. Preschool research only.
 
 > **PT11F · 21 December 2026.** [Which questions help another learner?](PT11F_RESULTS.md) · [Final trial](evidence/pt11/direction11f.json). Two heads detected gaps in their observations and chose questions for their own teachers. With complementary gaps, adaptive selection beat restricted solo practice in 46 of 48 paired comparisons. With the same gap, both generated questions locally and won all 48. A consistent advantage over local generation remains unproven. The shared core and 65,536 old decisions stayed unchanged. Preschool research only.
 
