@@ -147,7 +147,8 @@ def hypotheses(book):
 
 
 def evaluate(seed, frozen, books):
-    models, observed, inventory = frozen
+    models, observed, signals = frozen
+    inventory = signals.copy()
     stamp = digest(models)
     stats, flags, trace = {}, {}, []
     rules = [{key:hypotheses(book) for key, book in group.items()} for group in books]
@@ -195,7 +196,10 @@ def evaluate(seed, frozen, books):
                     # Count decisions unsupported by the remaining meanings separately
                     # from wrong sensor predictions. Check the actual world conditional
                     # on the very same switch value, without learner arithmetic.
+                    # permutations() groups exactly two worlds by their first verb.
                     sibling = i ^ 1
+                    require(WORLDS[sibling][0] == WORLDS[i][0] and
+                            targets[i].opened != pair_targets[index ^ 1][i].opened, "pair mismatch")
                     actual = targets if opened == want.opened else pair_targets[index ^ 1]
                     for field in ("quantity", "more"):
                         left, right = getattr(actual[i], field), getattr(actual[sibling], field)
@@ -222,7 +226,16 @@ def evaluate(seed, frozen, books):
 
 def decision(totals, changes, paired):
     n = len(SEEDS)*N
-    require(all(row["total"] == n for row in totals.values()), "incomplete panel")
+    require(set(paired) == set(changes) == set(totals) | {
+        "omitted_"+key for key in ("before", "taught", "old_only24", "spaced24",
+                                   "old_only96", "spaced96")}, "missing comparison")
+    for name, hits in paired.items():
+        limit = 256 if name.startswith("omitted_") else N
+        require(len(hits) == len(SEEDS) and all(type(h) is int and 0 <= h <= limit for h in hits)
+                and sum(hits) == changes[name]["hits"], "inconsistent paired counts")
+    for name, row in totals.items():
+        require(row["total"] == n and row["complete"] == sum(paired[name])
+                and row["answers"] == row["complete"] + row["masked"], "incomplete panel")
     checks = {name:totals[name]["complete"]*100 >= 85*n for name in STAGES}
     checks["omitted"] = all(100*(row["lost"]-row["gained"]) <= 2*len(SEEDS)*256
                             for name,row in changes.items() if name.startswith("omitted_"))

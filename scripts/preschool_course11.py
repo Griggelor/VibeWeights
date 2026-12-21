@@ -91,11 +91,14 @@ def freeze(root: Path, seed):
     first, taught, inventory = course(root, seed, start, "cycle")
     states = dict(before=start, taught=first[96])
     seen = {"taught": taught}
+    follow = None
     for strategy in ("old_only", "spaced"):
         later, rows, signals = course(root, seed, first[96], strategy)
         require(not inventory.intersection(signals), "signal reused across phases")
+        require(follow is None or follow == signals, "different menus")
+        follow = signals
         for end, model in later.items():
             states[strategy+str(end)] = model
         seen[strategy+"96"] = taught + rows
     # Both follow-up arms have the same menu.
-    return states, seen, inventory | signals
+    return states, seen, inventory | follow
