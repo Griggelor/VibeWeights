@@ -81,8 +81,8 @@ def lesson(base,heads,mode,group,ctx,n,ask,remove=None):
     return result,event
 
 
-def train(base,seed,groups,mode,ctx,ask,resume=None,remove=None):
-    require(mode in MODES and len(groups)==24,"unknown method")
+def train(base,seed,groups,mode,ctx,ask,resume=None,remove=None,*,step=lesson,methods=MODES):
+    require(mode in methods and len(groups)==24,"unknown method")
     origin = digest([ctx,mode])
     if resume is None:
         heads,events = initial(base,seed),[]
@@ -95,7 +95,7 @@ def train(base,seed,groups,mode,ctx,ask,resume=None,remove=None):
     stamp = digest([origin,events])
     saved = resume
     for n in range(len(events)+1,25):
-        heads,event = lesson(base,heads,mode,groups[n-1],stamp,n,ask,remove)
+        heads,event = step(base,heads,mode,groups[n-1],stamp,n,ask,remove)
         events.append(event)
         stamp = digest([stamp,event])
         if n==12:
