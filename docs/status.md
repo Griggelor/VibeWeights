@@ -1,4 +1,6 @@
-# Development status · PT11J
+# Development status · PT11K
+
+> **PT11K · 21 December 2026.** [When to trust a previous decision](PT11K_RESULTS.md) · [Design principles](LEARNING_CAPACITY.md). When a familiar rule returned, access to private archives added 1,489 joint hits in the first round and 151 at the end. Under sustained reversal, it cost 260 final hits. Growing private scoring functions changed 1,777 choices and reduced final joint hits in all four settings. Heads used more than eight rounds of evidence 544 times with an expanding review period. All 49,152 old decisions were unchanged. All 624 withdrawals matched fresh training. Preschool research only.
 
 > **PT11J · 21 December 2026.** [Choosing how much to verify and train](PT11J_RESULTS.md) · [Design principles](LEARNING_CAPACITY.md). Heads can revisit rejected alternatives and assess frozen updates four rounds later. At the same comparison budget, checking two paths thoroughly beat adaptive allocation by 427 joint hits after a switch. Optional extra training helped after that switch but hurt when a familiar rule returned. The open policy skipped only 20 of 4,096 opportunities. All 49,152 old decisions were unchanged and 624 withdrawals matched fresh training. Preschool research only.
 

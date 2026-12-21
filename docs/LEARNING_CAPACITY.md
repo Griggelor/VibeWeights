@@ -1,6 +1,6 @@
 # Lernfähigkeit über die jeweilige Schulstufe hinaus
 
-21. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [PT11J](PT11J_RESULTS.md) · [PT11I](PT11I_RESULTS.md) · [PT11H](PT11H_RESULTS.md)
+21. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [PT11K](PT11K_RESULTS.md) · [PT11J](PT11J_RESULTS.md) · [PT11I](PT11I_RESULTS.md) · [PT11H](PT11H_RESULTS.md)
 
 **Eine Grenze des aktuellen Versuchs darf nicht stillschweigend zur dauerhaften Grenze des Netzes werden.** Die Köpfe sollen erlernte Fähigkeiten behalten und ihre bisherigen Lernstrategien übertreffen können. Diese Leitlinie gilt für die folgenden Entwicklungsrunden.
 
@@ -31,5 +31,8 @@ Der Schutz des Weltbildkerns legt fest, **wer welche Änderung übernehmen darf*
 - [PT11I7](PT11I_COMPOSITION.md) erprobt, wie die Köpfe selbst neue Folgen aus beobachteten Schritten bilden. Der Versuch finanziert eine Folge mit bis zu vier Schritten pro Runde ab der zweiten. Die Vorschlagsfunktion akzeptiert größere Budgets und neue Operationen. Die Ausführung verwendet ausschließlich vom Host bereitgestellte Operationen. Der Gewinn gegenüber festen und zufälligen Angeboten trägt in der nichtlinearen Lage.
 - [PT11J1–5](PT11J_PLAN.md) erlaubt neue Kandidaten und unterschiedliche Prüfbreiten. Ein früher abgelehnter Weg bleibt erreichbar. Der Host bereitet dieselben sechs privaten Modelle vor. Der Kopf entscheidet, welche davon wie viele Belege erhalten. Eine kurze und eine um vier Runden versetzte Gegenprobe vergleichen ihre Güte.
 - [PT11J6](PT11J_FUNDING.md) trennt die zeitliche Verteilung eines festgelegten Trainingsbudgets von der Wahl der Operation. In [PT11J7](PT11J_OPTIONAL.md) darf der Kopf selbst auf angebotene Zusatzarbeit verzichten. Er macht davon mit dem vorgegebenen Bonus selten Gebrauch. Die Erlaubnis zum Verzicht ist technisch belegt. Ein allgemeiner Vorteil dieser Entscheidung bleibt offen.
+- [PT11K1–5](PT11K_PLAN.md) trennt den veränderlichen Prüfzeitraum vom dauerhaften Zugriff auf eigene frühere Fähigkeiten. Ein neuer Abschnitt beendet den direkten Vergleich mit alten Kontrollfällen. Alte Modelle bleiben für eine erneute Prüfung verfügbar.
+- [PT11K6](PT11K_CRITERION.md) erlaubt einer privaten Bewertungsfunktion, mit abgeschlossenen Beobachtungen zu wachsen. Die Köpfe wählen selbst, wann sie ein Urteil verwenden. Die spätere unabhängige Prüfung und das gemeinsame Wissen bleiben unter Kontrolle des Hosts. Der gelernte Rang verschlechtert die gemeinsame Endleistung in allen vier Lagen.
+- [PT11K7](PT11K_OPEN.md) öffnet mit jeder Runde eine weitere Rückblickdauer. Die Köpfe nutzen 544 Mal mehr als acht Runden. Schon der Preis von 0,001 je angeforderter Runde senkt die Zahl auf 18. Eine Kostenannahme kann eine formal offene Möglichkeit praktisch verdrängen. [Ergebnisse](PT11K_RESULTS.md).
 
-**Nächste offene Frage.** Wie lernt der Kopf, seine Erkundung und den Zeitraum zur Beurteilung einer Entscheidung an die beobachtete Entwicklung anzupassen? Eine kurzfristig vorteilhafte Aktualisierung kann das spätere Wiedererkennen einer Regel beeinträchtigen.
+**Nächste offene Frage.** Wie kann ein Kopf aus späteren Gegenproben lernen, welche eigenen Erinnerungen und Bewerter er in einer veränderten Lage erneut einsetzen sollte?
