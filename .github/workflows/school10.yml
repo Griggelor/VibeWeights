@@ -1,0 +1,62 @@
+name: PT09 evidence and PT10 school
+on:
+  push:
+    branches: ['research/pt09-school-lab']
+    paths: ['src/vibeweights/**', 'scripts/**', 'tests/**', '.github/workflows/school10.yml']
+  pull_request:
+    paths:
+      - '.github/workflows/school10.yml'
+      - 'src/vibeweights/*09.py'
+      - 'src/vibeweights/*10.py'
+      - 'scripts/trial_*09.py'
+      - 'scripts/trial_*10.py'
+      - 'scripts/trial_rates07.py'
+      - 'tests/test_*09.py'
+      - 'tests/test_*10.py'
+      - 'docs/evidence/pt09/*.json'
+      - 'docs/evidence/pt10/*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trials:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      HF_HUB_OFFLINE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . safetensors==0.7.0 pytest==9.0.2
+          python -m pip check
+          mkdir results
+      - name: core09
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_core09.py
+          python scripts/trial_core09.py > results/core09.json
+          python -m json.tool results/core09.json > /dev/null
+          ref=docs/evidence/pt09/core09.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/core09.json; fi
+      - name: hypotheses09
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_hypotheses09.py
+          python scripts/trial_hypotheses09.py > results/hypotheses09.json
+          python -m json.tool results/hypotheses09.json > /dev/null
+          ref=docs/evidence/pt09/hypotheses09.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/hypotheses09.json; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: school-results
+          path: results/*.json
+          if-no-files-found: warn
