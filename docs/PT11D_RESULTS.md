@@ -26,7 +26,7 @@ In jeder von 24 Runden wählen beide Köpfe zuerst unabhängig acht unsichere au
 |---|---:|---:|---:|---:|---:|---:|
 | Getrennt | 7.405 | 7.462 | 7.707 | 7.730 | 7.723 | 7.748 |
 | Geprüfte Mischung | 7.428 | 7.406 | 7.631 | 7.666 | 7.619 | 7.641 |
-| Immer positiv mischen | 7.465 | 3.490 | 7.465 | 6.239 | 7.445 | 6.276 |
+| Immer positiv mischen | 7.351 | 3.490 | 7.465 | 6.239 | 7.445 | 6.276 |
 | Nur positive Verbesserung | 7.446 | 7.259 | 7.690 | 7.730 | 7.686 | 7.736 |
 | Nur A empfängt | 7.392 | 7.451 | 7.681 | 7.692 | 7.689 | 7.700 |
 | Nur B empfängt | 7.437 | 7.410 | 7.652 | 7.656 | 7.636 | 7.680 |
@@ -46,7 +46,7 @@ Der gemeinsame Kern hat 16 Gewichte. Jeder Schalter hat fünf Ausgabegewichte. V
 | Vollständige Privatkopie | 16 | 1.536 | 7.736 | 7.760 | 7.749 | 7.756 |
 | Beide schreiben in den Kern | 0 | 1.536 | 7.627 | 7.670 | 7.561 | 7.587 |
 | Linearer Zusatz allein | 4 | 1.536 | 7.604 | 7.630 | 7.595 | 7.626 |
-| Eingefrorener Kern | 0 | 1.536 | 7.446 | 7.542 | 7.487 | 7.536 |
+| Eingefrorener Kern | 0 | 1.536 | 7.498 | 7.542 | 7.487 | 7.536 |
 
 Alle Verfahren erhalten 384 beschriftete Updates pro Paar. Bei gleichem Umfang und gleicher Zahl an Vorhersagen gewinnt die Projektion gegen den linearen Zusatz sofort in jeweils 13 Starts und später in 14 bzw. 12. Gegen die volle Kopie fehlen direkt 105 bzw. 94 gemeinsame Treffer. Speicher für Protokolle, Herkunft und temporär berechnete Matrizen ist in der Spalte der Kernwerte nicht enthalten.
 
@@ -147,12 +147,14 @@ do
   cmp "$work/$trial.json" "docs/evidence/pt11/$trial.json" || exit 1
 done
 python tests/replay_transfer11d.py
+python tests/check_tables11d.py
 PYTHONPATH=src:tests python -m unittest test_{budget,curriculum,gate,guard,mechanism,readiness,remedy,repair,school,sensor}10
 ```
 
 - 86 Vorschultests bestanden, darunter 36 neue. In der lokalen PT10-Auswahl 66 bestanden und ein PyTorch-Fall übersprungen.
 - [Unabhängige Nachrechnung D1](../tests/replay11d.py) prüft 192 Verläufe, 9.216 Fragenauswahlen, 73.728 Updates, 384 paarweise Speicherstände und 393.216 Entscheidungen. Größte absolute Gewichtsabweichung 5,33 × 10⁻¹⁵. Alle Entscheidungen stimmen.
 - [Unabhängige Nachrechnung D5/D6](../tests/replay_transfer11d.py) beginnt bei neu erstellten PT11A-Ständen. 160 und 192 Auswahlprotokolle, 320 und 448 Ergebnisgruppen sowie 327.680 und 458.752 Einzelentscheidungen stimmen. Eine zweite Simulation der Zustandsänderungen bestätigt die Teilantworten aller 30 D6-Geschichtenprüfungen. Sie verwendet keinen zweiten deutschen Textparser.
+- Die [Tabellenprüfung](../tests/check_tables11d.py) gleicht alle 32 Zahlenzeilen mit den Rohdaten ab. Die Durchsicht ergab zwei Übertragungsfehler in der nahen Welt. Die ungeprüfte positive Mischung erreicht nach acht Runden 7.351 Treffer, der eingefrorene Kern nach 24 Runden 7.498. Messdaten und Entscheidungen blieben unverändert.
 - Der [GitHub-Prüflauf](../.github/workflows/pt11d.yml) erzeugt alle drei Berichte erneut, vergleicht sie bytegenau und führt zusätzlich die D1-Nachrechnung aus. Die Rohdaten enthalten auch die erfolglosen Vergleiche.
 
 ## Nächster Versuch

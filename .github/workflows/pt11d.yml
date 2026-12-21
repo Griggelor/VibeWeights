@@ -13,6 +13,8 @@ on:
       - 'scripts/trial_rates07.py'
       - 'tests/test_*11*.py'
       - 'tests/replay11d.py'
+      - 'tests/check_tables11d.py'
+      - 'docs/PT11D_RESULTS.md'
       - 'docs/evidence/pt1[01]/*.json'
   workflow_dispatch:
 permissions:
@@ -36,6 +38,9 @@ jobs:
       - name: Check preschool stages
         if: matrix.trial == 'joint11d'
         run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Verify the numeric report tables
+        if: matrix.trial == 'joint11d'
+        run: python tests/check_tables11d.py
       - name: Recompute and compare the entire report
         env:
           TRIAL: ${{ matrix.trial }}
