@@ -1,4 +1,6 @@
-# Current research status · PT11L
+# Current research status · PT11M
+
+> **PT11M · 21 December 2026.** [Longitudinal teaching and private method discovery](PT11M_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Learned word effects added 242 joint hits on held-out pairs. Long-horizon choice trailed immediate feedback by 12. On a separate balanced task, composing numerical expressions yielded 1,869/2,048 joint hits with a strong arithmetic prior. Without absolute-value primitives, three of 16 new starts built a successful squared-sum test. Recursive search won only seven starts against flat search. All 49,152 old decisions and 64 withdrawal checks passed across three trials. Controlled preschool research only.
 
 > **PT11L · 21 December 2026.** [Trusting memories and private ranking rules](PT11L_RESULTS.md) · [Design principles](LEARNING_CAPACITY.md). Keeping earlier learned ranking rules alongside the latest one improved joint hits in all four settings, by 291 after the nonlinear switch. Against the three original advisers alone, results were mixed. High-disagreement questions lost to low-disagreement questions at the same answer budget in all four totals. The initial trust correction overused the archive. A learned multiplier reduced that effect. All 65,536 old decisions stayed unchanged and 832 withdrawals matched fresh training. Preschool research only.
 

@@ -1,0 +1,46 @@
+name: PT11M longitudinal teaching and private method discovery
+on:
+  push:
+    branches: ['research/pt11m-development']
+    paths: ['src/vibeweights/*11m.py', 'scripts/*11m.py', 'tests/*11m.py', '.github/workflows/pt11m.yml', 'docs/evidence/pt11/*11m.json']
+  pull_request:
+    paths: ['src/vibeweights/*11*.py', 'src/vibeweights/*10.py', 'scripts/*11*.py', 'scripts/*10.py', 'scripts/trial_rates07.py', 'tests/*11*.py', '.github/workflows/pt11m.yml', 'docs/evidence/pt11/*11m.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [development, discovery, depth]
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      TRIAL: ${{ matrix.trial }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test preschool stages
+        if: matrix.trial == 'development'
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Regenerate evidence and audit all decisions
+        run: |
+          set -eu
+          data=docs/evidence/pt11
+          if [ "$TRIAL" = development ]; then
+            python scripts/trial_development11m.py --workers 2 --journal-dir "$RUNNER_TEMP/logs" > "$RUNNER_TEMP/result.json"
+            python tests/audit11m.py "$RUNNER_TEMP/result.json"
+            python tests/replay11m.py "$RUNNER_TEMP/result.json" "$RUNNER_TEMP/logs" > "$RUNNER_TEMP/replay.json"
+            cmp "$RUNNER_TEMP/replay.json" "$data/replay11m.json"
+          else
+            flags=()
+            if [ "$TRIAL" = depth ]; then flags+=(--depth); fi
+            python scripts/trial_discovery11m.py "${flags[@]}" --workers 2 > "$RUNNER_TEMP/result.json"
+            python tests/audit_discovery11m.py "$RUNNER_TEMP/result.json"
+          fi
+          cmp "$RUNNER_TEMP/result.json" "$data/${TRIAL}11m.json"

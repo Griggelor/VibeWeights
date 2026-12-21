@@ -20,6 +20,8 @@
 
 > [PT11L](PT11L_RESULTS.md) lässt die Köpfe auch abgelehnte Ratschläge später überprüfen. Jeder Kopf lernt eigene Regeln für die Bewertung der angebotenen Wege. Bei 412 Wahlen ergeben sich dadurch andere private Modellparameter als bei sämtlichen Grundempfehlungen. Frühere Bewertungsregeln können wieder nützlich werden. Die größte Uneinigkeit im Fragenpool erweist sich dagegen als unzuverlässiger Maßstab für den Nutzen einer Antwort. Der folgende Bildungsplan beschreibt das weiter reichende Ziel.
 
+> [PT11M](PT11M_RESULTS.md) führt gelernte Wortwirkungen und neuronale Entscheidungen über acht Unterrichtsblöcke zusammen. Der spätere Vergleich einer Regel mit ihren Alternativen kann frühere Urteile ändern. In drei Starts wird eine zunächst einfache Summe zur Grundlage einer brauchbaren Erhaltungsmethode. Die Aufgaben sind kontrolliert. Der Wechsel zwischen gleich aufgebauten Mengenwelten misst noch keinen Transfer auf einen anderen Mechanismus.
+
 **Planungsentscheidung.** VibeWeights soll schrittweise Unterricht von der Vorschule bis zur Oberstufe durchlaufen. Die Leitfrage lautet, ob die Population dabei Wissen aus verschiedenen Fächern so verbindet, dass sie neue Situationen vorhersagen, Fehler eingrenzen und ihr Verständnis revidieren kann. Eine bestandene Prüfung allein beantwortet diese Frage noch nicht. Der umfassende Schulversuch ist geplant. Es gibt noch keinen vollständigen Korpus und keine zugewiesenen Schulnoten.
 
 ## Welche Art von Weltbild suchen wir?
@@ -130,4 +132,4 @@ Terra kann je nach Phase sechs getrennte Aufgaben übernehmen. Die Rollen sind A
 
 Luna kann wiederholbare Varianten und Konsistenzprüfungen vorbereiten. Deterministische Abläufe gehören in reproduzierbare Skripte. Die Projektleitung verantwortet Architektur, Prüfplan, Integration und Freigabe. Gleiche Modellherkunft zwischen Lehrenden und Prüfern offenlegen. Mehrere Agenten ersetzen keine voneinander unabhängigen Belege.
 
-**Unmittelbar als Nächstes steht PT06T an.** Vor jedem Versuch Eingaben, Grenzen, Vergleichsgruppen, Bewertung, Abbruchbedingungen und den Umgang mit Fehlschlägen festlegen. Scheitert eine Voraussetzung, zuerst den frühesten fehlerhaften Schritt untersuchen. Schulstoff erst nach den jeweiligen Vorprüfungen ausweiten.
+**Als Nächstes folgt der längere Lehrblock [PT11N](ACTIVE_ROADMAP.md).** Vor jedem Versuch Eingaben, Grenzen, Vergleichsgruppen, Bewertung, Abbruchbedingungen und den Umgang mit Fehlschlägen festlegen. Scheitert eine Voraussetzung, zuerst den frühesten fehlerhaften Schritt untersuchen. Schulstoff erst nach den jeweiligen Vorprüfungen ausweiten.
