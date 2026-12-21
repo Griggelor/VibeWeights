@@ -1,7 +1,6 @@
-"""One thousand lessons, matched interventions, authenticated-by-host continuation."""
+"""One thousand lessons, matched interventions, and host-verified snapshots."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
-from copy import deepcopy
 from functools import partial
 import json
 from pathlib import Path
@@ -34,7 +33,7 @@ def materials(seed):
     # Select the same hundred repeats before changing the schedule.
     main = [row for family in school for i, row in enumerate(family) if i % 10 != 9]
     repeats = [row for family in school for row in family[9::10]]
-    assert len(set(r[0] for r in main+repeats)) == 1000
+    require(len(set(r[0] for r in main+repeats)) == 1000, "duplicate teaching text")
     plans = {}
     for mode in ("linked", "subject", "mixed"):
         rows, anchors = main[:], repeats[:]
@@ -106,7 +105,7 @@ def verify_old(ancestor, base, seed, before):
     return sum(map(len, before))
 
 
-def revoke(ancestor, identity, seed, history, saved, phase):
+def revoke(ancestor, identity, seed, history, saved, phase, folder):
     # Rebuild from the pre-phase checkpoint without the second ordinary answer.
     # A separate pupil starts before lesson 1, with no imported PT11N history.
     amended = Pupil.restore(ancestor, identity, "active", *saved)
@@ -116,6 +115,8 @@ def revoke(ancestor, identity, seed, history, saved, phase):
     for i, groups in enumerate(history[:phase+1]):
         advance(fresh, groups, evidence_error(groups, fresh.meanings), omit=1 if i == phase else None)
     require(amended.save() == fresh.save() and fresh.used == (phase+1)*275-1, "revision failed")
+    if folder:
+        (folder/f"{seed}-revised-{phase}.json").write_text(amended.save()[0], encoding="utf-8")
     return amended.save()[1]
 
 
@@ -164,7 +165,7 @@ def study(seed, arm, base, ancestor, groups, before, active, folder):
                       units=sum(h.stats()["units"] for h in live.heads),
                       bytes=len(saved[0].encode()))
         if arm == "active":
-            record["revision"] = revoke(ancestor, identity, seed, groups, start, i)
+            record["revision"] = revoke(ancestor, identity, seed, groups, start, i, folder)
             require(record["revision"] != saved[1], "unchanged revision")
             record["withdrawal"] = True
         checkpoints.append(saved)

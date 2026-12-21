@@ -140,6 +140,14 @@ def check_report(report, folder):
                         and record['choices'] == state['timeline'][-1]['choices']
                         and record['delayed'] == state['timeline'][-1]['deferred'],
                         f'{prefix}: phase evidence mismatch')
+                if arm == 'active':
+                    path = folder / f'{seed}-revised-{phase}.json'
+                    revised = json.loads(path.read_text(encoding='utf-8'))
+                    require(stamp(revised) == record['revision'] != record['receipt'] and
+                            revised['parent'] == state['parent'] and revised['identity'] == state['identity']
+                            and revised['used'] == state['used'] - 1 and not revised['pending'] and
+                            revised['timeline'][:-1] == state['timeline'][:-1] and
+                            revised['timeline'][-1]['omit'] == 1, 'wrong withdrawal evidence')
                 scored, current = [], []
                 for family, tasks in enumerate(inputs):
                     a, b = [0]*4, [0]*4

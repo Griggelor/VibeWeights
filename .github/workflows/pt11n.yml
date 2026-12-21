@@ -1,0 +1,44 @@
+name: PT11N long courses and causal transfer
+on:
+  push:
+    branches: ['research/pt11n-curriculum']
+    paths: ['src/vibeweights/*11n.py', 'scripts/*11n.py', 'tests/*11n.py', '.github/workflows/pt11n.yml', 'docs/evidence/pt11/*11n.json']
+  pull_request:
+    paths: ['src/vibeweights/*11*.py', 'src/vibeweights/*10.py', 'scripts/*11*.py', 'scripts/*10.py', 'scripts/trial_rates07.py', 'tests/*11*.py', '.github/workflows/pt11n.yml', 'docs/evidence/pt11/*11n.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [curriculum, transfer, sequence]
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      TRIAL: ${{ matrix.trial }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test preschool stages
+        if: matrix.trial == 'curriculum'
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Rebuild PT11M parents and reproduce results
+        run: |
+          set -eu
+          data=docs/evidence/pt11
+          flags=()
+          if [ "$TRIAL" = curriculum ]; then flags+=(--archive "$RUNNER_TEMP/records"); fi
+          python "scripts/trial_${TRIAL}11n.py" --workers 2 "${flags[@]}" > "$RUNNER_TEMP/result.json"
+          cmp "$RUNNER_TEMP/result.json" "$data/${TRIAL}11n.json"
+          if [ "$TRIAL" = curriculum ]; then
+            python tests/audit11n.py "$RUNNER_TEMP/result.json"
+            python tests/replay11n.py "$RUNNER_TEMP/result.json" "$RUNNER_TEMP/records"
+          else
+            python tests/audit_transfer11n.py "$data"
+          fi

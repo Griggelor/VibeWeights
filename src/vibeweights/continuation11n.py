@@ -36,7 +36,8 @@ class Pupil:
         self.parent = ancestor.receipt
         self.identity = identity
         self.arm = arm
-        self.projection = ancestor.pupil.projection
+        self._projection = ancestor.pupil.projection
+        self._bound = digest([self.parent, self.identity, self.arm, self._projection])
         self.heads = deepcopy(ancestor.pupil.heads)
         self.methods = [Search("flat" if arm == "flat" else "deep") for _ in self.heads]
         self.facts = deepcopy(facts)
@@ -44,6 +45,10 @@ class Pupil:
         self.timeline = []
         self.pending = []
         self.used = 0
+
+    @property
+    def projection(self):
+        return self._projection
 
     def refresh(self):
         lex = Lexicon()
@@ -60,8 +65,13 @@ class Pupil:
                     meanings=self.meanings, timeline=self.timeline, pending=self.pending, used=self.used)
 
     def save(self):
+        require(digest([self.parent, self.identity, self.arm, self.projection]) == self._bound,
+                "changed protected input")
         state = self.state()
         return encode(state), digest(state)
+
+    def restore_extra(self, state):
+        """Adapters may restore private histories before the canonical comparison."""
 
     @classmethod
     def restore(cls, ancestor, identity, arm, payload, expected):
@@ -73,6 +83,7 @@ class Pupil:
         obj.heads = [thaw(h) for h in state["heads"]]
         obj.methods = [Search.restore(s) for s in state["methods"]]
         obj.timeline, obj.pending, obj.used = state["timeline"], state["pending"], state["used"]
+        obj.restore_extra(state)
         require(obj.save() == (payload, expected), "unbound projection or evidence")
         return obj
 
