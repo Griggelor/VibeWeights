@@ -1,4 +1,6 @@
-# Current research status · PT11D
+# Current research status · PT11E
+
+> **PT11E · 21 December 2026.** [When may two learners share examples?](PT11E_RESULTS.md) · [Final trial](evidence/pt11/mixed11e.json). Two local heads inferred all 64 anonymous role assignments from selected questions. Combining surprise with spatial coverage admitted 45 paired offers with 2,160 correct labels and blocked 34 clean remainders. An unseen exception can still pass. Free practice won in both compatible worlds. The shared core stayed frozen. No autonomous release.
 
 > **PT11D · 21 December 2026.** [Learning together and protecting the shared core](PT11D_RESULTS.md) · [Withdrawal experiment](evidence/pt11/revision11d.json). In two synthetic worlds, each learner kept a private update to the shared core. Mixing weights lost 76 and 64 joint hits against independent learning. Sharing examples on a restricted plane beat own repetition in D5 but failed to consistently beat free selection. Withdrawing one calibration label required replaying both learners. Roles and teacher labels remain external.
 

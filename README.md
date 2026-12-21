@@ -1,5 +1,7 @@
 # VibeWeights
 
+> **PT11E · 21 December 2026.** [When may two learners share examples?](docs/PT11E_RESULTS.md) · [Final trial](docs/evidence/pt11/mixed11e.json). Two local heads inferred all 64 anonymous role assignments from selected questions. Combining surprise with spatial coverage admitted 45 paired offers with 2,160 correct labels and blocked 34 clean remainders. An unseen exception can still pass. Free practice won in both compatible worlds. The shared core stayed frozen. No autonomous release.
+
 > **PT11D · 21 December 2026.** [Learning together and protecting the shared core](docs/PT11D_RESULTS.md) · [Withdrawal experiment](docs/evidence/pt11/revision11d.json). In two synthetic worlds, each learner kept a private update to the shared core. Mixing weights lost 76 and 64 joint hits against independent learning. Sharing examples on a restricted plane beat own repetition in D5 but failed to consistently beat free selection. Withdrawing one calibration label required replaying both learners. Roles and teacher labels remain external.
 
 > **PT11C · 21 December 2026.** [Protecting the shared core and choosing questions](docs/PT11C_RESULTS.md) · [Final comparison](docs/evidence/pt11/projected11c.json). In a controlled switch task, four local weights retained 7,951/8,192 correct decisions on new inputs after further lessons, versus 7,966 with a full private copy. Uncertainty sampling beat random selection. Self-designed exercises missed the criterion. Routing is given, and the teacher supplies labels. PT11D extends this trial to multi-event stories.
