@@ -1,6 +1,7 @@
 """Separate, balanced M4/M5 follow-up on new seeds. Run after the original trial."""
 import argparse
 from collections import Counter
+from functools import partial
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import tempfile
@@ -40,14 +41,15 @@ def score(course, items):
     return dict(matrix=matrix, joint=joint, heads=rules, receipt=course.receipt)
 
 
-def run(seed):
+def run(seed, depth=False):
+    primary, control = ("deep", "flat") if depth else ("compose", "single")
     with tempfile.TemporaryDirectory() as root:
         base = freeze(Path(root), seed)[0]["spaced96"]
     stamp, before = digest(base), preserve(base, seed)
     blocks = materials(seed)
     courses = {k: study(base, f"balanced/{seed}", k, blocks, resume=True)[0]
-               for k in ("compose", "single", "fixed")}
-    changed = revision(base, courses["compose"], blocks, 0, "facts")
+               for k in (primary, control, "fixed")}
+    changed = revision(base, courses[primary], blocks, 0, "facts")
     require(changed.pupil.words.signature(WORDS[0]) is None, "withdrawn evidence")
     items = balanced(seed)
     results = {}
@@ -62,19 +64,24 @@ def run(seed):
                 arms=results)
 
 
-def report(rows):
+def report(rows, depth=False):
+    primary, control = ("deep", "flat") if depth else ("compose", "single")
+    protocol = "pt11m-depth-v1" if depth else "pt11m-discovery-v1"
     comparisons = {}
-    for other in ("single", "fixed"):
-        diff = [r["arms"]["compose"]["joint"] - r["arms"][other]["joint"] for r in rows]
+    for other in (control, "fixed"):
+        diff = [r["arms"][primary]["joint"] - r["arms"][other]["joint"] for r in rows]
         wins = sum(d > 0 for d in diff)
         comparisons[other] = dict(delta=sum(diff), wins=wins, passed=sum(diff) > 0 and wins >= 9)
-    return dict(protocol="pt11m-discovery-v1", rows=rows, comparisons=comparisons,
+    return dict(protocol=protocol, rows=rows, comparisons=comparisons,
                 autonomous_release=False, grade_one=False)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--depth", action="store_true")
     args = parser.parse_args()
+    start = 1641 if args.depth else 1621
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        print(encode(report(list(pool.map(run, range(1621, 1637))))))
+        rows = list(pool.map(partial(run, depth=args.depth), range(start, start+16)))
+        print(encode(report(rows, args.depth)))

@@ -40,7 +40,9 @@ def combine(op, a, b):
 
 
 class Discovery:
-    def __init__(self, compose):
+    def __init__(self, compose, *, depth=None):
+        require(depth in (None, "deep", "flat"), "invalid search")
+        self.depth = depth
         self.compose = compose
         self.examples = []
         self.rules = []
@@ -49,8 +51,12 @@ class Discovery:
         self.searched = 0
 
     def state(self):
-        return dict(compose=self.compose, examples=self.examples, rules=self.rules,
+        state = dict(compose=self.compose, examples=self.examples, rules=self.rules,
                     selected=self.selected, counts=dict(self.counts), searched=self.searched)
+
+        if self.depth:
+            state["depth"] = self.depth
+        return state
 
     def expand(self, x):
         out = dict(x)
@@ -104,8 +110,12 @@ class Discovery:
             for a in raw:
                 yield ("raw", a, None), columns[a]
             if self.compose:
-                for a, b in combinations(columns, 2):
-                    for op in OPS:
+                inputs = raw if self.depth == "flat" else columns
+                if self.depth:
+                    for a in inputs:
+                        yield ("mul", a, a), [combine("mul", u, u) for u in columns[a]]
+                for a, b in combinations(inputs, 2):
+                    for op in (("add", "sub", "mul") if self.depth else OPS):
                         yield (op, a, b), [combine(op, u, v) for u, v in zip(columns[a], columns[b])]
 
         for expr, column in candidates():

@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        trial: [development, discovery]
+        trial: [development, discovery, depth]
     env:
       PYTHONPATH: src
       PYTHONUTF8: '1'
@@ -38,7 +38,9 @@ jobs:
             python tests/replay11m.py "$RUNNER_TEMP/result.json" "$RUNNER_TEMP/logs" > "$RUNNER_TEMP/replay.json"
             cmp "$RUNNER_TEMP/replay.json" "$data/replay11m.json"
           else
-            python scripts/trial_discovery11m.py --workers 2 > "$RUNNER_TEMP/result.json"
+            flags=()
+            if [ "$TRIAL" = depth ]; then flags+=(--depth); fi
+            python scripts/trial_discovery11m.py "${flags[@]}" --workers 2 > "$RUNNER_TEMP/result.json"
             python tests/audit_discovery11m.py "$RUNNER_TEMP/result.json"
           fi
           cmp "$RUNNER_TEMP/result.json" "$data/${TRIAL}11m.json"

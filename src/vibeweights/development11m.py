@@ -20,7 +20,7 @@ ACTIONS = ("a1", "a2", "b1", "b2", "skip1", "skip2")
 ARMS = ("long", "short", "fixed", "linear", "blind")
 
 
-EXTRA = ("compose", "single")
+EXTRA = ("compose", "single", "deep", "flat")
 
 
 class Population:
@@ -37,7 +37,9 @@ class Population:
         self.words = Lexicon()
         self.heads = [Learner(grow=mode != "linear") for _ in range(2)]
         self.reused = [0, 0]
-        self.discovery = [Discovery(mode == "compose") for _ in self.heads] if mode in EXTRA else []
+        depth = mode if mode in ("deep", "flat") else None
+        self.discovery = ([Discovery(mode != "single", depth=depth) for _ in self.heads]
+                          if mode in EXTRA else [])
         self.active = [{0}, {0}]
 
     @property

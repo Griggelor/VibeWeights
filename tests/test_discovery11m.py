@@ -42,6 +42,17 @@ class DiscoveryTests(unittest.TestCase):
                 if type(operand) is int:
                     self.assertLess(operand, i)
 
+    def test_arithmetic_has_no_absolute_value_or_named_inputs(self):
+        for depth in ("deep", "flat"):
+            d = Discovery(True, depth=depth)
+            for i in range(128):
+                d.observe({"r": i % 4, "s": i % 3}, int(i % 4 == i % 3), .5)
+            for rule in d.rules:
+                op, u, v = rule["expr"]
+                self.assertIn(op, ("raw", "add", "sub", "mul"))
+                if depth == "flat":
+                    self.assertFalse(any(type(k) is int for k in (u, v)))
+
     def test_withdrawal_rebuilds_programs(self):
         base = dict(shared=[[.2, -.3, .7, .1]])
         c = Course(base, "private", "compose")
