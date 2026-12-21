@@ -1,6 +1,6 @@
 # Vom Sprachunterricht zum überprüfbaren Weltbild
 
-21. Dezember 2026 · [Aktive Roadmap](ACTIVE_ROADMAP.md) · [Eigene Lernaufgaben und Gegenwelten](DREAMING_AND_SELF_TEACHING.md) · [Ausgangspunkt PT06S](PT06S_RESULTS.md)
+22. Dezember 2026 · [PT11N](PT11N_RESULTS.md) · [Aktive Roadmap](ACTIVE_ROADMAP.md) · [Eigene Lernaufgaben und Gegenwelten](DREAMING_AND_SELF_TEACHING.md) · [Ausgangspunkt PT06S](PT06S_RESULTS.md)
 
 > **Stand 21. Dezember 2026.** [PT11A/B](PT11_RESULTS.md) verbindet Wortbelege und Schalter. In [PT11C](PT11C_RESULTS.md) bleiben alte Antworten durch eine vorgegebene Trennung erhalten. Vier zusätzliche lokale Gewichte genügen in der einzelnen Schalteraufgabe für den festgelegten Vergleich mit einer vollen Kopie. Gezielte Fragewahl hilft. Das freie Erfinden von Übungen bleibt offen. [PT11D](PT11D_RESULTS.md) führt zwei lokale Köpfe in derselben Geschichte zusammen. Bei einer offenen Teilfrage kann die andere beantwortbar bleiben. Die getrennte Speicherung schützt die bisherigen Fächer im Versuch. Fremde Belege beeinflussen jedoch auch spätere Fragen. Bei Widerruf werden die betroffenen Verläufe beider Köpfe neu berechnet. In PT11D gab der Versuchsaufbau die Zuständigkeit vor.
 
@@ -21,6 +21,8 @@
 > [PT11L](PT11L_RESULTS.md) lässt die Köpfe auch abgelehnte Ratschläge später überprüfen. Jeder Kopf lernt eigene Regeln für die Bewertung der angebotenen Wege. Bei 412 Wahlen ergeben sich dadurch andere private Modellparameter als bei sämtlichen Grundempfehlungen. Frühere Bewertungsregeln können wieder nützlich werden. Die größte Uneinigkeit im Fragenpool erweist sich dagegen als unzuverlässiger Maßstab für den Nutzen einer Antwort. Der folgende Bildungsplan beschreibt das weiter reichende Ziel.
 
 > [PT11M](PT11M_RESULTS.md) führt gelernte Wortwirkungen und neuronale Entscheidungen über acht Unterrichtsblöcke zusammen. Der spätere Vergleich einer Regel mit ihren Alternativen kann frühere Urteile ändern. In drei Starts wird eine zunächst einfache Summe zur Grundlage einer brauchbaren Erhaltungsmethode. Die Aufgaben sind kontrolliert. Der Wechsel zwischen gleich aufgebauten Mengenwelten misst noch keinen Transfer auf einen anderen Mechanismus.
+
+> [PT11N](PT11N_RESULTS.md) unterscheidet den Abruf einer belegten Wortwirkung, das Lösen einer neuen Aufgabe und das Weiterreichen einer Wirkung. Im Hauptversuch waren alle Wortwirkungen nach Klärung verfügbar. Bei einer neuen Verkettung lag das Endurteil um 50 Prozent. Eine gelernte lokale Regel mit vorgegebener Übergabe löste später 722 von 1.024 Ursachenpaaren. Für den nächsten Unterricht bleibt offen, wie die Population den nötigen Zwischenwert selbst erkennt. Die bisherige grammatische Zuordnung und die Ereignisschnittstelle bleiben austauschbare Versuchshilfen.
 
 **Planungsentscheidung.** VibeWeights soll schrittweise Unterricht von der Vorschule bis zur Oberstufe durchlaufen. Die Leitfrage lautet, ob die Population dabei Wissen aus verschiedenen Fächern so verbindet, dass sie neue Situationen vorhersagen, Fehler eingrenzen und ihr Verständnis revidieren kann. Eine bestandene Prüfung allein beantwortet diese Frage noch nicht. Der umfassende Schulversuch ist geplant. Es gibt noch keinen vollständigen Korpus und keine zugewiesenen Schulnoten.
 
@@ -132,4 +134,4 @@ Terra kann je nach Phase sechs getrennte Aufgaben übernehmen. Die Rollen sind A
 
 Luna kann wiederholbare Varianten und Konsistenzprüfungen vorbereiten. Deterministische Abläufe gehören in reproduzierbare Skripte. Die Projektleitung verantwortet Architektur, Prüfplan, Integration und Freigabe. Gleiche Modellherkunft zwischen Lehrenden und Prüfern offenlegen. Mehrere Agenten ersetzen keine voneinander unabhängigen Belege.
 
-**Als Nächstes folgt der längere Lehrblock [PT11N](ACTIVE_ROADMAP.md).** Vor jedem Versuch Eingaben, Grenzen, Vergleichsgruppen, Bewertung, Abbruchbedingungen und den Umgang mit Fehlschlägen festlegen. Scheitert eine Voraussetzung, zuerst den frühesten fehlerhaften Schritt untersuchen. Schulstoff erst nach den jeweiligen Vorprüfungen ausweiten.
+**Als Nächstes untersucht [PT11O](ACTIVE_ROADMAP.md) den Ursprung der übertragbaren Zwischenschritte.** Vor jedem Versuch Eingaben, Grenzen, Vergleichsgruppen, Bewertung, Abbruchbedingungen und den Umgang mit Fehlschlägen festlegen. Scheitert eine Voraussetzung, zuerst den frühesten fehlerhaften Schritt untersuchen. Schulstoff erst nach den jeweiligen Vorprüfungen ausweiten.
