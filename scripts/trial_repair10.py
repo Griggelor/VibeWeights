@@ -61,7 +61,6 @@ def run():
                         p = proposal(seed, n, school.snapshot()[1], 'progress', source)
                         if not is_clean:
                             p = flipped(p, n)
-                        if not is_clean:
                             originals.append(p)
                         school.confirm(p, current_source=lambda: source, authorized=digest(asdict(p)),
                                        verify=check, step=learn, probability=probability)
@@ -78,6 +77,11 @@ def run():
                             step=learn, probability=probability)
             require(result['snapshot'] == clean_snapshot and result['events'] == clean_events,
                     'repair differs from independent retrain')
+            with School(repaired, **settings) as fork, School(fresh, **settings) as reference:
+                for table in ("lessons10 ORDER BY n", "head10"):
+                    sql = "SELECT * FROM " + table
+                    require(fork.db.execute(sql).fetchall() == reference.db.execute(sql).fetchall(),
+                            "persisted replay differs from full retrain")
             require(before == sha256(previous.read_bytes()).hexdigest(), 'original changed')
             runs.append(dict(seed=seed, stale=stale_snapshot[2], repaired=result['snapshot'][2],
                              saved_rounds=result['saved'], replayed_rounds=result['replayed'],

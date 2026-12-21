@@ -55,7 +55,25 @@ def run():
     # and both endpoints cannot distinguish them.
     a = (0, 0, 0, 0, 0, 0, 0, 1)
     b = (0, 1, 0, 0, 0, 0, 0, 1)
+    # Post-trial diagnostic. Pair each unseen truth table with the one
+    # differing at the held-out bit only. At most the unpaired singles can
+    # be answered with zero errors, even after observing every other bit.
+    unseen = set(mechanisms()) - {t for _, t in expanded}
+    singles = 0
+    for table in unseen:
+        for i in range(1,7):
+            twin = table[:i]+(1-table[i],)+table[i+1:]
+            singles += twin not in unseen
+    needed = len(unseen)*3
+    boundary = dict(singletons=singles, minimum_answers=needed,
+                    minimum_errors_at_threshold=max(0,(needed-singles+1)//2))
+    for counts in summary.values():
+        for row in counts.values():
+            if (row["open_admitted"] or row["correct"]+row["mistakes"] != row["coverage"] or
+                    row["sessions"] != sum(row[k] for k in ("coverage","conflicts","missing","unidentifiable"))):
+                raise AssertionError("invalid transfer accounting")
     return {"protocol": "PT10A", "summary": summary, "safety_checks": safety,
+            "paired_lower_bound": boundary,
             "witness": {"case_order": CASES, "target": INTERIOR[0],
                         "table_a": a, "table_b": b,
                         "both_unseen": a not in {t for _, t in expanded} and b not in {t for _, t in expanded}},

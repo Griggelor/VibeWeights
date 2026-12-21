@@ -94,6 +94,14 @@ jobs:
           python -m json.tool results/repair10.json > /dev/null
           ref=docs/evidence/pt10/repair10.json
           if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/repair10.json; fi
+      - name: curriculum10
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_curriculum10.py
+          python scripts/trial_curriculum10.py > results/curriculum10.json
+          python -m json.tool results/curriculum10.json > /dev/null
+          ref=docs/evidence/pt10/curriculum10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/curriculum10.json; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
