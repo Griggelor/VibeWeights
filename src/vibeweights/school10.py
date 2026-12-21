@@ -99,6 +99,14 @@ def choose(model, batch, strategy, step, probability, seed):
         # The before-loss is common to all candidates and cancels in ranking.
         index = max(range(len(menu)), key=utilities.__getitem__)
         chosen = copies[index]
+    elif strategy == "direct11":
+        # Rotate the first subject so that the 4/4/3 imbalance cancels
+        # exactly every three rounds. Only eleven distinct examples are fit.
+        rows = [(menu[(n+i) % 3].subject, menu[(n+i) % 3].rows[i//3])
+                for i in range(11)]
+        chosen = fit(rows)
+        cost["kept_updates"] = 11
+        return chosen, "all", utilities, cost
     elif strategy == "direct":
         # Equal weighted model work. Interleave all subjects, reuse examples
         # only within this round, with the same 24 candidate examples.
@@ -113,6 +121,16 @@ def choose(model, batch, strategy, step, probability, seed):
             index = len(menu)-1
         elif strategy == "random":
             index = Random(f"{seed}-{n}").randrange(len(menu))
+        elif strategy in ("sparse_margin", "sparse_error"):
+            for block in menu:
+                probes = []
+                for x, y in block.rows[:2]:
+                    p = probability(model, block.subject, x)
+                    require(math.isfinite(p) and 0 <= p <= 1, "invalid probability")
+                    probes.append(abs(p-y) if strategy == "sparse_error" else -abs(p-.5))
+                utilities.append(math.fsum(probes) / 2)
+                cost["forwards"] += 2
+            index = max(range(len(menu)), key=utilities.__getitem__)
         elif strategy == "uncertain":
             for b in menu:
                 margins = [abs(probability(model, b.subject, x)-.5) for x, _ in b.rows]
@@ -208,7 +226,8 @@ class School:
             require(proposal.source == current_source(), "stale evidence")
             require(digest(asdict(proposal)) == authorized, "unauthorized material")
             proposal.validate(self.subjects, verify)
-            units = {"progress":120, "direct":120, "uncertain":40}.get(self.strategy, 16)
+            units = {"progress": 120, "direct": 120, "uncertain": 40,
+                     "sparse_margin": 22, "sparse_error": 22, "direct11": 22}.get(self.strategy, 16)
             require(spent + units <= self.budget, "budget exceeded")
             before = digest(model)
             chosen, subject, values, cost = choose(model, proposal, self.strategy, step,

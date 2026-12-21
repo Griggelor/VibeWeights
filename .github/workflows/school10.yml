@@ -1,7 +1,7 @@
-name: PT09 evidence and PT10 school
+name: PT09 evidence and PT10 school and transfer
 on:
   push:
-    branches: ['research/pt09-school-lab']
+    branches: ['research/pt10-transfer-repair']
     paths: ['src/vibeweights/**', 'scripts/**', 'tests/**', '.github/workflows/school10.yml']
   pull_request:
     paths:
@@ -70,6 +70,38 @@ jobs:
           python -m json.tool results/school10.json > /dev/null
           ref=docs/evidence/pt10/school10.json
           if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/school10.json; fi
+      - name: guard10
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_guard10.py
+          python scripts/trial_guard10.py > results/guard10.json
+          python -m json.tool results/guard10.json > /dev/null
+          ref=docs/evidence/pt10/guard10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/guard10.json; fi
+      - name: budget10
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_budget10.py
+          python scripts/trial_budget10.py > results/budget10.json
+          python -m json.tool results/budget10.json > /dev/null
+          ref=docs/evidence/pt10/budget10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/budget10.json; fi
+      - name: repair10
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_repair10.py
+          python scripts/trial_repair10.py > results/repair10.json
+          python -m json.tool results/repair10.json > /dev/null
+          ref=docs/evidence/pt10/repair10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/repair10.json; fi
+      - name: curriculum10
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pytest -q tests/test_curriculum10.py
+          python scripts/trial_curriculum10.py > results/curriculum10.json
+          python -m json.tool results/curriculum10.json > /dev/null
+          ref=docs/evidence/pt10/curriculum10.json
+          if [[ -f "$ref" || "$GITHUB_EVENT_NAME" == pull_request ]]; then cmp "$ref" results/curriculum10.json; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

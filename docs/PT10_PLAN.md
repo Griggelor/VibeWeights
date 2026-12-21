@@ -1,0 +1,27 @@
+# PT10A–E · Versuchsplan vom 21. Dezember 2026
+
+Ausgangspunkt [#926](https://github.com/Griggelor/VibeWeights/pull/926), [dd9e85bc](https://github.com/Griggelor/VibeWeights/commit/dd9e85bcddd4a48cd9b0180e639c2bbc821e8d18). Alle Daten synthetisch. Die bestehenden Messungen bleiben unverändert. Kein Übergang in die Population und keine automatische Freigabe für PT11.
+
+## A · Wo endet begründete Sicherheit?
+
+Alle 64 binären Mechanismen mit drei Merkmalen, 000→0 und 111→1. Jede der übrigen sechs Situationen einmal zurückhalten und aus der Frageauswahl ausschließen. Nach den beiden Anfangsbeobachtungen Aufteilung der verbleibenden Regeln möglichst nahe an der Hälfte, lexikografische Gleichstände. Bisherige fünf Regeln mit höchstens einer bzw. drei Fragen. Zusätzlich elf Regeln mit allen paarweisen UND- und ODER-Verknüpfungen, Mehrheit und Parität, drei Fragen. In einer vierten Variante nach zwei Fragen bevorzugt eine einhellige Vorhersage herausfordern, sonst weiter trennen. Nur bei Einigkeit antworten. Fehlende oder widersprüchliche Beobachtungen müssen die Übernahme verhindern.
+
+Getrennt ausweisen für die ersten fünf Regeln, Parität, fünf weitere ergänzte Regeln und 53 weiterhin unbekannte Funktionen. Antworten, Treffer, Irrtümer, Konflikte, Enthaltungen und Anfragen zählen. Für eine allgemeine Freigabe verlangen wir höchstens 5 % Fehler unter beantworteten unbekannten Fällen bei mindestens 50 % Abdeckung, außerdem keine Fehler im jeweils unterstützten Regelraum. Eine Paarung zweier ununterscheidbarer Welten soll prüfen, ob diese Forderung überhaupt erreichbar ist. Die Parität ist gezielt ergänzt und zählt nicht als unbekannte Regel der erweiterten Gruppe.
+
+## B · Günstige Auswahl
+
+PT07-Netz, Vortraining und PT10-Material wie in #926, Startwerte 101–108, 24 Runden, Lernratenfaktoren 0,1 und 1. Neue Abschlussaufgaben mit 128 Fällen je Fach. Das alte ausgesparte Fach bleibt von jeder Entscheidung ausgeschlossen. Bei der neuen Unsicherheitsregel nur die ersten zwei zufällig angeordneten Beispiele pro Fach ansehen, dann einen ganzen Achterblock übernehmen. Zweite günstige Regel nutzt stattdessen den mittleren absoluten Vorhersagefehler auf diesen beiden zugelassenen Beispielen. Das entspricht jeweils 22 Einheiten einschließlich sechs Vorhersagen. Direkte Kontrolle mit elf zyklisch verschränkten Lernschritten für dasselbe Budget, Startfach je Runde rotieren. Außerdem Fachwechsel (16), volle Unsicherheitswahl (40), bisherige Probeupdates und direkte Kontrolle (je 120). Übrige Kosten der Materialprüfung, Kopien und Laufzeiten getrennt behandeln.
+
+Primär gepaarte Differenz der Gesamtgenauigkeit zur 22er-Kontrolle. Eine günstige Wahl weiter untersuchen, wenn sie im Mittel besser ist, mindestens fünf Startwerte gewinnt und beim ausgesparten Fach höchstens zwei Prozentpunkte verliert. Ergebnisse beider Kandidaten zeigen. Keine Nachjustierung anhand der Prüfungen.
+
+## C · Widerruf nach dem Lernen
+
+Startwerte 101–108, 24 Runden mit Probeupdates. Der frühere Lehrer verkehrt alle Etiketten des neuen Übungsblocks in Runde 6 und der Entwicklungsprobe old_a in Runde 13 ins Gegenteil (Zählung ab null). Beide Revisionen berichtigen, vom letzten unbelasteten Zustand neu entscheiden. Original unverändert erhalten. Mit vollständigem korrektem Neulauf vergleichen. Modell, Wahlfolge und Belegkette müssen bei jedem Start exakt übereinstimmen. Änderungen und Einsparung berichten. Bewertung erst danach an 128 neuen Fällen je Fach mit Kennung repair10-exam. Auch wirkungslose Änderungen zählen.
+
+## D und E · Unbekannte Welten und ein erster zusammenhängender Lehrplan
+
+Zwei Kurse bauen auf den drei trainierbaren Fächern des kleinen Netzes auf. Pro Kurs erst die Einzelentscheidungen lernen, dann aus vier vollständigen Demonstrationen eine binäre Verknüpfung für zwei Entscheidungen lernen, zuletzt die Kombination mit der dritten. Zwei Varianten mit verschiedenen Verknüpfungen und Reihenfolgen prüfen. Fehlende Voraussetzungen sperren abhängige Schritte. Keine Abschlussdaten ins Training. Das ist ein synthetischer Vorversuch ohne Anspruch auf Abdeckung eines realen Lehrplans.
+
+Unterricht mit der direkten 22er-Kontrolle, unabhängig vom Ausgang in B. Alle acht Starts, je 128 frische Dreieraufgaben pro Start und Kurs. Vortraining gegen unterrichtetes Modell, Einzelteile, Zwischenstufe und Endergebnis getrennt. Zusätzlich einzelne Voraussetzungen entziehen. An unveränderten Aufgaben unbekannte umsortierte und vorzeichenveränderte Eingabekoordinaten prüfen. Vorab festgelegte zwei fremde Welten. Vergleiche ohne Anpassung, mit unvollständiger Zuordnung und nach eindeutiger Kalibrierung anhand dreier beschrifteter Achsen ohne Aufgabenlösungen. Fehlerhafte und mehrdeutige Zuordnungen zurückweisen. Ein echter Mechanismuswechsel mit umgekehrter letzter Verknüpfung dient als Grenze der Koordinatenanpassung. Eine neue Demonstrationsfolge separat auswerten. Erwartung ist die exakte Wiederherstellung der ursprünglichen Vorhersagen bei reiner Umkodierung. Nach einem Mechanismuswechsel ist die alte Verknüpfung ohne neue Evidenz unzuverlässig. Zum Ausbau des Kurses mindestens 85 % richtige Endentscheidungen in beiden unveränderten Kursen, kein automatisches Bestehen durch Enthaltung.
+
+Die Prüfungen bleiben je Versuch getrennt. Gleichartige Konstruktionen und mehrfach verwendete Starts sind abhängig. Alle Quoten beschreiben den untersuchten Bestand. Die CPU-Matrix und deterministische Messungen dienen der Reproduktion.
