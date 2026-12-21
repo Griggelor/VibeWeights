@@ -23,9 +23,9 @@ def truth(setting,n,o,x):
     return int(5*a-7*b+3*c>0) ^ inverted
 
 
-def material(seed,setting,inventory,rounds=32):
+def material(seed,setting,inventory,rounds=32,version=VERSION):
     require(setting in SETTINGS and type(rounds) is int and rounds>0,"invalid course")
-    r,p,f,z,k = (rng(VERSION,key,seed) for key in ("menu","probe","outage","noise","random"))
+    r,p,f,z,k = (rng(version,key,seed) for key in ("menu","probe","outage","noise","random"))
     rows,seen = [],inventory.copy()
     for n in range(1,rounds+1):
         axes = (1,2) if setting in ("menu","both") and n>=17 else (2,1)
