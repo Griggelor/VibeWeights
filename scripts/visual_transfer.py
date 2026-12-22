@@ -1,5 +1,7 @@
 """Exploratory supervised video lessons on separate PT11AE copies."""
 import argparse
+from contextlib import redirect_stdout
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 import json
@@ -54,7 +56,8 @@ def run(seed, cache):
     if cache is None:
         with TemporaryDirectory() as name:
             folder = Path(name)
-            prepare_line(seed, folder)
+            with redirect_stdout(sys.stderr):
+                prepare_line(seed, folder)
             return run(seed, folder)
     i = FRESH.index(seed)
     prior = json.loads((DATA/'block11ae'/f'confirm{i//4}.json').read_text())[i%4]
