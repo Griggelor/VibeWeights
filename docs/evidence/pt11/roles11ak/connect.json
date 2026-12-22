@@ -1,0 +1,1618 @@
+[
+  {
+    "seed": 16521,
+    "manifest": "c77846ea4c38198e7da7a5284c03b414e6e1df249dd031e42398aae883c3a7aa",
+    "ideal": [
+      {
+        "parts": [
+          2,
+          2,
+          2
+        ],
+        "less": [
+          "ordered",
+          172,
+          59
+        ],
+        "greater": [
+          "ordered",
+          214,
+          63
+        ],
+        "group": [
+          "symmetric",
+          171,
+          0
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          54
+        ],
+        "greater": [
+          "symmetric",
+          150,
+          48
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          172,
+          58
+        ],
+        "greater": [
+          "ordered",
+          214,
+          68
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          31
+        ],
+        "greater": [
+          "ordered",
+          214,
+          46
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          172,
+          56
+        ],
+        "greater": [
+          "symmetric",
+          150,
+          63
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          172,
+          65
+        ],
+        "greater": [
+          "ordered",
+          214,
+          64
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          172,
+          71
+        ],
+        "greater": [
+          "ordered",
+          214,
+          69
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          49
+        ],
+        "greater": [
+          "ordered",
+          214,
+          70
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          32
+        ],
+        "greater": [
+          "symmetric",
+          150,
+          64
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      }
+    ],
+    "gain": [
+      {
+        "parts": [
+          2,
+          2,
+          2
+        ],
+        "less": [
+          "ordered",
+          144,
+          88
+        ],
+        "greater": [
+          "ordered",
+          149,
+          65
+        ],
+        "group": [
+          "factor",
+          199,
+          123
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          135,
+          74
+        ],
+        "greater": [
+          "symmetric",
+          112,
+          48
+        ],
+        "group": [
+          "factor",
+          199,
+          123
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          135,
+          74
+        ],
+        "greater": [
+          "ordered",
+          149,
+          78
+        ],
+        "group": [
+          "factor",
+          199,
+          123
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          144,
+          31
+        ],
+        "greater": [
+          "ordered",
+          149,
+          62
+        ],
+        "group": [
+          "factor",
+          199,
+          123
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          144,
+          63
+        ],
+        "greater": [
+          "symmetric",
+          112,
+          55
+        ],
+        "group": [
+          "factor",
+          199,
+          123
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          135,
+          74
+        ],
+        "greater": [
+          "symmetric",
+          112,
+          60
+        ],
+        "group": [
+          "factor",
+          199,
+          123
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          144,
+          66
+        ],
+        "greater": [
+          "ordered",
+          149,
+          85
+        ],
+        "group": [
+          "factor",
+          199,
+          123
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          144,
+          76
+        ],
+        "greater": [
+          "ordered",
+          149,
+          81
+        ],
+        "group": [
+          "factor",
+          199,
+          123
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          144,
+          50
+        ],
+        "greater": [
+          "symmetric",
+          112,
+          69
+        ],
+        "group": [
+          "factor",
+          199,
+          123
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 16522,
+    "manifest": "c77846ea4c38198e7da7a5284c03b414e6e1df249dd031e42398aae883c3a7aa",
+    "ideal": [
+      {
+        "parts": [
+          2,
+          2,
+          2
+        ],
+        "less": [
+          "ordered",
+          170,
+          60
+        ],
+        "greater": [
+          "symmetric",
+          148,
+          59
+        ],
+        "group": [
+          "factor",
+          256,
+          64
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          75
+        ],
+        "greater": [
+          "symmetric",
+          148,
+          47
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          170,
+          59
+        ],
+        "greater": [
+          "ordered",
+          213,
+          70
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          34
+        ],
+        "greater": [
+          "ordered",
+          213,
+          50
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          170,
+          71
+        ],
+        "greater": [
+          "symmetric",
+          148,
+          74
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          53
+        ],
+        "greater": [
+          "ordered",
+          213,
+          62
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          170,
+          54
+        ],
+        "greater": [
+          "ordered",
+          213,
+          70
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          58
+        ],
+        "greater": [
+          "ordered",
+          213,
+          80
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          32
+        ],
+        "greater": [
+          "symmetric",
+          148,
+          52
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      }
+    ],
+    "gain": [
+      {
+        "parts": [
+          2,
+          2,
+          2
+        ],
+        "less": [
+          "ordered",
+          140,
+          64
+        ],
+        "greater": [
+          "ordered",
+          168,
+          80
+        ],
+        "group": [
+          "factor",
+          224,
+          122
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          141,
+          65
+        ],
+        "greater": [
+          "symmetric",
+          109,
+          55
+        ],
+        "group": [
+          "factor",
+          224,
+          122
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          141,
+          73
+        ],
+        "greater": [
+          "symmetric",
+          109,
+          68
+        ],
+        "group": [
+          "factor",
+          224,
+          122
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          140,
+          72
+        ],
+        "greater": [
+          "ordered",
+          168,
+          62
+        ],
+        "group": [
+          "factor",
+          224,
+          122
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          140,
+          59
+        ],
+        "greater": [
+          "ordered",
+          168,
+          68
+        ],
+        "group": [
+          "factor",
+          224,
+          122
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          140,
+          61
+        ],
+        "greater": [
+          "ordered",
+          168,
+          72
+        ],
+        "group": [
+          "factor",
+          224,
+          122
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          140,
+          70
+        ],
+        "greater": [
+          "ordered",
+          168,
+          81
+        ],
+        "group": [
+          "factor",
+          224,
+          122
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          140,
+          62
+        ],
+        "greater": [
+          "ordered",
+          168,
+          69
+        ],
+        "group": [
+          "factor",
+          224,
+          122
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          140,
+          69
+        ],
+        "greater": [
+          "ordered",
+          168,
+          86
+        ],
+        "group": [
+          "factor",
+          224,
+          121
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 17521,
+    "manifest": "c77846ea4c38198e7da7a5284c03b414e6e1df249dd031e42398aae883c3a7aa",
+    "ideal": [
+      {
+        "parts": [
+          2,
+          2,
+          2
+        ],
+        "less": [
+          "ordered",
+          170,
+          75
+        ],
+        "greater": [
+          "ordered",
+          235,
+          64
+        ],
+        "group": [
+          "ordered",
+          107,
+          42
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          65
+        ],
+        "greater": [
+          "symmetric",
+          149,
+          48
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          170,
+          60
+        ],
+        "greater": [
+          "ordered",
+          235,
+          71
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          31
+        ],
+        "greater": [
+          "ordered",
+          235,
+          56
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          48
+        ],
+        "greater": [
+          "symmetric",
+          149,
+          75
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          170,
+          65
+        ],
+        "greater": [
+          "ordered",
+          235,
+          75
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          170,
+          60
+        ],
+        "greater": [
+          "ordered",
+          235,
+          71
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          60
+        ],
+        "greater": [
+          "ordered",
+          235,
+          75
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          21
+        ],
+        "greater": [
+          "symmetric",
+          149,
+          64
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      }
+    ],
+    "gain": [
+      {
+        "parts": [
+          2,
+          2,
+          2
+        ],
+        "less": [
+          "ordered",
+          121,
+          84
+        ],
+        "greater": [
+          "ordered",
+          152,
+          58
+        ],
+        "group": [
+          "factor",
+          178,
+          127
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          143,
+          65
+        ],
+        "greater": [
+          "symmetric",
+          118,
+          51
+        ],
+        "group": [
+          "factor",
+          178,
+          127
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          143,
+          71
+        ],
+        "greater": [
+          "ordered",
+          152,
+          70
+        ],
+        "group": [
+          "factor",
+          178,
+          127
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          121,
+          45
+        ],
+        "greater": [
+          "ordered",
+          152,
+          60
+        ],
+        "group": [
+          "factor",
+          178,
+          127
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          121,
+          68
+        ],
+        "greater": [
+          "symmetric",
+          118,
+          58
+        ],
+        "group": [
+          "factor",
+          178,
+          127
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          143,
+          61
+        ],
+        "greater": [
+          "symmetric",
+          118,
+          62
+        ],
+        "group": [
+          "factor",
+          178,
+          127
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          121,
+          60
+        ],
+        "greater": [
+          "ordered",
+          152,
+          71
+        ],
+        "group": [
+          "factor",
+          178,
+          127
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          121,
+          76
+        ],
+        "greater": [
+          "ordered",
+          152,
+          75
+        ],
+        "group": [
+          "factor",
+          178,
+          127
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          121,
+          33
+        ],
+        "greater": [
+          "ordered",
+          152,
+          61
+        ],
+        "group": [
+          "factor",
+          178,
+          127
+        ]
+      }
+    ]
+  },
+  {
+    "seed": 17522,
+    "manifest": "c77846ea4c38198e7da7a5284c03b414e6e1df249dd031e42398aae883c3a7aa",
+    "ideal": [
+      {
+        "parts": [
+          2,
+          2,
+          2
+        ],
+        "less": [
+          "ordered",
+          171,
+          58
+        ],
+        "greater": [
+          "symmetric",
+          150,
+          70
+        ],
+        "group": [
+          "factor",
+          256,
+          85
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          62
+        ],
+        "greater": [
+          "symmetric",
+          150,
+          49
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          171,
+          57
+        ],
+        "greater": [
+          "ordered",
+          193,
+          71
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          33
+        ],
+        "greater": [
+          "ordered",
+          193,
+          60
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          171,
+          69
+        ],
+        "greater": [
+          "symmetric",
+          150,
+          75
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          63
+        ],
+        "greater": [
+          "ordered",
+          193,
+          77
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          171,
+          57
+        ],
+        "greater": [
+          "ordered",
+          193,
+          80
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          49
+        ],
+        "greater": [
+          "ordered",
+          193,
+          61
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          128,
+          22
+        ],
+        "greater": [
+          "symmetric",
+          150,
+          54
+        ],
+        "group": [
+          "factor",
+          256,
+          128
+        ]
+      }
+    ],
+    "gain": [
+      {
+        "parts": [
+          2,
+          2,
+          2
+        ],
+        "less": [
+          "symmetric",
+          148,
+          73
+        ],
+        "greater": [
+          "symmetric",
+          114,
+          79
+        ],
+        "group": [
+          "factor",
+          206,
+          127
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          148,
+          64
+        ],
+        "greater": [
+          "symmetric",
+          114,
+          51
+        ],
+        "group": [
+          "factor",
+          206,
+          125
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          148,
+          47
+        ],
+        "greater": [
+          "ordered",
+          147,
+          75
+        ],
+        "group": [
+          "factor",
+          206,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          147,
+          37
+        ],
+        "greater": [
+          "ordered",
+          147,
+          67
+        ],
+        "group": [
+          "factor",
+          206,
+          127
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          148,
+          68
+        ],
+        "greater": [
+          "symmetric",
+          114,
+          70
+        ],
+        "group": [
+          "factor",
+          206,
+          124
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "symmetric",
+          148,
+          67
+        ],
+        "greater": [
+          "symmetric",
+          114,
+          60
+        ],
+        "group": [
+          "factor",
+          206,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          147,
+          60
+        ],
+        "greater": [
+          "ordered",
+          147,
+          72
+        ],
+        "group": [
+          "factor",
+          206,
+          125
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          147,
+          82
+        ],
+        "greater": [
+          "ordered",
+          147,
+          79
+        ],
+        "group": [
+          "factor",
+          206,
+          128
+        ]
+      },
+      {
+        "parts": [
+          1,
+          1,
+          1
+        ],
+        "less": [
+          "ordered",
+          147,
+          26
+        ],
+        "greater": [
+          "symmetric",
+          114,
+          69
+        ],
+        "group": [
+          "factor",
+          206,
+          127
+        ]
+      }
+    ]
+  }
+]

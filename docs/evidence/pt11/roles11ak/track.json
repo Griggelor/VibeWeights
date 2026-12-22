@@ -1,0 +1,688 @@
+[
+  {
+    "events": 30,
+    "tracks": 19,
+    "paired": 20,
+    "coverage": {
+      "return": {
+        "missing": 6,
+        "available": 14
+      },
+      "plus5": {
+        "missing": 5,
+        "available": 15
+      },
+      "plus15": {
+        "missing": 4,
+        "available": 16
+      }
+    },
+    "stats": {
+      "previous": {
+        "return": {
+          "other": 6,
+          "abstain": 1,
+          "hit": 12,
+          "miss": 1
+        },
+        "plus5": {
+          "other": 5,
+          "miss": 1,
+          "hit": 14
+        },
+        "plus15": {
+          "other": 4,
+          "hit": 16
+        }
+      },
+      "single": {
+        "return": {
+          "other": 12,
+          "hit": 8
+        },
+        "plus5": {
+          "other": 10,
+          "hit": 10
+        },
+        "plus15": {
+          "other": 6,
+          "hit": 14
+        }
+      },
+      "multiple": {
+        "return": {
+          "other": 9,
+          "hit": 11
+        },
+        "plus5": {
+          "other": 9,
+          "hit": 11
+        },
+        "plus15": {
+          "other": 5,
+          "hit": 15
+        }
+      }
+    },
+    "return_given_proposal": {
+      "previous": {
+        "hit": 12,
+        "miss": 1,
+        "other": 1
+      },
+      "single": {
+        "hit": 8,
+        "other": 6
+      },
+      "multiple": {
+        "hit": 11,
+        "other": 3
+      }
+    },
+    "costs": {
+      "previous": {
+        "unary_scores": 838
+      },
+      "single": {
+        "unary_scores": 1036,
+        "link_scores": 838
+      },
+      "multiple": {
+        "unary_scores": 1036,
+        "link_scores": 4641
+      }
+    },
+    "scene": "MOT16-02",
+    "shared_work": {
+      "frame_decodes": 89,
+      "candidate_descriptors": 910,
+      "anchor_descriptors": 20
+    }
+  },
+  {
+    "events": 3,
+    "tracks": 2,
+    "paired": 3,
+    "coverage": {
+      "return": {
+        "available": 2,
+        "missing": 1
+      },
+      "plus5": {
+        "available": 3
+      },
+      "plus15": {
+        "available": 2,
+        "missing": 1
+      }
+    },
+    "stats": {
+      "previous": {
+        "return": {
+          "hit": 2,
+          "other": 1
+        },
+        "plus5": {
+          "hit": 3
+        },
+        "plus15": {
+          "hit": 2,
+          "other": 1
+        }
+      },
+      "single": {
+        "return": {
+          "other": 2,
+          "hit": 1
+        },
+        "plus5": {
+          "other": 2,
+          "hit": 1
+        },
+        "plus15": {
+          "other": 2,
+          "hit": 1
+        }
+      },
+      "multiple": {
+        "return": {
+          "hit": 2,
+          "other": 1
+        },
+        "plus5": {
+          "hit": 2,
+          "other": 1
+        },
+        "plus15": {
+          "hit": 2,
+          "other": 1
+        }
+      }
+    },
+    "return_given_proposal": {
+      "previous": {
+        "hit": 2
+      },
+      "single": {
+        "other": 1,
+        "hit": 1
+      },
+      "multiple": {
+        "hit": 2
+      }
+    },
+    "costs": {
+      "previous": {
+        "unary_scores": 355
+      },
+      "single": {
+        "unary_scores": 466,
+        "link_scores": 355
+      },
+      "multiple": {
+        "unary_scores": 466,
+        "link_scores": 1979
+      }
+    },
+    "scene": "MOT16-04",
+    "shared_work": {
+      "frame_decodes": 15,
+      "candidate_descriptors": 466,
+      "anchor_descriptors": 3
+    }
+  },
+  {
+    "events": 35,
+    "tracks": 22,
+    "paired": 9,
+    "coverage": {
+      "return": {
+        "available": 7,
+        "missing": 2
+      },
+      "plus5": {
+        "available": 7,
+        "missing": 2
+      },
+      "plus15": {
+        "available": 7,
+        "missing": 2
+      }
+    },
+    "stats": {
+      "previous": {
+        "return": {
+          "hit": 7,
+          "abstain": 2
+        },
+        "plus5": {
+          "hit": 7,
+          "abstain": 2
+        },
+        "plus15": {
+          "hit": 7,
+          "abstain": 2
+        }
+      },
+      "single": {
+        "return": {
+          "hit": 4,
+          "other": 5
+        },
+        "plus5": {
+          "hit": 4,
+          "miss": 1,
+          "other": 4
+        },
+        "plus15": {
+          "hit": 6,
+          "other": 3
+        }
+      },
+      "multiple": {
+        "return": {
+          "hit": 7,
+          "other": 2
+        },
+        "plus5": {
+          "hit": 7,
+          "other": 2
+        },
+        "plus15": {
+          "hit": 7,
+          "other": 2
+        }
+      }
+    },
+    "return_given_proposal": {
+      "previous": {
+        "hit": 7
+      },
+      "single": {
+        "hit": 4,
+        "other": 3
+      },
+      "multiple": {
+        "hit": 7
+      }
+    },
+    "costs": {
+      "previous": {
+        "unary_scores": 178
+      },
+      "single": {
+        "unary_scores": 225,
+        "link_scores": 178
+      },
+      "multiple": {
+        "unary_scores": 225,
+        "link_scores": 776
+      }
+    },
+    "scene": "MOT16-05",
+    "shared_work": {
+      "frame_decodes": 44,
+      "candidate_descriptors": 225,
+      "anchor_descriptors": 9
+    }
+  },
+  {
+    "events": 15,
+    "tracks": 13,
+    "paired": 10,
+    "coverage": {
+      "return": {
+        "available": 9,
+        "missing": 1
+      },
+      "plus5": {
+        "available": 9,
+        "missing": 1
+      },
+      "plus15": {
+        "available": 10
+      }
+    },
+    "stats": {
+      "previous": {
+        "return": {
+          "hit": 8,
+          "miss": 1,
+          "abstain": 1
+        },
+        "plus5": {
+          "hit": 7,
+          "miss": 1,
+          "other": 2
+        },
+        "plus15": {
+          "hit": 9,
+          "other": 1
+        }
+      },
+      "single": {
+        "return": {
+          "hit": 5,
+          "miss": 1,
+          "other": 4
+        },
+        "plus5": {
+          "hit": 5,
+          "miss": 1,
+          "other": 4
+        },
+        "plus15": {
+          "hit": 8,
+          "other": 2
+        }
+      },
+      "multiple": {
+        "return": {
+          "hit": 6,
+          "miss": 2,
+          "other": 2
+        },
+        "plus5": {
+          "hit": 5,
+          "miss": 2,
+          "other": 3
+        },
+        "plus15": {
+          "hit": 7,
+          "other": 2,
+          "miss": 1
+        }
+      }
+    },
+    "return_given_proposal": {
+      "previous": {
+        "hit": 8,
+        "miss": 1
+      },
+      "single": {
+        "hit": 5,
+        "miss": 1,
+        "other": 3
+      },
+      "multiple": {
+        "hit": 6,
+        "miss": 1,
+        "other": 2
+      }
+    },
+    "costs": {
+      "previous": {
+        "unary_scores": 335
+      },
+      "single": {
+        "unary_scores": 436,
+        "link_scores": 335
+      },
+      "multiple": {
+        "unary_scores": 436,
+        "link_scores": 1850
+      }
+    },
+    "scene": "MOT16-09",
+    "shared_work": {
+      "frame_decodes": 46,
+      "candidate_descriptors": 402,
+      "anchor_descriptors": 10
+    }
+  },
+  {
+    "events": 30,
+    "tracks": 16,
+    "paired": 16,
+    "coverage": {
+      "return": {
+        "missing": 10,
+        "available": 6
+      },
+      "plus5": {
+        "available": 9,
+        "missing": 7
+      },
+      "plus15": {
+        "available": 10,
+        "missing": 6
+      }
+    },
+    "stats": {
+      "previous": {
+        "return": {
+          "other": 4,
+          "hit": 6,
+          "abstain": 5,
+          "miss": 1
+        },
+        "plus5": {
+          "hit": 8,
+          "abstain": 6,
+          "other": 2
+        },
+        "plus15": {
+          "hit": 8,
+          "abstain": 7,
+          "other": 1
+        }
+      },
+      "single": {
+        "return": {
+          "other": 10,
+          "miss": 2,
+          "hit": 4
+        },
+        "plus5": {
+          "other": 11,
+          "hit": 3,
+          "miss": 2
+        },
+        "plus15": {
+          "other": 11,
+          "hit": 5
+        }
+      },
+      "multiple": {
+        "return": {
+          "other": 12,
+          "hit": 3,
+          "miss": 1
+        },
+        "plus5": {
+          "other": 11,
+          "hit": 3,
+          "miss": 2
+        },
+        "plus15": {
+          "other": 12,
+          "hit": 4
+        }
+      }
+    },
+    "return_given_proposal": {
+      "previous": {
+        "hit": 6
+      },
+      "single": {
+        "other": 2,
+        "hit": 4
+      },
+      "multiple": {
+        "other": 3,
+        "hit": 3
+      }
+    },
+    "costs": {
+      "previous": {
+        "unary_scores": 655
+      },
+      "single": {
+        "unary_scores": 858,
+        "link_scores": 655
+      },
+      "multiple": {
+        "unary_scores": 858,
+        "link_scores": 3756
+      }
+    },
+    "scene": "MOT16-10",
+    "shared_work": {
+      "frame_decodes": 78,
+      "candidate_descriptors": 858,
+      "anchor_descriptors": 16
+    }
+  },
+  {
+    "events": 13,
+    "tracks": 8,
+    "paired": 9,
+    "coverage": {
+      "return": {
+        "available": 8,
+        "missing": 1
+      },
+      "plus5": {
+        "available": 8,
+        "missing": 1
+      },
+      "plus15": {
+        "available": 8,
+        "missing": 1
+      }
+    },
+    "stats": {
+      "previous": {
+        "return": {
+          "hit": 8,
+          "other": 1
+        },
+        "plus5": {
+          "hit": 8,
+          "other": 1
+        },
+        "plus15": {
+          "hit": 7,
+          "other": 2
+        }
+      },
+      "single": {
+        "return": {
+          "hit": 7,
+          "other": 2
+        },
+        "plus5": {
+          "hit": 7,
+          "other": 2
+        },
+        "plus15": {
+          "hit": 7,
+          "other": 2
+        }
+      },
+      "multiple": {
+        "return": {
+          "hit": 7,
+          "other": 2
+        },
+        "plus5": {
+          "hit": 7,
+          "other": 2
+        },
+        "plus15": {
+          "hit": 7,
+          "other": 2
+        }
+      }
+    },
+    "return_given_proposal": {
+      "previous": {
+        "hit": 8
+      },
+      "single": {
+        "hit": 7,
+        "other": 1
+      },
+      "multiple": {
+        "hit": 7,
+        "other": 1
+      }
+    },
+    "costs": {
+      "previous": {
+        "unary_scores": 244
+      },
+      "single": {
+        "unary_scores": 317,
+        "link_scores": 244
+      },
+      "multiple": {
+        "unary_scores": 317,
+        "link_scores": 1247
+      }
+    },
+    "scene": "MOT16-11",
+    "shared_work": {
+      "frame_decodes": 44,
+      "candidate_descriptors": 309,
+      "anchor_descriptors": 9
+    }
+  },
+  {
+    "events": 9,
+    "tracks": 8,
+    "paired": 5,
+    "coverage": {
+      "return": {
+        "missing": 3,
+        "available": 2
+      },
+      "plus5": {
+        "available": 3,
+        "missing": 2
+      },
+      "plus15": {
+        "available": 3,
+        "missing": 2
+      }
+    },
+    "stats": {
+      "previous": {
+        "return": {
+          "abstain": 2,
+          "other": 1,
+          "hit": 2
+        },
+        "plus5": {
+          "abstain": 3,
+          "hit": 2
+        },
+        "plus15": {
+          "abstain": 2,
+          "other": 1,
+          "hit": 2
+        }
+      },
+      "single": {
+        "return": {
+          "miss": 1,
+          "other": 2,
+          "hit": 2
+        },
+        "plus5": {
+          "hit": 3,
+          "other": 2
+        },
+        "plus15": {
+          "hit": 3,
+          "other": 2
+        }
+      },
+      "multiple": {
+        "return": {
+          "other": 3,
+          "hit": 2
+        },
+        "plus5": {
+          "miss": 1,
+          "other": 2,
+          "hit": 2
+        },
+        "plus15": {
+          "other": 3,
+          "hit": 2
+        }
+      }
+    },
+    "return_given_proposal": {
+      "previous": {
+        "hit": 2
+      },
+      "single": {
+        "hit": 2
+      },
+      "multiple": {
+        "hit": 2
+      }
+    },
+    "costs": {
+      "previous": {
+        "unary_scores": 145
+      },
+      "single": {
+        "unary_scores": 186,
+        "link_scores": 145
+      },
+      "multiple": {
+        "unary_scores": 186,
+        "link_scores": 782
+      }
+    },
+    "scene": "MOT16-13",
+    "shared_work": {
+      "frame_decodes": 25,
+      "candidate_descriptors": 186,
+      "anchor_descriptors": 5
+    }
+  }
+]

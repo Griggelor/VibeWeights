@@ -1,0 +1,139 @@
+{
+  "horizon": 12,
+  "scores": {
+    "late": {
+      "closing": 24,
+      "episodes": 35,
+      "methods": {
+        "film": {
+          "changed_error": 340.26467604146126,
+          "hits": 56,
+          "mae": 8.828111182319528
+        },
+        "history": {
+          "changed_error": 356.4789346632802,
+          "hits": 27,
+          "mae": 8.83536376581295
+        },
+        "image": {
+          "changed_error": 221.98267867425594,
+          "hits": 52,
+          "mae": 7.2002624130088
+        },
+        "persist": {
+          "changed_error": 278.38926017284393,
+          "hits": 157,
+          "mae": 1.5231366966900073
+        },
+        "velocity": {
+          "changed_error": 365.10067069530487,
+          "hits": 122,
+          "mae": 3.594842807242745
+        }
+      },
+      "n": 190,
+      "opening": 9
+    },
+    "new": {
+      "closing": 34,
+      "episodes": 15,
+      "methods": {
+        "film": {
+          "changed_error": 465.5804791090183,
+          "hits": 111,
+          "mae": 6.763317373391072
+        },
+        "history": {
+          "changed_error": 453.4593589215432,
+          "hits": 135,
+          "mae": 5.7809593089846825
+        },
+        "image": {
+          "changed_error": 398.36625309667295,
+          "hits": 134,
+          "mae": 5.948304887250116
+        },
+        "persist": {
+          "changed_error": 702.8187893629074,
+          "hits": 210,
+          "mae": 2.6008515597244317
+        },
+        "velocity": {
+          "changed_error": 671.4093946218491,
+          "hits": 179,
+          "mae": 4.262586908101181
+        }
+      },
+      "n": 279,
+      "opening": 35
+    },
+    "new_early": {
+      "closing": 18,
+      "episodes": 15,
+      "methods": {
+        "film": {
+          "changed_error": 250.53962331668228,
+          "hits": 77,
+          "mae": 6.147749569761576
+        },
+        "history": {
+          "changed_error": 238.8432500920867,
+          "hits": 110,
+          "mae": 4.642952473545457
+        },
+        "image": {
+          "changed_error": 252.75644541468122,
+          "hits": 95,
+          "mae": 5.935899077213545
+        },
+        "persist": {
+          "changed_error": 558.1879162788391,
+          "hits": 128,
+          "mae": 3.249313613230532
+        },
+        "velocity": {
+          "changed_error": 495.033554315567,
+          "hits": 111,
+          "mae": 5.079697992313992
+        }
+      },
+      "n": 176,
+      "opening": 30
+    },
+    "new_late": {
+      "closing": 16,
+      "episodes": 15,
+      "methods": {
+        "film": {
+          "changed_error": 215.04085579233606,
+          "hits": 34,
+          "mae": 7.815161387359916
+        },
+        "history": {
+          "changed_error": 214.61610882945638,
+          "hits": 25,
+          "mae": 7.725514678278892
+        },
+        "image": {
+          "changed_error": 145.6098076819917,
+          "hits": 39,
+          "mae": 5.96950316459416
+        },
+        "persist": {
+          "changed_error": 144.6308730840683,
+          "hits": 82,
+          "mae": 1.4927998954809985
+        },
+        "velocity": {
+          "changed_error": 176.37584030628204,
+          "hits": 68,
+          "mae": 2.866358259349193
+        }
+      },
+      "n": 103,
+      "opening": 5
+    }
+  },
+  "threshold": 2.5181207180023195,
+  "train": 346
+}

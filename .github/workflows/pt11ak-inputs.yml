@@ -1,0 +1,43 @@
+name: PT11AK validate new sources before evaluation
+on:
+  push:
+    branches: [research/pt11ak-roles]
+    paths: ['.github/workflows/pt11ak-inputs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        material: [sensor, photo]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          case "${{ matrix.material }}" in
+            sensor)
+              curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o sensors.zip https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip
+              sha256sum sensors.zip
+              unzip -Z1 sensors.zip | head -15
+              ;;
+            photo)
+              curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o pictures.tgz https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz
+              sha256sum pictures.tgz
+              tar tzf pictures.tgz | head -12
+              ;;
+          esac

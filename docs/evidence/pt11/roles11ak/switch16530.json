@@ -1,0 +1,168 @@
+{
+  "groups": {
+    "revised": {
+      "applications": 512,
+      "consolidation": {
+        "cases": 512,
+        "differences": 512,
+        "refuted": 4,
+        "restored": 4,
+        "tried": 4
+      },
+      "cost": {
+        "confirmation_per_arm": 192,
+        "consolidation_labels_shared": 512,
+        "discovery_per_arm": 192,
+        "dream_ranked_rows": 1088,
+        "fresh_labels_shared": 512,
+        "initial_per_arm": 192,
+        "prediction_rows_shared": 4800,
+        "reduced_prediction_rows_shared": 512
+      },
+      "decisions": {
+        "dream": {
+          "confirmed": 0,
+          "proposals": 3,
+          "returned": 3
+        },
+        "representative": {
+          "confirmed": 0,
+          "proposals": 4,
+          "returned": 4
+        }
+      },
+      "hits": {
+        "dream": 475,
+        "fixed": 477,
+        "open": 480,
+        "representative": 477
+      },
+      "paired": {
+        "dream_fixed": {
+          "gains": 1,
+          "losses": 3
+        },
+        "dream_open": {
+          "gains": 11,
+          "losses": 16
+        },
+        "dream_representative": {
+          "gains": 1,
+          "losses": 3
+        },
+        "representative_fixed": {
+          "gains": 0,
+          "losses": 0
+        },
+        "representative_open": {
+          "gains": 11,
+          "losses": 14
+        }
+      },
+      "tasks": 4
+    },
+    "stable": {
+      "applications": 1024,
+      "consolidation": {
+        "cases": 1024,
+        "differences": 1024,
+        "refuted": 8,
+        "restored": 8,
+        "tried": 8
+      },
+      "cost": {
+        "confirmation_per_arm": 384,
+        "consolidation_labels_shared": 1024,
+        "discovery_per_arm": 384,
+        "dream_ranked_rows": 2176,
+        "fresh_labels_shared": 1024,
+        "initial_per_arm": 384,
+        "prediction_rows_shared": 9600,
+        "reduced_prediction_rows_shared": 1024
+      },
+      "decisions": {
+        "dream": {
+          "confirmed": 0,
+          "proposals": 0,
+          "returned": 0
+        },
+        "representative": {
+          "confirmed": 0,
+          "proposals": 0,
+          "returned": 0
+        }
+      },
+      "hits": {
+        "dream": 819,
+        "fixed": 819,
+        "open": 819,
+        "representative": 819
+      },
+      "paired": {
+        "dream_fixed": {
+          "gains": 0,
+          "losses": 0
+        },
+        "dream_open": {
+          "gains": 0,
+          "losses": 0
+        },
+        "dream_representative": {
+          "gains": 0,
+          "losses": 0
+        },
+        "representative_fixed": {
+          "gains": 0,
+          "losses": 0
+        },
+        "representative_open": {
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "tasks": 8
+    }
+  },
+  "primary": "fresh_dream_minus_representative_paired_net",
+  "proof": {
+    "core": "e625f3fff46b94b72828fca1060a742943c301449e6381cc0a21629b6ea011fd",
+    "core_checked": 1024,
+    "parent": "51442db9ed5ef76cc08cf773cc6d952401b880ceca32dd991e511e93d5f16396",
+    "private": "6aa75f4438611a89dea353f5c3937be32881b3b5b2cd5a6a302a47f813743b3c",
+    "private_checked": 256
+  },
+  "routes": {
+    "dependent": {
+      "a": 2753,
+      "b": 2753,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "missing": 0,
+      "n": 3232,
+      "routes": 101
+    },
+    "rare": {
+      "a": 80,
+      "b": 80,
+      "changed": 0,
+      "gain": 0,
+      "ids": [
+        0,
+        2,
+        4
+      ],
+      "loss": 0,
+      "missing": 0,
+      "n": 96,
+      "routes": 3,
+      "uses": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "seed": 16530,
+  "text": 8704
+}
