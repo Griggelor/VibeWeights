@@ -86,7 +86,7 @@ def capture(movies,labels):
             hashes.add(sig)
             wanted = {j for _,t,_,_ in cuts for j in range(t-95,t+1)}
             frames = {}
-            with av.open(io.BytesIO(raw),format='avi') as stream:
+            with av.open(io.BytesIO(raw),format='avi',metadata_errors='replace') as stream:
                 last = max(wanted,default=1)
                 for i,frame in enumerate(stream.decode(video=0),1):
                     if i==1:
