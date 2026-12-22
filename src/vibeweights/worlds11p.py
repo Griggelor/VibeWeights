@@ -52,11 +52,11 @@ class Composite:
         return x[2]+delta, 1
 
 
-def reopened(parent, singles, beam=3, depth=1):
+def reopened(parent, singles, beam=3, depth=1, force=False):
     """Connect two archived subtrees. Restrict generation effort, keep the full archive."""
     rows = [(raw(ep), labels) for ep, labels in singles]
     mismatches = sum(execute(parent, ep, 0) != labels for ep, labels in singles)
-    if not mismatches:
+    if not mismatches and not force:
         return [], 0, 0
     nodes = parent.model['nodes']
     levels = []
@@ -83,10 +83,10 @@ def reopened(parent, singles, beam=3, depth=1):
 
 
 class Worlds:
-    def __init__(self, parent, lessons, *, depth=3, beam=3):
+    def __init__(self, parent, lessons, *, depth=3, beam=3, force=False):
         require(len(lessons) >= 32 and all(len(x[1]) == 1 for x, _ in lessons[:32]),
                 'missing single-step evidence')
-        self.specs, self.trials, self.errors = reopened(parent, lessons[:32], beam)
+        self.specs, self.trials, self.errors = reopened(parent, lessons[:32], beam, force=force)
         self.models = [parent] + [Composite(parent.model['nodes'], spec) for spec in self.specs]
         self.paths = list(range(len(POLICIES))) + [
             (i, j) for i in range(1, depth+1) for j in range(1, depth+1) if (i, j) != (1, 1)]

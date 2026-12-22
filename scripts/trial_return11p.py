@@ -10,7 +10,7 @@ from lineage11p import SEEDS, compare, protected
 from trial_return11o import signature
 from vibeweights.curriculum11n import items, vocabulary, words
 from vibeweights.recall11o import outputs
-from vibeweights.return11p import Controller, Familiarity
+from vibeweights.return11p import Controller, Familiarity, Patient, Confirmed
 from vibeweights.school10 import digest, encode, require
 
 METHODS = ('adaptive', 'random', 'sparse', 'full', 'context', 'current', 'entry', 'neural')
@@ -62,8 +62,8 @@ def restored(obj, memory, identity, step):
     receipt = digest(data)
     saved = json.loads(encode(data))
     require(digest(saved) == receipt, 'corrupt selector checkpoint')
-    other = Controller.restore(saved['selector'])
-    detector = Familiarity()
+    other = type(obj).restore(saved['selector'])
+    detector = type(memory)()
     vars(detector).update(saved['memory'])
     require(other.state() == obj.state() and vars(detector) == vars(memory), 'selector drift')
     return other, detector, receipt
@@ -73,8 +73,11 @@ def process(sequence, current, entry, mode, period, identity, restart):
     if mode in ('entry', 'current', 'neural'):
         keys = {'entry': entry, 'current': current, 'neural': [None, None]}[mode]
         return [(tuple(keys), False, False, False, 0)]*len(sequence), []
-    c = Controller(current, entry, {'sparse': 'full', 'context': 'adaptive'}.get(mode, mode))
-    memory = Familiarity()
+    if mode == 'patient':
+        c = Patient(current, entry)
+    else:
+        c = Controller(current, entry, {'sparse': 'full', 'context': 'adaptive'}.get(mode, mode))
+    memory = Confirmed() if mode == 'patient' else Familiarity()
     trace, receipts = [], []
     for t, (votes, labels) in enumerate(sequence):
         before = c.choices
@@ -83,7 +86,7 @@ def process(sequence, current, entry, mode, period, identity, restart):
         else:
             c.predict(votes)
             r = c.observe(votes, labels)
-        recall = mode == 'context' and memory.observe(votes, c.choices)
+        recall = mode in ('context', 'patient') and memory.observe(votes, c.choices)
         if recall:
             c.entry = memory.picks[memory.active][:]
         trace.append((before, r['alarm'], recall, r['changed'], r['evaluated']))

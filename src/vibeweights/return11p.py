@@ -41,6 +41,9 @@ class Controller:
     signals an accuracy drop in a selected rule, not a known switch boundary.
     """
 
+    min_samples = 3
+    gain = .08
+
     def __init__(self, current, entry, mode='adaptive', budget=6):
         self._choices = _rules(current, 'current')
         self.entry = _rules(entry, 'entry')
@@ -134,9 +137,9 @@ class Controller:
                 score = .85 * score + .15 * int(votes[j][rule] == labels[j])
                 self._scores[j][rule] = [score, count + 1]
             base = self._scores[j][selected][0]
-            eligible = [r for r in shortlist if self._scores[j][r][1] >= 3]
+            eligible = [r for r in shortlist if self._scores[j][r][1] >= self.min_samples]
             best = max(eligible, key=lambda r: self._scores[j][r][0], default=selected)
-            if best != selected and self._scores[j][best][0] > base + .08:
+            if best != selected and self._scores[j][best][0] > base + self.gain:
                 self._choices[j] = best
                 changed = True
         self._pending = None
@@ -203,3 +206,25 @@ class Familiarity:
             self.picks[index] = list(choices)
         self.active = index
         return revisit
+
+
+class Patient(Controller):
+    min_samples = 6
+    gain = .18
+
+
+class Confirmed(Familiarity):
+    def __init__(self):
+        super().__init__()
+        self.pending = None
+
+    def observe(self, votes, choices):
+        if len(self.buffer)+1 < self.window:
+            return super().observe(votes, choices)
+        previous = self.pending
+        revisit = super().observe(votes, choices)
+        self.pending = [self.active, self.picks[self.active][:]] if revisit else None
+        if previous is not None and previous[0] == self.active:
+            self.picks[self.active] = previous[1][:]
+            return True
+        return False

@@ -46,3 +46,33 @@ def compare(rows, delta):
         wins = sum(d > 0 for d in ds)
         results.append(dict(delta=sum(ds), wins=wins, passed=sum(ds) > 0 and wins >= 9))
     return results
+
+
+def rebuild(seed, folder, parents, records):
+    from tasks11o import training
+    previous = 1701+(seed-1901) % 20
+    base, ancestor, active, end = lineage(previous, parents, records)
+    row = json.loads((DATA/'transfer11o.json').read_text(encoding='utf-8'))['rows'][SEEDS.index(seed)]
+    course = Course(active, row['stream'])
+    for step, phase in enumerate(training(seed-100, active.meanings)):
+        course.advance(phase)
+        saved = course.save()
+        require(saved[1] == row['phases'][step]['receipt'], 'PT11O mismatch')
+        course = Course.restore(ancestor, active, row['stream'], *saved)
+    (folder/f'{seed-100}-3-normal.json').write_text(saved[0], encoding='utf-8')
+
+
+if __name__ == '__main__':
+    import argparse
+    from concurrent.futures import ProcessPoolExecutor
+    from functools import partial
+    parser = argparse.ArgumentParser()
+    parser.add_argument('folder', type=Path)
+    parser.add_argument('--parents', type=Path)
+    parser.add_argument('--records', type=Path)
+    parser.add_argument('--workers', type=int, default=2)
+    args = parser.parse_args()
+    args.folder.mkdir(parents=True, exist_ok=False)
+    job = partial(rebuild, folder=args.folder, parents=args.parents, records=args.records)
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        list(pool.map(job, SEEDS))
