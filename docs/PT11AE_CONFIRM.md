@@ -1,0 +1,14 @@
+# PT11AE · Festlegung nach der Diagnose und vor der Bestätigung
+
+22. Dezember 2026 · [Versuchsplan](PT11AE_PLAN.md) · [Eingefrorene Aufgaben](../scripts/challenges11ae.py)
+
+Alle 768 Originalentscheidungen sind reproduziert. Bei breitem Vorwissen bringen identische erste 96 Beispiele 25.956 statt 26.155 Treffer, bei zusätzlich vorgegebenen zwölf Fragen 25.990. Der Ausgang erreicht bei vollständig gleichen Fällen 26.828. Bei unveränderten selbst gewählten Eingaben hebt allein das zusätzliche Training der Quellen auf den Plätzen 5 bis 16 den breiten Verlauf auf 27.016. Die rückblickende Obergrenze steigt von 26.999 auf 27.873. Bei der Kreisbedingung gewinnt die tatsächliche Wahl 389, beim Dreierprodukt verliert sie 36. Auch die Wiederholung gewinnt 811, der Ausgang verliert 26. Das rechtfertigt einen Versuch zur Vorauswahl. Ein spezifischer Vorteil des breiten Unterrichts ist damit offen.
+
+## Ein einziger Eingriff
+
+Auf Kopien der 32 neuen breiten Verläufe die unveränderte Wahl mit denselben zwölf zusätzlichen Kandidaten vergleichen. Rangfolge wie bisher nach dem größten normierten Zusammenhang eines quadratischen Merkmals mit dem Vorzeichen des Fehlers. Jeder zusätzliche Kandidat lernt mit derselben logistischen Regression auf denselben 96 Fällen. Alle bisherigen Vorschläge, Lernraten und Entscheidungsregeln bleiben erhalten. Kein weiterer Kandidat nach Einsicht in die neuen Prüfungen. Die Zahl 16 ist ein Versuchsbudget.
+
+- Kosten je Kopie genau 156 unterschiedliche Antworten, höchstens zwölf zusätzliche Korrekturen mit je acht Optimierungsschritten. Keine zusätzlichen Nachfragen in der Prüfung. Zeit für die vollständige instrumentierte Lernroutine gesondert messen. Ziel für das Verhältnis der summierten Laufzeiten höchstens 1,5. Parallel gemessene Zeiten sind eine Ressourcenbeobachtung.
+- Hauptziel unmittelbar nach der Wahl auf 128 unbekannten Fällen je Aufgabe. In beiden Gruppen A und B jeweils positive Gesamtdifferenz und mindestens neun von 16 Linien mit mehr Treffern über alle acht Aufgaben. Gleichstände zählen nicht als Siege. Zusätzlich über alle Linien für 60–63 und 64–67 jeweils positive Summe als Bedingung für eine Aussage über beide Aufgabengruppen.
+- Nach 24 eingeschobenen vertrauten Lektionen mit vier regulären Lernblöcken auf einem zweiten Panel ohne Zielantworten getrennt prüfen. Direkter Aufruf der Lösung und selbständiger Sprachabruf. Für einen selbständig nutzbaren Fortschritt muss auch der Sprachabruf nach der Pause die gleiche Mehrheit und positive Summe in beiden Liniengruppen erreichen. Direkter Aufruf allein genügt nicht. Vor und nach der Pause gleiche Spracheingaben und Fälle.
+- Alle direkten alten Ausgänge in den geprüften seltenen und abhängigen Gruppen unverändert, alle Schutzprüfungen erfolgreich. Verluste im alten Sprachabruf separat ausweisen. Ein automatischer Austausch ist in jedem Fall ausgeschlossen.
