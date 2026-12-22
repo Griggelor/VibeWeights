@@ -1,5 +1,7 @@
 # PT11AD · Ein längerer Unterricht ohne laufende Nachjustierung
 
+> **Durchgeführt am 22. Dezember 2026.** [Ergebnisse und Einschränkungen](PT11AD_RESULTS.md) · [Festlegung vor dem Hauptlauf](PT11AD_PLAN.md). Der folgende Entwurf dokumentiert die ursprüngliche Planung.
+
 22. Dezember 2026 · Vorschlag nach [PT11AC](PT11AC_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md)
 
 **Empfehlung.** Zuerst eine zusammenhängende Lehrphase. Der Schüler darf seine Gewichte verändern und neue Wege bilden. Während des Unterrichts ändern wir weder Lernverfahren noch Aufgaben nach seinen Zwischenergebnissen. Der Versuch soll zeigen, was sich durch Erfahrung entwickelt. Er ist noch nicht gelaufen.

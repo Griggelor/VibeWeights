@@ -1,4 +1,6 @@
-# Development status · PT11AC
+# Development status · PT11AD
+
+> **PT11AD · 22 December 2026.** [A long course with fixed learning procedures](PT11AD_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Each of 32 learners continued for 1,536 lessons in two separate arms. On eight unseen tasks, broad instruction beat repetition by 1,376 of 32,768 applications after twelve answers. The advantage disappeared after the first full study block. Broad instruction reached the target at least once on 203 of 256 tasks, repetition on 209 and the starting learner on 219. The prespecified faster-learning criterion failed. Original weights and the protected core remain intact.
 
 > **PT11AC · 22 December 2026.** [Continued learning and skill retention](PT11AC_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md) · [Proposed longer course](PT11AD_TEACHING.md). In 32 simulated courses, each learner continued for 48 lessons after the original 144. Scheduling eight additional study blocks by observed error solved 1,935 more cases than fixed scheduling at the same answer budget. Before help, performance rose from 68.2% to 93.0% on recurring task types with fresh inputs. A proposed merger passed language-based checks because neither path was used. Direct testing found 129 lost successes. All original paths and the protected core remain intact.
 
