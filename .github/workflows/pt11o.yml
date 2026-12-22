@@ -40,3 +40,9 @@ jobs:
           set -eu
           python scripts/trial_probes11o.py "$RUNNER_TEMP/o" --parents "$RUNNER_TEMP/m" --records "$RUNNER_TEMP/n" --workers 2 > "$RUNNER_TEMP/probes.json"
           cmp "$RUNNER_TEMP/probes.json" docs/evidence/pt11/probes11o.json
+      - name: Replay numerical rules and reproduce the return to previous subjects
+        run: |
+          set -eu
+          python tests/replay11o.py "$RUNNER_TEMP/o"
+          python scripts/trial_return11o.py "$RUNNER_TEMP/o" --parents "$RUNNER_TEMP/m" --records "$RUNNER_TEMP/n" --workers 2 > "$RUNNER_TEMP/return.json"
+          cmp "$RUNNER_TEMP/return.json" docs/evidence/pt11/return11o.json
