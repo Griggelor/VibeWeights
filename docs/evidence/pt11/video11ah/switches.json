@@ -1,0 +1,104 @@
+{
+  "revised": {
+    "hits": {
+      "active": 3654,
+      "fixed": 3820,
+      "guard": 3654,
+      "latest": 2959,
+      "old": 1388,
+      "open": 3849,
+      "protected": 3729
+    },
+    "pairs": {
+      "active_fixed": {
+        "gains": 91,
+        "losses": 257
+      },
+      "active_open": {
+        "gains": 29,
+        "losses": 224
+      },
+      "guard_fixed": {
+        "gains": 91,
+        "losses": 257
+      },
+      "guard_open": {
+        "gains": 29,
+        "losses": 224
+      },
+      "protected_fixed": {
+        "gains": 53,
+        "losses": 144
+      },
+      "protected_open": {
+        "gains": 40,
+        "losses": 160
+      }
+    },
+    "totals": {
+      "active_proposals": 32,
+      "active_returns": 0,
+      "active_switches": 32,
+      "applications": 4096,
+      "guard_proposals": 32,
+      "guard_returns": 0,
+      "guard_switches": 32,
+      "paid_per_arm": 3072,
+      "protected_proposals": 28,
+      "protected_returns": 20,
+      "protected_switches": 8,
+      "tasks": 32
+    }
+  },
+  "stable": {
+    "hits": {
+      "active": 6709,
+      "fixed": 6705,
+      "guard": 6711,
+      "latest": 6715,
+      "old": 6704,
+      "open": 6675,
+      "protected": 6702
+    },
+    "pairs": {
+      "active_fixed": {
+        "gains": 43,
+        "losses": 39
+      },
+      "active_open": {
+        "gains": 168,
+        "losses": 134
+      },
+      "guard_fixed": {
+        "gains": 59,
+        "losses": 53
+      },
+      "guard_open": {
+        "gains": 184,
+        "losses": 148
+      },
+      "protected_fixed": {
+        "gains": 69,
+        "losses": 72
+      },
+      "protected_open": {
+        "gains": 158,
+        "losses": 131
+      }
+    },
+    "totals": {
+      "active_proposals": 10,
+      "active_returns": 8,
+      "active_switches": 2,
+      "applications": 8192,
+      "guard_proposals": 10,
+      "guard_returns": 9,
+      "guard_switches": 1,
+      "paid_per_arm": 6144,
+      "protected_proposals": 9,
+      "protected_returns": 9,
+      "protected_switches": 0,
+      "tasks": 64
+    }
+  }
+}

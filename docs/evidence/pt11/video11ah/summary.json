@@ -1,0 +1,186 @@
+{
+  "applications": {
+    "both": {
+      "correct": 1261,
+      "missing": 0,
+      "oracle": 1540,
+      "routing": 1540,
+      "total": 1540,
+      "wrong_branch": 279
+    },
+    "film": {
+      "correct": 1361,
+      "missing": 0,
+      "oracle": 1540,
+      "routing": 1540,
+      "total": 1540,
+      "wrong_branch": 179
+    },
+    "flower": {
+      "correct": 297,
+      "missing": 0,
+      "oracle": 320,
+      "routing": 320,
+      "total": 320,
+      "wrong_branch": 23
+    }
+  },
+  "conflict": 114,
+  "curve": [
+    [
+      1,
+      163,
+      480
+    ],
+    [
+      5,
+      204,
+      700
+    ],
+    [
+      10,
+      237,
+      856
+    ],
+    [
+      20,
+      250,
+      980
+    ],
+    [
+      30,
+      260,
+      1019
+    ],
+    [
+      40,
+      270,
+      1068
+    ]
+  ],
+  "decisions": 4928,
+  "help": {
+    "abstain": {
+      "actions": [
+        0,
+        0,
+        0,
+        0,
+        4928
+      ],
+      "gains": 0,
+      "hits": 0,
+      "losses": 3182,
+      "utility": 0.0,
+      "wrong": 0
+    },
+    "ask": {
+      "actions": [
+        0,
+        0,
+        0,
+        4928,
+        0
+      ],
+      "gains": 975,
+      "hits": 3900,
+      "losses": 257,
+      "utility": 0.502792,
+      "wrong": 1028
+    },
+    "direct": {
+      "actions": [
+        4928,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gains": 0,
+      "hits": 3182,
+      "losses": 0,
+      "utility": 0.291396,
+      "wrong": 1746
+    },
+    "earlier": {
+      "actions": [
+        0,
+        0,
+        4928,
+        0,
+        0
+      ],
+      "gains": 599,
+      "hits": 3352,
+      "losses": 429,
+      "utility": 0.28039,
+      "wrong": 1576
+    },
+    "learned": {
+      "actions": [
+        1626,
+        134,
+        838,
+        2330,
+        0
+      ],
+      "gains": 1170,
+      "hits": 4055,
+      "losses": 297,
+      "utility": 0.592094,
+      "wrong": 873
+    },
+    "random": {
+      "actions": [
+        989,
+        1031,
+        948,
+        1022,
+        938
+      ],
+      "gains": 447,
+      "hits": 2775,
+      "losses": 854,
+      "utility": 0.267841,
+      "wrong": 1215
+    },
+    "view": {
+      "actions": [
+        0,
+        4928,
+        0,
+        0,
+        0
+      ],
+      "gains": 719,
+      "hits": 3336,
+      "losses": 565,
+      "utility": 0.273896,
+      "wrong": 1592
+    },
+    "width": {
+      "actions": [
+        0,
+        0,
+        0,
+        4928,
+        0
+      ],
+      "gains": 975,
+      "hits": 3900,
+      "losses": 257,
+      "utility": 0.502792,
+      "wrong": 1028
+    }
+  },
+  "route": {
+    "absent": 27,
+    "chosen": 27,
+    "conflict": 27,
+    "exact": 0,
+    "total": 27
+  },
+  "text": 34816,
+  "unchanged": 72860,
+  "unsafe": 0
+}

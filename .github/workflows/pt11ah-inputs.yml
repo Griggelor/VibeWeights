@@ -1,0 +1,34 @@
+name: PT11AH KTH action and future position
+on:
+  push:
+    branches: [research/pt11ah-video]
+    paths: ['scripts/video11ah.py', 'src/vibeweights/action11ah.py', '.github/workflows/pt11ah-inputs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install numpy==2.3.5 pillow==13.0.0 av==16.1.0
+          mkdir -p kth
+          cd kth
+          printf '%s\n' 00sequences.txt boxing.zip handwaving.zip handclapping.zip walking.zip jogging.zip running.zip | xargs -P 3 -I {} curl --http1.1 -fsSL --connect-timeout 15 --max-time 300 --retry 2 --retry-all-errors -o '{}' 'https://www.csc.kth.se/cvap/actions/{}'
+          sha256sum *
+          cd ..
+          python scripts/video11ah.py kth

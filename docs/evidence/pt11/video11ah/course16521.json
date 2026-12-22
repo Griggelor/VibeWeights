@@ -1,0 +1,200 @@
+{
+  "application": {
+    "both": {
+      "correct": 317,
+      "missing": 0,
+      "oracle": 385,
+      "routing": 385,
+      "total": 385,
+      "wrong_branch": 68
+    },
+    "film": {
+      "correct": 342,
+      "missing": 0,
+      "oracle": 385,
+      "routing": 385,
+      "total": 385,
+      "wrong_branch": 43
+    },
+    "flower": {
+      "correct": 74,
+      "missing": 0,
+      "oracle": 80,
+      "routing": 80,
+      "total": 80,
+      "wrong_branch": 6
+    }
+  },
+  "conflict_answers": 0,
+  "conflicting_views": 29,
+  "curve": [
+    [
+      1,
+      43,
+      129
+    ],
+    [
+      5,
+      59,
+      179
+    ],
+    [
+      10,
+      66,
+      209
+    ],
+    [
+      20,
+      67,
+      242
+    ],
+    [
+      30,
+      68,
+      255
+    ],
+    [
+      40,
+      69,
+      266
+    ]
+  ],
+  "help": {
+    "arms": {
+      "abstain": {
+        "actions": [
+          0,
+          0,
+          0,
+          0,
+          1232
+        ],
+        "gains": 0,
+        "hits": 0,
+        "losses": 796,
+        "utility": 0,
+        "wrong": 0
+      },
+      "ask": {
+        "actions": [
+          0,
+          0,
+          0,
+          1232,
+          0
+        ],
+        "gains": 244,
+        "hits": 976,
+        "losses": 64,
+        "utility": 0.504416,
+        "wrong": 256
+      },
+      "direct": {
+        "actions": [
+          1232,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gains": 0,
+        "hits": 796,
+        "losses": 0,
+        "utility": 0.292208,
+        "wrong": 436
+      },
+      "earlier": {
+        "actions": [
+          0,
+          0,
+          1232,
+          0,
+          0
+        ],
+        "gains": 156,
+        "hits": 804,
+        "losses": 148,
+        "utility": 0.225195,
+        "wrong": 428
+      },
+      "learned": {
+        "actions": [
+          616,
+          134,
+          0,
+          482,
+          0
+        ],
+        "gains": 247,
+        "hits": 1001,
+        "losses": 42,
+        "utility": 0.585,
+        "wrong": 231
+      },
+      "random": {
+        "actions": [
+          234,
+          287,
+          219,
+          255,
+          237
+        ],
+        "gains": 99,
+        "hits": 658,
+        "losses": 237,
+        "utility": 0.211136,
+        "wrong": 337
+      },
+      "view": {
+        "actions": [
+          0,
+          1232,
+          0,
+          0,
+          0
+        ],
+        "gains": 160,
+        "hits": 820,
+        "losses": 136,
+        "utility": 0.251169,
+        "wrong": 412
+      },
+      "width": {
+        "actions": [
+          0,
+          0,
+          0,
+          1232,
+          0
+        ],
+        "gains": 244,
+        "hits": 976,
+        "losses": 64,
+        "utility": 0.504416,
+        "wrong": 256
+      }
+    },
+    "calibration": 352,
+    "total": 1232
+  },
+  "method": {
+    "absent": 27,
+    "chosen": 27,
+    "conflict": 27,
+    "exact": 0,
+    "total": 27
+  },
+  "protection": {
+    "core": "c2a7aca28229868c3ba1658757f1b06d5e736d1ae24fe22d4922c939532cbcc7",
+    "core_checked": 1024,
+    "parent": "235585d2764fab246419c4d0d3582f9654471fdcbfaf991c1997a4215865c01a",
+    "private": "1c8923c1a15fe350fbb7ebb9d5f890b1e0bfc64e44bb29bcf8d0a6a7e20ed92e",
+    "private_checked": 256
+  },
+  "restart": true,
+  "seed": 16521,
+  "steps": 960,
+  "text": 8704,
+  "unchanged": 18215,
+  "withdrawal": true
+}

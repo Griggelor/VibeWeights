@@ -1,0 +1,110 @@
+{
+  "groups": {
+    "revised": {
+      "active_proposals": 4,
+      "active_returns": 0,
+      "active_switches": 4,
+      "applications": 512,
+      "guard_proposals": 4,
+      "guard_returns": 0,
+      "guard_switches": 4,
+      "hits": {
+        "active": 425,
+        "fixed": 481,
+        "guard": 425,
+        "latest": 329,
+        "old": 181,
+        "open": 480,
+        "protected": 472
+      },
+      "paid_per_arm": 384,
+      "paired": {
+        "active_fixed": {
+          "gains": 10,
+          "losses": 66
+        },
+        "active_open": {
+          "gains": 10,
+          "losses": 65
+        },
+        "guard_fixed": {
+          "gains": 10,
+          "losses": 66
+        },
+        "guard_open": {
+          "gains": 10,
+          "losses": 65
+        },
+        "protected_fixed": {
+          "gains": 5,
+          "losses": 14
+        },
+        "protected_open": {
+          "gains": 5,
+          "losses": 13
+        }
+      },
+      "protected_proposals": 4,
+      "protected_returns": 3,
+      "protected_switches": 1,
+      "tasks": 4
+    },
+    "stable": {
+      "active_proposals": 2,
+      "active_returns": 1,
+      "active_switches": 1,
+      "applications": 1024,
+      "guard_proposals": 2,
+      "guard_returns": 2,
+      "guard_switches": 0,
+      "hits": {
+        "active": 843,
+        "fixed": 846,
+        "guard": 845,
+        "latest": 852,
+        "old": 845,
+        "open": 846,
+        "protected": 846
+      },
+      "paid_per_arm": 768,
+      "paired": {
+        "active_fixed": {
+          "gains": 0,
+          "losses": 3
+        },
+        "active_open": {
+          "gains": 0,
+          "losses": 3
+        },
+        "guard_fixed": {
+          "gains": 16,
+          "losses": 17
+        },
+        "guard_open": {
+          "gains": 16,
+          "losses": 17
+        },
+        "protected_fixed": {
+          "gains": 0,
+          "losses": 0
+        },
+        "protected_open": {
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "protected_proposals": 2,
+      "protected_returns": 2,
+      "protected_switches": 0,
+      "tasks": 8
+    }
+  },
+  "proof": {
+    "core": "f2f4241975bc8676822c2981c548e37b8218dd552a87835fa636d6edc9253dd1",
+    "core_checked": 1024,
+    "parent": "56d7826b757aa34037c029e9a3337b38efc8aeecd12601692fd481f22098a064",
+    "private": "50ace068bca5c1ef4dd355d5bfdeee671917c2277e79ee8a29402375fd74a85b",
+    "private_checked": 256
+  },
+  "seed": 16524
+}
