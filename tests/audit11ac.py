@@ -8,7 +8,8 @@ from tempfile import TemporaryDirectory
 from audit11q import ROOT, match, read
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from lineage11ac import SEEDS, rebuild, require, encode
+from lineage11ac import SEEDS, rebuild, require, encode, digest
+import check_routes11ac as routes
 
 TRIALS = ('learning', 'dream', 'stop', 'semester')
 
@@ -103,7 +104,11 @@ def archived(folder=None):
         if folder:
             match(v, read(folder/(name+'.json')), name)
         groups.append(v['rows'])
-    for parent, *all_rows in zip(ref, *groups, strict=True):
+    direct = read(ROOT/'routes11ac.json')
+    match(direct['comparisons'], routes.totals(direct['rows']), 'routes')
+    if folder:
+        match(direct, read(folder/'routes.json'))
+    for parent, audit, *all_rows in zip(ref, direct['rows'], *groups, strict=True):
         for row in all_rows:
             p = row['proof']
             require(parent['trial'] == row['seed'] and p['parent'] == parent['parent']
@@ -111,6 +116,17 @@ def archived(folder=None):
                     and p['private_checked'] == 256 and p['core'] == all_rows[0]['proof']['core']
                     and p['private'] == all_rows[0]['proof']['private'], 'protection')
         learning, dream, stop, semester = all_rows
+        p = audit['proof']
+        require(audit['seed'] == dream['seed'] and p['archive'] == dream['weights']
+                and p['proposal'] == digest(dream['proposal']) and p['core'] == dream['proof']['core']
+                and p['parent'] == parent['parent'] and p['private'] == dream['proof']['private']
+                and p['core_checked'] == 1024 and p['private_checked'] == 256, 'direct audit origin')
+        require([v['route']-2 for v in audit['checks']] == dream['proposal']['pair'], 'pair mismatch')
+        for v in audit['checks']:
+            require(0 <= v['original'] <= 256 and 0 <= v['shared'] <= 256
+                    and v['original']-v['lost']+v['gained'] == v['shared']
+                    and v['selected'] == any(i == v['route'] for _,i in dream['routes'])
+                    and (not v['selected'] or v['reached']), 'direct audit score')
         verify_learning(learning, dream)
         verify_dream(dream)
         verify_controls(stop, semester)
@@ -125,6 +141,8 @@ def reproduce(i):
         for k in TRIALS:
             row, _ = trial(k).run(seed, folder)
             match(read(ROOT/(k+'11ac.json'))['rows'][i], json.loads(encode(row)), f'{k}/{seed}')
+        direct, _ = routes.run(seed, folder)
+        match(read(ROOT/'routes11ac.json')['rows'][i], json.loads(encode(direct)), f'routes/{seed}')
     return seed
 
 
@@ -138,4 +156,4 @@ if __name__ == '__main__':
                 print('PT11AC reproduced', seed, flush=True)
     else:
         archived(Path(sys.argv[1]))
-    print('PT11AC matched four trials, growth, language, questions, recovery and protection checks.')
+    print('PT11AC matched four trials, direct route audit, growth, language, questions, recovery and protection checks.')
