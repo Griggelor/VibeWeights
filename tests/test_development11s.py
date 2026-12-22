@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 try:
     import numpy as np
     from trial_path11s import load, save, study
+    from trial_separation11s import contrast, partition, truth
     from trial_questions11s import confirm, designed, eligible, select
     from vibeweights.course11r import Model
     from vibeweights.development11s import candidate, choices, decide, intervals
@@ -64,6 +65,17 @@ class DevelopmentTests(unittest.TestCase):
             load(record, ['other', 1])
         with self.assertRaises(ValueError):
             load((record[0]+' ', record[1]), ['line', 1])
+
+    def test_floor_separates_both_prior_rules(self):
+        for split in ('train', 'boundary'):
+            pairs = contrast(32, split, 32)
+            self.assertEqual(len({x for p in pairs for x in p}), 64)
+            for pair in pairs:
+                self.assertEqual({partition(x) for x in pair}, {split})
+                self.assertEqual({truth(x, 'classic') for x in pair}, {(0, 1)})
+                self.assertEqual({truth(x, 'bounce') for x in pair}, {(1, 1)})
+                self.assertEqual({truth(x, 'floor') for x in pair}, {(0, 1), (1, 1)})
+                self.assertEqual([i for i in range(7) if pair[0][i] != pair[1][i]], [5])
 
     def test_early_withdrawal(self):
         args = 3501, self.models, self.norm, 'test', 'adaptive'

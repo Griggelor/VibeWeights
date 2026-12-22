@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 from audit11q import ROOT, match, read
 
-TRIALS = ('short', 'questions', 'path', 'recall', 'source')
+TRIALS = ('short', 'questions', 'path', 'recall', 'source', 'separation')
 
 
 def check(ok, message):
@@ -20,7 +20,7 @@ def audit(folder):
         runs.append(result['rows'])
     check(len(parents) == len({p['proof']['parent'] for p in parents}) == 32, 'lineage')
     for parent, *group in zip(parents, *runs, strict=True):
-        short, questions, path, recall, source = group
+        short, questions, path, recall, source, separation = group
         for row in group:
             check(row['seed'] == parent['seed'] and row['lessons'] == parent['lessons'], 'ancestry')
             for field in ('parent', 'core', 'private', 'private_checked', 'core_checked'):
@@ -48,11 +48,17 @@ def audit(folder):
                     check(set(a['track']) == {-1}, 'archive leak')
                 if mode == 'no_bounce':
                     check(not set(a['track']) & {2, 9, 11, 18}, 'excluded snapshot')
+        for name, a in separation['arms'].items():
+            check(0 <= a['both'] <= min(a['low'], a['high']) <= 128, 'separation coverage')
+            if name in recall['worlds']['floor']['arms']:
+                ref = recall['worlds']['floor']['arms'][name]
+                for k in ('conflict', 'common', 'old', 'change', 'stable'):
+                    match(ref[k], a[k])
         for arm in source['arms'].values():
             check(arm['audits'] == 576 and arm['audit_windows'] == 64 and
                   arm['net'] == 100*arm['hits']-4*arm['paid'], 'source budget')
             check(arm['wrong'] == arm['missed']+arm['paid']-arm['unnecessary'], 'missing answer')
-    print('PT11S matched all five trials, 32 lines, question budgets and withdrawal proofs.')
+    print('PT11S matched all six trials, 32 lines, question budgets and withdrawal proofs.')
 
 
 if __name__ == '__main__':

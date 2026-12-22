@@ -42,6 +42,8 @@ jobs:
           set -eu
           python scripts/trial_path11s.py "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/path.json"
           python scripts/trial_recall11s.py "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/recall.json"
+      - name: Separate Floor from both prior rules
+        run: python scripts/trial_separation11s.py "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/separation.json"
       - name: Reproduce delayed questions and verify results
         run: |
           set -eu
