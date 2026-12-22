@@ -1,4 +1,6 @@
-# Current research status · PT11Z
+# Current research status · PT11AA
+
+> **PT11AA · 22 December 2026.** [Combining skills during instruction](PT11AA_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). In 32 simulated courses of 112 lessons, the learner added 448 private predictors. Using new predictors as inputs to later ones improved results in all 32 runs, by 1,833 new cases and 3,157 transfers in total. Contextual recall still lost 21 cases after a long gap compared with selection by prediction error. In a separate controlled language task, shared word and context weights recovered 128 of 128 unseen structured combinations and 65 of 128 arbitrary ones. All original experts and the protected core remain intact.
 
 > **PT11Z · 22 December 2026.** [Selecting and combining earlier abilities](PT11Z_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 32 simulated courses of 80 lessons each, the learner added 154 private predictors and reused earlier additions in 1,169 lessons. Immediately after a long gap, keeping the earlier choice at current weights solved 1,969 of 2,048 cases. Choosing again solved 1,920. A simple prediction error rule outperformed learned routing. In a separate test with 102 anonymous signals, the learner selected the relevant previous output in 29 of 32 runs for each of two new combinations. We supplied the form of the combinations. Original weights and protected core remain intact.
 
