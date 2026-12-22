@@ -1,4 +1,6 @@
-# Current research status · PT11V
+# Current research status · PT11W
+
+> **PT11W · 22 December 2026.** [Shared neural methods and active inquiry](PT11W_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). A joint neural student solved 3,104 of 4,096 distinguishing pairs with binary supervision and an input projection derived from translated examples. In a separate check with two known methods, one targeted answer identified the right output in 8,175 of 8,192 decisions. When neither method fit, the model often failed. Sharing weights across specialists reduced active parameter storage by 29.94% but lost 42 previously solved pairs and gained 32. Original experts and core remain intact.
 
 > **PT11V · 22 December 2026.** [Private expansion and consolidation](PT11V_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). After 24 wake and practice cycles on each of 32 lines, active specialists solved 443 of 2,048 distinguishing pairs. One student solved 99. All 32 proposals to replace the specialists failed the retention check. In a separate numerical study, 30 lines found a shared calculation using a prior skill. With 120 additional observations each, the two remaining lines learned a private replacement for a faulty intermediate calculation. Core and parents stayed unchanged.
 

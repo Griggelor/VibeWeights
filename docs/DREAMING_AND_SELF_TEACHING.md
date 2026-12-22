@@ -2,6 +2,8 @@
 
 20. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md)
 
+> **Stand 22. Dezember 2026.** [PT11W](PT11W_RESULTS.md) lernt aus acht Unterrichtsblöcken einen Übungsplan und prüft ihn auf 32 späteren Blöcken. Insgesamt 96 zusätzliche seltene Paare gehen mit 277 weniger gewöhnlichen Treffern einher. Der Vorteil wiederholt sich nicht in beiden Gruppen. Die [Wahl zwischen bekannten Erklärungen](PT11W_SELECTION.md) gelingt mit gezielten Rückfragen. Wenn alle verfügbaren Erklärungen unpassend sind, bleiben auch nach vier bestätigten Antworten schwere Fehler. Nächste Frage ist, welche Gegenprobe eine gemeinsame Fehlannahme aufdeckt und wann ein zusätzlicher Lernweg nötig wird.
+
 > **Stand 22. Dezember 2026.** [PT11V](PT11V_RESULTS.md) erprobt in 32 privaten Linien je 24 Wach- und Traumphasen. Der Lernende verändert eigene Erlebnisse, legt vor der Bestätigung seine Vorhersagen fest und entdeckt auch gemeinsame Irrtümer. Eine getrennte Suche mit numerischen Beobachtungen findet eine gemeinsame Rechenmethode. In zwei Linien lässt sich eine fehlerhafte Voroperation nach einer zusätzlichen Rückfrage neu lernen. Die vollständige neuronale Verdichtung scheitert an der Erhaltungsprüfung. Alle privaten Experten bleiben verfügbar. Freie Wahl von Forschungsziel, Quellen und Lernverfahren bleibt offen.
 
 > **Stand 21. Dezember 2026.** Die [Schaltungsversuche](PT10_FJ_RESULTS.md) zeigen, wie ein Experte gezielt eine fehlende Strukturangabe anfordern und bei zwei gemeinsam falschen Meldungen eine unabhängige Messung nutzen kann. Die Schaltungsfamilie und die verfügbaren Kanäle sind vorgegeben. Die freie Erfindung und Prüfung eigener Aufgaben bleibt offen.
