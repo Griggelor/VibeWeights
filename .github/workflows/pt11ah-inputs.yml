@@ -1,0 +1,40 @@
+name: PT11AH verify KTH materials
+on:
+  push:
+    branches: [research/pt11ah-video]
+    paths: ['.github/workflows/pt11ah-inputs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          mkdir -p kth
+          cd kth
+          for file in 00sequences.txt boxing.zip handwaving.zip handclapping.zip walking.zip jogging.zip running.zip; do
+            curl -fsSL --connect-timeout 20 --max-time 180 --retry 2 -o "$file" "https://www.csc.kth.se/cvap/actions/$file"
+            sha256sum "$file"
+          done
+          cd ..
+          python - <<'PY'
+          import zipfile,glob
+          for f in glob.glob('kth/*.zip'):
+              z=zipfile.ZipFile(f)
+              print(f,len(z.namelist()),z.namelist()[:2])
+          PY
