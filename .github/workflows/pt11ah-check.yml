@@ -28,5 +28,9 @@ jobs:
           python-version: "3.12"
       - run: |
           python -m pip install numpy==2.3.5 pillow==13.0.0
+          python -m pip install imageio-ffmpeg==0.6.0
+          ln -s "$(python -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')" "$RUNNER_TEMP/ffmpeg"
+          export PATH="$RUNNER_TEMP:$PATH"
+          ffmpeg -version
           python -m unittest discover -s tests -p 'test_*11*.py'
           python tests/audit11ah.py

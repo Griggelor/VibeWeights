@@ -43,25 +43,32 @@ def audit():
     views = load('views')
     for name,value in views['counts'].items():
         assert value == sum(r[name] for r in views['by_actor'])
-    if (DATA/'video.json').exists():
-        video = load('video')
-        panel = video['panels']['normal']
-        assert panel['n'] == video['counts']['test']['n'] == sum(map(sum,panel['confusion']))
-        assert sum(row[i] for i,row in enumerate(panel['confusion'])) == panel['correct']
-        assert sum(r[0] for r in panel['people'].values()) == panel['correct']
-    if (DATA/'material.json').exists():
-        for seed in SEEDS[:2]+SEEDS[4:6]:
-            row = load(f'course{seed}')
-            assert row['protection'] == load(f'switch{seed}')['proof']
-            assert row['seed'] == seed and row['restart'] and row['withdrawal'] and row['text'] == 8704
-            assert row['steps'] == 960 and [r[0] for r in row['curve']] == [1,5,10,20,30,40]
-            assert row['unchanged'] == 40*80+39*load('material')['sizes']['test']
-            q = row['help']
-            for name,r in q['arms'].items():
-                assert sum(r['actions']) == q['total']
-                assert r['hits']+r['wrong']+r['actions'][4] == q['total']
-                assert r['hits'] == q['arms']['direct']['hits']+r['gains']-r['losses']
-                assert round((r['hits']-r['wrong']-.08*sum(r['actions'][1:4]))/q['total'],6) == r['utility']
+    video = load('video')
+    panel = video['panels']['normal']
+    assert panel['n'] == video['counts']['test']['n'] == sum(map(sum,panel['confusion']))
+    assert sum(row[i] for i,row in enumerate(panel['confusion'])) == panel['correct']
+    assert sum(r[0] for r in panel['people'].values()) == panel['correct']
+    for seed in SEEDS[:2]+SEEDS[4:6]:
+        row = load(f'course{seed}')
+        assert row['protection'] == load(f'switch{seed}')['proof']
+        assert row['seed'] == seed and row['restart'] and row['withdrawal'] and row['text'] == 8704
+        assert row['steps'] == 960 and [r[0] for r in row['curve']] == [1,5,10,20,30,40]
+        assert row['unchanged'] == 40*80+39*load('material')['sizes']['test']
+        assert row['conflict_answers'] == 0
+        assert row['method']['chosen'] == row['method']['total'] and row['method']['exact'] == 0
+        for counts in row['application'].values():
+            assert counts['missing'] == 0 and counts['oracle'] == counts['total']
+            assert counts['correct']+counts['wrong_branch'] == counts['total']
+        q = row['help']
+        for name,r in q['arms'].items():
+            assert sum(r['actions']) == q['total']
+            assert r['hits']+r['wrong']+r['actions'][4] == q['total']
+            assert r['hits'] == q['arms']['direct']['hits']+r['gains']-r['losses']
+            assert round((r['hits']-r['wrong']-.08*sum(r['actions'][1:4]))/q['total'],6) == r['utility']
+    sys.path.insert(0,str(ROOT/'scripts'))
+    from summary11ah import summary
+    assert summary() == load('summary')
+    assert load('commands')['total'] == load('material')['sizes']['test']
     print('PT11AH archive checks passed')
 
 
