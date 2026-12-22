@@ -1,0 +1,201 @@
+{
+  "groups": {
+    "revised": {
+      "applications": 512,
+      "decisions": {
+        "holdback": {
+          "confirmed": 2,
+          "proposals": 4,
+          "returns": 2
+        },
+        "targeted": {
+          "confirmed": 1,
+          "proposals": 4,
+          "returns": 3
+        },
+        "uniform": {
+          "confirmed": 1,
+          "proposals": 4,
+          "returns": 3
+        }
+      },
+      "expansion": {
+        "accepted": 0,
+        "alone": 294,
+        "guarded": 488,
+        "restored": 4,
+        "tried": 4
+      },
+      "hits": {
+        "fixed": 488,
+        "holdback": 429,
+        "latest": 418,
+        "old": 182,
+        "open": 488,
+        "targeted": 482,
+        "uniform": 482
+      },
+      "paid_per_arm": 576,
+      "paired": {
+        "holdback_fixed": {
+          "gains": 4,
+          "losses": 63
+        },
+        "holdback_open": {
+          "gains": 6,
+          "losses": 65
+        },
+        "targeted_fixed": {
+          "gains": 1,
+          "losses": 7
+        },
+        "targeted_open": {
+          "gains": 3,
+          "losses": 9
+        },
+        "uniform_fixed": {
+          "gains": 1,
+          "losses": 7
+        },
+        "uniform_open": {
+          "gains": 3,
+          "losses": 9
+        }
+      },
+      "selection_bias": {
+        "fresh": {
+          "cases": 512,
+          "net": 37
+        },
+        "independent": {
+          "cases": 192,
+          "net": 16
+        },
+        "targeted": {
+          "cases": 192,
+          "net": 43
+        }
+      },
+      "tasks": 4
+    },
+    "stable": {
+      "applications": 1024,
+      "decisions": {
+        "holdback": {
+          "confirmed": 0,
+          "proposals": 2,
+          "returns": 2
+        },
+        "targeted": {
+          "confirmed": 0,
+          "proposals": 2,
+          "returns": 2
+        },
+        "uniform": {
+          "confirmed": 0,
+          "proposals": 2,
+          "returns": 2
+        }
+      },
+      "expansion": {
+        "accepted": 0,
+        "alone": 547,
+        "guarded": 836,
+        "restored": 8,
+        "tried": 8
+      },
+      "hits": {
+        "fixed": 836,
+        "holdback": 836,
+        "latest": 835,
+        "old": 835,
+        "open": 836,
+        "targeted": 837,
+        "uniform": 836
+      },
+      "paid_per_arm": 1152,
+      "paired": {
+        "holdback_fixed": {
+          "gains": 0,
+          "losses": 0
+        },
+        "holdback_open": {
+          "gains": 0,
+          "losses": 0
+        },
+        "targeted_fixed": {
+          "gains": 32,
+          "losses": 31
+        },
+        "targeted_open": {
+          "gains": 32,
+          "losses": 31
+        },
+        "uniform_fixed": {
+          "gains": 0,
+          "losses": 0
+        },
+        "uniform_open": {
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "selection_bias": {
+        "fresh": {
+          "cases": 256,
+          "net": -13
+        },
+        "independent": {
+          "cases": 96,
+          "net": -2
+        },
+        "targeted": {
+          "cases": 96,
+          "net": -36
+        }
+      },
+      "tasks": 8
+    }
+  },
+  "proof": {
+    "core": "ae213abca4f60e9805d1e7ee250a8795ced5c1043e0b9f287ec4bcc5873e7352",
+    "core_checked": 1024,
+    "parent": "458e58f11936d3883b8a32a0787c857ae7f82cc4d5b5ded9089fa267e3e024bf",
+    "private": "4c2adf10e088b8e03ea23fd7f7d4dd4e9c3f9c6320a89f35472c0ae3efd76bee",
+    "private_checked": 256
+  },
+  "routes": {
+    "dependent": {
+      "a": 2200,
+      "b": 2200,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "missing": 0,
+      "n": 2656,
+      "routes": 83
+    },
+    "rare": {
+      "a": 76,
+      "b": 76,
+      "changed": 0,
+      "gain": 0,
+      "ids": [
+        3,
+        4,
+        6
+      ],
+      "loss": 0,
+      "missing": 0,
+      "n": 96,
+      "routes": 3,
+      "uses": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "seed": 17525,
+  "text": 8704
+}

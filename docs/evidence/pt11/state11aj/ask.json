@@ -1,0 +1,299 @@
+{
+  "actors": {
+    "cal": [
+      3,
+      4
+    ],
+    "test": [
+      5,
+      6
+    ],
+    "train": [
+      0,
+      1,
+      2
+    ]
+  },
+  "calibration_cases": 114,
+  "calibration_computed_features": 684,
+  "classes": 11,
+  "costs": {
+    "abstain": 0,
+    "direct": 0,
+    "sensor": 0.08,
+    "take": 0.15,
+    "window": 0.02
+  },
+  "lazy": {
+    "bank_lookups": 0,
+    "features": 152,
+    "matched": true
+  },
+  "natural_uncertain": {
+    "abstain": {
+      "abstained": 47,
+      "bank_lookups": 0,
+      "choices": {
+        "abstain": 47,
+        "direct": 0,
+        "sensor": 0,
+        "take": 0,
+        "window": 0
+      },
+      "correct": 0,
+      "logical_feature_calls": 47,
+      "n": 47,
+      "utility": 0,
+      "wrong": 0
+    },
+    "direct": {
+      "abstained": 0,
+      "bank_lookups": 0,
+      "choices": {
+        "abstain": 0,
+        "direct": 47,
+        "sensor": 0,
+        "take": 0,
+        "window": 0
+      },
+      "correct": 20,
+      "logical_feature_calls": 47,
+      "n": 47,
+      "utility": -7,
+      "wrong": 27
+    },
+    "learned": {
+      "abstained": 47,
+      "bank_lookups": 0,
+      "choices": {
+        "abstain": 47,
+        "direct": 0,
+        "sensor": 0,
+        "take": 0,
+        "window": 0
+      },
+      "correct": 0,
+      "logical_feature_calls": 47,
+      "n": 47,
+      "utility": 0,
+      "wrong": 0
+    },
+    "sensor": {
+      "abstained": 0,
+      "bank_lookups": 0,
+      "choices": {
+        "abstain": 0,
+        "direct": 0,
+        "sensor": 47,
+        "take": 0,
+        "window": 0
+      },
+      "correct": 25,
+      "logical_feature_calls": 94,
+      "n": 47,
+      "utility": -0.76,
+      "wrong": 22
+    },
+    "take": {
+      "abstained": 0,
+      "bank_lookups": 47,
+      "choices": {
+        "abstain": 0,
+        "direct": 0,
+        "sensor": 0,
+        "take": 47,
+        "window": 0
+      },
+      "correct": 9,
+      "logical_feature_calls": 47,
+      "n": 47,
+      "utility": -36.05,
+      "wrong": 38
+    },
+    "window": {
+      "abstained": 0,
+      "bank_lookups": 0,
+      "choices": {
+        "abstain": 0,
+        "direct": 0,
+        "sensor": 0,
+        "take": 0,
+        "window": 47
+      },
+      "correct": 20,
+      "logical_feature_calls": 94,
+      "n": 47,
+      "utility": -7.94,
+      "wrong": 27
+    }
+  },
+  "preregistration": {
+    "answer_changes": {
+      "sensor": 68,
+      "take": 87,
+      "window": 25
+    },
+    "cases": 152,
+    "pair_reversals": {
+      "sensor": 40,
+      "take": 50,
+      "window": 24
+    },
+    "rule_disagreements": {
+      "sensor": 0,
+      "take": 0,
+      "window": 0
+    }
+  },
+  "scenes": {
+    "cal": 57,
+    "test": 77,
+    "train": 80
+  },
+  "strategies": {
+    "abstain": {
+      "abstained": 152,
+      "bank_lookups": 0,
+      "choices": {
+        "abstain": 152,
+        "direct": 0,
+        "sensor": 0,
+        "take": 0,
+        "window": 0
+      },
+      "correct": 0,
+      "logical_feature_calls": 152,
+      "n": 152,
+      "utility": 0,
+      "wrong": 0
+    },
+    "direct": {
+      "abstained": 0,
+      "bank_lookups": 0,
+      "choices": {
+        "abstain": 0,
+        "direct": 152,
+        "sensor": 0,
+        "take": 0,
+        "window": 0
+      },
+      "correct": 48,
+      "logical_feature_calls": 152,
+      "n": 152,
+      "utility": -56,
+      "wrong": 104
+    },
+    "learned": {
+      "abstained": 152,
+      "bank_lookups": 0,
+      "choices": {
+        "abstain": 152,
+        "direct": 0,
+        "sensor": 0,
+        "take": 0,
+        "window": 0
+      },
+      "correct": 0,
+      "logical_feature_calls": 152,
+      "n": 152,
+      "utility": 0,
+      "wrong": 0
+    },
+    "sensor": {
+      "abstained": 0,
+      "bank_lookups": 0,
+      "choices": {
+        "abstain": 0,
+        "direct": 0,
+        "sensor": 152,
+        "take": 0,
+        "window": 0
+      },
+      "correct": 82,
+      "logical_feature_calls": 304,
+      "n": 152,
+      "utility": -0.16,
+      "wrong": 70
+    },
+    "take": {
+      "abstained": 0,
+      "bank_lookups": 152,
+      "choices": {
+        "abstain": 0,
+        "direct": 0,
+        "sensor": 0,
+        "take": 152,
+        "window": 0
+      },
+      "correct": 27,
+      "logical_feature_calls": 152,
+      "n": 152,
+      "utility": -120.8,
+      "wrong": 125
+    },
+    "window": {
+      "abstained": 0,
+      "bank_lookups": 0,
+      "choices": {
+        "abstain": 0,
+        "direct": 0,
+        "sensor": 0,
+        "take": 0,
+        "window": 152
+      },
+      "correct": 55,
+      "logical_feature_calls": 304,
+      "n": 152,
+      "utility": -45.04,
+      "wrong": 97
+    }
+  },
+  "test_cases": 152,
+  "test_computed_features": 924,
+  "uncertainty_threshold": 0.24456331022806316,
+  "viewpoints": {
+    "classes": 11,
+    "correct": 43,
+    "n": 77,
+    "same_class": 54,
+    "supplied_class": 55
+  },
+  "withdrawal": {
+    "after": {
+      "abstained": 152,
+      "bank_lookups": 0,
+      "choices": {
+        "abstain": 152,
+        "direct": 0,
+        "sensor": 0,
+        "take": 0,
+        "window": 0
+      },
+      "correct": 0,
+      "logical_feature_calls": 152,
+      "n": 152,
+      "utility": 0,
+      "wrong": 0
+    },
+    "after_lazy": {
+      "bank_lookups": 0,
+      "features": 152,
+      "matched": true
+    },
+    "changed_contexts": 0,
+    "reload_lazy": {
+      "bank_lookups": 0,
+      "features": 152,
+      "matched": true
+    },
+    "reload_policy_equal": true,
+    "reload_test_equal": true,
+    "remaining_cases": 110,
+    "removed_all_variants": 8,
+    "sources": [
+      "scene:6",
+      "scene:7"
+    ],
+    "threshold": 0.2529052658994504
+  }
+}

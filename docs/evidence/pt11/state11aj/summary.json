@@ -1,0 +1,846 @@
+{
+  "courses": {
+    "curves": {
+      "grow": [
+        [
+          98,
+          109
+        ],
+        [
+          226,
+          307
+        ],
+        [
+          253,
+          397
+        ],
+        [
+          268,
+          460
+        ],
+        [
+          274,
+          516
+        ],
+        [
+          278,
+          528
+        ]
+      ],
+      "private": [
+        [
+          100,
+          122
+        ],
+        [
+          226,
+          349
+        ],
+        [
+          256,
+          403
+        ],
+        [
+          265,
+          467
+        ],
+        [
+          274,
+          497
+        ],
+        [
+          275,
+          511
+        ]
+      ],
+      "shared": [
+        [
+          108,
+          109
+        ],
+        [
+          226,
+          344
+        ],
+        [
+          242,
+          411
+        ],
+        [
+          259,
+          466
+        ],
+        [
+          264,
+          491
+        ],
+        [
+          275,
+          523
+        ]
+      ]
+    },
+    "first": {
+      "grow": {
+        "film_film": [
+          null,
+          128,
+          null,
+          null
+        ],
+        "flower_film": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "flower_flower": [
+          16,
+          16,
+          16,
+          32
+        ]
+      },
+      "private": {
+        "film_film": [
+          64,
+          128,
+          null,
+          null
+        ],
+        "flower_film": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "flower_flower": [
+          64,
+          16,
+          32,
+          32
+        ]
+      },
+      "raw": {
+        "film_film": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "flower_film": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "flower_flower": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "shared": {
+        "film_film": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "flower_film": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "flower_flower": [
+          16,
+          16,
+          128,
+          64
+        ]
+      }
+    },
+    "hits": {
+      "film_film": {
+        "grow": [
+          561,
+          585,
+          649,
+          725,
+          754
+        ],
+        "private": [
+          536,
+          590,
+          690,
+          739,
+          762
+        ],
+        "raw": [
+          564,
+          604,
+          655,
+          695,
+          698
+        ],
+        "shared": [
+          540,
+          584,
+          661,
+          732,
+          745
+        ]
+      },
+      "flower_film": {
+        "grow": [
+          492,
+          511,
+          532,
+          521,
+          467
+        ],
+        "private": [
+          518,
+          536,
+          499,
+          528,
+          494
+        ],
+        "raw": [
+          512,
+          483,
+          495,
+          513,
+          525
+        ],
+        "shared": [
+          536,
+          537,
+          523,
+          521,
+          479
+        ]
+      },
+      "flower_flower": {
+        "grow": [
+          661,
+          778,
+          830,
+          857,
+          869
+        ],
+        "private": [
+          625,
+          719,
+          787,
+          853,
+          853
+        ],
+        "raw": [
+          521,
+          588,
+          592,
+          626,
+          639
+        ],
+        "shared": [
+          621,
+          749,
+          776,
+          831,
+          854
+        ]
+      }
+    },
+    "methods": {
+      "gegenbeispiel": {
+        "neural": {
+          "deutung": 4,
+          "enthaltung": 0,
+          "gesamt": 705,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 1037
+        },
+        "nonlinear": {
+          "deutung": 4,
+          "enthaltung": 0,
+          "gesamt": 705,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 1037
+        },
+        "tabelle": {
+          "deutung": 4,
+          "enthaltung": 0,
+          "gesamt": 705,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 1037
+        },
+        "vorschlag": {
+          "deutung": 4,
+          "enthaltung": 0,
+          "gesamt": 705,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 1037
+        }
+      },
+      "nand": {
+        "neural": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 584
+        },
+        "nonlinear": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 504
+        },
+        "tabelle": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 83
+        },
+        "vorschlag": {
+          "deutung": 4,
+          "enthaltung": 0,
+          "gesamt": 705,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 1037
+        }
+      },
+      "nor": {
+        "neural": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 579
+        },
+        "nonlinear": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 623
+        },
+        "tabelle": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 328
+        },
+        "vorschlag": {
+          "deutung": 4,
+          "enthaltung": 0,
+          "gesamt": 705,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 792
+        }
+      },
+      "unbekannt": {
+        "neural": {
+          "deutung": 4,
+          "enthaltung": 1120,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 0
+        },
+        "nonlinear": {
+          "deutung": 4,
+          "enthaltung": 1120,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 0
+        },
+        "tabelle": {
+          "deutung": 4,
+          "enthaltung": 1120,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 0
+        },
+        "vorschlag": {
+          "deutung": 4,
+          "enthaltung": 1120,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 0
+        }
+      },
+      "widerspruch": {
+        "neural": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 0
+        },
+        "nonlinear": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 0
+        },
+        "tabelle": {
+          "deutung": 4,
+          "enthaltung": 1120,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 0
+        },
+        "vorschlag": {
+          "deutung": 4,
+          "enthaltung": 1120,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 0
+        }
+      },
+      "xnor": {
+        "neural": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 431
+        },
+        "nonlinear": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 534
+        },
+        "tabelle": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 403
+        },
+        "vorschlag": {
+          "deutung": 4,
+          "enthaltung": 0,
+          "gesamt": 705,
+          "gruppen": 705,
+          "n": 1120,
+          "weg": 717
+        }
+      }
+    },
+    "reached": {
+      "grow": 5,
+      "private": 6,
+      "raw": 0,
+      "shared": 4
+    }
+  },
+  "diagnostics": {
+    "oracle": {
+      "abstain": [
+        738,
+        276,
+        124,
+        0,
+        0
+      ],
+      "correct": [
+        286,
+        748,
+        900,
+        1024,
+        1024
+      ],
+      "derived": [
+        133,
+        465,
+        422,
+        305,
+        82
+      ],
+      "ordered": [
+        580,
+        663,
+        748,
+        846,
+        970
+      ],
+      "original": [
+        570,
+        553,
+        600,
+        531,
+        584
+      ]
+    },
+    "predictions": {
+      "chosen": [
+        507,
+        562,
+        580,
+        588,
+        549
+      ],
+      "ordered": [
+        528,
+        568,
+        566,
+        573,
+        537
+      ],
+      "original": [
+        492,
+        511,
+        532,
+        521,
+        467
+      ],
+      "product": [
+        544,
+        580,
+        583,
+        588,
+        563
+      ]
+    }
+  },
+  "goals": {
+    "ask": false,
+    "course": false,
+    "effect": false,
+    "holdback": false,
+    "method": true,
+    "return": false
+  },
+  "questions": {
+    "abstain": 0,
+    "direct": -56,
+    "learned": 0,
+    "sensor": -0.16,
+    "take": -120.8,
+    "window": -45.04
+  },
+  "switches": {
+    "revised": {
+      "applications": 4096,
+      "decisions": {
+        "holdback": {
+          "confirmed": 10,
+          "proposals": 31,
+          "returns": 21
+        },
+        "targeted": {
+          "confirmed": 10,
+          "proposals": 31,
+          "returns": 21
+        },
+        "uniform": {
+          "confirmed": 7,
+          "proposals": 31,
+          "returns": 24
+        }
+      },
+      "expansion": {
+        "accepted": 1,
+        "alone": 2351,
+        "guarded": 3807,
+        "restored": 32,
+        "tried": 32
+      },
+      "hits": {
+        "fixed": 3863,
+        "holdback": 3726,
+        "latest": 3295,
+        "old": 1412,
+        "open": 3868,
+        "targeted": 3808,
+        "uniform": 3838
+      },
+      "paid_per_arm": 4608,
+      "paired": {
+        "holdback_fixed": {
+          "gains": 32,
+          "losses": 169
+        },
+        "holdback_open": {
+          "gains": 42,
+          "losses": 184
+        },
+        "targeted_fixed": {
+          "gains": 24,
+          "losses": 79
+        },
+        "targeted_open": {
+          "gains": 35,
+          "losses": 95
+        },
+        "uniform_fixed": {
+          "gains": 9,
+          "losses": 34
+        },
+        "uniform_open": {
+          "gains": 33,
+          "losses": 63
+        }
+      },
+      "selection_bias": {
+        "fresh": {
+          "cases": 3968,
+          "net": 291
+        },
+        "independent": {
+          "cases": 1488,
+          "net": 93
+        },
+        "targeted": {
+          "cases": 1488,
+          "net": 289
+        }
+      },
+      "tasks": 32
+    },
+    "stable": {
+      "applications": 8192,
+      "decisions": {
+        "holdback": {
+          "confirmed": 0,
+          "proposals": 7,
+          "returns": 7
+        },
+        "targeted": {
+          "confirmed": 0,
+          "proposals": 7,
+          "returns": 7
+        },
+        "uniform": {
+          "confirmed": 0,
+          "proposals": 7,
+          "returns": 7
+        }
+      },
+      "expansion": {
+        "accepted": 0,
+        "alone": 4216,
+        "guarded": 6650,
+        "restored": 64,
+        "tried": 64
+      },
+      "hits": {
+        "fixed": 6650,
+        "holdback": 6655,
+        "latest": 6694,
+        "old": 6682,
+        "open": 6677,
+        "targeted": 6630,
+        "uniform": 6650
+      },
+      "paid_per_arm": 9216,
+      "paired": {
+        "holdback_fixed": {
+          "gains": 154,
+          "losses": 149
+        },
+        "holdback_open": {
+          "gains": 130,
+          "losses": 152
+        },
+        "targeted_fixed": {
+          "gains": 78,
+          "losses": 98
+        },
+        "targeted_open": {
+          "gains": 122,
+          "losses": 169
+        },
+        "uniform_fixed": {
+          "gains": 0,
+          "losses": 0
+        },
+        "uniform_open": {
+          "gains": 72,
+          "losses": 99
+        }
+      },
+      "selection_bias": {
+        "fresh": {
+          "cases": 896,
+          "net": -96
+        },
+        "independent": {
+          "cases": 336,
+          "net": -27
+        },
+        "targeted": {
+          "cases": 336,
+          "net": -115
+        }
+      },
+      "tasks": 64
+    }
+  },
+  "tracking": {
+    "coverage": {
+      "crowded": 79,
+      "hidden": 36,
+      "plus15": 60,
+      "plus5": 72,
+      "return": 80,
+      "similar": 71
+    },
+    "events": 135,
+    "stats": {
+      "crowded": {
+        "appearance": {
+          "abstain": 7,
+          "hit": 64,
+          "miss": 13,
+          "other": 48
+        },
+        "combined": {
+          "abstain": 33,
+          "hit": 67,
+          "miss": 5,
+          "other": 27
+        },
+        "motion": {
+          "abstain": 24,
+          "hit": 63,
+          "miss": 5,
+          "other": 40
+        }
+      },
+      "hidden": {
+        "appearance": {
+          "abstain": 28,
+          "hit": 6,
+          "miss": 16,
+          "other": 85
+        },
+        "combined": {
+          "abstain": 75,
+          "hit": 7,
+          "miss": 2,
+          "other": 51
+        },
+        "motion": {
+          "abstain": 51,
+          "hit": 9,
+          "miss": 6,
+          "other": 69
+        }
+      },
+      "plus15": {
+        "appearance": {
+          "abstain": 5,
+          "hit": 52,
+          "miss": 3,
+          "other": 20
+        },
+        "combined": {
+          "abstain": 15,
+          "hit": 55,
+          "other": 10
+        },
+        "motion": {
+          "abstain": 5,
+          "hit": 43,
+          "miss": 6,
+          "other": 26
+        }
+      },
+      "plus5": {
+        "appearance": {
+          "abstain": 6,
+          "hit": 60,
+          "miss": 8,
+          "other": 27
+        },
+        "combined": {
+          "abstain": 21,
+          "hit": 65,
+          "miss": 2,
+          "other": 13
+        },
+        "motion": {
+          "abstain": 15,
+          "hit": 55,
+          "miss": 4,
+          "other": 27
+        }
+      },
+      "return": {
+        "appearance": {
+          "abstain": 9,
+          "hit": 65,
+          "miss": 13,
+          "other": 48
+        },
+        "combined": {
+          "abstain": 35,
+          "hit": 68,
+          "miss": 5,
+          "other": 27
+        },
+        "motion": {
+          "abstain": 26,
+          "hit": 64,
+          "miss": 5,
+          "other": 40
+        }
+      },
+      "similar": {
+        "appearance": {
+          "abstain": 5,
+          "hit": 57,
+          "miss": 9,
+          "other": 44
+        },
+        "combined": {
+          "abstain": 24,
+          "hit": 60,
+          "miss": 4,
+          "other": 27
+        },
+        "motion": {
+          "abstain": 19,
+          "hit": 58,
+          "miss": 3,
+          "other": 35
+        }
+      }
+    },
+    "tracks": 88
+  }
+}
