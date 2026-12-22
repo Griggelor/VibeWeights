@@ -1,0 +1,72 @@
+{
+  "appearance": {
+    "correct": 80,
+    "paired_opposite": 40,
+    "total": 80
+  },
+  "appearance_color_removed": {
+    "correct": 40,
+    "paired_opposite": 0,
+    "total": 80
+  },
+  "arrow": {
+    "correct": 80,
+    "paired_opposite": 40,
+    "total": 80
+  },
+  "arrow_heads_removed": {
+    "correct": 40,
+    "paired_opposite": 0,
+    "total": 80
+  },
+  "chain": {
+    "continuous_correct": 80,
+    "continuous_total": 80,
+    "correct": 160,
+    "edge_correct": [
+      160,
+      160
+    ],
+    "total": 160
+  },
+  "chain_default_grid": {
+    "continuous_correct": 39,
+    "continuous_total": 80,
+    "correct": 79,
+    "edge_correct": [
+      79,
+      160
+    ],
+    "total": 160
+  },
+  "chain_heads_removed": {
+    "continuous_correct": 19,
+    "continuous_total": 80,
+    "correct": 40,
+    "edge_correct": [
+      80,
+      80
+    ],
+    "total": 160
+  },
+  "interior_endpoints_only": {
+    "correct": 40,
+    "paired_opposite": 0,
+    "total": 80
+  },
+  "interior_phases": {
+    "correct": 80,
+    "paired_opposite": 40,
+    "total": 80
+  },
+  "video": {
+    "correct": 80,
+    "paired_opposite": 40,
+    "total": 80
+  },
+  "video_mean_only": {
+    "correct": 40,
+    "paired_opposite": 0,
+    "total": 80
+  }
+}
