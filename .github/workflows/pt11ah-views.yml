@@ -1,8 +1,8 @@
-name: PT11AH inspect EPFL multi-view format
+name: PT11AH held-out actors and camera
 on:
   push:
     branches: [research/pt11ah-video]
-    paths: ['.github/workflows/pt11ah-views.yml']
+    paths: ['scripts/views11ah.py', '.github/workflows/pt11ah-views.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,13 +25,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
+          python -m pip install numpy==2.3.5 pillow==13.0.0 av==16.1.0
           curl --http1.1 -fsSL --retry 2 --retry-all-errors --max-time 300 -o views.zip https://documents.epfl.ch/groups/c/cv/cvlab-ixmas10/www/nixmas.zip
-          sha256sum views.zip
-          python - <<'PY'
-          import zipfile
-          z=zipfile.ZipFile("views.zip")
-          print(len(z.namelist()))
-          print(z.namelist()[:12])
-          print([p for p in z.namelist() if p.endswith('.avi')][::58])
-          print([p for p in z.namelist() if p.endswith('.txt')][:6])
-          PY
+          python scripts/views11ah.py views.zip
