@@ -1,11 +1,18 @@
-import sys
 import types
 import unittest
 from unittest.mock import patch
-import numpy as np
-import switch11ah as s
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
+try:
+    import numpy as np
+except ImportError:
+    np = None
+else:
+    import switch11ah as s
 
 
+@unittest.skipIf(np is None, 'optional numeric and media dependencies')
 class SwitchTest(unittest.TestCase):
     def test_control_and_questions(self):
         y = np.zeros(48, dtype=int)
@@ -47,7 +54,7 @@ class SwitchTest(unittest.TestCase):
         recall.pick = lambda losses: int(np.argmin(losses))
         keys = [str(k) for k in [1, 36, 37, 38, 39]]
         first = {'state': {'paths': []}, 'full': {k: {'mass': [1], 'error': [0], 'seen': 0} for k in keys}}
-        book = {'state': {'paths': ['new']}, 'full': {}, 'newest': {}} 
+        book = {'state': {'paths': ['new']}, 'full': {}, 'newest': {}}
         import copy
         before = copy.deepcopy(first)
         with patch.dict(sys.modules, {'teach11af': teacher, 'vibeweights.recall11af': recall}):
