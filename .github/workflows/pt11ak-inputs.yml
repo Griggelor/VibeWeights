@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        material: [film, sensor, photo, robot]
+        material: [sensor, photo, robot]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,12 +30,6 @@ jobs:
           python-version: "3.12"
       - run: |
           case "${{ matrix.material }}" in
-            film)
-              mkdir -p clips
-          printf '%s\n' walk run jump side bend wave1 wave2 pjump jack skip | xargs -P 3 -I {} curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o clips/{}.zip 'https://www.wisdom.weizmann.ac.il/~vision/VideoAnalysis/Demos/SpaceTimeActions/DB/{}.zip'
-              sha256sum clips/*.zip
-              python -c "import zipfile,glob;print([(p,zipfile.ZipFile(p).namelist()[:15]) for p in glob.glob('clips/*.zip')])"
-              ;;
             sensor)
               curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o sensors.zip https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip
               sha256sum sensors.zip
