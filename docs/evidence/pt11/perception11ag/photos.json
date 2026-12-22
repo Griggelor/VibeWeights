@@ -1,0 +1,116 @@
+{
+  "archive": "4c54ace7911aaffe13a365c34f650e71dd5bf1be0a58b464e5a7183e3e595d9c",
+  "authors": {
+    "calibration": 75,
+    "eval": 142,
+    "train": 222
+  },
+  "claims_after": 319,
+  "correct": 203,
+  "counts": {
+    "calibration": 120,
+    "eval": 240,
+    "train": 320
+  },
+  "manifest": "7431303b1618a7f873b89e6636a8d9f7232e43fc01fa18a81e9f01fe32051ad7",
+  "paired": {
+    "calibration": {
+      "(False, False)": [
+        0.88333,
+        0.80333,
+        0.80333
+      ],
+      "(False, True)": [
+        0.225,
+        0.145,
+        0.80333
+      ],
+      "(True, False)": [
+        0.45833,
+        0.80333,
+        0.37833
+      ],
+      "(True, True)": [
+        0.2375,
+        0.145,
+        0.37833
+      ]
+    },
+    "image": 217,
+    "language": 96,
+    "pairs": 240,
+    "policies": {
+      "crop": {
+        "actions": [
+          0,
+          0,
+          1920
+        ],
+        "correct": 1246,
+        "gains": 467,
+        "losses": 72,
+        "utility": 0.568958
+      },
+      "language": {
+        "actions": [
+          0,
+          1920,
+          0
+        ],
+        "correct": 1052,
+        "gains": 227,
+        "losses": 26,
+        "utility": 0.467917
+      },
+      "learned": {
+        "actions": [
+          480,
+          480,
+          960
+        ],
+        "correct": 1435,
+        "gains": 659,
+        "losses": 75,
+        "utility": 0.687396
+      },
+      "none": {
+        "actions": [
+          1920,
+          0,
+          0
+        ],
+        "correct": 851,
+        "gains": 0,
+        "losses": 0,
+        "utility": 0.443229
+      },
+      "random": {
+        "actions": [
+          581,
+          634,
+          705
+        ],
+        "correct": 1048,
+        "gains": 238,
+        "losses": 41,
+        "utility": 0.490042
+      }
+    },
+    "questions": 480,
+    "together": 406,
+    "trials": 1920
+  },
+  "passed": true,
+  "per_class": [
+    46,
+    34,
+    45,
+    46,
+    32
+  ],
+  "raster": 99,
+  "stress": 189,
+  "total": 240,
+  "weights": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "withdraw_exact": true
+}
