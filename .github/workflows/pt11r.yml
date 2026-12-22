@@ -1,0 +1,41 @@
+name: PT11R long course, transfer and hidden sources
+on:
+  push:
+    branches: ['research/pt11r-long-course']
+    paths: ['src/vibeweights/*11r.py', 'scripts/*11r.py', 'scripts/lineage11q.py', 'tests/*11r.py', '.github/workflows/pt11r.yml', 'docs/evidence/pt11/*11r.json']
+  pull_request:
+    paths: ['src/vibeweights/*11*.py', 'src/vibeweights/*10.py', 'scripts/*11*.py', 'scripts/*10.py', 'scripts/trial_rates07.py', 'tests/*11*.py', '.github/workflows/pt11r.yml', 'docs/evidence/pt11/*11r.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: AVX512F
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Test all preschool stages including gradients, growth and replay
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Rebuild 16 historical and 16 new private lines
+        run: |
+          set -eu
+          python scripts/lineage11r.py "$RUNNER_TEMP/parents" --workers 2 > "$RUNNER_TEMP/lineage.json"
+          cmp "$RUNNER_TEMP/lineage.json" docs/evidence/pt11/lineage11r.json
+      - name: Reproduce all 20 phases, controls and early withdrawals
+        run: python scripts/trial_course11r.py "$RUNNER_TEMP/parents" --workers 2 > "$RUNNER_TEMP/course.json"
+      - name: Replay hidden transitions and verify every result
+        run: |
+          set -eu
+          python scripts/trial_source11r.py "$RUNNER_TEMP/parents" --workers 2 > "$RUNNER_TEMP/source.json"
+          python tests/audit11r.py "$RUNNER_TEMP"

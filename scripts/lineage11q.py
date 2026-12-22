@@ -19,8 +19,13 @@ GROUPS = (range(2501, 2517), range(2521, 2537))
 SEEDS = [s for group in GROUPS for s in group]
 
 
-def build(seed, folder):
-    m = (1641 if seed in GROUPS[0] else 2201) + (seed-2501) % 20
+def build(seed, folder, *, root_seed=None):
+    if root_seed is None:
+        require(seed in SEEDS, 'unknown historical line')
+        m = (1641 if seed in GROUPS[0] else 2201) + (seed-2501) % 20
+    else:
+        require(seed not in SEEDS, 'cannot override a historical line')
+        m = root_seed
     n, o, p = m+60, m+160, m+260
     with TemporaryDirectory() as root:
         base = freeze(Path(root), m)[0]['spaced96']
@@ -62,6 +67,12 @@ def build(seed, folder):
 @contextmanager
 def protected(seed, folder):
     row = json.loads((DATA/'lineage11q.json').read_text(encoding='utf-8'))[SEEDS.index(seed)]
+    with sealed(seed, folder, row) as result:
+        yield result
+
+
+@contextmanager
+def sealed(seed, folder, row):
     data = json.loads((folder/f'{seed}.json').read_text(encoding='utf-8'))
     require(row['seed'] == seed and digest(data) == row['seal'], 'untrusted lineage')
     base, saved, a, l, journal, spec = data
