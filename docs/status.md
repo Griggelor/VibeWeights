@@ -1,4 +1,6 @@
-# Development status · PT11R
+# Development status · PT11S
+
+> **PT11S · 22 December 2026.** [Self-chosen counterexamples and recall](PT11S_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). All 32 PT11R pair learners continued privately. Recalling earlier states added 915 paired hits on Floor, yet a frozen archive finished only 19 behind the full learner. In a separate test distinguishing Floor from both Classic and Bounce, guided practice solved 1,461 of 4,096 pairs versus 1,109 with random practice. Older accuracy suffered. All core, restart and withdrawal checks passed.
 
 > **PT11R · 22 December 2026.** [Twenty phases of private learning](PT11R_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 32 lines, learning from paired examples solved 57,167 of 65,536 translation pairs versus 53,734 with the same trainable projection alone. Fixed centering lost every absolute exception. Widening helped with true boundary changes, though evenly spaced growth outperformed the current error trigger in a fresh trial. Brief follow-up training hurt transfer on both held-out families. All core and parent checks passed.
 
