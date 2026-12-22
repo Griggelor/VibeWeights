@@ -1,0 +1,49 @@
+name: PT11S counterexamples, recall and delayed consequences
+on:
+  push:
+    branches: ['research/pt11s-counterexamples']
+    paths: ['src/vibeweights/*11s.py', 'scripts/*11s.py', 'tests/*11s.py', '.github/workflows/pt11s.yml', 'docs/evidence/pt11/*11s.json']
+  pull_request:
+    paths: ['src/vibeweights/*11*.py', 'src/vibeweights/*10.py', 'scripts/*11*.py', 'scripts/*10.py', 'scripts/trial_rates07.py', 'tests/*11*.py', '.github/workflows/pt11s.yml', 'docs/evidence/pt11/*11s.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: AVX512F
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Test learning, branching, source windows and earlier stages
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Reconstruct and verify all historical lines
+        run: |
+          set -eu
+          python scripts/lineage11r.py "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/lineage.json"
+          cmp "$RUNNER_TEMP/lineage.json" docs/evidence/pt11/lineage11r.json
+      - name: Reproduce short learning and active questions
+        run: |
+          set -eu
+          python scripts/trial_short11s.py "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/short.json"
+          python scripts/trial_questions11s.py "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/questions.json"
+      - name: Reproduce developmental choices and archive interventions
+        run: |
+          set -eu
+          python scripts/trial_path11s.py "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/path.json"
+          python scripts/trial_recall11s.py "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/recall.json"
+      - name: Reproduce delayed questions and verify results
+        run: |
+          set -eu
+          python scripts/trial_source11s.py "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/source.json"
+          python tests/audit11s.py "$RUNNER_TEMP"
