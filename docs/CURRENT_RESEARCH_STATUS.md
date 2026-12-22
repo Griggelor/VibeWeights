@@ -1,4 +1,6 @@
-# Current research status · PT11S
+# Current research status · PT11T
+
+> **PT11T · 22 December 2026.** [Recovering a privately learned skill](PT11T_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 16 historical and 16 new lines, continued training on earlier subjects erased much of the gain on Mirror. In a follow-up with 64 confirmed cues, access to the learner’s own intermediate weights improved performance from 701 to 1,140 of 4,096 distinguishing pairs across two effects. Mirror accounted for 406 of the 439 additional hits. Self-chosen questions found shared errors but did not reliably outperform random selection. Core, parent, restart and withdrawal checks passed. No automatic promotion.
 
 > **PT11S · 22 December 2026.** [Self-chosen counterexamples and recall](PT11S_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). All 32 PT11R pair learners continued privately. Recalling earlier states added 915 paired hits on Floor, yet a frozen archive finished only 19 behind the full learner. In a separate test distinguishing Floor from both Classic and Bounce, guided practice solved 1,461 of 4,096 pairs versus 1,109 with random practice. Older accuracy suffered. All core, restart and withdrawal checks passed.
 
