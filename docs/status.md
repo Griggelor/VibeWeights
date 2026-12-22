@@ -1,4 +1,6 @@
-# Development status · PT11P
+# Development status · PT11Q
+
+> **PT11Q · 22 December 2026.** [Neural learning and question choice](PT11Q_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 32 private lines, auxiliary supervision made intermediate values easier to read from hidden layers but did not improve joint accuracy over raw inputs. External values added 213 correct results in 24,576 cases. In a separate matched test, centering the inputs by design solved 23,310 translated pairs versus 19,985 with raw inputs. Disagreement outperformed learned question value. All protected parents and core decisions remained unchanged.
 
 > **PT11P · 22 December 2026.** [Self-teaching and hidden changes](PT11P_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). In two new register worlds, private programs generated questions and solved 3,215 of 4,096 intervention pairs. Selecting external questions solved 3,202, with opposite rankings in the two groups. Asking only on disagreement used 268 of 384 answers and solved 3,257 pairs. Adaptive rule selection improved transfer across hidden subject changes, yet often switched needlessly. All 96 proposal withdrawals matched fresh histories. Protected models and neural weights stayed unchanged.
 
