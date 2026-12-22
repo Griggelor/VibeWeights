@@ -1,0 +1,41 @@
+name: PT11W neural methods, inquiry and partial sharing
+on:
+  push:
+    branches: ['research/pt11w-private-methods']
+    paths: ['src/vibeweights/*11w.py', 'scripts/*11w.py', 'tests/*11w.py', '.github/workflows/pt11w.yml', 'docs/evidence/pt11/*11w.json']
+  pull_request:
+    paths: ['src/vibeweights/*11*.py', 'src/vibeweights/*10.py', 'scripts/*11*.py', 'scripts/*10.py', 'scripts/trial_rates07.py', 'tests/*11*.py', '.github/workflows/pt11w.yml', 'docs/evidence/pt11/*11w.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: AVX512F
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Test learning, branching, source windows and earlier stages
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Reconstruct and verify all historical lines
+        run: |
+          set -eu
+          python scripts/lineage11w.py "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/lineage.json"
+          cmp "$RUNNER_TEMP/lineage.json" docs/evidence/pt11/lineage11w.json
+      - name: Reproduce six private trials and check evidence
+        run: |
+          set -eu
+          for trial in diagnosis query method policy selection sharing; do
+            python "scripts/trial_${trial}11w.py" "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/$trial.json"
+          done
+          python tests/audit11w.py "$RUNNER_TEMP"
