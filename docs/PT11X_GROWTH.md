@@ -1,0 +1,9 @@
+# PT11X · Konkretisierung des Wachstumsversuchs
+
+22. Dezember 2026 · [Hauptplan](PT11X_PLAN.md)
+
+Die offene Wahl hat eine Schwäche gezeigt. Bei zuverlässigen Antworten entdeckt die Wahl nach größtem Abstand keine der 256 veränderten Untergrenzen, die gemischte Fragewahl 42. Diese Beobachtung begründet zwei zusätzliche Kontrollen für den noch ausstehenden Wachstumsversuch. Die erste Messung wird beibehalten.
+
+Vier Runden aus je sechs wechselnden Wirkungen. Floor, Mirror, Reverse, Double, um fünf angehobene Untergrenze und Bounce. Fachkennungen bleiben beim Auswerter. Pro Block zwölf einleitende Fragen aus 128 Angeboten. Wenn jeder vorhandene Ausgang mindestens drei Fehler macht, darf eine weitere private Ausbildung beginnen. Der Rechner vergleicht eine Nachkalibrierung, einen zusätzlichen Ausgang, einen Weg mit privaten Verbindungen und einen unabhängig trainierten Experten. Die Prognosen des Kandidaten müssen vor den 64 Auswahlantworten festliegen. 128 Lernbeispiele je bezahlter Ausbildung. Archivzugang und alle neu gewonnenen Verfahren bleiben privat.
+
+Gegen unveränderte Wahl, feste Expansion um einen Experten je Block und den vollständigen Kandidatenvergleich in jedem Block testen. Die Zusatzkontrolle mit Fragen nach größtem Abstand verwendet dieselbe Wachstumsschwelle wie die gemischte Fragewahl. Die Maßstäbe sind richtige Anwendungen auf zunächst 64 verborgenen Fällen je Block, 32 schwierige Paare je Wirkung nach dem Kurs, Wiederverwendung, Schäden an früheren Fähigkeiten, gekaufte Antworten, trainierte Kandidaten und Speicher. Der volle Vergleich und feste Expansion geben mehr Antworten und Rechenzeit aus. Selektive Wege erhalten sie nur bei Bedarf. Der Kontrolllauf zur Rücknahme entfernt eine frühe bezahlte Unterrichtseinheit einschließlich der davon abhängigen Entscheidungen. Keine neue Fähigkeit wird automatisch übertragen.
