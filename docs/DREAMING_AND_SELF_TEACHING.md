@@ -2,6 +2,8 @@
 
 20. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md)
 
+> **Stand 22. Dezember 2026.** Auf 31 revidierten Aufgaben mit Wechselvorschlag erscheinen die Kandidaten in [PT11AJ](PT11AJ_RESULTS.md) bei gezielt ausgewählten Trennfällen um 19,42 Prozentpunkte besser. Auf frischen Anwendungen bleiben 7,33 Punkte. Auch Nachteile werden bei stabilen Aufgaben überzeichnet. Für Entdeckung und repräsentative Bewertung getrennte Stichproben vorsehen. Der Verlust bei halbierter Bestätigungsmenge zeigt, dass ihre Größe selbst als Vergleichsgröße nötig ist. Die 96 neuen lokalen Experten blieben reversibel.
+
 > **Stand 22. Dezember 2026.** [PT11AI](PT11AI_RESULTS.md) lässt einen festen Experten hypothetische Antworten vorgeben, nach denen der Schüler Trennfälle sortiert. Die echten Kontrollantworten werden separat eingeholt. Diese Auswahl erreicht 10.525/12.288 gegenüber 10.548 bei Bestätigung mit Neuschätzung. Als Nächstes sollen die konkurrierenden Erklärungen vor einer echten Beobachtung angeben, welche Änderung sie erwarten. Imaginierte Folgen bleiben bis zur Prüfung Hypothesen. Ein neuer Experte bleibt rückholbar.
 
 > **Stand 22. Dezember 2026.** In [PT11AH](PT11AH_RESULTS.md) lässt sich eine echte Handlung oft auch rückwärts benennen. Die folgende Bewegung wird dann deutlich schlechter vorhergesagt. Für den Traum bieten sich entsprechend Gegenwelten mit gleichen Objekten und anderen Reihenfolgen an. Der Schüler soll die erste Stelle suchen, an der sich seine Erwartungen trennen. Nur unabhängige Beobachtungen können daraus Lehrbelege machen. Gezielte Trennfragen zwischen Experten erwiesen sich im aktuellen Wechselversuch nicht als allgemein überlegen.

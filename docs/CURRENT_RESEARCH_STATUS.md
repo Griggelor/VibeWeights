@@ -1,4 +1,6 @@
-# Current research status · PT11AI
+# Current research status · PT11AJ
+
+> **PT11AJ · 22 December 2026.** [State changes and 192-lesson courses](PT11AJ_RESULTS.md) · [Local reader and reproduction](VIDEO11AJ.md) · [Roadmap](ACTIVE_ROADMAP.md). A compositional reader applied a taught inversion to three held-out relations. Only this criterion passed. Adaptive allocation reached five of twelve learning thresholds against six for fixed separation. Combining appearance and motion recovered 68 of 135 real reappearances. All protected checks passed. No automatic consolidation, core update or promotion to PT12.
 
 > **PT11AI · 22 December 2026.** [Four 128-lesson courses and transfer](PT11AI_RESULTS.md) · [Sources and reproduction](VIDEO11AI.md) · [Roadmap](ACTIVE_ROADMAP.md). Prior naming improved a new binary grouping by 8.44 percentage points for photos and 3.21 for video on average. In 138 ambiguous cooking sequences the video predictor got 56 next actions right, compared with 67 from action history alone. Tracking missed all six natural reappearances. All protected checks passed. No automatic consolidation, core update or promotion to PT12.
 
