@@ -1,4 +1,6 @@
-# Current research status · PT11AE
+# Current research status · PT11AF
+
+> **PT11AF · 22 December 2026.** [Retrieval and 1,536 subsequent lessons](PT11AF_RESULTS.md) · [Visual projector and file input](VISION11AF.md) · [Roadmap](ACTIVE_ROADMAP.md). On 32 fresh lines, a private reader learned from existing feedback. At the end it answered 81.52% of questions on eight newly taught relationships correctly, compared with 70.26% for the original reader and 81.35% for the most recent matching addition. The advantage over that simple alternative was inconclusive. Active questions helped with ambiguous prompts and hurt with complete ones. The first supervised RGB experiments use synthetic content. Real-world visual understanding remains open. No automatic changes to the protected core.
 
 > **PT11AE · 22 December 2026.** [First learning block and delayed recall](PT11AE_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). On 32 fresh lines with eight unseen relations, training corrections for 16 candidate sources instead of four improved first-block accuracy from 74.05% to 76.44% with identical teacher answers. After 24 intervening lessons, unaided language retrieval improved from 61.18% to 63.97%. Direct access to the selected solution still yielded 4,061 more correct cases than unaided retrieval. Two individual tasks regressed. The intervention stays on private copies. The protected core and all original paths remain intact.
 
