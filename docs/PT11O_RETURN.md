@@ -1,0 +1,9 @@
+# PT11O · Rückkehr nach einem Fachwechsel
+
+22. Dezember 2026 · Zusatzplan nach der [Kreuzprobe](evidence/pt11/probes11o.json). Nur die neuronalen Köpfe auszutauschen kostete 78 gemeinsame Treffer, nur die Programmsuche auszutauschen 1.197. Die Archivauswahl ist ein möglicher Ansatzpunkt für eine Reparatur. Die ursprünglichen Messungen bleiben unverändert.
+
+Wir nutzen je PT11O-Endstand genau 32 bereits im regulären PT11N-Unterricht behandelte Beispiele, die ersten acht je Fach in der Reihenfolge des Generators. Der Host signalisiert hier ausdrücklich die Rückkehr. Die Suche erhält damit frühere Erfahrungen und keine neue Lehrerantwort. Das Archiv bleibt offen. Keine Änderung der Gewichte oder Löschung von Programmen.
+
+- **Current** behält die Auswahl des letzten Unterrichts. **Entry** behält die damalige Wahl von PT11N bei den heutigen neuronalen Gewichten. **Recall** bewertet pro Kopf alle alten und neu entstandenen Regeln sowie die direkte neuronale Prognose auf denselben 32 Beispielen nach Zahl der Treffer. Bei Gleichstand zuerst die aktuelle Wahl, dann die direkte Prognose und danach die Archivfolge. **Restricted** prüft nur die aktuelle Wahl, die frühere Wahl und die neuronale Prognose bei gleichem Material.
+- Primär sind neue, ausgeglichene 64 Fälle je bekanntem Fach, getrennt von den PT11N-Prüftupeln und dem Unterricht. Beide Antworten müssen stimmen. Die bisherige Prüfung dient zusätzlich zur Diagnose des Verlustes. Recall gegen Current, Entry und Restricted braucht in beiden Gruppen einen positiven Saldo und mindestens neun Siege aus 16. Den Zustand vor und nach der isolierten Probe vergleichen. Entscheidungen und Kosten dokumentieren.
+- Beide Gruppen teilen ihre früheren Eltern. Ein Nutzen der Rückkehr mit externem Hinweis zeigt noch keine eigenständige Erkennung des Fachwechsels. Die neue Wahl darf den laufenden Stand nicht überschreiben.
