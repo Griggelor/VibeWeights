@@ -1,0 +1,55 @@
+name: PT11AK validate new sources before evaluation
+on:
+  push:
+    branches: [research/pt11ak-roles]
+    paths: ['.github/workflows/pt11ak-inputs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        material: [film, sensor, photo, robot]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          case "${{ matrix.material }}" in
+            film)
+              mkdir -p clips
+          printf '%s\n' walk run jump side bend wave1 wave2 pjump jack skip | xargs -P 3 -I {} curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o clips/{}.zip 'https://www.wisdom.weizmann.ac.il/~vision/VideoAnalysis/Demos/SpaceTimeActions/DB/{}.zip'
+              sha256sum clips/*.zip
+              python -c "import zipfile,glob;print([(p,zipfile.ZipFile(p).namelist()[:15]) for p in glob.glob('clips/*.zip')])"
+              ;;
+            sensor)
+              curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o sensors.zip https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip
+              sha256sum sensors.zip
+              unzip -Z1 sensors.zip | head -15
+              ;;
+            photo)
+              curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o pictures.tgz https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz
+              sha256sum pictures.tgz
+              tar tzf pictures.tgz | head -12
+              ;;
+            robot)
+              curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o info.json https://huggingface.co/datasets/lerobot/svla_so101_pickplace/resolve/main/meta/info.json
+              cat info.json
+              curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o meta.json https://huggingface.co/api/datasets/lerobot/svla_so101_pickplace
+              python -c "import json;data=json.load(open('meta.json'));print('REV',data['sha'],[f['rfilename'] for f in data['siblings']][:7])"
+              ;;
+          esac
