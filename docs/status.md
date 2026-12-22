@@ -1,4 +1,6 @@
-# Development status · PT11AF
+# Development status · PT11AG
+
+> **PT11AG · 22 December 2026.** [Perception and mixed lessons](PT11AG_RESULTS.md) · [Local media instructions](VISION11AG.md) · [Roadmap](ACTIVE_ROADMAP.md). A frozen encoder and a private projection classified 203 of 240 real flower photos. After eight alternating rounds one learner used photos and taught instructions to follow 154 of 160 diagram paths, against 80 without the instruction and 96 without the photo. The diagrams and motion sequences were synthetic. Eight rebuilt lines preserved all checked text responses and protected state. Searching later routes helped revised meanings but hurt stable tasks. No automatic changes to the world model.
 
 > **PT11AF · 22 December 2026.** [Retrieval and 1,536 subsequent lessons](PT11AF_RESULTS.md) · [Visual projector and file input](VISION11AF.md) · [Roadmap](ACTIVE_ROADMAP.md). On 32 fresh lines, a private reader learned from existing feedback. At the end it answered 81.52% of questions on eight newly taught relationships correctly, compared with 70.26% for the original reader and 81.35% for the most recent matching addition. The advantage over that simple alternative was inconclusive. Active questions helped with ambiguous prompts and hurt with complete ones. The first supervised RGB experiments use synthetic content. Real-world visual understanding remains open. No automatic changes to the protected core.
 

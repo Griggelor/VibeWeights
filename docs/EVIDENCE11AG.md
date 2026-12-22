@@ -38,4 +38,4 @@ ledger.verify()
 
 ## Grenzen
 
-Der Hashverbund deckt Änderungen einzelner Zeilen, gelöschte oder umsortierte Ereignisse auf. Er ist kein kryptografischer Signaturnachweis gegen jemanden, der die gesamte Datei neu schreiben kann. Nutzungsrechte werden als ausdrücklicher Text dokumentiert, aber nicht extern geprüft. Encoderkennung, Ausschnitt und Quellenfamilie sind Provenienzangaben. Sie stellen selbst keine Wahrheitsaussage dar.
+Die Verkettung erkennt bearbeitete Zeilen und Lücken im Inneren der Historie. Eine Kürzung am Ende bleibt ohne separat hinterlegten Endstand unentdeckt. Er ist kein kryptografischer Signaturnachweis gegen jemanden, der die gesamte Datei neu schreiben kann. Nutzungsrechte werden als ausdrücklicher Text dokumentiert, aber nicht extern geprüft. Encoderkennung, Ausschnitt und Quellenfamilie sind Provenienzangaben. Sie stellen selbst keine Wahrheitsaussage dar.

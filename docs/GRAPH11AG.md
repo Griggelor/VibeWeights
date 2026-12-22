@@ -23,3 +23,7 @@ PYTHONPATH=src:scripts OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/g
 PYTHONPATH=src:scripts OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/graphs11ag.py
 PYTHONPATH=src:scripts OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest discover -s tests -p test_graph11ag.py -v
 ```
+
+## Ergänzung mit einer Verzweigung am Start
+
+Der [Zusatzversuch](../scripts/transfer11ag.py) nutzt 32 weitere Pläne. Er variiert die Länge der beiden Wege und ihre Zusammenführung und spiegelt die Lage der Knoten. Alle 32 Knoten- und Kantenmengen einschließlich Bedingungen stimmen mit der Vorlage überein. Für beide Eingaben sind je 64/64 nächste Schritte und Gesamtwege richtig. Dieser nachträgliche Versuch erweitert die Topologien innerhalb derselben kontrollierten Zeichensprache. [Messwerte](evidence/pt11/perception11ag/transfer.json).
