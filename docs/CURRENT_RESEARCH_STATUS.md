@@ -1,4 +1,6 @@
-# Current research status · PT11U
+# Current research status · PT11V
+
+> **PT11V · 22 December 2026.** [Private expansion and consolidation](PT11V_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). After 24 wake and practice cycles on each of 32 lines, active specialists solved 443 of 2,048 distinguishing pairs. One student solved 99. All 32 proposals to replace the specialists failed the retention check. In a separate numerical study, 30 lines found a shared calculation using a prior skill. With 120 additional observations each, the two remaining lines learned a private replacement for a faulty intermediate calculation. Core and parents stayed unchanged.
 
 > **PT11U · 22 December 2026.** [Private memory and learning across hidden subject changes](PT11U_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 16 historical and 16 new lines, adaptive retrieval gained 804 hits over the unchanged current network but trailed random snapshot storage by 51. Resetting new units gained 104 ordinary hits while losing 223 difficult pairs. Simple verification on disagreement earned the best net score in the separate source experiment. All five experiments passed protection, restart and withdrawal checks. No automatic promotion.
 

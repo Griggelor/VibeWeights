@@ -1,0 +1,9 @@
+# PT11V · Zusatzversuch zur Korrektur älterer Verfahren
+
+22. Dezember 2026 · [Hauptplan](PT11V_PLAN.md) · [Erste Ergebnisse](https://github.com/Griggelor/VibeWeights/commit/f3dcfbc491d66f27ca3e75f08cd653ca71f0f20a)
+
+Die Hauptmessung findet in 30 von 32 Linien eine gemeinsame Methode. In den zwei übrigen Linien genügte der Austausch des alten Zwischenwerts durch die Referenz beim Lernen und in der Prüfung. Die folgende Zusatzfrage entsteht erst aus dieser Diagnose. Die ursprüngliche Auswertung bleibt unverändert.
+
+Kann der Lernende im Fehlerfall selbst einen privaten Ersatz lernen, der beim Prüfen ohne die Referenz auskommt? Auf allen 32 Linien dieselben Lern- und Auswahlbeobachtungen wie in der Hauptmessung verwenden. Bei einem mittleren quadratischen Auswahlfehler über 0,000001 darf der Lernende für die ältere Operation bis zu 80 Lern- und 40 Auswahlwerte auf denselben Eingaben beim Simulator nachfragen. Die ältere Aktivierungsentscheidung bleibt bestehen. Auf aktiven Fällen dieselbe allgemeine Merkmalsuche mit sieben Eingaben auf die nachgefragten Zahlen anwenden. Mit dem so gelernten Zwischenwert die erste gemeinsame Suche wiederholen. Nur bei geringerem Fehler auf den ursprünglichen Auswahlfällen privat verwenden.
+
+Beide Wege auf neuen Trennpaaren aus dem Schlüsselbereich v/repair mit beiden Verschiebungen prüfen. Primär exakte Werte beider Endpunkte, zusätzlich Kosten und Rückkehr nach vollständigem Entzug der neuen Quelle. Entzug einer einzelnen neuen Lernantwort gegen Neuaufbau prüfen. Der Schüler sieht weder Zielformeln noch korrigierte Zwischenwerte im Abschlusstest. Die Entscheidung, welche Voroperation nachgeprüft werden kann, und die Fehlerschwelle sind vorgegeben. Die zwei auffälligen Linien sind bereits bekannt. Neue Aufgaben sind keine unabhängigen neuen Linien. Keine Freigabe und keine Änderung früherer Gewichte.
