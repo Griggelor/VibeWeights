@@ -1,0 +1,41 @@
+name: PT11T competing hypotheses, retention and sources
+on:
+  push:
+    branches: ['research/pt11t-multiple-hypotheses']
+    paths: ['src/vibeweights/*11t.py', 'scripts/*11t.py', 'tests/*11t.py', '.github/workflows/pt11t.yml', 'docs/evidence/pt11/*11t.json']
+  pull_request:
+    paths: ['src/vibeweights/*11*.py', 'src/vibeweights/*10.py', 'scripts/*11*.py', 'scripts/*10.py', 'scripts/trial_rates07.py', 'tests/*11*.py', '.github/workflows/pt11t.yml', 'docs/evidence/pt11/*11t.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: AVX512F
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Test learning, branching, source windows and earlier stages
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Reconstruct and verify all historical lines
+        run: |
+          set -eu
+          python scripts/lineage11t.py "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/lineage.json"
+          cmp "$RUNNER_TEMP/lineage.json" docs/evidence/pt11/lineage11t.json
+      - name: Reproduce private development, reentry and source horizons
+        run: |
+          set -eu
+          for trial in questions path source reentry; do
+            python "scripts/trial_${trial}11t.py" "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/$trial.json"
+          done
+          python tests/audit11t.py "$RUNNER_TEMP"
