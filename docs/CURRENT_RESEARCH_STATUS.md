@@ -1,4 +1,6 @@
-# Current research status · PT11O
+# Current research status · PT11P
+
+> **PT11P · 22 December 2026.** [Self-teaching and hidden changes](PT11P_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). In two new register worlds, private programs generated questions and solved 3,215 of 4,096 intervention pairs. Selecting external questions solved 3,202, with opposite rankings in the two groups. Asking only on disagreement used 268 of 384 answers and solved 3,257 pairs. Adaptive rule selection improved transfer across hidden subject changes, yet often switched needlessly. All 96 proposal withdrawals matched fresh histories. Protected models and neural weights stayed unchanged.
 
 > **PT11O · 22 December 2026.** [Discovering and testing intermediate values](PT11O_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). A private program search solved 986 of 1,024 causal pairs after chain lessons. Cutting the learned handover solved none. Three memory rules tied during teaching. Two targeted questions identified the right rule in 94 of 96 constructed cases. On returning to earlier subjects, rescoring archived programs with 32 known examples raised joint hits from 2,622 to 4,224 of 8,192 fresh cases. Grammar, candidate memory operations and the return cue were supplied. All 128 withdrawals matched fresh training. The protected path stayed unchanged.
 
