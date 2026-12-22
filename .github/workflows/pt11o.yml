@@ -1,0 +1,48 @@
+name: PT11O transfer, private retention and counterfactual worlds
+on:
+  push:
+    branches: ['research/pt11o-intermediates']
+    paths: ['src/vibeweights/*11o.py', 'scripts/*11o.py', 'tests/*11o.py', '.github/workflows/pt11o.yml', 'docs/evidence/pt11/*11o.json']
+  pull_request:
+    paths: ['src/vibeweights/*11*.py', 'src/vibeweights/*10.py', 'scripts/*11*.py', 'scripts/*10.py', 'scripts/trial_rates07.py', 'tests/*11*.py', '.github/workflows/pt11o.yml', 'docs/evidence/pt11/*11o.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test preschool stages and check all course labels
+        run: |
+          set -eu
+          python -m unittest discover -s tests -p 'test_*11*.py'
+          python tests/oracle11o.py --full
+      - name: Rebuild PT11M and PT11N parents
+        run: |
+          set -eu
+          python scripts/lineage11n.py "$RUNNER_TEMP/m" --workers 2
+          python scripts/lineage11o.py "$RUNNER_TEMP/n" --parents "$RUNNER_TEMP/m" --workers 2
+      - name: Reproduce both cohorts and withdrawal controls
+        run: |
+          set -eu
+          python scripts/trial_transfer11o.py --parents "$RUNNER_TEMP/m" --records "$RUNNER_TEMP/n" --archive "$RUNNER_TEMP/o" --workers 2 > "$RUNNER_TEMP/main.json"
+          cmp "$RUNNER_TEMP/main.json" docs/evidence/pt11/transfer11o.json
+      - name: Reproduce tie-breaking and crossed private models
+        run: |
+          set -eu
+          python scripts/trial_probes11o.py "$RUNNER_TEMP/o" --parents "$RUNNER_TEMP/m" --records "$RUNNER_TEMP/n" --workers 2 > "$RUNNER_TEMP/probes.json"
+          cmp "$RUNNER_TEMP/probes.json" docs/evidence/pt11/probes11o.json
+      - name: Replay numerical rules and reproduce the return to previous subjects
+        run: |
+          set -eu
+          python tests/replay11o.py "$RUNNER_TEMP/o"
+          python scripts/trial_return11o.py "$RUNNER_TEMP/o" --parents "$RUNNER_TEMP/m" --records "$RUNNER_TEMP/n" --workers 2 > "$RUNNER_TEMP/return.json"
+          cmp "$RUNNER_TEMP/return.json" docs/evidence/pt11/return11o.json

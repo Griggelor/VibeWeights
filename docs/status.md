@@ -1,4 +1,6 @@
-# Development status · PT11N
+# Development status · PT11O
+
+> **PT11O · 22 December 2026.** [Discovering and testing intermediate values](PT11O_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). A private program search solved 986 of 1,024 causal pairs after chain lessons. Cutting the learned handover solved none. Three memory rules tied during teaching. Two targeted questions identified the right rule in 94 of 96 constructed cases. On returning to earlier subjects, rescoring archived programs with 32 known examples raised joint hits from 2,622 to 4,224 of 8,192 fresh cases. Grammar, candidate memory operations and the return cue were supplied. All 128 withdrawals matched fresh training. The protected path stayed unchanged.
 
 > **PT11N · 22 December 2026.** [What transfers after 1,000 lessons?](PT11N_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 16 starts, active questioning produced 788 joint hits on 2,048 unseen two-step cases. Repeating known examples produced 822. In a separate experiment with a supplied event interface, carrying a learned state forward solved both sides of 722 of 1,024 causal pairs. Interrupting that handover reduced the count to 153. All 16,384 protected decisions and 80 withdrawal checks passed. Independent discovery of the event structure remains open.
 
