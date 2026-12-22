@@ -1,4 +1,6 @@
-# Current research status · PT11AA
+# Current research status · PT11AB
+
+> **PT11AB · 22 December 2026.** [Language, growth and learner-selected questions](PT11AB_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). In 32 simulated courses of 144 lessons, the learner added 427 private predictors. Four targeted questions per lesson yielded 5,357 more correct applications than four random questions. In a separate test, temporarily combining learned adjustments with other predictors improved performance on unseen pairings from 72.69% to 93.65% after twelve answers. A new interval rule remained near chance. Compression lost six earlier successes on hidden cases. The original weights and protected core remain intact.
 
 > **PT11AA · 22 December 2026.** [Combining skills during instruction](PT11AA_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). In 32 simulated courses of 112 lessons, the learner added 448 private predictors. Using new predictors as inputs to later ones improved results in all 32 runs, by 1,833 new cases and 3,157 transfers in total. Contextual recall still lost 21 cases after a long gap compared with selection by prediction error. In a separate controlled language task, shared word and context weights recovered 128 of 128 unseen structured combinations and 65 of 128 arbitrary ones. All original experts and the protected core remain intact.
 
