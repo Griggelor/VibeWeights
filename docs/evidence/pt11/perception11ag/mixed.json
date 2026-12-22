@@ -1,0 +1,68 @@
+{
+  "application": {
+    "flowers": {
+      "categories": 71,
+      "joint": 154,
+      "no_command": 80,
+      "no_sensor": 96,
+      "oracle": 160,
+      "total": 160
+    },
+    "motion": {
+      "categories": 80,
+      "joint": 160,
+      "no_command": 80,
+      "no_sensor": 80,
+      "oracle": 160,
+      "total": 160
+    }
+  },
+  "changed": 0,
+  "curve": [
+    [
+      60,
+      80
+    ],
+    [
+      63,
+      80
+    ],
+    [
+      66,
+      80
+    ],
+    [
+      69,
+      80
+    ],
+    [
+      70,
+      80
+    ],
+    [
+      67,
+      80
+    ],
+    [
+      70,
+      80
+    ],
+    [
+      71,
+      80
+    ]
+  ],
+  "heads": 6,
+  "lessons": 20,
+  "manifest": "561c245572dafbb6da94c36f3a21485ea47ce80ecc6cbeed3baa658f3d5991cd",
+  "passed": true,
+  "protection": {
+    "core": "c2a7aca28229868c3ba1658757f1b06d5e736d1ae24fe22d4922c939532cbcc7",
+    "core_checked": 1024,
+    "parent": "235585d2764fab246419c4d0d3582f9654471fdcbfaf991c1997a4215865c01a",
+    "private": "1c8923c1a15fe350fbb7ebb9d5f890b1e0bfc64e44bb29bcf8d0a6a7e20ed92e",
+    "private_checked": 256
+  },
+  "seed": 16521,
+  "texts": 8704
+}

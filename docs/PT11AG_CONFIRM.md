@@ -1,0 +1,5 @@
+# PT11AG · Zweites Diagrammfeld
+
+Die erste, eingefrorene Variante scheiterte mit 10/24 Schritten und Pfaden. Bei acht Plänen war ein Zweigzeichen und bei sechs ein Knoten unlesbar. Alle 24 Kontrollen blieben ohne aktive Antwort. Die Messung bleibt mit `--original` erhalten.
+
+Vor der zweiten Auswertung werden nur die Größenprüfung und die Behandlung kleiner Farbkomponenten auf Entwicklungsfällen geändert. 48 neue Rasterbilder aus einer anderen Buchstabenpermutation mit wechselnden Verschiebungen, Skalen 1 bis 3 und beiden Zweigwerten. Je 16 Ketten, zusammengeführte Verzweigungen und getrennte Enden. Mindestens 42/48 nächste Schritte und Gesamtwege, mindestens 14/16 Enthaltungen und null aktive Fehlauskünfte je Störung (fehlende Spitze, fehlende oder doppelte widersprüchliche Zweigmarkierung). Gleiche Bildfamilien. Bei Erfolg auf diesem zweiten Feld und Erfüllung der übrigen Wahrnehmungs- und Schutzkriterien ist ausschließlich ein kontrollierter privater Mischversuch zulässig. Keine rückwirkende Änderung der ersten Wertung.
