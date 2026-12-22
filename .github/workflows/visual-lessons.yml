@@ -1,0 +1,40 @@
+name: Visual lessons from local files
+on:
+  push:
+    branches: ['research/pt11af-recall']
+    paths: ['src/vibeweights/vision_media.py', 'scripts/visual_lesson.py', 'scripts/visual_transfer.py', 'docs/evidence/pt11/recall11af/transfer.json', 'tests/test_vision_media.py', '.github/workflows/visual-lessons.yml']
+  pull_request:
+    paths: ['src/vibeweights/vision_media.py', 'src/vibeweights/vision11af.py', 'scripts/visual_lesson.py', 'scripts/visual_transfer.py', 'docs/evidence/pt11/recall11af/transfer.json', 'tests/test_vision_media.py', '.github/workflows/visual-lessons.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: src:scripts
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: AVX512F
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 Pillow==13.0.0 imageio-ffmpeg==0.6.0
+      - name: Use the bundled decoder for the file tests
+        run: |
+          decoder="$(python -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')"
+          ln -s "$decoder" "$RUNNER_TEMP/ffmpeg"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: python -m unittest discover -s tests -p test_vision_media.py -v
+      - name: Reproduce visual controls and eight independent lesson runs
+        run: |
+          set -o pipefail
+          data=docs/evidence/pt11/recall11af
+          python scripts/vision11af.py | diff - "$data/vision.json"
+          python "$data/layout.py" | diff - "$data/layout.json"
+          python "$data/alignment.py" | diff - "$data/alignment.json"
+          python scripts/visual_transfer.py --workers 4 | diff - "$data/transfer.json"

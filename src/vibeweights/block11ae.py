@@ -18,10 +18,10 @@ def expand(options, x, p, y):
             for k in ranked[4:16]]
 
 
-def study(state, seed, text, x, old, rules, reply, mode='active', extra=None):
+def study(state, seed, text, x, old, rules, reply, mode='active', extra=None, *, index=INDEX):
     """Pay 12+16+96+32. An optional proposal factory sees only the 96 study rows."""
     require(mode in ('active', 'fixed96', 'fixed') and len(x) == len(old) == 272
-            and state['last'] != INDEX//6, 'invalid block')
+            and state['last'] != index//6, 'invalid block')
     reader = Reader(state['reader'])
     p = extend(x, old, state['paths'])
     n = p.shape[1]
@@ -39,12 +39,12 @@ def study(state, seed, text, x, old, rules, reply, mode='active', extra=None):
     losses = ((panel[64:80]-y[:, None])**2).mean(axis=0)
     link = None if pick < n else offers[pick-n]
     carry = link is not None and losses[pick]+.01 < losses[:n].min()
-    rng = np.random.default_rng([seed, 353, INDEX])
+    rng = np.random.default_rng([seed, 353, index])
     train = ([80+i for i in acquire(panel[80:240], cost, rng, False)]
              if mode == 'active' else list(range(80, 176)))
     target = np.asarray(reply(train))
     tx, tp = x[train], p[train]
-    options = learn(tx, tp, target, [seed, INDEX, 354])
+    options = learn(tx, tp, target, [seed, index, 354])
     width = len(options)
     if extra:
         options.extend(extra(options, tx, tp, target))
@@ -69,7 +69,7 @@ def study(state, seed, text, x, old, rules, reply, mode='active', extra=None):
         check = np.column_stack((check, apply(added, x, p)[64:80]))
     reader.learn(text, check, y)
     after = dict(reader=reader.state(), paths=state['paths']+([added] if added else []),
-                 last=INDEX//6)
+                 last=index//6)
     return after, dict(pre=int(prior.round(12).argmin()), pick=pick, n=n, offers=len(offers),
                        queries=ids, train=train, carry=bool(carry), link=link, options=options,
                        errors=int(((panel[64:80, pick] >= .5) != y).sum()),
