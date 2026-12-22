@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        material: [sensor, photo, robot]
+        material: [sensor, photo]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,11 +39,5 @@ jobs:
               curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o pictures.tgz https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz
               sha256sum pictures.tgz
               tar tzf pictures.tgz | head -12
-              ;;
-            robot)
-              curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o info.json https://huggingface.co/datasets/lerobot/svla_so101_pickplace/resolve/main/meta/info.json
-              cat info.json
-              curl -fsSL --http1.1 --max-time 240 --retry 2 --retry-all-errors -o meta.json https://huggingface.co/api/datasets/lerobot/svla_so101_pickplace
-              python -c "import json;data=json.load(open('meta.json'));print('REV',data['sha'],[f['rfilename'] for f in data['siblings']][:7])"
               ;;
           esac
