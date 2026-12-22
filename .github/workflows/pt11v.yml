@@ -35,7 +35,7 @@ jobs:
       - name: Reproduce synthesis, questions, sources and wake-dream courses
         run: |
           set -eu
-          for trial in relations synthesis source questions dream; do
+          for trial in relations synthesis source questions dream repair; do
             python "scripts/trial_${trial}11v.py" "$RUNNER_TEMP/parents" --workers 4 > "$RUNNER_TEMP/$trial.json"
           done
           python tests/audit11v.py "$RUNNER_TEMP"

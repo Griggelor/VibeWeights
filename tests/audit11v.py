@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 from audit11q import ROOT, match, read
 
-TRIALS = ('relations', 'synthesis', 'source', 'questions', 'dream')
+TRIALS = ('relations', 'synthesis', 'source', 'questions', 'dream', 'repair')
 
 
 def check(ok, message):
@@ -21,8 +21,8 @@ def audit(folder):
         result = read(folder/f'{trial}.json')
         match(read(ROOT/f'{trial}11v.json'), result, trial)
         runs.append(result['rows'])
-    for parent, free, synth, source, questions, dream in zip(parents, *runs, strict=True):
-        for r in (free, synth, source, questions, dream):
+    for parent, free, synth, source, questions, dream, repair in zip(parents, *runs, strict=True):
+        for r in (free, synth, source, questions, dream, repair):
             proof = r['proof']
             check(proof['parent'] == parent['parent'] and r['seed'] == parent['trial'], 'ancestry')
             check(proof['core_checked'] == 1024 and proof['private_checked'] == 256, 'protection')
@@ -38,6 +38,12 @@ def audit(folder):
             for w in ('floor', 'mirror'):
                 values = arm[w+'_pairs']
                 check(len(values) == 3 and all(0 <= n <= 32 for n in values), 'synthesis')
+        match(repair['before'], synth['shared']['validation'])
+        check(repair['paid'] == (120 if repair['before'] > 1.e-6 else 0), 'repair cost')
+        if repair['patch'] is None:
+            match(repair['scores']['original'], repair['scores']['revised'])
+        else:
+            check(repair['after'] < repair['before'] and repair['paid'] == 120, 'repair admission')
         arms = source['arms']
         check(arms['random']['queries'] == arms['learned']['queries'] <= 128, 'queries')
         check(arms['never']['queries'] == 0 and arms['all']['queries'] == 1024, 'references')
@@ -70,7 +76,7 @@ def audit(folder):
                 check(all(0 <= n <= 32 for n in panels.values()), 'score')
                 if 'wording' in panels:
                     check(panels['wording'] == panels['separate'], 'parser')
-    print('PT11V matched five trials, 32 lines, budgets, recovery and protection checks.')
+    print('PT11V matched six trials, 32 lines, budgets, recovery and protection checks.')
 
 
 if __name__ == '__main__':
