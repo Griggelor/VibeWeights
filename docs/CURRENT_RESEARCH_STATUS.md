@@ -1,4 +1,6 @@
-# Current research status · PT11AD
+# Current research status · PT11AE
+
+> **PT11AE · 22 December 2026.** [First learning block and delayed recall](PT11AE_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). On 32 fresh lines with eight unseen relations, training corrections for 16 candidate sources instead of four improved first-block accuracy from 74.05% to 76.44% with identical teacher answers. After 24 intervening lessons, unaided language retrieval improved from 61.18% to 63.97%. Direct access to the selected solution still yielded 4,061 more correct cases than unaided retrieval. Two individual tasks regressed. The intervention stays on private copies. The protected core and all original paths remain intact.
 
 > **PT11AD · 22 December 2026.** [A long course with fixed learning procedures](PT11AD_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Each of 32 learners continued for 1,536 lessons in two separate arms. On eight unseen tasks, broad instruction beat repetition by 1,376 of 32,768 applications after twelve answers. The advantage disappeared after the first full study block. Broad instruction reached the target at least once on 203 of 256 tasks, repetition on 209 and the starting learner on 219. The prespecified faster-learning criterion failed. Original weights and the protected core remain intact.
 
