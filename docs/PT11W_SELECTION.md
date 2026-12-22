@@ -1,0 +1,9 @@
+# PT11W · Zusatzprüfung der eigenständigen Verfahrenswahl
+
+22. Dezember 2026 · [Vorabplan der Hauptversuche](PT11W_PLAN.md)
+
+Der gemeinsam trainierte Schüler mit binären Antworten erreichte 3.104 von 4.096 ursprünglichen Trennpaaren bei vorgegebener Wahl des Ausgabekanals. Die Variante mit beiden Zusatzsignalen erreichte 2.910. Bei Verschiebungen stabilisiert eine aus Paaren abgeleitete Eingangsprojektion die Ergebnisse. Der Zusatzversuch folgt aus diesen Beobachtungen. Er prüft dieselben Linien mit neuen Aufgaben. Die erste Auswertung bleibt unverändert.
+
+1. Dem binär trainierten Netz den richtigen Kanal vorenthalten. Je Wirkung acht Episoden mit jeweils 32 gewöhnlichen unbeschrifteten Eingaben anbieten. Vier Endpunkte pro Episode einzeln bestätigen lassen. Die Folgen nach einer, zwei und vier Antworten messen. Nach jedem Hinweis den Kanal mit dem kleinsten bisherigen quadratischen Fehler wählen. Gleichstände mit gesetztem Zufall auflösen. Den größten Abstand zwischen den eigenen Prognosen, einfache Uneinigkeit der Entscheidungen und Zufall unter denselben Kosten vergleichen. Alle Kanäle bleiben eingefroren.
+2. Primär vollständig richtige neue Trennpaare nach vier Antworten über beide Wirkungen. Zusätzlich Kanalwahl und derselbe Test bei vorgegebenem Kanal. Pro Episode 16 Paare. Eine zusätzliche unbekannte Wirkung Reverse als Kontrollfall vorlegen. Den Anteil falscher, aber sicher erscheinender Zuordnungen anhand beobachteter Fehler beschreiben. Es besteht kein Anspruch auf allgemeine Erkennung unbekannter Wirkungen.
+3. Das binäre Netz ohne die gelernte Eingangsprojektion bei gleichem Unterricht erneut trainieren. Beide Verschiebungen auf den neuen Aufgaben bei vorgegebenem Kanal vergleichen. Die künstlich erzeugten Verschiebungspaare und der Projektionsmechanismus bleiben offengelegte Hilfen. Frühere Bestätigungen entziehen und Wiederherstellung prüfen. Keine dauerhafte Übernahme.
