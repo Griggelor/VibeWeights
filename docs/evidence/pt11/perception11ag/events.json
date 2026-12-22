@@ -1,0 +1,56 @@
+{
+  "ergebnisse": {
+    "einzelbild": {
+      "gesamt": 256,
+      "gleiche_endbilder": true,
+      "ortsfehler_bildbreiten": 0.10606601717798213,
+      "quote": 0.25,
+      "richtig": 64
+    },
+    "gemischt": {
+      "gesamt": 256,
+      "gleiche_endbilder": true,
+      "ortsfehler_bildbreiten": 0.1440794724375507,
+      "quote": 0.2421875,
+      "richtig": 62
+    },
+    "kamera": {
+      "gesamt": 256,
+      "gleiche_endbilder": true,
+      "ortsfehler_bildbreiten": 0.012538990663776593,
+      "quote": 1.0,
+      "richtig": 256
+    },
+    "normal": {
+      "gesamt": 256,
+      "gleiche_endbilder": true,
+      "ortsfehler_bildbreiten": 0.012538990663776596,
+      "quote": 1.0,
+      "richtig": 256
+    },
+    "tempo": {
+      "gesamt": 256,
+      "gleiche_endbilder": true,
+      "ortsfehler_bildbreiten": 0.012538990663776603,
+      "quote": 1.0,
+      "richtig": 256
+    },
+    "umgekehrt": {
+      "gesamt": 256,
+      "gleiche_endbilder": true,
+      "ortsfehler_bildbreiten": 0.11001185235846944,
+      "quote": 0.5,
+      "richtig": 128
+    },
+    "verdeckung": {
+      "gesamt": 256,
+      "gleiche_endbilder": true,
+      "ortsfehler_bildbreiten": 0.013634536947293927,
+      "quote": 1.0,
+      "richtig": 256
+    }
+  },
+  "pruefszenen_je_panel": 64,
+  "trainingsszenen": 96,
+  "vorabkriterien_erfuellt": true
+}
