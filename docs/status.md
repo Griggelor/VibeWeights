@@ -1,4 +1,6 @@
-# Development status · PT11AG
+# Development status · PT11AH
+
+> **PT11AH · 22 December 2026.** [Real video and forty alternating rounds](PT11AH_RESULTS.md) · [Local video commands](VIDEO11AH.md) · [Roadmap](ACTIVE_ROADMAP.md). Four private learners reached 84.38% on photos and 69.35% on short action clips. Combining both observations with a controlled diagram gave 1,261 correct paths in 1,540 applications. On a separate action dataset, reversing the frames barely changed recognition but substantially increased future position error. The proposed safeguard for switching experts missed its targets. All protected checks passed. No automatic changes to the core or promotion to PT12.
 
 > **PT11AG · 22 December 2026.** [Perception and mixed lessons](PT11AG_RESULTS.md) · [Local media instructions](VISION11AG.md) · [Roadmap](ACTIVE_ROADMAP.md). A frozen encoder and a private projection classified 203 of 240 real flower photos. After eight alternating rounds one learner used photos and taught instructions to follow 154 of 160 diagram paths, against 80 without the instruction and 96 without the photo. The diagrams and motion sequences were synthetic. Eight rebuilt lines preserved all checked text responses and protected state. Searching later routes helped revised meanings but hurt stable tasks. No automatic changes to the world model.
 
