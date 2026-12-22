@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
-          curl -fsSL --retry 1 --max-time 160 -o views.zip https://documents.epfl.ch/groups/c/cv/cvlab-ixmas10/www/nixmas.zip
+          curl --http1.1 -fsSL --retry 2 --retry-all-errors --max-time 300 -o views.zip https://documents.epfl.ch/groups/c/cv/cvlab-ixmas10/www/nixmas.zip
           sha256sum views.zip
           python - <<'PY'
           import zipfile
