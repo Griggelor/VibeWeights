@@ -1,0 +1,74 @@
+name: PT11AJ check source formats and held out media
+on:
+  push:
+    branches: [research/pt11aj-state]
+    paths: ['.github/workflows/pt11aj-inputs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        material: [film, sources]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          case "${{ matrix.material }}" in
+            film)
+              python -m pip install numpy==2.3.5 pillow==13.0.0 av==16.1.0
+              curl --http1.1 -fsSL --retry 2 --retry-all-errors --max-time 300 -o views.zip https://documents.epfl.ch/groups/c/cv/cvlab-ixmas10/www/nixmas.zip
+              curl -fsSL --retry 2 -o photos.tgz https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz
+              python - <<'PY'
+          from photo11ag import samples
+          from vibeweights.evidence11ag import EvidenceLedger
+          from video11ah import decode
+          import zipfile, re, collections
+          try:
+           groups,m=samples('photos.tgz',EvidenceLedger('ledger'),extra_eval=48)
+           print('PHOTO',m,len(groups['eval']))
+          except ValueError as e: print(e)
+          with zipfile.ZipFile('views.zip') as z:
+           rows=collections.Counter()
+           for name in z.namelist():
+            if not name.lower().endswith('.avi'):continue
+            actor=re.search('EXP_([A-Za-z]+)',name)[1]
+            rows[actor,len(decode(z.read(name)))>=53]+=1
+           print('CLIPS',sorted(rows.items()))
+          PY
+              ;;
+            sources)
+              for url in https://motchallenge.net/sequenceVideos/MOT17-02-FRCNN.zip https://motchallenge.net/data/MOT17.zip https://motchallenge.net/sequenceVideos/MOT17-02.zip https://motchallenge.net/data/MOT17Labels.zip https://motchallenge.net/data/MOT16.zip https://motchallenge.net/sequenceVideos/MOT17-02.mp4; do
+                echo "$url"
+                curl -sIL --max-time 25 "$url" | grep -iE 'HTTP/|content-length|content-type' || true
+              done
+              curl -fsSL --http1.1 --retry 2 --retry-all-errors --max-time 450 -o labels.tgz https://huggingface.co/datasets/Serrelab/breakfast-actions/resolve/main/segmentation_coarse.tar.gz
+              python - <<'PY'
+          import tarfile,collections
+          h=collections.Counter()
+          with tarfile.open('labels.tgz') as z:
+           a=[m for m in z if m.isfile()]
+           for m in a:
+            if m.name.endswith('.txt'):
+             for l in z.extractfile(m).read().decode().splitlines():
+              if l.strip():h[l.split()[1]]+=1
+           print('UNITS',sorted(h.items()))
+           print(z.extractfile(next(m for m in a if m.name.endswith('.xml'))).read(400))
+          PY
+              ;;
+          esac
