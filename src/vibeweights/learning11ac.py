@@ -108,7 +108,7 @@ def choose_block(mode, index, available, error):
     return mode in ('active', 'random_examples') and (error > .12 or index % 6 == 5)
 
 
-def lesson(state, mode, seed, index, text, x, old, rules, reply):
+def lesson(state, mode, seed, index, text, x, old, rules, reply, *, observe=None):
     """Only study inputs arrive here. The callback releases requested labels."""
     require(len(x) == len(old) == 272, 'wrong teaching panel')
     reader = Reader(state['reader'])
@@ -155,6 +155,10 @@ def lesson(state, mode, seed, index, text, x, old, rules, reply):
     if mode != 'detached':
         reader.learn(text, p[check], y)
         state['reader'] = reader.state()
+    if observe is not None:
+        # Only paid verification rows. An observer cannot mutate the learner's inputs.
+        observe(p[check].copy(), y.copy(), p[guard].copy() if block else None,
+                gy.copy() if block else None)
     return dict(pre=int(np.argmin(prior.round(12))), pick=pick, n=n, offers=len(offers),
                 queries=ids, train=training_ids, block=block, error=round(error, 8),
                 selected=selected, added=addition is not None)
