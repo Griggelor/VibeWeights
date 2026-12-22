@@ -2,14 +2,16 @@ name: PT11AG real photos
 on:
   push:
     branches: ['research/pt11ag-perception']
-    paths: ['src/vibeweights/perception11ag.py', 'src/vibeweights/evidence11ag.py', 'scripts/photo11ag.py', '.github/workflows/pt11ag-photo.yml']
+    paths: ['scripts/mixed11ag.py', 'src/vibeweights/perception11ag.py', 'src/vibeweights/evidence11ag.py', 'scripts/photo11ag.py', '.github/workflows/pt11ag-photo.yml']
   workflow_dispatch:
 permissions:
   contents: read
 env:
   PYTHONPATH: src:scripts
   PYTHONUTF8: '1'
-  OMP_NUM_THREADS: '2'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
   OPENBLAS_NUM_THREADS: '1'
   MKL_NUM_THREADS: '2'
 jobs:
@@ -28,4 +30,4 @@ jobs:
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchvision==0.23.0
           curl -fsSL --retry 2 -o photos.tgz https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz
           curl -fsSL --retry 2 -o weights.pth https://download.pytorch.org/models/resnet18-f37072fd.pth
-      - run: python scripts/photo11ag.py photos.tgz weights.pth --export private.npz
+      - run: python scripts/mixed11ag.py photos.tgz weights.pth

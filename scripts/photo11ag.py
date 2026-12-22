@@ -29,7 +29,7 @@ def key(value):
     return hashlib.sha256(('ag1/' + value).encode()).hexdigest()
 
 
-def samples(path, ledger):
+def samples(path, ledger, extra_eval=0):
     from PIL import Image
     if digest(path) != ARCHIVE:
         raise ValueError('unexpected archive')
@@ -51,7 +51,7 @@ def samples(path, ledger):
             buckets[split, cat].append((key(scene), name, url, author, owner, scene))
         chosen = []
         for (split, cat), rows in buckets.items():
-            n = COUNTS[split]
+            n = COUNTS[split] + (extra_eval if split == "eval" else 0)
             if len(rows) < n:
                 raise ValueError((split, cat, len(rows), n))
             for _, name, url, author, owner, scene in sorted(rows)[:n]:
