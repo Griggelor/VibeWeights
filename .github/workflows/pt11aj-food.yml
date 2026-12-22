@@ -1,0 +1,31 @@
+name: PT11AJ longer observations at fixed times and event boundaries
+on:
+  push:
+    branches: [research/pt11aj-state]
+    paths: ['scripts/breakfast11aj.py', '.github/workflows/pt11aj-food.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  food:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install numpy==2.2.6 opencv-python-headless==4.12.0.88 pillow==13.0.0 av==16.1.0 gdown==5.2.0
+          curl -fsSL --http1.1 --retry 2 --retry-all-errors --max-time 450 -o labels.tgz https://huggingface.co/datasets/Serrelab/breakfast-actions/resolve/main/segmentation_coarse.tar.gz
+          gdown --no-cookies --quiet 1jgSoof1AatiDRpGY091qd4TEKF-BUt6I -O movies.tgz
+          python scripts/breakfast11aj.py movies.tgz labels.tgz

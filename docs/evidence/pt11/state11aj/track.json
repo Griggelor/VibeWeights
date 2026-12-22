@@ -1,0 +1,826 @@
+[
+  {
+    "scene": "MOT16-02",
+    "events": 30,
+    "tracks": 19,
+    "coverage": {
+      "hidden": 4,
+      "return": 18,
+      "crowded": 18,
+      "similar": 17,
+      "plus5": 20,
+      "plus15": 17
+    },
+    "stats": {
+      "hidden": {
+        "motion": {
+          "other": 12,
+          "abstain": 15,
+          "miss": 2,
+          "hit": 1
+        },
+        "appearance": {
+          "other": 22,
+          "miss": 6,
+          "abstain": 2
+        },
+        "combined": {
+          "other": 15,
+          "abstain": 14,
+          "miss": 1
+        }
+      },
+      "return": {
+        "motion": {
+          "abstain": 6,
+          "miss": 1,
+          "hit": 17,
+          "other": 6
+        },
+        "appearance": {
+          "other": 13,
+          "hit": 14,
+          "miss": 3
+        },
+        "combined": {
+          "other": 8,
+          "abstain": 5,
+          "hit": 16,
+          "miss": 1
+        }
+      },
+      "plus5": {
+        "motion": {
+          "abstain": 2,
+          "miss": 1,
+          "other": 6,
+          "hit": 17
+        },
+        "appearance": {
+          "other": 6,
+          "miss": 4,
+          "hit": 16
+        },
+        "combined": {
+          "other": 5,
+          "miss": 1,
+          "hit": 19,
+          "abstain": 1
+        }
+      },
+      "plus15": {
+        "motion": {
+          "other": 7,
+          "hit": 14
+        },
+        "appearance": {
+          "other": 8,
+          "hit": 12,
+          "miss": 1
+        },
+        "combined": {
+          "other": 4,
+          "hit": 17
+        }
+      },
+      "crowded": {
+        "motion": {
+          "abstain": 6,
+          "miss": 1,
+          "hit": 17,
+          "other": 6
+        },
+        "appearance": {
+          "other": 13,
+          "hit": 14,
+          "miss": 3
+        },
+        "combined": {
+          "other": 8,
+          "abstain": 5,
+          "hit": 16,
+          "miss": 1
+        }
+      },
+      "similar": {
+        "motion": {
+          "abstain": 6,
+          "miss": 1,
+          "hit": 16,
+          "other": 6
+        },
+        "appearance": {
+          "other": 13,
+          "hit": 13,
+          "miss": 3
+        },
+        "combined": {
+          "other": 8,
+          "abstain": 5,
+          "hit": 15,
+          "miss": 1
+        }
+      }
+    }
+  },
+  {
+    "scene": "MOT16-04",
+    "events": 3,
+    "tracks": 2,
+    "coverage": {
+      "hidden": 2,
+      "return": 2,
+      "crowded": 2,
+      "similar": 2,
+      "plus5": 3,
+      "plus15": 2
+    },
+    "stats": {
+      "hidden": {
+        "motion": {
+          "other": 3
+        },
+        "appearance": {
+          "miss": 1,
+          "other": 1,
+          "hit": 1
+        },
+        "combined": {
+          "other": 3
+        }
+      },
+      "return": {
+        "motion": {
+          "hit": 2,
+          "other": 1
+        },
+        "appearance": {
+          "hit": 2,
+          "other": 1
+        },
+        "combined": {
+          "hit": 2,
+          "other": 1
+        }
+      },
+      "plus5": {
+        "motion": {
+          "hit": 3
+        },
+        "appearance": {
+          "hit": 3
+        },
+        "combined": {
+          "hit": 3
+        }
+      },
+      "plus15": {
+        "motion": {
+          "hit": 1,
+          "other": 1,
+          "miss": 1
+        },
+        "appearance": {
+          "hit": 2,
+          "other": 1
+        },
+        "combined": {
+          "hit": 2,
+          "other": 1
+        }
+      },
+      "crowded": {
+        "motion": {
+          "hit": 2,
+          "other": 1
+        },
+        "appearance": {
+          "hit": 2,
+          "other": 1
+        },
+        "combined": {
+          "hit": 2,
+          "other": 1
+        }
+      },
+      "similar": {
+        "motion": {
+          "hit": 2,
+          "other": 1
+        },
+        "appearance": {
+          "hit": 2,
+          "other": 1
+        },
+        "combined": {
+          "hit": 2,
+          "other": 1
+        }
+      }
+    }
+  },
+  {
+    "scene": "MOT16-05",
+    "events": 35,
+    "tracks": 22,
+    "coverage": {
+      "hidden": 7,
+      "return": 21,
+      "crowded": 21,
+      "similar": 21,
+      "plus5": 14,
+      "plus15": 8
+    },
+    "stats": {
+      "hidden": {
+        "motion": {
+          "other": 15,
+          "miss": 2,
+          "abstain": 17,
+          "hit": 1
+        },
+        "appearance": {
+          "miss": 1,
+          "other": 23,
+          "abstain": 10,
+          "hit": 1
+        },
+        "combined": {
+          "other": 10,
+          "abstain": 24,
+          "hit": 1
+        }
+      },
+      "return": {
+        "motion": {
+          "hit": 17,
+          "other": 8,
+          "abstain": 8,
+          "miss": 2
+        },
+        "appearance": {
+          "hit": 17,
+          "miss": 2,
+          "other": 13,
+          "abstain": 3
+        },
+        "combined": {
+          "hit": 17,
+          "abstain": 10,
+          "other": 6,
+          "miss": 2
+        }
+      },
+      "plus5": {
+        "motion": {
+          "hit": 9,
+          "abstain": 6,
+          "other": 4
+        },
+        "appearance": {
+          "hit": 11,
+          "other": 7,
+          "abstain": 1
+        },
+        "combined": {
+          "hit": 12,
+          "abstain": 5,
+          "other": 2
+        }
+      },
+      "plus15": {
+        "motion": {
+          "hit": 5,
+          "other": 3,
+          "miss": 1,
+          "abstain": 2
+        },
+        "appearance": {
+          "hit": 8,
+          "other": 2,
+          "abstain": 1
+        },
+        "combined": {
+          "hit": 8,
+          "abstain": 3
+        }
+      },
+      "crowded": {
+        "motion": {
+          "hit": 17,
+          "other": 8,
+          "abstain": 8,
+          "miss": 2
+        },
+        "appearance": {
+          "hit": 17,
+          "miss": 2,
+          "other": 13,
+          "abstain": 3
+        },
+        "combined": {
+          "hit": 17,
+          "abstain": 10,
+          "other": 6,
+          "miss": 2
+        }
+      },
+      "similar": {
+        "motion": {
+          "hit": 17,
+          "other": 8,
+          "abstain": 5,
+          "miss": 2
+        },
+        "appearance": {
+          "hit": 17,
+          "miss": 1,
+          "other": 12,
+          "abstain": 2
+        },
+        "combined": {
+          "hit": 17,
+          "abstain": 7,
+          "other": 6,
+          "miss": 2
+        }
+      }
+    }
+  },
+  {
+    "scene": "MOT16-09",
+    "events": 15,
+    "tracks": 13,
+    "coverage": {
+      "hidden": 10,
+      "return": 13,
+      "crowded": 13,
+      "similar": 12,
+      "plus5": 9,
+      "plus15": 11
+    },
+    "stats": {
+      "hidden": {
+        "motion": {
+          "hit": 3,
+          "other": 10,
+          "miss": 1,
+          "abstain": 1
+        },
+        "appearance": {
+          "hit": 2,
+          "miss": 2,
+          "other": 11
+        },
+        "combined": {
+          "hit": 3,
+          "miss": 1,
+          "other": 7,
+          "abstain": 4
+        }
+      },
+      "return": {
+        "motion": {
+          "hit": 11,
+          "other": 4
+        },
+        "appearance": {
+          "hit": 10,
+          "miss": 2,
+          "other": 3
+        },
+        "combined": {
+          "hit": 11,
+          "miss": 1,
+          "abstain": 2,
+          "other": 1
+        }
+      },
+      "plus5": {
+        "motion": {
+          "hit": 7,
+          "miss": 1,
+          "other": 2
+        },
+        "appearance": {
+          "hit": 7,
+          "miss": 1,
+          "other": 2
+        },
+        "combined": {
+          "hit": 7,
+          "miss": 1,
+          "other": 2
+        }
+      },
+      "plus15": {
+        "motion": {
+          "hit": 9,
+          "other": 2
+        },
+        "appearance": {
+          "hit": 9,
+          "other": 2
+        },
+        "combined": {
+          "hit": 10,
+          "other": 1
+        }
+      },
+      "crowded": {
+        "motion": {
+          "hit": 11,
+          "other": 4
+        },
+        "appearance": {
+          "hit": 10,
+          "miss": 2,
+          "other": 3
+        },
+        "combined": {
+          "hit": 11,
+          "miss": 1,
+          "abstain": 2,
+          "other": 1
+        }
+      },
+      "similar": {
+        "motion": {
+          "hit": 10,
+          "other": 3
+        },
+        "appearance": {
+          "hit": 9,
+          "miss": 1,
+          "other": 3
+        },
+        "combined": {
+          "hit": 10,
+          "miss": 1,
+          "abstain": 1,
+          "other": 1
+        }
+      }
+    }
+  },
+  {
+    "scene": "MOT16-10",
+    "events": 30,
+    "tracks": 16,
+    "coverage": {
+      "hidden": 8,
+      "return": 13,
+      "crowded": 12,
+      "similar": 9,
+      "plus5": 11,
+      "plus15": 11
+    },
+    "stats": {
+      "hidden": {
+        "motion": {
+          "other": 15,
+          "abstain": 12,
+          "hit": 2,
+          "miss": 1
+        },
+        "appearance": {
+          "other": 14,
+          "abstain": 10,
+          "hit": 2,
+          "miss": 4
+        },
+        "combined": {
+          "other": 7,
+          "abstain": 21,
+          "hit": 2
+        }
+      },
+      "return": {
+        "motion": {
+          "other": 16,
+          "hit": 6,
+          "miss": 2,
+          "abstain": 6
+        },
+        "appearance": {
+          "other": 14,
+          "hit": 10,
+          "miss": 4,
+          "abstain": 2
+        },
+        "combined": {
+          "other": 9,
+          "hit": 9,
+          "abstain": 11,
+          "miss": 1
+        }
+      },
+      "plus5": {
+        "motion": {
+          "other": 11,
+          "hit": 7,
+          "miss": 2,
+          "abstain": 3
+        },
+        "appearance": {
+          "hit": 8,
+          "other": 9,
+          "miss": 3,
+          "abstain": 3
+        },
+        "combined": {
+          "hit": 10,
+          "abstain": 10,
+          "other": 3
+        }
+      },
+      "plus15": {
+        "motion": {
+          "other": 6,
+          "hit": 7,
+          "miss": 4,
+          "abstain": 1
+        },
+        "appearance": {
+          "hit": 10,
+          "other": 5,
+          "abstain": 1,
+          "miss": 2
+        },
+        "combined": {
+          "hit": 9,
+          "abstain": 8,
+          "other": 1
+        }
+      },
+      "crowded": {
+        "motion": {
+          "other": 16,
+          "hit": 5,
+          "miss": 2,
+          "abstain": 6
+        },
+        "appearance": {
+          "other": 14,
+          "hit": 9,
+          "miss": 4,
+          "abstain": 2
+        },
+        "combined": {
+          "other": 9,
+          "hit": 8,
+          "abstain": 11,
+          "miss": 1
+        }
+      },
+      "similar": {
+        "motion": {
+          "other": 13,
+          "hit": 4,
+          "abstain": 5
+        },
+        "appearance": {
+          "other": 11,
+          "hit": 7,
+          "miss": 2,
+          "abstain": 2
+        },
+        "combined": {
+          "other": 9,
+          "hit": 6,
+          "abstain": 7
+        }
+      }
+    }
+  },
+  {
+    "scene": "MOT16-11",
+    "events": 13,
+    "tracks": 8,
+    "coverage": {
+      "hidden": 3,
+      "return": 11,
+      "crowded": 11,
+      "plus5": 11,
+      "plus15": 8,
+      "similar": 8
+    },
+    "stats": {
+      "hidden": {
+        "motion": {
+          "other": 11,
+          "hit": 2
+        },
+        "appearance": {
+          "abstain": 2,
+          "other": 10,
+          "miss": 1
+        },
+        "combined": {
+          "abstain": 5,
+          "other": 7,
+          "hit": 1
+        }
+      },
+      "return": {
+        "motion": {
+          "other": 3,
+          "hit": 9,
+          "abstain": 1
+        },
+        "appearance": {
+          "hit": 10,
+          "other": 2,
+          "miss": 1
+        },
+        "combined": {
+          "hit": 11,
+          "other": 1,
+          "abstain": 1
+        }
+      },
+      "plus5": {
+        "motion": {
+          "hit": 9,
+          "other": 3,
+          "abstain": 1
+        },
+        "appearance": {
+          "hit": 11,
+          "other": 1,
+          "abstain": 1
+        },
+        "combined": {
+          "hit": 11,
+          "other": 1,
+          "abstain": 1
+        }
+      },
+      "plus15": {
+        "motion": {
+          "other": 4,
+          "hit": 5
+        },
+        "appearance": {
+          "hit": 8,
+          "other": 1
+        },
+        "combined": {
+          "hit": 7,
+          "other": 2
+        }
+      },
+      "crowded": {
+        "motion": {
+          "other": 3,
+          "hit": 9,
+          "abstain": 1
+        },
+        "appearance": {
+          "hit": 10,
+          "other": 2,
+          "miss": 1
+        },
+        "combined": {
+          "hit": 11,
+          "other": 1,
+          "abstain": 1
+        }
+      },
+      "similar": {
+        "motion": {
+          "hit": 7,
+          "other": 2,
+          "abstain": 1
+        },
+        "appearance": {
+          "other": 2,
+          "hit": 7,
+          "miss": 1
+        },
+        "combined": {
+          "hit": 8,
+          "other": 1,
+          "abstain": 1
+        }
+      }
+    }
+  },
+  {
+    "scene": "MOT16-13",
+    "events": 9,
+    "tracks": 8,
+    "coverage": {
+      "hidden": 2,
+      "return": 2,
+      "crowded": 2,
+      "similar": 2,
+      "plus15": 3,
+      "plus5": 4
+    },
+    "stats": {
+      "hidden": {
+        "motion": {
+          "abstain": 6,
+          "other": 3
+        },
+        "appearance": {
+          "abstain": 4,
+          "other": 4,
+          "miss": 1
+        },
+        "combined": {
+          "abstain": 7,
+          "other": 2
+        }
+      },
+      "return": {
+        "motion": {
+          "abstain": 5,
+          "other": 2,
+          "hit": 2
+        },
+        "appearance": {
+          "abstain": 4,
+          "other": 2,
+          "miss": 1,
+          "hit": 2
+        },
+        "combined": {
+          "abstain": 6,
+          "other": 1,
+          "hit": 2
+        }
+      },
+      "plus5": {
+        "motion": {
+          "hit": 3,
+          "abstain": 3,
+          "other": 1
+        },
+        "appearance": {
+          "hit": 4,
+          "abstain": 1,
+          "other": 2
+        },
+        "combined": {
+          "abstain": 4,
+          "hit": 3
+        }
+      },
+      "plus15": {
+        "motion": {
+          "other": 3,
+          "hit": 2,
+          "abstain": 2
+        },
+        "appearance": {
+          "abstain": 3,
+          "hit": 3,
+          "other": 1
+        },
+        "combined": {
+          "abstain": 4,
+          "other": 1,
+          "hit": 2
+        }
+      },
+      "crowded": {
+        "motion": {
+          "abstain": 3,
+          "other": 2,
+          "hit": 2
+        },
+        "appearance": {
+          "abstain": 2,
+          "other": 2,
+          "miss": 1,
+          "hit": 2
+        },
+        "combined": {
+          "abstain": 4,
+          "other": 1,
+          "hit": 2
+        }
+      },
+      "similar": {
+        "motion": {
+          "abstain": 2,
+          "other": 2,
+          "hit": 2
+        },
+        "appearance": {
+          "abstain": 1,
+          "other": 2,
+          "miss": 1,
+          "hit": 2
+        },
+        "combined": {
+          "abstain": 3,
+          "other": 1,
+          "hit": 2
+        }
+      }
+    }
+  }
+]

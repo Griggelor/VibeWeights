@@ -1,0 +1,202 @@
+[
+  {
+    "seed": 16521,
+    "results": [
+      {
+        "n": 8,
+        "original": 146,
+        "ordered": 136,
+        "known": 33,
+        "derived": 13,
+        "correct": 46,
+        "abstain": 210
+      },
+      {
+        "n": 16,
+        "original": 147,
+        "ordered": 156,
+        "known": 66,
+        "derived": 106,
+        "correct": 172,
+        "abstain": 84
+      },
+      {
+        "n": 32,
+        "original": 149,
+        "ordered": 187,
+        "known": 115,
+        "derived": 114,
+        "correct": 229,
+        "abstain": 27
+      },
+      {
+        "n": 64,
+        "original": 119,
+        "ordered": 202,
+        "known": 165,
+        "derived": 91,
+        "correct": 256,
+        "abstain": 0
+      },
+      {
+        "n": 128,
+        "original": 114,
+        "ordered": 235,
+        "known": 225,
+        "derived": 31,
+        "correct": 256,
+        "abstain": 0
+      }
+    ]
+  },
+  {
+    "seed": 16522,
+    "results": [
+      {
+        "n": 8,
+        "original": 137,
+        "ordered": 150,
+        "known": 42,
+        "derived": 59,
+        "correct": 101,
+        "abstain": 155
+      },
+      {
+        "n": 16,
+        "original": 141,
+        "ordered": 165,
+        "known": 75,
+        "derived": 98,
+        "correct": 173,
+        "abstain": 83
+      },
+      {
+        "n": 32,
+        "original": 135,
+        "ordered": 186,
+        "known": 117,
+        "derived": 106,
+        "correct": 223,
+        "abstain": 33
+      },
+      {
+        "n": 64,
+        "original": 113,
+        "ordered": 218,
+        "known": 179,
+        "derived": 77,
+        "correct": 256,
+        "abstain": 0
+      },
+      {
+        "n": 128,
+        "original": 148,
+        "ordered": 236,
+        "known": 227,
+        "derived": 29,
+        "correct": 256,
+        "abstain": 0
+      }
+    ]
+  },
+  {
+    "seed": 17521,
+    "results": [
+      {
+        "n": 8,
+        "original": 141,
+        "ordered": 152,
+        "known": 40,
+        "derived": 32,
+        "correct": 72,
+        "abstain": 184
+      },
+      {
+        "n": 16,
+        "original": 123,
+        "ordered": 173,
+        "known": 72,
+        "derived": 132,
+        "correct": 204,
+        "abstain": 52
+      },
+      {
+        "n": 32,
+        "original": 152,
+        "ordered": 187,
+        "known": 127,
+        "derived": 106,
+        "correct": 233,
+        "abstain": 23
+      },
+      {
+        "n": 64,
+        "original": 142,
+        "ordered": 204,
+        "known": 171,
+        "derived": 85,
+        "correct": 256,
+        "abstain": 0
+      },
+      {
+        "n": 128,
+        "original": 151,
+        "ordered": 245,
+        "known": 236,
+        "derived": 20,
+        "correct": 256,
+        "abstain": 0
+      }
+    ]
+  },
+  {
+    "seed": 17522,
+    "results": [
+      {
+        "n": 8,
+        "original": 146,
+        "ordered": 142,
+        "known": 38,
+        "derived": 29,
+        "correct": 67,
+        "abstain": 189
+      },
+      {
+        "n": 16,
+        "original": 142,
+        "ordered": 169,
+        "known": 70,
+        "derived": 129,
+        "correct": 199,
+        "abstain": 57
+      },
+      {
+        "n": 32,
+        "original": 164,
+        "ordered": 188,
+        "known": 119,
+        "derived": 96,
+        "correct": 215,
+        "abstain": 41
+      },
+      {
+        "n": 64,
+        "original": 157,
+        "ordered": 222,
+        "known": 204,
+        "derived": 52,
+        "correct": 256,
+        "abstain": 0
+      },
+      {
+        "n": 128,
+        "original": 171,
+        "ordered": 254,
+        "known": 254,
+        "derived": 2,
+        "correct": 256,
+        "abstain": 0
+      }
+    ]
+  }
+]

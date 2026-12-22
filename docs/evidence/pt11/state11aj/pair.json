@@ -1,0 +1,202 @@
+[
+  {
+    "seed": 16521,
+    "results": [
+      {
+        "n": 8,
+        "selected": "ordered",
+        "covered": 8,
+        "original": 124,
+        "ordered": 122,
+        "product": 124,
+        "chosen": 122
+      },
+      {
+        "n": 16,
+        "selected": "original",
+        "covered": 16,
+        "original": 128,
+        "ordered": 137,
+        "product": 145,
+        "chosen": 128
+      },
+      {
+        "n": 32,
+        "selected": "ordered",
+        "covered": 32,
+        "original": 147,
+        "ordered": 139,
+        "product": 142,
+        "chosen": 139
+      },
+      {
+        "n": 64,
+        "selected": "product",
+        "covered": 64,
+        "original": 150,
+        "ordered": 144,
+        "product": 149,
+        "chosen": 149
+      },
+      {
+        "n": 128,
+        "selected": "ordered",
+        "covered": 128,
+        "original": 115,
+        "ordered": 137,
+        "product": 151,
+        "chosen": 137
+      }
+    ]
+  },
+  {
+    "seed": 16522,
+    "results": [
+      {
+        "n": 8,
+        "selected": "original",
+        "covered": 8,
+        "original": 125,
+        "ordered": 144,
+        "product": 152,
+        "chosen": 125
+      },
+      {
+        "n": 16,
+        "selected": "product",
+        "covered": 16,
+        "original": 133,
+        "ordered": 153,
+        "product": 158,
+        "chosen": 158
+      },
+      {
+        "n": 32,
+        "selected": "product",
+        "covered": 32,
+        "original": 125,
+        "ordered": 140,
+        "product": 148,
+        "chosen": 148
+      },
+      {
+        "n": 64,
+        "selected": "product",
+        "covered": 64,
+        "original": 120,
+        "ordered": 139,
+        "product": 130,
+        "chosen": 130
+      },
+      {
+        "n": 128,
+        "selected": "product",
+        "covered": 128,
+        "original": 101,
+        "ordered": 123,
+        "product": 126,
+        "chosen": 126
+      }
+    ]
+  },
+  {
+    "seed": 17521,
+    "results": [
+      {
+        "n": 8,
+        "selected": "product",
+        "covered": 8,
+        "original": 123,
+        "ordered": 139,
+        "product": 140,
+        "chosen": 140
+      },
+      {
+        "n": 16,
+        "selected": "product",
+        "covered": 16,
+        "original": 121,
+        "ordered": 144,
+        "product": 147,
+        "chosen": 147
+      },
+      {
+        "n": 32,
+        "selected": "product",
+        "covered": 32,
+        "original": 136,
+        "ordered": 145,
+        "product": 152,
+        "chosen": 152
+      },
+      {
+        "n": 64,
+        "selected": "product",
+        "covered": 64,
+        "original": 137,
+        "ordered": 150,
+        "product": 160,
+        "chosen": 160
+      },
+      {
+        "n": 128,
+        "selected": "product",
+        "covered": 128,
+        "original": 134,
+        "ordered": 154,
+        "product": 158,
+        "chosen": 158
+      }
+    ]
+  },
+  {
+    "seed": 17522,
+    "results": [
+      {
+        "n": 8,
+        "selected": "original",
+        "covered": 8,
+        "original": 120,
+        "ordered": 123,
+        "product": 128,
+        "chosen": 120
+      },
+      {
+        "n": 16,
+        "selected": "original",
+        "covered": 16,
+        "original": 129,
+        "ordered": 134,
+        "product": 130,
+        "chosen": 129
+      },
+      {
+        "n": 32,
+        "selected": "product",
+        "covered": 32,
+        "original": 124,
+        "ordered": 142,
+        "product": 141,
+        "chosen": 141
+      },
+      {
+        "n": 64,
+        "selected": "product",
+        "covered": 64,
+        "original": 114,
+        "ordered": 140,
+        "product": 149,
+        "chosen": 149
+      },
+      {
+        "n": 128,
+        "selected": "product",
+        "covered": 128,
+        "original": 117,
+        "ordered": 123,
+        "product": 128,
+        "chosen": 128
+      }
+    ]
+  }
+]

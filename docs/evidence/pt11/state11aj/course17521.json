@@ -1,0 +1,469 @@
+{
+  "arms": {
+    "grow": {
+      "checked": 34280,
+      "curve": [
+        [
+          26,
+          27
+        ],
+        [
+          45,
+          71
+        ],
+        [
+          61,
+          94
+        ],
+        [
+          66,
+          113
+        ],
+        [
+          66,
+          134
+        ],
+        [
+          67,
+          131
+        ]
+      ],
+      "exposures": 92376,
+      "photo_units": [
+        28,
+        28,
+        32,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        40,
+        40
+      ],
+      "slots": 50304,
+      "steps": 1536
+    },
+    "private": {
+      "checked": 34280,
+      "curve": [
+        [
+          27,
+          37
+        ],
+        [
+          48,
+          79
+        ],
+        [
+          65,
+          93
+        ],
+        [
+          65,
+          112
+        ],
+        [
+          66,
+          124
+        ],
+        [
+          67,
+          136
+        ]
+      ],
+      "exposures": 92376,
+      "photo_units": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48
+      ],
+      "slots": 50304,
+      "steps": 1536
+    },
+    "shared": {
+      "checked": 0,
+      "curve": [
+        [
+          31,
+          29
+        ],
+        [
+          45,
+          85
+        ],
+        [
+          57,
+          105
+        ],
+        [
+          63,
+          119
+        ],
+        [
+          63,
+          129
+        ],
+        [
+          64,
+          144
+        ]
+      ],
+      "exposures": 92376,
+      "photo_units": [
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "slots": 50304,
+      "steps": 1536
+    }
+  },
+  "clean_replay": true,
+  "manifest": "d6dfe78862285999b53623200678ca923829d9a07f61a70e04a21c923caa38d7",
+  "methods": {
+    "faelle": {
+      "gegenbeispiel": {
+        "neural": {
+          "deutung": 1,
+          "enthaltung": 0,
+          "gesamt": 173,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 257
+        },
+        "nonlinear": {
+          "deutung": 1,
+          "enthaltung": 0,
+          "gesamt": 173,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 257
+        },
+        "tabelle": {
+          "deutung": 1,
+          "enthaltung": 0,
+          "gesamt": 173,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 257
+        },
+        "vorschlag": {
+          "deutung": 1,
+          "enthaltung": 0,
+          "gesamt": 173,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 257
+        }
+      },
+      "nand": {
+        "neural": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 147
+        },
+        "nonlinear": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 126
+        },
+        "tabelle": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 23
+        },
+        "vorschlag": {
+          "deutung": 1,
+          "enthaltung": 0,
+          "gesamt": 173,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 257
+        }
+      },
+      "nor": {
+        "neural": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 145
+        },
+        "nonlinear": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 145
+        },
+        "tabelle": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 81
+        },
+        "vorschlag": {
+          "deutung": 1,
+          "enthaltung": 0,
+          "gesamt": 173,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 199
+        }
+      },
+      "unbekannt": {
+        "neural": {
+          "deutung": 1,
+          "enthaltung": 280,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 0
+        },
+        "nonlinear": {
+          "deutung": 1,
+          "enthaltung": 280,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 0
+        },
+        "tabelle": {
+          "deutung": 1,
+          "enthaltung": 280,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 0
+        },
+        "vorschlag": {
+          "deutung": 1,
+          "enthaltung": 280,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 0
+        }
+      },
+      "widerspruch": {
+        "neural": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 0
+        },
+        "nonlinear": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 0
+        },
+        "tabelle": {
+          "deutung": 1,
+          "enthaltung": 280,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 0
+        },
+        "vorschlag": {
+          "deutung": 1,
+          "enthaltung": 280,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 0
+        }
+      },
+      "xnor": {
+        "neural": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 110
+        },
+        "nonlinear": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 146
+        },
+        "tabelle": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 102
+        },
+        "vorschlag": {
+          "deutung": 1,
+          "enthaltung": 0,
+          "gesamt": 173,
+          "gruppen": 173,
+          "n": 280,
+          "weg": 178
+        }
+      }
+    },
+    "parameter": 44,
+    "unterricht": 56
+  },
+  "protection": {
+    "core": "fd547594891792a95f3ed4864004e3def61edfdb851a7ddf4a992349fb771f52",
+    "core_checked": 1024,
+    "parent": "95746d4f5ad7d06b600bdbc9bda48583de7643c0e8d9790c4321963b19b3f693",
+    "private": "a45a8b65400e3429c9aff0fde2662cc298833784db3c62aa5bc74c04bd9b3f62",
+    "private_checked": 256
+  },
+  "restart": true,
+  "seed": 17521,
+  "sizes": {
+    "film": [
+      598,
+      154,
+      280
+    ],
+    "flower": [
+      320,
+      120,
+      80
+    ]
+  },
+  "text": 8704,
+  "transfer": {
+    "film_film": {
+      "grow": [
+        135,
+        137,
+        153,
+        172,
+        187
+      ],
+      "private": [
+        139,
+        143,
+        184,
+        180,
+        188
+      ],
+      "raw": [
+        136,
+        151,
+        167,
+        182,
+        177
+      ],
+      "shared": [
+        129,
+        135,
+        143,
+        173,
+        184
+      ]
+    },
+    "flower_film": {
+      "grow": [
+        123,
+        121,
+        136,
+        137,
+        134
+      ],
+      "private": [
+        138,
+        144,
+        138,
+        139,
+        139
+      ],
+      "raw": [
+        132,
+        128,
+        126,
+        125,
+        141
+      ],
+      "shared": [
+        144,
+        149,
+        141,
+        136,
+        131
+      ]
+    },
+    "flower_flower": {
+      "grow": [
+        191,
+        209,
+        206,
+        200,
+        214
+      ],
+      "private": [
+        167,
+        182,
+        206,
+        202,
+        209
+      ],
+      "raw": [
+        128,
+        147,
+        141,
+        151,
+        160
+      ],
+      "shared": [
+        150,
+        188,
+        184,
+        191,
+        195
+      ]
+    }
+  },
+  "withdrawn": 7
+}
