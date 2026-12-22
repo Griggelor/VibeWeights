@@ -41,6 +41,10 @@ def run_questions(seed, parent, model, teacher, lessons, flexible, stop=6):
         reply = teacher(question['ep'])
         rejected = all(worlds.simulate(i, question['ep']) != reply for i in range(len(worlds.keys)))
         history.commit(reply, digest([question, reply]))
+        if flexible == 'sequence':
+            # Different candidates can explain each isolated answer even though
+            # no single candidate explains all confirmed evidence.
+            rejected = max(history.scores) < len(lessons) + j + 1
         if trigger is None and rejected:
             trigger = j
             if flexible:
@@ -52,7 +56,7 @@ def run_questions(seed, parent, model, teacher, lessons, flexible, stop=6):
                 history = Journal(worlds, origin, basis)
     if prior:
         baseline = Journal.restore(initial, identity, lessons, *prior)
-        _, _, replay = run_questions(seed, parent, model, teacher, lessons, True, stop=trigger)
+        _, _, replay = run_questions(seed, parent, model, teacher, lessons, flexible, stop=trigger)
         require(baseline.save()[1] == replay['receipt'], 'trigger withdrawal failed')
     history = Journal.restore(worlds, history.identity, basis, *history.save())
     chosen = worlds.best(history.scores)
