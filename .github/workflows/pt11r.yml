@@ -34,6 +34,8 @@ jobs:
           cmp "$RUNNER_TEMP/lineage.json" docs/evidence/pt11/lineage11r.json
       - name: Reproduce all 20 phases, controls and early withdrawals
         run: python scripts/trial_course11r.py "$RUNNER_TEMP/parents" --workers 2 > "$RUNNER_TEMP/course.json"
+      - name: Reproduce all four width and growth controls
+        run: python scripts/trial_growth11r.py "$RUNNER_TEMP/parents" --workers 2 > "$RUNNER_TEMP/growth.json"
       - name: Replay hidden transitions and verify every result
         run: |
           set -eu

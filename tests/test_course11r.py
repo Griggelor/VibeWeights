@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 try:
     import numpy as np
     from trial_source11r import play
+    from trial_growth11r import distributed
     from vibeweights.course11r import Model, advance, inputs, load, save, schedule, widen
 except ImportError as exc:
     if exc.name != 'numpy':
@@ -16,6 +17,11 @@ except ImportError as exc:
 
 @unittest.skipIf(np is None, 'NumPy is not installed')
 class CourseTests(unittest.TestCase):
+    def test_matched_schedule_for_every_growth_count(self):
+        for count in range(21):
+            self.assertEqual(len(distributed(count)), count)
+            self.assertTrue(distributed(count) <= set(range(20)))
+
     def test_widen_preserves_learned_function_and_moments(self):
         x = np.random.default_rng(1).normal(size=(32, 7))
         y = (x[:, :2] >= 0).astype(float)
