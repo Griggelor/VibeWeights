@@ -27,5 +27,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5 pillow==12.1.1
+      - name: Make the optional clip test mandatory here
+        run: |
+          python -m pip install imageio-ffmpeg==0.6.0
+          decoder="$(python -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')"
+          ln -s "$decoder" "$RUNNER_TEMP/ffmpeg"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - run: python -m unittest discover -s tests -p 'test_*11*.py'
       - run: python tests/audit11ag.py
