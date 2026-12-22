@@ -1,0 +1,37 @@
+name: PT11AH inspect EPFL multi-view format
+on:
+  push:
+    branches: [research/pt11ah-video]
+    paths: ['.github/workflows/pt11ah-views.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  views:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          curl -fsSL --retry 1 --max-time 160 -o views.zip https://documents.epfl.ch/groups/c/cv/cvlab-ixmas10/www/nixmas.zip
+          sha256sum views.zip
+          python - <<'PY'
+          import zipfile
+          z=zipfile.ZipFile("views.zip")
+          print(len(z.namelist()))
+          print(z.namelist()[:12])
+          print([p for p in z.namelist() if p.endswith('.avi')][::58])
+          print([p for p in z.namelist() if p.endswith('.txt')][:6])
+          PY
