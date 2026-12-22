@@ -28,3 +28,23 @@ def lineage(seed, parents=None, records=None):
         payload = p.save()[0]
     active = Pupil.restore(ancestor, stream, 'active', payload, end['receipt'])
     return base, ancestor, active, end
+
+
+def write_record(seed, folder, parents):
+    active = lineage(seed, parents)[2]
+    (folder/f'{seed}-active-3.json').write_text(active.save()[0], encoding='utf-8')
+
+
+if __name__ == '__main__':
+    import argparse
+    from concurrent.futures import ProcessPoolExecutor
+    from functools import partial
+    parser = argparse.ArgumentParser()
+    parser.add_argument('folder', type=Path)
+    parser.add_argument('--parents', type=Path)
+    parser.add_argument('--workers', type=int, default=2)
+    args = parser.parse_args()
+    args.folder.mkdir(parents=True, exist_ok=False)
+    writer = partial(write_record, folder=args.folder, parents=args.parents)
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        list(pool.map(writer, range(1701, 1717)))
