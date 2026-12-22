@@ -1,0 +1,110 @@
+{
+  "groups": {
+    "revised": {
+      "applications": 512,
+      "decisions": {
+        "dream": {
+          "confirmed": 2,
+          "proposals": 4,
+          "returns": 2
+        },
+        "protected": {
+          "confirmed": 2,
+          "proposals": 4,
+          "returns": 2
+        },
+        "renewed": {
+          "confirmed": 2,
+          "proposals": 4,
+          "returns": 2
+        }
+      },
+      "hits": {
+        "dream": 468,
+        "fixed": 465,
+        "latest": 409,
+        "old": 174,
+        "open": 491,
+        "protected": 469,
+        "renewed": 469
+      },
+      "paid_per_arm": 384,
+      "paired": {
+        "dream_fixed": {
+          "gains": 29,
+          "losses": 26
+        },
+        "dream_open": {
+          "gains": 3,
+          "losses": 26
+        },
+        "renewed_fixed": {
+          "gains": 26,
+          "losses": 22
+        },
+        "renewed_open": {
+          "gains": 0,
+          "losses": 22
+        }
+      },
+      "tasks": 4
+    },
+    "stable": {
+      "applications": 1024,
+      "decisions": {
+        "dream": {
+          "confirmed": 1,
+          "proposals": 2,
+          "returns": 1
+        },
+        "protected": {
+          "confirmed": 0,
+          "proposals": 2,
+          "returns": 2
+        },
+        "renewed": {
+          "confirmed": 0,
+          "proposals": 2,
+          "returns": 2
+        }
+      },
+      "hits": {
+        "dream": 808,
+        "fixed": 816,
+        "latest": 811,
+        "old": 811,
+        "open": 816,
+        "protected": 817,
+        "renewed": 816
+      },
+      "paid_per_arm": 768,
+      "paired": {
+        "dream_fixed": {
+          "gains": 24,
+          "losses": 32
+        },
+        "dream_open": {
+          "gains": 24,
+          "losses": 32
+        },
+        "renewed_fixed": {
+          "gains": 0,
+          "losses": 0
+        },
+        "renewed_open": {
+          "gains": 0,
+          "losses": 0
+        }
+      },
+      "tasks": 8
+    }
+  },
+  "proof": {
+    "core": "261e88b4c47924b141b86ff8026cc7a5ba4eb26ced083f162f48ee4a5c7584b6",
+    "core_checked": 1024,
+    "parent": "93094f74c9ffe9d8e0c10b2963cc5f55cf143125d0e9fef6b0a5725213d307c9",
+    "private": "2ddd9eb9ea500ad7496a5ed39847c5ae448228f1aff2bda75a77b5f6cb707aea",
+    "private_checked": 256
+  },
+  "seed": 16522
+}

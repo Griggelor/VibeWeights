@@ -1,0 +1,616 @@
+{
+  "curves": {
+    "private_alternate": [
+      [
+        2,
+        114,
+        349
+      ],
+      [
+        16,
+        202,
+        722
+      ],
+      [
+        32,
+        235,
+        899
+      ],
+      [
+        64,
+        252,
+        999
+      ],
+      [
+        96,
+        264,
+        1041
+      ],
+      [
+        128,
+        272,
+        1070
+      ]
+    ],
+    "private_block": [
+      [
+        2,
+        143,
+        null
+      ],
+      [
+        16,
+        235,
+        null
+      ],
+      [
+        32,
+        252,
+        null
+      ],
+      [
+        64,
+        252,
+        999
+      ],
+      [
+        96,
+        252,
+        1070
+      ],
+      [
+        128,
+        272,
+        1070
+      ]
+    ],
+    "shared_alternate": [
+      [
+        2,
+        112,
+        307
+      ],
+      [
+        16,
+        197,
+        738
+      ],
+      [
+        32,
+        222,
+        863
+      ],
+      [
+        64,
+        238,
+        987
+      ],
+      [
+        96,
+        261,
+        1028
+      ],
+      [
+        128,
+        270,
+        1063
+      ]
+    ],
+    "shared_block": [
+      [
+        2,
+        143,
+        null
+      ],
+      [
+        16,
+        235,
+        null
+      ],
+      [
+        32,
+        252,
+        null
+      ],
+      [
+        64,
+        233,
+        989
+      ],
+      [
+        96,
+        233,
+        1054
+      ],
+      [
+        128,
+        265,
+        1028
+      ]
+    ]
+  },
+  "interventions": {
+    "natural": [
+      [
+        305,
+        242,
+        0,
+        0
+      ],
+      [
+        61,
+        47,
+        0,
+        0
+      ],
+      [
+        301,
+        209,
+        4,
+        4
+      ]
+    ],
+    "shutter": [
+      [
+        0,
+        0,
+        305,
+        305
+      ],
+      [
+        61,
+        21,
+        0,
+        0
+      ],
+      [
+        301,
+        97,
+        4,
+        4
+      ]
+    ],
+    "tilt": [
+      [
+        305,
+        244,
+        0,
+        0
+      ],
+      [
+        61,
+        47,
+        0,
+        0
+      ],
+      [
+        301,
+        205,
+        4,
+        4
+      ]
+    ]
+  },
+  "methods": {
+    "bekannt": {
+      "beispiele": {
+        "deutung": 1540,
+        "enthaltung": 0,
+        "gesamt": 1251,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 1264,
+        "zweig": 1264
+      },
+      "pt11ah": {
+        "deutung": 1540,
+        "enthaltung": 0,
+        "gesamt": 1251,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 1264,
+        "zweig": 1264
+      },
+      "schluessel": {
+        "deutung": 1540,
+        "enthaltung": 0,
+        "gesamt": 1251,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 1264,
+        "zweig": 1264
+      }
+    },
+    "neue_bedingung": {
+      "beispiele": {
+        "deutung": 1540,
+        "enthaltung": 0,
+        "gesamt": 1251,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 1395,
+        "zweig": 1395
+      },
+      "pt11ah": {
+        "deutung": 0,
+        "enthaltung": 0,
+        "gesamt": 0,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 560,
+        "zweig": 560
+      },
+      "schluessel": {
+        "deutung": 0,
+        "enthaltung": 1540,
+        "gesamt": 0,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 0,
+        "zweig": 0
+      }
+    },
+    "neue_komposition": {
+      "beispiele": {
+        "deutung": 1540,
+        "enthaltung": 0,
+        "gesamt": 1251,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 1399,
+        "zweig": 1399
+      },
+      "pt11ah": {
+        "deutung": 0,
+        "enthaltung": 0,
+        "gesamt": 0,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 1084,
+        "zweig": 1084
+      },
+      "schluessel": {
+        "deutung": 0,
+        "enthaltung": 1540,
+        "gesamt": 0,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 0,
+        "zweig": 0
+      }
+    },
+    "umformuliert": {
+      "beispiele": {
+        "deutung": 1540,
+        "enthaltung": 0,
+        "gesamt": 1251,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 1264,
+        "zweig": 1264
+      },
+      "pt11ah": {
+        "deutung": 1540,
+        "enthaltung": 0,
+        "gesamt": 1251,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 1264,
+        "zweig": 1264
+      },
+      "schluessel": {
+        "deutung": 0,
+        "enthaltung": 1540,
+        "gesamt": 0,
+        "gruppen": 1251,
+        "n": 1540,
+        "weg": 0,
+        "zweig": 0
+      }
+    }
+  },
+  "questions": {
+    "0.02": {
+      "abstain": 0.0,
+      "clarify": 0.376104,
+      "direct": 0.198052,
+      "learned": 0.447532,
+      "reduced": 0.447532,
+      "sensor": 0.259221,
+      "window": 0.178052
+    },
+    "0.08": {
+      "abstain": 0.0,
+      "clarify": 0.316104,
+      "direct": 0.198052,
+      "learned": 0.413961,
+      "reduced": 0.413961,
+      "sensor": 0.199221,
+      "window": 0.118052
+    },
+    "0.25": {
+      "abstain": 0.0,
+      "clarify": 0.146104,
+      "direct": 0.198052,
+      "learned": 0.351055,
+      "reduced": 0.351055,
+      "sensor": 0.029221,
+      "window": -0.051948
+    }
+  },
+  "rotations": {
+    "0.02": [
+      0.071428,
+      0.155965,
+      0.103261,
+      0.030374,
+      0.066522,
+      0.042894,
+      0.063273
+    ],
+    "0.08": [
+      0.097857,
+      0.174386,
+      0.131304,
+      0.043135,
+      0.077898,
+      0.053158,
+      0.089455
+    ],
+    "0.25": [
+      0.153003,
+      0.217105,
+      0.155571,
+      0.091885,
+      0.148551,
+      0.083334,
+      0.099432
+    ]
+  },
+  "switches": {
+    "revised": {
+      "applications": 4096,
+      "decisions": {
+        "dream": {
+          "confirmed": 10,
+          "proposals": 27,
+          "returns": 17
+        },
+        "protected": {
+          "confirmed": 7,
+          "proposals": 27,
+          "returns": 20
+        },
+        "renewed": {
+          "confirmed": 7,
+          "proposals": 27,
+          "returns": 20
+        }
+      },
+      "hits": {
+        "dream": 3821,
+        "fixed": 3825,
+        "latest": 2942,
+        "old": 1365,
+        "open": 3849,
+        "protected": 3802,
+        "renewed": 3829
+      },
+      "paid_per_arm": 3072,
+      "paired": {
+        "dream_fixed": {
+          "gains": 66,
+          "losses": 70
+        },
+        "dream_open": {
+          "gains": 33,
+          "losses": 61
+        },
+        "renewed_fixed": {
+          "gains": 39,
+          "losses": 35
+        },
+        "renewed_open": {
+          "gains": 37,
+          "losses": 57
+        }
+      },
+      "tasks": 32
+    },
+    "stable": {
+      "applications": 8192,
+      "decisions": {
+        "dream": {
+          "confirmed": 1,
+          "proposals": 4,
+          "returns": 3
+        },
+        "protected": {
+          "confirmed": 0,
+          "proposals": 4,
+          "returns": 4
+        },
+        "renewed": {
+          "confirmed": 0,
+          "proposals": 4,
+          "returns": 4
+        }
+      },
+      "hits": {
+        "dream": 6704,
+        "fixed": 6719,
+        "latest": 6718,
+        "old": 6687,
+        "open": 6692,
+        "protected": 6713,
+        "renewed": 6719
+      },
+      "paid_per_arm": 6144,
+      "paired": {
+        "dream_fixed": {
+          "gains": 56,
+          "losses": 71
+        },
+        "dream_open": {
+          "gains": 130,
+          "losses": 118
+        },
+        "renewed_fixed": {
+          "gains": 0,
+          "losses": 0
+        },
+        "renewed_open": {
+          "gains": 74,
+          "losses": 47
+        }
+      },
+      "tasks": 64
+    }
+  },
+  "targets": {
+    "method": true,
+    "next_action": false,
+    "questions": true,
+    "switching": true,
+    "tracking": true,
+    "transfer": true
+  },
+  "tracking": {
+    "absent": {
+      "static": {
+        "background": 55
+      },
+      "track": {
+        "abstain": 55
+      },
+      "velocity": {
+        "background": 55
+      }
+    },
+    "alone": {
+      "static": {
+        "background": 298,
+        "correct": 630
+      },
+      "track": {
+        "abstain": 276,
+        "background": 94,
+        "correct": 558
+      },
+      "velocity": {
+        "background": 270,
+        "correct": 655,
+        "outside": 3
+      }
+    },
+    "competition": {
+      "static": {
+        "background": 1179,
+        "correct": 1169,
+        "other": 592
+      },
+      "track": {
+        "abstain": 868,
+        "background": 127,
+        "correct": 1849,
+        "other": 96
+      },
+      "velocity": {
+        "background": 668,
+        "correct": 1926,
+        "other": 338,
+        "outside": 8
+      }
+    },
+    "return": {
+      "static": {
+        "background": 6
+      },
+      "track": {
+        "abstain": 6
+      },
+      "velocity": {
+        "background": 6
+      }
+    },
+    "small": {
+      "static": {
+        "background": 202,
+        "correct": 68,
+        "other": 84
+      },
+      "track": {
+        "abstain": 230,
+        "background": 7,
+        "correct": 99,
+        "other": 18
+      },
+      "velocity": {
+        "background": 172,
+        "correct": 118,
+        "other": 64
+      }
+    },
+    "visible": {
+      "static": {
+        "background": 1477,
+        "correct": 1799,
+        "other": 592
+      },
+      "track": {
+        "abstain": 1144,
+        "background": 221,
+        "correct": 2407,
+        "other": 96
+      },
+      "velocity": {
+        "background": 938,
+        "correct": 2581,
+        "other": 338,
+        "outside": 11
+      }
+    }
+  },
+  "transfer": {
+    "film": {
+      "named": [
+        877,
+        915,
+        1210,
+        1278
+      ],
+      "raw": [
+        851,
+        985,
+        1113,
+        1133
+      ],
+      "shuffled": [
+        768,
+        787,
+        866,
+        817
+      ]
+    },
+    "flower": {
+      "named": [
+        197,
+        251,
+        283,
+        286
+      ],
+      "raw": [
+        190,
+        216,
+        242,
+        261
+      ],
+      "shuffled": [
+        188,
+        178,
+        169,
+        172
+      ]
+    }
+  }
+}
