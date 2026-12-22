@@ -1,0 +1,122 @@
+[
+  {
+    "seed": 16521,
+    "manifest": "c77846ea4c38198e7da7a5284c03b414e6e1df249dd031e42398aae883c3a7aa",
+    "tasks": {
+      "less": {
+        "real": 144,
+        "corrected_exam": 151,
+        "corrected_teaching": 139,
+        "oracle": 176,
+        "both_recognized": 108,
+        "incidental": 68
+      },
+      "greater": {
+        "real": 149,
+        "corrected_exam": 172,
+        "corrected_teaching": 153,
+        "oracle": 168,
+        "both_recognized": 108,
+        "incidental": 60
+      },
+      "group": {
+        "real": 199,
+        "corrected_exam": 213,
+        "corrected_teaching": 194,
+        "oracle": 215,
+        "both_recognized": 108,
+        "incidental": 107
+      }
+    }
+  },
+  {
+    "seed": 16522,
+    "manifest": "c77846ea4c38198e7da7a5284c03b414e6e1df249dd031e42398aae883c3a7aa",
+    "tasks": {
+      "less": {
+        "real": 140,
+        "corrected_exam": 128,
+        "corrected_teaching": 142,
+        "oracle": 178,
+        "both_recognized": 121,
+        "incidental": 57
+      },
+      "greater": {
+        "real": 168,
+        "corrected_exam": 213,
+        "corrected_teaching": 135,
+        "oracle": 178,
+        "both_recognized": 121,
+        "incidental": 57
+      },
+      "group": {
+        "real": 224,
+        "corrected_exam": 256,
+        "corrected_teaching": 221,
+        "oracle": 223,
+        "both_recognized": 121,
+        "incidental": 102
+      }
+    }
+  },
+  {
+    "seed": 17521,
+    "manifest": "c77846ea4c38198e7da7a5284c03b414e6e1df249dd031e42398aae883c3a7aa",
+    "tasks": {
+      "less": {
+        "real": 121,
+        "corrected_exam": 128,
+        "corrected_teaching": 135,
+        "oracle": 178,
+        "both_recognized": 120,
+        "incidental": 58
+      },
+      "greater": {
+        "real": 152,
+        "corrected_exam": 191,
+        "corrected_teaching": 156,
+        "oracle": 178,
+        "both_recognized": 120,
+        "incidental": 58
+      },
+      "group": {
+        "real": 178,
+        "corrected_exam": 172,
+        "corrected_teaching": 122,
+        "oracle": 215,
+        "both_recognized": 120,
+        "incidental": 95
+      }
+    }
+  },
+  {
+    "seed": 17522,
+    "manifest": "c77846ea4c38198e7da7a5284c03b414e6e1df249dd031e42398aae883c3a7aa",
+    "tasks": {
+      "less": {
+        "real": 148,
+        "corrected_exam": 149,
+        "corrected_teaching": 143,
+        "oracle": 181,
+        "both_recognized": 113,
+        "incidental": 68
+      },
+      "greater": {
+        "real": 114,
+        "corrected_exam": 171,
+        "corrected_teaching": 134,
+        "oracle": 181,
+        "both_recognized": 113,
+        "incidental": 68
+      },
+      "group": {
+        "real": 206,
+        "corrected_exam": 256,
+        "corrected_teaching": 207,
+        "oracle": 204,
+        "both_recognized": 113,
+        "incidental": 91
+      }
+    }
+  }
+]

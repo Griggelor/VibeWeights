@@ -94,3 +94,34 @@ class CourseTests(unittest.TestCase):
             with patch.object(questions11ak, 'episodes', return_value={'cal':group, 'test':items}):
                 return questions11ak.competing_views(None, None)
         self.assertEqual(match(group), match([(0, 0, *r[2:]) for r in group]))
+
+    def test_gain_and_error_choose_different_subjects_on_same_evidence(self):
+        from vibeweights.course11ak import teach
+        train = [(np.zeros((64,512)), np.zeros(64,int))]*3
+        plan = schedule(1, train)
+        def first(mode):
+            values = iter([1., .2, 2., 1.9, .8, .7]*4)
+            chosen = []
+            class EndBlock(Exception):
+                pass
+            def record(pupil):
+                chosen.append(int(np.argmax(pupil.loss)))
+                raise EndBlock
+            with patch.object(Pupil, 'update', return_value=None), \
+                 patch.object(Pupil, 'allocate', record), \
+                 patch.object(Pupil, 'error', side_effect=values), self.assertRaises(EndBlock):
+                teach(mode, 1, train, train, plan)
+            return chosen
+        self.assertEqual(first('gain'), [0])
+        self.assertEqual(first('error'), [1])
+
+    def test_perfect_perception_makes_teacher_exact(self):
+        from oracle11ak import attribution
+        y = [np.repeat(np.arange(6), 16)]*3
+        p = [np.eye(6)[v] for v in y]
+        for r in attribution(88, y, y, p, p).values():
+            self.assertEqual(r['both_recognized'], 256)
+            self.assertEqual(r['oracle'], 256)
+            self.assertEqual(r['incidental'], 0)
+            self.assertEqual(r['real'], r['corrected_exam'])
+            self.assertEqual(r['real'], r['corrected_teaching'])
