@@ -1,0 +1,10 @@
+# PT11R · Gegenprobe zum Wachstum
+
+22. Dezember 2026 · [Hauptplan](PT11R_PLAN.md) · [Hauptlauf](https://github.com/Griggelor/VibeWeights/commit/0a1bb2bb5242ca448b62647f0db98c5fdb266082)
+
+Im Hauptlauf löst die wachsende Variante 5.592 von 16.384 echten Grenzwechseln, der gleich unterrichtete Paarweg mit Breite 32 nur 4.391. Die breitere Variante hat mehr Parameter. Dieser neue Versuch wird **nach Kenntnis des Unterschieds** und vor der Gegenprobe geplant. Die Hauptauswertung bleibt unverändert.
+
+- Alle 32 Linien wiederholen den vollständigen Paarunterricht mit anderen Aufgaben unter dem Präfix `growth/`, gleicher Fachfolge, gleicher Schrittzahl und identischer Behandlung der Wortbelege. Der Auslöser bleibt ein gemeinsamer Trefferanteil unter 90 Prozent vor Aktualisierungen im vierten Durchgang einer Phase. Beide Schichten wachsen dann um je vier Einheiten.
+- Je Linie werden vor Einsicht in Prüfantworten die ausschließlich aus Unterrichtsdaten bestimmten Wachstumsschritte gezählt. Kontrolle mit Breite 32. Zweite Kontrolle mit der schlussendlich erreichten Breite von Anfang an. Dritte Kontrolle mit derselben Zahl an Erweiterungen, gleichmäßig auf die 20 Phasen verteilt. Die beiden Kontrollarme kennen damit die Endbreite im Voraus. Die Rechenkosten sind bei gleicher Zahl der Lernschritte unterschiedlich. Keine Auswahl nach Prüfleistung.
+- Primär vollständig richtige echte Grenzwechsel in Bounce und Cap, je 64 pro Fachphase. Eigener Zeitpunkt gegen gleichmäßig verteiltes Wachstum sowie gegen volle Breite von Beginn an und feste Breite 32. Vorteil nur bei positivem Saldo und mindestens neun Startsiegen aus 16 in beiden Gruppen. Zusätzlich stabile Grenzpaare, positive und negative Verschiebungen um 31, separate absolute Ausnahmen in beiden Richtungen, Parameteraufwand und Laufzeiten. Pro Vorzeichen dieselben Ausgangsaufgaben verwenden. Aufgabenteilung und Schutz wie im Hauptlauf.
+- Diese Gegenprobe untersucht das Erweitern innerhalb eines vorgegebenen Verfahrens. Die Erfindung der Wachstumsregel oder freies Architekturlernen ist damit nicht überprüft.
