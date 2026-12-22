@@ -1,0 +1,31 @@
+name: PT11AG tests and archived experiments
+on:
+  push:
+    branches: ['research/pt11ag-perception']
+    paths: ['src/vibeweights/*11ag.py', 'scripts/*11ag.py', 'tests/*11ag.py', '.github/workflows/pt11ag-check.yml']
+  pull_request:
+    paths: ['src/vibeweights/*11ag.py', 'scripts/*11ag.py', 'tests/*11ag.py', 'docs/evidence/pt11/perception11ag/*.json', '.github/workflows/pt11ag-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pillow==12.1.1
+      - run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - run: python tests/audit11ag.py

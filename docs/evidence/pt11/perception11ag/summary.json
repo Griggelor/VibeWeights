@@ -1,0 +1,91 @@
+{
+  "discovery": {
+    "revised": {
+      "delta_by_seed": [
+        79,
+        20,
+        17,
+        -56,
+        -22,
+        40,
+        1,
+        -4
+      ],
+      "fixed": 3546,
+      "gains": 316,
+      "later": 28,
+      "losses": 241,
+      "open": 3621,
+      "paid": 1536,
+      "total": 4096
+    },
+    "targets": {
+      "delta_by_seed": [
+        -3,
+        -18,
+        -66,
+        -33,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixed": 6747,
+      "gains": 88,
+      "later": 8,
+      "losses": 208,
+      "open": 6627,
+      "paid": 3072,
+      "total": 8192
+    }
+  },
+  "results": {
+    "familiar": {
+      "base": 11492,
+      "checks": 11489,
+      "full": 11491,
+      "latest": 11394
+    },
+    "new": {
+      "base": 13718,
+      "checks": 14083,
+      "full": 14220,
+      "latest": 14129
+    },
+    "noise": {
+      "base": 489,
+      "checks": 517,
+      "full": 517,
+      "latest": 527
+    },
+    "other": {
+      "base": 20804,
+      "checks": 20831,
+      "full": 20862,
+      "latest": 20775
+    },
+    "previous": {
+      "base": 1465,
+      "checks": 1477,
+      "full": 1473,
+      "latest": 2059
+    },
+    "revised": {
+      "base": 3839,
+      "checks": 3843,
+      "full": 3845,
+      "latest": 3231
+    },
+    "targets": {
+      "base": 5658,
+      "checks": 6117,
+      "full": 6620,
+      "latest": 6636
+    }
+  },
+  "retention": {
+    "dependent": 17632,
+    "rare": 768
+  },
+  "text": 69632
+}
