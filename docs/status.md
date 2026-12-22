@@ -1,4 +1,6 @@
-# Development status · PT11AJ
+# Development status · PT11AK
+
+> **PT11AK · 23 December 2026.** [Role transfer and delayed recall](PT11AK_RESULTS.md) · [Curriculum and reproduction](COURSE11AK.md) · [Roadmap](ACTIVE_ROADMAP.md). Prior learning reduced the target examples needed for grouping in three of four lines. Neither ordering task reached the threshold. Multiple paths improved on a single path, while the earlier tracker remained stronger. Two of six criteria passed. Protected checks passed. No automatic consolidation, core update or promotion to PT12.
 
 > **PT11AJ · 22 December 2026.** [State changes and 192-lesson courses](PT11AJ_RESULTS.md) · [Local reader and reproduction](VIDEO11AJ.md) · [Roadmap](ACTIVE_ROADMAP.md). A compositional reader applied a taught inversion to three held-out relations. Only this criterion passed. Adaptive allocation reached five of twelve learning thresholds against six for fixed separation. Combining appearance and motion recovered 68 of 135 real reappearances. All protected checks passed. No automatic consolidation, core update or promotion to PT12.
 

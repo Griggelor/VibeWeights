@@ -1,6 +1,8 @@
 # Kann VibeWeights sich selbst unterrichten?
 
-20. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md)
+23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md)
+
+> **Stand 23. Dezember 2026.** In [PT11AK](PT11AK_RESULTS.md) folgen auf je 48 Suchantworten 48 repräsentative Bestätigungen. Ein Traumvorschlag von 23 wird im Versuch bestätigt. Auf frischen Anwendungen fehlen gegenüber repräsentativer Entdeckung 19 Treffer bei stabilen und zwei bei revidierten Aufgaben. Ein bestehender Weg kann den zuletzt hinzugekommenen in keiner von 96 Kopien exakt ersetzen. Alle Kopien wurden wiederhergestellt. Als Nächstes eine gemeinsame Darstellung aus mehreren Wegen lernen und separat widerlegen lassen. [Versuchsaufbau](SWITCH11AK.md).
 
 > **Stand 22. Dezember 2026.** Auf 31 revidierten Aufgaben mit Wechselvorschlag erscheinen die Kandidaten in [PT11AJ](PT11AJ_RESULTS.md) bei gezielt ausgewählten Trennfällen um 19,42 Prozentpunkte besser. Auf frischen Anwendungen bleiben 7,33 Punkte. Auch Nachteile werden bei stabilen Aufgaben überzeichnet. Für Entdeckung und repräsentative Bewertung getrennte Stichproben vorsehen. Der Verlust bei halbierter Bestätigungsmenge zeigt, dass ihre Größe selbst als Vergleichsgröße nötig ist. Die 96 neuen lokalen Experten blieben reversibel.
 
