@@ -1,0 +1,56 @@
+name: PT11AI source integrity
+on:
+  push:
+    branches: [research/pt11ai-transfer]
+    paths: ['.github/workflows/pt11ai-inputs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        material: [davis, labels, video]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          case "${{ matrix.material }}" in
+            davis)
+              curl -fsSL --http1.1 --retry 2 --retry-all-errors --max-time 450 -o frames.zip https://data.vision.ee.ethz.ch/csergi/share/davis/DAVIS-2017-trainval-480p.zip
+              sha256sum frames.zip
+              unzip -p frames.zip DAVIS/ImageSets/2017/val.txt
+              ;;
+            labels)
+              curl -fsSL --http1.1 --retry 2 --retry-all-errors --max-time 450 -o labels.tgz https://huggingface.co/datasets/Serrelab/breakfast-actions/resolve/main/segmentation_coarse.tar.gz
+              sha256sum labels.tgz
+              tar tzf labels.tgz | sed -n '1,14p'
+              python - <<'PY'
+          import tarfile
+          z=tarfile.open('labels.tgz')
+          a=[m for m in z if m.isfile() and m.name.endswith('.txt')]
+          print(len(a),[m.name for m in a[:6]])
+          if a:print(z.extractfile(a[0]).read(400))
+          PY
+              ;;
+            video)
+              python -m pip install -q gdown==5.2.0
+              gdown --no-cookies --quiet 1jgSoof1AatiDRpGY091qd4TEKF-BUt6I -O movies.tgz
+              sha256sum movies.tgz
+              tar tzf movies.tgz | sed -n '1,20p'
+              ;;
+          esac

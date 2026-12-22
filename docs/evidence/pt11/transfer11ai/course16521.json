@@ -1,0 +1,336 @@
+{
+  "arms": {
+    "private_alternate": {
+      "curve": [
+        [
+          2,
+          32,
+          68
+        ],
+        [
+          16,
+          54,
+          176
+        ],
+        [
+          32,
+          63,
+          224
+        ],
+        [
+          64,
+          64,
+          249
+        ],
+        [
+          96,
+          68,
+          263
+        ],
+        [
+          128,
+          68,
+          275
+        ]
+      ],
+      "steps": 1024,
+      "unchanged": 29375
+    },
+    "private_block": {
+      "curve": [
+        [
+          2,
+          42,
+          null
+        ],
+        [
+          16,
+          63,
+          null
+        ],
+        [
+          32,
+          64,
+          null
+        ],
+        [
+          64,
+          64,
+          249
+        ],
+        [
+          96,
+          64,
+          275
+        ],
+        [
+          128,
+          68,
+          275
+        ]
+      ],
+      "steps": 1024,
+      "unchanged": 17440
+    },
+    "shared_alternate": {
+      "curve": [
+        [
+          2,
+          29,
+          52
+        ],
+        [
+          16,
+          55,
+          172
+        ],
+        [
+          32,
+          61,
+          215
+        ],
+        [
+          64,
+          60,
+          245
+        ],
+        [
+          96,
+          65,
+          257
+        ],
+        [
+          128,
+          68,
+          263
+        ]
+      ],
+      "steps": 1024,
+      "unchanged": 0
+    },
+    "shared_block": {
+      "curve": [
+        [
+          2,
+          42,
+          null
+        ],
+        [
+          16,
+          63,
+          null
+        ],
+        [
+          32,
+          64,
+          null
+        ],
+        [
+          64,
+          60,
+          236
+        ],
+        [
+          96,
+          60,
+          274
+        ],
+        [
+          128,
+          67,
+          261
+        ]
+      ],
+      "steps": 1024,
+      "unchanged": 0
+    }
+  },
+  "clean_replay": true,
+  "manifest": "9f7c615ea608990b5e501b3ef4c379a898d2f5edbb52aef02f13a7b74ad72631",
+  "methods": {
+    "faelle": {
+      "bekannt": {
+        "beispiele": {
+          "deutung": 385,
+          "enthaltung": 0,
+          "gesamt": 314,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 317,
+          "zweig": 317
+        },
+        "pt11ah": {
+          "deutung": 385,
+          "enthaltung": 0,
+          "gesamt": 314,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 317,
+          "zweig": 317
+        },
+        "schluessel": {
+          "deutung": 385,
+          "enthaltung": 0,
+          "gesamt": 314,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 317,
+          "zweig": 317
+        }
+      },
+      "neue_bedingung": {
+        "beispiele": {
+          "deutung": 385,
+          "enthaltung": 0,
+          "gesamt": 314,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 347,
+          "zweig": 347
+        },
+        "pt11ah": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 142,
+          "zweig": 142
+        },
+        "schluessel": {
+          "deutung": 0,
+          "enthaltung": 385,
+          "gesamt": 0,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 0,
+          "zweig": 0
+        }
+      },
+      "neue_komposition": {
+        "beispiele": {
+          "deutung": 385,
+          "enthaltung": 0,
+          "gesamt": 314,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 353,
+          "zweig": 353
+        },
+        "pt11ah": {
+          "deutung": 0,
+          "enthaltung": 0,
+          "gesamt": 0,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 273,
+          "zweig": 273
+        },
+        "schluessel": {
+          "deutung": 0,
+          "enthaltung": 385,
+          "gesamt": 0,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 0,
+          "zweig": 0
+        }
+      },
+      "umformuliert": {
+        "beispiele": {
+          "deutung": 385,
+          "enthaltung": 0,
+          "gesamt": 314,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 317,
+          "zweig": 317
+        },
+        "pt11ah": {
+          "deutung": 385,
+          "enthaltung": 0,
+          "gesamt": 314,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 317,
+          "zweig": 317
+        },
+        "schluessel": {
+          "deutung": 0,
+          "enthaltung": 385,
+          "gesamt": 0,
+          "gruppen": 314,
+          "n": 385,
+          "weg": 0,
+          "zweig": 0
+        }
+      }
+    },
+    "lehrbeispiele": 24
+  },
+  "protection": {
+    "core": "c2a7aca28229868c3ba1658757f1b06d5e736d1ae24fe22d4922c939532cbcc7",
+    "core_checked": 1024,
+    "parent": "235585d2764fab246419c4d0d3582f9654471fdcbfaf991c1997a4215865c01a",
+    "private": "1c8923c1a15fe350fbb7ebb9d5f890b1e0bfc64e44bb29bcf8d0a6a7e20ed92e",
+    "private_checked": 256
+  },
+  "restart": true,
+  "seed": 16521,
+  "sizes": {
+    "film": [
+      598,
+      154,
+      385
+    ],
+    "flower": [
+      320,
+      120,
+      80
+    ]
+  },
+  "text": 8704,
+  "transfer": {
+    "film": {
+      "named": [
+        261,
+        260,
+        289,
+        310
+      ],
+      "raw": [
+        220,
+        257,
+        278,
+        288
+      ],
+      "shuffled": [
+        205,
+        206,
+        208,
+        180
+      ]
+    },
+    "flower": {
+      "named": [
+        48,
+        57,
+        70,
+        72
+      ],
+      "raw": [
+        48,
+        49,
+        63,
+        68
+      ],
+      "shuffled": [
+        48,
+        48,
+        48,
+        43
+      ]
+    }
+  },
+  "withdrawn": 7
+}

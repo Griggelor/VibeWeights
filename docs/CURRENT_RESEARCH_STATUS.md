@@ -1,4 +1,6 @@
-# Current research status · PT11AH
+# Current research status · PT11AI
+
+> **PT11AI · 22 December 2026.** [Four 128-lesson courses and transfer](PT11AI_RESULTS.md) · [Sources and reproduction](VIDEO11AI.md) · [Roadmap](ACTIVE_ROADMAP.md). Prior naming improved a new binary grouping by 8.44 percentage points for photos and 3.21 for video on average. In 138 ambiguous cooking sequences the video predictor got 56 next actions right, compared with 67 from action history alone. Tracking missed all six natural reappearances. All protected checks passed. No automatic consolidation, core update or promotion to PT12.
 
 > **PT11AH · 22 December 2026.** [Real video and forty alternating rounds](PT11AH_RESULTS.md) · [Local video commands](VIDEO11AH.md) · [Roadmap](ACTIVE_ROADMAP.md). Four private learners reached 84.38% on photos and 69.35% on short action clips. Combining both observations with a controlled diagram gave 1,261 correct paths in 1,540 applications. On a separate action dataset, reversing the frames barely changed recognition but substantially increased future position error. The proposed safeguard for switching experts missed its targets. All protected checks passed. No automatic changes to the core or promotion to PT12.
 
