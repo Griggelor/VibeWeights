@@ -1,8 +1,8 @@
-name: PT11AH verify KTH materials
+name: PT11AH KTH action and future position
 on:
   push:
     branches: [research/pt11ah-video]
-    paths: ['.github/workflows/pt11ah-inputs.yml']
+    paths: ['scripts/video11ah.py', 'src/vibeweights/action11ah.py', '.github/workflows/pt11ah-inputs.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,14 +25,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: |
+          python -m pip install numpy==2.3.5 pillow==13.0.0 av==16.1.0
           mkdir -p kth
           cd kth
           printf '%s\n' 00sequences.txt boxing.zip handwaving.zip handclapping.zip walking.zip jogging.zip running.zip | xargs -P 3 -I {} curl --http1.1 -fsSL --connect-timeout 15 --max-time 300 --retry 2 --retry-all-errors -o '{}' 'https://www.csc.kth.se/cvap/actions/{}'
           sha256sum *
           cd ..
-          python - <<'PY'
-          import zipfile,glob
-          for f in glob.glob('kth/*.zip'):
-              z=zipfile.ZipFile(f)
-              print(f,len(z.namelist()),z.namelist()[:2])
-          PY
+          python scripts/video11ah.py kth

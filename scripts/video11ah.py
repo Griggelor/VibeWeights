@@ -111,7 +111,7 @@ def targets(rows):
 def benchmark(rows):
     train = visible(rows['train'])
     y, future = targets(rows['train'])
-    pupil = Motion().fit(train, np.eye(6)[y], future)
+    pupil = Motion().fit(train, np.eye(1+max(r[0] for rs in rows.values() for r in rs))[y], future)
     result = {}
     for mode in ('normal', 'middle', 'last', 'reverse', 'shuffle', 'earlier', 'occlusion', 'cut'):
         exam = rows['test']
@@ -124,13 +124,17 @@ def benchmark(rows):
                             error=round(float(np.abs(forecast-future).mean()), 6),
                             hold=round(float(np.abs(current-future).mean()), 6))
         if mode == 'normal':
-            result[mode]['confusion'] = np.bincount(6*truth+pred, minlength=36).reshape(6,6).tolist()
+            result[mode]['confusion'] = np.bincount(scores.shape[1]*truth+pred, minlength=scores.shape[1]**2).reshape(scores.shape[1],-1).tolist()
             result[mode]['people'] = {str(person): [int((pred[mask] == truth[mask]).sum()), int(mask.sum())]
-                                      for person in sorted(SPLITS['test'])
+                                      for person in sorted({r[1] for r in exam})
                                       for mask in [np.array([r[1] == person for r in exam])]}
     return result
 
 
 if __name__ == '__main__':
     rows, counts = batches(sys.argv[1])
-    print('PT11AH VIDEO '+json.dumps(dict(counts=counts, panels=benchmark(rows)), sort_keys=True))
+    result = dict(counts=counts, panels=benchmark(rows))
+    print("PT11AH VIDEO "+json.dumps(result, sort_keys=True))
+    ref = DATA/"video.json"
+    if ref.exists() and json.loads(ref.read_text()) != result:
+        raise ValueError("archive drift")
