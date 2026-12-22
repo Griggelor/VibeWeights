@@ -1,0 +1,43 @@
+name: PT11AE first block and delayed recall
+on:
+  push:
+    branches: ['research/pt11ae-first-block']
+    paths: ['src/vibeweights/*11ae.py', 'scripts/*11ae.py', 'tests/*11ae.py', '.github/workflows/pt11ae.yml']
+  pull_request:
+    paths: ['src/vibeweights/*11*.py', 'src/vibeweights/*10.py', 'scripts/*11*.py', 'scripts/*10.py', 'scripts/trial_rates07.py', 'tests/*11*.py', '.github/workflows/pt11ae.yml', 'docs/evidence/pt11/block11ae/*.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: python -m unittest discover -s tests -p 'test_*11*.py'
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Rebuild two historical and two fresh lines
+        run: python tests/audit11ae.py ${{ matrix.shard }}
