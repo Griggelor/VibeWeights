@@ -1,4 +1,6 @@
-# Development status · PT11AB
+# Development status · PT11AC
+
+> **PT11AC · 22 December 2026.** [Continued learning and skill retention](PT11AC_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md) · [Proposed longer course](PT11AD_TEACHING.md). In 32 simulated courses, each learner continued for 48 lessons after the original 144. Scheduling eight additional study blocks by observed error solved 1,935 more cases than fixed scheduling at the same answer budget. Before help, performance rose from 68.2% to 93.0% on recurring task types with fresh inputs. A proposed merger passed language-based checks because neither path was used. Direct testing found 129 lost successes. All original paths and the protected core remain intact.
 
 > **PT11AB · 22 December 2026.** [Language, growth and learner-selected questions](PT11AB_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). In 32 simulated courses of 144 lessons, the learner added 427 private predictors. Four targeted questions per lesson yielded 5,357 more correct applications than four random questions. In a separate test, temporarily combining learned adjustments with other predictors improved performance on unseen pairings from 72.69% to 93.65% after twelve answers. A new interval rule remained near chance. Compression lost six earlier successes on hidden cases. The original weights and protected core remain intact.
 
