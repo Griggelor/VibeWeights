@@ -1,4 +1,6 @@
-# Development status · PT11Q
+# Development status · PT11R
+
+> **PT11R · 22 December 2026.** [Twenty phases of private learning](PT11R_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 32 lines, learning from paired examples solved 57,167 of 65,536 translation pairs versus 53,734 with the same trainable projection alone. Fixed centering lost every absolute exception. Widening helped with true boundary changes, though evenly spaced growth outperformed the current error trigger in a fresh trial. Brief follow-up training hurt transfer on both held-out families. All core and parent checks passed.
 
 > **PT11Q · 22 December 2026.** [Neural learning and question choice](PT11Q_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 32 private lines, auxiliary supervision made intermediate values easier to read from hidden layers but did not improve joint accuracy over raw inputs. External values added 213 correct results in 24,576 cases. In a separate matched test, centering the inputs by design solved 23,310 translated pairs versus 19,985 with raw inputs. Disagreement outperformed learned question value. All protected parents and core decisions remained unchanged.
 
