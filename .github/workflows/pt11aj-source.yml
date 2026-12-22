@@ -1,0 +1,37 @@
+name: PT11AJ validate additional tracking archive
+on:
+  push:
+    branches: [research/pt11aj-state]
+    paths: ['.github/workflows/pt11aj-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          curl -fsSL --http1.1 --retry 2 --retry-all-errors --max-time 500 -o mot.zip https://motchallenge.net/data/MOT16.zip
+          sha256sum mot.zip
+          python - <<'PY'
+          import zipfile
+          z=zipfile.ZipFile("mot.zip")
+          s=[n for n in z.namelist() if n.endswith("/gt/gt.txt")]
+          print("LABELS",s)
+          print("ROW",z.read(s[0])[:200])
+          print("IMAGE",next(n for n in z.namelist() if '/img1/' in n and n.endswith('.jpg')))
+          PY
