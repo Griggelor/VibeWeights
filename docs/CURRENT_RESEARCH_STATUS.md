@@ -1,4 +1,6 @@
-# Current research status · PT11X
+# Current research status · PT11Y
+
+> **PT11Y · 22 December 2026.** [New features and a 48-lesson course](PT11Y_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 32 simulated courses, the learner added 83 private predictors and reused previously added predictors in 451 later lessons. Staged growth solved 88,168 of 98,304 new cases and 88,587 transfers. The transfer gain over small outputs alone came from one absolute threshold. Disabling the explicit conflict signal changed no decisions. When earlier subjects returned, keeping the original route solved 3,974 of 4,096 cases, while selecting again solved 3,914. Shared weights lost 25 solved pairs and gained 23. Originals and protected core remain intact.
 
 > **PT11X · 22 December 2026.** [Open inquiry and private growth](PT11X_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 32 simulated courses of 24 lessons each, the learner added 70 private predictors and reused previously added predictors in 168 later lessons. At the same teaching cost, choosing among four forms of growth scored 46,012 of 49,152 applications. Always adding a small output at the same times scored 46,014. Questions based on disagreement missed every raised floor in a separate test. Weight sharing reduced active parameter storage by 23.73% but lost 39 previously solved pairs and gained 17. All original experts and the protected core remain intact.
 
