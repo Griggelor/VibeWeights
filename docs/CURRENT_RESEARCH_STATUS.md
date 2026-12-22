@@ -1,4 +1,6 @@
-# Current research status · PT11Y
+# Current research status · PT11Z
+
+> **PT11Z · 22 December 2026.** [Selecting and combining earlier abilities](PT11Z_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 32 simulated courses of 80 lessons each, the learner added 154 private predictors and reused earlier additions in 1,169 lessons. Immediately after a long gap, keeping the earlier choice at current weights solved 1,969 of 2,048 cases. Choosing again solved 1,920. A simple prediction error rule outperformed learned routing. In a separate test with 102 anonymous signals, the learner selected the relevant previous output in 29 of 32 runs for each of two new combinations. We supplied the form of the combinations. Original weights and protected core remain intact.
 
 > **PT11Y · 22 December 2026.** [New features and a 48-lesson course](PT11Y_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 32 simulated courses, the learner added 83 private predictors and reused previously added predictors in 451 later lessons. Staged growth solved 88,168 of 98,304 new cases and 88,587 transfers. The transfer gain over small outputs alone came from one absolute threshold. Disabling the explicit conflict signal changed no decisions. When earlier subjects returned, keeping the original route solved 3,974 of 4,096 cases, while selecting again solved 3,914. Shared weights lost 25 solved pairs and gained 23. Originals and protected core remain intact.
 
