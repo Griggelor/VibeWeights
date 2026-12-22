@@ -1,0 +1,7 @@
+# PT11P · Wann widerspricht die Gesamtheit der Beobachtungen einer Methode?
+
+22. Dezember 2026 · Zusatzplan nach der [Gegenprobe](evidence/pt11/review11p.json). Nur in fünf von 64 zunächst mehrdeutigen Kursen widersprachen bei derselben Frage alle Hypothesen der neuen Beobachtung. Die strengere Wechselregel verringerte Fehlmeldungen, erzielte jedoch auf wechselndem Stoff keinen verlässlichen Gewinn. Diese Ergebnisse bleiben bestehen.
+
+Eine Folge widerspricht dem gesamten bisherigen Vorrat auch dann, wenn für jede einzelne Antwort noch irgendeine Regel passt, aber keine Regel alle Beobachtungen gemeinsam erklärt. Wir prüfen diese Lücke auf neuen Aufgaben 1981–1996 und 2001–2016 mit denselben Eltern. Die beiden neuen Welten, 40 anfänglich mehrdeutige Beobachtungen, die Erzeugung von Fragen, sechs bestätigte Antworten und 32 lokale Alternativen bei Wiedereröffnung bleiben wie in der letzten Gegenprobe. Die Kontrolle öffnet nach gleichzeitigem Scheitern an einer einzelnen Beobachtung. Die neue Regel öffnet nach dem ersten Zeitpunkt, zu dem kein bisheriger Kandidat alle bestätigten Fälle erklärt.
+
+Primär die Summe richtiger Wechsel- und Stabilitätspaare in beiden Welten pro Start vergleichen. Positiver Saldo und mindestens neun Siege aus 16 in beiden Gruppen. Zusätzlich Auslöser, Kosten, Wiederherstellung und Entzug messen. Die neue Regel setzt verlässliche, deterministische Beobachtungen voraus. Eine Verallgemeinerung auf widersprüchliche Lehrende ist offen.

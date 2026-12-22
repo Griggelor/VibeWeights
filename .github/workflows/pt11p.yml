@@ -1,0 +1,44 @@
+name: PT11P self-teaching, new programs and hidden changes
+on:
+  push:
+    branches: ['research/pt11p-self-teaching']
+    paths: ['src/vibeweights/*11p.py', 'scripts/*11p.py', 'tests/*11p.py', '.github/workflows/pt11p.yml', 'docs/evidence/pt11/*11p.json']
+  pull_request:
+    paths: ['src/vibeweights/*11*.py', 'src/vibeweights/*10.py', 'scripts/*11*.py', 'scripts/*10.py', 'scripts/trial_rates07.py', 'tests/*11*.py', '.github/workflows/pt11p.yml', 'docs/evidence/pt11/*11p.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test all preschool stages
+        run: python -m unittest discover -s tests -p 'test_*11*.py'
+      - name: Rebuild PT11M, PT11N and all PT11O private continuations
+        run: |
+          set -eu
+          python scripts/lineage11n.py "$RUNNER_TEMP/m" --workers 2
+          python scripts/lineage11o.py "$RUNNER_TEMP/n" --parents "$RUNNER_TEMP/m" --workers 2
+          python scripts/lineage11p.py "$RUNNER_TEMP/o" --parents "$RUNNER_TEMP/m" --records "$RUNNER_TEMP/n" --workers 2
+      - name: Reproduce generated questions and audit the teacher
+        run: |
+          set -eu
+          python scripts/trial_inquiry11p.py "$RUNNER_TEMP/o" --parents "$RUNNER_TEMP/m" --records "$RUNNER_TEMP/n" --workers 2 --archive "$RUNNER_TEMP/p" > "$RUNNER_TEMP/inquiry.json"
+          cmp "$RUNNER_TEMP/inquiry.json" docs/evidence/pt11/inquiry11p.json
+          python tests/audit11p.py "$RUNNER_TEMP/p"
+      - name: Reproduce hidden switches and both follow-up trials
+        run: |
+          set -eu
+          for trial in return review conflict
+          do
+            python "scripts/trial_${trial}11p.py" "$RUNNER_TEMP/o" --parents "$RUNNER_TEMP/m" --records "$RUNNER_TEMP/n" --workers 2 > "$RUNNER_TEMP/$trial.json"
+            cmp "$RUNNER_TEMP/$trial.json" "docs/evidence/pt11/${trial}11p.json"
+          done

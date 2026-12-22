@@ -1,0 +1,13 @@
+# PT11P · Zusatzplan nach den beiden Hauptläufen
+
+22. Dezember 2026 · [Vorabplan](PT11P_PLAN.md) · [Fragen](evidence/pt11/inquiry11p.json) · [Rückkehr](evidence/pt11/return11p.json)
+
+Die eigenen Fragen erzielten in den neuen Welten 3.215 von 4.096 vollständig gelösten Paaren. Gegen die vorgelegte Auswahl wechselte der Saldo von +80 auf −67. In einem Scale-Kurs gab es unter den ersten 32 Beispielen keinen Gegenbeleg. In der Rückkehrprobe waren 2.011 der 3.130 überprüfbaren Wechsel der adaptiven Auswahl über die nächsten acht Beispiele ohne positiven Ertrag. Der Kontextvergleich meldete 347 Rückkehren in 32 stabilen Verläufen. Die ursprünglichen Befunde bleiben erhalten.
+
+## Können spätere Gegenbelege die lokale Suche wieder öffnen?
+
+An denselben Eltern mit neuen Aufgabensamen 1941–1956 und 1961–1976 je Plus und Scale wiederholen. Zwei Bedingungen erhalten zu Beginn gezielt nur bestätigte Einzelereignisse, in denen die vertraute Wirkung dieselben Urteile liefert. Danach stehen je sechs identische Gelegenheiten für eigene Fragen zur Verfügung. Beim ersten gemeinsamen Widerspruch aller bisherigen Alternativen die lokale Suche erneut öffnen, die bislang bestätigten Beobachtungen einschließlich der Fragen auf die neuen Hypothesen anwenden und weitere Fragen neu wählen. Die Kontrolle behält die bisherige Ausdrucksauswahl. Einzige Zusatzinformation ist die Lehrerantwort auf die tatsächlich gestellte Frage. Kosten der Wiedereröffnung separat berichten. Wie zuvor die gelösten Paare beider Welten pro Start vergleichen. Zusätzlich prüfen, ob der Entzug eines auslösenden Beispiels und der abhängigen Antworten den Stand vor der Wiedereröffnung exakt rekonstruiert.
+
+## Kann eine strengere Wechselentscheidung die frühere Leistung erhalten?
+
+An weiteren verdeckten Verläufen vergleichen wir bei gleichem Bewertungsbudget die bisherige adaptive Vorauswahl mit einer Variante, die einen größeren Leistungsvorsprung und mindestens sechs Beobachtungen des Herausforderers vor einem Wechsel verlangt. Die Rückkehrerkennung verlangt eine Bestätigung durch zwei aufeinanderfolgende Fenster mit demselben früheren Muster. Bei der Kontrolle sind dieselben Kontextinformationen vorhanden. Die neuen Folgen verwenden neue Reihenfolgen und Zeitpunkte aus demselben Pool früherer Fächer, keine unabhängigen neuen Eltern. Architektur, Schwellen und Lehrbudget vor Messung fixieren. Jeweils Saldo und mindestens neun Siege aus 16 pro Gruppe auf wechselndem Unterricht berichten. Zusätzlich Fehlalarme und Rückkehrhinweise unter stabilen Bedingungen, verpasste Rückkehr und Wechsel ohne Gewinn getrennt ausweisen. Die Verfahren dürfen ohne Änderung am bestehenden Modell scheitern.
