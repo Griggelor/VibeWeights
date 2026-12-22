@@ -39,5 +39,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5
-      - name: Rebuild eight lines and reproduce six trials per line
+      - name: Rebuild eight lines and reproduce seven trials per line
         run: python tests/audit11ab.py --shard ${{ matrix.shard }}

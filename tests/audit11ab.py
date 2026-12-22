@@ -10,7 +10,7 @@ from audit11q import ROOT, match, read
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 from lineage11ab import SEEDS, rebuild, require, encode
 
-TRIALS = ('joint', 'pack', 'compete', 'scope', 'switch', 'resolve')
+TRIALS = ('joint', 'pack', 'compete', 'scope', 'switch', 'resolve', 'transfer')
 
 
 def verify_course(row, storage):
@@ -113,7 +113,17 @@ def archived(folder=None):
                     and p['private_checked'] == 256 and p['core'] == all_rows[0]['proof']['core']
                     and p['private'] == all_rows[0]['proof']['private'], 'protection')
         verify_course(*all_rows[:2])
-        verify_controls(*all_rows[2:])
+        verify_controls(*all_rows[2:6])
+        transfer = all_rows[6]
+        require(transfer['weights'] == all_rows[0]['arms']['open']['weights']
+                and len(transfer['results']) == 7, 'different transfer stock')
+        for probes in transfer['results'].values():
+            require(probes['reuse']['options'] == probes['shifted']['options']
+                    == probes['random']['options'] >= probes['original']['options'], 'unequal pool')
+            for v in probes.values():
+                require(len(v['ids']) == len(set(v['ids'])) == 12 and 0 <= min(v['ids'])
+                        and max(v['ids']) < 96 and all(0 <= k < v['options'] for k in v['picks'])
+                        and all(0 <= hits <= 64 for hits in v['hits']), 'transfer test leakage')
 
 
 def reproduce(i):
@@ -138,4 +148,4 @@ if __name__ == '__main__':
                 print('PT11AB reproduced', seed, flush=True)
     else:
         archived(Path(sys.argv[1]))
-    print('PT11AB matched six trials, growth, language, questions, recovery and protection checks.')
+    print('PT11AB matched seven trials, growth, language, questions, recovery and protection checks.')
