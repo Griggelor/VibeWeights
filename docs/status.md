@@ -1,4 +1,6 @@
-# Development status · PT11T
+# Development status · PT11U
+
+> **PT11U · 22 December 2026.** [Private memory and learning across hidden subject changes](PT11U_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 16 historical and 16 new lines, adaptive retrieval gained 804 hits over the unchanged current network but trailed random snapshot storage by 51. Resetting new units gained 104 ordinary hits while losing 223 difficult pairs. Simple verification on disagreement earned the best net score in the separate source experiment. All five experiments passed protection, restart and withdrawal checks. No automatic promotion.
 
 > **PT11T · 22 December 2026.** [Recovering a privately learned skill](PT11T_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 16 historical and 16 new lines, continued training on earlier subjects erased much of the gain on Mirror. In a follow-up with 64 confirmed cues, access to the learner’s own intermediate weights improved performance from 701 to 1,140 of 4,096 distinguishing pairs across two effects. Mirror accounted for 406 of the 439 additional hits. Self-chosen questions found shared errors but did not reliably outperform random selection. Core, parent, restart and withdrawal checks passed. No automatic promotion.
 
