@@ -1,4 +1,6 @@
-# Development status · PT11W
+# Development status · PT11X
+
+> **PT11X · 22 December 2026.** [Open inquiry and private growth](PT11X_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). Across 32 simulated courses of 24 lessons each, the learner added 70 private predictors and reused previously added predictors in 168 later lessons. At the same teaching cost, choosing among four forms of growth scored 46,012 of 49,152 applications. Always adding a small output at the same times scored 46,014. Questions based on disagreement missed every raised floor in a separate test. Weight sharing reduced active parameter storage by 23.73% but lost 39 previously solved pairs and gained 17. All original experts and the protected core remain intact.
 
 > **PT11W · 22 December 2026.** [Shared neural methods and active inquiry](PT11W_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md). A joint neural student solved 3,104 of 4,096 distinguishing pairs with binary supervision and an input projection derived from translated examples. In a separate check with two known methods, one targeted answer identified the right output in 8,175 of 8,192 decisions. When neither method fit, the model often failed. Sharing weights across specialists reduced active parameter storage by 29.94% but lost 42 previously solved pairs and gained 32. Original experts and core remain intact.
 
