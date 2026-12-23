@@ -1,4 +1,6 @@
-# Development status · PT11AT
+# Development status · PT11AU
+
+> **PT11AU · 23 December 2026.** [Self-directed study](PT11AU_RESULTS.md) · [Sources and restart](COURSE11AU.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners each selected 16,384 study blocks across 16 subjects. Their final scores were close to those of matched fixed schedules. Action recognition improved while prediction of visual changes deteriorated with more practice. On eleven new lectures, combining saved readers reached 22.00% masked-word accuracy. A single retrained earlier reader reached 21.96%. Applying a rule learned from a lecture remains an open question.
 
 > **PT11AT · 23 December 2026.** [Self-assessment and retention](PT11AT_RESULTS.md) · [Protocol and replay](COURSE11AT.md) · [Roadmap](ACTIVE_ROADMAP.md). In 32 fresh synthetic courses, filtering the shared decoder update preserved 8,366 more old answers than uniform damping but lost 587 later answers. Rehearsing confirmed observations alongside two-step predictions retained more of both. The learned question policy beat the strongest simple rule in two of four lines per task family. Original specialists and protected world models remain intact.
 

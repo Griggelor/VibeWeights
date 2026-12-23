@@ -2,6 +2,8 @@
 
 23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md)
 
+> **PT11AU · 23. Dezember 2026.** Auf [Kopien der Bewegungserkennung](PT11AU_RESULTS.md) blieben nach gezielter Übung anderer Handlungen mit echten früheren Beispielen 27.826 richtige Zuordnungen erhalten, mit eigenen Prognosen 26.387. Die Wirkung einer selbst erzeugten Antwort hängt auch davon ab, wie zuverlässig ihr Urheber beim Erstellen war.
+
 > **PT11AT · 23. Dezember 2026.** In [32 neuen Folgen](PT11AT_RESULTS.md) kostet die Mischung aus bestätigten Beobachtungen und eigenen Zweischrittprognosen 114 frühere Erfolge. Zyklische Wiederholung verliert 368. Die zusätzlichen Prognosen stammen von erhaltenen Köpfen. Alte Beispiele und getrennte Lehrer bleiben verfügbar. Der [nachträgliche Filter](COURSE11AT.md) ist eine Option für schon erfolgte Gewichtsänderungen.
 
 > **PT11AS · 23. Dezember 2026.** Eine [gemeinsame Kopie](COURSE11AS.md) verdichtet 1.536 Zahlen aus getrennten Übergangsschichten auf 960. Auf älteren Ketten trifft der Traum mit eigenen Zweischrittvorschlägen nach weiterer Erfahrung 67,64 %, die Pause 70,71 % und die Wiederholung bestätigter Einzelwerte 87,57 %. Die früheren Spezialisten bleiben verfügbar. [Ergebnisse](PT11AS_RESULTS.md).
