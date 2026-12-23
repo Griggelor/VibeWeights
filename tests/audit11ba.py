@@ -16,5 +16,8 @@ for name in ['decisions','results','followup-results']:
                 assert a[k]==b[k],(name,k)
             if name=='results':
                 assert b['physics']['success']==8
+                for item in b['physics']['per_skill'].values():
+                    assert abs(item['original']-item['comparable'])<1.e-9
+                    assert item['worst']<.0001
 assert digest(D/'protected.json')==load(D/'followup-results.json')['sha256']
 print('PT11BA reproduced all choices and scored classifications')

@@ -74,7 +74,7 @@ def numeric(seed,args,points,truth,worker,offset):
         actual=np.array(worker[str(offset+i)])
         diff=float(np.max(abs(actual-predict(spec,points))))
         assert diff<1.e-10
-        errors[i]=dict(rmse=rms(actual[:-boundary]-ref[:-boundary]),edge_max=float(max(abs(actual[-boundary:]-ref[-boundary:]))),
+        errors[i]=dict(comparable=rms(actual-ref),rmse=rms(actual[:-boundary]-ref[:-boundary]),edge_max=float(max(abs(actual[-boundary:]-ref[-boundary:]))),
                 worst=float(max(abs(actual-ref))),before=float(prior[i]),direct48=rms(lessons[:,i]-ref),
                 original=rms(test@donors[:,i]-ref),broken=rms(test@nets[i][1][2]-ref),
                 **{'query'+str(n):rms(v[:,i]-ref) for n,v in queries.items()})
