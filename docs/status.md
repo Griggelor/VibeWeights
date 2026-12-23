@@ -1,4 +1,6 @@
-# Development status · PT11AO
+# Development status · PT11AP
+
+> **PT11AP · 23 December 2026.** [Self-selected forecasts](PT11AP_RESULTS.md) · [Study design and checkpoints](COURSE11AP.md) · [Roadmap](ACTIVE_ROADMAP.md). Four continuing pupils made 2,880 decisions. None of their four most frequently demonstrated forecasts met all confirmation criteria. In a separate replay, retaining earlier specialists helped all 34 questions practiced in both halves with identical subsequent examples. An independent reader performed almost identically on initial and trained specialist features. Protected paths verified. No merging of specialists, core update or promotion to PT12.
 
 > **PT11AO · 23 December 2026.** [What stayed with the learner?](PT11AO_RESULTS.md) · [Study design](COURSE11AO.md) · [Roadmap](ACTIVE_ROADMAP.md). Across two experiments, retaining the trained hidden weights improved mean delayed loss on a second task for seven of eight starting states. Transferring only the practice policy helped four. Cyclic practice retained more of the original course. The findings depend on the task and readout. Protected paths verified. No core update, automatic consolidation or promotion to PT12.
 
