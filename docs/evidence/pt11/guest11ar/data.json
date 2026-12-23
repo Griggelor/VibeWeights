@@ -1,0 +1,51 @@
+[
+  {
+    "manifest": "b95996208379a4063ab7266b430bc75b3e1a7b4f029e2fe74dc6bccfff804869",
+    "people": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "rows": 1521,
+    "split": "train",
+    "videos": 191
+  },
+  {
+    "manifest": "3ace794cd407a1fd30d8731b69583806a0ee44b9544f7c4cb1809f4a96dd659a",
+    "people": [
+      1,
+      4,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25
+    ],
+    "rows": 1518,
+    "split": "dev",
+    "videos": 192
+  },
+  {
+    "manifest": "b811d9ea2d71589bfe477dd05357ecc05a52c25f14f24c3deb364647eabbd965",
+    "people": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      22
+    ],
+    "rows": 1719,
+    "split": "test",
+    "videos": 216
+  }
+]

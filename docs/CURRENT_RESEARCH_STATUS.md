@@ -1,4 +1,6 @@
-# Current research status · PT11AQ
+# Current research status · PT11AR
+
+> **PT11AR · 23 December 2026.** [Dory as a removable guest and video method selection](PT11AR_RESULTS.md) · [Protocol and replay](COURSE11AR.md) · [Roadmap](ACTIVE_ROADMAP.md). At four loops, Dory supplied seven correct primitive transitions and no correct pair. After restart the local pupil solved 99 of 480 unseen chains and abstained on 381. Two additional direct observations closed both gaps in a post-hoc check. The interpreter and question strategies were supplied. No guest weights were incorporated.
 
 > **PT11AQ · 23 December 2026.** [Recurrent specialists and depth distillation](PT11AQ_RESULTS.md) · [Study design](COURSE11AQ.md) · [Dory assessment](DORY2_ASSESSMENT.md) · [Roadmap](ACTIVE_ROADMAP.md). All four sensor learners improved at one step after mixed-depth training compared with equal updates at one step. Running four steps at inference increased mean error in all four sensor lines. Four steps improved all video lines. Dreaming helped the fast video path less than replaying observed targets. Original specialists and core preserved. No Dory weights imported or automatic promotion.
 

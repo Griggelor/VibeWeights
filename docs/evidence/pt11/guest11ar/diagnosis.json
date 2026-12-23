@@ -1,0 +1,122 @@
+{
+  "comparison": {
+    "answer": 2,
+    "confirmed": false,
+    "hypothesis": [
+      1,
+      3
+    ],
+    "ops": [
+      0,
+      1
+    ],
+    "x": 1
+  },
+  "mean_random": 277.8,
+  "pairs": {
+    "(1, 10)": {
+      "abstained": 0,
+      "correct": 480,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "(1, 11)": {
+      "abstained": 216,
+      "correct": 264,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "(1, 8)": {
+      "abstained": 0,
+      "correct": 480,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "(1, 9)": {
+      "abstained": 0,
+      "correct": 480,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "(10, 11)": {
+      "abstained": 381,
+      "correct": 99,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "(8, 10)": {
+      "abstained": 285,
+      "correct": 195,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "(8, 11)": {
+      "abstained": 285,
+      "correct": 195,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "(8, 9)": {
+      "abstained": 285,
+      "correct": 195,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "(9, 10)": {
+      "abstained": 285,
+      "correct": 195,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "(9, 11)": {
+      "abstained": 285,
+      "correct": 195,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    }
+  },
+  "primitive": [
+    0,
+    3
+  ],
+  "scores": {
+    "both": {
+      "abstained": 0,
+      "correct": 480,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "direction": {
+      "abstained": 285,
+      "correct": 195,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "neither": {
+      "abstained": 381,
+      "correct": 99,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    },
+    "primitive": {
+      "abstained": 216,
+      "correct": 264,
+      "unknown": 0,
+      "unsafe": 0,
+      "wrong": 0
+    }
+  }
+}
