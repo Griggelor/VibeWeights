@@ -89,3 +89,21 @@ Beispielsweise fragte die erste Linie bei „Wie viele Kilometer schafft der Wag
 | Beides selbst gewählt | 86,27 % |
 
 Die Zufallsbedingungen sind Mittel aus je 32 Ziehungen pro Linie. Selbst gewählt gab es 26.503 richtige Antworten gegenüber 22.414 ohne Hilfe. Alle Linien wählten dieselben Formulierungen. Die große Zahl späterer Rechnungen beruht auf häufigem Wiedergebrauch derselben 60 Texte. Ein Schüler darf bei einer neuen Formulierung also weiterhin scheitern. Die zwölf nachgelernten Zuordnungen sind in getrennten Lernständen gespeichert. Beim erneuten Laden blieben sämtliche Werte der ursprünglichen Arbeitsblattprüfung erhalten.
+
+## Helfen passende Vorlesungsbilder bei einem fehlenden Zahlwort?
+
+Diese gesonderte Prüfung nutzte vier Zufallsstarts von kleinen, neu trainierten Modellen. Die gespeicherten Schüler erhielten dadurch keine neuen Gewichte. Es gab 737 Ausschnitte aus 18 Aufnahmen des MIT-Kurses 18.01 Single Variable Calculus. Bei zwei weiteren Aufnahmen brach der Download wegen Zeitüberschreitung ab. 597 Ausschnitte dienten zum Lernen. Die 140 übrigen stammen aus den vier vollständig zurückgehaltenen Vorlesungen 4, 12, 16 und 20.
+
+Die Aufgabe war, ein englisches Zahlwort anhand der benachbarten Wörter und der Bilder um den Zeitpunkt des Untertitels vorherzusagen. In 98 der 140 Prüfpassagen enthielt der Text ein mögliches Verweiswort wie „here“ oder „this“. Das ist eine grobe Annäherung an einen Verweis auf die Tafel. In dieser Gruppe muss es keinen sichtbaren Eintrag geben.
+
+| Information | Alle Prüfpassagen über vier Starts | Mit möglichem Verweis | Mittlerer Log-Verlust insgesamt |
+|---|---:|---:|---:|
+| Häufigstes Wort bzw. Häufigkeiten im Unterricht | 396 / 560 | 276 / 392 | 0,833 |
+| Nur Untertitel | 422 / 560 | 300 / 392 | 0,702 |
+| Nur Bildmerkmale | 390 / 560 | 274 / 392 | 0,943 |
+| Zeitlich passende Bilder und Text | 421 / 560 | 298 / 392 | 0,702 |
+| Bilder aus anderer Stelle derselben Vorlesung und Text | 407 / 560 | 292 / 392 | 0,782 |
+
+Ein kleinerer Log-Verlust ist günstiger. Die passenden Bilder schneiden besser ab als zeitlich verschobene. Der Text allein liefert einen Treffer mehr als die Kombination. Schon das Wort „one“ ist in 99 von 140 Fällen richtig und kann außer einer Zahl auch einen sprachlichen Verweis darstellen. Ziffern in numerischer Schreibweise gehören nicht zur Zielmenge. Damit bleibt der Nutzen echter Tafelbilder für die Rechnung offen. Für die nächste Messung sind gezielt ausgewählte Passagen mit sichtbarem, im Text fehlendem Eintrag aussagekräftiger.
+
+[Quellen und Aufbau](COURSE11AW.md) · [Vergleich nach Vorlesung und Zufallsstart](evidence/pt11/sheet11aw/probe.json) · [Unabhängige Nachrechnung](https://github.com/Griggelor/VibeWeights/actions/runs/51390448550)

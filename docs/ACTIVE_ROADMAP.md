@@ -92,7 +92,7 @@
 
 Für die nächste Vergleichsgruppe sind neue Beschreibungen von anderen Autoren besonders wertvoll. Dieselbe Wendung darf in wechselnden Situationen verschiedene Bedeutungen haben. Die Schüler sollen die Gültigkeit einer früheren Erklärung an aktuellen Beobachtungen beurteilen und bei Bedarf revidieren. Frühere Rechenwege und erprobte Leser bleiben geschützt. Eine reine Erinnerung an den Wortlaut, freie Übertragung und zufällige Rückfragen getrennt messen.
 
-Bei Bildern die bisher feste Zeilen- und Spaltenzahl, die Ziffernlänge und das feste Format der Verweise variieren. Die offene Frage bei Vorlesungen ist die Zuordnung gesprochener Begriffe zu konkreten sichtbaren Einträgen. Dafür passendes und vertauschtes Material getrennt prüfen und den Beitrag der Bildinformation auch bei unsicherer Textzuordnung messen.
+Die [Vorlesungsprobe](PT11AW_RESULTS.md) erreichte mit passenden Bildern 421 und mit Text allein 422 Treffer. Bei neuen Blättern die bisher feste Zeilen- und Spaltenzahl, die Ziffernlänge und das feste Format der Verweise variieren. Die offene Frage bei Vorlesungen ist die Zuordnung gesprochener Begriffe zu konkreten sichtbaren Einträgen. Dafür passendes und vertauschtes Material getrennt prüfen und den Beitrag der Bildinformation auch bei unsicherer Textzuordnung messen.
 
 **Skalierung und spätere Schulstufen.** Vor dem vollständigen Ausbau auf 5.000 und danach 20.000 Einheiten Ressourcen auf dem physischen Windows-Gerät mit Strix Halo messen. Kurslänge nach nachgewiesenem zusätzlichem Lernertrag wählen. PT12 setzt verlässliche Übertragung und Erhalt über Fachwechsel voraus. Diese Versuchsentscheidungen begrenzen die Lebensdauer von Methoden und Populationen nicht.
 
