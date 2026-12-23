@@ -62,7 +62,7 @@ def required(w,op):
     return needed
 
 
-def answer(s,text,legacy=False):
+def answer(s,text,legacy=False,propose=None):
     if not isinstance(text,str) or not 1<=len(text.strip())<=500:
         raise ValueError('Bitte eine kurze Frage stellen.')
     cue,values=parse(text)
@@ -77,13 +77,20 @@ def answer(s,text,legacy=False):
     match=next((k for k in candidates if canonical(k)==canonical(cue)),None)
     if not legacy and canonical(cue) in s.user:
         match=s.user[canonical(cue)]
-    op,source,share,sim=s.routes([match or cue],legacy)[0]
-    if not match and (sim<.31 or share<.16 or not values):
+    suggested=None
+    if not legacy and not match and values and propose is not None:
+        suggested=propose(cue+('?' if text.rstrip().endswith('?') else ''))
+        if suggested not in known:
+            return dict(kind='unknown',reply='Dieser Rechenweg fehlt im geladenen Lernstand.',cue=cue)
+    op,source,share,sim=s.routes([match or suggested or cue],legacy)[0]
+    if not suggested and not match and (sim<.31 or share<.16 or not values):
         return dict(kind='unknown',reply='Dafür finde ich keine sichere Zuordnung. Wähle im Lernbereich einen bekannten Begriff oder zeige mir, was du meinst.',cue=cue)
     n=required(s.work.w,op)
     info=dict(cue=cue,source=source,similarity=round(sim,4),needed=n,inputs=values,
               method=tree(op) if isinstance(op,list) else f'Rechenweg {op+1}',
               kind='result',direct=bool(match))
+    if suggested:
+        info.update(proposed=True,similarity=None)
     if n!=len(values):
         return dict(info,kind='missing',reply=f'Für „{source}“ brauche ich {n} Zahlen. Du hast {len(values)} angegeben.')
     val=float(compute(s.work.w,op,np.array([values+[1.]*(4-n)]))[0])

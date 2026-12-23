@@ -10,7 +10,7 @@ function note(msg,bad=false){clearTimeout(timer);$('toast').hidden=false;$('toas
 async function api(op,args={},callback){
  if(waiting)return;
  waiting=true;document.body.classList.add('waiting');
- const pulse=setTimeout(()=>{$('busy').textContent=op==='learn'?'Der Schüler lernt …':'Verarbeite …';$('busy').hidden=false},250);
+ const pulse=setTimeout(()=>{$('busy').textContent=op==='learn'?'Der Schüler lernt …':args.reader==='full'?'Qwen 4B rechnet lokal …':'Verarbeite …';$('busy').hidden=false},250);
  try{
   const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Studio':token},body:JSON.stringify({op,current:S?.current,...args})});
   const result=await response.json();
@@ -54,6 +54,9 @@ function wordlist(){
 }
 function render(s,reset=false){
  S=s;const r=s.row;
+ const listModes=$('reader').options;
+ listModes[1].disabled=!s.language.compact;listModes[2].disabled=!s.language.full;
+ listModes[2].text=s.language.full?'Qwen 4B · CPU':'Qwen 4B · erst einrichten';
  $('pupil').value=r.seed;$('who').textContent='Schüler '+r.seed;$('mode').textContent=r.label;
  $('steps').textContent=fmt(r.step);$('words').textContent=fmt(s.words.length);
  $('talklabel').textContent='Schüler '+r.seed;
@@ -73,7 +76,7 @@ function render(s,reset=false){
  wordlist();if(tab==='states')list();$('voicecount').textContent=fmt(s.voice_count)+' persönliche Hörbeispiele in diesem Stand';
  if(reset){
   runId++;welcome();$('report').textContent='';$('meters').textContent='';$('times').replaceChildren();$('heard').textContent='';$('digit').textContent='';$('correct').hidden=true;
-  $('legacy').checked=false;$('question').value='';
+  $('legacy').checked=false;$('reader').value='local';$('reader').disabled=false;$('question').value='';
  }
 }
 for(const seed of [16521,16522,17521,17522])$('pupil').add(opt(seed,seed));
@@ -102,12 +105,14 @@ $('copy').onsubmit=e=>{e.preventDefault();$('savebox').close();api('save',{label
 for(const txt of ['Umfang Rechteck 6 9','Wie groß ist die Fläche eines Dreiecks 8 5?','Was hast du gelernt?']){
  const b=el('button',txt);b.onclick=()=>{$('question').value=txt;$('send').requestSubmit()};$('starters').append(b)
 }
+$('legacy').onchange=()=>{$('reader').disabled=$('legacy').checked;if($('legacy').checked)$('reader').value='local'};
+$('reader').onchange=()=>{if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
 $('send').onsubmit=e=>{
  e.preventDefault();const text=$('question').value.trim();if(!text||waiting)return;
  $('thread').querySelector('.welcome')?.remove();$('thread').append(el('div',text,'msg mine'));$('question').value='';
- api('chat',{text,legacy:$('legacy').checked},res=>{
+ api('chat',{text,reader:$('reader').value,legacy:$('legacy').checked},res=>{
   let msg=el('div','','msg');msg.append(el(res.kind==='result'?'strong':'div',res.reply));
-  if(res.source)msg.append(el('div',(res.direct?'Direkte Zuordnung':'Vermutung · Ähnlichkeit '+Math.round(res.similarity*100)+' %')+'\n'+res.source+'\n'+res.method,'source'));
+  if(res.source)msg.append(el('div',(res.proposed?(res.reader==='full'?'Qwen 4B':'Gewichtsauszug')+' · Vorschlag prüfen':res.direct?'Direkte Zuordnung':'Vermutung · Ähnlichkeit '+Math.round(res.similarity*100)+' %')+'\n'+res.source+'\n'+res.method,'source'));
   $('thread').append(msg);$('thread').scrollTop=$('thread').scrollHeight;$('question').focus()
  })
 };

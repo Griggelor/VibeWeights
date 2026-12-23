@@ -3,16 +3,16 @@ from pathlib import Path
 import argparse,zipfile,json,hashlib
 ROOT=Path(__file__).resolve().parents[1]
 MODULES=['__init__','campus11au','ground11av','workshop11ax','review11ax','transfer11ax',
-         'search11ax','page11ax','life11ay','motion11ay','ear11ay','dialog11ay']
+         'search11ax','page11ax','life11ay','motion11ay','ear11ay','dialog11ay','language11az','qwen11az']
 
 
 def assemble(runtime,credit,dest):
     members={'LICENSE':ROOT/'LICENSE','FSDD-README.md':credit}
-    for filename in ['Start.cmd','start.sh','ANLEITUNG.txt']:
+    for filename in ['Start.cmd','4B-einrichten.cmd','QWEN-LICENSE.txt','start.sh','ANLEITUNG.txt']:
         members[filename]=ROOT/'studio'/filename
     for filename in ['index.html','ui.js','style.css']:
         members['studio/'+filename]=ROOT/'studio'/filename
-    for filename in ['studio11ay.py','verify11ay.py']:
+    for filename in ['studio11ay.py','verify11ay.py','install11az.py']:
         members['scripts/'+filename]=ROOT/'scripts'/filename
     for name in MODULES:
         path='src/vibeweights/'+name+'.py'
@@ -23,6 +23,8 @@ def assemble(runtime,credit,dest):
                 members[prefix+'/'+f.relative_to(folder).as_posix()]=f
     for name in ('digits.npz','speech.npz','Fahrstrecke.mp4','catalog.json'):
         members['data/'+name]=ROOT/'data'/name
+    for file in ('tokenizer.json','routes.npz'):
+        members['data/language/'+file]=ROOT/'data/language'/file
     rows=json.loads(members['data/catalog.json'].read_text(encoding='utf-8'))
     if len(rows)!=32 or not (runtime/'python.exe').is_file():
         raise ValueError('incomplete package')
@@ -36,7 +38,7 @@ def assemble(runtime,credit,dest):
     with zipfile.ZipFile(dest,'x',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
         for name,f in sorted(members.items()):
             b=f.read_bytes()
-            if name=='Start.cmd':
+            if name.endswith('.cmd'):
                 b=b.replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
             if name=='start.sh':
                 b=b.replace(b'\r\n',b'\n')

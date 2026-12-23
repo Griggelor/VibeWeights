@@ -10,6 +10,7 @@ import numpy as np
 from vibeweights.campus11au import seal,write,read
 from vibeweights.life11ay import Materials,Life,CUE
 from vibeweights.dialog11ay import answer,teach
+from vibeweights.language11az import Adapter,options
 from vibeweights.ear11ay import features,waveform,remember,recall
 from vibeweights.motion11ay import film,trajectory
 ROOT=Path(__file__).resolve().parents[1]
@@ -30,6 +31,7 @@ class Studio:
         self.data=Materials(root/'data')
         self.rows=json.loads((root/'data/catalog.json').read_text(encoding='utf-8'))
         self.lock=threading.Lock()
+        self.adapter=None
         self.current=None
         self.load('16521-free-8192')
 
@@ -74,7 +76,7 @@ class Studio:
 
     def state(self):
         s=self.model
-        return dict(current=self.current,row=self.row,rows=self.catalogue(),visits={k:v[0] for k,v in s.plan.stats.items()},
+        return dict(language=options(self.root),current=self.current,row=self.row,rows=self.catalogue(),visits={k:v[0] for k,v in s.plan.stats.items()},
           latest=s.plan.record[-8:],words=list(s.work.known),aliases=s.user,
           voice_count=len(s.contests.get('voice',[])),attempts=sum(s.costs.values()),corrections=sorted(s.costs.items(),key=lambda x:-x[1])[:6],
           engine=f'{platform.system()} {platform.machine()} · Python {platform.python_version()} · NumPy {np.__version__}')
@@ -101,7 +103,17 @@ class Studio:
         if op=='save':
             return self.save(d['label'])
         if op=='chat':
-            return answer(s,d['text'],d.get('legacy',False))
+            mode=d.get('reader','local')
+            def propose(cue):
+                if mode not in ('compact','full') or not options(self.root)[mode]:
+                    raise ValueError('Sprachmodul nicht eingerichtet.')
+                if self.adapter is None:
+                    self.adapter=Adapter(self.root)
+                return self.adapter.choose(cue,mode)
+            reply=answer(s,d['text'],d.get('legacy',False),None if mode=='local' else propose)
+            if reply.get('proposed'):
+                reply['reader']=mode
+            return reply
         if op=='listen':
             return self.audio(d)[0]
         if op=='experiment':
