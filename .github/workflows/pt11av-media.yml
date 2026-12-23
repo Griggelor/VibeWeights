@@ -1,0 +1,42 @@
+name: PT11AV align algebra lectures and prepare handwriting
+on:
+  push:
+    branches: [research/pt11av-grounding]
+    paths: ['.github/workflows/pt11av-media.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  movie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install numpy==2.3.5 pillow==13.0.0 av==16.1.0
+      - run: |
+          python -m pip install imageio-ffmpeg==0.6.0
+          ln -s "$(python -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')" "$RUNNER_TEMP/ffmpeg"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: python scripts/sources11av.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aligned-inputs
+          path: |
+            digits.npz
+            clips.npz
+            aligned.json
+          retention-days: 7
+          if-no-files-found: error
