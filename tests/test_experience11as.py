@@ -77,3 +77,27 @@ class ExperienceTests(unittest.TestCase):
         epsilon = 1.e-6
         numeric = ((twostep(p+epsilon*u)-twostep(p-epsilon*u))*g).sum()/(2*epsilon)
         self.assertAlmostEqual(float(numeric), float((reverse(p, g)*u).sum()), places=6)
+
+    def test_conflict_uses_earlier_evidence_and_age(self):
+        from revisit11as import plan
+        clean = teach(enumerate(target(1, False)))
+        duplicate = Head(clean.save())
+        duplicate.observe(2, int(clean.w[0].argmax()))
+        later = dict(library={49: duplicate.save()}, ledger={49: [(2, 1), (0, 1)]})
+        self.assertEqual(plan({0: clean.save()}, later), [[49, [0, 2], 2, 1]])
+        self.assertFalse(plan({0: duplicate.save()}, later))
+
+    def test_quotas_in_live_routing(self):
+        from movie11as import policies
+        from vibeweights.budget11as import Gate
+        rng = np.random.default_rng(413)
+        feat, last, deep = rng.random((65, 11)), rng.random((65, 32)), rng.random((65, 32))
+        gate = Gate(11).fit(feat, last, deep, last)
+        calibration = np.quantile(feat[:, 0], np.linspace(0, 1, 101))
+        _, masks, _ = policies(gate, feat, last, calibration)
+        self.assertEqual([int(v.sum()) for v in masks], [16, 16, 16])
+        feat[42:] = 10
+        last[42:] = 20
+        _, alternative, _ = policies(gate, feat, last, calibration)
+        for actual, changed in zip(masks, alternative):
+            np.testing.assert_array_equal(actual[:42], changed[:42])

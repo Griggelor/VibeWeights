@@ -1,0 +1,88 @@
+[
+  {
+    "events": [
+      2478,
+      10,
+      10,
+      30
+    ],
+    "external": null,
+    "manifest": "b792e6fa18f3e1f9aad010ea1223ebdf2abe6db1ecbf0932826580e54bbea86a",
+    "people": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "rows": 2528,
+    "split": "train",
+    "videos": 191
+  },
+  {
+    "events": [
+      2321,
+      4,
+      5,
+      16
+    ],
+    "external": null,
+    "manifest": "0cc3017afa7b4237d1cedc688171a83653101003017355851ff50693256a8be3",
+    "people": [
+      1,
+      4,
+      19,
+      20,
+      21,
+      23,
+      24,
+      25
+    ],
+    "rows": 2346,
+    "split": "dev",
+    "videos": 192
+  },
+  {
+    "events": [
+      2637,
+      5,
+      7,
+      11
+    ],
+    "external": null,
+    "manifest": "acdeb9f69b2b13978aceacd79d4e657a6adbe87c53d87a7714ceaaf4755b3a90",
+    "people": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      22
+    ],
+    "rows": 2660,
+    "split": "test",
+    "videos": 216
+  },
+  {
+    "events": [
+      21,
+      0,
+      0,
+      0
+    ],
+    "external": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+    "manifest": "4437f7fcc554be84147ac7d4c07f8340043cca958f2c9febfb8f6aaa044cd5d7",
+    "people": [
+      0
+    ],
+    "rows": 21,
+    "split": "external",
+    "videos": 1
+  }
+]
