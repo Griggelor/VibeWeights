@@ -1,4 +1,6 @@
-# Current research status · PT11AS
+# Current research status · PT11AT
+
+> **PT11AT · 23 December 2026.** [Self-assessment and retention](PT11AT_RESULTS.md) · [Protocol and replay](COURSE11AT.md) · [Roadmap](ACTIVE_ROADMAP.md). In 32 fresh synthetic courses, filtering the shared decoder update preserved 8,366 more old answers than uniform damping but lost 587 later answers. Rehearsing confirmed observations alongside two-step predictions retained more of both. The learned question policy beat the strongest simple rule in two of four lines per task family. Original specialists and protected world models remain intact.
 
 > **PT11AS · 23 December 2026.** [Self-directed experience, method transfer and motion forecasting](PT11AS_RESULTS.md) · [Protocol and replay](COURSE11AS.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners made 4,608 decisions in changing synthetic worlds. The learned methods solved all 2,048 delayed transfer cases with accurate inputs. Applying them to the learners’ own rules produced 91 errors in 3,072 additional cases. All 91 disappeared when the inputs were corrected. The original specialists and protected world models remain intact.
 
