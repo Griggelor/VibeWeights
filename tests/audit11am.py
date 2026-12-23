@@ -129,6 +129,7 @@ def behavior(goals,manifest):
                 assert step['links']==latest[c] and step['seed']==s and step['c']==c
                 assert all(0<a<1 for j,a in enumerate(step['truth']) if j!=c)
                 changes += sum(abs(a-b)>.25 for a,b in zip(latest[c],e['values']))
+                assert step['conflicts_before']==[i for i,(a,b) in enumerate(zip(stale[c],latest[c])) if abs(a-b)>.25]
                 assert step['conflicts_after']==[i for i,(a,b) in enumerate(zip(stale[c],e['values'])) if abs(a-b)>.25]
                 conflicts += sum(abs(a-b)>.25 for a,b in zip(stale[c],e['values']))
                 v,k = step['values'],step['choice']

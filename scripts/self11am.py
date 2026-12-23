@@ -41,7 +41,7 @@ def experiment(seed,train,monitor,reserve,exam):
             selected,paid = episode(pupil,train,monitor,query,tasks,c,key,action)
             predictions = {k:forecast(model,loss,c,v).tolist() for k,v in zip(
                 CARDS,(truth[c],stale[c],np.ones(3)*(1/3),links))}
-            record = dict(t=t,c=c,truth=truth[c].tolist(),links=links.tolist(),
+            record = dict(t=t,c=c,conflicts_before=book.conflicts(c),truth=truth[c].tolist(),links=links.tolist(),
                           predictions=predictions,choice=action,values=estimates.tolist(),cost=paid)
         # Counterfactuals can train the policy only before the switch.
         costs = []
@@ -66,12 +66,13 @@ def experiment(seed,train,monitor,reserve,exam):
                     inputs.append(features(loss,c,j,truth[c,j]))
                     effects.append(measured[j])
         else:
-            record['conflicts_after'] = book.conflicts(c)
             record['actual'] = outcome(start[0],view(pupil,exam),start[1],losses(pupil,exam)).tolist()
             rows.append(record)
         if t>=24:
             old_book = book.save()
             book.observe(t,c,measured[:,0])
+            if t>=36:
+                record['conflicts_after'] = book.conflicts(c)
             restored = Ledger.load(book.save())
             require(restored.save()==book.save(),'lost provenance')
             restored.undo()
