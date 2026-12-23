@@ -1,0 +1,506 @@
+{
+  "later": [
+    {
+      "course": 0,
+      "n": 11,
+      "sha": "1bc2bbde9906aefa857a3b8b22504b83e904746318941f54d4546dd7ada794c4",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-11-matrix-spaces-rank-1-small-world-graphs/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/9a9378015dca557ea4bdb00ee4539e45_2IdtqGM6KWU.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/11.mp4",
+      "words": 5189
+    },
+    {
+      "course": 0,
+      "n": 12,
+      "sha": "37437ea370da7f39b8a15979e054df73ce45fa4652c197b746982ae0e3dc2a37",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-12-graphs-networks-incidence-matrices/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/2e90d1a5f1ba56748b1ebe0931748ced_6-wh6yvk6uc.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/12.mp4",
+      "words": 5653
+    },
+    {
+      "course": 0,
+      "n": 13,
+      "sha": "91ba42ea47ea5d535747284e4e2952a6d43e59b55db8102b414b97180f7448e4",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-13-quiz-1-review/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/d83ce5ad4dda5a28a9d90180987c3073_l88D4r74gtM.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/13.mp4",
+      "words": 5594
+    },
+    {
+      "course": 0,
+      "n": 14,
+      "sha": "cd1bbefb9d48470ef9ae11e9ec74102cd3315f9902249f814118930a6fdc9dd7",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-14-orthogonal-vectors-and-subspaces/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/88905561ff94510f9464c8332d4665ea_YzZUIYRCE38.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/14.mp4",
+      "words": 5589
+    },
+    {
+      "course": 0,
+      "n": 15,
+      "sha": "a2dfef77d0da73a61d6828fa3ce28d158e7f091ac68e4f1455eef33392d24a1c",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/77997176bfd25617ae5332c3791b2018_Y_Ac6KiQ1t0.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/15.mp4",
+      "words": 5799
+    },
+    {
+      "course": 0,
+      "n": 16,
+      "sha": "d3f252f38a2b176ff50c2f6255e319a51ba523e9a4035a377a9acc7ce2029c52",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/4d851fa825625d70a6ce903914e0e254_osh80YCg_GM.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/16.mp4",
+      "words": 5747
+    },
+    {
+      "course": 0,
+      "n": 17,
+      "sha": "c9248619ff7b64c25c83a3971163624744e77efc0e638b1a71c738bd1b161160",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-17-orthogonal-matrices-and-gram-schmidt/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/75a7f53f38bc5968bce3a16f1899fb06_0MtwqhIwdrI.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/17.mp4",
+      "words": 5875
+    },
+    {
+      "course": 0,
+      "n": 18,
+      "sha": "f438ba6d69153802e5504ee24e797230d966254d19a65a7518505cd2053b7264",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-18-properties-of-determinants/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/652ef7fba85b5d9796b1060ce229357a_srxexLishgY.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/18.mp4",
+      "words": 5841
+    },
+    {
+      "course": 0,
+      "n": 19,
+      "sha": "c5e8691bc7e6d70f6a3794544a1a8ac79474271a9dea1971ff7c6701e3980c13",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-19-determinant-formulas-and-cofactors/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/2ca595250df15e88a4474de4231225e9_23LLB9mNJvc.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/19.mp4",
+      "words": 7299
+    },
+    {
+      "course": 0,
+      "n": 20,
+      "sha": "a6766cd301cf0622b94598c034283b5c22ef7b5501b6a08d646b1108f650d77d",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-20-cramers-rule-inverse-matrix-and-volume/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/38a4064e60d05d8080f8e38c381f0e3e_QNpj-gOXW9M.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/20.mp4",
+      "words": 6477
+    },
+    {
+      "course": 0,
+      "n": 21,
+      "sha": "7103652e4d376c02407ac34dbf2c89fb09abf27a951ef88289332c0675c7b8f0",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/cd951b4d5f165c1f9bfc1d7090be5ca2_cdZnhQjJu4I.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/21.mp4",
+      "words": 6148
+    },
+    {
+      "course": 0,
+      "n": 22,
+      "sha": "bc93260e4f58ffbafbc7d3d30be6c82ab90db161175af6a2099acaaf6b3086ed",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-22-diagonalization-and-powers-of-a/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/fb70eb23877f533b968d54c1f7aabbaf_13r9QY6cmjc.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/22.mp4",
+      "words": 6344
+    },
+    {
+      "course": 0,
+      "n": 23,
+      "sha": "61e6c1ec75dd9d63100708a2d90d34e17a2de29f89d977580e5a6148b362e8c9",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-23-differential-equations-and-exp-at/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/1e56330d30c0544c8975cc1854b39e26_IZqwi0wJovM.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/23.mp4",
+      "words": 6474
+    },
+    {
+      "course": 0,
+      "n": 24,
+      "sha": "4fbca4e89b433606871f28fda72ae0a7e5081d10dadc7b974da2782cca5fd848",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24-markov-matrices-fourier-series/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a2a4a6c5ca1c5d9b86838b3fae2f59c2_lGGDIGizcQ0.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/24.mp4",
+      "words": 6449
+    },
+    {
+      "course": 0,
+      "n": 25,
+      "sha": "d24aa5e299f35350bb3c4613f3757babccfd23ab68cef5238a75d21d585c31a2",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/d214493a108e579197046fc5ba152510_UCc9q_cAhho.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/25.mp4",
+      "words": 5160
+    },
+    {
+      "course": 0,
+      "n": 26,
+      "sha": "6230ced0e9e480de51ebe0965e2781561cf772e9ff21f6d98db54a60f9e05024",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-26-complex-matrices-fast-fourier-transform/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a17ec61b39b35271bd193e3c5ca75dd3_M0Sa8fLOajA.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/26.mp4",
+      "words": 5742
+    },
+    {
+      "course": 0,
+      "n": 27,
+      "sha": "d0f98e300059fc90c6ef40905af6c3e312ceb2f8d9315446ac8883b582635a08",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-27-positive-definite-matrices-and-minima/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/127da99534835688a4fb80da0ef2bd33_vF7eyJ2g3kU.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/27.mp4",
+      "words": 6100
+    },
+    {
+      "course": 0,
+      "n": 28,
+      "sha": "2448454638693e1b70acce2f642bab8343babf08124b48d59ab062579f47eac3",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-28-similar-matrices-and-jordan-form/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/fa52863f73125e2c95dabdb7650bdb19_TSdXJw83kyA.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/28.mp4",
+      "words": 5486
+    },
+    {
+      "course": 0,
+      "n": 29,
+      "sha": "c7fe0b37cf3d82b53ce8306f4d553fb2f915a5a4beffa7fcab2a63dfa0e6e9e4",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/a0ca026f1d605a1f8ad6d449dcf7321b_TX_vooSnhm8.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/29.mp4",
+      "words": 4531
+    },
+    {
+      "course": 0,
+      "n": 30,
+      "sha": "ee21e56feac3ae32733f051da4c8fb6b06dbff821637fc113ed357c47ab14a5a",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-30-linear-transformations-and-their-matrices/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/5d25a6a498dc5be09e4e77fe6a2576fc_Ts3o2I8_Mxc.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/30.mp4",
+      "words": 5605
+    },
+    {
+      "course": 0,
+      "n": 31,
+      "sha": "37313dd4e7a87e1966b113eb63a8fbab1a300282d29c0332332d20cc22f32de6",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-31-change-of-basis-image-compression/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/b7f6284f580b5b2ab93c883ba6304e68_0h43aV4aH7I.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/31.mp4",
+      "words": 5958
+    },
+    {
+      "course": 0,
+      "n": 32,
+      "sha": "abf72a92d1f5f142240378e8dd4a6b14fb429984308fa3e67dbfe0be33e6d09b",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/72f95321fb8751da9b131488417f2693_HgC1l_6ySkc.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/32.mp4",
+      "words": 5661
+    },
+    {
+      "course": 0,
+      "n": 33,
+      "sha": "5c7b8461e753abb15b771d23793f6a1f855af2f53e2b263b7f51294c6b80bb8b",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-33-left-and-right-inverses-pseudoinverse/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/533728ff426056c7b9852c5111c7d497_Go2aLo7ZOlU.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/33.mp4",
+      "words": 5054
+    },
+    {
+      "course": 0,
+      "n": 34,
+      "sha": "a7a248dfea7554c061686b53fc2a11f8bcc83364913d8fd4472e94b500934d2a",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-34-final-course-review/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/c62f9f48bd4d526dabbd814f82dfae52_RWvi4Vx4CDc.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/34.mp4",
+      "words": 4876
+    },
+    {
+      "course": 1,
+      "n": 11,
+      "sha": "7d5dc8f6c0a6b333c895ecf5d78edd9f70d8df1e7546399b77e51811ac612525",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-11-understanding-program-efficiency-part-2/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/aa2f1860d51a521b8a91c8e39b3330a8_7lQXYl_L28w.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_11_300k.mp4",
+      "words": 9395
+    },
+    {
+      "course": 1,
+      "n": 12,
+      "sha": "1382cc9cbd00df7a7cb62916dd13542da7475d96fb8138a847643429f9204ef9",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-12-searching-and-sorting/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/42d52f1c18495cef94a343364b38c7aa_6LOwPhPDwVc.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_12_300k.mp4",
+      "words": 9141
+    },
+    {
+      "course": 2,
+      "n": 9,
+      "sha": "4dfef7ea38c1088b9673add31e11bb077484b790fd084859d6aef85c37e6b2cd",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-9-production-theory/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/cb0dc50f17ff5ff6a30d460997ad1fa6_Q4iKuKAjzK0.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec09_300k.mp4",
+      "words": 8018
+    },
+    {
+      "course": 2,
+      "n": 10,
+      "sha": "c1a6651c26a7de788b94b7055e1d8dad1297a44fffe62f098d4e875ae978e6c9",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-10-competition-i/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/ecc3e1d90e64533c89d0988401204a1f_jDnoR7IF_eY.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec10_300k.mp4",
+      "words": 8099
+    },
+    {
+      "course": 2,
+      "n": 11,
+      "sha": "48a1bf45136f8873ae470234ee99ae85cb9945b6061beb8446f15595e6f36511",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-11-competition-ii/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/c9599bb3f43457a09a04e72202e94d69_zeU8i3pxX9g.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec11_300k.mp4",
+      "words": 8170
+    },
+    {
+      "course": 2,
+      "n": 12,
+      "sha": "0a69789f88722a3a35b0bd0a86fb7df1466f1e6ec5e808d4ec372dd6e49cde81",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-12-competition-iii/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/a4e8131c0ecc5c5ba3a8f65a94bad82f_1jLfD9ulntU.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec12_300k.mp4",
+      "words": 7958
+    },
+    {
+      "course": 2,
+      "n": 13,
+      "sha": "969945fe84b514b4c9be58815264f80b661b597f81afad68e860bf975c22da42",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-13-welfare-economics/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/6bdb79549ea650fb871381ea26b32f4f_LpNKCJSZk_k.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec13_300k.mp4",
+      "words": 8381
+    },
+    {
+      "course": 2,
+      "n": 14,
+      "sha": "8766d1354783d7df2faa1cf1d44accb5c08cec58f8ffa97fdc6017fea788fe03",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-14-monopoly-i/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/af2cb69679b9502cbb813eb2ca6a8939_WbE2USh7RKI.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec14_300k.mp4",
+      "words": 7697
+    },
+    {
+      "course": 2,
+      "n": 15,
+      "sha": "1672e4be97378bb985593e58856416af971ce8395f01f9179d59c51e38cf9740",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-15-monopoly-ii/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/8e536a683e8e5e07916e773b91e9804d_jmsPn679o5k.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec15_300k.mp4",
+      "words": 9370
+    },
+    {
+      "course": 2,
+      "n": 16,
+      "sha": "37339528b9797988d2ca432c0f345a9955ac4c7c4a270ffb8eed245c939dbe53",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-16-oligopoly-i/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/9f3771acbf2c5474a214ba900c1ecd82_e3Bsb1mELcc.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec16_300k.mp4",
+      "words": 8058
+    },
+    {
+      "course": 2,
+      "n": 17,
+      "sha": "68913505d442de355fceb465e2cb6e5b74b35d0b893273b1753d54bf8c8f8454",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-17-oligopoly-ii/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/e74ba1bed57650ae977e820d6c309c3a_MfoAkzgpaoQ.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec17_300k.mp4",
+      "words": 8028
+    },
+    {
+      "course": 2,
+      "n": 18,
+      "sha": "bf1b9f9fe508de217fa5e6bf1c9ba0389c74c23cd760cc9bf5b8785529678c85",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-18-factor-markets/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/fd1e327af2e055d4adc950f38da9c898_IuQjBqzmUKA.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec18_300k.mp4",
+      "words": 8050
+    },
+    {
+      "course": 2,
+      "n": 19,
+      "sha": "6806406d55f4025a056e970f6f4ba2bcc2675e3fa0e88ea5fd6762e44573ea2c",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-19-international-trade/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/e5bf6b7d51f7573788fe0f562cbb82ce_oju-1Ogh1ks.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec19_300k.mp4",
+      "words": 7415
+    },
+    {
+      "course": 2,
+      "n": 20,
+      "sha": "6430601ca73256837a0561be8ff44bd81f0b0ac4b654319decf4d156f97f3449",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-20-welfare-economics/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/ee47ddd5fad15757a1bf93535145bcf2_f8Kn9GkR514.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec20_300k.mp4",
+      "words": 7849
+    },
+    {
+      "course": 2,
+      "n": 21,
+      "sha": "ea1f90d42146ce9c95e0063ce0a0534827e6ee2272f678d9059134092d72f68d",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-21-capital-supply-and-markets-i/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/a97331ab286e56ea9daf63ce313c2acb_eeauylMvOvA.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec21_300k.mp4",
+      "words": 8196
+    },
+    {
+      "course": 2,
+      "n": 22,
+      "sha": "5128b5c0d87764116dcc2a8b8f14256e290b035993918bc7490928e0336b9a61",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-22-capital-supply-and-markets-ii/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/208abf93e5d7544182af4ace487f92c9_H3_TYEeswuM.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec22_300k.mp4",
+      "words": 8110
+    },
+    {
+      "course": 2,
+      "n": 23,
+      "sha": "a3417e919726a5b594d296264132c94bed675c4ea12a1dbed74b978d1c2ae160",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-23-equity-and-efficiency-1/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/b4a912c6d90f53ff8fd65feaa8bda9a2_kEJf57FF0Vs.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec23_300k.mp4",
+      "words": 8378
+    },
+    {
+      "course": 2,
+      "n": 24,
+      "sha": "be09b44138c4a9c6ac4e44c5fb1907532c94847f29d131b18d67aba26038ad69",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-24-government-redistribution-policy/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/e0065c1f2ffc55d7a65818f0d5b06067_ni0aX0tUAd0.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec24_300k.mp4",
+      "words": 8306
+    },
+    {
+      "course": 2,
+      "n": 25,
+      "sha": "37974c06fba8479ce3b972ddc70c1b03652d04a555a832596a19f800fe655edd",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-25-u-s/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/4f91d3591f6b58d1864a237315b8530a_RFTa52F8YZ0.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec25_300k.mp4",
+      "words": 9047
+    },
+    {
+      "course": 2,
+      "n": 26,
+      "sha": "3ccd1824de1c827c489033c2203b0ef8cf96d19fa90c8c0ef9fd6b34cfd027a3",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-26-healthcare-economics/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/b6636d83a15b536a81dcaed388721a4c_pmolioUklXI.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec26_300k.mp4",
+      "words": 7190
+    }
+  ],
+  "bank": [
+    [
+      "words0",
+      "train",
+      7567,
+      18,
+      [
+        7567,
+        12
+      ]
+    ],
+    [
+      "words0",
+      "test",
+      2320,
+      6,
+      [
+        2320,
+        12
+      ]
+    ],
+    [
+      "words1",
+      "train",
+      512,
+      1,
+      [
+        512,
+        12
+      ]
+    ],
+    [
+      "words1",
+      "test",
+      435,
+      1,
+      [
+        435,
+        12
+      ]
+    ],
+    [
+      "words2",
+      "train",
+      6723,
+      14,
+      [
+        6723,
+        12
+      ]
+    ],
+    [
+      "words2",
+      "test",
+      1744,
+      4,
+      [
+        1744,
+        12
+      ]
+    ]
+  ]
+}
