@@ -1,0 +1,33 @@
+name: PT11AM verify new activities and image sources
+on:
+  push:
+    branches: [research/pt11am-experience]
+    paths: ['.github/workflows/pt11am-inputs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          curl -fsSL --http1.1 --retry 2 --retry-all-errors --max-time 240 -o activities.zip https://archive.ics.uci.edu/static/public/256/daily+and+sports+activities.zip
+          for part in train-images-idx3 train-labels-idx1 t10k-images-idx3 t10k-labels-idx1; do
+            curl -fsSL --http1.1 --retry 2 --retry-all-errors --max-time 240 -o "$part.gz" "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/$part-ubyte.gz"
+          done
+          sha256sum activities.zip *.gz
+          unzip -Z1 activities.zip | head -15
