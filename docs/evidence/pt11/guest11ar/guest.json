@@ -1,0 +1,722 @@
+[
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      19.1866055,
+      18.2736645,
+      19.6103287,
+      17.6761703
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at B. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.24954484,
+    "tokens": 50,
+    "top": 1359
+  },
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      18.5350075,
+      17.9738235,
+      18.7206802,
+      19.1605282
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at D. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.29696512,
+    "tokens": 50,
+    "top": 1407
+  },
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      19.1822758,
+      20.857275,
+      18.6949902,
+      15.1895304
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at A. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.38080012,
+    "tokens": 50,
+    "top": 1398
+  },
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      19.9039688,
+      19.3002262,
+      19.470047,
+      17.6406765
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at C. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.32090963,
+    "tokens": 50,
+    "top": 1349
+  },
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      19.4416695,
+      19.5408459,
+      19.862978,
+      16.5041275
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at B. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.32195114,
+    "tokens": 50,
+    "top": 1359
+  },
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      18.6283073,
+      18.9773064,
+      20.5970936,
+      17.6478577
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at A. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.2827699,
+    "tokens": 50,
+    "top": 1359
+  },
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      19.4698219,
+      19.2790051,
+      19.0795364,
+      18.905838
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at D. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.35181037,
+    "tokens": 50,
+    "top": 1349
+  },
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      18.9332218,
+      17.9410057,
+      19.1605492,
+      19.1193314
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at C. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.37697209,
+    "tokens": 50,
+    "top": 1359
+  },
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.7280598,
+      18.4936714,
+      18.9604855,
+      17.9087257
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at A. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.45658426,
+    "tokens": 52,
+    "top": 1359
+  },
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.9983482,
+      17.6913109,
+      18.0410576,
+      18.1895447
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at C. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.47656363,
+    "tokens": 52,
+    "top": 1407
+  },
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.8305283,
+      17.4859104,
+      18.1349945,
+      18.2236214
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at D. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.48512383,
+    "tokens": 52,
+    "top": 1407
+  },
+  {
+    "depth": 1,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.7190285,
+      17.7619743,
+      18.6212635,
+      17.7623253
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at B. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 2.39964652,
+    "tokens": 52,
+    "top": 1359
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.9892693,
+      17.4118996,
+      18.6964836,
+      16.4164982
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at B. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.25732315,
+    "tokens": 50,
+    "top": 1359
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.0164528,
+      17.0880318,
+      17.9399414,
+      18.7790833
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at D. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.48042682,
+    "tokens": 50,
+    "top": 1407
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      18.6121216,
+      20.4169693,
+      18.0609303,
+      15.0403347
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at A. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.36311784,
+    "tokens": 50,
+    "top": 1398
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.7719383,
+      17.2835407,
+      18.1715622,
+      16.6263332
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at C. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.39362527,
+    "tokens": 50,
+    "top": 1359
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.2698135,
+      18.2693253,
+      18.8234482,
+      15.1015511
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at B. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.32654976,
+    "tokens": 50,
+    "top": 1359
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.7587681,
+      17.3462868,
+      20.1276054,
+      17.0696259
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at A. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.37561224,
+    "tokens": 50,
+    "top": 1359
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.2885227,
+      17.0723076,
+      16.47822,
+      19.0955315
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at D. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.43590641,
+    "tokens": 50,
+    "top": 1407
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.3538113,
+      16.4872112,
+      18.6252651,
+      18.3971214
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at C. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.44014694,
+    "tokens": 50,
+    "top": 1359
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      16.7834969,
+      16.6244373,
+      17.7712746,
+      17.4397526
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at C. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.57744678,
+    "tokens": 52,
+    "top": 1359
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      16.6233749,
+      16.6234226,
+      17.0775394,
+      18.121542
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at D. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.60521241,
+    "tokens": 52,
+    "top": 1407
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      16.6990032,
+      17.3089447,
+      17.8808937,
+      16.7247124
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at B. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.55407651,
+    "tokens": 52,
+    "top": 1359
+  },
+  {
+    "depth": 2,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.0156155,
+      17.4733677,
+      18.4009552,
+      17.1698532
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at A. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 3.56179885,
+    "tokens": 52,
+    "top": 1359
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      19.1094151,
+      16.9573574,
+      18.8565617,
+      15.6629839
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at B. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.49405972,
+    "tokens": 50,
+    "top": 1349
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      16.9206524,
+      18.4802723,
+      17.2396469,
+      18.7406197
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at D. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.52205925,
+    "tokens": 50,
+    "top": 1407
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      18.0229797,
+      20.7913074,
+      16.9404068,
+      14.1495399
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at A. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.5162369,
+    "tokens": 50,
+    "top": 1398
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      18.1322632,
+      17.5871239,
+      17.9786568,
+      16.4990044
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at C. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.58740915,
+    "tokens": 50,
+    "top": 1349
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      16.8963795,
+      18.0616169,
+      19.6822662,
+      14.5796118
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at B. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.5382202,
+    "tokens": 50,
+    "top": 1359
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.618866,
+      16.6141205,
+      20.5600033,
+      15.7002373
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at A. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.54956143,
+    "tokens": 50,
+    "top": 1359
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.2689037,
+      16.8033161,
+      15.8735037,
+      19.5076733
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at D. Apply blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.53744899,
+    "tokens": 50,
+    "top": 1407
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.548584,
+      16.5169334,
+      18.0530434,
+      18.7223721
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at C. Apply red. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.56478276,
+    "tokens": 50,
+    "top": 1407
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.0817928,
+      16.9049149,
+      17.8786545,
+      16.234333
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at B. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.79547194,
+    "tokens": 52,
+    "top": 1359
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.2642841,
+      16.5121021,
+      17.3713627,
+      16.7977428
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at C. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.7396078,
+    "tokens": 52,
+    "top": 1359
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      16.9751205,
+      16.4009933,
+      16.8888683,
+      17.7658043
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at D. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.80557305,
+    "tokens": 52,
+    "top": 1407
+  },
+  {
+    "depth": 4,
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "layers": 52,
+    "logits": [
+      17.4109173,
+      16.8690357,
+      18.174551,
+      16.530508
+    ],
+    "prompt": "Rules: red maps A->C B->A C->D D->B. blue maps A->B B->C C->A D->D. Start at A. Apply red then blue. Which letter results (A/B/C/D)? Answer:",
+    "seconds": 5.78919173,
+    "tokens": 52,
+    "top": 1359
+  }
+]
