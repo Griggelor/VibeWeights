@@ -79,5 +79,21 @@ class Grounding(unittest.TestCase):
         q.practice(x,y)
         self.assertEqual(seal(*h.save()),seal(*q.save()))
 
+
+    def test_followup_snapshot_is_independent(self):
+        import sys
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        try:
+            import continue11av as mod
+            p=SimpleNamespace(count=5,errors=[7,4,64])
+            with patch.object(mod,'MORE',{}),patch.object(mod,'final',return_value={}):
+                result=mod.check(p)
+            p.errors[0]+=1
+            self.assertEqual(result['readback'],[7,4,64])
+        finally:
+            sys.path.pop(0)
+
 if __name__=='__main__':
     unittest.main()

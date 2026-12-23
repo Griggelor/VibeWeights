@@ -147,7 +147,7 @@ def check(p):
             r['text_swap']+=hits(p.ops.solve(other,obs[sl]),y[sl])
             r['image_swap']+=hits(p.ops.solve(op,np.roll(obs[sl],1,0)),y[sl])
         rows[name]=r
-    return dict(**final(p),additional=rows,redirects=p.count,readback=p.errors)
+    return dict(**final(p),additional=rows,redirects=p.count,readback=list(p.errors))
 
 
 def extend(d,root,out,kind,steps=EXTEND,resume=None):
