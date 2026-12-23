@@ -101,3 +101,61 @@ def arguments(values,quantity,unit=None):
     if not (-1<=a<=1 and -1<=b<=1):
         raise ValueError('Außerhalb des gelernten Winkelbereichs.')
     return a,b
+
+
+def decision(child,text,threshold):
+    from_child=child.choose(text)
+    if from_child<0:
+        return 'open',-1,0.
+    # Use the same native features as PT11BA. No remote model at runtime.
+    try:
+        from .child11ba import features
+    except ImportError:
+        from child11ba import features
+    logits=[0.]*len(child.names)
+    for k,value in features(text).items():
+        if k in child.lexicon:
+            scale,row=child.lexicon[k]
+            for j,w in enumerate(row):
+                logits[j]+=value*scale*w
+    top=sorted(logits,reverse=True)
+    margin=(top[0]-top[1])/max(1.e-10,math.sqrt(sum(t*t for t in top)))
+    if len(words(text).intersection(('x','y','z')))>1:
+        return 'ask',from_child,margin
+    return ('answer' if margin>=threshold else 'ask'),from_child,margin
+
+
+def calibrate(confidence,correct):
+    # A wrong answer costs more than a clarification. Ties favor coverage.
+    rows=[]
+    for threshold in sorted(set([0.,*confidence,2.])):
+        ok=sum(m>=threshold and good for m,good in zip(confidence,correct,strict=True))
+        wrong=sum(m>=threshold and not good for m,good in zip(confidence,correct,strict=True))
+        rows.append((ok-2*wrong,threshold))
+    return max(rows,key=lambda t:t[0])[1]
+
+
+def point(lesson,slot,a,b,child):
+    if str(slot) in lesson['additional']:
+        return series(lesson['additional'][str(slot)],a,b)
+    return child.calculate(slot,a,b)
+
+
+def angles(lesson,slot,values,unit):
+    family=lesson['conventions'].get(str(slot))
+    if family is None:
+        raise ValueError('Kein Messaufbau bekannt.')
+    return arguments(values,family,unit)
+
+
+def verify_child(lesson,child,raw):
+    import hashlib
+    if hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest()!=lesson['anchor']:
+        raise ValueError('Falscher Ausgangsstand')
+    if set(lesson['additional']).intersection(child.skills):
+        raise ValueError('Bestehender Rechenweg geschützt')
+    for key,c in lesson['additional'].items():
+        if not (key in lesson['conventions'] and 0<=int(key)<len(child.names) and
+                0<len(c)<=256 and all(len(row)==len(c) and all(math.isfinite(x) for x in row) for row in c)):
+            raise ValueError('Ungültige Ergänzung')
+    return lesson

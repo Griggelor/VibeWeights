@@ -1,0 +1,114 @@
+name: PT11BB compilation and PT11 regression
+on:
+  push:
+    branches: [research/pt11bb-compiler]
+    paths: ['.github/workflows/pt11bb-check.yml','tests/*11bb.py','studio/**','src/vibeweights/*11bb.py','scripts/*11bb.py','scripts/studio11ay.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-smoke
+          run-id: 51412756919
+          path: data
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install numpy==2.3.5 playwright
+          which google-chrome
+          mkdir shots
+          python scripts/studio11ay.py --port 8735 --no-browser &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8735/ -o /dev/null
+          python -u tests/browser11ay.py
+          python -u tests/browser11ba.py
+          python -u tests/browser11bb.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-ui
+          path: shots/
+          retention-days: 7
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install numpy==2.3.5 pillow==13.0.0 imageio-ffmpeg==0.6.0
+          ln -s "$(python -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')" "$RUNNER_TEMP/ffmpeg"
+          export PATH="$RUNNER_TEMP:$PATH"
+          python -m unittest discover -s tests -p 'test_*11*.py'
+          python tests/audit11ax.py
+          python tests/audit11ay.py
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: portable-python
+          run-id: 51411029844
+          path: runtime
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-smoke
+          run-id: 51412756919
+          path: data
+          github-token: ${{ github.token }}
+      - run: runtime/python.exe -B -X utf8 tests/smoke11ay.py
+      - run: runtime/python.exe -B -X utf8 tests/smoke11ba.py
+      - run: runtime/python.exe -B -X utf8 tests/smoke11bb.py
+
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-smoke
+          run-id: 51412756919
+          path: data
+          github-token: ${{ github.token }}
+      - run: |
+          python -m pip install numpy==2.3.5 imageio-ffmpeg==0.6.0
+          ln -s "$(python -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')" "$RUNNER_TEMP/ffmpeg"
+          export PATH="$RUNNER_TEMP:$PATH"
+          ls -l data
+          python scripts/study11bb.py
+          python tests/audit11bb.py
+          git diff --exit-code -- docs/evidence/pt11/assimilation11ba/protected.json

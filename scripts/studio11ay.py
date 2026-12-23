@@ -11,6 +11,8 @@ from vibeweights.campus11au import seal,write,read
 from vibeweights.life11ay import Materials,Life,CUE
 from vibeweights.dialog11ay import answer,teach,parse
 from vibeweights.child11ba import Child
+from vibeweights.compiler11bb import verify_child
+from vibeweights.dialog11bb import lab
 from vibeweights.language11az import Adapter,options
 from vibeweights.ear11ay import features,waveform,remember,recall
 from vibeweights.motion11ay import film,trajectory
@@ -37,6 +39,12 @@ class Studio:
         if not path.exists():
             path=root/'docs/evidence/pt11/assimilation11ba/protected.json'
         self.child=Child.load(path) if path.is_file() else None
+        self.extension=None
+        extension=root/'data/extension.json'
+        if not extension.exists():
+            extension=root/'docs/evidence/pt11/compiler11bb/extension.json'
+        if self.child and extension.is_file():
+            self.extension=verify_child(json.loads(extension.read_bytes()),self.child,path.read_bytes())
         self.current=None
         self.load('16521-free-8192')
 
@@ -81,7 +89,7 @@ class Studio:
 
     def state(self):
         s=self.model
-        return dict(assimilated=bool(self.child and self.child.parent==self.row['token']),
+        return dict(lab=bool(self.extension and self.child.parent==self.row['token']),assimilated=bool(self.child and self.child.parent==self.row['token']),
           language=options(self.root),current=self.current,row=self.row,rows=self.catalogue(),visits={k:v[0] for k,v in s.plan.stats.items()},
           latest=s.plan.record[-8:],words=list(s.work.known),aliases=s.user,
           voice_count=len(s.contests.get('voice',[])),attempts=sum(s.costs.values()),corrections=sorted(s.costs.items(),key=lambda x:-x[1])[:6],
@@ -110,6 +118,10 @@ class Studio:
             return self.save(d['label'])
         if op=='chat':
             mode=d.get('reader','local')
+            if mode=='lab' and not d.get('legacy',False):
+                if not self.extension or self.child.parent!=self.row['token']:
+                    raise ValueError('Bitte 16521 frei mit 8192 Schritten laden.')
+                return lab(s,self.child,self.extension,d['text'],d.get('confirm'))
             if mode=='child' and not d.get('legacy',False):
                 child=self.child
                 if not child or child.parent!=self.row['token']:

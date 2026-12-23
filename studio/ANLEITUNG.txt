@@ -1,4 +1,4 @@
-VibeWeights Studio     PT11BA     23. Dezember 2026
+VibeWeights Studio     PT11BB     23. Dezember 2026
 ===================================================
 
 SCHNELLSTART UNTER WINDOWS 11 x64
@@ -16,6 +16,25 @@ sind ein Forschungsstand. Der Start über das Skript ist nicht digital signiert.
 Das komplette Paket in einem beschreibbaren Ordner aufbewahren. Nicht aus dem
 ZIP heraus starten. Keine eigenen Dateien in data oder runtime ablegen.
 
+MESSLABOR
+
+Bei 16521 frei 8192 im Chat „Messlabor“ wählen. Beispiele anklicken.
+„Reinheit nach Dephasierung 0,5 0“ schätzt die Reinheit nach Verlust
+der Hälfte der Kohärenz. „CHSH 45 Grad 1“ ergibt ungefähr 2,82842.
+Ohne Einheit sind beide Eingaben auf −1 bis 1 normiert. Mit Grad oder
+rad ist der zweite Wert je nach Aufgabe ein zweiter Winkel oder ein Anteil
+von 0 bis 1. Bei Unsicherheit fragt das Studio nach. Den vorgeschlagenen
+Weg nur bestätigen, wenn er tatsächlich zur Frage passt.
+
+„Messnotiz X Plus 10 % | 1 0 0“ beschreibt Achse, Ausgang und symmetrischen
+Anzeigefehler von 0 bis 40 Prozent, dahinter steht ein Bloch-Vektor.
+„Filmszene 1 2“ gibt den Ort in Metern zwei Sekunden nach der angesagten
+Fahrzeit an. Der Wagen fährt gleichförmig weiter. Messprotokoll mit
+Startposition und Richtung in docs/evidence/pt11/compiler11bb/trip.json.
+Die Szenen 6 und 7 enthalten bekannte Hörfehler. Bei einer Rückfrage die
+Fahrzeit nach | ergänzen, etwa „Filmszene 6 2 | 6“. Für die API reader="lab"
+verwenden. Der ursprüngliche Modus „Assimiliert“ bleibt verfügbar.
+
 ASSIMILIERTER SCHÜLER
 
 Für Schüler 16521 im freien Stand 8192 den Sprachzugang „Assimiliert“
@@ -25,7 +44,7 @@ bestimmt das Singulettgewicht durch (1+b)/2. Eingaben stets in [-1,1].
 Für „Singulettkorrelation 0 0“ werden beide Werte als Winkel in Einheiten
 von Pi interpretiert. Erwartet wird ungefähr −1. Bei „Reinheit nach
 Dephasierung 0 0“ kennt der Schüler den Begriff, meldet aber den fehlenden
-Rechenweg. Die übrigen Konventionen stehen in docs/PT11BA_RESULTS.md.
+Rechenweg. Die übrigen Konventionen stehen in docs/PT11BB_RESULTS.md.
 Nur der zugehörige Elternstand schaltet dieses Forschungsmodul frei.
 Der Aufruf über die lokale Schnittstelle verwendet reader="child".
 Dieser Modus benötigt keine externe Modellinstallation.
@@ -183,8 +202,8 @@ weiterem Training numerisch vom ursprünglichen Lauf abweichen.
 
 PROJEKT UND MATERIAL
 
-https://github.com/Griggelor/VibeWeights/tree/research/pt11ba-assimilator
-https://github.com/Griggelor/VibeWeights/blob/research/pt11ba-assimilator/docs/PT11BA_RESULTS.md
+https://github.com/Griggelor/VibeWeights/tree/research/pt11bb-compiler
+https://github.com/Griggelor/VibeWeights/blob/research/pt11bb-compiler/docs/PT11BB_RESULTS.md
 VibeWeights Projektcode und eigene Gewichte unter Apache 2.0, siehe LICENSE.
 Python Software Foundation, siehe runtime/LICENSE.txt.
 NumPy und mitgelieferte Bibliotheken einschließlich OpenBLAS, siehe

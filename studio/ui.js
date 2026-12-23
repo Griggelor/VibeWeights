@@ -55,6 +55,8 @@ function wordlist(){
 function render(s,reset=false){
  S=s;const r=s.row;
  const listModes=$('reader').options;
+ listModes[4].disabled=!s.lab;
+ if(!s.lab&&$('reader').value==='lab')$('reader').value='local';
  listModes[3].disabled=!s.assimilated;
  if(!s.assimilated&&$('reader').value==='child')$('reader').value='local';
  listModes[1].disabled=!s.language.compact;listModes[2].disabled=!s.language.full;
@@ -78,7 +80,7 @@ function render(s,reset=false){
  wordlist();if(tab==='states')list();$('voicecount').textContent=fmt(s.voice_count)+' persönliche Hörbeispiele in diesem Stand';
  if(reset){
   runId++;welcome();$('report').textContent='';$('meters').textContent='';$('times').replaceChildren();$('heard').textContent='';$('digit').textContent='';$('correct').hidden=true;
-  $('legacy').checked=false;$('reader').value='local';$('reader').disabled=false;$('question').value='';
+  $('legacy').checked=false;$('reader').value='local';examples();$('reader').disabled=false;$('question').value='';
  }
 }
 for(const seed of [16521,16522,17521,17522])$('pupil').add(opt(seed,seed));
@@ -104,17 +106,28 @@ function list(){
 clicked('save',()=>{$('name').value='Schüler '+S.row.seed+' · '+S.row.step;$('savebox').showModal();$('name').select()});
 clicked('cancel',()=>$('savebox').close());
 $('copy').onsubmit=e=>{e.preventDefault();$('savebox').close();api('save',{label:$('name').value},s=>{render(s);note('Kopie angelegt')})};
-for(const txt of ['Umfang Rechteck 6 9','Wie groß ist die Fläche eines Dreiecks 8 5?','Was hast du gelernt?']){
+function examples(){
+ $('starters').replaceChildren();
+ const texts=$('reader').value==='lab'?['Reinheit nach Dephasierung 0,5 0','CHSH 45 Grad 1','Messnotiz X Plus 10 % | 1 0 0','Filmszene 1 2']:['Umfang Rechteck 6 9','Wie groß ist die Fläche eines Dreiecks 8 5?','Was hast du gelernt?'];
+ for(const txt of texts){
  const b=el('button',txt);b.type='button';b.onclick=()=>{$('question').value=txt;$('send').requestSubmit()};$('starters').append(b)
 }
-$('legacy').onchange=()=>{$('reader').disabled=$('legacy').checked;if($('legacy').checked)$('reader').value='local'};
-$('reader').onchange=()=>{if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
-$('send').onsubmit=e=>{
- e.preventDefault();const text=$('question').value.trim();if(!text||waiting)return;
+}
+examples();
+$('legacy').onchange=()=>{$('reader').disabled=$('legacy').checked;if($('legacy').checked)$('reader').value='local';examples()};
+$('reader').onchange=()=>{examples();if($('reader').value==='lab')note('Physikfragen, Messnotizen und gespeicherte Filmszenen');else if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
+$('send').onsubmit=e=>{e.preventDefault();sendChat($('question').value.trim())};
+function sendChat(text,confirm=null){
+ if(!text||waiting)return;
  $('thread').querySelector('.welcome')?.remove();$('thread').append(el('div',text,'msg mine'));$('question').value='';
- api('chat',{text,reader:$('reader').value,legacy:$('legacy').checked},res=>{
+ api('chat',{text,confirm,reader:$('reader').value,legacy:$('legacy').checked},res=>{
   let msg=el('div','','msg');msg.append(el(res.kind==='result'?'strong':'div',res.reply));
-  if(res.source)msg.append(el('div',(res.proposed?(res.reader==='child'?'Assimiliert':res.reader==='full'?'Qwen 4B':'Gewichtsauszug')+' · Vorschlag prüfen':res.direct?'Direkte Zuordnung':'Vermutung · Ähnlichkeit '+Math.round(res.similarity*100)+' %')+'\n'+res.source+'\n'+res.method,'source'));
+  if(Number.isInteger(res.confirm)){
+   const accept=el('button','Ja, diesen Rechenweg verwenden','outline');accept.type='button';
+   accept.onclick=()=>{if(waiting||$('reader').value!=='lab')return;accept.disabled=true;sendChat(text,res.confirm)};
+   msg.append(el('br'),accept)
+  }
+  if(res.source)msg.append(el('div',(res.proposed?(res.reader==='lab'?'Messlabor':res.reader==='child'?'Assimiliert':res.reader==='full'?'Qwen 4B':'Gewichtsauszug')+' · Vorschlag prüfen':res.direct?'Direkte Zuordnung':'Vermutung · Ähnlichkeit '+Math.round(res.similarity*100)+' %')+'\n'+res.source+'\n'+res.method,'source'));
   $('thread').append(msg);$('thread').scrollTop=$('thread').scrollHeight;$('question').focus()
  })
 };
