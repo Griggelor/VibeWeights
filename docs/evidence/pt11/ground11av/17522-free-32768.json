@@ -1,0 +1,6656 @@
+{
+ "seed": 17522,
+ "mode": "free",
+ "start": 0,
+ "steps": 32768,
+ "source": "6efe4b480157b2beaeb47db802c7df4f8b57794dbd8176b2a1c09782995f8561",
+ "lineage": [
+  "87fa2ebeb51e61508aed6321e1788505ffc9d31050ef1db6e5dfda227ff0df3a",
+  "c221b6a56ca679e9f8f6f4f0a7c6fdc3f4176a023ce3927b049c0016b6df5952"
+ ],
+ "origin": "b9131a0039bcff81b9199b441ea1e77e48762c0d7744a01ac7560e1471cb00ae",
+ "token": "7bc9df514b47b36ad612ca2602467d8a177945ed8bbce6ef76adb1a0c1ac3f9f",
+ "file": "17522-free-32768.npz",
+ "bytes": 1075248,
+ "marks": [
+  {
+   "t": 0,
+   "topics": {
+    "hands": 0,
+    "gesamt": 0,
+    "rest": 0,
+    "gruppen": 0,
+    "doppelt": 0,
+    "mittel": 0,
+    "umfang": 0,
+    "dreieck": 0,
+    "tempo": 0,
+    "parabel": 0,
+    "steigung": 0,
+    "integral": 0,
+    "skalar": 0,
+    "det": 0,
+    "spur": 0,
+    "gewinn": 0,
+    "schleife": 0,
+    "platten": 0,
+    "versand": 0,
+    "rahmen": 0,
+    "abstand": 0,
+    "lecture": 0
+   },
+   "school": {
+    "rows": {
+     "gesamt": {
+      "n": 512,
+      "digit_hits": 171,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "rest": {
+      "n": 512,
+      "digit_hits": 168,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "gruppen": {
+      "n": 512,
+      "digit_hits": 148,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "doppelt": {
+      "n": 512,
+      "digit_hits": 156,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "mittel": {
+      "n": 512,
+      "digit_hits": 168,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "umfang": {
+      "n": 512,
+      "digit_hits": 171,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "dreieck": {
+      "n": 512,
+      "digit_hits": 168,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "tempo": {
+      "n": 512,
+      "digit_hits": 158,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "parabel": {
+      "n": 512,
+      "digit_hits": 167,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "steigung": {
+      "n": 512,
+      "digit_hits": 156,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "integral": {
+      "n": 512,
+      "digit_hits": 166,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "skalar": {
+      "n": 512,
+      "digit_hits": 173,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "det": {
+      "n": 512,
+      "digit_hits": 160,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "spur": {
+      "n": 512,
+      "digit_hits": 151,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "gewinn": {
+      "n": 512,
+      "digit_hits": 150,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "schleife": {
+      "n": 512,
+      "digit_hits": 158,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "platten": {
+      "n": 512,
+      "digit_hits": 143,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "versand": {
+      "n": 512,
+      "digit_hits": 176,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "rahmen": {
+      "n": 512,
+      "digit_hits": 164,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     },
+     "abstand": {
+      "n": 512,
+      "digit_hits": 180,
+      "exact": 0,
+      "known": 0,
+      "new": 0,
+      "clean": 0,
+      "image_swap": 0,
+      "text_swap": 0,
+      "abstain": 512,
+      "per_phrase": [
+       0,
+       0
+      ]
+     }
+    },
+    "digits": 690,
+    "formulas": 40,
+    "learned": 0,
+    "scenes": 0,
+    "reading": 0,
+    "promotions": 0
+   },
+   "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+   ]
+  },
+  {
+   "t": 2048,
+   "topics": {
+    "hands": 69,
+    "gesamt": 84,
+    "rest": 80,
+    "gruppen": 81,
+    "doppelt": 77,
+    "mittel": 95,
+    "umfang": 79,
+    "dreieck": 89,
+    "tempo": 82,
+    "parabel": 109,
+    "steigung": 102,
+    "integral": 92,
+    "skalar": 113,
+    "det": 117,
+    "spur": 79,
+    "gewinn": 100,
+    "schleife": 71,
+    "platten": 105,
+    "versand": 107,
+    "rahmen": 97,
+    "abstand": 101,
+    "lecture": 119
+   },
+   "school": {
+    "rows": {
+     "gesamt": {
+      "n": 512,
+      "digit_hits": 1792,
+      "exact": 298,
+      "known": 402,
+      "new": 402,
+      "clean": 512,
+      "image_swap": 53,
+      "text_swap": 6,
+      "abstain": 0,
+      "per_phrase": [
+       194,
+       208
+      ]
+     },
+     "rest": {
+      "n": 512,
+      "digit_hits": 1776,
+      "exact": 283,
+      "known": 372,
+      "new": 372,
+      "clean": 512,
+      "image_swap": 39,
+      "text_swap": 0,
+      "abstain": 0,
+      "per_phrase": [
+       178,
+       194
+      ]
+     },
+     "gruppen": {
+      "n": 512,
+      "digit_hits": 1810,
+      "exact": 311,
+      "known": 390,
+      "new": 9,
+      "clean": 2,
+      "image_swap": 10,
+      "text_swap": 7,
+      "abstain": 0,
+      "per_phrase": [
+       8,
+       1
+      ]
+     },
+     "doppelt": {
+      "n": 512,
+      "digit_hits": 1781,
+      "exact": 289,
+      "known": 456,
+      "new": 261,
+      "clean": 289,
+      "image_swap": 31,
+      "text_swap": 1,
+      "abstain": 0,
+      "per_phrase": [
+       234,
+       27
+      ]
+     },
+     "mittel": {
+      "n": 512,
+      "digit_hits": 1768,
+      "exact": 285,
+      "known": 337,
+      "new": 337,
+      "clean": 512,
+      "image_swap": 41,
+      "text_swap": 0,
+      "abstain": 0,
+      "per_phrase": [
+       156,
+       181
+      ]
+     },
+     "umfang": {
+      "n": 512,
+      "digit_hits": 1810,
+      "exact": 311,
+      "known": 393,
+      "new": 393,
+      "clean": 512,
+      "image_swap": 38,
+      "text_swap": 7,
+      "abstain": 0,
+      "per_phrase": [
+       202,
+       191
+      ]
+     },
+     "dreieck": {
+      "n": 512,
+      "digit_hits": 1788,
+      "exact": 297,
+      "known": 395,
+      "new": 395,
+      "clean": 512,
+      "image_swap": 7,
+      "text_swap": 17,
+      "abstain": 0,
+      "per_phrase": [
+       188,
+       207
+      ]
+     },
+     "tempo": {
+      "n": 512,
+      "digit_hits": 1775,
+      "exact": 286,
+      "known": 381,
+      "new": 181,
+      "clean": 257,
+      "image_swap": 8,
+      "text_swap": 6,
+      "abstain": 0,
+      "per_phrase": [
+       1,
+       180
+      ]
+     },
+     "parabel": {
+      "n": 512,
+      "digit_hits": 1786,
+      "exact": 296,
+      "known": 296,
+      "new": 296,
+      "clean": 512,
+      "image_swap": 2,
+      "text_swap": 1,
+      "abstain": 0,
+      "per_phrase": [
+       142,
+       154
+      ]
+     },
+     "steigung": {
+      "n": 512,
+      "digit_hits": 1780,
+      "exact": 290,
+      "known": 339,
+      "new": 339,
+      "clean": 512,
+      "image_swap": 5,
+      "text_swap": 8,
+      "abstain": 0,
+      "per_phrase": [
+       173,
+       166
+      ]
+     },
+     "integral": {
+      "n": 512,
+      "digit_hits": 1818,
+      "exact": 317,
+      "known": 355,
+      "new": 182,
+      "clean": 257,
+      "image_swap": 3,
+      "text_swap": 5,
+      "abstain": 0,
+      "per_phrase": [
+       2,
+       180
+      ]
+     },
+     "skalar": {
+      "n": 512,
+      "digit_hits": 1806,
+      "exact": 311,
+      "known": 311,
+      "new": 311,
+      "clean": 512,
+      "image_swap": 7,
+      "text_swap": 0,
+      "abstain": 0,
+      "per_phrase": [
+       154,
+       157
+      ]
+     },
+     "det": {
+      "n": 512,
+      "digit_hits": 1787,
+      "exact": 300,
+      "known": 300,
+      "new": 300,
+      "clean": 512,
+      "image_swap": 9,
+      "text_swap": 12,
+      "abstain": 0,
+      "per_phrase": [
+       146,
+       154
+      ]
+     },
+     "spur": {
+      "n": 512,
+      "digit_hits": 1781,
+      "exact": 296,
+      "known": 380,
+      "new": 380,
+      "clean": 512,
+      "image_swap": 38,
+      "text_swap": 49,
+      "abstain": 0,
+      "per_phrase": [
+       189,
+       191
+      ]
+     },
+     "gewinn": {
+      "n": 512,
+      "digit_hits": 1803,
+      "exact": 322,
+      "known": 326,
+      "new": 326,
+      "clean": 512,
+      "image_swap": 5,
+      "text_swap": 10,
+      "abstain": 0,
+      "per_phrase": [
+       161,
+       165
+      ]
+     },
+     "schleife": {
+      "n": 512,
+      "digit_hits": 1803,
+      "exact": 299,
+      "known": 440,
+      "new": 440,
+      "clean": 512,
+      "image_swap": 64,
+      "text_swap": 8,
+      "abstain": 0,
+      "per_phrase": [
+       223,
+       217
+      ]
+     },
+     "platten": {
+      "n": 512,
+      "digit_hits": 1794,
+      "exact": 300,
+      "known": 301,
+      "new": 168,
+      "clean": 259,
+      "image_swap": 7,
+      "text_swap": 3,
+      "abstain": 0,
+      "per_phrase": [
+       160,
+       8
+      ]
+     },
+     "versand": {
+      "n": 512,
+      "digit_hits": 1769,
+      "exact": 282,
+      "known": 287,
+      "new": 287,
+      "clean": 512,
+      "image_swap": 5,
+      "text_swap": 0,
+      "abstain": 0,
+      "per_phrase": [
+       156,
+       131
+      ]
+     },
+     "rahmen": {
+      "n": 512,
+      "digit_hits": 1788,
+      "exact": 301,
+      "known": 302,
+      "new": 145,
+      "clean": 256,
+      "image_swap": 10,
+      "text_swap": 1,
+      "abstain": 0,
+      "per_phrase": [
+       0,
+       145
+      ]
+     },
+     "abstand": {
+      "n": 512,
+      "digit_hits": 1801,
+      "exact": 304,
+      "known": 309,
+      "new": 309,
+      "clean": 512,
+      "image_swap": 22,
+      "text_swap": 7,
+      "abstain": 0,
+      "per_phrase": [
+       156,
+       153
+      ]
+     }
+    },
+    "digits": 8782,
+    "formulas": 44,
+    "learned": 60,
+    "scenes": 119,
+    "reading": 69,
+    "promotions": 1
+   },
+   "weights": [
+    0.5080123412169927,
+    0.4012931374039701,
+    0.09069452137903725
+   ]
+  },
+  {
+   "t": 8192,
+   "topics": {
+    "hands": 272,
+    "gesamt": 323,
+    "rest": 332,
+    "gruppen": 318,
+    "doppelt": 279,
+    "mittel": 392,
+    "umfang": 315,
+    "dreieck": 331,
+    "tempo": 327,
+    "parabel": 416,
+    "steigung": 389,
+    "integral": 371,
+    "skalar": 451,
+    "det": 426,
+    "spur": 328,
+    "gewinn": 411,
+    "schleife": 270,
+    "platten": 439,
+    "versand": 449,
+    "rahmen": 429,
+    "abstand": 418,
+    "lecture": 506
+   },
+   "school": {
+    "rows": {
+     "gesamt": {
+      "n": 512,
+      "digit_hits": 1867,
+      "exact": 356,
+      "known": 439,
+      "new": 439,
+      "clean": 512,
+      "image_swap": 56,
+      "text_swap": 5,
+      "abstain": 0,
+      "per_phrase": [
+       215,
+       224
+      ]
+     },
+     "rest": {
+      "n": 512,
+      "digit_hits": 1842,
+      "exact": 334,
+      "known": 417,
+      "new": 417,
+      "clean": 512,
+      "image_swap": 42,
+      "text_swap": 0,
+      "abstain": 0,
+      "per_phrase": [
+       210,
+       207
+      ]
+     },
+     "gruppen": {
+      "n": 512,
+      "digit_hits": 1873,
+      "exact": 360,
+      "known": 422,
+      "new": 7,
+      "clean": 2,
+      "image_swap": 8,
+      "text_swap": 7,
+      "abstain": 0,
+      "per_phrase": [
+       6,
+       1
+      ]
+     },
+     "doppelt": {
+      "n": 512,
+      "digit_hits": 1855,
+      "exact": 341,
+      "known": 472,
+      "new": 270,
+      "clean": 289,
+      "image_swap": 35,
+      "text_swap": 1,
+      "abstain": 0,
+      "per_phrase": [
+       239,
+       31
+      ]
+     },
+     "mittel": {
+      "n": 512,
+      "digit_hits": 1848,
+      "exact": 345,
+      "known": 377,
+      "new": 377,
+      "clean": 512,
+      "image_swap": 39,
+      "text_swap": 0,
+      "abstain": 0,
+      "per_phrase": [
+       181,
+       196
+      ]
+     },
+     "umfang": {
+      "n": 512,
+      "digit_hits": 1872,
+      "exact": 361,
+      "known": 425,
+      "new": 425,
+      "clean": 512,
+      "image_swap": 41,
+      "text_swap": 11,
+      "abstain": 0,
+      "per_phrase": [
+       213,
+       212
+      ]
+     },
+     "dreieck": {
+      "n": 512,
+      "digit_hits": 1842,
+      "exact": 333,
+      "known": 412,
+      "new": 412,
+      "clean": 512,
+      "image_swap": 6,
+      "text_swap": 20,
+      "abstain": 0,
+      "per_phrase": [
+       198,
+       214
+      ]
+     },
+     "tempo": {
+      "n": 512,
+      "digit_hits": 1850,
+      "exact": 342,
+      "known": 415,
+      "new": 203,
+      "clean": 257,
+      "image_swap": 7,
+      "text_swap": 5,
+      "abstain": 0,
+      "per_phrase": [
+       1,
+       202
+      ]
+     },
+     "parabel": {
+      "n": 512,
+      "digit_hits": 1851,
+      "exact": 337,
+      "known": 337,
+      "new": 337,
+      "clean": 512,
+      "image_swap": 3,
+      "text_swap": 1,
+      "abstain": 0,
+      "per_phrase": [
+       160,
+       177
+      ]
+     },
+     "steigung": {
+      "n": 512,
+      "digit_hits": 1831,
+      "exact": 321,
+      "known": 369,
+      "new": 369,
+      "clean": 512,
+      "image_swap": 4,
+      "text_swap": 11,
+      "abstain": 0,
+      "per_phrase": [
+       187,
+       182
+      ]
+     },
+     "integral": {
+      "n": 512,
+      "digit_hits": 1871,
+      "exact": 358,
+      "known": 399,
+      "new": 198,
+      "clean": 257,
+      "image_swap": 1,
+      "text_swap": 5,
+      "abstain": 0,
+      "per_phrase": [
+       1,
+       197
+      ]
+     },
+     "skalar": {
+      "n": 512,
+      "digit_hits": 1860,
+      "exact": 348,
+      "known": 348,
+      "new": 348,
+      "clean": 512,
+      "image_swap": 7,
+      "text_swap": 2,
+      "abstain": 0,
+      "per_phrase": [
+       180,
+       168
+      ]
+     },
+     "det": {
+      "n": 512,
+      "digit_hits": 1847,
+      "exact": 345,
+      "known": 345,
+      "new": 345,
+      "clean": 512,
+      "image_swap": 8,
+      "text_swap": 14,
+      "abstain": 0,
+      "per_phrase": [
+       172,
+       173
+      ]
+     },
+     "spur": {
+      "n": 512,
+      "digit_hits": 1856,
+      "exact": 353,
+      "known": 420,
+      "new": 420,
+      "clean": 512,
+      "image_swap": 36,
+      "text_swap": 51,
+      "abstain": 0,
+      "per_phrase": [
+       211,
+       209
+      ]
+     },
+     "gewinn": {
+      "n": 512,
+      "digit_hits": 1868,
+      "exact": 359,
+      "known": 363,
+      "new": 363,
+      "clean": 512,
+      "image_swap": 5,
+      "text_swap": 10,
+      "abstain": 0,
+      "per_phrase": [
+       180,
+       183
+      ]
+     },
+     "schleife": {
+      "n": 512,
+      "digit_hits": 1874,
+      "exact": 356,
+      "known": 461,
+      "new": 461,
+      "clean": 512,
+      "image_swap": 56,
+      "text_swap": 9,
+      "abstain": 0,
+      "per_phrase": [
+       232,
+       229
+      ]
+     },
+     "platten": {
+      "n": 512,
+      "digit_hits": 1863,
+      "exact": 350,
+      "known": 350,
+      "new": 183,
+      "clean": 259,
+      "image_swap": 6,
+      "text_swap": 3,
+      "abstain": 0,
+      "per_phrase": [
+       179,
+       4
+      ]
+     },
+     "versand": {
+      "n": 512,
+      "digit_hits": 1834,
+      "exact": 328,
+      "known": 330,
+      "new": 330,
+      "clean": 512,
+      "image_swap": 6,
+      "text_swap": 0,
+      "abstain": 0,
+      "per_phrase": [
+       179,
+       151
+      ]
+     },
+     "rahmen": {
+      "n": 512,
+      "digit_hits": 1846,
+      "exact": 338,
+      "known": 340,
+      "new": 163,
+      "clean": 256,
+      "image_swap": 14,
+      "text_swap": 4,
+      "abstain": 0,
+      "per_phrase": [
+       0,
+       163
+      ]
+     },
+     "abstand": {
+      "n": 512,
+      "digit_hits": 1862,
+      "exact": 352,
+      "known": 364,
+      "new": 364,
+      "clean": 512,
+      "image_swap": 22,
+      "text_swap": 8,
+      "abstain": 0,
+      "per_phrase": [
+       185,
+       179
+      ]
+     }
+    },
+    "digits": 9093,
+    "formulas": 44,
+    "learned": 60,
+    "scenes": 281,
+    "reading": 272,
+    "promotions": 4
+   },
+   "weights": [
+    0.4837179186072283,
+    0.4271608793360158,
+    0.08912120205675596
+   ]
+  },
+  {
+   "t": 16384,
+   "topics": {
+    "hands": 550,
+    "gesamt": 678,
+    "rest": 668,
+    "gruppen": 658,
+    "doppelt": 556,
+    "mittel": 772,
+    "umfang": 658,
+    "dreieck": 688,
+    "tempo": 650,
+    "parabel": 848,
+    "steigung": 757,
+    "integral": 748,
+    "skalar": 853,
+    "det": 842,
+    "spur": 669,
+    "gewinn": 851,
+    "schleife": 561,
+    "platten": 896,
+    "versand": 876,
+    "rahmen": 847,
+    "abstand": 820,
+    "lecture": 938
+   },
+   "school": {
+    "rows": {
+     "gesamt": {
+      "n": 512,
+      "digit_hits": 1892,
+      "exact": 371,
+      "known": 447,
+      "new": 447,
+      "clean": 512,
+      "image_swap": 50,
+      "text_swap": 5,
+      "abstain": 0,
+      "per_phrase": [
+       216,
+       231
+      ]
+     },
+     "rest": {
+      "n": 512,
+      "digit_hits": 1887,
+      "exact": 369,
+      "known": 430,
+      "new": 430,
+      "clean": 512,
+      "image_swap": 40,
+      "text_swap": 0,
+      "abstain": 0,
+      "per_phrase": [
+       213,
+       217
+      ]
+     },
+     "gruppen": {
+      "n": 512,
+      "digit_hits": 1914,
+      "exact": 391,
+      "known": 440,
+      "new": 6,
+      "clean": 2,
+      "image_swap": 9,
+      "text_swap": 7,
+      "abstain": 0,
+      "per_phrase": [
+       5,
+       1
+      ]
+     },
+     "doppelt": {
+      "n": 512,
+      "digit_hits": 1881,
+      "exact": 362,
+      "known": 482,
+      "new": 274,
+      "clean": 289,
+      "image_swap": 36,
+      "text_swap": 1,
+      "abstain": 0,
+      "per_phrase": [
+       241,
+       33
+      ]
+     },
+     "mittel": {
+      "n": 512,
+      "digit_hits": 1893,
+      "exact": 379,
+      "known": 404,
+      "new": 404,
+      "clean": 512,
+      "image_swap": 38,
+      "text_swap": 0,
+      "abstain": 0,
+      "per_phrase": [
+       196,
+       208
+      ]
+     },
+     "umfang": {
+      "n": 512,
+      "digit_hits": 1913,
+      "exact": 394,
+      "known": 445,
+      "new": 445,
+      "clean": 512,
+      "image_swap": 38,
+      "text_swap": 14,
+      "abstain": 0,
+      "per_phrase": [
+       227,
+       218
+      ]
+     },
+     "dreieck": {
+      "n": 512,
+      "digit_hits": 1895,
+      "exact": 372,
+      "known": 429,
+      "new": 429,
+      "clean": 512,
+      "image_swap": 5,
+      "text_swap": 19,
+      "abstain": 0,
+      "per_phrase": [
+       208,
+       221
+      ]
+     },
+     "tempo": {
+      "n": 512,
+      "digit_hits": 1877,
+      "exact": 364,
+      "known": 425,
+      "new": 211,
+      "clean": 257,
+      "image_swap": 6,
+      "text_swap": 5,
+      "abstain": 0,
+      "per_phrase": [
+       1,
+       210
+      ]
+     },
+     "parabel": {
+      "n": 512,
+      "digit_hits": 1903,
+      "exact": 381,
+      "known": 381,
+      "new": 381,
+      "clean": 512,
+      "image_swap": 2,
+      "text_swap": 1,
+      "abstain": 0,
+      "per_phrase": [
+       187,
+       194
+      ]
+     },
+     "steigung": {
+      "n": 512,
+      "digit_hits": 1876,
+      "exact": 353,
+      "known": 392,
+      "new": 392,
+      "clean": 512,
+      "image_swap": 5,
+      "text_swap": 10,
+      "abstain": 0,
+      "per_phrase": [
+       207,
+       185
+      ]
+     },
+     "integral": {
+      "n": 512,
+      "digit_hits": 1907,
+      "exact": 384,
+      "known": 420,
+      "new": 212,
+      "clean": 257,
+      "image_swap": 2,
+      "text_swap": 8,
+      "abstain": 0,
+      "per_phrase": [
+       1,
+       211
+      ]
+     },
+     "skalar": {
+      "n": 512,
+      "digit_hits": 1895,
+      "exact": 372,
+      "known": 373,
+      "new": 373,
+      "clean": 512,
+      "image_swap": 6,
+      "text_swap": 2,
+      "abstain": 0,
+      "per_phrase": [
+       193,
+       180
+      ]
+     },
+     "det": {
+      "n": 512,
+      "digit_hits": 1881,
+      "exact": 368,
+      "known": 369,
+      "new": 369,
+      "clean": 512,
+      "image_swap": 6,
+      "text_swap": 16,
+      "abstain": 0,
+      "per_phrase": [
+       179,
+       190
+      ]
+     },
+     "spur": {
+      "n": 512,
+      "digit_hits": 1885,
+      "exact": 370,
+      "known": 425,
+      "new": 425,
+      "clean": 512,
+      "image_swap": 35,
+      "text_swap": 50,
+      "abstain": 0,
+      "per_phrase": [
+       212,
+       213
+      ]
+     },
+     "gewinn": {
+      "n": 512,
+      "digit_hits": 1906,
+      "exact": 393,
+      "known": 397,
+      "new": 397,
+      "clean": 512,
+      "image_swap": 4,
+      "text_swap": 9,
+      "abstain": 0,
+      "per_phrase": [
+       196,
+       201
+      ]
+     },
+     "schleife": {
+      "n": 512,
+      "digit_hits": 1895,
+      "exact": 376,
+      "known": 468,
+      "new": 468,
+      "clean": 512,
+      "image_swap": 64,
+      "text_swap": 8,
+      "abstain": 0,
+      "per_phrase": [
+       233,
+       235
+      ]
+     },
+     "platten": {
+      "n": 512,
+      "digit_hits": 1893,
+      "exact": 375,
+      "known": 377,
+      "new": 189,
+      "clean": 259,
+      "image_swap": 5,
+      "text_swap": 3,
+      "abstain": 0,
+      "per_phrase": [
+       185,
+       4
+      ]
+     },
+     "versand": {
+      "n": 512,
+      "digit_hits": 1874,
+      "exact": 354,
+      "known": 356,
+      "new": 356,
+      "clean": 512,
+      "image_swap": 5,
+      "text_swap": 0,
+      "abstain": 0,
+      "per_phrase": [
+       189,
+       167
+      ]
+     },
+     "rahmen": {
+      "n": 512,
+      "digit_hits": 1896,
+      "exact": 376,
+      "known": 378,
+      "new": 188,
+      "clean": 256,
+      "image_swap": 9,
+      "text_swap": 2,
+      "abstain": 0,
+      "per_phrase": [
+       0,
+       188
+      ]
+     },
+     "abstand": {
+      "n": 512,
+      "digit_hits": 1914,
+      "exact": 390,
+      "known": 397,
+      "new": 397,
+      "clean": 512,
+      "image_swap": 20,
+      "text_swap": 6,
+      "abstain": 0,
+      "per_phrase": [
+       202,
+       195
+      ]
+     }
+    },
+    "digits": 9279,
+    "formulas": 44,
+    "learned": 60,
+    "scenes": 281,
+    "reading": 550,
+    "promotions": 7
+   },
+   "weights": [
+    0.4837179186072283,
+    0.4271608793360158,
+    0.08912120205675596
+   ]
+  }
+ ],
+ "end": {
+  "t": 32768,
+  "topics": {
+   "hands": 1157,
+   "gesamt": 1350,
+   "rest": 1351,
+   "gruppen": 1343,
+   "doppelt": 1139,
+   "mittel": 1531,
+   "umfang": 1324,
+   "dreieck": 1382,
+   "tempo": 1352,
+   "parabel": 1672,
+   "steigung": 1533,
+   "integral": 1503,
+   "skalar": 1682,
+   "det": 1696,
+   "spur": 1354,
+   "gewinn": 1678,
+   "schleife": 1172,
+   "platten": 1701,
+   "versand": 1750,
+   "rahmen": 1696,
+   "abstand": 1627,
+   "lecture": 1775
+  },
+  "school": {
+   "rows": {
+    "gesamt": {
+     "n": 512,
+     "digit_hits": 1946,
+     "exact": 416,
+     "known": 467,
+     "new": 467,
+     "clean": 512,
+     "image_swap": 52,
+     "text_swap": 6,
+     "abstain": 0,
+     "per_phrase": [
+      233,
+      234
+     ]
+    },
+    "rest": {
+     "n": 512,
+     "digit_hits": 1938,
+     "exact": 407,
+     "known": 452,
+     "new": 452,
+     "clean": 512,
+     "image_swap": 40,
+     "text_swap": 0,
+     "abstain": 0,
+     "per_phrase": [
+      224,
+      228
+     ]
+    },
+    "gruppen": {
+     "n": 512,
+     "digit_hits": 1952,
+     "exact": 424,
+     "known": 467,
+     "new": 3,
+     "clean": 2,
+     "image_swap": 8,
+     "text_swap": 6,
+     "abstain": 0,
+     "per_phrase": [
+      2,
+      1
+     ]
+    },
+    "doppelt": {
+     "n": 512,
+     "digit_hits": 1928,
+     "exact": 399,
+     "known": 487,
+     "new": 276,
+     "clean": 289,
+     "image_swap": 36,
+     "text_swap": 1,
+     "abstain": 0,
+     "per_phrase": [
+      244,
+      32
+     ]
+    },
+    "mittel": {
+     "n": 512,
+     "digit_hits": 1940,
+     "exact": 416,
+     "known": 442,
+     "new": 442,
+     "clean": 512,
+     "image_swap": 41,
+     "text_swap": 0,
+     "abstain": 0,
+     "per_phrase": [
+      219,
+      223
+     ]
+    },
+    "umfang": {
+     "n": 512,
+     "digit_hits": 1963,
+     "exact": 433,
+     "known": 469,
+     "new": 469,
+     "clean": 512,
+     "image_swap": 37,
+     "text_swap": 13,
+     "abstain": 0,
+     "per_phrase": [
+      241,
+      228
+     ]
+    },
+    "dreieck": {
+     "n": 512,
+     "digit_hits": 1942,
+     "exact": 414,
+     "known": 453,
+     "new": 453,
+     "clean": 512,
+     "image_swap": 5,
+     "text_swap": 17,
+     "abstain": 0,
+     "per_phrase": [
+      218,
+      235
+     ]
+    },
+    "tempo": {
+     "n": 512,
+     "digit_hits": 1948,
+     "exact": 419,
+     "known": 462,
+     "new": 231,
+     "clean": 257,
+     "image_swap": 6,
+     "text_swap": 4,
+     "abstain": 0,
+     "per_phrase": [
+      1,
+      230
+     ]
+    },
+    "parabel": {
+     "n": 512,
+     "digit_hits": 1957,
+     "exact": 427,
+     "known": 427,
+     "new": 427,
+     "clean": 512,
+     "image_swap": 2,
+     "text_swap": 1,
+     "abstain": 0,
+     "per_phrase": [
+      206,
+      221
+     ]
+    },
+    "steigung": {
+     "n": 512,
+     "digit_hits": 1935,
+     "exact": 404,
+     "known": 431,
+     "new": 431,
+     "clean": 512,
+     "image_swap": 5,
+     "text_swap": 7,
+     "abstain": 0,
+     "per_phrase": [
+      218,
+      213
+     ]
+    },
+    "integral": {
+     "n": 512,
+     "digit_hits": 1944,
+     "exact": 415,
+     "known": 442,
+     "new": 221,
+     "clean": 257,
+     "image_swap": 1,
+     "text_swap": 5,
+     "abstain": 0,
+     "per_phrase": [
+      2,
+      219
+     ]
+    },
+    "skalar": {
+     "n": 512,
+     "digit_hits": 1939,
+     "exact": 411,
+     "known": 412,
+     "new": 412,
+     "clean": 512,
+     "image_swap": 3,
+     "text_swap": 1,
+     "abstain": 0,
+     "per_phrase": [
+      211,
+      201
+     ]
+    },
+    "det": {
+     "n": 512,
+     "digit_hits": 1933,
+     "exact": 411,
+     "known": 411,
+     "new": 411,
+     "clean": 512,
+     "image_swap": 7,
+     "text_swap": 16,
+     "abstain": 0,
+     "per_phrase": [
+      198,
+      213
+     ]
+    },
+    "spur": {
+     "n": 512,
+     "digit_hits": 1943,
+     "exact": 413,
+     "known": 455,
+     "new": 455,
+     "clean": 512,
+     "image_swap": 35,
+     "text_swap": 53,
+     "abstain": 0,
+     "per_phrase": [
+      226,
+      229
+     ]
+    },
+    "gewinn": {
+     "n": 512,
+     "digit_hits": 1960,
+     "exact": 435,
+     "known": 436,
+     "new": 436,
+     "clean": 512,
+     "image_swap": 4,
+     "text_swap": 8,
+     "abstain": 0,
+     "per_phrase": [
+      217,
+      219
+     ]
+    },
+    "schleife": {
+     "n": 512,
+     "digit_hits": 1947,
+     "exact": 415,
+     "known": 485,
+     "new": 485,
+     "clean": 512,
+     "image_swap": 60,
+     "text_swap": 10,
+     "abstain": 0,
+     "per_phrase": [
+      243,
+      242
+     ]
+    },
+    "platten": {
+     "n": 512,
+     "digit_hits": 1959,
+     "exact": 426,
+     "known": 427,
+     "new": 215,
+     "clean": 259,
+     "image_swap": 4,
+     "text_swap": 3,
+     "abstain": 0,
+     "per_phrase": [
+      212,
+      3
+     ]
+    },
+    "versand": {
+     "n": 512,
+     "digit_hits": 1922,
+     "exact": 395,
+     "known": 395,
+     "new": 395,
+     "clean": 512,
+     "image_swap": 6,
+     "text_swap": 0,
+     "abstain": 0,
+     "per_phrase": [
+      206,
+      189
+     ]
+    },
+    "rahmen": {
+     "n": 512,
+     "digit_hits": 1953,
+     "exact": 426,
+     "known": 427,
+     "new": 209,
+     "clean": 256,
+     "image_swap": 10,
+     "text_swap": 2,
+     "abstain": 0,
+     "per_phrase": [
+      0,
+      209
+     ]
+    },
+    "abstand": {
+     "n": 512,
+     "digit_hits": 1957,
+     "exact": 426,
+     "known": 428,
+     "new": 428,
+     "clean": 512,
+     "image_swap": 22,
+     "text_swap": 5,
+     "abstain": 0,
+     "per_phrase": [
+      214,
+      214
+     ]
+    }
+   },
+   "digits": 9493,
+   "formulas": 44,
+   "learned": 60,
+   "scenes": 281,
+   "reading": 1157,
+   "promotions": 15
+  },
+  "weights": [
+   0.4837179186072283,
+   0.4271608793360158,
+   0.08912120205675596
+  ],
+  "lectures": {
+   "weights": [
+    0.4837179186072283,
+    0.4271608793360158,
+    0.08912120205675596
+   ],
+   "tests": [
+    {
+     "i": 0,
+     "lecture": 4,
+     "task": 0,
+     "scores": {
+      "words": [
+       48,
+       64
+      ],
+      "reader": [
+       48,
+       64
+      ],
+      "video": [
+       48,
+       64
+      ],
+      "mix": [
+       48,
+       64
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       48,
+       64
+      ],
+      "masked": [
+       48,
+       64
+      ],
+      "uniform": [
+       48,
+       64
+      ],
+      "no_context": [
+       48,
+       64
+      ]
+     }
+    },
+    {
+     "i": 6,
+     "lecture": 16,
+     "task": 2,
+     "scores": {
+      "words": [
+       1,
+       1
+      ],
+      "reader": [
+       1,
+       1
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 7,
+     "lecture": 16,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 8,
+     "lecture": 16,
+     "task": 2,
+     "scores": {
+      "words": [
+       51,
+       64
+      ],
+      "reader": [
+       51,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       51,
+       64
+      ],
+      "wrong_image": [
+       51,
+       64
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 9,
+     "lecture": 16,
+     "task": 2,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 207,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 208,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       56,
+       64
+      ],
+      "masked": [
+       56,
+       64
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 209,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 210,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       49,
+       64
+      ],
+      "reader": [
+       49,
+       64
+      ],
+      "video": [
+       49,
+       64
+      ],
+      "mix": [
+       49,
+       64
+      ],
+      "wrong_image": [
+       49,
+       64
+      ],
+      "wrong_text": [
+       49,
+       64
+      ],
+      "masked": [
+       49,
+       64
+      ],
+      "uniform": [
+       49,
+       64
+      ],
+      "no_context": [
+       49,
+       64
+      ]
+     }
+    },
+    {
+     "i": 211,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 212,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 213,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       0,
+       1
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       53,
+       64
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 214,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       56,
+       64
+      ],
+      "masked": [
+       56,
+       64
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 215,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       2,
+       2
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       2,
+       2
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 216,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 217,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 218,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       46,
+       64
+      ],
+      "reader": [
+       46,
+       64
+      ],
+      "video": [
+       46,
+       64
+      ],
+      "mix": [
+       46,
+       64
+      ],
+      "wrong_image": [
+       46,
+       64
+      ],
+      "wrong_text": [
+       46,
+       64
+      ],
+      "masked": [
+       46,
+       64
+      ],
+      "uniform": [
+       46,
+       64
+      ],
+      "no_context": [
+       46,
+       64
+      ]
+     }
+    },
+    {
+     "i": 219,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       53,
+       64
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 220,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 221,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 222,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 223,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 224,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       1,
+       2
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 225,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       60,
+       64
+      ],
+      "reader": [
+       60,
+       64
+      ],
+      "video": [
+       60,
+       64
+      ],
+      "mix": [
+       60,
+       64
+      ],
+      "wrong_image": [
+       2,
+       2
+      ],
+      "wrong_text": [
+       60,
+       64
+      ],
+      "masked": [
+       60,
+       64
+      ],
+      "uniform": [
+       60,
+       64
+      ],
+      "no_context": [
+       60,
+       64
+      ]
+     }
+    },
+    {
+     "i": 226,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       49,
+       64
+      ],
+      "reader": [
+       49,
+       64
+      ],
+      "video": [
+       49,
+       64
+      ],
+      "mix": [
+       49,
+       64
+      ],
+      "wrong_image": [
+       49,
+       64
+      ],
+      "wrong_text": [
+       49,
+       64
+      ],
+      "masked": [
+       49,
+       64
+      ],
+      "uniform": [
+       49,
+       64
+      ],
+      "no_context": [
+       49,
+       64
+      ]
+     }
+    },
+    {
+     "i": 227,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       44,
+       64
+      ],
+      "reader": [
+       44,
+       64
+      ],
+      "video": [
+       44,
+       64
+      ],
+      "mix": [
+       44,
+       64
+      ],
+      "wrong_image": [
+       44,
+       64
+      ],
+      "wrong_text": [
+       44,
+       64
+      ],
+      "masked": [
+       44,
+       64
+      ],
+      "uniform": [
+       0,
+       1
+      ],
+      "no_context": [
+       44,
+       64
+      ]
+     }
+    },
+    {
+     "i": 228,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       45,
+       64
+      ],
+      "reader": [
+       45,
+       64
+      ],
+      "video": [
+       45,
+       64
+      ],
+      "mix": [
+       45,
+       64
+      ],
+      "wrong_image": [
+       45,
+       64
+      ],
+      "wrong_text": [
+       45,
+       64
+      ],
+      "masked": [
+       45,
+       64
+      ],
+      "uniform": [
+       45,
+       64
+      ],
+      "no_context": [
+       45,
+       64
+      ]
+     }
+    },
+    {
+     "i": 229,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 230,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 231,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 232,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       48,
+       64
+      ],
+      "reader": [
+       48,
+       64
+      ],
+      "video": [
+       48,
+       64
+      ],
+      "mix": [
+       48,
+       64
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       48,
+       64
+      ],
+      "masked": [
+       48,
+       64
+      ],
+      "uniform": [
+       48,
+       64
+      ],
+      "no_context": [
+       48,
+       64
+      ]
+     }
+    },
+    {
+     "i": 233,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       3,
+       3
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 234,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       51,
+       64
+      ],
+      "reader": [
+       51,
+       64
+      ],
+      "video": [
+       51,
+       64
+      ],
+      "mix": [
+       51,
+       64
+      ],
+      "wrong_image": [
+       51,
+       64
+      ],
+      "wrong_text": [
+       1,
+       0
+      ],
+      "masked": [
+       51,
+       64
+      ],
+      "uniform": [
+       51,
+       64
+      ],
+      "no_context": [
+       51,
+       64
+      ]
+     }
+    },
+    {
+     "i": 235,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       47,
+       64
+      ],
+      "reader": [
+       47,
+       64
+      ],
+      "video": [
+       47,
+       64
+      ],
+      "mix": [
+       47,
+       64
+      ],
+      "wrong_image": [
+       47,
+       64
+      ],
+      "wrong_text": [
+       2,
+       2
+      ],
+      "masked": [
+       47,
+       64
+      ],
+      "uniform": [
+       47,
+       64
+      ],
+      "no_context": [
+       47,
+       64
+      ]
+     }
+    },
+    {
+     "i": 236,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 237,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       51,
+       64
+      ],
+      "reader": [
+       0,
+       1
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       51,
+       64
+      ],
+      "wrong_image": [
+       51,
+       64
+      ],
+      "wrong_text": [
+       0,
+       1
+      ],
+      "masked": [
+       51,
+       64
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       51,
+       64
+      ]
+     }
+    },
+    {
+     "i": 238,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       0,
+       1
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 239,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       53,
+       64
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 240,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 241,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       46,
+       64
+      ],
+      "reader": [
+       46,
+       64
+      ],
+      "video": [
+       46,
+       64
+      ],
+      "mix": [
+       46,
+       64
+      ],
+      "wrong_image": [
+       46,
+       64
+      ],
+      "wrong_text": [
+       46,
+       64
+      ],
+      "masked": [
+       46,
+       64
+      ],
+      "uniform": [
+       46,
+       64
+      ],
+      "no_context": [
+       46,
+       64
+      ]
+     }
+    },
+    {
+     "i": 242,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 243,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 244,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 245,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       46,
+       64
+      ],
+      "reader": [
+       1,
+       0
+      ],
+      "video": [
+       1,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       46,
+       64
+      ],
+      "wrong_text": [
+       46,
+       64
+      ],
+      "masked": [
+       46,
+       64
+      ],
+      "uniform": [
+       46,
+       64
+      ],
+      "no_context": [
+       46,
+       64
+      ]
+     }
+    },
+    {
+     "i": 246,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 247,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       47,
+       64
+      ],
+      "reader": [
+       47,
+       64
+      ],
+      "video": [
+       47,
+       64
+      ],
+      "mix": [
+       47,
+       64
+      ],
+      "wrong_image": [
+       47,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       47,
+       64
+      ],
+      "no_context": [
+       47,
+       64
+      ]
+     }
+    },
+    {
+     "i": 248,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       48,
+       64
+      ],
+      "reader": [
+       48,
+       64
+      ],
+      "video": [
+       48,
+       64
+      ],
+      "mix": [
+       0,
+       1
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       48,
+       64
+      ],
+      "masked": [
+       0,
+       1
+      ],
+      "uniform": [
+       48,
+       64
+      ],
+      "no_context": [
+       48,
+       64
+      ]
+     }
+    },
+    {
+     "i": 249,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       0,
+       1
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       0,
+       1
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 250,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 251,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       47,
+       64
+      ],
+      "reader": [
+       47,
+       64
+      ],
+      "video": [
+       47,
+       64
+      ],
+      "mix": [
+       47,
+       64
+      ],
+      "wrong_image": [
+       47,
+       64
+      ],
+      "wrong_text": [
+       47,
+       64
+      ],
+      "masked": [
+       47,
+       64
+      ],
+      "uniform": [
+       47,
+       64
+      ],
+      "no_context": [
+       47,
+       64
+      ]
+     }
+    },
+    {
+     "i": 252,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 253,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       53,
+       64
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 254,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 255,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       51,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       51,
+       64
+      ],
+      "wrong_image": [
+       51,
+       64
+      ],
+      "wrong_text": [
+       51,
+       64
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       51,
+       64
+      ],
+      "no_context": [
+       51,
+       64
+      ]
+     }
+    },
+    {
+     "i": 256,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 257,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       1,
+       1
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 258,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 259,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 260,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 261,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 262,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 263,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       1,
+       1
+      ],
+      "reader": [
+       1,
+       1
+      ],
+      "video": [
+       58,
+       64
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       58,
+       64
+      ],
+      "no_context": [
+       58,
+       64
+      ]
+     }
+    },
+    {
+     "i": 264,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       58,
+       64
+      ],
+      "reader": [
+       58,
+       64
+      ],
+      "video": [
+       58,
+       64
+      ],
+      "mix": [
+       58,
+       64
+      ],
+      "wrong_image": [
+       58,
+       64
+      ],
+      "wrong_text": [
+       58,
+       64
+      ],
+      "masked": [
+       58,
+       64
+      ],
+      "uniform": [
+       58,
+       64
+      ],
+      "no_context": [
+       58,
+       64
+      ]
+     }
+    },
+    {
+     "i": 265,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 266,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       49,
+       64
+      ],
+      "reader": [
+       49,
+       64
+      ],
+      "video": [
+       49,
+       64
+      ],
+      "mix": [
+       49,
+       64
+      ],
+      "wrong_image": [
+       49,
+       64
+      ],
+      "wrong_text": [
+       49,
+       64
+      ],
+      "masked": [
+       49,
+       64
+      ],
+      "uniform": [
+       49,
+       64
+      ],
+      "no_context": [
+       49,
+       64
+      ]
+     }
+    },
+    {
+     "i": 267,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       48,
+       64
+      ],
+      "reader": [
+       48,
+       64
+      ],
+      "video": [
+       48,
+       64
+      ],
+      "mix": [
+       48,
+       64
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       48,
+       64
+      ],
+      "masked": [
+       48,
+       64
+      ],
+      "uniform": [
+       48,
+       64
+      ],
+      "no_context": [
+       48,
+       64
+      ]
+     }
+    },
+    {
+     "i": 268,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       1,
+       0
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 269,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       49,
+       64
+      ],
+      "reader": [
+       1,
+       1
+      ],
+      "video": [
+       49,
+       64
+      ],
+      "mix": [
+       49,
+       64
+      ],
+      "wrong_image": [
+       49,
+       64
+      ],
+      "wrong_text": [
+       49,
+       64
+      ],
+      "masked": [
+       49,
+       64
+      ],
+      "uniform": [
+       49,
+       64
+      ],
+      "no_context": [
+       49,
+       64
+      ]
+     }
+    },
+    {
+     "i": 270,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       49,
+       64
+      ],
+      "reader": [
+       49,
+       64
+      ],
+      "video": [
+       49,
+       64
+      ],
+      "mix": [
+       49,
+       64
+      ],
+      "wrong_image": [
+       49,
+       64
+      ],
+      "wrong_text": [
+       49,
+       64
+      ],
+      "masked": [
+       49,
+       64
+      ],
+      "uniform": [
+       49,
+       64
+      ],
+      "no_context": [
+       49,
+       64
+      ]
+     }
+    },
+    {
+     "i": 271,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 272,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 273,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 274,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       56,
+       64
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       1,
+       2
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 275,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       49,
+       64
+      ],
+      "reader": [
+       49,
+       64
+      ],
+      "video": [
+       49,
+       64
+      ],
+      "mix": [
+       49,
+       64
+      ],
+      "wrong_image": [
+       49,
+       64
+      ],
+      "wrong_text": [
+       49,
+       64
+      ],
+      "masked": [
+       49,
+       64
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       49,
+       64
+      ]
+     }
+    },
+    {
+     "i": 276,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 306,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       49,
+       64
+      ],
+      "reader": [
+       49,
+       64
+      ],
+      "video": [
+       49,
+       64
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       49,
+       64
+      ],
+      "masked": [
+       49,
+       64
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       49,
+       64
+      ]
+     }
+    },
+    {
+     "i": 307,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 308,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 309,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       57,
+       64
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 310,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       47,
+       64
+      ],
+      "reader": [
+       47,
+       64
+      ],
+      "video": [
+       47,
+       64
+      ],
+      "mix": [
+       47,
+       64
+      ],
+      "wrong_image": [
+       47,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       47,
+       64
+      ],
+      "uniform": [
+       47,
+       64
+      ],
+      "no_context": [
+       47,
+       64
+      ]
+     }
+    },
+    {
+     "i": 311,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       56,
+       64
+      ],
+      "masked": [
+       56,
+       64
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 312,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 313,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 314,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       46,
+       64
+      ],
+      "reader": [
+       46,
+       64
+      ],
+      "video": [
+       46,
+       64
+      ],
+      "mix": [
+       46,
+       64
+      ],
+      "wrong_image": [
+       46,
+       64
+      ],
+      "wrong_text": [
+       46,
+       64
+      ],
+      "masked": [
+       46,
+       64
+      ],
+      "uniform": [
+       46,
+       64
+      ],
+      "no_context": [
+       46,
+       64
+      ]
+     }
+    },
+    {
+     "i": 315,
+     "lecture": 24,
+     "task": 1,
+     "scores": {
+      "words": [
+       2,
+       1
+      ],
+      "reader": [
+       2,
+       1
+      ],
+      "video": [
+       2,
+       1
+      ],
+      "mix": [
+       2,
+       1
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       2,
+       1
+      ],
+      "masked": [
+       2,
+       1
+      ],
+      "uniform": [
+       2,
+       1
+      ],
+      "no_context": [
+       2,
+       1
+      ]
+     }
+    },
+    {
+     "i": 316,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       48,
+       64
+      ],
+      "reader": [
+       48,
+       64
+      ],
+      "video": [
+       1,
+       2
+      ],
+      "mix": [
+       48,
+       64
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       48,
+       64
+      ],
+      "masked": [
+       48,
+       64
+      ],
+      "uniform": [
+       48,
+       64
+      ],
+      "no_context": [
+       48,
+       64
+      ]
+     }
+    },
+    {
+     "i": 317,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       44,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 318,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       2,
+       3
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       2,
+       3
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       2,
+       3
+      ],
+      "no_context": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "i": 319,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 320,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       1,
+       1
+      ],
+      "reader": [
+       51,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       51,
+       64
+      ],
+      "wrong_image": [
+       51,
+       64
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 321,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       0,
+       1
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       0,
+       1
+      ],
+      "masked": [
+       0,
+       1
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "i": 322,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 323,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       48,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       48,
+       64
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 324,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 325,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       2,
+       2
+      ],
+      "reader": [
+       2,
+       2
+      ],
+      "video": [
+       2,
+       2
+      ],
+      "mix": [
+       2,
+       2
+      ],
+      "wrong_image": [
+       2,
+       2
+      ],
+      "wrong_text": [
+       2,
+       2
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       2,
+       2
+      ],
+      "no_context": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "i": 326,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 327,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       2,
+       2
+      ],
+      "reader": [
+       47,
+       64
+      ],
+      "video": [
+       2,
+       2
+      ],
+      "mix": [
+       2,
+       2
+      ],
+      "wrong_image": [
+       47,
+       64
+      ],
+      "wrong_text": [
+       2,
+       2
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       2,
+       2
+      ],
+      "no_context": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "i": 328,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 329,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 330,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 331,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 376,
+     "lecture": 28,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       1,
+       0
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       53,
+       64
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 377,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       58,
+       64
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 378,
+     "lecture": 28,
+     "task": 0,
+     "scores": {
+      "words": [
+       2,
+       2
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       50,
+       64
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 379,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       59,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       59,
+       64
+      ],
+      "wrong_image": [
+       59,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       59,
+       64
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 380,
+     "lecture": 28,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       57,
+       64
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 381,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       1,
+       1
+      ],
+      "reader": [
+       1,
+       1
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 382,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       2,
+       2
+      ],
+      "reader": [
+       2,
+       2
+      ],
+      "video": [
+       2,
+       2
+      ],
+      "mix": [
+       2,
+       2
+      ],
+      "wrong_image": [
+       2,
+       2
+      ],
+      "wrong_text": [
+       2,
+       2
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       2,
+       2
+      ],
+      "no_context": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "i": 383,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       0,
+       1
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       1
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       1
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 384,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       2,
+       2
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 385,
+     "lecture": 32,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 386,
+     "lecture": 32,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    }
+   ]
+  },
+  "novel": {
+   "wasser": {
+    "n": 512,
+    "prior": 0,
+    "exact": 195,
+    "image": [
+     412,
+     512
+    ],
+    "image_fit": true,
+    "clean": [
+     412,
+     512
+    ],
+    "clean_fit": true,
+    "scrambled": [
+     0,
+     0
+    ],
+    "scrambled_fit": false,
+    "other": [
+     0,
+     0
+    ],
+    "other_fit": true
+   },
+   "preise": {
+    "n": 512,
+    "prior": 13,
+    "exact": 215,
+    "image": [
+     424,
+     512
+    ],
+    "image_fit": true,
+    "clean": [
+     424,
+     512
+    ],
+    "clean_fit": true,
+    "scrambled": [
+     0,
+     0
+    ],
+    "scrambled_fit": false,
+    "other": [
+     10,
+     9
+    ],
+    "other_fit": true
+   },
+   "bilanz": {
+    "n": 512,
+    "prior": 61,
+    "exact": 202,
+    "image": [
+     422,
+     512
+    ],
+    "image_fit": true,
+    "clean": [
+     422,
+     512
+    ],
+    "clean_fit": true,
+    "scrambled": [
+     0,
+     0
+    ],
+    "scrambled_fit": false,
+    "other": [
+     0,
+     0
+    ],
+    "other_fit": true
+   },
+   "mischung": {
+    "n": 512,
+    "prior": 8,
+    "exact": 212,
+    "image": [
+     413,
+     512
+    ],
+    "image_fit": true,
+    "clean": [
+     413,
+     512
+    ],
+    "clean_fit": true,
+    "scrambled": [
+     0,
+     0
+    ],
+    "scrambled_fit": false,
+    "other": [
+     4,
+     4
+    ],
+    "other_fit": true
+   }
+  }
+ },
+ "next": "77d80d716bedb606ec1714fc56182afb5a9f423fd1063af755da73481a92c3fe",
+ "seconds": 51.915
+}

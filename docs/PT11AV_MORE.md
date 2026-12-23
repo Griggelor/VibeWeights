@@ -1,0 +1,9 @@
+# PT11AV · Kann der Schüler die Fehlerquelle selbst finden?
+
+23. Dezember 2026 · Zusatzversuch nach dem Hauptlauf, vor den neuen Aufgaben
+
+Im Hauptlauf entschieden sich die vier Schüler zusammen 4.596 Mal für Handschriften. Die vier Vergleichskopien hatten 5.956 solcher Blöcke. Mit neuen sprachlichen Hinweisen lagen die frei lernenden Schüler um 564 Antworten zurück. Im isolierten Lernversuch konnten sie aus abgelesenen Zahlen und Ergebnissen bei 15 von 16 Kombinationen aus Schüler und Aufgabe eine passende Funktion schätzen. Diese Funktionen blieben auf den Prüfkopien.
+
+Für jeden freien Endstand zwei Fortsetzungen zu je 8.192 Entscheidungen vorsehen. Beide bekommen zusätzlich vier neue Typen mit mehreren sprachlichen Beschreibungen. Hier gibt es ausschließlich handgeschriebene Eingaben und das richtige Ergebnis. Den Schülern die Zahlenwerte der Operanden auch nach der Auflösung vorenthalten. Sie dürfen ähnliche Beschreibungen über ein wiederkehrendes Unterrichtsangebot sammeln und einen neuen Rechner nach einer unabhängigen Bewährung in ihr Gedächtnis aufnehmen. Die Prüfung umfasst neue Hinweise ohne Angebotskennung, andere Zahlenkombinationen und andere Handschriften. Den Rechner auch mit alten Beschreibungen und ausdrücklich zugeordnetem Weg prüfen. Alte Prüfungen getrennt ausweisen. Die vier Aufgaben aus der ersten isolierten Prüfung bleiben ausgeschlossen.
+
+Eine Kopie behält die freie Wahl aus dem Hauptlauf. Die andere prüft bei regulären Aufgaben nach der Auflösung, welche Fehler mit korrekt gelesenen Zahlen vermieden worden wären. Die Häufigkeit dieser Fehler soll ihre nächste Wahl beeinflussen. Bei unklarer Ursache bleibt die bisherige Auswahl verfügbar. Beide Kopien haben dieselben Übungen und dieselben Rückmeldungen. Das ist eine gezielte Änderung der Lernumgebung durch uns. Wie viel Leseübung sich daraus ergibt, wird nicht vorgegeben. Die Bedingungen entstehen aus dem beobachteten Rückstand. Die Ergebnisse sind explorativ.
