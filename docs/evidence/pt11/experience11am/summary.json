@@ -1,0 +1,1608 @@
+{
+  "behavior": {
+    "bill": {
+      "answers": 16,
+      "probes": 114,
+      "steps": 1390
+    },
+    "changes": 80,
+    "choices": {
+      "ask": 4,
+      "direct": 52,
+      "full": 6,
+      "skip": 1,
+      "small": 33
+    },
+    "conflicts": 127,
+    "estimates": {
+      "current": {
+        "direction": 133,
+        "flip_brier": 0.018982863769772554,
+        "mse": 4.105172728491241e-06
+      },
+      "hidden": {
+        "direction": 130,
+        "flip_brier": 0.01903539882517992,
+        "mse": 8.88193584616146e-06
+      },
+      "observed": {
+        "direction": 121,
+        "flip_brier": 0.01938530578975763,
+        "mse": 1.1457412190666667e-05
+      },
+      "stale": {
+        "direction": 41,
+        "flip_brier": 0.01976668643869354,
+        "mse": 2.0520153144667927e-05
+      }
+    },
+    "fixed": {
+      "ask": 0.8777963879291678,
+      "direct": 0.8647056174802777,
+      "full": 0.8768064699866053,
+      "skip": 0.9211000125067323,
+      "small": 0.8676039676165224
+    },
+    "learned": 0.8711583010370143,
+    "oracle": 0.8541981024970988
+  },
+  "course": {
+    "arms": {
+      "error": {
+        "named": [
+          [
+            549,
+            644,
+            607
+          ],
+          [
+            549,
+            644,
+            605
+          ],
+          [
+            549,
+            614,
+            604
+          ],
+          [
+            549,
+            613,
+            604
+          ],
+          [
+            549,
+            664,
+            604
+          ]
+        ],
+        "savings": {
+          "joint": {
+            "direct": 0,
+            "n": 0,
+            "transfer": 0
+          },
+          "mix": {
+            "crossings": [
+              [
+                16,
+                null
+              ],
+              [
+                128,
+                null
+              ],
+              [
+                32,
+                32
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                128,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                64,
+                128
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "first": 11,
+            "held": 2
+          },
+          "transfer": {
+            "crossings": [
+              [
+                8,
+                null
+              ],
+              [
+                64,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                128,
+                null
+              ],
+              [
+                8,
+                64
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "first": 9,
+            "held": 1
+          }
+        },
+        "visits": 13015440
+      },
+      "gain": {
+        "named": [
+          [
+            548,
+            621,
+            613
+          ],
+          [
+            563,
+            621,
+            611
+          ],
+          [
+            563,
+            609,
+            611
+          ],
+          [
+            551,
+            606,
+            611
+          ],
+          [
+            554,
+            670,
+            609
+          ]
+        ],
+        "savings": {
+          "joint": {
+            "direct": 16,
+            "n": 1,
+            "transfer": 48
+          },
+          "mix": {
+            "crossings": [
+              [
+                32,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                64,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                64,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                16,
+                128
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "first": 11,
+            "held": 2
+          },
+          "transfer": {
+            "crossings": [
+              [
+                8,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                8,
+                32
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                32,
+                32
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "first": 10,
+            "held": 2
+          }
+        },
+        "visits": 13015440
+      },
+      "open": {
+        "named": [
+          [
+            559,
+            612,
+            609
+          ],
+          [
+            560,
+            612,
+            614
+          ],
+          [
+            560,
+            611,
+            616
+          ],
+          [
+            554,
+            606,
+            616
+          ],
+          [
+            551,
+            652,
+            613
+          ]
+        ],
+        "savings": {
+          "joint": {
+            "direct": 384,
+            "n": 3,
+            "transfer": 200
+          },
+          "mix": {
+            "crossings": [
+              [
+                8,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                16,
+                128
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                16,
+                128
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                16,
+                128
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "first": 11,
+            "held": 3
+          },
+          "transfer": {
+            "crossings": [
+              [
+                8,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                16,
+                128
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                16,
+                16
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                64,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                64,
+                null
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "first": 13,
+            "held": 3
+          }
+        },
+        "visits": 18819360
+      },
+      "private": {
+        "named": [
+          [
+            554,
+            620,
+            615
+          ],
+          [
+            557,
+            620,
+            614
+          ],
+          [
+            557,
+            618,
+            613
+          ],
+          [
+            557,
+            618,
+            613
+          ],
+          [
+            557,
+            672,
+            613
+          ]
+        ],
+        "savings": {
+          "joint": {
+            "direct": 128,
+            "n": 1,
+            "transfer": 24
+          },
+          "mix": {
+            "crossings": [
+              [
+                16,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                16,
+                128
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                128,
+                128
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                64,
+                null
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "first": 10,
+            "held": 3
+          },
+          "transfer": {
+            "crossings": [
+              [
+                8,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                64,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                8,
+                8
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                128,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                64,
+                null
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "first": 12,
+            "held": 1
+          }
+        },
+        "visits": 14423040
+      },
+      "shared": {
+        "named": [
+          [
+            550,
+            686,
+            528
+          ],
+          [
+            566,
+            643,
+            536
+          ],
+          [
+            548,
+            669,
+            532
+          ],
+          [
+            564,
+            646,
+            515
+          ],
+          [
+            566,
+            674,
+            512
+          ]
+        ],
+        "savings": {
+          "joint": {
+            "direct": 160,
+            "n": 2,
+            "transfer": 192
+          },
+          "mix": {
+            "crossings": [
+              [
+                8,
+                null
+              ],
+              [
+                64,
+                null
+              ],
+              [
+                16,
+                128
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                16,
+                32
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                16,
+                128
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                64,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "first": 12,
+            "held": 3
+          },
+          "transfer": {
+            "crossings": [
+              [
+                8,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                64,
+                128
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                32,
+                null
+              ],
+              [
+                8,
+                32
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                8,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                64,
+                null
+              ],
+              [
+                null,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                16,
+                null
+              ],
+              [
+                128,
+                null
+              ],
+              [
+                null,
+                null
+              ]
+            ],
+            "first": 13,
+            "held": 2
+          }
+        },
+        "visits": 43269120
+      }
+    },
+    "manifest": "8f919d7e125d39ec38e5b1cab0fa221dc9fb8374695237dbe5d25b540ca0e027",
+    "questions": {
+      "error": {
+        "bridge": {
+          "components": 16,
+          "distinct": 249,
+          "hits": [
+            2435,
+            2700,
+            2921,
+            2878,
+            2873
+          ]
+        },
+        "mix": {
+          "components": 16,
+          "distinct": 242,
+          "hits": [
+            2251,
+            2225,
+            2616,
+            2668,
+            2965
+          ]
+        },
+        "transfer": {
+          "components": 16,
+          "distinct": 238,
+          "hits": [
+            2433,
+            2446,
+            2402,
+            2279,
+            2370
+          ]
+        },
+        "uncertain": {
+          "components": 25,
+          "distinct": 203,
+          "hits": [
+            2161,
+            2391,
+            2385,
+            2395,
+            2802
+          ]
+        }
+      },
+      "ideal": {
+        "bridge": {
+          "components": 16,
+          "distinct": 250,
+          "hits": [
+            2251,
+            2810,
+            2849,
+            2792,
+            2949
+          ]
+        },
+        "mix": {
+          "components": 16,
+          "distinct": 250,
+          "hits": [
+            2188,
+            2919,
+            2930,
+            2988,
+            2935
+          ]
+        },
+        "transfer": {
+          "components": 16,
+          "distinct": 250,
+          "hits": [
+            2826,
+            2846,
+            2951,
+            2973,
+            2935
+          ]
+        },
+        "uncertain": {
+          "components": 18,
+          "distinct": 235,
+          "hits": [
+            2231,
+            2446,
+            2654,
+            2815,
+            2846
+          ]
+        }
+      }
+    }
+  },
+  "dreams": {
+    "revised": {
+      "cost": {
+        "audit_rows": 3584,
+        "challenge_pool_rows": 14336,
+        "experience_rows": 14336,
+        "rare_pool_rows": 28672,
+        "representative_rows": 3584,
+        "train_rows": 14336
+      },
+      "eligible": 28,
+      "insufficient_rare": 0,
+      "missing_newest": 4,
+      "no_distinct_route": 0,
+      "pass": 0,
+      "reject": 28,
+      "restored": 28,
+      "sets": {
+        "challenge": {
+          "brier_sum": 911.6997304735726,
+          "cases": 1792,
+          "mismatch": [
+            1169,
+            764
+          ],
+          "predicted_errors": [
+            814.13628209638,
+            533.7407172685265
+          ],
+          "prior_brier_sum": 634.023452098388,
+          "prior_mismatch": [
+            437,
+            454
+          ],
+          "prior_predicted_errors": [
+            443.1866014050974,
+            373.2595162673011
+          ]
+        },
+        "rare": {
+          "brier_sum": 735.9965145672998,
+          "cases": 1525,
+          "mismatch": [
+            840,
+            521
+          ],
+          "predicted_errors": [
+            715.1956840281059,
+            446.3822929019715
+          ],
+          "prior_brier_sum": 609.9501383398882,
+          "prior_mismatch": [
+            533,
+            429
+          ],
+          "prior_predicted_errors": [
+            495.12146241376513,
+            388.8324346265765
+          ]
+        },
+        "representative": {
+          "brier_sum": 1575.8811376387898,
+          "cases": 3584,
+          "mismatch": [
+            1631,
+            1045
+          ],
+          "predicted_errors": [
+            1642.384253464056,
+            1070.715821396944
+          ],
+          "prior_brier_sum": 1328.3987680592097,
+          "prior_mismatch": [
+            1135,
+            842
+          ],
+          "prior_predicted_errors": [
+            1124.6838596579405,
+            899.9878242082112
+          ]
+        }
+      },
+      "tasks": 32
+    },
+    "stable": {
+      "cost": {
+        "audit_rows": 8064,
+        "challenge_pool_rows": 32256,
+        "experience_rows": 32256,
+        "rare_pool_rows": 64512,
+        "representative_rows": 8064,
+        "train_rows": 32256
+      },
+      "eligible": 63,
+      "insufficient_rare": 0,
+      "missing_newest": 1,
+      "no_distinct_route": 0,
+      "pass": 0,
+      "reject": 63,
+      "restored": 63,
+      "sets": {
+        "challenge": {
+          "brier_sum": 2380.595497685722,
+          "cases": 4032,
+          "mismatch": [
+            2281,
+            2388
+          ],
+          "predicted_errors": [
+            1325.5413198509955,
+            1390.446529000801
+          ],
+          "prior_brier_sum": 931.5267475520222,
+          "prior_mismatch": [
+            581,
+            728
+          ],
+          "prior_predicted_errors": [
+            607.0567354315748,
+            731.0407109797311
+          ]
+        },
+        "rare": {
+          "brier_sum": 1748.6300704692999,
+          "cases": 3987,
+          "mismatch": [
+            1399,
+            1535
+          ],
+          "predicted_errors": [
+            1318.32126117572,
+            1372.3544496510153
+          ],
+          "prior_brier_sum": 1451.519989163305,
+          "prior_mismatch": [
+            1010,
+            1222
+          ],
+          "prior_predicted_errors": [
+            908.5461591499528,
+            1042.802613034892
+          ]
+        },
+        "representative": {
+          "brier_sum": 3310.3448454628606,
+          "cases": 8064,
+          "mismatch": [
+            2571,
+            2690
+          ],
+          "predicted_errors": [
+            2623.7407193129984,
+            2738.5701637916154
+          ],
+          "prior_brier_sum": 2297.792743521524,
+          "prior_mismatch": [
+            1565,
+            1860
+          ],
+          "prior_predicted_errors": [
+            1601.572426622909,
+            1899.7435299391304
+          ]
+        }
+      },
+      "tasks": 64
+    }
+  },
+  "goals": {
+    "bridges": false,
+    "camera": false,
+    "dream": false,
+    "generator": true,
+    "inspection": false,
+    "objects": false,
+    "regions": true,
+    "self": false,
+    "transfer": false
+  },
+  "lessons": {
+    "additional": {
+      "hard": {
+        "before": 0.6967777202658852,
+        "early": 0.6223845280598653,
+        "late": 0.7745626902233841,
+        "n": 96,
+        "subjects": [
+          1.084261496719952,
+          0.4697810925219989,
+          0.7696454814282012
+        ],
+        "ties": 0,
+        "wins_for_learned": 65
+      },
+      "initial": {
+        "before": 0.6967777202658852,
+        "early": 0.6116239229839343,
+        "late": 0.7438962762546774,
+        "n": 96,
+        "subjects": [
+          1.0659672131296938,
+          0.4729686142156023,
+          0.692753001418736
+        ],
+        "ties": 0,
+        "wins_for_learned": 53
+      },
+      "learned": {
+        "before": 0.6967777202658852,
+        "early": 0.6155418697460703,
+        "late": 0.7371671966010894,
+        "n": 96,
+        "subjects": [
+          1.070302536527923,
+          0.45741435001992714,
+          0.6837847032554181
+        ],
+        "ties": 96,
+        "wins_for_learned": 0
+      },
+      "random": {
+        "before": 0.6967777202658852,
+        "early": 0.6016764807921237,
+        "late": 0.7652673710199548,
+        "n": 96,
+        "subjects": [
+          1.088346011809909,
+          0.497269786274145,
+          0.7101863149758104
+        ],
+        "ties": 0,
+        "wins_for_learned": 58
+      }
+    },
+    "other_subjects": {
+      "hard": 0.6376610144772396,
+      "initial": 0.6299354740971206,
+      "learned": 0.6344027709779824,
+      "random": 0.6316768204889125
+    },
+    "primary": {
+      "hard": {
+        "before": 0.6706489368785928,
+        "early": 0.6200673003382556,
+        "late": 0.721238054513184,
+        "n": 12,
+        "subjects": [
+          0.9070012122293013,
+          0.48769599367375494,
+          0.7690169576364959
+        ],
+        "ties": 0,
+        "wins_for_learned": 5
+      },
+      "initial": {
+        "before": 0.6706489368785928,
+        "early": 0.6115597183022096,
+        "late": 0.7218159758212378,
+        "n": 12,
+        "subjects": [
+          1.0126294437724743,
+          0.48526104674766346,
+          0.6675574369435757
+        ],
+        "ties": 0,
+        "wins_for_learned": 6
+      },
+      "learned": {
+        "before": 0.6706489368785928,
+        "early": 0.6131748263713431,
+        "late": 0.7166003481725775,
+        "n": 12,
+        "subjects": [
+          1.024114463451957,
+          0.4372489170064106,
+          0.688437664059365
+        ],
+        "ties": 12,
+        "wins_for_learned": 0
+      },
+      "random": {
+        "before": 0.6706489368785928,
+        "early": 0.5945049682337001,
+        "late": 0.7398743161044697,
+        "n": 12,
+        "subjects": [
+          1.0475030443409512,
+          0.5061939570992149,
+          0.6659259468732432
+        ],
+        "ties": 0,
+        "wins_for_learned": 8
+      }
+    }
+  },
+  "objects": {
+    "roboch1": {
+      "chosen": "state",
+      "controls": [
+        {
+          "brier": [
+            0.19834237803064972,
+            0.015014291794755915,
+            0
+          ],
+          "mm": 3.6241722510687238,
+          "n": 1313,
+          "positives": [
+            1129,
+            20,
+            0
+          ]
+        },
+        {
+          "brier": [
+            0.07996953541507996,
+            0.015232292460015232,
+            0
+          ],
+          "mm": 5.563391558550239,
+          "n": 1313,
+          "positives": [
+            1129,
+            20,
+            0
+          ]
+        }
+      ],
+      "gate": "open",
+      "selected": {
+        "brier": [
+          0.12272496559917326,
+          0.012751482233226885,
+          0
+        ],
+        "mm": 15.869173069426228,
+        "n": 1313,
+        "positives": [
+          1129,
+          20,
+          0
+        ]
+      }
+    },
+    "roboch3": {
+      "chosen": "state",
+      "controls": [
+        {
+          "brier": [
+            0.43053157983619716,
+            0.015178176658381571,
+            0.018627450980392157
+          ],
+          "mm": 4.245021626566007,
+          "n": 1020,
+          "positives": [
+            39,
+            13,
+            19
+          ]
+        },
+        {
+          "brier": [
+            0.022549019607843137,
+            0.012745098039215686,
+            0.00784313725490196
+          ],
+          "mm": 6.293293384983063,
+          "n": 1020,
+          "positives": [
+            39,
+            13,
+            19
+          ]
+        }
+      ],
+      "gate": "fail",
+      "selected": {
+        "brier": [
+          0.16984264860379342,
+          0.038476271244580564,
+          0.018627450980392157
+        ],
+        "mm": 55.71107698920895,
+        "n": 1020,
+        "positives": [
+          39,
+          13,
+          19
+        ]
+      }
+    },
+    "roboch4": {
+      "chosen": "state",
+      "controls": [
+        {
+          "brier": [
+            0.2227652027545803,
+            0.08396948698263294,
+            0.22724126577750245
+          ],
+          "mm": 11.287576105636179,
+          "n": 868,
+          "positives": [
+            279,
+            76,
+            1
+          ]
+        },
+        {
+          "brier": [
+            0.09331797235023041,
+            0.08755760368663594,
+            0.001152073732718894
+          ],
+          "mm": 18.40057629260758,
+          "n": 868,
+          "positives": [
+            279,
+            76,
+            1
+          ]
+        }
+      ],
+      "gate": "fail",
+      "selected": {
+        "brier": [
+          0.47989269873559154,
+          0.10653717419181681,
+          0.36616129290382154
+        ],
+        "mm": 26.91684582549337,
+        "n": 868,
+        "positives": [
+          279,
+          76,
+          1
+        ]
+      }
+    },
+    "roboch5": {
+      "chosen": "combined",
+      "controls": [
+        {
+          "brier": [
+            0.3622346074264117,
+            0.010117273138400593,
+            0.33228308907705095
+          ],
+          "mm": 4.464376559630812,
+          "n": 979,
+          "positives": [
+            514,
+            10,
+            429
+          ]
+        },
+        {
+          "brier": [
+            0.02247191011235955,
+            0.010214504596527068,
+            0.009193054136874362
+          ],
+          "mm": 6.66479357068693,
+          "n": 979,
+          "positives": [
+            514,
+            10,
+            429
+          ]
+        }
+      ],
+      "gate": "fail",
+      "selected": {
+        "brier": [
+          0.13974460384749657,
+          0.020047005345632238,
+          0.08103100024060575
+        ],
+        "mm": 9.42332752591068,
+        "n": 979,
+        "positives": [
+          514,
+          10,
+          429
+        ]
+      }
+    }
+  },
+  "observation": {
+    "tracks": {
+      "learned": {
+        "abstain": 3288,
+        "hit": 4613,
+        "miss": 990,
+        "n": 14095,
+        "other": 5204,
+        "region_descriptors": 29394,
+        "searches": 450,
+        "utility": -620.394
+      },
+      "previous": {
+        "abstain": 3435,
+        "hit": 4529,
+        "miss": 941,
+        "n": 14095,
+        "other": 5190,
+        "region_descriptors": 0,
+        "searches": 0,
+        "utility": -661
+      },
+      "search": {
+        "abstain": 2296,
+        "hit": 4777,
+        "miss": 1707,
+        "n": 14095,
+        "other": 5315,
+        "region_descriptors": 230509,
+        "searches": 3435,
+        "utility": -768.5089999999999
+      }
+    },
+    "views": {
+      "both": {
+        "camera1_reads": 77,
+        "camera5_reads": 77,
+        "correct": 50,
+        "extra_reads": 77,
+        "key": "both",
+        "n": 77,
+        "utility": 16.84,
+        "wrong": 27
+      },
+      "camera1": {
+        "camera1_reads": 77,
+        "camera5_reads": 0,
+        "correct": 43,
+        "extra_reads": 0,
+        "key": "camera1",
+        "n": 77,
+        "utility": 9,
+        "wrong": 34
+      },
+      "camera5": {
+        "camera1_reads": 0,
+        "camera5_reads": 77,
+        "correct": 42,
+        "extra_reads": 0,
+        "key": "camera5",
+        "n": 77,
+        "utility": 7,
+        "wrong": 35
+      },
+      "learned": {
+        "camera1_reads": 77,
+        "camera5_reads": 0,
+        "correct": 43,
+        "extra_reads": 0,
+        "key": "learned",
+        "n": 77,
+        "utility": 9,
+        "wrong": 34
+      },
+      "teacher": {
+        "camera1_reads": 77,
+        "camera5_reads": 77,
+        "correct": 54,
+        "extra_reads": 77,
+        "key": "teacher",
+        "n": 77,
+        "utility": 24.84,
+        "wrong": 23
+      }
+    }
+  }
+}
