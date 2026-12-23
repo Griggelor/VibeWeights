@@ -1,0 +1,5 @@
+# PT11AX · Nachversuch nach den ersten Ergebnissen
+
+In der ersten Auswertung war das Nachfragen trotz besserer Trefferquote teuer. Der Schüler verwechselt einen niedrigen Punktwert mit einer hohen Fehlerwahrscheinlichkeit. Die 54 gespeicherten Wege ergeben auf dem Übungsbereich 41 verschiedene Zahlenfolgen. Für den Nachversuch werden solche Doppelungen wie in der ergänzenden Auswertung zusammengefasst.
+
+Neue Folgen mit Startwert um 100.000 erhöht und wieder 4.096 Situationen pro Linie. Eine Antwort ist jetzt immer gefordert. Alle Verfahren erhalten dieselben späteren Auflösungen. Der Schüler schätzt je Zehntel seines höchsten Punktwerts und bei Erstkontakt getrennt, wie oft seine vorläufige Wahl bisher falsch war. Er beginnt mit je einem gedachten Treffer und Fehler. Bei geschätztem Fehlerrisiko über dem Preis von 0,25 fragt er nach. Das ist eine optimistische Grenze, denn eine Rückfrage kann auch scheitern. Vergleich mit pauschaler Unsicherheit, zufälliger Verteilung derselben Anzahl Fragen und Verzicht auf Fragen. Alle Verfahren starten ohne die Rückmeldungen der ersten Prüfung. Der Nachversuch ändert die vier gespeicherten Schüler nicht.
