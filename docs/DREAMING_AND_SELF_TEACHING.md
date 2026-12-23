@@ -2,6 +2,8 @@
 
 23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md)
 
+> **PT11AS · 23. Dezember 2026.** Eine [gemeinsame Kopie](COURSE11AS.md) verdichtet 1.536 Zahlen aus getrennten Übergangsschichten auf 960. Auf älteren Ketten trifft der Traum mit eigenen Zweischrittvorschlägen nach weiterer Erfahrung 67,64 %, die Pause 70,71 % und die Wiederholung bestätigter Einzelwerte 87,57 %. Die früheren Spezialisten bleiben verfügbar. [Ergebnisse](PT11AS_RESULTS.md).
+
 > **PT11AR · 23. Dezember 2026.** [Lehrerwahl vor dem Traum](COURSE11AR.md) vergleicht fünf Anbieter, vertauschte Zuständigkeiten, echte Beobachtungen und eine Pause. Nach weiteren 60 Lernschritten wird erneut geprüft, welche Wirkung bestehen bleibt. Mit gewähltem Lehrer bleiben gegenüber dem Auslassen auf neuen KTH-Fällen 4,02 % weniger Fehler. Der Fehler auf den früheren EPFL-Fällen steigt um 2,41 %. Die Kopie bleibt getrennt. [Ergebnisse](PT11AR_RESULTS.md).
 
 > **PT11AQ · 23. Dezember 2026.** [Tiefere eigene Durchläufe](COURSE11AQ.md) liefern während einer privaten Traumphase Vorhersagen für kürzere Durchläufe. Der tiefste Lehrer bleibt eingefroren. Bei Sensoren schlägt der schnelle Pfad nach dem Traum in nur einer von vier Linien alle Kontrollen. Frühere Spezialisten, Wachzustand und Traumkopie bleiben getrennt. [Ergebnisse](PT11AQ_RESULTS.md) · [Dory als möglicher Gast](DORY2_ASSESSMENT.md).

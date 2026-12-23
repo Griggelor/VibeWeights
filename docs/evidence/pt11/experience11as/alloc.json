@@ -1,0 +1,74 @@
+[
+  {
+    "allocation": "4c47506036b19dff3a08c4d4e8c28fbb0fe22f7319d78218dc9763ad66eaeba6",
+    "calls": 665,
+    "count": 2660,
+    "expected": "120404041fcc3e1f858f5b44e03b1cdf20c1d1ab598c52af38742c48f01867b0",
+    "policy_seconds": 0.0067653990000735575,
+    "seed": 16521,
+    "split": "test"
+  },
+  {
+    "allocation": "17ad8f6481057719f0c368819723887e6919a6c76afdbf6b2e601fa9fa7fc1b2",
+    "calls": 5,
+    "count": 21,
+    "expected": "08b8be04b4d8824ad4abf9473a91b90a95f691ebdfd00541f9acd6c2e52d5ffc",
+    "policy_seconds": 0.00018384399993465195,
+    "seed": 16521,
+    "split": "external"
+  },
+  {
+    "allocation": "5f7cbb57f64cda1762ae6e75e05b143e9e928e4b08c5fc20b8dca98541b3839a",
+    "calls": 665,
+    "count": 2660,
+    "expected": "cb57cbc34767f177303d35685c0d8fbfbed4b2e7729ed65ee0e7bfff10551f02",
+    "policy_seconds": 0.006719124000028387,
+    "seed": 16522,
+    "split": "test"
+  },
+  {
+    "allocation": "6f8722a47ce3e201728a471073f5a476cc6f93bf927cad222850cec15a5a3d83",
+    "calls": 5,
+    "count": 21,
+    "expected": "ab845394653f685e7e6308acacfe3906c8132aa302204a0be2732c780f58180f",
+    "policy_seconds": 0.00020449199996619427,
+    "seed": 16522,
+    "split": "external"
+  },
+  {
+    "allocation": "7f990d04f5f8b5546309b83ac80f0a6ba00d3b148ab7464382b54cd3ec7c27bb",
+    "calls": 665,
+    "count": 2660,
+    "expected": "c6d8827fcc1ab5dac75856c34a55c628aad4c1a7a92198b737fca66ec4fe2cf5",
+    "policy_seconds": 0.006793634000018756,
+    "seed": 17521,
+    "split": "test"
+  },
+  {
+    "allocation": "40da5640d4b0ebced3bacdf004d4aedbc26817559d17523f16d6f75237cc338f",
+    "calls": 5,
+    "count": 21,
+    "expected": "2b7b2a30dd9487c0033992a3f801426729ecb0b425f144f21823b203ec3ae172",
+    "policy_seconds": 0.00017818200001329387,
+    "seed": 17521,
+    "split": "external"
+  },
+  {
+    "allocation": "ae6a0ebb490a37ee729fa1ee6625108b34e5aca8cbee9aca421e52a540a230c8",
+    "calls": 665,
+    "count": 2660,
+    "expected": "10284da19f706039748517e88bf124c5e92032357f404ff0b8e894293f365de3",
+    "policy_seconds": 0.006706579000024249,
+    "seed": 17522,
+    "split": "test"
+  },
+  {
+    "allocation": "91d1577b006a82a343e9a3f32725fd33186e3f122550185adc357151f2bfb893",
+    "calls": 5,
+    "count": 21,
+    "expected": "69d6e8e1f6b415fbaebd69bf15c5f8ec3a4ef2dca869ed187d137788b2ab2247",
+    "policy_seconds": 0.00017768099996828823,
+    "seed": 17522,
+    "split": "external"
+  }
+]

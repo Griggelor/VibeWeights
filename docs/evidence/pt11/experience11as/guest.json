@@ -1,0 +1,1346 @@
+[
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      19.7402267,
+      17.8575554,
+      16.7221832,
+      17.1127834
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->B, C->D, D->C. What is the output for A (A/B/C/D)? Answer:",
+    "row": 0,
+    "seconds": 4.5881163,
+    "tokens": 39,
+    "top": 1349,
+    "visible": 3,
+    "world": 0
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.0509529,
+      18.214365,
+      17.3866405,
+      17.4762917
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->D, D->C. What is the output for B (A/B/C/D)? Answer:",
+    "row": 1,
+    "seconds": 4.26333549,
+    "tokens": 35,
+    "top": 1398,
+    "visible": 2,
+    "world": 0
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.5752964,
+      18.1928558,
+      18.6157799,
+      21.1619797
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->C, A->A, B->B. What is the output for C (A/B/C/D)? Answer:",
+    "row": 2,
+    "seconds": 4.59420238,
+    "tokens": 39,
+    "top": 1407,
+    "visible": 3,
+    "world": 0
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.769413,
+      16.000103,
+      19.3527031,
+      18.4247475
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->A, B->B. What is the output for D (A/B/C/D)? Answer:",
+    "row": 3,
+    "seconds": 4.14901662,
+    "tokens": 35,
+    "top": 1359,
+    "visible": 2,
+    "world": 0
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.5257626,
+      16.8058224,
+      20.614748,
+      16.5560837
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->D, C->B, D->A. What is the output for A (A/B/C/D)? Answer:",
+    "row": 4,
+    "seconds": 4.60832383,
+    "tokens": 39,
+    "top": 1359,
+    "visible": 3,
+    "world": 0
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.4519119,
+      17.5902443,
+      18.6263809,
+      18.370594
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->B, D->A. What is the output for B (A/B/C/D)? Answer:",
+    "row": 5,
+    "seconds": 4.12810721,
+    "tokens": 35,
+    "top": 1359,
+    "visible": 2,
+    "world": 0
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.1993713,
+      21.2374153,
+      16.3126755,
+      17.6128635
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->A, A->C, B->D. What is the output for C (A/B/C/D)? Answer:",
+    "row": 6,
+    "seconds": 4.58254565,
+    "tokens": 39,
+    "top": 1398,
+    "visible": 3,
+    "world": 0
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.5854225,
+      18.6246834,
+      18.4573059,
+      17.4398766
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->C, B->D. What is the output for D (A/B/C/D)? Answer:",
+    "row": 7,
+    "seconds": 4.15233606,
+    "tokens": 35,
+    "top": 1398,
+    "visible": 2,
+    "world": 0
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.7513981,
+      18.0536461,
+      16.1690521,
+      19.0472717
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->C, C->D. What is the output for A (A/B/C/D)? Answer:",
+    "row": 0,
+    "seconds": 4.14239844,
+    "tokens": 35,
+    "top": 1407,
+    "visible": 2,
+    "world": 1
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.0367775,
+      18.0372353,
+      20.7569237,
+      17.5675735
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->D, D->B, A->A. What is the output for B (A/B/C/D)? Answer:",
+    "row": 1,
+    "seconds": 4.57857354,
+    "tokens": 39,
+    "top": 1359,
+    "visible": 3,
+    "world": 1
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.7576218,
+      17.8095474,
+      18.8821964,
+      18.9739952
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->B, A->A. What is the output for C (A/B/C/D)? Answer:",
+    "row": 2,
+    "seconds": 4.17911483,
+    "tokens": 35,
+    "top": 1407,
+    "visible": 2,
+    "world": 1
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.3783932,
+      21.8957253,
+      13.5078897,
+      18.2148514
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->A, B->C, C->D. What is the output for D (A/B/C/D)? Answer:",
+    "row": 3,
+    "seconds": 4.56090096,
+    "tokens": 39,
+    "top": 1398,
+    "visible": 3,
+    "world": 1
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.3306828,
+      18.3166847,
+      16.8920708,
+      19.8182011
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->C, C->A. What is the output for A (A/B/C/D)? Answer:",
+    "row": 4,
+    "seconds": 4.13281356,
+    "tokens": 35,
+    "top": 1407,
+    "visible": 2,
+    "world": 1
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.6846809,
+      18.1663494,
+      21.7282181,
+      16.3728771
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->A, D->B, A->D. What is the output for B (A/B/C/D)? Answer:",
+    "row": 5,
+    "seconds": 4.56274401,
+    "tokens": 39,
+    "top": 1359,
+    "visible": 3,
+    "world": 1
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.0068836,
+      17.7384434,
+      18.5564346,
+      17.6412296
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->B, A->D. What is the output for C (A/B/C/D)? Answer:",
+    "row": 6,
+    "seconds": 4.19697689,
+    "tokens": 35,
+    "top": 1359,
+    "visible": 2,
+    "world": 1
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.8159237,
+      21.9239349,
+      15.700572,
+      17.4603386
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->D, B->C, C->A. What is the output for D (A/B/C/D)? Answer:",
+    "row": 7,
+    "seconds": 4.57042149,
+    "tokens": 39,
+    "top": 1398,
+    "visible": 3,
+    "world": 1
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      19.4957848,
+      18.1847954,
+      17.5491848,
+      19.3170795
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->C, C->B, D->D. What is the output for A (A/B/C/D)? Answer:",
+    "row": 0,
+    "seconds": 4.58526243,
+    "tokens": 39,
+    "top": 1349,
+    "visible": 3,
+    "world": 2
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.7470989,
+      18.0306358,
+      17.6525707,
+      17.0901051
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->B, D->D. What is the output for B (A/B/C/D)? Answer:",
+    "row": 1,
+    "seconds": 4.12021365,
+    "tokens": 35,
+    "top": 1349,
+    "visible": 2,
+    "world": 2
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.8799782,
+      21.2058868,
+      17.05439,
+      20.4212151
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->D, A->A, B->C. What is the output for C (A/B/C/D)? Answer:",
+    "row": 2,
+    "seconds": 4.57964997,
+    "tokens": 39,
+    "top": 1398,
+    "visible": 3,
+    "world": 2
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.5691566,
+      18.8377876,
+      16.8415813,
+      19.4831009
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->A, B->C. What is the output for D (A/B/C/D)? Answer:",
+    "row": 3,
+    "seconds": 4.14282378,
+    "tokens": 35,
+    "top": 1407,
+    "visible": 2,
+    "world": 2
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      19.4600105,
+      18.0916462,
+      17.7373257,
+      18.1600437
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->D, C->C, D->B. What is the output for A (A/B/C/D)? Answer:",
+    "row": 4,
+    "seconds": 4.61976282,
+    "tokens": 39,
+    "top": 1349,
+    "visible": 3,
+    "world": 2
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.8135509,
+      18.1788902,
+      17.6202621,
+      17.747385
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->C, D->B. What is the output for B (A/B/C/D)? Answer:",
+    "row": 5,
+    "seconds": 4.13322411,
+    "tokens": 35,
+    "top": 1349,
+    "visible": 2,
+    "world": 2
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.609354,
+      17.5705547,
+      20.6379204,
+      17.6579056
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->B, A->A, B->D. What is the output for C (A/B/C/D)? Answer:",
+    "row": 6,
+    "seconds": 4.6214602,
+    "tokens": 39,
+    "top": 1359,
+    "visible": 3,
+    "world": 2
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.557972,
+      18.3491459,
+      19.8838425,
+      17.2544632
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->A, B->D. What is the output for D (A/B/C/D)? Answer:",
+    "row": 7,
+    "seconds": 4.12420635,
+    "tokens": 35,
+    "top": 1359,
+    "visible": 2,
+    "world": 2
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.5151329,
+      17.1629848,
+      17.6769466,
+      19.1410942
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->B, C->A. What is the output for A (A/B/C/D)? Answer:",
+    "row": 0,
+    "seconds": 4.14015691,
+    "tokens": 35,
+    "top": 1407,
+    "visible": 2,
+    "world": 3
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.5797157,
+      20.8548584,
+      16.9973812,
+      18.5589924
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->A, D->D, A->C. What is the output for B (A/B/C/D)? Answer:",
+    "row": 1,
+    "seconds": 4.61278081,
+    "tokens": 39,
+    "top": 1398,
+    "visible": 3,
+    "world": 3
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.6888847,
+      18.968399,
+      17.7296715,
+      17.8967819
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->D, A->C. What is the output for C (A/B/C/D)? Answer:",
+    "row": 2,
+    "seconds": 4.17930377,
+    "tokens": 35,
+    "top": 1398,
+    "visible": 2,
+    "world": 3
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.3188629,
+      17.5658283,
+      17.3538017,
+      20.5523376
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->C, B->B, C->A. What is the output for D (A/B/C/D)? Answer:",
+    "row": 3,
+    "seconds": 4.60759539,
+    "tokens": 39,
+    "top": 1407,
+    "visible": 3,
+    "world": 3
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.3828011,
+      17.9828835,
+      16.4395828,
+      18.0218887
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->D, C->C. What is the output for A (A/B/C/D)? Answer:",
+    "row": 4,
+    "seconds": 4.1822523,
+    "tokens": 35,
+    "top": 1349,
+    "visible": 2,
+    "world": 3
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.0097828,
+      17.5208702,
+      18.5872345,
+      20.9611797
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->C, D->A, A->B. What is the output for B (A/B/C/D)? Answer:",
+    "row": 5,
+    "seconds": 4.6049301,
+    "tokens": 39,
+    "top": 1407,
+    "visible": 3,
+    "world": 3
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.7101994,
+      16.8208427,
+      18.7763443,
+      19.1674824
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->A, A->B. What is the output for C (A/B/C/D)? Answer:",
+    "row": 6,
+    "seconds": 4.16084416,
+    "tokens": 35,
+    "top": 1407,
+    "visible": 2,
+    "world": 3
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      20.8742504,
+      17.7666512,
+      19.1813393,
+      17.446949
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->B, B->D, C->C. What is the output for D (A/B/C/D)? Answer:",
+    "row": 7,
+    "seconds": 4.59379737,
+    "tokens": 39,
+    "top": 1349,
+    "visible": 3,
+    "world": 3
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.5694447,
+      17.1725178,
+      20.9414482,
+      16.4121475
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->B, C->D, D->A. What is the output for A (A/B/C/D)? Answer:",
+    "row": 0,
+    "seconds": 4.60665122,
+    "tokens": 39,
+    "top": 1359,
+    "visible": 3,
+    "world": 4
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.8508835,
+      18.9536877,
+      17.7968216,
+      17.2165413
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->D, D->A. What is the output for B (A/B/C/D)? Answer:",
+    "row": 1,
+    "seconds": 4.18644137,
+    "tokens": 35,
+    "top": 1398,
+    "visible": 2,
+    "world": 4
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.5692825,
+      18.4100037,
+      17.5498524,
+      21.4522095
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->A, A->C, B->B. What is the output for C (A/B/C/D)? Answer:",
+    "row": 2,
+    "seconds": 4.58976045,
+    "tokens": 39,
+    "top": 1407,
+    "visible": 3,
+    "world": 4
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.8117428,
+      16.9240875,
+      18.3025627,
+      19.4551525
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->C, B->B. What is the output for D (A/B/C/D)? Answer:",
+    "row": 3,
+    "seconds": 4.15572136,
+    "tokens": 35,
+    "top": 1407,
+    "visible": 2,
+    "world": 4
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.5028591,
+      17.8236446,
+      16.3674488,
+      21.3167267
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->C, C->A, D->B. What is the output for A (A/B/C/D)? Answer:",
+    "row": 4,
+    "seconds": 4.56509712,
+    "tokens": 39,
+    "top": 1407,
+    "visible": 3,
+    "world": 4
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.6841412,
+      17.4885101,
+      18.9785385,
+      18.4811401
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->A, D->B. What is the output for B (A/B/C/D)? Answer:",
+    "row": 5,
+    "seconds": 4.13812513,
+    "tokens": 35,
+    "top": 1359,
+    "visible": 2,
+    "world": 4
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      20.4855042,
+      16.5269032,
+      17.7098389,
+      18.4405327
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->B, A->D, B->C. What is the output for C (A/B/C/D)? Answer:",
+    "row": 6,
+    "seconds": 4.55230434,
+    "tokens": 39,
+    "top": 1349,
+    "visible": 3,
+    "world": 4
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.8542576,
+      19.254509,
+      18.4047318,
+      17.622963
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->D, B->C. What is the output for D (A/B/C/D)? Answer:",
+    "row": 7,
+    "seconds": 4.15743286,
+    "tokens": 35,
+    "top": 1398,
+    "visible": 2,
+    "world": 4
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.2002659,
+      17.443779,
+      16.0758514,
+      19.1885262
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->B, C->C. What is the output for A (A/B/C/D)? Answer:",
+    "row": 0,
+    "seconds": 4.17686759,
+    "tokens": 35,
+    "top": 1407,
+    "visible": 2,
+    "world": 5
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.1329117,
+      20.4849377,
+      18.2419872,
+      16.4714508
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->C, D->A, A->D. What is the output for B (A/B/C/D)? Answer:",
+    "row": 1,
+    "seconds": 4.59934071,
+    "tokens": 39,
+    "top": 1398,
+    "visible": 3,
+    "world": 5
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.9486675,
+      18.7431946,
+      17.7518883,
+      17.4173183
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->A, A->D. What is the output for C (A/B/C/D)? Answer:",
+    "row": 2,
+    "seconds": 4.15350649,
+    "tokens": 35,
+    "top": 1398,
+    "visible": 2,
+    "world": 5
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      21.204771,
+      16.7414742,
+      16.7762775,
+      18.1918278
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->D, B->B, C->C. What is the output for D (A/B/C/D)? Answer:",
+    "row": 3,
+    "seconds": 4.59412631,
+    "tokens": 39,
+    "top": 1349,
+    "visible": 3,
+    "world": 5
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.1604652,
+      17.5642662,
+      17.1480846,
+      19.4289322
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->C, C->B. What is the output for A (A/B/C/D)? Answer:",
+    "row": 4,
+    "seconds": 4.19561547,
+    "tokens": 35,
+    "top": 1407,
+    "visible": 2,
+    "world": 5
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.4612598,
+      18.5478745,
+      20.803051,
+      17.0850353
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->B, D->D, A->A. What is the output for B (A/B/C/D)? Answer:",
+    "row": 5,
+    "seconds": 4.63181377,
+    "tokens": 39,
+    "top": 1359,
+    "visible": 3,
+    "world": 5
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.2733459,
+      18.8042736,
+      17.8901215,
+      17.1838436
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->D, A->A. What is the output for C (A/B/C/D)? Answer:",
+    "row": 6,
+    "seconds": 4.22540591,
+    "tokens": 35,
+    "top": 1398,
+    "visible": 2,
+    "world": 5
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.9795628,
+      17.1498585,
+      15.714901,
+      21.3089027
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->A, B->C, C->B. What is the output for D (A/B/C/D)? Answer:",
+    "row": 7,
+    "seconds": 4.63090848,
+    "tokens": 39,
+    "top": 1407,
+    "visible": 3,
+    "world": 5
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.6160393,
+      17.6319809,
+      20.6306591,
+      18.1080742
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->A, C->B, D->D. What is the output for A (A/B/C/D)? Answer:",
+    "row": 0,
+    "seconds": 4.6145505,
+    "tokens": 39,
+    "top": 1359,
+    "visible": 3,
+    "world": 6
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.7470989,
+      18.0306358,
+      17.6525707,
+      17.0901051
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->B, D->D. What is the output for B (A/B/C/D)? Answer:",
+    "row": 1,
+    "seconds": 4.19451198,
+    "tokens": 35,
+    "top": 1349,
+    "visible": 2,
+    "world": 6
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.3248234,
+      20.8357944,
+      17.6952839,
+      20.1608791
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->D, A->C, B->A. What is the output for C (A/B/C/D)? Answer:",
+    "row": 2,
+    "seconds": 4.68210411,
+    "tokens": 39,
+    "top": 1398,
+    "visible": 3,
+    "world": 6
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.4838238,
+      18.954689,
+      17.9088612,
+      19.303566
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->C, B->A. What is the output for D (A/B/C/D)? Answer:",
+    "row": 3,
+    "seconds": 4.19386313,
+    "tokens": 35,
+    "top": 1407,
+    "visible": 2,
+    "world": 6
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.0073051,
+      18.3099518,
+      18.3175316,
+      20.536129
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->A, C->C, D->B. What is the output for A (A/B/C/D)? Answer:",
+    "row": 4,
+    "seconds": 4.65784949,
+    "tokens": 39,
+    "top": 1407,
+    "visible": 3,
+    "world": 6
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.8135509,
+      18.1788902,
+      17.6202621,
+      17.747385
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->C, D->B. What is the output for B (A/B/C/D)? Answer:",
+    "row": 5,
+    "seconds": 4.19783059,
+    "tokens": 35,
+    "top": 1349,
+    "visible": 2,
+    "world": 6
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.5917053,
+      16.9515915,
+      20.0455608,
+      19.2567863
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->B, A->D, B->A. What is the output for C (A/B/C/D)? Answer:",
+    "row": 6,
+    "seconds": 4.61421315,
+    "tokens": 39,
+    "top": 1359,
+    "visible": 3,
+    "world": 6
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.8991108,
+      18.6409626,
+      19.9430618,
+      17.3462753
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->D, B->A. What is the output for D (A/B/C/D)? Answer:",
+    "row": 7,
+    "seconds": 4.16230966,
+    "tokens": 35,
+    "top": 1359,
+    "visible": 2,
+    "world": 6
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.0874214,
+      17.9599304,
+      17.4888191,
+      17.7039795
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->D, C->A. What is the output for A (A/B/C/D)? Answer:",
+    "row": 0,
+    "seconds": 4.15956178,
+    "tokens": 35,
+    "top": 1398,
+    "visible": 2,
+    "world": 7
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.3589325,
+      18.6804638,
+      17.0490551,
+      21.6896706
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->A, D->B, A->C. What is the output for B (A/B/C/D)? Answer:",
+    "row": 1,
+    "seconds": 4.59355365,
+    "tokens": 39,
+    "top": 1407,
+    "visible": 3,
+    "world": 7
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.9566517,
+      17.7114868,
+      17.0619087,
+      19.4812374
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->B, A->C. What is the output for C (A/B/C/D)? Answer:",
+    "row": 2,
+    "seconds": 4.20202894,
+    "tokens": 35,
+    "top": 1407,
+    "visible": 2,
+    "world": 7
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      16.5129223,
+      22.0107994,
+      15.8348045,
+      17.5246811
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->C, B->D, C->A. What is the output for D (A/B/C/D)? Answer:",
+    "row": 3,
+    "seconds": 4.64534914,
+    "tokens": 39,
+    "top": 1398,
+    "visible": 3,
+    "world": 7
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      18.7317734,
+      17.1902504,
+      17.997921,
+      18.3768711
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given B->B, C->D. What is the output for A (A/B/C/D)? Answer:",
+    "row": 4,
+    "seconds": 4.18459017,
+    "tokens": 35,
+    "top": 1349,
+    "visible": 2,
+    "world": 7
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.5763721,
+      20.537466,
+      17.1250401,
+      17.8600769
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given C->D, D->C, A->A. What is the output for B (A/B/C/D)? Answer:",
+    "row": 5,
+    "seconds": 4.6278516,
+    "tokens": 39,
+    "top": 1398,
+    "visible": 3,
+    "world": 7
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.4121914,
+      19.4379635,
+      17.5319881,
+      18.0585022
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given D->C, A->A. What is the output for C (A/B/C/D)? Answer:",
+    "row": 6,
+    "seconds": 4.15396265,
+    "tokens": 35,
+    "top": 1398,
+    "visible": 2,
+    "world": 7
+  },
+  {
+    "ids": [
+      1349,
+      1398,
+      1359,
+      1407
+    ],
+    "logits": [
+      17.3699341,
+      16.0715008,
+      22.6951523,
+      17.4898643
+    ],
+    "prompt": "A permutation of A B C D uses each output once. Given A->A, B->B, C->D. What is the output for D (A/B/C/D)? Answer:",
+    "row": 7,
+    "seconds": 4.6174195,
+    "tokens": 39,
+    "top": 1359,
+    "visible": 3,
+    "world": 7
+  }
+]

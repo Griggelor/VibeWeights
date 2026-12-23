@@ -1,0 +1,73 @@
+name: PT11AS movie causal computation on motion events
+on:
+  push:
+    branches: [research/pt11as-experience]
+    paths: ['scripts/movie11as.py', 'scripts/film11as.py', '.github/workflows/pt11as-movie.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  movie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install numpy==2.3.5 pillow==13.0.0 av==16.1.0
+      - name: Fetch original recordings and protected lineage data
+        run: |
+          mkdir -p kth
+          (
+          cd kth
+          fetch_recording() {
+            local archive="$1"
+            for attempt in 1 2 3; do
+              if curl --http1.1 -fsSL --connect-timeout 20 --max-time 1200 --speed-time 90 --speed-limit 1024 --continue-at - -o "$archive" "https://www.csc.kth.se/cvap/actions/$archive"; then
+                echo "received $archive"
+                return 0
+              else
+                local result=$?
+                if [[ $result == 33 || $result == 36 ]]; then
+                  rm -f -- "$archive"
+                fi
+                sleep 4
+              fi
+            done
+            return 1
+          }
+          export -f fetch_recording
+          printf '%s\n' boxing.zip handwaving.zip handclapping.zip walking.zip jogging.zip running.zip | xargs -P 6 -n 1 bash -c 'fetch_recording "$1"' _
+          sha256sum *
+          ) &
+          actions=$!
+          curl -fsSL --retry 3 --retry-all-errors --max-time 180 -o vtest.avi https://raw.githubusercontent.com/opencv/opencv/49486f61fb25722cbcf586b7f4320921d46fb38e/samples/data/vtest.avi &
+          vtest=$!
+          (
+          curl --http1.1 -fsSL --retry 3 --retry-all-errors --max-time 300 -o views.zip https://documents.epfl.ch/groups/c/cv/cvlab-ixmas10/www/nixmas.zip
+          echo "6eb3ca8b83e6e23396fa400b5d89aba643a4b5a2d9caa271ae916dd44d386e01  views.zip" | sha256sum -c -
+
+          ) &
+          clips=$!
+          python scripts/acquire11aq.py &
+          activities=$!
+          for part in train-images-idx3 train-labels-idx1 t10k-images-idx3 t10k-labels-idx1; do
+            curl -fsSL --http1.1 --retry 2 --retry-all-errors --max-time 240 -o "$part.gz" "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/$part-ubyte.gz"
+          done
+
+          wait "$clips"
+          wait "$activities"
+          wait "$vtest"
+          wait "$actions"
+      - run: python scripts/movie11as.py
