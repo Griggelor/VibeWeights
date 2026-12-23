@@ -1,0 +1,154 @@
+VibeWeights Studio     PT11AY     23. Dezember 2026
+===================================================
+
+SCHNELLSTART UNTER WINDOWS 11 x64
+
+1. ZIP vollständig entpacken, zum Beispiel nach D:\KI\VibeWeights.
+2. Start.cmd doppelt anklicken. Das Startfenster geöffnet lassen.
+3. Der Standardbrowser öffnet das lokale Studio. Falls er geschlossen bleibt,
+   die Adresse aus dem Startfenster in den Browser kopieren.
+4. Zum Beenden im Startfenster Strg+C drücken. Den Tab schließen.
+
+Die portable Ausgabe enthält Python 3.14.10 und NumPy 2.3.5. Für die Bedienung
+brauchst du keinen API-Schlüssel, keinen Internetzugang, keinen zusätzlichen
+Modellserver und keine GPU-Treiber. Das Studio verwendet die CPU. Die Dateien
+sind ein Forschungsstand. Der Start über das Skript ist nicht digital signiert.
+Das komplette Paket in einem beschreibbaren Ordner aufbewahren. Nicht aus dem
+ZIP heraus starten. Keine eigenen Dateien in data oder runtime ablegen.
+
+ERSTER VERSUCH
+
+Im Chat mit Schüler 16521 starten. Die folgenden Aufgaben einzeln senden.
+
+  Umfang Rechteck 6 9
+  Wie groß ist die Fläche eines Dreiecks 8 5?
+  7 mal 8
+  Längere der beiden Fahrstrecken 6 4 5 7
+  Was hast du gelernt?
+
+Erwartete Zahlenwerte sind 30, 20, 56 und 35. Für vier Eingaben gilt die
+Reihenfolge a, b, c, d. Bei den Fahrstrecken werden jeweils Tempo und Dauer
+paarweise angegeben. Zahlen mit Leerzeichen trennen. Komma oder Punkt ist das
+Dezimalzeichen. Die Oberfläche versteht auch einfache zweistellige Ausdrücke
+mit +, -, *, / und verbreiteten ausgeschriebenen Operatoren.
+
+Der Chat ist eine lokale Aufgabenoberfläche. Er ordnet Texte bekannten
+Rechenwegen zu. Er ist kein frei sprechendes Sprachmodell. Begrüßung und
+Status werden von der Oberfläche formuliert. Eine Ähnlichkeit ist keine
+kalibrierte Wahrscheinlichkeit. Verwandte Formulierungen können zu falschen
+Antworten führen. Die alte Wortschatzansicht verwendet die 292 früheren
+Einträge. Nachrichten verändern weder Gewichte noch Erinnerungen. Der
+Chatverlauf bleibt im Tab und wird beim Laden eines Stands geleert.
+
+PHYSIKLABOR
+
+Bei 3 m/s und 4 Sekunden auf Fahrt starten drücken. Der Wagen fährt genau
+eine Messsekunde. Die gehörte Ziffer ist die gesamte Fahrzeit. Der Schüler
+misst das Tempo im Bild und erkennt die Dauer im Ton. Die Kontrollrechnung
+der Oberfläche fließt nicht in die Modellantwort ein. Die Taste Film ansehen
+zeigt einen 54 Sekunden langen Erklärfilm mit neun Aufgaben. Die fertige Datei
+liegt unter data/Fahrstrecke.mp4. Die Auswertung dieses Films wurde separat
+durchgeführt und steht in reports/movie.json.
+
+Eine einzelne englische Ziffer sprechen, etwa four. Beim ersten Mal das lokale
+Mikrofon im Browser freigeben. Alternativ eine kurze PCM-WAV-Datei in 16 Bit,
+mono oder stereo öffnen. Am besten eine kurze, klare Aufnahme ohne Hintergrund.
+Danach im Physiklabor die Fahrt mit Meine Aufnahme starten. Das Mikrofon läuft
+nur auf Knopfdruck etwa 2,4 Sekunden. Die Datei wird lokal verarbeitet.
+
+Zum Korrigieren die richtige Ziffer einstellen und Mit Aufnahme üben wählen.
+Die Klangmerkmale und die Ziffer bleiben im neuen Stand. Die Stimme kann auch
+über solche Merkmale personenbezogen sein. Eigene Stände privat behandeln.
+Die ursprünglichen Aufnahmen vom Mikrofon werden nicht als Datei gespeichert.
+Die Korrektur kann auch bei ähnlich klingenden fremden Ziffern eingreifen.
+Bei unerwünschten Änderungen den vorherigen Stand über Lernstände laden.
+Die Zeichenfläche unten erkennt eine einzelne handgeschriebene Ziffer.
+
+LERNEN UND SICHERN
+
+Frei weiterlernen erzeugt eine eigene Kopie. Beginne mit 256 Entscheidungen.
+Der Schüler wählt Themen, vertieft eigene Fehler und kann neu gefundene
+Rechenwege in seine Übungen aufnehmen. Weitere Läufe bauen auf der aktiven
+Kopie auf. Wenn du von einer zyklischen Kontrolle startest, schaltet ein
+neuer freier Lauf auf freie Wahl um. Seine Anzeige umfasst alle Entscheidungen
+der Linie. Beim direkten Start mit Schritt 0 kann die Formelsuche länger dauern.
+
+Für ein eigenes Wort im Lernbereich unter Eine Formulierung erklären etwa
+„Mein Gartenzaun“ mit „Umfang Rechteck“ verbinden. Dann im Chat
+„Mein Gartenzaun 6 9“ eingeben. Diese Zuordnung ist eine exakte persönliche
+Erinnerung. Sie ändert keine alten Gewichte und lässt sich durch Laden des
+Ausgangsstands verlassen.
+
+Lernstände zeigt je Schüler vier freie und vier zyklische Stände vor dem
+neuen Unterricht und nach 512, 2048 und 8192 Entscheidungen. Die Schaltfläche
+Stand sichern legt eine zusätzliche benannte Kopie an. Die Filter Eigene
+zeigen auch eigene Stände der anderen Linien. Beim Neustart ist immer der
+freie Originalstand von Schüler 16521 mit 8192 Entscheidungen aktiv. Eigene
+Kopien im Ordner eigene bleiben erhalten. Für ein Backup den ganzen Ordner
+eigene zusammen mit dieser Studio-Version sichern. Die Namen der zusammen-
+gehörigen NPZ- und JSON-Dateien beibehalten. Keine fremden Stände einspielen.
+
+SYSTEM UND SCHNITTSTELLE
+
+Im Bereich System die Laufzeitmessung starten. Gemessen werden numerische
+Berechnungen und Handhabung auf der CPU. Die Messung arbeitet mit einer
+Kopie. Es gibt keine Token-pro-Sekunde-Metrik. Auf Strix Halo ist für diese
+Version keine eigene GPU-Engine nötig. Lokale Leistungswerte stehen erst
+nach deiner Messung fest.
+
+Die Startadresse gilt nur für die aktuelle Sitzung. Der lokale HTTP-Server
+bindet an 127.0.0.1. Die Schnittstelle verwendet POST /api mit JSON und
+X-Studio aus dem lokalen Startdokument. Kein Cloud-Zugriff. Das ist eine
+lokale Bedienoberfläche für einen vertrauenswürdigen Rechner. Sie ist nicht
+für eine Freigabe über Netzwerk, Tunnel oder Reverse Proxy vorgesehen.
+
+Beispiel für einen eigenen Python-Client im Ordner mit dem Paket. PORT durch
+die im Startfenster angezeigte Zahl ersetzen.
+
+  import json, re, urllib.request as u
+  base = "http://127.0.0.1:PORT"
+  page = u.urlopen(base + "/").read().decode()
+  token = re.search(r'name="studio" content="([^"]+)"', page)[1]
+  def call(**data):
+      req = u.Request(base + "/api", json.dumps(data).encode(),
+          {"Content-Type": "application/json", "X-Studio": token})
+      return json.load(u.urlopen(req))
+  print(call(op="chat", text="Umfang Rechteck 6 9"))
+  print(call(op="state")["row"])
+
+Weitere Aufrufe stehen in studio/ui.js und scripts/studio11ay.py. Nur eine
+Sitzung ist aktiv. Nach einem Wechsel über einen anderen Client den Tab neu
+laden. Zum Prüfen des Pakets im entpackten Ordner ausführen
+
+  runtime\python.exe -B -X utf8 scripts\verify11ay.py
+
+Für Linux mit Python und NumPy kann bash start.sh verwendet werden. Die
+bitgenaue Prüfung der nächsten Schritte erfordert die Vergleichsumgebung
+in docs/COURSE11AY.md des Projekts. Das Studio unter Windows kann bei
+weiterem Training numerisch vom ursprünglichen Lauf abweichen.
+
+PROJEKT UND MATERIAL
+
+https://github.com/Griggelor/VibeWeights/tree/research/pt11ay-studio
+https://github.com/Griggelor/VibeWeights/blob/research/pt11ay-studio/docs/PT11AY_RESULTS.md
+VibeWeights Projektcode und eigene Gewichte unter Apache 2.0, siehe LICENSE.
+Python Software Foundation, siehe runtime/LICENSE.txt.
+NumPy und mitgelieferte Bibliotheken einschließlich OpenBLAS, siehe
+runtime/site/numpy-2.3.5.dist-info/LICENSE.txt.
+
+Free Spoken Digit Dataset, Jakobovski und Mitwirkende. George, Jackson,
+Lucas, Nicolas, Theo und Yweweler. Verwendung unter CC BY-SA 4.0.
+https://github.com/Jakobovski/free-spoken-digit-dataset/tree/26eb9aaf76e81b692f806f9140c2d2777410d7a1
+https://creativecommons.org/licenses/by-sa/4.0/
+Die neun WAV-Beispiele stammen aus den Aufnahmen 1 bis 9 von yweweler,
+jeweils Aufnahme 1. Die Merkmale in data/speech.npz wurden aus den 3000
+Aufnahmen berechnet. Die Aufnahmen, die bearbeiteten Tonmerkmale und der
+Film mit eingepegelten und neu angeordneten Ausschnitten und eigener
+Animation sind unter CC BY-SA 4.0 enthalten. Die Quelldatei und Beiträge
+sind in FSDD-README.md beschrieben. Keine Unterstützung oder Empfehlung
+durch die Sprecher wird vorausgesetzt.
+
+MNIST handwritten digits, Yann LeCun, Corinna Cortes, Christopher J. C.
+Burges. Bilder von 28 auf 14 Pixel je Seite verkleinert.
+https://www.tensorflow.org/datasets/catalog/mnist
+https://storage.googleapis.com/cvdf-datasets/mnist/
