@@ -1,4 +1,4 @@
-VibeWeights Studio     PT11AZ     23. Dezember 2026
+VibeWeights Studio     PT11BA     23. Dezember 2026
 ===================================================
 
 SCHNELLSTART UNTER WINDOWS 11 x64
@@ -15,6 +15,20 @@ Modellserver und keine GPU-Treiber. Das Studio verwendet die CPU. Die Dateien
 sind ein Forschungsstand. Der Start über das Skript ist nicht digital signiert.
 Das komplette Paket in einem beschreibbaren Ordner aufbewahren. Nicht aus dem
 ZIP heraus starten. Keine eigenen Dateien in data oder runtime ablegen.
+
+ASSIMILIERTER SCHÜLER
+
+Für Schüler 16521 im freien Stand 8192 den Sprachzugang „Assimiliert“
+wählen. „CHSH 0,25 1“ eingeben. Erwartet wird näherungsweise 2,82842.
+Die erste Zahl multipliziert mit Pi gibt den Winkel an. Die zweite Zahl
+bestimmt das Singulettgewicht durch (1+b)/2. Eingaben stets in [-1,1].
+Für „Singulettkorrelation 0 0“ werden beide Werte als Winkel in Einheiten
+von Pi interpretiert. Erwartet wird ungefähr −1. Bei „Reinheit nach
+Dephasierung 0 0“ kennt der Schüler den Begriff, meldet aber den fehlenden
+Rechenweg. Die übrigen Konventionen stehen in docs/PT11BA_RESULTS.md.
+Nur der zugehörige Elternstand schaltet dieses Forschungsmodul frei.
+Der Aufruf über die lokale Schnittstelle verwendet reader="child".
+Dieser Modus benötigt keine externe Modellinstallation.
 
 SPRACHZUGANG IM CHAT
 
@@ -169,8 +183,8 @@ weiterem Training numerisch vom ursprünglichen Lauf abweichen.
 
 PROJEKT UND MATERIAL
 
-https://github.com/Griggelor/VibeWeights/tree/research/pt11az-weight-reader
-https://github.com/Griggelor/VibeWeights/blob/research/pt11az-weight-reader/docs/PT11AZ_RESULTS.md
+https://github.com/Griggelor/VibeWeights/tree/research/pt11ba-assimilator
+https://github.com/Griggelor/VibeWeights/blob/research/pt11ba-assimilator/docs/PT11BA_RESULTS.md
 VibeWeights Projektcode und eigene Gewichte unter Apache 2.0, siehe LICENSE.
 Python Software Foundation, siehe runtime/LICENSE.txt.
 NumPy und mitgelieferte Bibliotheken einschließlich OpenBLAS, siehe

@@ -9,7 +9,8 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import numpy as np
 from vibeweights.campus11au import seal,write,read
 from vibeweights.life11ay import Materials,Life,CUE
-from vibeweights.dialog11ay import answer,teach
+from vibeweights.dialog11ay import answer,teach,parse
+from vibeweights.child11ba import Child
 from vibeweights.language11az import Adapter,options
 from vibeweights.ear11ay import features,waveform,remember,recall
 from vibeweights.motion11ay import film,trajectory
@@ -32,6 +33,10 @@ class Studio:
         self.rows=json.loads((root/'data/catalog.json').read_text(encoding='utf-8'))
         self.lock=threading.Lock()
         self.adapter=None
+        path=root/'data/protected.json'
+        if not path.exists():
+            path=root/'docs/evidence/pt11/assimilation11ba/protected.json'
+        self.child=Child.load(path) if path.is_file() else None
         self.current=None
         self.load('16521-free-8192')
 
@@ -76,7 +81,8 @@ class Studio:
 
     def state(self):
         s=self.model
-        return dict(language=options(self.root),current=self.current,row=self.row,rows=self.catalogue(),visits={k:v[0] for k,v in s.plan.stats.items()},
+        return dict(assimilated=bool(self.child and self.child.parent==self.row['token']),
+          language=options(self.root),current=self.current,row=self.row,rows=self.catalogue(),visits={k:v[0] for k,v in s.plan.stats.items()},
           latest=s.plan.record[-8:],words=list(s.work.known),aliases=s.user,
           voice_count=len(s.contests.get('voice',[])),attempts=sum(s.costs.values()),corrections=sorted(s.costs.items(),key=lambda x:-x[1])[:6],
           engine=f'{platform.system()} {platform.machine()} · Python {platform.python_version()} · NumPy {np.__version__}')
@@ -104,6 +110,31 @@ class Studio:
             return self.save(d['label'])
         if op=='chat':
             mode=d.get('reader','local')
+            if mode=='child' and not d.get('legacy',False):
+                child=self.child
+                if not child or child.parent!=self.row['token']:
+                    raise ValueError('Bitte 16521 frei mit 8192 Schritten laden.')
+                prior=answer(s,d['text'])
+                if prior.get('direct') or prior['kind']=='info':
+                    return prior
+                cue,values=parse(d['text'])
+                slot=child.choose(cue)
+                if slot<0:
+                    return dict(kind='unknown',reply='Keine bekannten Merkmale.')
+                source=child.names[slot]
+                if source in s.work.known:
+                    result=answer(s,d['text'],propose=lambda _:source)
+                    if result.get('proposed'):
+                        result['reader']='child'
+                    return result
+                info=dict(source=source,method='Normierte Eingaben a und b von −1 bis 1',
+                          reader='child',proposed=True,needed=2,inputs=values)
+                if str(slot) not in child.skills:
+                    return dict(info,kind='unknown',reply='Diesen Rechenweg habe ich nicht übernommen.')
+                if len(values)!=2:
+                    return dict(info,kind='missing',reply='Bitte zwei normierte Eingaben angeben.')
+                value=child.calculate(slot,*values)
+                return dict(info,kind='result',value=value,reply=f'{value:.6g}'.replace('.',','))
             def propose(cue):
                 if mode not in ('compact','full') or not options(self.root)[mode]:
                     raise ValueError('Sprachmodul nicht eingerichtet.')

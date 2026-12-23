@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse,zipfile,json,hashlib
 ROOT=Path(__file__).resolve().parents[1]
 MODULES=['__init__','campus11au','ground11av','workshop11ax','review11ax','transfer11ax',
-         'search11ax','page11ax','life11ay','motion11ay','ear11ay','dialog11ay','language11az','qwen11az']
+         'search11ax','page11ax','life11ay','motion11ay','ear11ay','dialog11ay','language11az','qwen11az','child11ba']
 
 
 def assemble(runtime,credit,dest):
@@ -25,6 +25,7 @@ def assemble(runtime,credit,dest):
         members['data/'+name]=ROOT/'data'/name
     for file in ('tokenizer.json','routes.npz'):
         members['data/language/'+file]=ROOT/'data/language'/file
+    members['data/protected.json']=ROOT/'docs/evidence/pt11/assimilation11ba/protected.json'
     rows=json.loads(members['data/catalog.json'].read_text(encoding='utf-8'))
     if len(rows)!=32 or not (runtime/'python.exe').is_file():
         raise ValueError('incomplete package')

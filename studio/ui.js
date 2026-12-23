@@ -55,6 +55,8 @@ function wordlist(){
 function render(s,reset=false){
  S=s;const r=s.row;
  const listModes=$('reader').options;
+ listModes[3].disabled=!s.assimilated;
+ if(!s.assimilated&&$('reader').value==='child')$('reader').value='local';
  listModes[1].disabled=!s.language.compact;listModes[2].disabled=!s.language.full;
  listModes[2].text=s.language.full?'Qwen 4B · CPU':'Qwen 4B · erst einrichten';
  $('pupil').value=r.seed;$('who').textContent='Schüler '+r.seed;$('mode').textContent=r.label;
@@ -106,13 +108,13 @@ for(const txt of ['Umfang Rechteck 6 9','Wie groß ist die Fläche eines Dreieck
  const b=el('button',txt);b.onclick=()=>{$('question').value=txt;$('send').requestSubmit()};$('starters').append(b)
 }
 $('legacy').onchange=()=>{$('reader').disabled=$('legacy').checked;if($('legacy').checked)$('reader').value='local'};
-$('reader').onchange=()=>{if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
+$('reader').onchange=()=>{if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
 $('send').onsubmit=e=>{
  e.preventDefault();const text=$('question').value.trim();if(!text||waiting)return;
  $('thread').querySelector('.welcome')?.remove();$('thread').append(el('div',text,'msg mine'));$('question').value='';
  api('chat',{text,reader:$('reader').value,legacy:$('legacy').checked},res=>{
   let msg=el('div','','msg');msg.append(el(res.kind==='result'?'strong':'div',res.reply));
-  if(res.source)msg.append(el('div',(res.proposed?(res.reader==='full'?'Qwen 4B':'Gewichtsauszug')+' · Vorschlag prüfen':res.direct?'Direkte Zuordnung':'Vermutung · Ähnlichkeit '+Math.round(res.similarity*100)+' %')+'\n'+res.source+'\n'+res.method,'source'));
+  if(res.source)msg.append(el('div',(res.proposed?(res.reader==='child'?'Assimiliert':res.reader==='full'?'Qwen 4B':'Gewichtsauszug')+' · Vorschlag prüfen':res.direct?'Direkte Zuordnung':'Vermutung · Ähnlichkeit '+Math.round(res.similarity*100)+' %')+'\n'+res.source+'\n'+res.method,'source'));
   $('thread').append(msg);$('thread').scrollTop=$('thread').scrollHeight;$('question').focus()
  })
 };

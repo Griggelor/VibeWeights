@@ -146,3 +146,28 @@ def export(words,scale,head,names,skills,parent):
     return dict(format='VibeWeights-PT11BA-1',names=names,
                 lexicon=base64.b64encode(zlib.compress(packed,9)).decode(),
                 skills={str(k):v for k,v in skills.items()},parent=parent)
+
+
+def retain(k,y,ids,goals):
+    """Tune update size by withholding each new example and its whole putative class."""
+    n=len(y)
+    ids=np.asarray(ids,dtype=int)+n
+    initial=np.arange(n)
+    labels=goals.argmax(1)
+    def trial(excluded):
+        kept=np.setdiff1d(np.arange(len(ids)),excluded)
+        ix=np.r_[initial,ids[kept]]
+        a=np.linalg.solve(k[np.ix_(ix,ix)]+.12*np.eye(len(ix)),np.vstack((y,goals[kept])))
+        return k[np.ix_(ids[excluded],ix)]@a
+    start=trial(np.arange(len(ids)))
+    single=np.vstack([trial([i]) for i in range(len(ids))])
+    group=np.zeros_like(single)
+    for label in np.unique(labels):
+        indices=np.flatnonzero(labels==label)
+        group[indices]=trial(indices)
+    rows=[]
+    for f in (0.,.25,.5,.75,1.):
+        counts=[int((((1-f)*start+f*x).argmax(1)==labels).sum()) for x in (single,group)]
+        rows.append(dict(factor=f,one=counts[0],group=counts[1]))
+    winner=max(rows,key=lambda u:u['one']+u['group'])
+    return winner['factor'],rows
