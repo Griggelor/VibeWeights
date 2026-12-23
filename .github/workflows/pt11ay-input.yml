@@ -1,0 +1,50 @@
+name: PT11AY audio and portable Windows runtime
+on:
+  push:
+    branches: [research/pt11ay-studio]
+    paths: ['.github/workflows/pt11ay-input.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recordings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Jakobovski/free-spoken-digit-dataset
+          ref: 26eb9aaf76e81b692f806f9140c2d2777410d7a1
+          persist-credentials: false
+      - run: |
+          test "$(find recordings -name '*.wav' | wc -l)" = 3000
+          sha256sum recordings/*.wav > checksums.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digits-audio
+          path: |
+            recordings/*.wav
+            checksums.txt
+            README.md
+          retention-days: 7
+  runtime:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - shell: pwsh
+        run: |
+          Invoke-WebRequest 'https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip' -OutFile py.zip
+          if ((Get-FileHash py.zip).Hash -ne '90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159') {throw 'Python digest'}
+          Expand-Archive py.zip runtime
+          python -m pip install --only-binary=:all: --no-compile --target runtime/site numpy==2.3.5
+          if ($LASTEXITCODE) {throw 'wheel'}
+          Set-Content -Encoding ascii runtime/python314._pth -Value @('python314.zip','.','site','../src','../scripts')
+          runtime/python.exe -B -c "import numpy as np, wave, webbrowser, http.server; print(np.__version__,np.eye(3)@np.ones(3))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-python
+          path: runtime/
+          retention-days: 7
