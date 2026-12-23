@@ -1,0 +1,10 @@
+# PT11AW · Kann der Schüler zusammengehörige Beispiele selbst finden?
+
+23. Dezember 2026 · [Ausgangspunkt PT11AV](https://github.com/Griggelor/VibeWeights/commit/b4c5d0be2d58a926cfcad3d8d7f4914662dec658)
+
+Alle vier Schüler mit Fehlerprüfung fortsetzen. Jeder erhält dieselben Möglichkeiten, die Auswahl bleibt persönlich. Alte Rechenwege und frühere Zustände separat aufbewahren. Ein längerer Unterricht mit gemischten Aufgaben soll die Gruppierung nach der gesuchten Formel und die Lieferung fertig ausgeschnittener Ziffern ablösen.
+
+- Mehrere Rechnungen pro erzeugtem Blatt, wechselnde Anordnung und irrelevante Zahlen. Den Bildteil als eine Rasterfläche liefern. Deutsche Texte bleiben maschinenlesbar. Die Zuordnung von Frage und Zahlen muss aus dem sichtbaren Blatt und der Anweisung folgen. Bei Unsicherheit darf der Schüler begrenzt Rückfragen wählen. Die erste Antwort getrennt von der Antwort nach der Rückfrage erfassen. Mit gleicher Anzahl zufälliger Fragen vergleichen.
+- Auch neue Regeln aus verstreuten Beispielen untersuchen. Bei diesen Regeln dürfen die Zahlenwerte der Eingaben und die Identität des Rechenwegs dem Schüler nicht als Trainingsetikett zugänglich sein. Die Stellung eines Beispiels im Unterricht darf die Regel nicht verraten. Bekannte Aufgaben mit neuen Beschreibungen weiter prüfen.
+- Zur isolierten Prüfung der Übungszeit eine Kopie mit denselben Leseübungen in zufälliger zeitlicher Verteilung messen. Alte Kompetenzen nach Neustart kontrollieren. Fehlgeschlagene Ansätze und negative Ergebnisse festhalten.
+- Neuer Kurs als unabhängige Prüfung der Bildinformation. Bei MIT 18.01 eine im Untertitel verdeckte Zahl aus dem umgebenden Text und passenden Bildern vorhersagen. Vorlesungen mit durch vier teilbarer Nummer bleiben vollständig ausgespart. Bei sprachlichen Verweisen wie „hier“ und „dies“ gesondert vergleichen. Zeitlich verschobene Bilder derselben Vorlesung und reiner Text zeigen mögliche Abkürzungen. Solche Wörter sind nur ein Indiz für einen Tafelbezug. Die Messung belegt für sich kein mathematisches Verständnis.
