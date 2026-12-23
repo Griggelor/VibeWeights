@@ -1,4 +1,6 @@
-# Development status · PT11AX
+# Development status · PT11AY
+
+> **PT11AY · 23 December 2026.** [Motion, speech and distance](PT11AY_RESULTS.md) · [Local Windows studio](COURSE11AY.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners combined a moving cart with a spoken English digit to predict distance. They solved 99.33% of trials with familiar speakers and 84.17% with one held-out speaker. They solved 29 of 36 trials decoded from the exported explainer. Only three of sixteen new wordings were handled consistently. The local studio provides a bounded task chat, audio input, handwriting, continued training and 32 switchable checkpoints.
 
 > **PT11AX · 23 December 2026.** [New wording, changing meanings and self-directed practice](PT11AX_RESULTS.md) · [Restart](COURSE11AX.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners improved from 70.52% to 86.85% on numerical answers to 180 unseen descriptions of familiar operations. Each found four additional expressions and used all 292 entries in its own practice collection. Cyclic practice matched the final scores. Applying new vocabulary to old worksheets caused a regression. The lecture probe did not show a benefit from matching images.
 
