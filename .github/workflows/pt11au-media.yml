@@ -1,0 +1,62 @@
+name: PT11AU collect lecture and action features
+on:
+  push:
+    branches: [research/pt11au-school]
+    paths: ['.github/workflows/pt11au-media.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  movie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install numpy==2.3.5 pillow==13.0.0 av==16.1.0
+      - run: |
+          python -m pip install imageio-ffmpeg==0.6.0
+          ln -s "$(python -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')" "$RUNNER_TEMP/ffmpeg"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Collect verified KTH recordings
+        run: |
+          mkdir -p kth
+          cd kth
+          fetch_recording() {
+            local archive="$1"
+            for attempt in 1 2 3; do
+              if curl --http1.1 -fsSL --connect-timeout 20 --max-time 1200 --speed-time 90 --speed-limit 1024 --continue-at - -o "$archive" "https://www.csc.kth.se/cvap/actions/$archive"; then
+                echo "received $archive"
+                return 0
+              else
+                local result=$?
+                if [[ $result == 33 || $result == 36 ]]; then
+                  rm -f -- "$archive"
+                fi
+                sleep 4
+              fi
+            done
+            return 1
+          }
+          export -f fetch_recording
+          printf '%s\n' boxing.zip handwaving.zip handclapping.zip walking.zip jogging.zip running.zip | xargs -P 6 -n 1 bash -c 'fetch_recording "$1"' _
+          sha256sum *
+      - run: python scripts/material11au.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: school-inputs
+          path: material.npz
+          retention-days: 7
+          if-no-files-found: error
