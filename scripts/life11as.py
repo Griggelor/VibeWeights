@@ -71,11 +71,11 @@ def intervene(head, accessible, rng, choice, i, guests):
     return variants
 
 
-def play(seed, guests, resume=True):
-    rng = np.random.default_rng([seed, 511])
-    agency = Agency(seed)
+def play(seed, guests, resume=True, start=0, policy=None):
+    rng = np.random.default_rng([seed, 511+start])
+    agency = Agency(seed) if policy is None else Agency.load(policy)
     library, ledger, trace, forks, sealed = {}, {}, [], {}, {}
-    for i in range(WORLD_COUNT):
+    for i in range(start, start+WORLD_COUNT):
         if resume and i % 8 == 0:
             agency = Agency.load(json.loads(encode(agency.save())))
             library = {int(k): v for k, v in json.loads(encode(library)).items()}
