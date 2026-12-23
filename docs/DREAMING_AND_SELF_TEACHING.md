@@ -2,6 +2,8 @@
 
 23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md)
 
+> **PT11AP · 23. Dezember 2026.** Die vier Schüler bilden 75 private Spezialisten. Von 2.880 Gelegenheiten lassen sie 1.563 aus. Eine [Wiedergabe der Wahl](../scripts/choice11ap.py) mit denselben Vorschlägen ohne bisherige Erträge lässt nur 240 aus. Ob ein verpasster Versuch später genutzt hätte, ist noch offen. Die [gesicherten Zustände](COURSE11AP.md) ermöglichen dafür unabhängige Kopien. Keine Verdichtung. [Ergebnisse](PT11AP_RESULTS.md).
+
 > **PT11AO · 23. Dezember 2026.** Im [längeren Kurs](COURSE11AO.md) ändern 32 von 290 Vergleichen zwischen Übung und Auslassen nach zwei weiteren Lernschritten ihr Vorzeichen. 19 von 32 erprobten Änderungen am neuronalen Übungserzeuger werden übernommen. Eine Funktion wächst um eine Einheit. Keine der vier privaten Erweiterungen besteht die Vorprüfung. Ohne neue Treffer bleibt der Nutzen einer Verdichtung ungeklärt. [Auswertung](PT11AO_RESULTS.md).
 
 > **PT11AN · 23. Dezember 2026.** Im [fortlaufenden Unterricht](COURSE11AN.md) probieren vier Schüler insgesamt 180 Varianten aus. 114 werden mehrfach verwendet. Von drei Erweiterungen, die auf dem Entwicklungsbestand bestehen, werden elf neue Fälle richtig gelöst und fünf frühere Treffer verloren. Keine Verdichtung erhält die elf neuen Treffer. Sämtliche Kopien werden verworfen. Die Ergebnisse begründen einen Bedarf an getrennten Gegenproben auf frühere und neu erworbene Fähigkeiten. [Auswertung](PT11AN_RESULTS.md).
