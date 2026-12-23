@@ -1,4 +1,6 @@
-# Development status · PT11AL
+# Development status · PT11AM
+
+> **PT11AM · 23 December 2026.** [Learning to create exercises](PT11AM_RESULTS.md) · [Self-model and practice](SELF11AM.md) · [Reproduction](COURSE11AM.md) · [Roadmap](ACTIVE_ROADMAP.md). A transferred practice generator modestly reduced later forgetting on average. Its advantage varied by subject. Predicting side effects after rewiring and choosing how much to investigate remain open. Protected checks passed. No core update, automatic consolidation or promotion to PT12.
 
 > **PT11AL · 23 December 2026.** [Active questions and continued learning](PT11AL_RESULTS.md) · [Self-model and rehearsal](SELF11AL.md) · [Reproduction](COURSE11AL.md) · [Roadmap](ACTIVE_ROADMAP.md). Accurate information about shared weights changed 13 of 36 practice choices without improving average loss. An exploratory comparison favored rehearsal on copies. Seeking missing connections led at 16 replies, with a different ranking after class balancing. One of seven criteria passed. Protected checks passed. No core update, automatic consolidation or promotion to PT12.
 
