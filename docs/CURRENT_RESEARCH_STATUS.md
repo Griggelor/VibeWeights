@@ -1,4 +1,6 @@
-# Current research status · PT11AR
+# Current research status · PT11AS
+
+> **PT11AS · 23 December 2026.** [Self-directed experience, method transfer and motion forecasting](PT11AS_RESULTS.md) · [Protocol and replay](COURSE11AS.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners made 4,608 decisions in changing synthetic worlds. The learned methods solved all 2,048 delayed transfer cases with accurate inputs. Applying them to the learners’ own rules produced 91 errors in 3,072 additional cases. All 91 disappeared when the inputs were corrected. The original specialists and protected world models remain intact.
 
 > **PT11AR · 23 December 2026.** [Dory as a removable guest and video method selection](PT11AR_RESULTS.md) · [Protocol and replay](COURSE11AR.md) · [Roadmap](ACTIVE_ROADMAP.md). At four loops, Dory supplied seven correct primitive transitions and no correct pair. After restart the local pupil solved 99 of 480 unseen chains and abstained on 381. Two additional direct observations closed both gaps in a post-hoc check. The interpreter and question strategies were supplied. No guest weights were incorporated.
 
