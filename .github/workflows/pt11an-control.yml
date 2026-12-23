@@ -2,7 +2,7 @@ name: PT11AN held-out reproduction and matched cyclic generator
 on:
   push:
     branches: [research/pt11an-autonomy]
-    paths: ["scripts/control11an.py",".github/workflows/pt11an-control.yml"]
+    paths: ["scripts/autonomy11an.py","scripts/control11an.py",".github/workflows/pt11an-control.yml"]
   workflow_dispatch:
 permissions:
   contents: read

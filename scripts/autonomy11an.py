@@ -42,7 +42,7 @@ def train_line(seed,kind,train,monitor,feedback,weights,n,prior=None,forced=None
             snapshots.append(obj.pupil.save())
     bank = obj.known.bank()
     for c in range(3):
-        other = Routes.load(snapshots[-1])
+        other = Routes.load(snapshots[6])
         rehearse(other,bank,[(c+1)%3,(c+2)%3]*12,np.random.default_rng([seed,c,517]))
         snapshots.append(other.save())
     return obj,rows,snapshots

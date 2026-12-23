@@ -70,6 +70,15 @@ class Lifetime(unittest.TestCase):
         self.assertTrue(all(r['steps']+len(r['ids'])==8 for r in log+paired))
         self.assertNotEqual(a.pupil.save(),b.pupil.save())
 
+    def test_pauses_are_independent(self):
+        from vibeweights.autonomy11an import Routes, rehearse
+        obj,_,states = train_line(300,'live',self.train,self.monitor,self.feedback,self.w,12)
+        for c in range(3):
+            fresh = Routes.load(obj.pupil.save())
+            rehearse(fresh,obj.known.bank(),[(c+1)%3,(c+2)%3]*12,
+                     np.random.default_rng([300,c,517]))
+            self.assertTrue(fresh.equal(Routes.load(states[7+c])))
+
     def test_restart_and_withdrawal(self):
         data = (self.train,self.monitor,self.feedback)
         main = train_line(300,'live',*data,self.w,12)
