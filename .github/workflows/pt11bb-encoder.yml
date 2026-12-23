@@ -1,0 +1,32 @@
+name: PT11BB compile measurement notes
+on:
+  push:
+    branches: [research/pt11bb-compiler]
+    paths: ['.github/workflows/pt11bb-encoder.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  encoder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONPATH: src:scripts
+      OPENBLAS_NUM_THREADS: "4"
+      OMP_NUM_THREADS: "4"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install numpy==2.3.5 tokenizers==0.22.1
+          python -u scripts/documents11bb.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: layers
+          path: layers.json
+          retention-days: 7
