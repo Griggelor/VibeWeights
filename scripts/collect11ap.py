@@ -29,6 +29,8 @@ def collect(folder,dest,stage):
                 raise ValueError('incomplete event log')
             save('events'+str(seed),events)
         names = ('LIFE','CORE')
+    elif stage=='isolate':
+        names = ('ISOLATE',)
     elif stage=='confirm':
         names = ('CONFIRM','CONTROL','TRAJECTORY','TRANSFER')
     else:
