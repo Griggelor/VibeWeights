@@ -1,6 +1,8 @@
 # Kann VibeWeights sich selbst unterrichten?
 
-23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md)
+23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md) · [PT11AV](PT11AV_RESULTS.md)
+
+> **PT11AV · 23. Dezember 2026.** In der [Fortsetzung](PT11AV_MORE.md) prüft der Schüler nach einer falschen Rechnung, was er mit korrekt gelesenen Zahlen geantwortet hätte. Das kann ihn zu einer zusätzlichen Leseübung bewegen. Ohne aufgelöste Eingabezahlen braucht er eine andere Möglichkeit zur Überprüfung. Ein Kandidat ist eine selbst gewählte Gegenprobe an einer zweiten Darstellung.
 
 > **PT11AU · 23. Dezember 2026.** Auf [Kopien der Bewegungserkennung](PT11AU_RESULTS.md) blieben nach gezielter Übung anderer Handlungen mit echten früheren Beispielen 27.826 richtige Zuordnungen erhalten, mit eigenen Prognosen 26.387. Die Wirkung einer selbst erzeugten Antwort hängt auch davon ab, wie zuverlässig ihr Urheber beim Erstellen war.
 

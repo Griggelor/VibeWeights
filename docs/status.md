@@ -1,4 +1,6 @@
-# Development status · PT11AU
+# Development status · PT11AV
+
+> **PT11AV · 23 December 2026.** [Multimodal study](PT11AV_RESULTS.md) · [Restart and data](COURSE11AV.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners each made 40,960 study decisions across two stages. In an exploratory follow-up they learned four additional rules from cropped digit images and numerical results. Error-directed reading practice improved accuracy on new phrasings of these four tasks from 82.60% to 85.51%. The broader set of 20 tasks reached 73.61%. Adding coarse lecture video features did not improve on captions alone.
 
 > **PT11AU · 23 December 2026.** [Self-directed study](PT11AU_RESULTS.md) · [Sources and restart](COURSE11AU.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners each selected 16,384 study blocks across 16 subjects. Their final scores were close to those of matched fixed schedules. Action recognition improved while prediction of visual changes deteriorated with more practice. On eleven new lectures, combining saved readers reached 22.00% masked-word accuracy. A single retrained earlier reader reached 21.96%. Applying a rule learned from a lecture remains an open question.
 
