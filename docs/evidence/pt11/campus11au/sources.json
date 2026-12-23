@@ -1,0 +1,600 @@
+{
+  "lecture": [
+    {
+      "course": 0,
+      "n": 1,
+      "sha": "9fa6200af463b9e099735faf930e08ff55d4f9e13e09e107be19fe870d6e3d93",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/d292ec07b3ed5124ae1409dc520e61fe_J7DzL2_Na80.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/01.mp4",
+      "words": 5082
+    },
+    {
+      "course": 0,
+      "n": 2,
+      "sha": "24691acb19c79d716f8801ee15f67acb46bee004171fea3b43ea03f8ae32bd48",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-2-elimination-with-matrices/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/916308875ad0523dafbd5b656b8d4887_QVKj3LADCnA.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/02.mp4",
+      "words": 5640
+    },
+    {
+      "course": 0,
+      "n": 3,
+      "sha": "4ba30e88b21da7203eb9af5a43b1f6362b71d31b82bcc63ee6fe9cad52db87fa",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-3-multiplication-and-inverse-matrices/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/7460c549d93a598f9daaba421a2ed583_FX4C-JpTFgY.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/03.mp4",
+      "words": 5463
+    },
+    {
+      "course": 0,
+      "n": 4,
+      "sha": "35a13f92e91bb530903fedb3b8679c091c503f7f1e6ce079996d8ec9c32242eb",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-4-factorization-into-a-lu/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/384c13ab0cd45489a5daad41294e844d_MsIvs_6vC38.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/04.mp4",
+      "words": 5748
+    },
+    {
+      "course": 0,
+      "n": 5,
+      "sha": "c08f1885227b7376eec462a9914caf351f67f5ab0e1778b66db8869caa3da35b",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-5-transposes-permutations-spaces-r-n/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/eb5a7fe66ff6537aac15662f73d424b7_JibVXBElKL0.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/05.mp4",
+      "words": 5489
+    },
+    {
+      "course": 0,
+      "n": 6,
+      "sha": "00eba62e991f5a717141ec186bc772a22507e561ffe534116ab8c6bd9b74616a",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-6-column-space-and-nullspace/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/d2cc3d5cfdeb5557b5d375f0d3b1942c_8o5Cmfpeo6g.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/06.mp4",
+      "words": 5625
+    },
+    {
+      "course": 0,
+      "n": 7,
+      "sha": "10230c7f0759185e7233ac868b71286d678e26c173fa5e86a2e9826d9d32be8c",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-7-solving-ax-0-pivot-variables-special-solutions/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/8efce52a2c215e87899fc80c5635c135_VqP2tREMvt0.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/07.mp4",
+      "words": 5210
+    },
+    {
+      "course": 0,
+      "n": 8,
+      "sha": "c8664649dbcd815c844183c891ca517dd6ba0df93ab9653cec8febe71213fc17",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-8-solving-ax-b-row-reduced-form-r/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/4f62b189d98f56db8c0d2e3f6aa8fe80_9Q1q7s1jTzU.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/08.mp4",
+      "words": 5428
+    },
+    {
+      "course": 0,
+      "n": 9,
+      "sha": "5240e8fb54055ffbc184abfcf5b6f69579ad124513c5f7c7e60db4a70c1217de",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-9-independence-basis-and-dimension/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/27daf302ed1a5b7db2a3adde066ac72c_yjBerM5jWsc.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/09.mp4",
+      "words": 5886
+    },
+    {
+      "course": 0,
+      "n": 10,
+      "sha": "5cb51ce60c6352f0526dd69c549b5d86fd19bb8d52ccf635f5b8250d804281c9",
+      "source": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-10-the-four-fundamental-subspaces/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/954095a1191a51afa66bea4c98ed62c6_nHlE7EgJFds.vtt",
+      "video": "https://archive.org/download/MIT18.06S05_MP4/10.mp4",
+      "words": 5878
+    },
+    {
+      "course": 1,
+      "n": 1,
+      "sha": "404eb34eff454f97932952f677ce4bec0457488616dc5548ed8be81f70210a9f",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-1-what-is-computation/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/a746f6bc380f5e6d807ffff5f56cd877_nykOeWgQcHM.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_01_300k.mp4",
+      "words": 6617
+    },
+    {
+      "course": 1,
+      "n": 2,
+      "sha": "2cedaa556b3ab5c5f7ef9eff88c93fa5360815933591838bab9f9b9705dfedcd",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-2-branching-and-iteration/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/8a169eb715615fa0b797f83ff9d20ab8_0jljZRnHwOI.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_02_300k.mp4",
+      "words": 6715
+    },
+    {
+      "course": 1,
+      "n": 3,
+      "sha": "8014f010b455014d13e241da401cfe8e5a48653878909006935674feba6706ea",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-3-string-manipulation-guess-and-check-approximations-bisection/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/6e2747d4f92152b8a5cf50493d1345d0_SE4P7IVCunE.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_03_300k.mp4",
+      "words": 6865
+    },
+    {
+      "course": 1,
+      "n": 4,
+      "sha": "28abb23043ebb5aaf7a69d0aeff05d24a7604a91cdb60dbf30ccbc679300e85d",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-4-decomposition-abstraction-and-functions/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/89d4f8a478a957b49244641cb53d1cf8_MjbuarJ7SE0.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_04_300k.mp4",
+      "words": 6664
+    },
+    {
+      "course": 1,
+      "n": 5,
+      "sha": "4e1a54bc823045b83fefa0c7a76e8c7d8853dca765b02af445a80d1a99ce7c96",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-5-tuples-lists-aliasing-mutability-and-cloning/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/87450a3bb883546da3cda15e422b259f_RvRKT-jXvko.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_05_300k.mp4",
+      "words": 6539
+    },
+    {
+      "course": 1,
+      "n": 6,
+      "sha": "aac82f1391d6b4fea0fab1f72c6d6c4a3ec5173b18aa46f17ae87a83bde662fa",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-6-recursion-and-dictionaries/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/47cee8b93c70579083a51a57875b4107_WPSeyjX1-4s.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_06_300k.mp4",
+      "words": 9242
+    },
+    {
+      "course": 1,
+      "n": 7,
+      "sha": "82fb9d2b21d7aa960be16695cab596c2f4cdeaa7ee6d00a464971ea2975e9ae1",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-7-testing-debugging-exceptions-and-assertions/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/6ee3c0a292f8549c97316557478ef6c6_9H6muyZjms0.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_07_300k.mp4",
+      "words": 6503
+    },
+    {
+      "course": 1,
+      "n": 8,
+      "sha": "e1e905564852fe6ee612730912b8c87929b10898433c0f278911eeb9b9b82828",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-8-object-oriented-programming/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/5a9c022658d65cbaab283244b3dd08f8_-DP1i2ZU9gk.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_08_300k.mp4",
+      "words": 6426
+    },
+    {
+      "course": 1,
+      "n": 9,
+      "sha": "bbe886842de7dc20b701b00e6b987fcf2f04fc080ffc27442d79ffb4ae06f04d",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-9-python-classes-and-inheritance/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/aed16ab8ac985193be54b211502f6790_FlGjISF3l78.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_09_300k.mp4",
+      "words": 7497
+    },
+    {
+      "course": 1,
+      "n": 10,
+      "sha": "4e78bf41e3bcf1116d3338896c0adf31d4da889bb36060449431b91f98d367f8",
+      "source": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/lecture-10-understanding-program-efficiency-part-1/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/72291ca1d4a355abaa116a3156379efb_o9nW0uBqvEo.vtt",
+      "video": "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_10_300k.mp4",
+      "words": 9901
+    },
+    {
+      "course": 2,
+      "n": 1,
+      "sha": "85e969bbccf4aa67a045be0ab5a0f4f7bb5b110595046060a6979b72694268eb",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-1-introduction-to-microeconomics/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/98c229a432ca5f4a8aaec139c0893e4f_Vss3nofHpZI.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec01_300k.mp4",
+      "words": 6187
+    },
+    {
+      "course": 2,
+      "n": 2,
+      "sha": "29d9d904dee8a47841f6f0c11757c7aeb75b9ef6ae615b646b52406f0e716ac9",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-2-applying-supply-and-demand/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/ed154f425f475ab1b936f068787e1eee_zFIB8-30YhA.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec02_300k.mp4",
+      "words": 8959
+    },
+    {
+      "course": 2,
+      "n": 3,
+      "sha": "f1e8155b37af846dcdc5248faf03c2ca3c9dc680aebd80f3b0162018b279c502",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-3-elasticity/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/c9c2534118375fc9a3c3a5193cc2de06_Ye4vL7u6N2g.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec03_300k.mp4",
+      "words": 7927
+    },
+    {
+      "course": 2,
+      "n": 4,
+      "sha": "1f93a3d1a5b5dab25abe004c49e96a59d78b0589082312afff63d2d27d8d3a03",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-4-preferences-and-utility/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/520aecaf68f45bc69d3a6dea7910dda1_9kH0x7V_0Ig.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec04_300k.mp4",
+      "words": 8408
+    },
+    {
+      "course": 2,
+      "n": 5,
+      "sha": "66d025f6a53dc58626c77719c930d8684a883c9c27b373f5d758a69e475d4bcc",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-5-budget-constraints/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/0c93c0140bdc5bb5a480125d9af80b06_TIWE0DaOlzU.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec05_300k.mp4",
+      "words": 7570
+    },
+    {
+      "course": 2,
+      "n": 6,
+      "sha": "1e06d0bf2d913b431b5c6402fd5805281adaac837e065797f90bf1388a659a22",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-6-deriving-demand-curves/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/1ae84ea0fc11596393472486282cbb52_yCd_OSJmtfg.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec06_300k.mp4",
+      "words": 7902
+    },
+    {
+      "course": 2,
+      "n": 7,
+      "sha": "7acfc362518b7e336bb874c9bd8552535139cf8b80e2cf77419dc23e1bddf74c",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-7-applying-consumer-theory-labor-supply/",
+      "split": "train",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/ab359177caf653e99b755220c53039d8_-5XT0Mzl72E.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec07_300k.mp4",
+      "words": 8819
+    },
+    {
+      "course": 2,
+      "n": 8,
+      "sha": "feac334da3e040d454b877a5a7d5b131dbf2862807ca7686f7783b6418c36270",
+      "source": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/resources/lecture-8-introduction-to-producer-theory/",
+      "split": "test",
+      "url": "https://ocw.mit.edu/courses/14-01sc-principles-of-microeconomics-fall-2011/2e08bcfd3d1b5d4aa6cd3798ca175199_A6FOBdtbcz4.vtt",
+      "video": "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec08_300k.mp4",
+      "words": 6444
+    }
+  ],
+  "vocab": [
+    [
+      0,
+      "596dbae4a9cfcc66f9d2c61f899d6e4c698bef68ec05fc75d73311069ef5ddcf"
+    ],
+    [
+      1,
+      "dac133abe2ca02c3a41d21418f40df53482fc73d9ecae9d6ac4a277edc746436"
+    ],
+    [
+      2,
+      "3b60dcffd2122aa2ee95a3e630790125376d7db4162846afc5e384f7e009ef09"
+    ]
+  ],
+  "bank": [
+    [
+      "words0",
+      "train",
+      4577,
+      8,
+      [
+        4577,
+        12
+      ]
+    ],
+    [
+      "words0",
+      "test",
+      896,
+      2,
+      [
+        896,
+        12
+      ]
+    ],
+    [
+      "words1",
+      "train",
+      4235,
+      8,
+      [
+        4235,
+        12
+      ]
+    ],
+    [
+      "words1",
+      "test",
+      1097,
+      2,
+      [
+        1097,
+        12
+      ]
+    ],
+    [
+      "words2",
+      "train",
+      4534,
+      6,
+      [
+        4534,
+        12
+      ]
+    ],
+    [
+      "words2",
+      "test",
+      1218,
+      2,
+      [
+        1218,
+        12
+      ]
+    ],
+    [
+      "change",
+      "train",
+      15381,
+      6,
+      [
+        15381,
+        128
+      ]
+    ],
+    [
+      "change",
+      "test",
+      8210,
+      3,
+      [
+        8210,
+        128
+      ]
+    ],
+    [
+      "actions",
+      "train",
+      22754,
+      8,
+      [
+        22754,
+        144
+      ]
+    ],
+    [
+      "actions",
+      "test",
+      23969,
+      9,
+      [
+        23969,
+        144
+      ]
+    ]
+  ],
+  "film": [
+    [
+      0,
+      2,
+      "https://archive.org/download/MIT18.06S05_MP4/02.mp4",
+      "fc930975f9133f91b5ce32017889bfda7b80fce87ae40a882afe1a8091200df2",
+      2861
+    ],
+    [
+      0,
+      1,
+      "https://archive.org/download/MIT18.06S05_MP4/01.mp4",
+      "a3fa5bb22fa65d96f95452ae8ef80cd0a743f24ff6d47b7a24332598fa316a31",
+      2389
+    ],
+    [
+      0,
+      4,
+      "https://archive.org/download/MIT18.06S05_MP4/04.mp4",
+      "1a33a40167df06ed808986b854b0e488f7d485fbdcc4ac18b90876b4b307eb8d",
+      2885
+    ],
+    [
+      1,
+      2,
+      "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_02_300k.mp4",
+      "84460ee538b02e950c343b28518afa2b9e48f7a29e6cc82d4d9ad33aa7583dcb",
+      2610
+    ],
+    [
+      1,
+      4,
+      "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_04_300k.mp4",
+      "4e89688d2f1cbefb31f79430abb978d039760f5e6944b64405fb3a137ce5890a",
+      2468
+    ],
+    [
+      1,
+      1,
+      "https://archive.org/download/MIT6.0001F16/MIT6_0001F16_Lecture_01_300k.mp4",
+      "06236664b370ca2309aa5e74918a36a39512fad690ad9938d50b776217c02dcf",
+      2586
+    ],
+    [
+      2,
+      1,
+      "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec01_300k.mp4",
+      "6881e36bc296e0017c20e2204523128d807ba099f270a4a85217c345cf8975d4",
+      2054
+    ],
+    [
+      2,
+      4,
+      "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec04_300k.mp4",
+      "aded6bf61be7c9c0440c835d5c8914cdecb9c549b1d9c06920e3e35544819b49",
+      2890
+    ],
+    [
+      2,
+      2,
+      "https://archive.org/download/MIT14.01SCF10/MIT14_01SCF10_lec02_300k.mp4",
+      "70074a4ac17c46ffdb88ac3c5e7682b0134e5a04a8c7e21bf46bf0dc73ae5b5c",
+      2947
+    ]
+  ],
+  "threshold": [
+    0.14717116013071896
+  ],
+  "recordings": [
+    [
+      "train",
+      191
+    ],
+    [
+      "test",
+      216
+    ]
+  ],
+  "digest": [
+    [
+      "actions_test_g",
+      "462e72e62b46280c54da6a7ee46496c53c523898dd85a03c9a428d3dc55221aa"
+    ],
+    [
+      "actions_test_x",
+      "6ea1636fb1ea9b5c71f2707bf580219a6e1d73d005fa8597f25485bff307519a"
+    ],
+    [
+      "actions_test_y",
+      "5ad6efcb3b4d585d6f3606b6563cbeb2d619984af1fa2d0c4aae9fb9e2227116"
+    ],
+    [
+      "actions_train_g",
+      "8f638e254a6076cf556b47784cee173a61eac5e9b0d542124be1059adda362e7"
+    ],
+    [
+      "actions_train_x",
+      "c9c4f2861b64bcddcf6835c95d3af5d4e07ae0562613a2712f159755cf5ddb04"
+    ],
+    [
+      "actions_train_y",
+      "2876f0ac344767748520f4d3295a4a3b3232fcd94effd2396d11f8112d63abd9"
+    ],
+    [
+      "change_test_g",
+      "403f7421bfd686b0e23037fb2ae6b9846cc7b0b8e00adf9d711e05eeba49b1aa"
+    ],
+    [
+      "change_test_x",
+      "fdb4432fc8e232ad9a6a11bf5e83afb0812f565edb93f29e4e716205de7eb97d"
+    ],
+    [
+      "change_test_y",
+      "b48175161487f2a51ea833790b93045f4189c035ce338deacfd6bc9a45014d28"
+    ],
+    [
+      "change_train_g",
+      "8da20ec0b043d6669f077ba02308d057ced492d5fc0f6f5cdd6880d79fa74f00"
+    ],
+    [
+      "change_train_x",
+      "325c6cd528b5b51055da331a6d9892a3e90f8089b4b3e831b262d0c8f28c6c12"
+    ],
+    [
+      "change_train_y",
+      "cd4b9eddaf16409ca7c8459eb2695004e97cad80e52c6693c354942069b14c64"
+    ],
+    [
+      "words0_test_g",
+      "3bf7a27f955d992ee91a3300ddf1df2a8ef564e39195c05ed822709ef4f485bf"
+    ],
+    [
+      "words0_test_x",
+      "a54fe4217d9f702e097f288d6e2b057a7c0c79a92eaa7e2d998f0229ee1d784d"
+    ],
+    [
+      "words0_test_y",
+      "fc8e664351ea42d3f256c79b7bfa800b85b789baf98d60d6424396602ea48ca4"
+    ],
+    [
+      "words0_train_g",
+      "ccb5ffa5876f7fe14b91ec94eda9733f79f004f497f3614164532a769b8d4e98"
+    ],
+    [
+      "words0_train_x",
+      "c26c70a7e250eb295d936134d01d7cab18746827c04ed05ba2424484ea0948da"
+    ],
+    [
+      "words0_train_y",
+      "fd609c2c2b5721a53ab8a47c406dadc7d1c62d607266838dd2145ae24f78eb4f"
+    ],
+    [
+      "words1_test_g",
+      "ed976d150677445180823d3f7fda3286676db16930d3ac0099fcf7105a66a7a3"
+    ],
+    [
+      "words1_test_x",
+      "519263295b26a070389c0ee0038bae98640138615ffb63280f20d3d8e0961331"
+    ],
+    [
+      "words1_test_y",
+      "8ebd238cd7259a7b384263a92ddf29f74497158306571b8656b5040d688d8b7d"
+    ],
+    [
+      "words1_train_g",
+      "1e7e6d4ed5a4b5c0551081a66ac3f7203eb035fc6c7078201dd45695e1ae7744"
+    ],
+    [
+      "words1_train_x",
+      "8de9d2a3f2d58b6f334aee1ad61ce4b148d98edc1aeeabb680cb33c89471c8e4"
+    ],
+    [
+      "words1_train_y",
+      "9e7122e8347d7e62be0ca25a6dbb356265190651cafcef948777a0ff81b55da8"
+    ],
+    [
+      "words2_test_g",
+      "76cc60efaaa384caa328255c9e35e96d4f9283a6f667d9cf720a8377ccad5e66"
+    ],
+    [
+      "words2_test_x",
+      "9b2b89041cd9e0f5bfa56e7aa8048906072367083a2bf2d2f99a4d82b4886a94"
+    ],
+    [
+      "words2_test_y",
+      "02f252ea5faf37a444470f0384eea535d4cd64e96c67a151d0c000b6aabbab43"
+    ],
+    [
+      "words2_train_g",
+      "e8b962c7f0746d6d76e6071e57a6ab8bb27288bed02f5ab8a3fac415ceb6e267"
+    ],
+    [
+      "words2_train_x",
+      "2e882b4edb8a52f6c089f96b7877464ad836096e768785d28a2ea9eaa0236bd2"
+    ],
+    [
+      "words2_train_y",
+      "2f59867cf0e045094499d52577e65bade4a86cb1c18fdfe621d992226d9bcfce"
+    ]
+  ]
+}
