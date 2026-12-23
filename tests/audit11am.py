@@ -145,6 +145,12 @@ def behavior(goals,manifest):
         estimates[card] = dict(mse=mean((p[0]-y[0])**2 for p,y in pairs),
                                direction=sum(p[1]*y[1]>0 for p,y in pairs),
                                flip_brier=mean(p[2]**2+(1-2*p[2])*y[2] for p,y in pairs))
+        for fresh in (True,False):
+            group = [(r['predictions'][card][i],actual) for r in rows if (r['t']%12<3)==fresh
+                     for i,actual in enumerate(r['actual']) if i!=r['c']]
+            estimates[card]['first' if fresh else 'later'] = dict(n=len(group),
+                direction=sum(p[1]*y[1]>0 for p,y in group),
+                mse=mean((p[0]-y[0])**2 for p,y in group))
     obs = estimates['observed']
     goals['self'] = (obs['mse'] < min(estimates[k]['mse'] for k in ('stale','hidden'))
                      and obs['direction']>estimates['hidden']['direction'])
@@ -194,8 +200,17 @@ def lessons(goals,manifest):
     assert sorted(r['seed'] for r in extra)==list(range(26000,26032))
     for r in extra:
         assert r['source']==SEEDS[(r['seed']-26000)//8] and r['manifest']==manifest and len(r['scores'])==12
+    further = [[r['seed'],*s] for r in extra for s in r['scores']]
+    omitted = read('omit')
+    assert all(r['manifest']==manifest for r in omitted)
+    control = {(r['seed'],c):(a,b) for r in omitted for c,a,b in r['scores']}
+    assert len(control)==108
+    def pause(table):
+        pairs = [(control[s,c][1],after) for s,c,k,start,_,after in table if k=='learned']
+        assert all(isclose(control[s,c][0],start,abs_tol=1e-12) for s,c,k,start,_,after in table)
+        return dict(loss=mean(a for a,b in pairs),wins_for_learned=sum(a>b for a,b in pairs))
     return dict(primary=primary,other_subjects={k:mean(v) for k,v in others.items()},
-                additional=compare([[r['seed'],*s] for r in extra for s in r['scores']]))
+                additional=compare(further),omitted=[pause(records),pause(further)])
 
 
 def observe(goals):

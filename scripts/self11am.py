@@ -66,6 +66,7 @@ def experiment(seed,train,monitor,reserve,exam):
                     inputs.append(features(loss,c,j,truth[c,j]))
                     effects.append(measured[j])
         else:
+            record['conflicts_after'] = book.conflicts(c)
             record['actual'] = outcome(start[0],view(pupil,exam),start[1],losses(pupil,exam)).tolist()
             rows.append(record)
         if t>=24:

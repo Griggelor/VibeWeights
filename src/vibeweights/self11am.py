@@ -38,6 +38,11 @@ class Ledger:
                 return np.array(event['values'])
         return np.array(self.entries[0]['values'][c])
 
+    def conflicts(self,c,tolerance=.25):
+        """Locate disagreements without treating a noisy proxy as ground truth."""
+        report = np.array(self.entries[0]['values'][c])
+        return np.flatnonzero(abs(self.estimate(c)-report)>tolerance).tolist()
+
     def undo(self):
         require(len(self.entries)>1,'no observation to undo')
         self.entries.pop()

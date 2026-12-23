@@ -17,22 +17,62 @@
     "estimates": {
       "current": {
         "direction": 133,
+        "first": {
+          "direction": 28,
+          "mse": 4.145045217597061e-06,
+          "n": 48
+        },
         "flip_brier": 0.018982863769772554,
+        "later": {
+          "direction": 105,
+          "mse": 4.091881898789302e-06,
+          "n": 144
+        },
         "mse": 4.105172728491241e-06
       },
       "hidden": {
         "direction": 130,
+        "first": {
+          "direction": 26,
+          "mse": 8.701908375609917e-06,
+          "n": 48
+        },
         "flip_brier": 0.01903539882517992,
+        "later": {
+          "direction": 104,
+          "mse": 8.941945003011974e-06,
+          "n": 144
+        },
         "mse": 8.88193584616146e-06
       },
       "observed": {
         "direction": 121,
+        "first": {
+          "direction": 19,
+          "mse": 2.4330755121423817e-05,
+          "n": 48
+        },
         "flip_brier": 0.01938530578975763,
+        "later": {
+          "direction": 102,
+          "mse": 7.166297880414282e-06,
+          "n": 144
+        },
         "mse": 1.1457412190666667e-05
       },
       "stale": {
         "direction": 41,
+        "first": {
+          "direction": 7,
+          "mse": 2.0665647326249105e-05,
+          "n": 48
+        },
         "flip_brier": 0.01976668643869354,
+        "later": {
+          "direction": 34,
+          "mse": 2.0471655084140864e-05,
+          "n": 144
+        },
         "mse": 2.0520153144667927e-05
       }
     },
@@ -1264,6 +1304,16 @@
         "wins_for_learned": 58
       }
     },
+    "omitted": [
+      {
+        "loss": 0.7859083624123113,
+        "wins_for_learned": 8
+      },
+      {
+        "loss": 0.7821997026054943,
+        "wins_for_learned": 66
+      }
+    ],
     "other_subjects": {
       "hard": 0.6376610144772396,
       "initial": 0.6299354740971206,
