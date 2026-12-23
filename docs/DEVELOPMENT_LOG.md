@@ -2,6 +2,14 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## 23.12.2026 · PT11AZ, Gewichte lesen und Sprachzugang erweitern
+
+[Ausgangscommit PT11AY](https://github.com/Griggelor/VibeWeights/commit/c5b00254db7b7b7434753132fce6fdb8999a9b20) · [Hypothese und Plan](PT11AZ_PLAN.md) · [Versuchsbericht mit Einzelbelegen](PT11AZ_RESULTS.md) · [Studio und Nachbau](COURSE11AZ.md)
+
+Die Frage nach dem kleinen Archiv führte zur getrennten Inventur von Lernständen, frühen Fremdmodulen und tatsächlich aktiven Parametern. Für den neuen Versuch blieb 16521-free-8192 eingefroren. Ein trainierter Leser sollte aus Gewichten neue Funktionen gewinnen. Bei drei Durchgängen mit je 128 unbekannten ReLU-Netzen lag das mittlere R² bei 0,96895. Im ersten lokalen Auswertungslauf führte der irrtümliche Bezug des Gesamtfehlers auf einen Vektor zu einem Typfehler. Für das gepoolte R² summiert die Auswertung nun auch die einzelnen Bezugsquadratsummen. Die separaten R² pro Netz bleiben erhalten.
+
+Der Sprachversuch mit Qwen3-Embedding-4B erreichte 199/228 gegenüber 169 vor der Erweiterung und 181 mit einem stärkeren lokalen Lerner. Das projizierte Lexikon erreichte 184. Das reine Nachlernen von Bewertungen verbesserte denselben lokalen Lerner nur um einen Treffer. Bei den Fahrten verlor das kompakte Modul sogar einen Treffer. Bei 30 weiteren englischen Texten lagen die Zugänge bei 10, 12 und 29. Der vollständige Spender bleibt optional. Alle früheren Lernstände wurden mit je 32 Folgeschritten geprüft, 974 Tests sowie Browser und Windows bestanden. Kein eigenes 5B-Training. Nächster Schwerpunkt sind selbst gewählte Rückfragen und belastbarer Transfer ohne Spender.
+
 ## 23.12.2026 · PT11AY, bewegte Bilder, Audioadapter und lokales Studio
 
 Ausgangspunkt war der [PT11AX-Stand](https://github.com/Griggelor/VibeWeights/commit/c14a09b08b3f803b1080ca4ab2fe122b37334c95) mit vier persönlichen Werkstätten und einer schwachen Tafelprobe. [Hypothese](PT11AY_PLAN.md) und [Versuchsaufbau](PT11AY_COURSE.md) wurden vor der Hauptmessung festgehalten. Bei bewegten Objekten und einer nur gesprochenen Zeit müssten beide Kanäle zur Lösung beitragen. Eine isolierte Probe mit 512 Entscheidungen prüfte die Verknüpfung der acht Aufträge und wurde verworfen.

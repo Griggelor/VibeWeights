@@ -1,4 +1,6 @@
-# Development status · PT11AY
+# Development status · PT11AZ
+
+> **PT11AZ · 23 December 2026.** [Reading weights](PT11AZ_RESULTS.md) · [Local Studio](COURSE11AZ.md) · [Roadmap](ACTIVE_ROADMAP.md). On 228 prompts the original learner picked 169 correct calculation routes, a projected Qwen input table picked 184 and an optional frozen 4.02B encoder picked 199. A stronger local classifier alone reached 181. The small weight reader transferred functions from 384 new synthetic networks in a separate experiment. The Studio keeps the learner and additional language modules separate. No native 5B training or free-form language generation.
 
 > **PT11AY · 23 December 2026.** [Motion, speech and distance](PT11AY_RESULTS.md) · [Local Windows studio](COURSE11AY.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners combined a moving cart with a spoken English digit to predict distance. They solved 99.33% of trials with familiar speakers and 84.17% with one held-out speaker. They solved 29 of 36 trials decoded from the exported explainer. Only three of sixteen new wordings were handled consistently. The local studio provides a bounded task chat, audio input, handwriting, continued training and 32 switchable checkpoints.
 

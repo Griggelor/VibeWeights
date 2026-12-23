@@ -1,6 +1,8 @@
 # Kann VibeWeights sich selbst unterrichten?
 
-23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md) · [PT11AY](PT11AY_RESULTS.md) · [PT11AX](PT11AX_RESULTS.md) · [PT11AW](PT11AW_RESULTS.md) · [PT11AV](PT11AV_RESULTS.md)
+23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md) · [PT11AZ](PT11AZ_RESULTS.md) · [PT11AY](PT11AY_RESULTS.md) · [PT11AX](PT11AX_RESULTS.md) · [PT11AW](PT11AW_RESULTS.md) · [PT11AV](PT11AV_RESULTS.md)
+
+**PT11AZ · 23. Dezember 2026.** Der [Gewichtsleser](PT11AZ_RESULTS.md) lernt von vielen kleinen Netzen mit gemeinsamer Struktur. Wer die nächste Frage auswählt, war hier vorgegeben. Künftig soll der Schüler selbst strittige Begriffe zur Klärung auswählen. Ein Spenderurteil kann dabei falsch sein. Frühere Bestätigungen bleiben getrennt.
 
 > **PT11AY · 23. Dezember 2026.** [Eigene Gegenproben](PT11AY_COURSE.md) entstehen aus tatsächlich verwechselten Ziffern und Tempostufen. Der Schüler kann sie neben den eigenen Begriffen und den weiteren Unterrichtsquellen wählen. Neue Rechenwege werden wieder als Übungsstoff verfügbar. Eine falsche Bedeutungszuordnung braucht weiterhin eine unabhängige Rückmeldung.
 

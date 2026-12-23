@@ -1,4 +1,4 @@
-VibeWeights Studio     PT11AY     23. Dezember 2026
+VibeWeights Studio     PT11AZ     23. Dezember 2026
 ===================================================
 
 SCHNELLSTART UNTER WINDOWS 11 x64
@@ -15,6 +15,42 @@ Modellserver und keine GPU-Treiber. Das Studio verwendet die CPU. Die Dateien
 sind ein Forschungsstand. Der Start über das Skript ist nicht digital signiert.
 Das komplette Paket in einem beschreibbaren Ordner aufbewahren. Nicht aus dem
 ZIP heraus starten. Keine eigenen Dateien in data oder runtime ablegen.
+
+SPRACHZUGANG IM CHAT
+
+Für den Vergleich Schüler 16521 mit 8.192 Entscheidungen wählen. Im Chat
+den Sprachzugang wechseln und dieselbe Frage jeweils erneut stellen.
+
+  How much remains after subtraction 19 7?
+
+Im Modus Gewichtsauszug sollte der Vorschlag „Zweite Zahl abziehen“ mit
+Ergebnis 12 erscheinen. Zum Gegencheck „7 mal 8“ eingeben. Die direkte
+Rechnung ergibt in allen Modi 56. Bekannte Begriffe, persönliche Erklärungen
+und einfache Rechenzeichen haben weiter Vorrang. „Nur früherer Wortschatz“
+schaltet die neuen Vorschläge aus. Wechsel des Lernstands setzt den Modus
+zurück. Die Zusatzmodule verändern den aktuellen Lernstand nicht.
+
+Schüler verwendet die bisherige lokale Wortsuche. Gewichtsauszug verwendet
+eine kompakte Tabelle aus Qwen3-Embedding-4B. Beide arbeiten sofort offline.
+Qwen 4B verwendet den vollständigen Sprachencoder auf der CPU. Alle Modi
+überlassen die Rechnung dem Schüler. Die neuen Sprachmodule schlagen einen
+von 38 bekannten Rechenwegen vor, auch bei einer unpassenden Frage. Angaben
+wie „Vorschlag prüfen“ ernst nehmen. Reihenfolge der Zahlen prüfen.
+Aufgaben außerhalb des Unterrichts, etwa offene Gespräche, funktionieren
+nur eingeschränkt. Die Sprachmodule wurden aus dem Stand 16521 gebildet.
+Einem früheren Lernstand kann ein vorgeschlagener Rechenweg noch fehlen.
+
+Für den vollständigen Encoder einmalig bei Internetverbindung das Studio
+schließen und 4B-einrichten.cmd ausführen. Die Datei lädt rund 8,1 GB
+von huggingface.co per curl in den Ordner qwen4b. 10 GB Platz vorsehen.
+Prüfsummen werden mit den hinterlegten Werten verglichen. Anschließend
+Start.cmd öffnen und Qwen 4B wählen. Das erste Laden kann länger dauern.
+Fragen bleiben lokal. Bei Abbruch erneut ausführen. Bei einer falschen
+Prüfsumme die genannte Datei prüfen und aus dem Ordner verschieben.
+Für den Rückbau Studio schließen und den Ordner qwen4b entfernen.
+Unter Linux mit passendem Python nach dem Entpacken optional ausführen
+
+  PYTHONPATH=src python3 -X utf8 scripts/install11az.py
 
 ERSTER VERSUCH
 
@@ -114,6 +150,10 @@ die im Startfenster angezeigte Zahl ersetzen.
           {"Content-Type": "application/json", "X-Studio": token})
       return json.load(u.urlopen(req))
   print(call(op="chat", text="Umfang Rechteck 6 9"))
+  print(call(op="chat", reader="compact", text="How much remains after subtraction 19 7?"))
+
+Für den installierten Encoder reader="full" verwenden. Ohne reader wird
+der Schüler allein befragt.
   print(call(op="state")["row"])
 
 Weitere Aufrufe stehen in studio/ui.js und scripts/studio11ay.py. Nur eine
@@ -129,8 +169,8 @@ weiterem Training numerisch vom ursprünglichen Lauf abweichen.
 
 PROJEKT UND MATERIAL
 
-https://github.com/Griggelor/VibeWeights/tree/research/pt11ay-studio
-https://github.com/Griggelor/VibeWeights/blob/research/pt11ay-studio/docs/PT11AY_RESULTS.md
+https://github.com/Griggelor/VibeWeights/tree/research/pt11az-weight-reader
+https://github.com/Griggelor/VibeWeights/blob/research/pt11az-weight-reader/docs/PT11AZ_RESULTS.md
 VibeWeights Projektcode und eigene Gewichte unter Apache 2.0, siehe LICENSE.
 Python Software Foundation, siehe runtime/LICENSE.txt.
 NumPy und mitgelieferte Bibliotheken einschließlich OpenBLAS, siehe
@@ -152,3 +192,10 @@ MNIST handwritten digits, Yann LeCun, Corinna Cortes, Christopher J. C.
 Burges. Bilder von 28 auf 14 Pixel je Seite verkleinert.
 https://www.tensorflow.org/datasets/catalog/mnist
 https://storage.googleapis.com/cvdf-datasets/mnist/
+
+Sprachmaterial von Qwen Team, Qwen3-Embedding-4B, Apache License 2.0.
+https://huggingface.co/Qwen/Qwen3-Embedding-4B/tree/5cf2132abc99cad020ac570b19d031efec650f2b
+Lizenz in QWEN-LICENSE.txt. In data/language liegt der originale Tokenizer.
+routes.npz enthält eine eigene, auf 38 Ausgaben projizierte und quantisierte
+Fassung der Eingangsgewichte und eine trainierte Ausgangsprojektion.
+Das vollständige Sprachmodell ist ein optionaler separater Download.
