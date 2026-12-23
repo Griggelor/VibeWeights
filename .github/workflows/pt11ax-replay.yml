@@ -1,0 +1,59 @@
+name: PT11AX rebuild one full study line
+on:
+  push:
+    branches: [research/pt11ax-transfer]
+    paths: ['.github/workflows/pt11ax-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: worksheet-replay
+          run-id: 51387217348
+          path: inputs/state
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: aligned-inputs
+          run-id: 51381607603
+          path: inputs
+          github-token: ${{ github.token }}
+      - run: |
+          python - <<'PY'
+          from material11ax import AW,read,require,json,Path
+          from vibeweights.campus11au import write
+          r=json.loads((AW/'dialog16521.json').read_text())
+          m,a=read(Path('inputs/state/16521-free-16384.npz'),r['parent'])
+          m['notes']={row['question']:row['op'] for row in r['lesson'] if row['op']>=0}
+          require(write(Path('inputs/state/16521-dialog.npz'),m,a)==r['extended'],'dialog')
+          PY
+          python scripts/study11ax.py inputs 0 out free
+          python - <<'PY'
+          from material11ax import HERE,require,json,Path
+          f=Path('out/16521-free-16384.json')
+          r,s=[json.loads(path.read_text()) for path in (f,HERE/f.name)]
+          print('observed',r['token'],r['next'])
+          del r['seconds'],s['seconds']
+          require(r==s,'replay')
+          PY
+          python scripts/compare11ax.py inputs out 0
