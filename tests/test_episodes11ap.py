@@ -1,12 +1,16 @@
+import unittest
 import hashlib
 from io import open as io_open
+from contextlib import ExitStack
 import sys
 from pathlib import Path
 from unittest import mock
 import tempfile
-import unittest
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    raise unittest.SkipTest('optional NumPy')
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import episodes11ap as m
@@ -45,7 +49,7 @@ class EpisodeTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         archive = Path(self.temp.name) / 'activities.zip'
         archive.write_bytes(b'archive')
-        self.stack = __import__('contextlib').ExitStack()
+        self.stack = ExitStack()
         self.addCleanup(self.stack.close)
         self.stack.enter_context(mock.patch('builtins.open', side_effect=lambda *a, **k: io_open(archive, *a[1:], **k)))
         self.stack.enter_context(mock.patch.object(m, 'HASH', hashlib.sha256(b'archive').hexdigest()))

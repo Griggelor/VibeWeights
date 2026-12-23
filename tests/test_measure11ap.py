@@ -1,6 +1,9 @@
-import json
-import numpy as np
 import unittest
+import json
+try:
+    import numpy as np
+except ImportError:
+    raise unittest.SkipTest('optional NumPy')
 from vibeweights.measure11ap import assess, scale
 
 

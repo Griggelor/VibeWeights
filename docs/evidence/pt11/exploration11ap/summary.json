@@ -1,0 +1,555 @@
+{
+  "confirmed": 0,
+  "fork": {
+    "kept_kept": {
+      "asks": 170,
+      "chosen": 0.13213794004366652,
+      "mse": 0.22567926835325314
+    },
+    "kept_reset": {
+      "asks": 215.25,
+      "chosen": 0.13455654410865325,
+      "mse": 0.21667805723205924
+    },
+    "reset_kept": {
+      "asks": 108.5,
+      "chosen": 0.203304663176248,
+      "mse": 0.2586861277169563
+    },
+    "reset_reset": {
+      "asks": 134,
+      "chosen": 0.1916161014458191,
+      "mse": 0.23841667891701396
+    }
+  },
+  "pupils": [
+    {
+      "all_goals": {
+        "beats_cycle": 1,
+        "beats_mean": 1,
+        "beats_mismatch": 13,
+        "centered_beats_mean": 1,
+        "cycle_error": 0.16118326106385583,
+        "mean_error": 0.23824887895812527,
+        "n": 14,
+        "null_error": 0.14051098970345346
+      },
+      "better": {
+        "arm": false,
+        "basic": false,
+        "calibrated": false,
+        "constant": true,
+        "cycle": true,
+        "fixed": true,
+        "input": false,
+        "mismatched": true,
+        "others": true,
+        "persist": false,
+        "random": true,
+        "raw": false,
+        "recentered": false,
+        "refit": false,
+        "residual": true,
+        "slow": true,
+        "untrained": true
+      },
+      "both_inputs_help": false,
+      "choice": {
+        "live": {
+          "asks": 425,
+          "dominant": "012>12",
+          "last": 90,
+          "n": 338,
+          "passes": 206,
+          "share": 0.7952941176470588,
+          "shows": 89
+        },
+        "no_feedback": {
+          "asks": 563,
+          "dominant": "012>12",
+          "last": 9,
+          "n": 110,
+          "passes": 68,
+          "share": 0.19538188277087035,
+          "shows": 89
+        },
+        "proposed": {
+          "01234>12": 312,
+          "0123>04": 307,
+          "0124>03": 86,
+          "012>12": 0,
+          "013>02": 390,
+          "03>04": 369,
+          "0>02": 78,
+          "0>13": 623,
+          "13>11": 507,
+          "1>13": 116,
+          "24>12": 333,
+          "2>00": 242,
+          "2>11": 556,
+          "3>00": 261
+        },
+        "seed": 16521
+      },
+      "confirmed": false,
+      "fork": {
+        "kept_kept": {
+          "asks": 287,
+          "chosen": 0.09362247591804732,
+          "mse": 0.23824887895812527
+        },
+        "kept_reset": {
+          "asks": 287,
+          "chosen": 0.0977689464039149,
+          "mse": 0.22291638337024663
+        },
+        "reset_kept": {
+          "asks": 89,
+          "chosen": 0.2211838579396461,
+          "mse": 0.2577321043979457
+        },
+        "reset_reset": {
+          "asks": 119,
+          "chosen": 0.21314597267037688,
+          "mse": 0.22738733059525496
+        }
+      },
+      "key": "012>12",
+      "matched": {
+        "hidden_wins": 4,
+        "keep": 0.2260778480045453,
+        "prior": 9,
+        "readers": {
+          "adapted": 0.11522559599492711,
+          "ao": 0.11568881356909572,
+          "base": 0.11055919994656085,
+          "initial": 0.11526874079354904,
+          "random": 0.10061070953901527,
+          "raw": 0.10081481927287152
+        },
+        "reset": 0.2750727011201107,
+        "wins": 8
+      },
+      "seed": 16521,
+      "selected": {
+        "arm": 0.08699236293441498,
+        "basic": 0.08880871131196728,
+        "calibrated": 0.09150871926474578,
+        "constant": 0.1436686273097027,
+        "cycle": 0.167526758863948,
+        "fixed": 0.16393189878505948,
+        "input": 0.057096874526735716,
+        "live": 0.09362247591804732,
+        "mismatched": 0.17579814154859555,
+        "others": 0.11090256556037342,
+        "persist": 0.02765969649330221,
+        "random": 0.11109738007621404,
+        "raw": 0.03023824301295676,
+        "recentered": 0.09190592297405298,
+        "refit": 0.05626822292539806,
+        "residual": 0.09555563689885045,
+        "slow": 0.13798179386463308,
+        "untrained": 0.2576118303098796
+      },
+      "timing": true
+    },
+    {
+      "all_goals": {
+        "beats_cycle": 8,
+        "beats_mean": 0,
+        "beats_mismatch": 17,
+        "centered_beats_mean": 0,
+        "cycle_error": 0.21160540143575338,
+        "mean_error": 0.2200472541390807,
+        "n": 18,
+        "null_error": 0.12528394362044223
+      },
+      "better": {
+        "basic": false,
+        "calibrated": false,
+        "constant": false,
+        "cycle": true,
+        "fixed": true,
+        "input": false,
+        "mismatched": true,
+        "random": false,
+        "raw": false,
+        "recentered": false,
+        "refit": false,
+        "residual": true,
+        "slow": true,
+        "untrained": true
+      },
+      "both_inputs_help": null,
+      "choice": {
+        "live": {
+          "asks": 164,
+          "dominant": "0>03",
+          "last": 3,
+          "n": 15,
+          "passes": 483,
+          "share": 0.09146341463414634,
+          "shows": 73
+        },
+        "no_feedback": {
+          "asks": 567,
+          "dominant": "0234>01",
+          "last": 5,
+          "n": 79,
+          "passes": 48,
+          "share": 0.13932980599647266,
+          "shows": 105
+        },
+        "proposed": {
+          "01234>10": 498,
+          "01234>12": 91,
+          "0134>02": 339,
+          "013>10": 283,
+          "0234>01": 0,
+          "0234>12": 187,
+          "024>10": 5,
+          "0>03": 100,
+          "1234>13": 257,
+          "123>04": 89,
+          "124>03": 447,
+          "14>00": 309,
+          "14>03": 330,
+          "14>10": 305,
+          "23>14": 195,
+          "24>03": 458,
+          "2>14": 265,
+          "4>03": 189
+        },
+        "seed": 16522
+      },
+      "confirmed": false,
+      "fork": {
+        "kept_kept": {
+          "asks": 72,
+          "chosen": 0.16219630323374654,
+          "mse": 0.2200472541390807
+        },
+        "kept_reset": {
+          "asks": 163,
+          "chosen": 0.13937421437452832,
+          "mse": 0.20200064948604343
+        },
+        "reset_kept": {
+          "asks": 66,
+          "chosen": 0.23397140516898954,
+          "mse": 0.2729514251718502
+        },
+        "reset_reset": {
+          "asks": 112,
+          "chosen": 0.20525807304567742,
+          "mse": 0.24763480966516063
+        }
+      },
+      "key": "0>03",
+      "matched": {
+        "hidden_wins": 6,
+        "keep": 0.22031685911210816,
+        "prior": 15,
+        "readers": {
+          "adapted": 0.09565509077537349,
+          "ao": 0.09474863365180651,
+          "base": 0.09322723959228571,
+          "initial": 0.09571726638821802,
+          "random": 0.08314955974350023,
+          "raw": 0.08220333606964947
+        },
+        "reset": 0.2793406393332005,
+        "wins": 15
+      },
+      "seed": 16522,
+      "selected": {
+        "basic": 0.14928007989010708,
+        "calibrated": 0.11500887369250516,
+        "constant": 0.11780540029477533,
+        "cycle": 0.1880716220966164,
+        "fixed": 0.26138638579191936,
+        "input": 0.15992424608581862,
+        "live": 0.16219630323374656,
+        "mismatched": 0.16512297018370764,
+        "random": 0.12615257539396355,
+        "raw": 0.05658124740837715,
+        "recentered": 0.15587635164451538,
+        "refit": 0.10617193215205527,
+        "residual": 0.1707426259876814,
+        "slow": 0.24111802961763004,
+        "untrained": 0.20891708713217644
+      },
+      "timing": false
+    },
+    {
+      "all_goals": {
+        "beats_cycle": 9,
+        "beats_mean": 1,
+        "beats_mismatch": 24,
+        "centered_beats_mean": 1,
+        "cycle_error": 0.2080245408751187,
+        "mean_error": 0.22684015442139327,
+        "n": 24,
+        "null_error": 0.14054085108980557
+      },
+      "better": {
+        "basic": true,
+        "calibrated": false,
+        "constant": true,
+        "cycle": true,
+        "fixed": true,
+        "input": false,
+        "mismatched": true,
+        "persist": false,
+        "random": false,
+        "raw": false,
+        "recentered": false,
+        "refit": false,
+        "residual": true,
+        "slow": true,
+        "untrained": true
+      },
+      "both_inputs_help": null,
+      "choice": {
+        "live": {
+          "asks": 251,
+          "dominant": "2>12",
+          "last": 21,
+          "n": 48,
+          "passes": 407,
+          "share": 0.19123505976095617,
+          "shows": 62
+        },
+        "no_feedback": {
+          "asks": 595,
+          "dominant": "014>11",
+          "last": 9,
+          "n": 77,
+          "passes": 40,
+          "share": 0.12941176470588237,
+          "shows": 85
+        },
+        "proposed": {
+          "01234>12": 377,
+          "01234>13": 274,
+          "0123>04": 440,
+          "0124>03": 674,
+          "0134>02": 514,
+          "014>02": 584,
+          "014>11": 6,
+          "024>03": 556,
+          "02>11": 365,
+          "0>02": 70,
+          "1234>10": 103,
+          "124>03": 681,
+          "124>12": 643,
+          "13>02": 0,
+          "14>13": 249,
+          "1>03": 204,
+          "234>01": 27,
+          "234>11": 478,
+          "23>11": 434,
+          "2>12": 364,
+          "34>10": 693,
+          "3>00": 553,
+          "4>10": 660,
+          "4>11": 46
+        },
+        "seed": 17521
+      },
+      "confirmed": false,
+      "fork": {
+        "kept_kept": {
+          "asks": 168,
+          "chosen": 0.13924510053024527,
+          "mse": 0.22684015442139327
+        },
+        "kept_reset": {
+          "asks": 192,
+          "chosen": 0.17852303766959743,
+          "mse": 0.22360239526896475
+        },
+        "reset_kept": {
+          "asks": 156,
+          "chosen": 0.13990515694040395,
+          "mse": 0.2576537033290835
+        },
+        "reset_reset": {
+          "asks": 163,
+          "chosen": 0.1611882232538777,
+          "mse": 0.24592958165812492
+        }
+      },
+      "key": "2>12",
+      "matched": {
+        "hidden_wins": 17,
+        "keep": 0.21167992192797136,
+        "prior": 9,
+        "readers": {
+          "adapted": 0.11467765865912373,
+          "ao": 0.11475983551944206,
+          "base": 0.11086547437284941,
+          "initial": 0.11473647315343644,
+          "random": 0.1047914700064829,
+          "raw": 0.10205787831421458
+        },
+        "reset": 0.284193947346881,
+        "wins": 8
+      },
+      "seed": 17521,
+      "selected": {
+        "basic": 0.1396265612800972,
+        "calibrated": 0.12673953257843895,
+        "constant": 0.1430545157277455,
+        "cycle": 0.1892881925730732,
+        "fixed": 0.23595766373956997,
+        "input": 0.05633271854080531,
+        "live": 0.1392451005302453,
+        "mismatched": 0.16278305018861508,
+        "persist": 0.02765969649330221,
+        "random": 0.1392027766952168,
+        "raw": 0.026063131686872767,
+        "recentered": 0.13503146649138004,
+        "refit": 0.04670997877272049,
+        "residual": 0.15678313186229464,
+        "slow": 0.19534986373353086,
+        "untrained": 0.2576118303098796
+      },
+      "timing": true
+    },
+    {
+      "all_goals": {
+        "beats_cycle": 7,
+        "beats_mean": 0,
+        "beats_mismatch": 17,
+        "centered_beats_mean": 0,
+        "cycle_error": 0.20759976184285833,
+        "mean_error": 0.2175807858944133,
+        "n": 19,
+        "null_error": 0.13802964327512512
+      },
+      "better": {
+        "basic": true,
+        "calibrated": false,
+        "constant": false,
+        "cycle": true,
+        "fixed": true,
+        "input": false,
+        "mismatched": true,
+        "random": false,
+        "raw": false,
+        "recentered": false,
+        "refit": false,
+        "residual": true,
+        "slow": true,
+        "untrained": true
+      },
+      "both_inputs_help": null,
+      "choice": {
+        "live": {
+          "asks": 207,
+          "dominant": "013>02",
+          "last": 5,
+          "n": 27,
+          "passes": 467,
+          "share": 0.13043478260869565,
+          "shows": 46
+        },
+        "no_feedback": {
+          "asks": 543,
+          "dominant": "1234>00",
+          "last": 4,
+          "n": 113,
+          "passes": 84,
+          "share": 0.20810313075506445,
+          "shows": 93
+        },
+        "proposed": {
+          "0123>10": 667,
+          "0123>11": 301,
+          "0124>11": 347,
+          "012>03": 558,
+          "013>02": 55,
+          "014>02": 571,
+          "04>02": 99,
+          "0>04": 258,
+          "0>12": 390,
+          "1234>00": 0,
+          "1234>11": 637,
+          "124>03": 583,
+          "134>11": 568,
+          "13>04": 464,
+          "1>10": 644,
+          "234>11": 652,
+          "23>01": 391,
+          "24>12": 674,
+          "4>11": 620
+        },
+        "seed": 17522
+      },
+      "confirmed": false,
+      "fork": {
+        "kept_kept": {
+          "asks": 153,
+          "chosen": 0.13348788049262697,
+          "mse": 0.2175807858944133
+        },
+        "kept_reset": {
+          "asks": 219,
+          "chosen": 0.1225599779865724,
+          "mse": 0.2181928008029821
+        },
+        "reset_kept": {
+          "asks": 123,
+          "chosen": 0.21815823265595252,
+          "mse": 0.2464072779689458
+        },
+        "reset_reset": {
+          "asks": 142,
+          "chosen": 0.18687213681334436,
+          "mse": 0.23271499374951526
+        }
+      },
+      "key": "0>04",
+      "matched": {
+        "hidden_wins": 11,
+        "keep": 0.18255106754818262,
+        "prior": 6,
+        "readers": {
+          "adapted": 0.10857695539607333,
+          "ao": 0.11195951790173009,
+          "base": 0.10946904956368825,
+          "initial": 0.10858211160403629,
+          "random": 0.09887140152119545,
+          "raw": 0.09934366652973983
+        },
+        "reset": 0.23146042415839652,
+        "wins": 6
+      },
+      "seed": 17522,
+      "selected": {
+        "basic": 0.13350816281596542,
+        "calibrated": 0.11078976553894175,
+        "constant": 0.11561981839953449,
+        "cycle": 0.16992530132794828,
+        "fixed": 0.2678010929178094,
+        "input": 0.0783276166689216,
+        "live": 0.13348788049262697,
+        "mismatched": 0.14204638156057825,
+        "random": 0.12957823006255798,
+        "raw": 0.05187332269772965,
+        "recentered": 0.13281819127986125,
+        "refit": 0.06362205200484823,
+        "residual": 0.1492728391924723,
+        "slow": 0.22425758812599503,
+        "untrained": 0.24713554616718617
+      },
+      "timing": true
+    }
+  ],
+  "resources": {
+    "asks": 1047,
+    "passes": 1563,
+    "shows": 270
+  }
+}

@@ -1,5 +1,11 @@
 import unittest
-import numpy as np
+try:
+    import numpy as np
+except ImportError:
+    raise unittest.SkipTest('optional NumPy')
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from confirm11ap import rotate,shift,statistics,cross,Explorer,life,digest,fingerprint
 from resume11ap import checkpoint,restore,Pupil
 
@@ -51,3 +57,27 @@ class Controls(unittest.TestCase):
             fresh.step(cache)
         self.assertEqual(digest(fresh.save()),digest(kept.save()))
 
+
+    def test_choice_reconstruction_with_no_sensor_data(self):
+        from choice11ap import reconstruct
+        rng = np.random.default_rng(128)
+        cache = (rng.normal(size=(120,5,32)),rng.normal(size=(120,2,5,32)))
+        obj = Explorer(11,'a')
+        for _ in range(120):
+            obj.step(cache)
+        self.assertEqual(reconstruct(11,obj.rows)['live']['asks'],sum(
+            r['action']=='ask' for r in obj.rows))
+        obj.rows[1]['action'] = 'edited'
+        with self.assertRaises(ValueError):
+            reconstruct(11,obj.rows)
+
+    def test_hidden_control_is_same_initialization(self):
+        from isolate11ap import frozen,Experts
+        net = Experts(19)
+        key = '2>12'
+        x = np.ones((3,32))
+        net.learn(key,x[0],np.ones(32))
+        state = net.save()
+        features = frozen(19,key,x,x,net)
+        self.assertFalse(np.array_equal(features['adapted'][0],features['initial'][0]))
+        self.assertEqual(net.save(),state)

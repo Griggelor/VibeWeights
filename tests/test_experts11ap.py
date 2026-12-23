@@ -1,7 +1,10 @@
+import unittest
 import json
 
-import numpy as np
-import unittest
+try:
+    import numpy as np
+except ImportError:
+    raise unittest.SkipTest('optional NumPy')
 
 from vibeweights.experts11ap import Experts
 

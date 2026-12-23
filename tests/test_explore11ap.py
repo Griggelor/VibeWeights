@@ -1,6 +1,9 @@
-import json
 import unittest
-import numpy as np
+import json
+try:
+    import numpy as np
+except ImportError:
+    raise unittest.SkipTest('optional NumPy')
 from vibeweights.explore11ap import (Explorer, parse, query, answer, counts, propose,
                                      replay, senses)
 from vibeweights.self11am import Routes
