@@ -1,0 +1,1947 @@
+{
+ "seed": 17521,
+ "mode": "cycle",
+ "parent": "4cbd1e30ce118367ce12ca1a362f0332fb85915ec614701465afbeb7cd16e2db",
+ "stages": [
+  {
+   "step": 0,
+   "token": "351a6763a6eaf3782f6d5494ed2acd58d2bbca49be63ff3aa46dbbd40263b123",
+   "next": "1d877d5d3b7823deac72b8bd51234a956d277fe69f59b2d1035c3a6ba057124f",
+   "file": "17521-cycle-0.npz",
+   "score": {
+    "familiar": {
+     "n_audio": 250,
+     "audio": 26,
+     "n": 2025,
+     "motion": 225,
+     "joint": 0,
+     "ideal": 0,
+     "swap_audio": 0,
+     "swap_motion": 0,
+     "no_audio": 0,
+     "one_frame": 0,
+     "exact_audio": 0,
+     "exact_motion": 0,
+     "audio_confusion": [
+      [
+       0,
+       0,
+       0,
+       9,
+       0,
+       0,
+       9,
+       2,
+       0,
+       5
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       11,
+       6,
+       8
+      ],
+      [
+       1,
+       0,
+       0,
+       9,
+       0,
+       0,
+       1,
+       0,
+       1,
+       13
+      ],
+      [
+       0,
+       0,
+       1,
+       12,
+       0,
+       0,
+       1,
+       0,
+       1,
+       10
+      ],
+      [
+       0,
+       0,
+       4,
+       0,
+       0,
+       0,
+       0,
+       8,
+       3,
+       10
+      ],
+      [
+       0,
+       0,
+       6,
+       3,
+       0,
+       1,
+       0,
+       9,
+       0,
+       6
+      ],
+      [
+       3,
+       1,
+       2,
+       12,
+       0,
+       1,
+       1,
+       0,
+       3,
+       2
+      ],
+      [
+       0,
+       0,
+       0,
+       3,
+       0,
+       1,
+       8,
+       0,
+       0,
+       13
+      ],
+      [
+       0,
+       0,
+       2,
+       10,
+       0,
+       0,
+       6,
+       0,
+       7,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       4,
+       11,
+       1,
+       5
+      ]
+     ]
+    },
+    "unseen": {
+     "n_audio": 500,
+     "audio": 58,
+     "n": 4050,
+     "motion": 450,
+     "joint": 0,
+     "ideal": 0,
+     "swap_audio": 0,
+     "swap_motion": 0,
+     "no_audio": 0,
+     "one_frame": 0,
+     "exact_audio": 0,
+     "exact_motion": 0,
+     "audio_confusion": [
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       4,
+       4,
+       15,
+       0,
+       27
+      ],
+      [
+       0,
+       0,
+       3,
+       0,
+       0,
+       0,
+       1,
+       10,
+       17,
+       19
+      ],
+      [
+       0,
+       0,
+       0,
+       4,
+       0,
+       0,
+       0,
+       0,
+       0,
+       46
+      ],
+      [
+       0,
+       0,
+       8,
+       13,
+       0,
+       0,
+       5,
+       0,
+       7,
+       17
+      ],
+      [
+       0,
+       0,
+       10,
+       0,
+       0,
+       0,
+       0,
+       13,
+       0,
+       27
+      ],
+      [
+       0,
+       0,
+       23,
+       0,
+       0,
+       0,
+       0,
+       13,
+       6,
+       8
+      ],
+      [
+       0,
+       0,
+       2,
+       45,
+       0,
+       0,
+       3,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       3,
+       0,
+       0,
+       32,
+       0,
+       0,
+       15
+      ],
+      [
+       0,
+       2,
+       6,
+       31,
+       0,
+       0,
+       11,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       6,
+       2,
+       42
+      ]
+     ]
+    },
+    "language": {
+     "old": [
+      90,
+      82,
+      126051
+     ],
+     "ax": [
+      180,
+      155,
+      238528
+     ],
+     "dialog": [
+      60,
+      56,
+      86077
+     ],
+     "new": [
+      16,
+      1,
+      2235
+     ],
+     "named": [
+      8,
+      0,
+      129
+     ]
+    },
+    "digits": 9764
+   },
+   "visits": {
+    "Stimme": 0,
+    "Bewegung": 0,
+    "Fahrt": 0,
+    "Werkstatt": 0,
+    "Erklärung": 0,
+    "Gegenprobe": 0
+   },
+   "size": 292,
+   "review": {},
+   "work": [
+    4096,
+    293,
+    32564,
+    2534
+   ],
+   "discoveries": []
+  },
+  {
+   "step": 512,
+   "token": "cf08bbcb41d28fd991fed875df92ffff0412d09e7dbb05f1812fab66ddce686f",
+   "next": "b9b1109585845d6bb16138275f152ffdeca8aeb02e5250f17e9c6a078eef8331",
+   "file": "17521-cycle-512.npz",
+   "score": {
+    "familiar": {
+     "n_audio": 250,
+     "audio": 245,
+     "n": 2025,
+     "motion": 450,
+     "joint": 442,
+     "ideal": 2025,
+     "swap_audio": 74,
+     "swap_motion": 442,
+     "no_audio": 75,
+     "one_frame": 220,
+     "exact_audio": 450,
+     "exact_motion": 1980,
+     "audio_confusion": [
+      [
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       25,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       1,
+       0,
+       23,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       24,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       24,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       0,
+       24
+      ]
+     ]
+    },
+    "unseen": {
+     "n_audio": 500,
+     "audio": 429,
+     "n": 4050,
+     "motion": 900,
+     "joint": 761,
+     "ideal": 4050,
+     "swap_audio": 173,
+     "swap_motion": 768,
+     "no_audio": 150,
+     "one_frame": 379,
+     "exact_audio": 900,
+     "exact_motion": 3411,
+     "audio_confusion": [
+      [
+       50,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       6,
+       0,
+       44,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       41,
+       0,
+       0,
+       0,
+       0,
+       9,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       50,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       49,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       13,
+       0,
+       0,
+       8,
+       0,
+       29,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       10,
+       0,
+       0,
+       0,
+       3,
+       0,
+       0,
+       0,
+       37
+      ]
+     ]
+    },
+    "language": {
+     "old": [
+      90,
+      82,
+      126051
+     ],
+     "ax": [
+      180,
+      155,
+      238500
+     ],
+     "dialog": [
+      60,
+      56,
+      86077
+     ],
+     "new": [
+      16,
+      3,
+      5146
+     ],
+     "named": [
+      8,
+      8,
+      12288
+     ]
+    },
+    "digits": 9764
+   },
+   "visits": {
+    "Stimme": 86,
+    "Bewegung": 86,
+    "Fahrt": 85,
+    "Werkstatt": 85,
+    "Erklärung": 85,
+    "Gegenprobe": 85
+   },
+   "size": 300,
+   "review": {
+    "Stimme 1 8": 2,
+    "Stimme 2 3": 2,
+    "Stimme 1 7": 2,
+    "Stimme 0 9": 1,
+    "Stimme 4 9": 1,
+    "Stimme 7 9": 2,
+    "Stimme 6 9": 2,
+    "Stimme 2 6": 2,
+    "Stimme 1 6": 1,
+    "Stimme 2 9": 2,
+    "Stimme 5 9": 2,
+    "Stimme 3 6": 2,
+    "Stimme 6 8": 2,
+    "Stimme 3 9": 1,
+    "Stimme 0 5": 1,
+    "Stimme 4 7": 2,
+    "Stimme 1 9": 2,
+    "Stimme 1 2": 1,
+    "Stimme 2 8": 1,
+    "Bewegung 5 9": 2,
+    "Bewegung 2 5": 2,
+    "Bewegung 5 8": 2,
+    "Bewegung 5 6": 2,
+    "Bewegung 5 7": 2,
+    "Bewegung 3 5": 2,
+    "Bewegung 4 5": 2,
+    "Bewegung 1 5": 2,
+    "Stimme 3 8": 2,
+    "Stimme 0 6": 1,
+    "Stimme 3 7": 2,
+    "Stimme 1 5": 1,
+    "Bewegung 1 8": 1,
+    "Stimme 1 4": 1,
+    "Stimme 1 3": 1,
+    "Stimme 0 1": 1,
+    "Bewegung 8 9": 1,
+    "Bewegung 6 8": 1,
+    "Bewegung 4 8": 1,
+    "Bewegung 2 8": 1,
+    "Bewegung 7 8": 1,
+    "Bewegung 3 8": 1,
+    "Stimme 2 7": 1,
+    "Stimme 0 2": 1,
+    "Stimme 0 8": 1,
+    "Stimme 5 8": 1,
+    "Stimme 7 8": 1,
+    "Stimme 4 6": 1,
+    "Stimme 2 4": 1,
+    "Bewegung 6 9": 1,
+    "Bewegung 7 9": 1,
+    "Bewegung 4 9": 1,
+    "Stimme 4 5": 1,
+    "Bewegung 1 9": 1,
+    "Bewegung 2 9": 1,
+    "Bewegung 3 9": 1,
+    "Stimme 0 3": 1,
+    "Stimme 6 7": 1,
+    "Stimme 0 4": 1,
+    "Stimme 3 5": 1,
+    "Stimme 8 9": 1,
+    "Stimme 5 7": 1,
+    "Stimme 4 8": 1,
+    "Bewegung 1 2": 1
+   },
+   "work": [
+    4181,
+    302,
+    33288,
+    2629
+   ],
+   "discoveries": [
+    [
+     2,
+     "Fahrstrecke bei gleichbleibendem Tempo und gegebener Fahrzeit",
+     2
+    ],
+    [
+     10,
+     "Vorsprung der schnelleren Bahn nach gleicher Zeit",
+     [
+      "times",
+      [
+       "minus",
+       [
+        "max",
+        [
+         "minus",
+         [
+          "plus",
+          2,
+          1
+         ],
+         [
+          "min",
+          1,
+          0
+         ]
+        ],
+        [
+         "minus",
+         [
+          "plus",
+          2,
+          0
+         ],
+         [
+          "min",
+          1,
+          0
+         ]
+        ]
+       ],
+       2
+      ],
+      2
+     ]
+    ],
+    [
+     16,
+     "Längere der beiden Fahrstrecken",
+     [
+      "max",
+      [
+       "times",
+       3,
+       2
+      ],
+      [
+       "times",
+       1,
+       0
+      ]
+     ]
+    ],
+    [
+     28,
+     "Summe aus der längeren und der kürzeren Fahrzeit",
+     0
+    ],
+    [
+     34,
+     "Zwei Fahrstrecken nacheinander addieren",
+     42
+    ],
+    [
+     40,
+     "Kürzere der beiden Fahrstrecken",
+     [
+      "min",
+      [
+       "times",
+       1,
+       0
+      ],
+      [
+       "times",
+       3,
+       2
+      ]
+     ]
+    ],
+    [
+     46,
+     "Weg bis zur Pause und anschließende Weiterfahrt",
+     [
+      "plus",
+      [
+       "times",
+       2,
+       1
+      ],
+      0
+     ]
+    ],
+    [
+     70,
+     "Abstand zwischen zwei zurückgelegten Wegen",
+     [
+      "minus",
+      [
+       "max",
+       [
+        "times",
+        3,
+        2
+       ],
+       [
+        "times",
+        1,
+        0
+       ]
+      ],
+      [
+       "min",
+       [
+        "times",
+        1,
+        0
+       ],
+       [
+        "times",
+        3,
+        2
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "step": 2048,
+   "token": "6fff9e87fba655feef46c0651f1eaeee13c8ffe82f9294eca0ed28715d7fab3d",
+   "next": "7ffad2cefd121f220e373ea114c16c48f8804c3dfb5c6576037956dcec52daba",
+   "file": "17521-cycle-2048.npz",
+   "score": {
+    "familiar": {
+     "n_audio": 250,
+     "audio": 247,
+     "n": 2025,
+     "motion": 1575,
+     "joint": 1555,
+     "ideal": 2025,
+     "swap_audio": 49,
+     "swap_motion": 444,
+     "no_audio": 175,
+     "one_frame": 222,
+     "exact_audio": 1575,
+     "exact_motion": 1998,
+     "audio_confusion": [
+      [
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0,
+       0,
+       24,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       25,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       24,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       25,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       1,
+       24,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       25
+      ]
+     ]
+    },
+    "unseen": {
+     "n_audio": 500,
+     "audio": 424,
+     "n": 4050,
+     "motion": 3150,
+     "joint": 2618,
+     "ideal": 4050,
+     "swap_audio": 184,
+     "swap_motion": 790,
+     "no_audio": 350,
+     "one_frame": 374,
+     "exact_audio": 3150,
+     "exact_motion": 3366,
+     "audio_confusion": [
+      [
+       50,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       11,
+       0,
+       39,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       38,
+       0,
+       0,
+       0,
+       0,
+       12,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       50,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       49,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       9,
+       0,
+       0,
+       11,
+       0,
+       30,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       12,
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       37
+      ]
+     ]
+    },
+    "language": {
+     "old": [
+      90,
+      82,
+      126051
+     ],
+     "ax": [
+      180,
+      155,
+      238500
+     ],
+     "dialog": [
+      60,
+      56,
+      86077
+     ],
+     "new": [
+      16,
+      3,
+      5146
+     ],
+     "named": [
+      8,
+      8,
+      12288
+     ]
+    },
+    "digits": 9764
+   },
+   "visits": {
+    "Stimme": 342,
+    "Bewegung": 342,
+    "Fahrt": 341,
+    "Werkstatt": 341,
+    "Erklärung": 341,
+    "Gegenprobe": 341
+   },
+   "size": 300,
+   "review": {
+    "Stimme 1 8": 2,
+    "Stimme 2 3": 9,
+    "Stimme 1 7": 7,
+    "Stimme 0 9": 1,
+    "Stimme 4 9": 1,
+    "Stimme 7 9": 6,
+    "Stimme 6 9": 2,
+    "Stimme 2 6": 2,
+    "Stimme 1 6": 1,
+    "Stimme 2 9": 2,
+    "Stimme 5 9": 6,
+    "Stimme 3 6": 9,
+    "Stimme 6 8": 14,
+    "Stimme 3 9": 2,
+    "Stimme 0 5": 1,
+    "Stimme 4 7": 3,
+    "Stimme 1 9": 4,
+    "Stimme 1 2": 2,
+    "Stimme 2 8": 2,
+    "Bewegung 5 9": 4,
+    "Bewegung 2 5": 2,
+    "Bewegung 5 8": 4,
+    "Bewegung 5 6": 17,
+    "Bewegung 5 7": 2,
+    "Bewegung 3 5": 2,
+    "Bewegung 4 5": 13,
+    "Bewegung 1 5": 2,
+    "Stimme 3 8": 4,
+    "Stimme 0 6": 1,
+    "Stimme 3 7": 8,
+    "Stimme 1 5": 5,
+    "Bewegung 1 8": 1,
+    "Stimme 1 4": 6,
+    "Stimme 1 3": 1,
+    "Stimme 0 1": 2,
+    "Bewegung 8 9": 36,
+    "Bewegung 6 8": 8,
+    "Bewegung 4 8": 3,
+    "Bewegung 2 8": 2,
+    "Bewegung 7 8": 30,
+    "Bewegung 3 8": 2,
+    "Stimme 2 7": 5,
+    "Stimme 0 2": 3,
+    "Stimme 0 8": 1,
+    "Stimme 5 8": 2,
+    "Stimme 7 8": 2,
+    "Stimme 4 6": 9,
+    "Stimme 2 4": 4,
+    "Bewegung 6 9": 5,
+    "Bewegung 7 9": 6,
+    "Bewegung 4 9": 2,
+    "Stimme 4 5": 2,
+    "Bewegung 1 9": 1,
+    "Bewegung 2 9": 1,
+    "Bewegung 3 9": 1,
+    "Stimme 0 3": 2,
+    "Stimme 6 7": 14,
+    "Stimme 0 4": 4,
+    "Stimme 3 5": 3,
+    "Stimme 8 9": 1,
+    "Stimme 5 7": 1,
+    "Stimme 4 8": 1,
+    "Bewegung 1 2": 8,
+    "Bewegung 2 4": 1,
+    "Bewegung 3 4": 9,
+    "Bewegung 2 3": 3,
+    "Bewegung 1 3": 1,
+    "Bewegung 6 7": 18
+   },
+   "work": [
+    4437,
+    318,
+    35351,
+    2789
+   ],
+   "discoveries": [
+    [
+     2,
+     "Fahrstrecke bei gleichbleibendem Tempo und gegebener Fahrzeit",
+     2
+    ],
+    [
+     10,
+     "Vorsprung der schnelleren Bahn nach gleicher Zeit",
+     [
+      "times",
+      [
+       "minus",
+       [
+        "max",
+        [
+         "minus",
+         [
+          "plus",
+          2,
+          1
+         ],
+         [
+          "min",
+          1,
+          0
+         ]
+        ],
+        [
+         "minus",
+         [
+          "plus",
+          2,
+          0
+         ],
+         [
+          "min",
+          1,
+          0
+         ]
+        ]
+       ],
+       2
+      ],
+      2
+     ]
+    ],
+    [
+     16,
+     "Längere der beiden Fahrstrecken",
+     [
+      "max",
+      [
+       "times",
+       3,
+       2
+      ],
+      [
+       "times",
+       1,
+       0
+      ]
+     ]
+    ],
+    [
+     28,
+     "Summe aus der längeren und der kürzeren Fahrzeit",
+     0
+    ],
+    [
+     34,
+     "Zwei Fahrstrecken nacheinander addieren",
+     42
+    ],
+    [
+     40,
+     "Kürzere der beiden Fahrstrecken",
+     [
+      "min",
+      [
+       "times",
+       1,
+       0
+      ],
+      [
+       "times",
+       3,
+       2
+      ]
+     ]
+    ],
+    [
+     46,
+     "Weg bis zur Pause und anschließende Weiterfahrt",
+     [
+      "plus",
+      [
+       "times",
+       2,
+       1
+      ],
+      0
+     ]
+    ],
+    [
+     70,
+     "Abstand zwischen zwei zurückgelegten Wegen",
+     [
+      "minus",
+      [
+       "max",
+       [
+        "times",
+        3,
+        2
+       ],
+       [
+        "times",
+        1,
+        0
+       ]
+      ],
+      [
+       "min",
+       [
+        "times",
+        1,
+        0
+       ],
+       [
+        "times",
+        3,
+        2
+       ]
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "step": 8192,
+   "token": "0ee56e2227dc67fb43c3fde192954fdec9c84b5336333b17e0c9a623bf7d2f96",
+   "next": "715bb009021a47a2ba14dfb3f1d11790500c6abff78d121fd0589e774e14dbb0",
+   "file": "17521-cycle-8192.npz",
+   "score": {
+    "familiar": {
+     "n_audio": 250,
+     "audio": 249,
+     "n": 2025,
+     "motion": 2025,
+     "joint": 2016,
+     "ideal": 2025,
+     "swap_audio": 0,
+     "swap_motion": 0,
+     "no_audio": 0,
+     "one_frame": 224,
+     "exact_audio": 2025,
+     "exact_motion": 2016,
+     "audio_confusion": [
+      [
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       25,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       25,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       1,
+       0,
+       0,
+       24,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       25,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       25,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       25
+      ]
+     ]
+    },
+    "unseen": {
+     "n_audio": 500,
+     "audio": 424,
+     "n": 4050,
+     "motion": 4050,
+     "joint": 3366,
+     "ideal": 4050,
+     "swap_audio": 99,
+     "swap_motion": 39,
+     "no_audio": 0,
+     "one_frame": 374,
+     "exact_audio": 4050,
+     "exact_motion": 3366,
+     "audio_confusion": [
+      [
+       50,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       50,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       9,
+       0,
+       41,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       39,
+       0,
+       0,
+       0,
+       0,
+       11,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       50,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       49,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       0,
+       14,
+       0,
+       0,
+       8,
+       0,
+       28,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       50,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       50,
+       0
+      ],
+      [
+       0,
+       11,
+       0,
+       0,
+       0,
+       2,
+       0,
+       0,
+       0,
+       37
+      ]
+     ]
+    },
+    "language": {
+     "old": [
+      90,
+      82,
+      126051
+     ],
+     "ax": [
+      180,
+      155,
+      238500
+     ],
+     "dialog": [
+      60,
+      56,
+      86077
+     ],
+     "new": [
+      16,
+      3,
+      5146
+     ],
+     "named": [
+      8,
+      8,
+      12288
+     ]
+    },
+    "digits": 9611
+   },
+   "visits": {
+    "Stimme": 1366,
+    "Bewegung": 1366,
+    "Fahrt": 1365,
+    "Werkstatt": 1365,
+    "Erklärung": 1365,
+    "Gegenprobe": 1365
+   },
+   "size": 300,
+   "review": {
+    "Stimme 1 8": 2,
+    "Stimme 2 3": 10,
+    "Stimme 1 7": 7,
+    "Stimme 0 9": 1,
+    "Stimme 4 9": 1,
+    "Stimme 7 9": 6,
+    "Stimme 6 9": 2,
+    "Stimme 2 6": 2,
+    "Stimme 1 6": 1,
+    "Stimme 2 9": 2,
+    "Stimme 5 9": 6,
+    "Stimme 3 6": 21,
+    "Stimme 6 8": 18,
+    "Stimme 3 9": 2,
+    "Stimme 0 5": 1,
+    "Stimme 4 7": 3,
+    "Stimme 1 9": 4,
+    "Stimme 1 2": 3,
+    "Stimme 2 8": 2,
+    "Bewegung 5 9": 4,
+    "Bewegung 2 5": 2,
+    "Bewegung 5 8": 4,
+    "Bewegung 5 6": 25,
+    "Bewegung 5 7": 2,
+    "Bewegung 3 5": 2,
+    "Bewegung 4 5": 18,
+    "Bewegung 1 5": 2,
+    "Stimme 3 8": 4,
+    "Stimme 0 6": 1,
+    "Stimme 3 7": 14,
+    "Stimme 1 5": 5,
+    "Bewegung 1 8": 1,
+    "Stimme 1 4": 7,
+    "Stimme 1 3": 1,
+    "Stimme 0 1": 2,
+    "Bewegung 8 9": 58,
+    "Bewegung 6 8": 8,
+    "Bewegung 4 8": 3,
+    "Bewegung 2 8": 2,
+    "Bewegung 7 8": 57,
+    "Bewegung 3 8": 2,
+    "Stimme 2 7": 6,
+    "Stimme 0 2": 3,
+    "Stimme 0 8": 1,
+    "Stimme 5 8": 2,
+    "Stimme 7 8": 2,
+    "Stimme 4 6": 13,
+    "Stimme 2 4": 4,
+    "Bewegung 6 9": 5,
+    "Bewegung 7 9": 6,
+    "Bewegung 4 9": 2,
+    "Stimme 4 5": 2,
+    "Bewegung 1 9": 1,
+    "Bewegung 2 9": 1,
+    "Bewegung 3 9": 1,
+    "Stimme 0 3": 2,
+    "Stimme 6 7": 16,
+    "Stimme 0 4": 4,
+    "Stimme 3 5": 3,
+    "Stimme 8 9": 1,
+    "Stimme 5 7": 1,
+    "Stimme 4 8": 1,
+    "Bewegung 1 2": 8,
+    "Bewegung 2 4": 1,
+    "Bewegung 3 4": 11,
+    "Bewegung 2 3": 3,
+    "Bewegung 1 3": 1,
+    "Bewegung 6 7": 27
+   },
+   "work": [
+    5461,
+    398,
+    43341,
+    3513
+   ],
+   "discoveries": [
+    [
+     2,
+     "Fahrstrecke bei gleichbleibendem Tempo und gegebener Fahrzeit",
+     2
+    ],
+    [
+     10,
+     "Vorsprung der schnelleren Bahn nach gleicher Zeit",
+     [
+      "times",
+      [
+       "minus",
+       [
+        "max",
+        [
+         "minus",
+         [
+          "plus",
+          2,
+          1
+         ],
+         [
+          "min",
+          1,
+          0
+         ]
+        ],
+        [
+         "minus",
+         [
+          "plus",
+          2,
+          0
+         ],
+         [
+          "min",
+          1,
+          0
+         ]
+        ]
+       ],
+       2
+      ],
+      2
+     ]
+    ],
+    [
+     16,
+     "Längere der beiden Fahrstrecken",
+     [
+      "max",
+      [
+       "times",
+       3,
+       2
+      ],
+      [
+       "times",
+       1,
+       0
+      ]
+     ]
+    ],
+    [
+     28,
+     "Summe aus der längeren und der kürzeren Fahrzeit",
+     0
+    ],
+    [
+     34,
+     "Zwei Fahrstrecken nacheinander addieren",
+     42
+    ],
+    [
+     40,
+     "Kürzere der beiden Fahrstrecken",
+     [
+      "min",
+      [
+       "times",
+       1,
+       0
+      ],
+      [
+       "times",
+       3,
+       2
+      ]
+     ]
+    ],
+    [
+     46,
+     "Weg bis zur Pause und anschließende Weiterfahrt",
+     [
+      "plus",
+      [
+       "times",
+       2,
+       1
+      ],
+      0
+     ]
+    ],
+    [
+     70,
+     "Abstand zwischen zwei zurückgelegten Wegen",
+     [
+      "minus",
+      [
+       "max",
+       [
+        "times",
+        3,
+        2
+       ],
+       [
+        "times",
+        1,
+        0
+       ]
+      ],
+      [
+       "min",
+       [
+        "times",
+        1,
+        0
+       ],
+       [
+        "times",
+        3,
+        2
+       ]
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "protected": {
+  "old": [
+   90,
+   82,
+   126051
+  ],
+  "ax": [
+   180,
+   155,
+   238528
+  ],
+  "dialog": [
+   60,
+   56,
+   86077
+  ],
+  "new": [
+   16,
+   1,
+   2235
+  ],
+  "named": [
+   8,
+   0,
+   129
+  ]
+ }
+}

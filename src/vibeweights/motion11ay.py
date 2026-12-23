@@ -2,8 +2,8 @@
 import numpy as np
 
 
-def film(speed,offset=0,direction=1,style=0):
-    t=np.linspace(0,1,11)
+def film(speed,offset=0,direction=1,style=0,count=11):
+    t=np.linspace(0,1,count)
     u=12+offset+8*speed*t
     if direction<0:
         u=127-u
