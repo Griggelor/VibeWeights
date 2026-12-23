@@ -6,11 +6,11 @@ from material11ax import represented
 from vibeweights.page11ax import scan,locate,numbers
 
 
-def sheets(root,repeats=12):
-    rng=np.random.default_rng(411454)
+def sheets(root,repeats=12,seed=411454,questions=None):
+    rng=np.random.default_rng(seed)
     img,y=cards(root)[1]
     bank=[img[y==k].reshape(-1,14,14) for k in range(10)]
-    pairs={**corpus('a'),**corpus('b')}
+    pairs=questions if questions is not None else {**corpus('a'),**corpus('b')}
     jobs=[(i,n,k%3) for n in range(1,4) for i in range(len(pairs)) for k in range(repeats)]
     rng.shuffle(jobs)
     pool=combinations()[1]
@@ -49,11 +49,11 @@ def sheets(root,repeats=12):
         yield page,refs
 
 
-def generate(root):
+def generate(root,**options):
     blocks=[]
     meta=[]
     pages=0
-    for page,refs in sheets(root):
+    for page,refs in sheets(root,**options):
         rows=scan(page)
         pages+=1
         for ref,i,n,method,x in refs:
