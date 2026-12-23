@@ -1,4 +1,6 @@
-# Development status · PT11AM
+# Development status · PT11AN
+
+> **PT11AN · 23 December 2026.** [Continuous self-directed practice](PT11AN_RESULTS.md) · [Study design](COURSE11AN.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners made 576 practice decisions. Passing on their methods reduced mean delayed loss from 0.8100 to 0.7840, with gains in four of eight recipients. Cyclic practice scored 0.6882. None of the four research criteria passed. Corrected independent retention checks and all protected paths verified. No core update, automatic consolidation or promotion to PT12.
 
 > **PT11AM · 23 December 2026.** [Learning to create exercises](PT11AM_RESULTS.md) · [Self-model and practice](SELF11AM.md) · [Reproduction](COURSE11AM.md) · [Roadmap](ACTIVE_ROADMAP.md). A transferred practice generator modestly reduced later forgetting on average. Its advantage varied by subject. Predicting side effects after rewiring and choosing how much to investigate remain open. Protected checks passed. No core update, automatic consolidation or promotion to PT12.
 
