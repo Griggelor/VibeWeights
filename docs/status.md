@@ -1,4 +1,6 @@
-# Development status · PT11AN
+# Development status · PT11AO
+
+> **PT11AO · 23 December 2026.** [What stayed with the learner?](PT11AO_RESULTS.md) · [Study design](COURSE11AO.md) · [Roadmap](ACTIVE_ROADMAP.md). Across two experiments, retaining the trained hidden weights improved mean delayed loss on a second task for seven of eight starting states. Transferring only the practice policy helped four. Cyclic practice retained more of the original course. The findings depend on the task and readout. Protected paths verified. No core update, automatic consolidation or promotion to PT12.
 
 > **PT11AN · 23 December 2026.** [Continuous self-directed practice](PT11AN_RESULTS.md) · [Study design](COURSE11AN.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners made 576 practice decisions. Passing on their methods reduced mean delayed loss from 0.8100 to 0.7840, with gains in four of eight recipients. Cyclic practice scored 0.6882. None of the four research criteria passed. Corrected independent retention checks and all protected paths verified. No core update, automatic consolidation or promotion to PT12.
 
