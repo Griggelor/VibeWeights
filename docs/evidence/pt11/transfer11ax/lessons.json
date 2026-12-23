@@ -1,0 +1,242 @@
+{
+  "gesamt": [
+    "Wie hoch ist die Summe der beiden Beträge?",
+    "Zähle die Besucher beider Vorstellungen zusammen.",
+    "Welchen Gesamtbestand melden die beiden Lager?",
+    "Addiere die angegebenen Werte.",
+    "Wie weit ging die Wanderung über beide Etappen insgesamt?",
+    "Fasse die Einnahmen aus Laden und Onlineshop zu einem Betrag zusammen."
+  ],
+  "rest": [
+    "Was bleibt vom Guthaben nach dem Einkauf übrig?",
+    "Ziehe den zweiten Wert vom ersten ab.",
+    "Wie groß ist die Differenz zwischen Soll und Ist in dieser Reihenfolge?",
+    "Vom Vorrat geht die bestellte Menge ab. Wie viel bleibt im Lager?",
+    "Um wie viel übertrifft der erste Messwert den zweiten?",
+    "Ermittle die verbleibende Strecke nach dem bereits zurückgelegten Abschnitt."
+  ],
+  "gruppen": [
+    "Wie viele Flaschen enthalten alle gleich gefüllten Kisten zusammen?",
+    "Bilde das Produkt der angegebenen Faktoren.",
+    "Jede Reihe hat gleich viele Plätze. Wie viele Plätze gibt es insgesamt?",
+    "Multipliziere die Anzahl der Teams mit der jeweiligen Teamgröße.",
+    "Wie viele Brötchen braucht die Küche für alle Gäste bei gleicher Portion pro Person?",
+    "Bestimme die Gesamtstückzahl aus der Zahl der Packungen und dem Inhalt je Packung."
+  ],
+  "doppelt": [
+    "Verdopple die angegebene Menge.",
+    "Wie lang sind Hinweg und gleich langer Rückweg zusammen?",
+    "Das neue Budget ist doppelt so hoch wie das alte. Wie hoch ist es?",
+    "Bestimme das Zweifache des Messwerts.",
+    "Zum bisherigen Vorrat kommt noch einmal dieselbe Menge hinzu. Wie viel ist jetzt da?",
+    "Was kosten zwei Karten zum angegebenen Einzelpreis?"
+  ],
+  "mittel": [
+    "Bestimme das arithmetische Mittel der drei Messungen.",
+    "Wie hoch war die Temperatur im Schnitt über die drei Ablesungen?",
+    "Welchen Durchschnitt ergeben die gleich gewichteten Prüfungsnoten?",
+    "Verteile die Ernte der drei Betriebe gleichmäßig auf dieselben Betriebe. Wie viel erhält jeder?",
+    "Ermittle die mittlere Rundenzeit aus allen drei Läufen.",
+    "Wie viele Bestellungen gingen an den drei Tagen durchschnittlich pro Tag ein?"
+  ],
+  "umfang": [
+    "Wie lang ist der Zaun rund um das rechteckige Grundstück?",
+    "Berechne den Umfang des Rechtecks.",
+    "Wie viel Band braucht man für die vollständige Einfassung des rechteckigen Tuchs?",
+    "Ermittle aus Länge und Breite die Strecke einer Runde am Spielfeldrand.",
+    "Welche Gesamtlänge haben alle Seiten des Rechtecks?",
+    "Ein rechteckiges Foto soll ringsum eine Zierleiste erhalten. Wie lang muss sie sein?"
+  ],
+  "dreieck": [
+    "Bestimme den Flächeninhalt des Dreiecks aus Grundseite und zugehöriger Höhe.",
+    "Wie viel Stoff bedeckt das dreieckige Segel bei gegebener Basis und senkrechter Höhe?",
+    "Welchen Flächeninhalt hat das dreieckige Beet?",
+    "Berechne aus Basislänge und Lotlänge die Dreiecksfläche.",
+    "Wie groß ist die zu streichende Fläche des dreieckigen Giebels?",
+    "Für ein dreieckiges Grundstück sind Grundlinie und Höhe bekannt. Welche Fläche hat es?"
+  ],
+  "tempo": [
+    "Welche Durchschnittsgeschwindigkeit ergibt sich aus der Strecke und der Fahrzeit?",
+    "Wie schnell war der Zug im Mittel unterwegs?",
+    "Bestimme das mittlere Tempo als zurückgelegten Weg je Zeiteinheit.",
+    "Ein Radfahrer kennt die Länge seiner Tour und die gesamte Dauer. Wie schnell fuhr er durchschnittlich?",
+    "Ermittle die Reisegeschwindigkeit über die gesamte Strecke einschließlich der Pausen in der Zeitangabe.",
+    "Wie viel Strecke legte das Boot im Schnitt pro Stunde zurück, wenn die Fahrzeit in Stunden vorliegt?"
+  ],
+  "parabel": [
+    "Werte das quadratische Polynom an der vorgegebenen Stelle aus.",
+    "Welche Höhe erreicht die parabelförmige Flugbahn zum angegebenen Zeitpunkt?",
+    "Ermittle die Ordinate des Parabelpunkts zur gegebenen Abszisse.",
+    "Die Koeffizienten stehen nach fallenden Potenzen geordnet da. Welchen Wert hat die quadratische Funktion am Auswertungspunkt?",
+    "Setze die angegebene Stelle in die quadratische Kostenfunktion ein und bestimme die Kosten.",
+    "Welchen Funktionswert liefert das Parabelmodell für den letzten Eingabewert?"
+  ],
+  "steigung": [
+    "Welche Steigung hat die Parabel an der angegebenen Stelle?",
+    "Bestimme den Wert der ersten Ableitung der quadratischen Funktion am Auswertungspunkt.",
+    "Wie steil verläuft die Tangente an die Parabel beim vorgegebenen Argument?",
+    "Das Höhenprofil ist quadratisch modelliert. Ermittle die lokale Steigung an der markierten Position.",
+    "Wie groß ist die momentane Änderungsrate des quadratischen Modells zum genannten Zeitpunkt?",
+    "Differenziere das Polynom zweiten Grades und werte die Ableitung an der letzten Angabe aus."
+  ],
+  "integral": [
+    "Bestimme das bestimmte Integral der Geraden vom Nullpunkt der horizontalen Achse bis zur angegebenen Obergrenze.",
+    "Wie groß ist die Fläche unter der linearen Funktion von null bis zur letzten Angabe?",
+    "Eine Förderrate steigt linear mit der Zeit. Welche Menge wurde vom Zeitursprung bis zum Endzeitpunkt gefördert?",
+    "Integriere die affine Funktion über das Intervall mit Beginn bei null und dem angegebenen Ende.",
+    "Wie viel Weg ergibt sich unter dem linearen Geschwindigkeitsgraphen vom Startzeitpunkt null bis zur angegebenen Zeit?",
+    "Berechne den Zuwachs einer Stammfunktion der linearen Funktion zwischen null und der vorgegebenen Stelle."
+  ],
+  "skalar": [
+    "Bilde das Skalarprodukt der beiden ebenen Vektoren.",
+    "Was ergibt das euklidische innere Produkt der angegebenen Vektorpaare in der Ebene?",
+    "Multipliziere entsprechende Komponenten der beiden Vektoren und addiere die Produkte.",
+    "Wie viel Arbeit verrichtet die konstante Kraft entlang des angegebenen Verschiebungsvektors in der Ebene?",
+    "Ermittle das Punktprodukt der beiden zweidimensionalen Richtungsvektoren.",
+    "Welchen skalaren Wert liefert das Standardskalarprodukt der beiden Pfeile im Koordinatensystem?"
+  ],
+  "det": [
+    "Berechne die Determinante der quadratischen Matrix zweiter Ordnung.",
+    "Welchen orientierten Flächenfaktor hat die ebene lineare Abbildung mit dieser Matrix?",
+    "Ziehe bei der zweireihigen Quadratmatrix das Nebendiagonalprodukt vom Hauptdiagonalprodukt ab.",
+    "Wie groß ist der vorzeichenbehaftete Flächeninhalt des von den beiden Zeilenvektoren in dieser Reihenfolge aufgespannten Parallelogramms?",
+    "Bestimme die Determinante aus den zeilenweise angegebenen Matrixeinträgen.",
+    "Welche Determinante besitzt die Koeffizientenmatrix des linearen Gleichungssystems mit zwei Unbekannten und zwei Gleichungen?"
+  ],
+  "spur": [
+    "Ermittle die Spur der gegebenen Matrix.",
+    "Welche Summe ergeben die Einträge auf der Hauptdiagonalen?",
+    "Addiere bei der quadratischen Matrix zweiter Ordnung das Element oben links und das Element unten rechts.",
+    "Wie groß ist die Matrixspur der ebenen Transformation?",
+    "Bestimme die Summe der Eigenwerte mit algebraischen Vielfachheiten über die Spur.",
+    "Lies die Hauptdiagonale der Matrix ab und bilde ihre Summe."
+  ],
+  "gewinn": [
+    "Wie viel Gewinn bleibt nach Stückkosten und Fixkosten vom Verkauf?",
+    "Ermittle aus Verkaufspreis, Kosten je Stück, Absatz und festen Kosten das Betriebsergebnis.",
+    "Welchen Überschuss erzielt die Werkstatt nach Abzug der Herstellungskosten aller verkauften Stücke und der Miete?",
+    "Berechne die gesamte Handelsspanne für die verkaufte Menge abzüglich der Fixkosten.",
+    "Wie viel verdient der Stand nach Wareneinsatz und einmaliger Standgebühr bei gegebenem Preis und Einkaufspreis je Artikel?",
+    "Bestimme den Gewinn, indem du vom gesamten Stückdeckungsbeitrag die festen Ausgaben abziehst."
+  ],
+  "schleife": [
+    "Wie oft läuft die innere Schleife insgesamt, wenn sie in jeder Runde vom ersten Index bis zum aktuellen äußeren Index zählt und beide bei eins beginnen?",
+    "Bestimme die Dreieckszahl zum angegebenen Schleifenumfang.",
+    "In der ersten Runde erfolgt ein Aufruf, danach in jeder Runde einer mehr. Wie viele Aufrufe sind es insgesamt?",
+    "Summiere die Aufrufzahlen aller Durchgänge von eins bis zur angegebenen Rundenzahl.",
+    "Wie viele Einträge verarbeitet eine Schleife über das untere Dreieck einer quadratischen Tabelle einschließlich der Diagonale bei gegebener Zeilenzahl?",
+    "Der Durchgang mit der jeweiligen laufenden Nummer löst genauso viele Funktionsaufrufe aus. Wie viele kommen ab Runde eins bis einschließlich der letzten Runde zusammen?"
+  ],
+  "platten": [
+    "Welche Gesamtfläche haben die beiden rechteckigen Platten?",
+    "Addiere die Flächeninhalte der Rechtecke aus den jeweiligen Seitenpaaren.",
+    "Wie viel Boden bedecken die zwei rechteckigen Teppiche ohne Überlappung?",
+    "Ermittle die gemeinsame Nutzfläche der beiden rechteckigen Räume aus ihren Längen und Breiten.",
+    "Wie groß sind die beiden rechteckigen Tischflächen zusammen?",
+    "Für jede der beiden Scheiben sind Breite und Höhe bekannt. Berechne die gesamte rechteckige Glasfläche."
+  ],
+  "versand": [
+    "Was kostet die Bestellung zum angegebenen Stückpreis inklusive Versand und Bearbeitungsgebühr?",
+    "Berechne aus Einzelpreis und Menge den Warenwert und schlage Porto und Gebühr einmalig auf.",
+    "Wie hoch ist der Rechnungsbetrag für alle Exemplare samt Lieferkosten und Servicepauschale?",
+    "Zum Preis der bestellten Artikel kommen einmalig Versand und Verpackung hinzu. Wie viel ist zu zahlen?",
+    "Ermittle die Gesamtkosten der Lieferung mit Stückpreis, Bestellmenge und beiden festen Zuschlägen.",
+    "Was zahlt der Kunde für die angegebene Anzahl gleicher Produkte zuzüglich Porto und Bestellgebühr?"
+  ],
+  "rahmen": [
+    "Wie lang sind die Rahmen der beiden rechteckigen Bilder zusammengenommen?",
+    "Addiere die Umfänge der zwei Rechtecke.",
+    "Wie viele Meter Zaun braucht man für zwei getrennt einzuzäunende rechteckige Gärten?",
+    "Bestimme den gesamten Leistenbedarf für die vollständige Umrandung beider rechteckiger Fenster.",
+    "Welche Strecke läuft man bei je einer Runde um die beiden rechteckigen Plätze?",
+    "Ermittle aus den Seitenpaaren die Summe aller Randlängen beider Rechtecke."
+  ],
+  "abstand": [
+    "Berechne das Quadrat des euklidischen Abstands der beiden Punkte in der Ebene.",
+    "Wie groß ist die quadrierte Länge der Verbindungsstrecke zwischen den Koordinatenpaaren?",
+    "Bestimme die Summe der quadrierten Koordinatendifferenzen zwischen den Punkten.",
+    "Welches Distanzquadrat ergibt sich für die beiden Positionen auf der Karte im kartesischen Raster?",
+    "Ermittle das Normquadrat des Verschiebungsvektors vom ersten zum zweiten Punkt.",
+    "Wie weit liegen die beiden Markierungen im ebenen Koordinatensystem auseinander, wenn die Entfernung zum Quadrat gefragt ist?"
+  ],
+  "quader": [
+    "Wie groß ist die gesamte Oberfläche des Quaders?",
+    "Ermittle den Materialbedarf für alle Außenflächen einer geschlossenen quaderförmigen Kiste ohne Verschnitt.",
+    "Addiere die Flächeninhalte sämtlicher Seiten eines rechteckigen Blocks einschließlich Boden und Deckel.",
+    "Welche Fläche muss man streichen, um den Quader rundum zu lackieren?",
+    "Bestimme aus Länge, Breite und Höhe den Oberflächeninhalt des Quaders.",
+    "Wie viel Papier bedeckt den quaderförmigen Karton vollständig ohne Überlappung?"
+  ],
+  "streuung": [
+    "Bilde die Summe der Quadrate aller vier Messwerte.",
+    "Wie groß ist die unzentrierte Quadratsumme der Messreihe?",
+    "Quadriere jede einzelne Abweichung und addiere die Ergebnisse.",
+    "Welchen Gesamtwert liefert die Summe der quadrierten Fehler aller vier Beobachtungen?",
+    "Bestimme das Quadrat der euklidischen Norm des vierdimensionalen Messvektors.",
+    "Wie hoch ist die gesamte Fehlerquadratsumme für die angegebenen Residuen?"
+  ],
+  "kasse": [
+    "Was ist für die angegebene Stückzahl an der Kasse nach Pfandaufschlag und Rabatt zu zahlen?",
+    "Multipliziere den Einzelpreis mit der Menge, rechne das Gesamtpfand hinzu und ziehe den Gutschein ab.",
+    "Wie hoch ist der Bonbetrag für alle Flaschen einschließlich der Pfandsumme nach Abzug des Preisnachlasses?",
+    "Ermittle den Endpreis aus Stückpreis, Anzahl, einmaligem Pfandbetrag und festem Rabatt.",
+    "Zum Warenwert kommt Pfand hinzu, ein Coupon verbilligt den Einkauf. Welcher Betrag bleibt zu zahlen?",
+    "Wie viel kassiert der Getränkemarkt für die bestellte Menge samt Gesamtpfand abzüglich des Rabattbetrags?"
+  ],
+  "streifen": [
+    "Wie viel Stoff benötigen zwei gleich lange Bahnen unterschiedlicher Breite einschließlich der Verschnittfläche?",
+    "Addiere die Breiten beider Streifen, berücksichtige ihre gemeinsame Länge und rechne die Abfallfläche hinzu. Wie groß ist der Flächenbedarf?",
+    "Ermittle die Bruttofläche für zwei Stoffstreifen gleicher Länge mit zusätzlichem Verschnitt.",
+    "Welche Stofffläche muss die Schneiderei für beide gleich langen Zuschnitte samt Materialverlust einplanen?",
+    "Zwei Bänder mit den angegebenen Breiten werden auf dieselbe Länge zugeschnitten. Wie groß ist ihre Gesamtfläche zuzüglich der Restfläche aus dem Zuschnitt?",
+    "Berechne aus beiden Bahnbreiten und der einheitlichen Länge den Flächenverbrauch inklusive der angegebenen Verschnittfläche."
+  ],
+  "rand": [
+    "Wie viel Kantenband braucht man für drei identische rechteckige Platten ringsum?",
+    "Bestimme die Summe der Umfänge dreier kongruenter Rechtecke.",
+    "Welche Zaunlänge ist nötig, wenn jedes von drei gleich großen rechteckigen Beeten mit denselben Maßen einzeln eingefasst wird?",
+    "Ermittle den Leistenbedarf für drei vollständige Bilderrahmen mit jeweils derselben Breite und Höhe.",
+    "Wie lang ist der Saum rund um drei identische rechteckige Tischdecken insgesamt?",
+    "Berechne aus Länge und Breite den gesamten Rand aller drei baugleichen rechteckigen Schilder."
+  ],
+  "preis": [
+    "Was kosten beide Artikelmengen zusammen, wenn jeder Stückpreis halbiert wird?",
+    "Ermittle den halben Gesamtwarenwert aus den beiden Paaren von Einzelpreis und Stückzahl.",
+    "Für beide Sorten gilt der halbe Preis. Wie viel bezahlt man für alle bestellten Stücke?",
+    "Wie hoch ist die Rechnung nach einem Nachlass von fünfzig Prozent auf beide Warenpositionen mit den angegebenen Mengen?",
+    "Berechne den Aktionspreis für den gesamten Einkauf, wenn beide Produktarten jeweils zur Hälfte ihres regulären Stückpreises verkauft werden.",
+    "Im Ausverkauf kostet jedes Stück beider Sorten nur noch die Hälfte. Was ergibt sich für den ganzen Warenkorb?"
+  ],
+  "weg": [
+    "Welcher Kilometerstand ergibt sich nach zwei Fahrabschnitten bei derselben konstanten Geschwindigkeit?",
+    "Zur bisherigen Strecke kommen zwei Zeitspannen mit gleichbleibendem Tempo hinzu. Wie weit ist man insgesamt gefahren?",
+    "Berechne aus dem anfänglichen Wegstand, der Geschwindigkeit und beiden Fahrzeiten den Endstand.",
+    "Wie weit ist das Boot am Ende vom Ausgangspunkt entfernt, wenn es mit dem angegebenen Vorsprung startet und in beiden Zeitabschnitten gleich schnell weiter in dieselbe Richtung fährt?",
+    "Ermittle den Stand des Wegzählers nach beiden Etappen aus Startwert, konstantem Tempo und den jeweiligen Fahrtdauern.",
+    "Ein Läufer hat schon eine Strecke geschafft und läuft für zwei weitere Zeitintervalle mit unveränderter Geschwindigkeit. Wie lang ist der gesamte Lauf?"
+  ],
+  "delta": [
+    "Bilde das Quadrat der Differenz zwischen der Summe des ersten und der des zweiten Zahlenpaars.",
+    "Wie groß ist der quadrierte Unterschied zwischen den Gesamtpunkten beider Zweierteams?",
+    "Addiere jeweils die beiden aufeinanderfolgenden Messungen eines Paars und quadriere den Abstand der beiden Summen.",
+    "Welches Differenzquadrat ergibt sich beim Vergleich der beiden Paarsummen?",
+    "Vergleiche den Gesamtertrag der ersten beiden Felder mit dem der letzten beiden. Wie groß ist die Ertragsdifferenz zum Quadrat?",
+    "Bestimme die quadratische Abweichung der Summe der ersten beiden Beträge von der Summe der übrigen beiden."
+  ],
+  "schachtel": [
+    "Wie groß ist das Volumen der quaderförmigen Schachtel, wenn ihre Höhe verdoppelt wird?",
+    "Berechne den Rauminhalt eines Quaders mit unveränderter Grundfläche und doppelter Höhe.",
+    "Wie viel passt in den rechteckigen Behälter, wenn er bei gleicher Länge und Breite doppelt so hoch gebaut wird?",
+    "Ermittle aus Länge, Breite und ursprünglicher Höhe das Fassungsvermögen der auf doppelte Höhe vergrößerten Kiste.",
+    "Die rechteckige Grundfläche bleibt gleich und die Höhe wächst auf das Doppelte. Welches Volumen hat der neue Quader?",
+    "Welchen Rauminhalt nimmt ein Stapel aus zwei identischen quaderförmigen Kartons mit den angegebenen Maßen ein?"
+  ],
+  "erlös": [
+    "Wie viel bleibt aus den Kartenverkäufen beider Theatertage nach Abzug der Saalmiete?",
+    "Ermittle den Nettoerlös aus dem einheitlichen Eintrittspreis und den Besucherzahlen beider Abende nach Abzug der einmaligen Raummiete.",
+    "Was verdient die Bühne an beiden Vorstellungen zusammen, wenn nur die Saalmiete vom Kartenumsatz abgeht?",
+    "Berechne die Einnahmen aus den verkauften Tickets beider Tage zum selben Preis abzüglich der gesamten Spielstättenmiete.",
+    "Alle Theatergäste zahlen denselben Eintritt. Welcher Betrag bleibt für beide Abende zusammen nach Zahlung der Miete?",
+    "Wie hoch ist der Überschuss des Theaters aus dem Kartenverkauf am ersten und zweiten Tag nach Abzug der Mietpauschale?"
+  ]
+}

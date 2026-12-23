@@ -1,0 +1,152 @@
+{
+  "gesamt": [
+    "Wie groß ist die Summe der beiden Mengen?",
+    "Welchen Gesamtbestand erhält man beim Zusammenlegen der Vorräte?",
+    "Wie viele Bücher stehen insgesamt im oberen und im unteren Regal?"
+  ],
+  "rest": [
+    "Was bleibt nach dem Abzug übrig?",
+    "Wie hoch ist der Restbetrag nach Abzug der Ausgabe vom Guthaben?",
+    "Wie viel Band bleibt auf der Rolle, wenn du das angegebene Stück abschneidest?"
+  ],
+  "gruppen": [
+    "Wie viele Stücke enthalten alle Gruppen zusammen?",
+    "Welche Gesamtzahl ergibt sich bei gleich großen Gruppen aus der Gruppenanzahl und der Gruppengröße?",
+    "Wie viele Brötchen liegen auf den Blechen, wenn jedes Blech gleich viele Brötchen trägt?"
+  ],
+  "doppelt": [
+    "Wie viel ist das Doppelte?",
+    "Welcher Wert ergibt sich durch Verdopplung der Ausgangsmenge?",
+    "Wie viel Mehl brauchst du für die doppelte Rezeptmenge?"
+  ],
+  "mittel": [
+    "Wie hoch ist der Durchschnitt der Messwerte?",
+    "Welches arithmetische Mittel ergibt sich aus der angegebenen Messreihe?",
+    "Wie lange dauerte eine Runde im Schnitt, wenn du die angegebenen Rundenzeiten zugrunde legst?"
+  ],
+  "umfang": [
+    "Wie groß ist der Umfang des Rechtecks?",
+    "Welche Gesamtlänge haben die Seiten eines Rechtecks mit den angegebenen Maßen?",
+    "Wie viel Zaun brauchst du, um den rechteckigen Garten lückenlos einzuzäunen?"
+  ],
+  "dreieck": [
+    "Wie groß ist die Dreiecksfläche?",
+    "Welchen Flächeninhalt hat das Dreieck mit der gegebenen Grundseite und der zugehörigen Höhe?",
+    "Wie groß ist die Stofffläche des dreieckigen Segels mit der angegebenen Grundlinie und senkrechten Höhe?"
+  ],
+  "tempo": [
+    "Wie hoch war die Durchschnittsgeschwindigkeit?",
+    "Welche mittlere Geschwindigkeit ergibt sich aus der zurückgelegten Strecke und der gesamten Fahrzeit?",
+    "Wie schnell war der Radfahrer auf der angegebenen Strecke im Schnitt unterwegs?"
+  ],
+  "parabel": [
+    "Welchen Funktionswert hat die Parabel an der angegebenen Stelle?",
+    "Welchen Wert nimmt die quadratische Funktion mit den nach fallenden Potenzen geordneten Koeffizienten an der vorgegebenen Stelle an?",
+    "Welche Höhe erreicht der Ball an der markierten horizontalen Position, wenn seine Flugbahn durch die angegebene quadratische Funktion beschrieben wird?"
+  ],
+  "steigung": [
+    "Welche Steigung hat die Parabel an der markierten Stelle?",
+    "Welchen Wert besitzt die Ableitung der gegebenen quadratischen Funktion an der ausgewählten Stelle?",
+    "Mit welcher Steigung verläuft die Tangente an das parabelförmige Straßenprofil am markierten Ort?"
+  ],
+  "integral": [
+    "Wie groß ist das Integral der linearen Funktion vom Ursprung der waagerechten Achse bis zur angegebenen Grenze?",
+    "Welchen Wert hat das bestimmte Integral der linearen Funktion mit gegebener Steigung und gegebenem Achsenabschnitt vom Beginn der positiven Halbachse bis zur angegebenen oberen Grenze?",
+    "Wie viel Wasser fließt vom Messbeginn bis zum angegebenen Zeitpunkt zu, wenn die Zuflussrate mit der gegebenen Steigung vom angegebenen Anfangswert aus linear wächst?"
+  ],
+  "skalar": [
+    "Wie groß ist das Skalarprodukt der Vektoren?",
+    "Welchen Wert ergibt das euklidische Skalarprodukt der angegebenen ebenen Vektoren?",
+    "Welche Arbeit verrichtet die konstante Kraft entlang der Verschiebung, wenn beide als Vektoren in der Ebene gegeben sind?"
+  ],
+  "det": [
+    "Welche Determinante erhältst du für die Matrix aus den vorgegebenen Einträgen?",
+    "Welchen Wert hat die Determinante der zeilenweise angegebenen quadratischen Matrix?",
+    "Welchen orientierten Flächeninhalt hat das Parallelogramm, das die Zeilenvektoren der Matrix in ihrer angegebenen Reihenfolge aufspannen?"
+  ],
+  "spur": [
+    "Wie groß ist die Spur der Matrix?",
+    "Welche Summe ergeben die Einträge auf der Hauptdiagonalen der vorliegenden Matrix?",
+    "Wie viele Fälle wurden richtig zugeordnet, wenn in der Klassifikationstabelle alle richtigen Zuordnungen auf der Hauptdiagonalen stehen?"
+  ],
+  "gewinn": [
+    "Wie viel Gewinn bleibt nach allen Kosten?",
+    "Welcher Gewinn ergibt sich aus Verkaufspreis und Kosten je Stück, Absatzmenge und gesamten Fixkosten?",
+    "Wie viel verdient die Bäckerei am Brötchenverkauf nach Abzug der Herstellungskosten je Brötchen und der Standmiete?"
+  ],
+  "schleife": [
+    "Wie viele Funktionsaufrufe gibt es insgesamt, wenn die Aufrufzahl jeder Runde ihrem Rang in der Rundenfolge entspricht?",
+    "Wie oft wird die innere Schleife insgesamt durchlaufen, wenn sie in jeder äußeren Runde sämtliche bisherigen Runden einschließlich der aktuellen einmal durchgeht?",
+    "Wie oft ruft das Spiel die Zeichenfunktion insgesamt auf, wenn in jeder Runde ein neuer Stern hinzukommt und alle seit Spielbeginn gesammelten Sterne einzeln neu gezeichnet werden?"
+  ],
+  "platten": [
+    "Wie groß ist die Gesamtfläche beider Rechtecke?",
+    "Welchen Flächeninhalt haben die beiden rechteckigen Platten zusammengenommen?",
+    "Wie viel Boden bedecken die beiden rechteckigen Teppiche, wenn sie ohne Überlappung nebeneinander liegen?"
+  ],
+  "versand": [
+    "Was kostet die Bestellung samt Porto und Gebühr?",
+    "Welcher Rechnungsbetrag ergibt sich aus Stückpreis und Bestellmenge zuzüglich einmaliger Versandkosten und Bearbeitungsgebühr?",
+    "Wie viel zahlst du für die bestellten Hefte, wenn der Händler für das Paket noch Porto und eine Verpackungsgebühr berechnet?"
+  ],
+  "rahmen": [
+    "Wie lang sind die Umfänge beider Rechtecke zusammen?",
+    "Welche Gesamtlänge ergibt sich für die vollständigen Außenränder der beiden Rechtecke?",
+    "Wie viel Rahmenleiste brauchst du ohne Verschnitt für beide rechteckigen Bilder?"
+  ],
+  "abstand": [
+    "Wie groß ist das Abstandsquadrat der Punkte?",
+    "Welchen Wert hat das Quadrat des euklidischen Abstands zwischen den angegebenen Punkten der Ebene?",
+    "Wie groß ist das Quadrat der Luftlinienentfernung zwischen den beiden auf dem Koordinatenplan markierten Türmen?"
+  ],
+  "quader": [
+    "Wie groß ist die Oberfläche des Quaders?",
+    "Welchen Flächeninhalt haben sämtliche Begrenzungsflächen des Quaders zusammen?",
+    "Wie viel Papier bedeckt den geschlossenen quaderförmigen Karton außen vollständig, wenn sich die Papierstücke nicht überlappen?"
+  ],
+  "streuung": [
+    "Wie groß ist die Summe der Messwertquadrate?",
+    "Welche Summe ergibt sich, wenn jeder angegebene Messwert einzeln quadriert wird?",
+    "Welche Gesamtpunktzahl erzielt die Mannschaft, wenn jede gemessene Sprungweite quadriert und als eigener Beitrag gewertet wird und alle Beiträge addiert werden?"
+  ],
+  "kasse": [
+    "Was zahlst du inklusive Pfand nach dem Rabatt?",
+    "Welcher Endbetrag ergibt sich aus Stückpreis und Menge unter Berücksichtigung des gesamten Pfands und des Rabattbetrags?",
+    "Wie viel bezahlst du für die Getränkeflaschen, wenn zum Warenwert das gesamte Pfand hinzukommt und die Kassiererin den Gutschein abzieht?"
+  ],
+  "streifen": [
+    "Wie viel Stofffläche brauchen beide gleich langen Streifen samt Verschnitt?",
+    "Welcher Flächenbedarf ergibt sich aus den beiden Streifenbreiten, der gemeinsamen Länge und der zusätzlichen Verschnittfläche?",
+    "Wie viel Stoff musst du für die gleich langen Schalstreifen unterschiedlicher Breite einplanen, wenn beim Zuschneiden die angegebene Fläche verloren geht?"
+  ],
+  "rand": [
+    "Wie viel Randband brauchen drei gleiche Rechtecke insgesamt?",
+    "Welche Gesamtlänge haben die vollständigen Einfassungen dreier kongruenter Rechtecke?",
+    "Wie viel Borte brauchst du, um drei gleich große rechteckige Tischdecken mit den angegebenen Seitenlängen rundum zu besäumen?"
+  ],
+  "preis": [
+    "Was kosten beide Warenposten zum halben Preis?",
+    "Welcher Gesamtbetrag ist für die angegebenen Mengen beider Artikel zu zahlen, wenn sich alle regulären Stückpreise halbieren?",
+    "Wie viel bezahlst du für die Hefte und Stifte, wenn der Laden für jedes Stück nur die Hälfte des ausgezeichneten Preises verlangt?"
+  ],
+  "weg": [
+    "Wie weit bist du nach beiden Fahrzeiten einschließlich der bisherigen Strecke gekommen?",
+    "Welche Gesamtstrecke ergibt sich aus der bereits zurückgelegten Strecke und der Weiterfahrt mit gleichbleibender Geschwindigkeit während beider Zeitabschnitte?",
+    "Welchen Stand zeigt der Kilometerzähler nach der Vormittagsfahrt und der Nachmittagsfahrt, wenn der Bus mit dem angegebenen Anfangsstand startet und durchgehend gleich schnell fährt?"
+  ],
+  "delta": [
+    "Wie groß ist das Quadrat der Differenz beider Paarsummen?",
+    "Welcher Wert ergibt sich, wenn man die Summe des hinteren Wertepaars von der des vorderen abzieht und die Differenz quadriert?",
+    "Wie groß ist das Quadrat des Punkteunterschieds zwischen den Teams, wenn jedes Team die Punkte seines Spielerpaars zusammenzählt?"
+  ],
+  "schachtel": [
+    "Welches Volumen hat der Quader bei doppelter Höhe?",
+    "Wie groß ist das Volumen des Quaders, wenn nur die Höhe verdoppelt wird und die Grundfläche gleich bleibt?",
+    "Wie viel fasst die quaderförmige Schachtel, wenn du ihre Innenhöhe verdoppelst und die innere Länge und Breite beibehältst?"
+  ],
+  "erlös": [
+    "Was bleibt vom Kartenverkauf beider Tage nach Abzug der Saalmiete?",
+    "Welcher Betrag verbleibt aus den Eintrittseinnahmen beider Spieltage bei einheitlichem Kartenpreis nach Abzug der gesamten Raummiete?",
+    "Wie viel Geld bleibt der Theatergruppe aus den am Samstag und Sonntag verkauften Karten zum selben Preis, wenn sie die Saalmiete für das Wochenende bezahlt hat?"
+  ]
+}

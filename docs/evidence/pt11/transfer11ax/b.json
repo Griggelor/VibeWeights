@@ -1,0 +1,152 @@
+{
+  "gesamt": [
+    "Wie viele Gäste sind es insgesamt, wenn beide Reisegruppen kommen?",
+    "Wie viel Geld habe ich zusammen auf dem Konto und im Sparschwein?",
+    "Wie viele Kisten stehen in beiden Lagern zusammen?"
+  ],
+  "rest": [
+    "Wie viel bleibt mir vom Taschengeld nach dem Einkauf?",
+    "Wie viele freie Plätze gibt es im Bus, wenn die angemeldeten Gäste eingestiegen sind?",
+    "Wie viel bleibt vom Spendenziel noch offen, wenn ich die bisherigen Spenden abziehe?"
+  ],
+  "gruppen": [
+    "Wie viele Flaschen bekommen wir, wenn in jeder Kiste gleich viele sind?",
+    "Wie viele Leute passen in den Saal, wenn jede Reihe gleich viele Plätze hat?",
+    "Wie viele Brötchen müssen wir für die bestellten Tüten backen, wenn in jede gleich viele kommen?"
+  ],
+  "doppelt": [
+    "Wie viel Mehl brauche ich für die doppelte Portion?",
+    "Wie viele Gäste wären es, wenn jeder Gast noch jemanden mitbringt?",
+    "Wie weit laufe ich insgesamt, wenn der Rückweg genauso lang ist wie der Hinweg?"
+  ],
+  "mittel": [
+    "Wie lange habe ich im Schnitt pro Runde gebraucht?",
+    "Wie hoch war die Temperatur im Mittel über alle angegebenen Messungen?",
+    "Wie viele Punkte habe ich durchschnittlich pro Spiel geholt?"
+  ],
+  "umfang": [
+    "Wie viel Zaun brauche ich rund um das rechteckige Beet?",
+    "Wie lang ist eine Runde direkt am Rand des rechteckigen Sportplatzes?",
+    "Wie viel Band muss ich für die komplette Außenkante des rechteckigen Posters abschneiden?"
+  ],
+  "dreieck": [
+    "Wie groß ist die Fläche des dreieckigen Segels, wenn ich die Grundseite und die zugehörige Höhe kenne?",
+    "Wie viel Stoff steckt ohne Nahtzugabe in dem dreieckigen Wimpel?",
+    "Wie viel Platz nimmt das dreieckige Beet auf dem Boden ein?"
+  ],
+  "tempo": [
+    "Wie schnell war ich auf der ganzen Radtour im Schnitt?",
+    "Mit welchem Tempo war der Lieferwagen über die ganze Fahrt gesehen durchschnittlich unterwegs?",
+    "Wie viel Strecke hat der Zug im Mittel pro Zeiteinheit geschafft?"
+  ],
+  "parabel": [
+    "Auf welcher Höhe liegt der Punkt auf der Parabel an der angegebenen Stelle?",
+    "Was kommt bei der quadratischen Funktion für den vorgegebenen Eingabewert heraus?",
+    "Welchen Wert liest man am Graphen der quadratischen Funktion an der markierten Stelle ab?"
+  ],
+  "steigung": [
+    "Welche Steigung hat die Tangente an die Parabel an der angegebenen Stelle?",
+    "Wie schnell ändert sich der Wert der quadratischen Funktion genau an der markierten Stelle?",
+    "Was ergibt die erste Ableitung der quadratischen Funktion am vorgegebenen Punkt?"
+  ],
+  "integral": [
+    "Wie groß ist das bestimmte Integral der Geraden vom Ursprung der waagerechten Achse bis zur angegebenen Grenze?",
+    "Wie viel Fläche liegt zwischen der linearen Funktion und der waagerechten Achse von der senkrechten Achse bis zur markierten Stelle?",
+    "Wie viel Wasser ist seit Messbeginn bis zum angegebenen Zeitpunkt zugeflossen, wenn die Zuflussrate durch die gegebene lineare Funktion beschrieben wird?"
+  ],
+  "skalar": [
+    "Was ist das Skalarprodukt der beiden Pfeile in der Ebene?",
+    "Welchen Wert bekomme ich, wenn ich die beiden Richtungsvektoren skalar miteinander multipliziere?",
+    "Wie groß ist das euklidische Innenprodukt der angegebenen Vektoren?"
+  ],
+  "det": [
+    "Welche Determinante hat die angegebene Matrix?",
+    "Welchen Wert hat die Determinante der Abbildungsmatrix samt Vorzeichen?",
+    "Mit welchem vorzeichenbehafteten Faktor verändert diese Matrix Flächen in der Ebene?"
+  ],
+  "spur": [
+    "Wie groß ist die Spur der vorliegenden Matrix?",
+    "Was kommt heraus, wenn ich die Einträge auf der Hauptdiagonale zusammenzähle?",
+    "Welchen Wert hat die Matrixspur bei dieser linearen Abbildung?"
+  ],
+  "gewinn": [
+    "Wie viel Gewinn bleibt uns nach Abzug der Stückkosten und der festen Kosten für den Stand?",
+    "Was verdienen wir mit den verkauften Taschen, wenn wir das Material je Tasche und die Standmiete bezahlen?",
+    "Wie hoch ist das Ergebnis aus dem Verkauf, wenn der Einkaufspreis pro Stück und die einmalige Verkaufsgebühr berücksichtigt sind?"
+  ],
+  "schleife": [
+    "Wie oft wird die Funktion insgesamt aufgerufen, wenn die Zahl der Aufrufe in jeder Runde der Rundennummer entspricht und wir mit der ersten Runde starten?",
+    "Wie viele Aufrufe zählt der Test über alle Durchläufe, wenn er mit einem Aufruf beginnt und pro Durchlauf einer dazukommt?",
+    "Wie oft läuft die innere Schleife insgesamt, wenn sie in jedem äußeren Durchgang alle Runden von der ersten bis zur aktuellen durchgeht?"
+  ],
+  "platten": [
+    "Wie viel Fläche decken die beiden rechteckigen Holzplatten zusammen ab, wenn sie sich nicht überlappen?",
+    "Wie groß ist die gesamte Arbeitsfläche der beiden rechteckigen Tische?",
+    "Wie viel Teppich brauche ich ohne Verschnitt für beide rechteckigen Zimmer zusammen?"
+  ],
+  "versand": [
+    "Was kostet mich die Bestellung mit Porto und der einmaligen Bearbeitungsgebühr?",
+    "Wie viel überweise ich für alle Hefte einschließlich Versand und Verpackungspauschale?",
+    "Wie hoch ist die Rechnung, wenn zum Warenwert noch die Lieferkosten und die Servicegebühr für die Bestellung kommen?"
+  ],
+  "rahmen": [
+    "Wie viel Leiste brauche ich für die kompletten Rahmen beider rechteckigen Bilder ohne Verschnitt?",
+    "Wie lang sind die Außenkanten der beiden rechteckigen Schilder alle zusammen?",
+    "Wie viel Schnur brauche ich, um jedes der beiden rechteckigen Felder einzeln ganz zu umspannen?"
+  ],
+  "abstand": [
+    "Wie groß ist das Quadrat des direkten Abstands zwischen den beiden Kartenpunkten?",
+    "Was ergibt die quadrierte Luftlinie zwischen den markierten Orten im Koordinatensystem?",
+    "Welchen Wert hat der euklidische Abstand der beiden Punkte zum Quadrat?"
+  ],
+  "quader": [
+    "Wie viel Papier bedeckt den geschlossenen quaderförmigen Karton genau ohne Überlappungen?",
+    "Wie viel Fläche haben die Außenseiten der quaderförmigen Kiste zusammen, wenn ich Boden und Deckel mitzähle?",
+    "Wie viel Fläche muss ich streichen, wenn ich den quaderförmigen Block außen samt Unterseite lackiere?"
+  ],
+  "streuung": [
+    "Wie groß ist die Quadratsumme der Messwerte?",
+    "Was kommt heraus, wenn ich jeden Messwert für sich quadriere und dann alles zusammenzähle?",
+    "Wie hoch ist die Summe der quadrierten Messfehler?"
+  ],
+  "kasse": [
+    "Wie viel bezahle ich für die Flaschen an der Kasse, wenn das gesamte Pfand dazukommt und der Gutschein abgezogen wird?",
+    "Was kosten alle Kästen zusammen mit dem Pfand für den ganzen Einkauf nach Abzug des festen Rabatts?",
+    "Welcher Betrag steht unten auf dem Bon, wenn zum Warenwert das Gesamtpfand kommt und ich meinen Wertbon einlöse?"
+  ],
+  "streifen": [
+    "Wie viel Stofffläche brauche ich für die beiden gleich langen Stoffbahnen einschließlich des angegebenen Verschnitts?",
+    "Wie groß ist der gesamte Stoffbedarf in Flächeneinheiten, wenn die Streifen gleich lang sind und noch ein Reststück als Abfall anfällt?",
+    "Wie viel Fläche muss ich für beide gleich langen Bänder und den gesamten Stoffverlust einplanen?"
+  ],
+  "rand": [
+    "Wie viel Kantenband brauche ich für drei gleich große rechteckige Tischplatten, wenn jede rundum eingefasst wird?",
+    "Wie lang müssen die Borten zusammen sein, wenn ich drei identische rechteckige Decken komplett umrande?",
+    "Wie viele Meter Zaun brauche ich für drei getrennte, gleich große rechteckige Gärten mit denselben Seitenmaßen in Metern?"
+  ],
+  "preis": [
+    "Was kosten mich die bestellten Mengen beider Artikel, wenn beide zum halben Preis angeboten werden?",
+    "Wie viel zahle ich für den ganzen Einkauf, wenn der Laden die Stückpreise beider Sorten halbiert?",
+    "Wie hoch ist die Rechnung für alle Hefte und Stifte, wenn jedes Stück nur die Hälfte des regulären Preises kostet?"
+  ],
+  "weg": [
+    "Wie weit bin ich insgesamt gefahren, wenn ich zum bisherigen Weg noch beide Fahretappen mit demselben Tempo dazurechne?",
+    "Was zeigt der Kilometerzähler nach beiden Fahrzeiten an, wenn ich vom angegebenen Stand aus mit gleichbleibender Geschwindigkeit weiterfahre?",
+    "Welche Gesamtstrecke habe ich am Ende geschafft, wenn ich nach der ersten Strecke noch zwei Zeitabschnitte lang gleich schnell laufe?"
+  ],
+  "delta": [
+    "Wie groß ist das Quadrat des Punkteunterschieds zwischen dem ersten und dem zweiten Spielerpaar, wenn die Punkte im Paar zusammen zählen?",
+    "Wenn ich die ersten beiden und die letzten beiden Messwerte jeweils addiere, wie groß ist dann das Quadrat der Differenz dieser Summen?",
+    "Wie groß ist der quadrierte Abstand zwischen den Gesamtergebnissen der beiden Teams, wenn die ersten beiden und die letzten beiden Werte jeweils zusammengehören?"
+  ],
+  "schachtel": [
+    "Wie viel passt in die quaderförmige Schachtel, wenn ich nur die Höhe verdopple?",
+    "Welches Volumen hat der Karton, wenn er bei gleicher rechteckiger Bodenfläche doppelt so hoch wird?",
+    "Wie groß ist der Rauminhalt der neuen Kiste, wenn Länge und Breite gleich bleiben und die Höhe des Quaders sich verdoppelt?"
+  ],
+  "erlös": [
+    "Wie viel bleibt vom Kartenverkauf beider Theaterabende nach Abzug der gesamten Saalmiete übrig?",
+    "Was nimmt die Bühne an beiden Tagen zusammen nach Abzug der einmaligen Raummiete ein, wenn alle Karten gleich viel kosten?",
+    "Wie hoch sind die Eintrittseinnahmen beider Vorstellungen zusammen abzüglich der Miete für das ganze Wochenende?"
+  ]
+}
