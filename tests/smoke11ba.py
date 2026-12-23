@@ -16,11 +16,13 @@ with TemporaryDirectory() as tmp:
     assert ask('7 mal 8')['value']==56
     assert ask('CHSH')['kind']=='missing'
     assert studio.state()==state and studio.adapter is None
-    studio.load('16522-free-8192')
+    studio.handle(dict(op='learn',steps=16,current=studio.current))
     assert not studio.state()['assimilated']
     try:
         ask('CHSH 0 0')
         raise AssertionError('foreign parent')
     except ValueError:
         pass
+    studio.load(state['current'])
+    assert studio.state()['assimilated']
     print('PT11BA verified',state['engine'])

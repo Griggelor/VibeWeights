@@ -105,7 +105,7 @@ clicked('save',()=>{$('name').value='Schüler '+S.row.seed+' · '+S.row.step;$('
 clicked('cancel',()=>$('savebox').close());
 $('copy').onsubmit=e=>{e.preventDefault();$('savebox').close();api('save',{label:$('name').value},s=>{render(s);note('Kopie angelegt')})};
 for(const txt of ['Umfang Rechteck 6 9','Wie groß ist die Fläche eines Dreiecks 8 5?','Was hast du gelernt?']){
- const b=el('button',txt);b.onclick=()=>{$('question').value=txt;$('send').requestSubmit()};$('starters').append(b)
+ const b=el('button',txt);b.type='button';b.onclick=()=>{$('question').value=txt;$('send').requestSubmit()};$('starters').append(b)
 }
 $('legacy').onchange=()=>{$('reader').disabled=$('legacy').checked;if($('legacy').checked)$('reader').value='local'};
 $('reader').onchange=()=>{if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};

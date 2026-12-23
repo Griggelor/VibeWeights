@@ -106,4 +106,6 @@ jobs:
           python -m pip install numpy==2.3.5
           python scripts/evaluate11ba.py
           python scripts/replay11ba.py
+          python scripts/controls11ba.py
+          git diff --exit-code -- docs/evidence/pt11/assimilation11ba/controls.json
           python tests/audit11ba.py
