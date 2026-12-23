@@ -2,6 +2,8 @@
 
 23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md)
 
+> **PT11AQ · 23. Dezember 2026.** [Tiefere eigene Durchläufe](COURSE11AQ.md) liefern während einer privaten Traumphase Vorhersagen für kürzere Durchläufe. Der tiefste Lehrer bleibt eingefroren. Bei Sensoren schlägt der schnelle Pfad nach dem Traum in nur einer von vier Linien alle Kontrollen. Frühere Spezialisten, Wachzustand und Traumkopie bleiben getrennt. [Ergebnisse](PT11AQ_RESULTS.md) · [Dory als möglicher Gast](DORY2_ASSESSMENT.md).
+
 > **PT11AP · 23. Dezember 2026.** Die vier Schüler bilden 75 private Spezialisten. Von 2.880 Gelegenheiten lassen sie 1.563 aus. Eine [Wiedergabe der Wahl](../scripts/choice11ap.py) mit denselben Vorschlägen ohne bisherige Erträge lässt nur 240 aus. Ob ein verpasster Versuch später genutzt hätte, ist noch offen. Die [gesicherten Zustände](COURSE11AP.md) ermöglichen dafür unabhängige Kopien. Keine Verdichtung. [Ergebnisse](PT11AP_RESULTS.md).
 
 > **PT11AO · 23. Dezember 2026.** Im [längeren Kurs](COURSE11AO.md) ändern 32 von 290 Vergleichen zwischen Übung und Auslassen nach zwei weiteren Lernschritten ihr Vorzeichen. 19 von 32 erprobten Änderungen am neuronalen Übungserzeuger werden übernommen. Eine Funktion wächst um eine Einheit. Keine der vier privaten Erweiterungen besteht die Vorprüfung. Ohne neue Treffer bleibt der Nutzen einer Verdichtung ungeklärt. [Auswertung](PT11AO_RESULTS.md).
