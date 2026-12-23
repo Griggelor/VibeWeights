@@ -1,0 +1,17 @@
+name: PT11AU public course inventory
+on:
+  push:
+    branches: [research/pt11au-school]
+    paths: ['.github/workflows/pt11au-sources.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python scripts/ocw11au.py
