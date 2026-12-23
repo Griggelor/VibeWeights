@@ -1,0 +1,7 @@
+# PT11AY · Wie weit darf eine Hörkorrektur reichen?
+
+Im gemeinsamen Lauf verwechselten alle vier Schüler besonders häufig die englische Sechs der fremden Stimme mit anderen Ziffern. Deshalb ein nachträglicher Versuch mit der Aufnahme 6_yweweler_1. Diese Aufnahme wird gezeigt und aus der Bewertung entfernt. Die anderen 49 Aufnahmen der Sechs, 450 andere Aufnahmen dieser Stimme und 250 Prüfaufnahmen der früheren Stimmen separat bewerten. Alle Schüler erhalten dieselbe Korrektur. Keine neuen unabhängigen Sprecher.
+
+Die erste Studiofassung änderte das Netz viermal mit jeweils vier Kopien der Korrektur und 28 zufällig gewählten bisherigen Trainingsaufnahmen. Der erwartete Gewinn trat ein. Die vier Linien erkannten zusammen 189 statt 43 von 196 anderen Sechsen. Gleichzeitig verloren sie bei den übrigen Ziffern derselben Stimme 210 und bei den früheren Stimmen 74 Treffer.
+
+Im zweiten Versuch bleibt der trainierte Leser erhalten. Eine eigene Korrektur darf seine Antwort ersetzen, wenn ihre normalisierte Klangbeschreibung näher an der aktuellen Aufnahme liegt als jede bisherige Trainingsaufnahme. Vergleich über das Skalarprodukt der auf Länge 1 gebrachten Merkmale. Keine Schwellenauswahl anhand der Prüfantworten. Nur die Merkmale und die Zuordnung dauerhaft in der eigenen Kopie speichern. Auch die zweite Auswertung verwendet dieselben bekannten Fehlerfälle. Es handelt sich um eine Diagnose. Aus einer Aufnahme lässt sich keine allgemeine Personalisierungsleistung ableiten.
