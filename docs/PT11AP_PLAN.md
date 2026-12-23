@@ -1,0 +1,13 @@
+# PT11AP · Erst beobachten, dann bestätigen
+
+23. Dezember 2026 · [Ausgangspunkt PT11AO](PT11AO_RESULTS.md) · [Auftrag](https://github.com/Griggelor/VibeWeights/blob/356b6165380eb7ddadba18a757d816146024ccbe/docs/ACTIVE_ROADMAP.md)
+
+**Frage.** Zeigen die vier bisherigen Schüler eine selbst gewählte Anwendung, die nach einem Wechsel der Personen erhalten bleibt? Können wir den Anteil von Erfahrung, Wahlverfahren und Ausgabe daran trennen?
+
+1. Alle vier freien PT11AO-Endstände einschließlich Verfahrenszustand und bestätigter Belege wiederherstellen und mit dem Archiv vergleichen. Die bereits trainierten inneren Gewichte für die Wahrnehmung verwenden. Die neue Lernerfahrung bleibt in privaten, wachsenden Spezialisten und einem eigenen Gedächtnis. Frühere Fähigkeiten, Herkunft, Widerruf, Neustart und der geschützte Kern sind separat zu prüfen.
+2. Sechs fortlaufende Abschnitte mit je 120 Angeboten aus zusammenhängenden Messungen der UCI Daily and Sports Activities. Fünf Ansichten desselben Ablaufs. Schüler dürfen Kombinationen von Ansichten als Eingang und eine verdeckte gleichzeitige oder spätere Beobachtung als Vorhersageziel wählen, ändern, verfolgen, vorführen oder auslassen. Keine Tätigkeitsnamen oder Personenkennungen für den Schüler, keine Punkte für Neuheit oder Übereinstimmung mit einem Lehrer. Die vorgegebene Familie möglicher Fragen und unsere Aufbereitung bleiben Grenzen.
+3. Personen 1–4 liefern neue Erfahrungen. 5 und 6 dienen erst nach der Erkundung zur Entwicklung und Kalibrierung. 7 und 8 bleiben für die neue Prüfung gesperrt. Die sechs Tätigkeiten unterscheiden sich von den beiden Aufgaben aus PT11AO. Dieselben Personen kamen in anderen Aufgaben vor. Die neue Prüfung verwendet andere Ereignisse derselben Datenquelle.
+4. Erst die Wahl- und Vorführverläufe veröffentlichen. Danach die konkrete Hypothese, Vergleiche, Richtung und Erfolgskriterien vor der ersten Prüfung an den reservierten Ereignissen festhalten. Keine Auswahl nach Prüfwerten. Kein Rückfluss von Prüfantworten. Auch verworfene oder schwache Kandidaten ausweisen.
+5. Die freien Verläufe mit einer festen Folge und mit Wiedergaben derselben Erfahrungen bei geänderter Rückmeldung vergleichen. Frühere Erfahrung und Wahlverfahren unabhängig variieren. Dieselbe Darstellung mit veränderter Ausgabegeschwindigkeit, getrennter Auslese und reiner Kalibrierung prüfen. Untrainierte und direkte Eingaben, frühere Stände und Gegenbeispiele einbeziehen. Die Zahl der Möglichkeiten, abgerufene Beobachtungen und Aktualisierungen getrennt zählen.
+
+Keine automatische Verdichtung oder Freigabe. Die Wahl der Messung nach der Erkundung ist eine explorative Entscheidung. Die vier Linien teilen ihre Ereignisse und sind keine vier unabhängigen Personengruppen.
