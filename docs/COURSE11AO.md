@@ -67,3 +67,26 @@ Je Fach 96 bestätigte Anfangsbelege, 288 zusätzliche Angebote und 144 neue Pr�
 Der [Versuchsleiter](../scripts/inquiry11ao.py) rekonstruiert die geschützten Textlinien und vergleicht Antworten, Herkunft, Kern, seltene und abhängige Wege. Drei Neustarts müssen alle späteren Entscheidungen und Zustände reproduzieren. Nach Entfernung der ersten neu gekauften Beobachtung wird der gesamte Verlauf neu gelernt. Die zusätzliche Veränderung der entfernten Eingabe und Antwort darf am Neuaufbau nichts ändern. Der Widerruf erfordert Neulernen.
 
 [Private Spezialisten](../src/vibeweights/specialist11ao.py) erzeugen pro Fach bis zu 24 Korrekturen in der Umgebung aktueller Fehler. Eine getrennte Kopie übt 48 Schritte je Fach mit den korrigierten Ausgaben und doppelter Gewichtung der schon richtigen Fälle. Nur bei mehr richtigen Entwicklungsfällen insgesamt ohne Rückgang in einem Fach besteht die Vorprüfung. Ein trotz Ablehnung gerechneter Verdichtungsversuch ist als hypothetisch markiert. Als empfindliche alte Treffer zählen richtige Antworten mit höchstens 0,10 Abstand der beiden höchsten Klassenwahrscheinlichkeiten. Das ist eine enge Ersatzgröße für gefährdete Fälle. Jede Kopie wird verworfen und die Identität des Originals geprüft.
+
+## Reproduktion
+
+Die [Testumgebung](../.github/workflows/pt11ao-check.yml) legt Python, Pakete, numerische Einstellungen und FFmpeg für die vollständige Reihe fest. Für die neuen Tests und den Vergleich der archivierten Messungen mit der Zusammenfassung im Projektverzeichnis ausführen.
+
+```bash
+export PYTHONPATH=src:scripts
+python -m unittest discover -s tests -p 'test_*11ao.py'
+python tests/audit11ao.py
+```
+
+Die drei Wahrheitswerte der Nachrechnung bezeichnen der Reihe nach Fortschritt bei neuen Klassen in PT11AN, Sieg über beide festen Unterrichtsfolgen in PT11AO und Sieg über die Variante ohne Gegenversuche. Ein negatives Forschungsergebnis kann korrekt reproduziert sein.
+
+Für eine neue Erhebung die vier Aufträge je Arbeitsablauf ausführen. [Rückblick](../.github/workflows/pt11ao-past.yml), [Kurs](../.github/workflows/pt11ao-course.yml), [Schichten](../.github/workflows/pt11ao-locate.yml) und [Kalibrierung](../.github/workflows/pt11ao-cal.yml) rekonstruieren die benötigten Verläufe. [Kreuzversuch](../.github/workflows/pt11ao-cross.yml) und [Zusatzlauf](../.github/workflows/pt11ao-repeat.yml) verwenden die vier archivierten Methoden des Kurses. Bei verändertem Kurs diese vorab im getrennten Arbeitsstand ersetzen.
+
+Alle 24 vollständigen Auftragsprotokolle als je eine Textdatei mit Endung `.txt` unter `logs/` ablegen. Keine zusätzlichen Testprotokolle oder doppelten Versuche aufnehmen. Das Zielverzeichnis darf noch nicht existieren.
+
+```bash
+python scripts/collect11ao.py logs replay
+for f in replay/*.json; do cmp "$f" "docs/evidence/pt11/inquiry11ao/${f##*/}" || exit 1; done
+```
+
+Der Sammler erstellt die Einzeldateien ohne `summary.json`. Nur zur Neuberechnung der Zusammenfassung in einer separaten Arbeitskopie liest `python tests/audit11ao.py --write` die Einzeldateien aus `docs/evidence/pt11/inquiry11ao/` und schreibt dort die Zusammenfassung.
