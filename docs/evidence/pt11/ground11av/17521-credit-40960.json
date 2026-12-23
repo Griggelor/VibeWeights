@@ -1,0 +1,5342 @@
+{
+ "seed": 17521,
+ "mode": "credit",
+ "source": "5757a1a19fc11e53823f9ce5ca2b1b6f1b8e4a21ea34a35531eaa752dd64e4ff",
+ "parent": "39bdcc7a45d8bc64c093da4115bd08b4942dfc107bab31d215a766983892368b",
+ "start": 32768,
+ "steps": 8192,
+ "end": {
+  "t": 40960,
+  "topics": {
+   "hands": 2038,
+   "gesamt": 1589,
+   "rest": 1558,
+   "gruppen": 1586,
+   "doppelt": 1372,
+   "mittel": 1836,
+   "umfang": 1569,
+   "dreieck": 1580,
+   "tempo": 1605,
+   "parabel": 2003,
+   "steigung": 1810,
+   "integral": 1808,
+   "skalar": 1992,
+   "det": 1979,
+   "spur": 1594,
+   "gewinn": 2045,
+   "schleife": 1375,
+   "platten": 1995,
+   "versand": 1995,
+   "rahmen": 2002,
+   "abstand": 1956,
+   "lecture": 2086,
+   "quader": 363,
+   "streuung": 420,
+   "kasse": 392,
+   "streifen": 412
+  },
+  "school": {
+   "rows": {
+    "gesamt": {
+     "n": 512,
+     "digit_hits": 1973,
+     "exact": 440,
+     "known": 486,
+     "new": 486,
+     "clean": 512,
+     "image_swap": 51,
+     "text_swap": 3,
+     "abstain": 0,
+     "per_phrase": [
+      243,
+      243
+     ]
+    },
+    "rest": {
+     "n": 512,
+     "digit_hits": 1969,
+     "exact": 437,
+     "known": 471,
+     "new": 471,
+     "clean": 512,
+     "image_swap": 39,
+     "text_swap": 0,
+     "abstain": 0,
+     "per_phrase": [
+      236,
+      235
+     ]
+    },
+    "gruppen": {
+     "n": 512,
+     "digit_hits": 1962,
+     "exact": 432,
+     "known": 467,
+     "new": 4,
+     "clean": 2,
+     "image_swap": 8,
+     "text_swap": 7,
+     "abstain": 0,
+     "per_phrase": [
+      3,
+      1
+     ]
+    },
+    "doppelt": {
+     "n": 512,
+     "digit_hits": 1945,
+     "exact": 412,
+     "known": 486,
+     "new": 275,
+     "clean": 289,
+     "image_swap": 34,
+     "text_swap": 1,
+     "abstain": 0,
+     "per_phrase": [
+      243,
+      32
+     ]
+    },
+    "mittel": {
+     "n": 512,
+     "digit_hits": 1954,
+     "exact": 428,
+     "known": 450,
+     "new": 450,
+     "clean": 512,
+     "image_swap": 42,
+     "text_swap": 0,
+     "abstain": 0,
+     "per_phrase": [
+      224,
+      226
+     ]
+    },
+    "umfang": {
+     "n": 512,
+     "digit_hits": 1966,
+     "exact": 432,
+     "known": 469,
+     "new": 469,
+     "clean": 512,
+     "image_swap": 37,
+     "text_swap": 12,
+     "abstain": 0,
+     "per_phrase": [
+      243,
+      226
+     ]
+    },
+    "dreieck": {
+     "n": 512,
+     "digit_hits": 1960,
+     "exact": 430,
+     "known": 467,
+     "new": 467,
+     "clean": 512,
+     "image_swap": 5,
+     "text_swap": 16,
+     "abstain": 0,
+     "per_phrase": [
+      228,
+      239
+     ]
+    },
+    "tempo": {
+     "n": 512,
+     "digit_hits": 1964,
+     "exact": 435,
+     "known": 472,
+     "new": 238,
+     "clean": 257,
+     "image_swap": 5,
+     "text_swap": 4,
+     "abstain": 0,
+     "per_phrase": [
+      1,
+      237
+     ]
+    },
+    "parabel": {
+     "n": 512,
+     "digit_hits": 1982,
+     "exact": 452,
+     "known": 452,
+     "new": 452,
+     "clean": 512,
+     "image_swap": 2,
+     "text_swap": 1,
+     "abstain": 0,
+     "per_phrase": [
+      222,
+      230
+     ]
+    },
+    "steigung": {
+     "n": 512,
+     "digit_hits": 1960,
+     "exact": 428,
+     "known": 448,
+     "new": 448,
+     "clean": 512,
+     "image_swap": 6,
+     "text_swap": 10,
+     "abstain": 0,
+     "per_phrase": [
+      225,
+      223
+     ]
+    },
+    "integral": {
+     "n": 512,
+     "digit_hits": 1962,
+     "exact": 431,
+     "known": 454,
+     "new": 227,
+     "clean": 257,
+     "image_swap": 2,
+     "text_swap": 5,
+     "abstain": 0,
+     "per_phrase": [
+      1,
+      226
+     ]
+    },
+    "skalar": {
+     "n": 512,
+     "digit_hits": 1965,
+     "exact": 436,
+     "known": 437,
+     "new": 437,
+     "clean": 512,
+     "image_swap": 5,
+     "text_swap": 1,
+     "abstain": 0,
+     "per_phrase": [
+      220,
+      217
+     ]
+    },
+    "det": {
+     "n": 512,
+     "digit_hits": 1982,
+     "exact": 453,
+     "known": 453,
+     "new": 453,
+     "clean": 512,
+     "image_swap": 6,
+     "text_swap": 19,
+     "abstain": 0,
+     "per_phrase": [
+      224,
+      229
+     ]
+    },
+    "spur": {
+     "n": 512,
+     "digit_hits": 1966,
+     "exact": 433,
+     "known": 467,
+     "new": 467,
+     "clean": 512,
+     "image_swap": 36,
+     "text_swap": 55,
+     "abstain": 0,
+     "per_phrase": [
+      232,
+      235
+     ]
+    },
+    "gewinn": {
+     "n": 512,
+     "digit_hits": 1967,
+     "exact": 438,
+     "known": 439,
+     "new": 439,
+     "clean": 512,
+     "image_swap": 4,
+     "text_swap": 9,
+     "abstain": 0,
+     "per_phrase": [
+      220,
+      219
+     ]
+    },
+    "schleife": {
+     "n": 512,
+     "digit_hits": 1968,
+     "exact": 435,
+     "known": 492,
+     "new": 492,
+     "clean": 512,
+     "image_swap": 57,
+     "text_swap": 10,
+     "abstain": 0,
+     "per_phrase": [
+      244,
+      248
+     ]
+    },
+    "platten": {
+     "n": 512,
+     "digit_hits": 1976,
+     "exact": 442,
+     "known": 442,
+     "new": 220,
+     "clean": 259,
+     "image_swap": 5,
+     "text_swap": 3,
+     "abstain": 0,
+     "per_phrase": [
+      217,
+      3
+     ]
+    },
+    "versand": {
+     "n": 512,
+     "digit_hits": 1948,
+     "exact": 418,
+     "known": 418,
+     "new": 418,
+     "clean": 512,
+     "image_swap": 4,
+     "text_swap": 0,
+     "abstain": 0,
+     "per_phrase": [
+      217,
+      201
+     ]
+    },
+    "rahmen": {
+     "n": 512,
+     "digit_hits": 1959,
+     "exact": 429,
+     "known": 431,
+     "new": 214,
+     "clean": 256,
+     "image_swap": 13,
+     "text_swap": 1,
+     "abstain": 0,
+     "per_phrase": [
+      0,
+      214
+     ]
+    },
+    "abstand": {
+     "n": 512,
+     "digit_hits": 1968,
+     "exact": 432,
+     "known": 435,
+     "new": 435,
+     "clean": 512,
+     "image_swap": 22,
+     "text_swap": 5,
+     "abstain": 0,
+     "per_phrase": [
+      215,
+      220
+     ]
+    }
+   },
+   "digits": 9607,
+   "formulas": 48,
+   "learned": 72,
+   "scenes": 281,
+   "reading": 2038,
+   "promotions": 23
+  },
+  "weights": [
+   0.3255190188227425,
+   0.4322257080966869,
+   0.24225527308057057
+  ],
+  "lectures": {
+   "weights": [
+    0.3255190188227425,
+    0.4322257080966869,
+    0.24225527308057057
+   ],
+   "tests": [
+    {
+     "i": 0,
+     "lecture": 4,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       1,
+       1
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 6,
+     "lecture": 16,
+     "task": 2,
+     "scores": {
+      "words": [
+       1,
+       1
+      ],
+      "reader": [
+       1,
+       1
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 7,
+     "lecture": 16,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 8,
+     "lecture": 16,
+     "task": 2,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       1,
+       1
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 9,
+     "lecture": 16,
+     "task": 2,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 207,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 208,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       59,
+       64
+      ],
+      "reader": [
+       59,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       59,
+       64
+      ],
+      "wrong_image": [
+       59,
+       64
+      ],
+      "wrong_text": [
+       59,
+       64
+      ],
+      "masked": [
+       59,
+       64
+      ],
+      "uniform": [
+       59,
+       64
+      ],
+      "no_context": [
+       59,
+       64
+      ]
+     }
+    },
+    {
+     "i": 209,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 210,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       53,
+       64
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 211,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 212,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 213,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       56,
+       64
+      ],
+      "masked": [
+       56,
+       64
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 214,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 215,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       2,
+       2
+      ],
+      "mix": [
+       2,
+       2
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       2,
+       2
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       2,
+       2
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 216,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       56,
+       64
+      ],
+      "masked": [
+       56,
+       64
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 217,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       57,
+       64
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 218,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       51,
+       64
+      ],
+      "reader": [
+       51,
+       64
+      ],
+      "video": [
+       51,
+       64
+      ],
+      "mix": [
+       51,
+       64
+      ],
+      "wrong_image": [
+       51,
+       64
+      ],
+      "wrong_text": [
+       51,
+       64
+      ],
+      "masked": [
+       51,
+       64
+      ],
+      "uniform": [
+       51,
+       64
+      ],
+      "no_context": [
+       51,
+       64
+      ]
+     }
+    },
+    {
+     "i": 219,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 220,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 221,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 222,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 223,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       57,
+       64
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 224,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       51,
+       64
+      ],
+      "reader": [
+       51,
+       64
+      ],
+      "video": [
+       51,
+       64
+      ],
+      "mix": [
+       51,
+       64
+      ],
+      "wrong_image": [
+       51,
+       64
+      ],
+      "wrong_text": [
+       51,
+       64
+      ],
+      "masked": [
+       51,
+       64
+      ],
+      "uniform": [
+       51,
+       64
+      ],
+      "no_context": [
+       51,
+       64
+      ]
+     }
+    },
+    {
+     "i": 225,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       60,
+       64
+      ],
+      "reader": [
+       60,
+       64
+      ],
+      "video": [
+       60,
+       64
+      ],
+      "mix": [
+       60,
+       64
+      ],
+      "wrong_image": [
+       2,
+       2
+      ],
+      "wrong_text": [
+       60,
+       64
+      ],
+      "masked": [
+       60,
+       64
+      ],
+      "uniform": [
+       60,
+       64
+      ],
+      "no_context": [
+       60,
+       64
+      ]
+     }
+    },
+    {
+     "i": 226,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 227,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       50,
+       64
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       50,
+       64
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 228,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       49,
+       64
+      ],
+      "reader": [
+       49,
+       64
+      ],
+      "video": [
+       49,
+       64
+      ],
+      "mix": [
+       49,
+       64
+      ],
+      "wrong_image": [
+       49,
+       64
+      ],
+      "wrong_text": [
+       49,
+       64
+      ],
+      "masked": [
+       49,
+       64
+      ],
+      "uniform": [
+       49,
+       64
+      ],
+      "no_context": [
+       49,
+       64
+      ]
+     }
+    },
+    {
+     "i": 229,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       59,
+       64
+      ],
+      "reader": [
+       59,
+       64
+      ],
+      "video": [
+       59,
+       64
+      ],
+      "mix": [
+       59,
+       64
+      ],
+      "wrong_image": [
+       59,
+       64
+      ],
+      "wrong_text": [
+       59,
+       64
+      ],
+      "masked": [
+       59,
+       64
+      ],
+      "uniform": [
+       59,
+       64
+      ],
+      "no_context": [
+       59,
+       64
+      ]
+     }
+    },
+    {
+     "i": 230,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 231,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       53,
+       64
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 232,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 233,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       2,
+       3
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 234,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       51,
+       64
+      ],
+      "reader": [
+       51,
+       64
+      ],
+      "video": [
+       51,
+       64
+      ],
+      "mix": [
+       51,
+       64
+      ],
+      "wrong_image": [
+       51,
+       64
+      ],
+      "wrong_text": [
+       51,
+       64
+      ],
+      "masked": [
+       51,
+       64
+      ],
+      "uniform": [
+       51,
+       64
+      ],
+      "no_context": [
+       51,
+       64
+      ]
+     }
+    },
+    {
+     "i": 235,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       49,
+       64
+      ],
+      "reader": [
+       49,
+       64
+      ],
+      "video": [
+       49,
+       64
+      ],
+      "mix": [
+       49,
+       64
+      ],
+      "wrong_image": [
+       49,
+       64
+      ],
+      "wrong_text": [
+       1,
+       2
+      ],
+      "masked": [
+       49,
+       64
+      ],
+      "uniform": [
+       49,
+       64
+      ],
+      "no_context": [
+       49,
+       64
+      ]
+     }
+    },
+    {
+     "i": 236,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 237,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       0,
+       1
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       0,
+       1
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 238,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       53,
+       64
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 239,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 240,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 241,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       48,
+       64
+      ],
+      "reader": [
+       48,
+       64
+      ],
+      "video": [
+       48,
+       64
+      ],
+      "mix": [
+       48,
+       64
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       48,
+       64
+      ],
+      "uniform": [
+       48,
+       64
+      ],
+      "no_context": [
+       48,
+       64
+      ]
+     }
+    },
+    {
+     "i": 242,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 243,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       56,
+       64
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 244,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 245,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       48,
+       64
+      ],
+      "reader": [
+       48,
+       64
+      ],
+      "video": [
+       1,
+       0
+      ],
+      "mix": [
+       48,
+       64
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       1,
+       0
+      ],
+      "masked": [
+       48,
+       64
+      ],
+      "uniform": [
+       48,
+       64
+      ],
+      "no_context": [
+       48,
+       64
+      ]
+     }
+    },
+    {
+     "i": 246,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 247,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 248,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 249,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       50,
+       64
+      ],
+      "reader": [
+       50,
+       64
+      ],
+      "video": [
+       50,
+       64
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       50,
+       64
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       50,
+       64
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       50,
+       64
+      ]
+     }
+    },
+    {
+     "i": 250,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       47,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       47,
+       64
+      ],
+      "mix": [
+       47,
+       64
+      ],
+      "wrong_image": [
+       47,
+       64
+      ],
+      "wrong_text": [
+       47,
+       64
+      ],
+      "masked": [
+       47,
+       64
+      ],
+      "uniform": [
+       47,
+       64
+      ],
+      "no_context": [
+       47,
+       64
+      ]
+     }
+    },
+    {
+     "i": 251,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       48,
+       64
+      ],
+      "reader": [
+       48,
+       64
+      ],
+      "video": [
+       48,
+       64
+      ],
+      "mix": [
+       48,
+       64
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       48,
+       64
+      ],
+      "masked": [
+       48,
+       64
+      ],
+      "uniform": [
+       48,
+       64
+      ],
+      "no_context": [
+       48,
+       64
+      ]
+     }
+    },
+    {
+     "i": 252,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 253,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       53,
+       64
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 254,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       0,
+       1
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 255,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       56,
+       64
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 256,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       57,
+       64
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 257,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       1,
+       1
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 258,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       51,
+       64
+      ],
+      "reader": [
+       51,
+       64
+      ],
+      "video": [
+       51,
+       64
+      ],
+      "mix": [
+       51,
+       64
+      ],
+      "wrong_image": [
+       51,
+       64
+      ],
+      "wrong_text": [
+       51,
+       64
+      ],
+      "masked": [
+       51,
+       64
+      ],
+      "uniform": [
+       51,
+       64
+      ],
+      "no_context": [
+       51,
+       64
+      ]
+     }
+    },
+    {
+     "i": 259,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 260,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 261,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       58,
+       64
+      ],
+      "video": [
+       58,
+       64
+      ],
+      "mix": [
+       58,
+       64
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       58,
+       64
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       58,
+       64
+      ],
+      "no_context": [
+       58,
+       64
+      ]
+     }
+    },
+    {
+     "i": 262,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 263,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       1,
+       1
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       57,
+       64
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 264,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 265,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 266,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 267,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       2,
+       2
+      ],
+      "wrong_text": [
+       56,
+       64
+      ],
+      "masked": [
+       56,
+       64
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 268,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       51,
+       64
+      ],
+      "reader": [
+       51,
+       64
+      ],
+      "video": [
+       51,
+       64
+      ],
+      "mix": [
+       51,
+       64
+      ],
+      "wrong_image": [
+       51,
+       64
+      ],
+      "wrong_text": [
+       51,
+       64
+      ],
+      "masked": [
+       51,
+       64
+      ],
+      "uniform": [
+       51,
+       64
+      ],
+      "no_context": [
+       51,
+       64
+      ]
+     }
+    },
+    {
+     "i": 269,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       56,
+       64
+      ],
+      "masked": [
+       56,
+       64
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 270,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 271,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       56,
+       64
+      ],
+      "masked": [
+       56,
+       64
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 272,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       57,
+       64
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 273,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       53,
+       64
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 274,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       60,
+       64
+      ],
+      "video": [
+       2,
+       2
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       60,
+       64
+      ],
+      "wrong_text": [
+       60,
+       64
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       2,
+       2
+      ],
+      "no_context": [
+       60,
+       64
+      ]
+     }
+    },
+    {
+     "i": 275,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       56,
+       64
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 276,
+     "lecture": 20,
+     "task": 0,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       56,
+       64
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       56,
+       64
+      ],
+      "masked": [
+       56,
+       64
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       56,
+       64
+      ]
+     }
+    },
+    {
+     "i": 306,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       1,
+       1
+      ],
+      "video": [
+       1,
+       0
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 307,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       60,
+       64
+      ],
+      "reader": [
+       60,
+       64
+      ],
+      "video": [
+       60,
+       64
+      ],
+      "mix": [
+       60,
+       64
+      ],
+      "wrong_image": [
+       60,
+       64
+      ],
+      "wrong_text": [
+       60,
+       64
+      ],
+      "masked": [
+       60,
+       64
+      ],
+      "uniform": [
+       60,
+       64
+      ],
+      "no_context": [
+       60,
+       64
+      ]
+     }
+    },
+    {
+     "i": 308,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       59,
+       64
+      ],
+      "reader": [
+       59,
+       64
+      ],
+      "video": [
+       59,
+       64
+      ],
+      "mix": [
+       59,
+       64
+      ],
+      "wrong_image": [
+       59,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       59,
+       64
+      ],
+      "uniform": [
+       59,
+       64
+      ],
+      "no_context": [
+       59,
+       64
+      ]
+     }
+    },
+    {
+     "i": 309,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 310,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 311,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       57,
+       64
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 312,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       57,
+       64
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       57,
+       64
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       57,
+       64
+      ],
+      "masked": [
+       57,
+       64
+      ],
+      "uniform": [
+       57,
+       64
+      ],
+      "no_context": [
+       57,
+       64
+      ]
+     }
+    },
+    {
+     "i": 313,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       55,
+       64
+      ],
+      "reader": [
+       55,
+       64
+      ],
+      "video": [
+       55,
+       64
+      ],
+      "mix": [
+       55,
+       64
+      ],
+      "wrong_image": [
+       55,
+       64
+      ],
+      "wrong_text": [
+       55,
+       64
+      ],
+      "masked": [
+       55,
+       64
+      ],
+      "uniform": [
+       55,
+       64
+      ],
+      "no_context": [
+       55,
+       64
+      ]
+     }
+    },
+    {
+     "i": 314,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 315,
+     "lecture": 24,
+     "task": 1,
+     "scores": {
+      "words": [
+       1,
+       1
+      ],
+      "reader": [
+       1,
+       1
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 316,
+     "lecture": 24,
+     "task": 0,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       53,
+       64
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       53,
+       64
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       53,
+       64
+      ]
+     }
+    },
+    {
+     "i": 317,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       48,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 318,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       53,
+       64
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       2,
+       3
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       53,
+       64
+      ],
+      "wrong_text": [
+       2,
+       3
+      ],
+      "masked": [
+       53,
+       64
+      ],
+      "uniform": [
+       2,
+       3
+      ],
+      "no_context": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "i": 319,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 320,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       1,
+       1
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 321,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       56,
+       64
+      ],
+      "reader": [
+       56,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 322,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       0,
+       1
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       0,
+       1
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "i": 323,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       53,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 324,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       1,
+       1
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       1,
+       1
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 325,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       2,
+       2
+      ],
+      "reader": [
+       2,
+       2
+      ],
+      "video": [
+       2,
+       2
+      ],
+      "mix": [
+       2,
+       2
+      ],
+      "wrong_image": [
+       2,
+       2
+      ],
+      "wrong_text": [
+       2,
+       2
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       2,
+       2
+      ],
+      "no_context": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "i": 326,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       53,
+       64
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       53,
+       64
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 327,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       2,
+       2
+      ],
+      "reader": [
+       57,
+       64
+      ],
+      "video": [
+       57,
+       64
+      ],
+      "mix": [
+       2,
+       2
+      ],
+      "wrong_image": [
+       57,
+       64
+      ],
+      "wrong_text": [
+       57,
+       64
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       2,
+       2
+      ],
+      "no_context": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "i": 328,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 329,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       58,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       58,
+       64
+      ],
+      "wrong_image": [
+       58,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       58,
+       64
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 330,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       56,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 331,
+     "lecture": 24,
+     "task": 2,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       48,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 376,
+     "lecture": 28,
+     "task": 0,
+     "scores": {
+      "words": [
+       58,
+       64
+      ],
+      "reader": [
+       58,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       58,
+       64
+      ],
+      "wrong_image": [
+       58,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       58,
+       64
+      ],
+      "uniform": [
+       58,
+       64
+      ],
+      "no_context": [
+       58,
+       64
+      ]
+     }
+    },
+    {
+     "i": 377,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       0,
+       0
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       59,
+       64
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       0
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 378,
+     "lecture": 28,
+     "task": 0,
+     "scores": {
+      "words": [
+       2,
+       2
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       54,
+       64
+      ],
+      "mix": [
+       54,
+       64
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       54,
+       64
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       54,
+       64
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    },
+    {
+     "i": 379,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       60,
+       64
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       60,
+       64
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 380,
+     "lecture": 28,
+     "task": 0,
+     "scores": {
+      "words": [
+       59,
+       64
+      ],
+      "reader": [
+       59,
+       64
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       59,
+       64
+      ],
+      "wrong_image": [
+       59,
+       64
+      ],
+      "wrong_text": [
+       59,
+       64
+      ],
+      "masked": [
+       59,
+       64
+      ],
+      "uniform": [
+       59,
+       64
+      ],
+      "no_context": [
+       59,
+       64
+      ]
+     }
+    },
+    {
+     "i": 381,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       1,
+       1
+      ],
+      "reader": [
+       1,
+       1
+      ],
+      "video": [
+       1,
+       1
+      ],
+      "mix": [
+       56,
+       64
+      ],
+      "wrong_image": [
+       1,
+       1
+      ],
+      "wrong_text": [
+       1,
+       1
+      ],
+      "masked": [
+       1,
+       1
+      ],
+      "uniform": [
+       56,
+       64
+      ],
+      "no_context": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "i": 382,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       2,
+       2
+      ],
+      "reader": [
+       2,
+       2
+      ],
+      "video": [
+       2,
+       2
+      ],
+      "mix": [
+       2,
+       2
+      ],
+      "wrong_image": [
+       2,
+       2
+      ],
+      "wrong_text": [
+       2,
+       2
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       2,
+       2
+      ],
+      "no_context": [
+       2,
+       2
+      ]
+     }
+    },
+    {
+     "i": 383,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       0,
+       1
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       1
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       0,
+       1
+      ],
+      "uniform": [
+       0,
+       1
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 384,
+     "lecture": 28,
+     "task": 1,
+     "scores": {
+      "words": [
+       2,
+       2
+      ],
+      "reader": [
+       0,
+       0
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       0,
+       0
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       2,
+       2
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "i": 385,
+     "lecture": 32,
+     "task": 0,
+     "scores": {
+      "words": [
+       52,
+       64
+      ],
+      "reader": [
+       52,
+       64
+      ],
+      "video": [
+       52,
+       64
+      ],
+      "mix": [
+       52,
+       64
+      ],
+      "wrong_image": [
+       52,
+       64
+      ],
+      "wrong_text": [
+       52,
+       64
+      ],
+      "masked": [
+       52,
+       64
+      ],
+      "uniform": [
+       52,
+       64
+      ],
+      "no_context": [
+       52,
+       64
+      ]
+     }
+    },
+    {
+     "i": 386,
+     "lecture": 32,
+     "task": 0,
+     "scores": {
+      "words": [
+       54,
+       64
+      ],
+      "reader": [
+       54,
+       64
+      ],
+      "video": [
+       0,
+       0
+      ],
+      "mix": [
+       0,
+       0
+      ],
+      "wrong_image": [
+       54,
+       64
+      ],
+      "wrong_text": [
+       0,
+       0
+      ],
+      "masked": [
+       54,
+       64
+      ],
+      "uniform": [
+       0,
+       0
+      ],
+      "no_context": [
+       54,
+       64
+      ]
+     }
+    }
+   ]
+  },
+  "novel": {
+   "wasser": {
+    "n": 512,
+    "prior": 0,
+    "exact": 209,
+    "image": [
+     430,
+     512
+    ],
+    "image_fit": true,
+    "clean": [
+     430,
+     512
+    ],
+    "clean_fit": true,
+    "scrambled": [
+     0,
+     0
+    ],
+    "scrambled_fit": false,
+    "other": [
+     0,
+     0
+    ],
+    "other_fit": true
+   },
+   "preise": {
+    "n": 512,
+    "prior": 12,
+    "exact": 226,
+    "image": [
+     435,
+     512
+    ],
+    "image_fit": true,
+    "clean": [
+     435,
+     512
+    ],
+    "clean_fit": true,
+    "scrambled": [
+     0,
+     0
+    ],
+    "scrambled_fit": false,
+    "other": [
+     8,
+     9
+    ],
+    "other_fit": true
+   },
+   "bilanz": {
+    "n": 512,
+    "prior": 61,
+    "exact": 216,
+    "image": [
+     433,
+     512
+    ],
+    "image_fit": true,
+    "clean": [
+     433,
+     512
+    ],
+    "clean_fit": true,
+    "scrambled": [
+     0,
+     0
+    ],
+    "scrambled_fit": false,
+    "other": [
+     0,
+     0
+    ],
+    "other_fit": true
+   },
+   "mischung": {
+    "n": 512,
+    "prior": 2,
+    "exact": 217,
+    "image": [
+     431,
+     512
+    ],
+    "image_fit": true,
+    "clean": [
+     431,
+     512
+    ],
+    "clean_fit": true,
+    "scrambled": [
+     0,
+     0
+    ],
+    "scrambled_fit": false,
+    "other": [
+     3,
+     4
+    ],
+    "other_fit": true
+   }
+  },
+  "additional": {
+   "quader": {
+    "n": 512,
+    "op": 44,
+    "tries": 1,
+    "assigned": 464,
+    "ceiling": 512,
+    "known": 464,
+    "new": 464,
+    "clean": 512,
+    "text_swap": 2,
+    "image_swap": 1
+   },
+   "streuung": {
+    "n": 512,
+    "op": 47,
+    "tries": 1,
+    "assigned": 424,
+    "ceiling": 512,
+    "known": 424,
+    "new": 424,
+    "clean": 512,
+    "text_swap": 0,
+    "image_swap": 3
+   },
+   "kasse": {
+    "n": 512,
+    "op": 45,
+    "tries": 1,
+    "assigned": 423,
+    "ceiling": 512,
+    "known": 423,
+    "new": 423,
+    "clean": 512,
+    "text_swap": 0,
+    "image_swap": 10
+   },
+   "streifen": {
+    "n": 512,
+    "op": 46,
+    "tries": 1,
+    "assigned": 442,
+    "ceiling": 512,
+    "known": 442,
+    "new": 442,
+    "clean": 512,
+    "text_swap": 0,
+    "image_swap": 8
+   }
+  },
+  "redirects": 780,
+  "readback": [
+   48079,
+   48079,
+   366400
+  ]
+ },
+ "token": "88cc980d10f58a231b412a8ab6bfad1ce0def7873a0c5dba4e09068456b32a49",
+ "next": "0c40fe0c623a966fe044e181793d91c664a5735214e0e2639b674c302ebd5485",
+ "file": "17521-credit-40960.npz",
+ "bytes": 1108757,
+ "seconds": 16.63
+}

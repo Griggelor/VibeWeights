@@ -125,7 +125,9 @@ class Student:
         return (net.scores(imgs.reshape(-1,196))[:,1:].argmax(1)+1).reshape(len(imgs),4).astype(float)
 
     def step(self):
-        name=self.choose()
+        self.regular(self.choose())
+
+    def regular(self,name):
         rng=self.order[name]
         seen=self.plan.stats['av/'+name][0]
         if name=='hands':
@@ -145,11 +147,15 @@ class Student:
             # The learner sees the numerical correction only after committing its answer.
             y=answers(target,x)
             error=1.-float(good(pred,y).mean())
+            self.feedback(op,x,pred,y)
             if name=='lecture':
                 self.context.remember(i,self.ops.explain(x,y))
             else:
                 self.ops.teach(cue,x,y)
         self.plan.observe('av/'+name,error)
+
+    def feedback(self,op,x,pred,y):
+        pass
 
     def export(self):
         h,a=self.hand.save()
