@@ -71,3 +71,78 @@ def acquire(networks,reader,x,y,v,truth,budget,rng,random=False):
         history.append(dict(slot=i,gap=float(gaps[i]),errors={str(k):e for _,k,e,_ in trials},
                             chosen=j if ok else None))
     return kept,history
+
+
+def lesson_space(train,pool):
+    from .child11ba import features
+    from collections import Counter
+    docs=[features(q) for q in train+pool]
+    freq=Counter(k for t in docs for k in t)
+    words=sorted(freq)
+    idx={k:i for i,k in enumerate(words)}
+    scale=np.array([np.log1p(len(docs)/freq[k]) for k in words])
+    def vectors(phrases):
+        x=np.zeros((len(phrases),len(words)))
+        for i,text in enumerate(phrases):
+            for k,v in features(text).items():
+                if k in idx:
+                    x[i,idx[k]]=v
+        x*=scale
+        return x/np.maximum(np.linalg.norm(x,axis=1,keepdims=True),1.e-10)
+    return words,scale,vectors
+
+
+def soften(scores):
+    z=(scores-np.max(scores))/.055
+    z=np.exp(z)
+    return z/z.sum()
+
+
+def decide(k,targets,ask,calibration,budget,rng,random=False):
+    """Rank by ambiguity, novelty and density. Pick a teacher by calibration draws."""
+    n=len(targets)
+    q=len(k)-n
+    if budget>q or budget<0:
+        raise ValueError('question budget')
+    indexes=list(range(n))
+    history=[]
+    unseen=list(range(q))
+    labels=list(targets)
+    for _ in range(budget):
+        s=np.array(unseen)+n
+        cross=k[np.ix_(s,indexes)]
+        head=np.linalg.solve(k[np.ix_(indexes,indexes)]+.12*np.eye(len(indexes)),np.array(labels))
+        z=np.partition(cross@head,-2,axis=1)
+        margin=z[:,-1]-z[:,-2]
+        density=np.maximum(0,k[np.ix_(s,s)]).sum(1)
+        score=(1-cross.max(1))*np.sqrt(density)/(1+margin)
+        priority=rng.integers(len(s)) if random else np.argmax(score*rng.uniform(.96,1.04,len(s)))
+        index=unseen.pop(int(priority))
+        arm=max(calibration,key=lambda a:rng.beta(1+calibration[a][0],1+calibration[a][1]-calibration[a][0]))
+        y=ask(arm,index)
+        history.append(dict(index=index,teacher=arm,margin=float(margin[priority]),priority=float(score[priority]),
+                            taught=int(np.argmax(y))))
+        indexes.append(n+index)
+        labels.append(soften(y))
+    return history
+
+
+def projector(x,k,y,indices,values):
+    ids=list(range(len(y)))+[len(y)+int(i) for i in indices]
+    goals=np.vstack((y,values)) if len(indices) else y
+    coefficients=np.linalg.solve(k[np.ix_(ids,ids)]+.12*np.eye(len(ids)),goals)
+    return x[ids].T@coefficients
+
+
+def export(words,scale,head,names,skills,parent):
+    # Fuse IDF and classifier into an 8-bit per-feature native readout.
+    table={}
+    for word,row in zip(words,scale[:,None]*head):
+        fact=float(np.max(abs(row)))/127
+        if fact>1.e-12:
+            table[word]=[float('%.9g'%fact),np.rint(row/fact).astype(int).tolist()]
+    import base64,json,zlib
+    packed=json.dumps(table,separators=(',',':'),allow_nan=False).encode()
+    return dict(format='VibeWeights-PT11BA-1',names=names,
+                lexicon=base64.b64encode(zlib.compress(packed,9)).decode(),
+                skills={str(k):v for k,v in skills.items()},parent=parent)
