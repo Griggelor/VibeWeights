@@ -1,4 +1,6 @@
-# Development status · PT11AV
+# Development status · PT11AW
+
+> **PT11AW · 23 December 2026.** [Mixed worksheets and useful questions](PT11AW_RESULTS.md) · [Restart](COURSE11AW.md) · [Roadmap](ACTIVE_ROADMAP.md). All four learners recovered six new numerical rules from interleaved examples. They solved 77.78% of worksheet questions unaided and 79.38% after clarification. In a separate experiment, requesting examples for twelve uncertain descriptions improved accuracy from 72.96% to 86.27% when the same sixty descriptions recurred with different inputs. The worksheet layout and reference grammar are constrained.
 
 > **PT11AV · 23 December 2026.** [Multimodal study](PT11AV_RESULTS.md) · [Restart and data](COURSE11AV.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners each made 40,960 study decisions across two stages. In an exploratory follow-up they learned four additional rules from cropped digit images and numerical results. Error-directed reading practice improved accuracy on new phrasings of these four tasks from 82.60% to 85.51%. The broader set of 20 tasks reached 73.61%. Adding coarse lecture video features did not improve on captions alone.
 
