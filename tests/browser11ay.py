@@ -14,7 +14,7 @@ with sync_playwright() as pw:
  p.wait_for_timeout(450)
  def shot(n):p.screenshot(path='shots/'+n+'.png')
  def click(n):p.locator('#'+n).click()
- def wait():p.wait_for_function("!document.body.classList.contains('waiting')")
+ def wait():p.locator('body:not(.waiting)').wait_for()
  shot('chat')
  p.get_by_text('Umfang Rechteck 6 9',exact=True).click()
  wait();print('chat',p.locator('#thread').inner_text(),flush=True)
