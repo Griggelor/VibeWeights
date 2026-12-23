@@ -1,0 +1,49 @@
+name: PT11BA independent teachers
+on:
+  push:
+    branches: [research/pt11ba-assimilator]
+    paths: ['.github/workflows/pt11ba-donors.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  teach:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen, e5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONPATH: src:scripts
+      OPENBLAS_NUM_THREADS: "4"
+      OMP_NUM_THREADS: "4"
+      TOKENIZERS_PARALLELISM: "false"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        if: matrix.model == 'qwen'
+        continue-on-error: true
+        with:
+          name: probes
+          run-id: 51423609263
+          path: probes
+          github-token: ${{ github.token }}
+      - if: matrix.model == 'e5'
+        run: |
+          python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install transformers==4.57.3
+      - run: |
+          python -m pip install numpy==2.3.5 tokenizers==0.22.1
+          python -u scripts/donors11ba.py ${{ matrix.model }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teach-${{ matrix.model }}
+          path: teaching
+          retention-days: 7

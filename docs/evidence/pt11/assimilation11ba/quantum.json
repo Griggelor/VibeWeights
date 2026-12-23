@@ -1,0 +1,14 @@
+[
+ ["xplus","Plus-Ausgang der X-Messung","Wahrscheinlichkeit für positiven Spin auf der x Achse","Wie oft wird plus in der X Basis gemessen?","Chance of spin up along the x axis","Probability of a positive X measurement"],
+ ["yplus","Plus-Ausgang der Y-Messung","Wahrscheinlichkeit für positiven Spin auf der y Achse","Wie oft wird plus in der Y Basis gemessen?","Chance of spin up along the y axis","Probability of a positive Y measurement"],
+ ["zplus","Null im Z-Basistest","Wahrscheinlichkeit für Spin nach oben entlang z","Chance für Null bei Messung in der Rechenbasis","Probability of zero in the computational basis","Spin up along the z direction"],
+ ["fringe","Heller Ausgang im Interferometer","Intensität am hellen Port mit variabler Sichtbarkeit","Wie häufig registriert der erste Detektor nach Interferenz?","Bright output in an interferometer","Intensity at the first port with variable fringe visibility"],
+ ["singlet","Singulettkorrelation","Spin Korrelation des Singuletts bei zwei Messwinkeln","Wie korreliert das antisymmetrische Bell Paar?","Spin correlation for the singlet state","Find the correlation of an antisymmetric Bell pair"],
+ ["same","Gleiche Ausgänge im Singulett","Wahrscheinlichkeit für zwei gleiche Singulett Messwerte","Wie oft stimmen die beiden Spins des antisymmetrischen Paars überein?","Probability of equal outcomes for a singlet","How often do the two singlet spins agree?"],
+ ["purity","Reinheit nach Dephasierung","Wie rein ist der Zustand nach Phasendämpfung?","Berechne die Reinheit nach Verlust von Kohärenz","Purity after phase damping","How pure is the state after dephasing?"],
+ ["chsh","Bell-Wert für Werner-Mischung","CHSH Ausdruck für Werner Zustand und gedrehte Achsen","Bell Test mit weißem Rauschen und symmetrischen Messwinkeln","CHSH value of a Werner state","Bell test with white noise and symmetric analyzer settings"],
+ ["survival","Überleben bei Amplitudendämpfung","Restbesetzung des angeregten Zustands nach Zerfall","Wie wahrscheinlich ist Eins nach Amplitudenverlust?","Survival of the excited state under decay","Probability of one after amplitude damping"],
+ ["variance","Varianz von Pauli X","Bestimme die Streuung als Varianz der X Observable","Erwartete quadratische Abweichung des Spins entlang x","Variance of the Pauli X observable","Mean squared fluctuation of spin along x"],
+ ["fidelity","Treue zum Pluszustand nach Depolarisation","Fidelität mit dem positiven X Eigenzustand nach weißem Rauschen","Welche Überlappung bleibt mit dem Pluszustand nach Depolarisierung?","Fidelity with the plus state after depolarization","Overlap with the positive X eigenstate under white noise"],
+ ["joint","Gemeinsames Plus im Phi-Plus-Paar","Beide Detektoren positiv beim symmetrischen Bell Zustand Phi plus","Wahrscheinlichkeit für zwei positive Ergebnisse an Phi plus","Joint positive outcomes for the Bell state phi plus","Probability of both detectors showing plus on a phi plus pair"]
+]
