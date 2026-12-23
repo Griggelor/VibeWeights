@@ -1,4 +1,6 @@
-# Current research status · PT11AW
+# Current research status · PT11AX
+
+> **PT11AX · 23 December 2026.** [New wording, changing meanings and self-directed practice](PT11AX_RESULTS.md) · [Restart](COURSE11AX.md) · [Roadmap](ACTIVE_ROADMAP.md). Four learners improved from 70.52% to 86.85% on numerical answers to 180 unseen descriptions of familiar operations. Each found four additional expressions and used all 292 entries in its own practice collection. Cyclic practice matched the final scores. Applying new vocabulary to old worksheets caused a regression. The lecture probe did not show a benefit from matching images.
 
 > **PT11AW · 23 December 2026.** [Mixed worksheets and useful questions](PT11AW_RESULTS.md) · [Restart](COURSE11AW.md) · [Roadmap](ACTIVE_ROADMAP.md). All four learners recovered six new numerical rules from interleaved examples. They solved 77.78% of worksheet questions unaided and 79.38% after clarification. In a separate experiment, requesting examples for twelve uncertain descriptions improved accuracy from 72.96% to 86.27% when the same sixty descriptions recurred with different inputs. The worksheet layout and reference grammar are constrained.
 

@@ -1,6 +1,8 @@
 # Kann VibeWeights sich selbst unterrichten?
 
-23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md) · [PT11AW](PT11AW_RESULTS.md) · [PT11AV](PT11AV_RESULTS.md)
+23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md) · [PT11AX](PT11AX_RESULTS.md) · [PT11AW](PT11AW_RESULTS.md) · [PT11AV](PT11AV_RESULTS.md)
+
+> **PT11AX · 23. Dezember 2026.** In der [persönlichen Werkstatt](PT11AX_WORKSHOP.md) wählen die Schüler aus ihrem eigenen Bestand und stellen Zahlen zusammen. Sie wissen dadurch, welche Ziffern sie bei einer Abweichung noch einmal üben können. Der Nutzen bleibt klein. Eine inhaltlich falsche Rechenregel kann beim Selbstvergleich auf beiden Seiten dasselbe falsche Ergebnis liefern.
 
 > **PT11AW · 23. Dezember 2026.** Bei [eigenen Beispielrechnungen](PT11AW_QUESTIONS.md) suchen die Schüler Zahlen, für die ihre bisherigen Rechner möglichst verschiedene Ergebnisse liefern. Das Lehrergebnis kann mehrere Hypothesen ausschließen. Bei unterschiedlichen Fragen wurde dieselbe Zahlenkombination gewählt. Welche Eingabe gerade die noch plausiblen Erklärungen trennt, bleibt eine offene Frage.
 
