@@ -1,0 +1,13 @@
+# PT11AX · Was bleibt von einer Erklärung, wenn die Worte wechseln?
+
+23. Dezember 2026 · [Ausgangspunkt](https://github.com/Griggelor/VibeWeights/commit/c736d2315fee814930dcf7395ccfed919a5d6e53)
+
+Wir übernehmen alle vier persönlichen PT11AW-Stände einschließlich der zwölf erfragten Zuordnungen. Die früheren Rechenwege und Leser bleiben unabhängig verfügbar. Die Schüler sollen selbst entscheiden, welchen Stoff sie bearbeiten, wann ihnen eine frühere Antwort genügt und wofür sie eine Erklärung anfordern. Die Anzahl von Aufgaben und der Aufwand des Versuchs sind keine Grenze der erlernbaren Begriffe oder der Lebensdauer des Schülers.
+
+**Sprache.** Drei getrennte Autoreninstanzen sehen nur die mathematische Spezifikation. Eine verfasst Unterrichtstexte, zwei verfassen voneinander unabhängige Prüftexte. Die Instanzen sind KI-Autoren. Vor der Prüfung die Überschneidung kontrollieren. Die Texte der Prüfung bleiben von der Wahl und Anpassung der Lernverfahren getrennt. Den Beitrag der zwölf früheren Fragen isolieren. Vergleichen mit reiner Erinnerung an den Wortlaut, mit freier Übertragung, mit zufälligen Rückfragen bei gleichem Aufwand und ohne Rückfrage. Erfolg bei späteren Fällen und Aufwand getrennt ausweisen.
+
+**Bedeutung im Kontext.** Dieselbe Frage darf in unterschiedlichen Situationen verschiedene Rechner erfordern. Aus späteren Rückmeldungen lernen, Beobachtungen gegenüber früheren Vermutungen abwägen und bei Rückkehr einer Situation wieder auf erprobte Erklärungen zurückgreifen. Wechselmarker und versteckte Zuordnungen bleiben beim Lehrer. Bei unzureichender Evidenz sowohl die Entscheidung zur Rückfrage als auch die Enthaltung auswerten.
+
+**Wahrnehmung.** Ganze Blätter mit wechselnden Zeilen- und Spaltenzahlen, wechselnder Stellenzahl, unterschiedlichen Verweisen und überzähligen Werten. Bildaufteilung, Erkennen der Zahlen, Auswahl der Regel und gemeinsame Lösung trennen. Frühere Aufgaben nach dem Neustart prüfen.
+
+**Echte Vorlesungen.** In Ausschnitten des Kurses 18.01 beziehen sich Wörter wie „hier“ und „dies“ manchmal auf etwas Sichtbares. Die ursprüngliche Zahlwortprobe testete das kaum. Deswegen bei solchen Verweisen zusätzlich eine konkrete Eigenschaft des gezeigten Tafelbilds prüfen. Vorhersageziel ist, ob ein Koordinatendiagramm oder eine gezeichnete Kurve erkennbar ist. Standbilder ohne Untertitel und ohne Kenntnis der Zuordnung zur Vorlesung in zufälliger Reihenfolge sichten. Klare Ja- und Nein-Fälle sowie unsichere Fälle unterscheiden. Vollständige Vorlesungen wie zuvor aussparen. Text, passende, zeitlich versetzte und fehlende Bilder vergleichen. Der sichtbare Inhalt erlaubt keine Aussage, auf welches Objekt der Dozent tatsächlich verwies.
