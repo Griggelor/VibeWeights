@@ -1,0 +1,43 @@
+name: PT11AS prepare pinned guest runtime and inspect public GGUF metadata
+on:
+  push:
+    branches: [research/pt11as-experience]
+    paths: ['.github/workflows/pt11as-prepare.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Resolve NVIDIA model revision and expected digest
+        run: |
+          curl -fsSL --retry 2 'https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF?blobs=true' > metadata.json
+          python - <<'PY'
+          import json
+          d=json.load(open('metadata.json'))
+          print('PT11AS META',d['sha'],[f for f in d['siblings'] if f['rfilename'].endswith('.gguf')])
+          PY
+          df -h .
+          free -h
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Download exact NVIDIA-referenced llama.cpp source
+        run: |
+          mkdir engine
+          curl -fsSL --retry 2 https://codeload.github.com/shan18/llama.cpp/tar.gz/c7a2009584dce855eb7dece379010e89f1ceb521 | tar xz --strip-components=1 -C engine
+      - name: Build standalone CPU library without network or UI
+        run: |
+          cmake -S engine -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DLLAMA_BUILD_COMMON=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=OFF -DLLAMA_BUILD_SERVER=OFF -DBUILD_SHARED_LIBS=ON
+          cmake --build build --parallel 4 --target llama > compile.txt || { tail -50 compile.txt; exit 1; }
+          ls -lh build/bin/
+      - uses: actions/cache/save@v4
+        with:
+          path: |
+            build/bin
+            engine/include
+            engine/ggml/include
+          key: as-dory-cpu-c7a2009584dce855eb7dece379010e89f1ceb521-1
