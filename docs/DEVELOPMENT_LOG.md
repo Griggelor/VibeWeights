@@ -2,6 +2,16 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## 23.12.2026 · PT11BA, Auswahl und Erhalt fremder Fähigkeiten
+
+[Ausgangscommit PT11AZ](https://github.com/Griggelor/VibeWeights/commit/fc48f5904946f7916868f413a3a9093f484de941) · [Versuchsplan und nachträgliche Korrektur](PT11BA_PLAN.md) · [Auswertung](PT11BA_RESULTS.md) · [Quellstand und Nachbau](COURSE11BA.md)
+
+Ausgangspunkt war der schwache Gewinn nach dem Entfernen des Sprachspenders. Vier Läufe mit demselben Schüler wählten jeweils 48 Fragen aus 120. Zwei Sprachspender lieferten kontextuelle Wertungen sowie Werte aus Eingangsgewichten. Daneben konkurrierten ReLU, intakte Kosinusgewichte und beschädigte Ausgänge für zwölf Aufgaben. Eine neue Zustandsdatei übernimmt acht selbst gewählte Funktionen. Alle 32 Übernahmen bewahrten die numerische Genauigkeit auf unabhängigen Punkten. Keine Eingriffe in die alten Lernstände oder den Weltbildkern.
+
+**Fehlschlag und Korrektur.** Nach der [ersten Runde](https://github.com/Griggelor/VibeWeights/commit/1af3ae882d711c6cd01daf7a4f0c3a0e5442bb45) blieben null der neun zuvor richtigen englischen Zuordnungen in den sechs ausgesparten Aufgabengruppen. Vor der Korrektur wurden [Prüfung und weitere Fragen festgehalten](https://github.com/Griggelor/VibeWeights/commit/42e93abc10d98c8dd8da0e3207279c2dbd605fad). Die selbst gewählte Teiländerung erhielt acht der neun Treffer. Im neuen Satz lagen freie Wahl und Schutz bei 29,25/42 gegenüber 25 vor dem Lernen, 26 bei Zufallsauswahl mit Schutz und 32 bei korrekten Unterrichtszielen mit Schutz. Die konkrete erste Kopie löst 25/48 Physikfragen mit Zahlen. Sie kann weder frei argumentieren noch beliebige Gewichte lesen.
+
+**Integration.** Eine fehlende Testkopie im kleinen Windows-Datensatz wurde durch einen echten Lernschritt mit Zustandswechsel ersetzt. Der Browser schickte bei Enter eine Beispielfrage, weil die Schaltfläche das Formular absendete. Der Typ ist korrigiert, der Inhalt wird im Test geprüft. Die Zahlenkontrollen wurden auf dieselben 1.105 Punkte einschließlich Randraster gebracht. 982 Tests, Windows-Start, Browser und Wiederholung der Entscheidungen sind über [GitHub Actions](https://github.com/Griggelor/VibeWeights/actions/runs/51433926901) nachprüfbar. Nächste Lücke ist die selbstständige Klärung mehrdeutiger Zustände und Messungen.
+
 ## 23.12.2026 · PT11AZ, Gewichte lesen und Sprachzugang erweitern
 
 [Ausgangscommit PT11AY](https://github.com/Griggelor/VibeWeights/commit/c5b00254db7b7b7434753132fce6fdb8999a9b20) · [Hypothese und Plan](PT11AZ_PLAN.md) · [Versuchsbericht mit Einzelbelegen](PT11AZ_RESULTS.md) · [Studio und Nachbau](COURSE11AZ.md)

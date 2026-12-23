@@ -1,4 +1,6 @@
-# Development status · PT11AZ
+# Development status · PT11BA
+
+> **PT11BA · 23 December 2026.** [Self-selected assimilation](PT11BA_RESULTS.md) · [Run the offline learner](COURSE11BA.md) · [Roadmap](ACTIVE_ROADMAP.md). The learner chose eight of twelve quantum calculations in each run. After an isolated restart, the first saved child solved 25 of 48 questions end to end. Withholding whole predicted classes during rehearsal reduced lost answers from 19.75 to four on average. Correct direct instruction still outperformed donor supervision on the 42 follow-up prompts. No general physics dialogue or new foundation model.
 
 > **PT11AZ · 23 December 2026.** [Reading weights](PT11AZ_RESULTS.md) · [Local Studio](COURSE11AZ.md) · [Roadmap](ACTIVE_ROADMAP.md). On 228 prompts the original learner picked 169 correct calculation routes, a projected Qwen input table picked 184 and an optional frozen 4.02B encoder picked 199. A stronger local classifier alone reached 181. The small weight reader transferred functions from 384 new synthetic networks in a separate experiment. The Studio keeps the learner and additional language modules separate. No native 5B training or free-form language generation.
 
