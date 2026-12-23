@@ -1,4 +1,6 @@
-# Development status · PT11AK
+# Development status · PT11AL
+
+> **PT11AL · 23 December 2026.** [Active questions and continued learning](PT11AL_RESULTS.md) · [Self-model and rehearsal](SELF11AL.md) · [Reproduction](COURSE11AL.md) · [Roadmap](ACTIVE_ROADMAP.md). Accurate information about shared weights changed 13 of 36 practice choices without improving average loss. An exploratory comparison favored rehearsal on copies. Seeking missing connections led at 16 replies, with a different ranking after class balancing. One of seven criteria passed. Protected checks passed. No core update, automatic consolidation or promotion to PT12.
 
 > **PT11AK · 23 December 2026.** [Role transfer and delayed recall](PT11AK_RESULTS.md) · [Curriculum and reproduction](COURSE11AK.md) · [Roadmap](ACTIVE_ROADMAP.md). Prior learning reduced the target examples needed for grouping in three of four lines. Neither ordering task reached the threshold. Multiple paths improved on a single path, while the earlier tracker remained stronger. Two of six criteria passed. Protected checks passed. No automatic consolidation, core update or promotion to PT12.
 
