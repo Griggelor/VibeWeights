@@ -1,0 +1,212 @@
+{
+  "criterion": "zero_mismatch_both_routes_all_sets_and_at_least_8_rare",
+  "groups": {
+    "revised": {
+      "cost": {
+        "audit_rows": 512,
+        "challenge_pool_rows": 2048,
+        "experience_rows": 2048,
+        "rare_pool_rows": 4096,
+        "representative_rows": 512,
+        "train_rows": 2048
+      },
+      "eligible": 4,
+      "insufficient_rare": 0,
+      "missing_newest": 0,
+      "no_distinct_route": 0,
+      "pass": 0,
+      "reject": 4,
+      "restored": 4,
+      "sets": {
+        "challenge": {
+          "brier_sum": 135.0865111227762,
+          "cases": 256,
+          "mismatch": [
+            153,
+            109
+          ],
+          "predicted_errors": [
+            109.55605646488394,
+            76.79354922803631
+          ],
+          "prior_brier_sum": 104.27368875138237,
+          "prior_mismatch": [
+            79,
+            75
+          ],
+          "prior_predicted_errors": [
+            78.87871119632383,
+            61.579786595992665
+          ]
+        },
+        "rare": {
+          "brier_sum": 93.84446931544234,
+          "cases": 194,
+          "mismatch": [
+            122,
+            59
+          ],
+          "predicted_errors": [
+            85.85344954896769,
+            55.85612555769736
+          ],
+          "prior_brier_sum": 86.58403264623624,
+          "prior_mismatch": [
+            85,
+            56
+          ],
+          "prior_predicted_errors": [
+            72.15850550518644,
+            49.10862281167233
+          ]
+        },
+        "representative": {
+          "brier_sum": 220.8776258106699,
+          "cases": 512,
+          "mismatch": [
+            226,
+            141
+          ],
+          "predicted_errors": [
+            218.246110220811,
+            151.27211428448362
+          ],
+          "prior_brier_sum": 202.46211477521214,
+          "prior_mismatch": [
+            179,
+            132
+          ],
+          "prior_predicted_errors": [
+            185.10186614397531,
+            137.66652480359835
+          ]
+        }
+      },
+      "tasks": 4
+    },
+    "stable": {
+      "cost": {
+        "audit_rows": 1024,
+        "challenge_pool_rows": 4096,
+        "experience_rows": 4096,
+        "rare_pool_rows": 8192,
+        "representative_rows": 1024,
+        "train_rows": 4096
+      },
+      "eligible": 8,
+      "insufficient_rare": 0,
+      "missing_newest": 0,
+      "no_distinct_route": 0,
+      "pass": 0,
+      "reject": 8,
+      "restored": 8,
+      "sets": {
+        "challenge": {
+          "brier_sum": 310.5128047408399,
+          "cases": 512,
+          "mismatch": [
+            290,
+            282
+          ],
+          "predicted_errors": [
+            158.15239950531276,
+            175.3783555782776
+          ],
+          "prior_brier_sum": 113.49580573798588,
+          "prior_mismatch": [
+            62,
+            93
+          ],
+          "prior_predicted_errors": [
+            68.52859520065786,
+            81.73470667535433
+          ]
+        },
+        "rare": {
+          "brier_sum": 218.8823034498213,
+          "cases": 512,
+          "mismatch": [
+            160,
+            195
+          ],
+          "predicted_errors": [
+            156.64155456775526,
+            171.89872646167916
+          ],
+          "prior_brier_sum": 167.60446804030371,
+          "prior_mismatch": [
+            125,
+            129
+          ],
+          "prior_predicted_errors": [
+            116.41347830167878,
+            130.90310117777415
+          ]
+        },
+        "representative": {
+          "brier_sum": 407.1257620363475,
+          "cases": 1024,
+          "mismatch": [
+            301,
+            332
+          ],
+          "predicted_errors": [
+            304.2323189142913,
+            337.016551268973
+          ],
+          "prior_brier_sum": 266.3178339575955,
+          "prior_mismatch": [
+            179,
+            208
+          ],
+          "prior_predicted_errors": [
+            182.9493345167249,
+            223.72780850915865
+          ]
+        }
+      },
+      "tasks": 8
+    }
+  },
+  "proof": {
+    "core": "f5006a7758d740a6b089af99522023d84dc8205842b355f7ac76bd9e058f77e8",
+    "core_checked": 1024,
+    "parent": "388002aae60bf52c8545876b76236c211b7043491876be7e4aab25f375e2fa61",
+    "private": "1fbda24d31838d27ebb04f036611991c90260e0ece3dc12f698d2db4a4a50ec9",
+    "private_checked": 256
+  },
+  "routes": {
+    "dependent": {
+      "a": 2450,
+      "b": 2450,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "missing": 0,
+      "n": 2848,
+      "routes": 89
+    },
+    "rare": {
+      "a": 88,
+      "b": 88,
+      "changed": 0,
+      "gain": 0,
+      "ids": [
+        0,
+        2,
+        5
+      ],
+      "loss": 0,
+      "missing": 0,
+      "n": 96,
+      "routes": 3,
+      "uses": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "seed": 17531,
+  "text": 8704
+}

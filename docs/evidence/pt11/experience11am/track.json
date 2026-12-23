@@ -1,0 +1,384 @@
+[
+  {
+    "scene": "MOT16-02",
+    "events": 19,
+    "frames": 3778,
+    "shared_work": {
+      "frame_decodes": 498,
+      "candidate_descriptors": 6012
+    },
+    "calibration_scenes": 6,
+    "calibration_frames": 10317,
+    "price_per_descriptor": 0.001,
+    "policy": {
+      "fallback": -0.011231171852282638,
+      "table": {
+        "0": 0,
+        "1": 0,
+        "2": 0.03776407506702414,
+        "3": -0.049830521472392635
+      }
+    },
+    "stats": {
+      "learned": {
+        "other": 1832,
+        "n": 3778,
+        "searches": 77,
+        "region_descriptors": 5480,
+        "utility": -786.48,
+        "miss": 479,
+        "hit": 1051,
+        "abstain": 416
+      },
+      "previous": {
+        "other": 1830,
+        "n": 3778,
+        "searches": 0,
+        "region_descriptors": 0,
+        "utility": -813,
+        "miss": 477,
+        "hit": 1017,
+        "abstain": 454
+      },
+      "search": {
+        "other": 1933,
+        "n": 3778,
+        "searches": 454,
+        "region_descriptors": 33637,
+        "utility": -804.637,
+        "miss": 581,
+        "hit": 1162,
+        "abstain": 102
+      }
+    },
+    "deadline": "same frame",
+    "window": "first hidden frame through last annotated frame"
+  },
+  {
+    "scene": "MOT16-04",
+    "events": 2,
+    "frames": 1101,
+    "shared_work": {
+      "frame_decodes": 815,
+      "candidate_descriptors": 30051
+    },
+    "calibration_scenes": 6,
+    "calibration_frames": 12994,
+    "price_per_descriptor": 0.001,
+    "policy": {
+      "fallback": -0.008273741726950898,
+      "table": {
+        "0": 0,
+        "1": 0,
+        "2": 0.09023555555555555,
+        "3": -0.049619765494137345
+      }
+    },
+    "stats": {
+      "learned": {
+        "other": 783,
+        "n": 1101,
+        "searches": 0,
+        "region_descriptors": 0,
+        "utility": -641,
+        "hit": 142,
+        "miss": 176
+      },
+      "previous": {
+        "other": 783,
+        "n": 1101,
+        "searches": 0,
+        "region_descriptors": 0,
+        "utility": -641,
+        "hit": 142,
+        "miss": 176
+      },
+      "search": {
+        "other": 783,
+        "n": 1101,
+        "searches": 0,
+        "region_descriptors": 0,
+        "utility": -641,
+        "hit": 142,
+        "miss": 176
+      }
+    },
+    "deadline": "same frame",
+    "window": "first hidden frame through last annotated frame"
+  },
+  {
+    "scene": "MOT16-05",
+    "events": 22,
+    "frames": 1510,
+    "shared_work": {
+      "frame_decodes": 811,
+      "candidate_descriptors": 4051
+    },
+    "calibration_scenes": 6,
+    "calibration_frames": 12585,
+    "price_per_descriptor": 0.001,
+    "policy": {
+      "fallback": -0.010234326579261023,
+      "table": {
+        "0": 0,
+        "1": 0,
+        "2": 0.06224221453287198,
+        "3": -0.05518308270676691
+      }
+    },
+    "stats": {
+      "learned": {
+        "abstain": 434,
+        "n": 1510,
+        "searches": 161,
+        "region_descriptors": 10382,
+        "utility": 169.618,
+        "miss": 64,
+        "other": 416,
+        "hit": 596
+      },
+      "previous": {
+        "abstain": 486,
+        "n": 1510,
+        "searches": 0,
+        "region_descriptors": 0,
+        "utility": 147,
+        "other": 412,
+        "hit": 559,
+        "miss": 53
+      },
+      "search": {
+        "abstain": 381,
+        "n": 1510,
+        "searches": 486,
+        "region_descriptors": 23710,
+        "utility": 168.29,
+        "miss": 101,
+        "other": 418,
+        "hit": 610
+      }
+    },
+    "deadline": "same frame",
+    "window": "first hidden frame through last annotated frame"
+  },
+  {
+    "scene": "MOT16-09",
+    "events": 13,
+    "frames": 1848,
+    "shared_work": {
+      "frame_decodes": 487,
+      "candidate_descriptors": 5514
+    },
+    "calibration_scenes": 6,
+    "calibration_frames": 12247,
+    "price_per_descriptor": 0.001,
+    "policy": {
+      "fallback": -0.0075501755531967,
+      "table": {
+        "0": 0,
+        "1": 0,
+        "2": 0.09185106382978724,
+        "3": -0.05068313392512543
+      }
+    },
+    "stats": {
+      "learned": {
+        "hit": 620,
+        "n": 1848,
+        "searches": 27,
+        "region_descriptors": 1247,
+        "utility": -45.247,
+        "other": 664,
+        "abstain": 409,
+        "miss": 155
+      },
+      "previous": {
+        "hit": 616,
+        "n": 1848,
+        "searches": 0,
+        "region_descriptors": 0,
+        "utility": -47,
+        "other": 663,
+        "abstain": 421,
+        "miss": 148
+      },
+      "search": {
+        "hit": 629,
+        "n": 1848,
+        "searches": 421,
+        "region_descriptors": 23042,
+        "utility": -62.042,
+        "other": 668,
+        "abstain": 249,
+        "miss": 302
+      }
+    },
+    "deadline": "same frame",
+    "window": "first hidden frame through last annotated frame"
+  },
+  {
+    "scene": "MOT16-10",
+    "events": 16,
+    "frames": 3545,
+    "shared_work": {
+      "frame_decodes": 653,
+      "candidate_descriptors": 8567
+    },
+    "calibration_scenes": 6,
+    "calibration_frames": 10550,
+    "price_per_descriptor": 0.001,
+    "policy": {
+      "fallback": -0.0033558293838862542,
+      "table": {
+        "0": 0,
+        "1": 0,
+        "2": 0.12005982905982908,
+        "3": -0.04418518518518518
+      }
+    },
+    "stats": {
+      "learned": {
+        "other": 1028,
+        "n": 3545,
+        "searches": 99,
+        "region_descriptors": 6535,
+        "utility": 126.465,
+        "abstain": 1307,
+        "miss": 49,
+        "hit": 1161
+      },
+      "previous": {
+        "other": 1028,
+        "n": 3545,
+        "searches": 0,
+        "region_descriptors": 0,
+        "utility": 128,
+        "abstain": 1329,
+        "hit": 1156,
+        "miss": 32
+      },
+      "search": {
+        "other": 1030,
+        "n": 3545,
+        "searches": 1329,
+        "region_descriptors": 97105,
+        "utility": 55.895,
+        "abstain": 1021,
+        "miss": 311,
+        "hit": 1183
+      }
+    },
+    "deadline": "same frame",
+    "window": "first hidden frame through last annotated frame"
+  },
+  {
+    "scene": "MOT16-11",
+    "events": 8,
+    "frames": 1514,
+    "shared_work": {
+      "frame_decodes": 581,
+      "candidate_descriptors": 5409
+    },
+    "calibration_scenes": 6,
+    "calibration_frames": 12581,
+    "price_per_descriptor": 0.001,
+    "policy": {
+      "fallback": -0.007867737063826404,
+      "table": {
+        "0": 0,
+        "1": 0,
+        "2": 0.10611483253588518,
+        "3": -0.05117458050696179
+      }
+    },
+    "stats": {
+      "learned": {
+        "other": 333,
+        "n": 1514,
+        "searches": 32,
+        "region_descriptors": 1750,
+        "utility": 591.25,
+        "hit": 926,
+        "abstain": 212,
+        "miss": 43
+      },
+      "previous": {
+        "other": 331,
+        "n": 1514,
+        "searches": 0,
+        "region_descriptors": 0,
+        "utility": 595,
+        "hit": 926,
+        "abstain": 216,
+        "miss": 41
+      },
+      "search": {
+        "other": 334,
+        "n": 1514,
+        "searches": 216,
+        "region_descriptors": 13525,
+        "utility": 586.475,
+        "hit": 934,
+        "abstain": 119,
+        "miss": 127
+      }
+    },
+    "deadline": "same frame",
+    "window": "first hidden frame through last annotated frame"
+  },
+  {
+    "scene": "MOT16-13",
+    "events": 8,
+    "frames": 799,
+    "shared_work": {
+      "frame_decodes": 394,
+      "candidate_descriptors": 3003
+    },
+    "calibration_scenes": 6,
+    "calibration_frames": 13296,
+    "price_per_descriptor": 0.001,
+    "policy": {
+      "fallback": -0.004965327918170876,
+      "table": {
+        "0": 0,
+        "1": 0,
+        "2": 0.11516666666666667,
+        "3": -0.04447211155378485
+      }
+    },
+    "stats": {
+      "learned": {
+        "abstain": 510,
+        "n": 799,
+        "searches": 54,
+        "region_descriptors": 4000,
+        "utility": -35,
+        "other": 148,
+        "hit": 117,
+        "miss": 24
+      },
+      "previous": {
+        "abstain": 529,
+        "n": 799,
+        "searches": 0,
+        "region_descriptors": 0,
+        "utility": -30,
+        "other": 143,
+        "hit": 113,
+        "miss": 14
+      },
+      "search": {
+        "abstain": 424,
+        "n": 799,
+        "searches": 529,
+        "region_descriptors": 39490,
+        "utility": -71.49,
+        "other": 149,
+        "hit": 117,
+        "miss": 109
+      }
+    },
+    "deadline": "same frame",
+    "window": "first hidden frame through last annotated frame"
+  }
+]
