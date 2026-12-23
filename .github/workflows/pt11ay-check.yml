@@ -62,3 +62,24 @@ jobs:
           export PATH="$RUNNER_TEMP:$PATH"
           python -m unittest discover -s tests -p 'test_*11*.py'
           python tests/audit11ax.py
+          python tests/audit11ay.py
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: portable-python
+          run-id: 51411029844
+          path: runtime
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-smoke
+          run-id: 51412756919
+          path: data
+          github-token: ${{ github.token }}
+      - run: runtime/python.exe -B -X utf8 tests/smoke11ay.py

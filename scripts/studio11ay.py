@@ -10,7 +10,7 @@ import numpy as np
 from vibeweights.campus11au import seal,write,read
 from vibeweights.life11ay import Materials,Life,CUE
 from vibeweights.dialog11ay import answer,teach
-from vibeweights.ear11ay import features,waveform
+from vibeweights.ear11ay import features,waveform,remember,recall
 from vibeweights.motion11ay import film,trajectory
 ROOT=Path(__file__).resolve().parents[1]
 SEEDS=[16521,16522,17521,17522]
@@ -76,7 +76,7 @@ class Studio:
         s=self.model
         return dict(current=self.current,row=self.row,rows=self.catalogue(),visits={k:v[0] for k,v in s.plan.stats.items()},
           latest=s.plan.record[-8:],words=list(s.work.known),aliases=s.user,
-          attempts=sum(s.costs.values()),corrections=sorted(s.costs.items(),key=lambda x:-x[1])[:6],
+          voice_count=len(s.contests.get('voice',[])),attempts=sum(s.costs.values()),corrections=sorted(s.costs.items(),key=lambda x:-x[1])[:6],
           engine=f'{platform.system()} {platform.machine()} · Python {platform.python_version()} · NumPy {np.__version__}')
 
     def audio(self,d):
@@ -88,8 +88,8 @@ class Studio:
         else:
             b=base64.b64decode(d['wav'],validate=True)
         x=features(waveform(io.BytesIO(b)))
-        p=self.model.ear.scores(x[None,:])[0]
-        return dict(digit=int(p.argmax()),scores=p.tolist()),x
+        guess,used,p=recall(self.model,x[None,:])
+        return dict(digit=int(guess[0]),personal=bool(used[0]),scores=p[0].tolist()),x
 
     def handle(self,d):
         op=d['op']
@@ -139,16 +139,12 @@ class Studio:
                 digit=int(d['digit'])
                 if not 0<=digit<=9:
                     raise ValueError('Ungültige Ziffer')
-                for _ in range(4):
-                    ids=s.rng.choice(len(s.data.audio),28)
-                    s.ear.learn(np.vstack([s.data.audio[ids],np.repeat(x[None,:],4,0)]),
-                                np.r_[s.data.labels[ids],np.repeat(digit,4)])
+                remember(s,x,digit)
                 return self.save('Hörübung · '+str(digit))
             except Exception:
                 self.load(original)
                 raise
         if op=='benchmark':
-            x=np.zeros((1,480))
             def ms(f,n):
                 f()
                 start=time.perf_counter()
@@ -210,6 +206,8 @@ class Handler(BaseHTTPRequestHandler):
             with self.server.studio.lock:
                 result=self.server.studio.handle(d)
             self.output(200,result)
+        except (BrokenPipeError,ConnectionResetError):
+            return
         except (ValueError,TypeError,KeyError,IndexError,OverflowError,wave.Error,EOFError,OSError) as exc:
             self.output(400,dict(error=str(exc)[:240] or 'Datei oder Eingabe nicht lesbar.'))
         except Exception:

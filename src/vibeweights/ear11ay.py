@@ -53,3 +53,37 @@ def features(samples):
     kernels=np.exp(-.5*((t[None,:]-np.linspace(.025,.975,14)[:,None])/.055)**2)
     compressed=kernels@v/kernels.sum(1,keepdims=True)
     return np.r_[compressed.ravel(),v.mean(0),v.std(0)]/4
+
+
+def unit(x):
+    return x/np.maximum(np.linalg.norm(x,axis=1,keepdims=True),1.e-10)
+
+
+def recall(s,x):
+    """Use a personal example only when it is closer than all earlier training samples."""
+    scores=s.ear.scores(x)
+    guesses=scores.argmax(1)
+    used=np.zeros(len(x),bool)
+    memory=s.contests.get('voice',[])
+    if memory:
+        if not hasattr(s.data,'reference'):
+            s.data.reference=unit(s.data.audio)
+        ref=s.data.reference
+        examples=unit(np.array([a for a,y in memory]))
+        labels=np.array([y for a,y in memory])
+        for j in range(0,len(x),128):
+            rows=unit(x[j:j+128])
+            similarity=rows@examples.T
+            selected=similarity.argmax(1)
+            mask=similarity.max(1)>(rows@ref.T).max(1)
+            used[j:j+len(rows)]=mask
+            guesses[j+np.flatnonzero(mask)]=labels[selected[mask]]
+    return guesses,used,scores
+
+
+def remember(s,x,digit):
+    if not 0<=digit<=9:
+        raise ValueError('Ungültige Ziffer')
+    learned=s.contests.setdefault('voice',[])
+    learned[:]=[(a,b) for a,b in learned if a!=x.tolist()]
+    learned.append([x.tolist(),digit])

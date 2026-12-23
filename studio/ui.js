@@ -70,7 +70,7 @@ function render(s,reset=false){
  $('activity').replaceChildren(...s.latest.slice().reverse().map(([name,value],i)=>row(fmt(r.step-i)+' · '+name,fmt(Math.round(value*100))+' % Fehler','event')));
  $('aliases').replaceChildren(...Object.entries(s.aliases).map(([a,b])=>row(a,'→ '+b,'event')));
  $('machine').textContent=s.engine;$('endpoint').textContent='POST '+location.origin+'/api';
- wordlist();if(tab==='states')list();
+ wordlist();if(tab==='states')list();$('voicecount').textContent=fmt(s.voice_count)+' persönliche Hörbeispiele in diesem Stand';
  if(reset){
   runId++;welcome();$('report').textContent='';$('meters').textContent='';$('times').replaceChildren();$('heard').textContent='';$('digit').textContent='';$('correct').hidden=true;
   $('legacy').checked=false;$('question').value='';
@@ -159,7 +159,7 @@ function useClip(b){
   url=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
   $('sample').lastChild.disabled=false;$('sample').value='own';$('replay').disabled=false;
   $('correct').hidden=false;$('truth').value=r.digit;
-  $('heard').textContent='Ich höre die Ziffer '+r.digit+'.\nDu kannst die Aufnahme oben für eine Fahrt verwenden.'
+  $('heard').textContent='Ich höre die Ziffer '+r.digit+'.'+(r.personal?' (Persönliches Beispiel)':'')+'\nDu kannst die Aufnahme oben für eine Fahrt verwenden.'
  })
 }
 $('upload').onchange=async e=>{
@@ -168,7 +168,7 @@ $('upload').onchange=async e=>{
  useClip(await file.arrayBuffer())
 };
 clicked('replay',()=>new Audio(url).play());
-clicked('adapt',()=>api('adapt',{wav,digit:+$('truth').value},s=>{render(s);note('Hörübung als eigener Stand gespeichert')}));
+clicked('adapt',()=>api('adapt',{wav,digit:+$('truth').value},s=>{render(s);$('heard').textContent='Korrektur als persönliches Beispiel gespeichert. Teste eine weitere Aufnahme.';note('Hörübung als eigener Stand gespeichert')}));
 function encode(samples,sr){
  const buf=new ArrayBuffer(44+samples.length*2),v=new DataView(buf);
  function put(i,s){for(let j=0;j<s.length;j++)v.setUint8(i+j,s.charCodeAt(j))}

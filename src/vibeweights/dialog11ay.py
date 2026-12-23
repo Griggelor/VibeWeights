@@ -3,7 +3,6 @@ import re
 import numpy as np
 from .life11ay import basis
 from .search11ax import evaluate
-from .transfer11ax import kernel
 
 OPS={'+':'Anzahl insgesamt','-':'Zweite Zahl abziehen','*':'Produkt zweier Zahlen','×':'Produkt zweier Zahlen',
      '/':'Tempo aus Strecke und Zeit',':':'Tempo aus Strecke und Zeit'}
@@ -12,6 +11,11 @@ NUMBER=r'[-+]?\d+(?:[.,]\d+)?'
 
 def parse(text):
     text=text.strip()
+    # Treat explicit arithmetic operators and their common spoken forms as UI input.
+    plain=re.fullmatch(fr'(?:(?:wie viel ist|wieviel ist|was ist|rechne) +)?({NUMBER}) *(plus|minus|mal|geteilt durch|[+*/:×-]) *({NUMBER}) *[?=]?',text.casefold())
+    if plain:
+        sym={'plus':'+','minus':'-','mal':'*','geteilt durch':'/'}.get(plain[2],plain[2])
+        text=plain[1]+sym+plain[3]
     m=re.fullmatch(fr'({NUMBER})\s*([+*/:×-])\s*({NUMBER})\s*[?=]?',text)
     if m:
         cue=OPS[m[2]]

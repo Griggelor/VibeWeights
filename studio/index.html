@@ -30,8 +30,8 @@
  <div class="panel pad"><span class="over">AUDIOADAPTER</span><h2>Meine Stimme</h2>
  <p>Sprich eine einzelne englische Ziffer von zero bis nine. Für eine gute Aufnahme reichen zwei Sekunden. Das Mikrofon startet nur auf Knopfdruck.</p>
  <div class="inline wrap"><button id="record">Aufnehmen</button><label class="button outline">WAV öffnen<input hidden id="upload" type="file" accept=".wav,audio/wav"></label><button id="replay" class="outline" disabled>Abspielen</button></div>
- <div class="result" id="heard" aria-live="polite"></div>
- <div id="correct" hidden><div class="inline wrap"><label>Richtige Ziffer <select id="truth"></select></label><button id="adapt">Mit Aufnahme üben</button></div><p>Erzeugt einen neuen Stand. Die Aufnahme bleibt im Browser und wird vorübergehend lokal verarbeitet.</p></div>
+ <p id="voicecount"></p><div class="result" id="heard" aria-live="polite"></div>
+ <div id="correct" hidden><div class="inline wrap"><label>Richtige Ziffer <select id="truth"></select></label><button id="adapt">Mit Aufnahme üben</button></div><p>Erzeugt einen neuen Stand. Nur die Klangmerkmale und die Ziffer werden dauerhaft im neuen Stand gespeichert.</p></div>
  </div>
  <div class="panel pad"><span class="over">BILDEINGABE</span><h2>Ziffer schreiben</h2>
  <div class="inline wrap"><canvas id="ink" width="280" height="280" aria-label="Zeichenfläche für eine Ziffer"></canvas><div><button id="read">Lesen</button> <button class="outline" id="clear">Leeren</button><div class="result" id="digit"></div></div></div></div>
