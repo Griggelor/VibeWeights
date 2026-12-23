@@ -33,7 +33,7 @@ def main(folder=None):
         if folder is not None:
             (folder/name).write_text(encode(result)+'\n')
         else:
-            require(result == json.loads((DATA/name).read_text()), 'replay mismatch')
+            require(encode(result)+'\n' == (DATA/name).read_text(), 'replay mismatch')
     if folder is not None:
         (folder/'times.json').write_text(encode(times)+'\n')
 

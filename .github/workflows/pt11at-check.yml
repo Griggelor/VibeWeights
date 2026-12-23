@@ -36,3 +36,4 @@ jobs:
           python scripts/study11at.py
           python scripts/confirm11at.py
           python scripts/withdraw11at.py
+          python tests/audit11at.py
