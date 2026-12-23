@@ -1,0 +1,39 @@
+name: PT11AR guest conditional next letter
+on:
+  push:
+    branches: [research/pt11ar-guest]
+    paths: ['scripts/guest11ar.py', 'scripts/dory11ar.cpp', '.github/workflows/pt11ar-guest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            build/bin
+            engine/include
+            engine/ggml/include
+          key: ar-dory-cpu-c7a2009584dce855eb7dece379010e89f1ceb521-1
+          fail-on-cache-miss: true
+      - name: Link scorer against pinned runtime
+        run: |
+          export LD_LIBRARY_PATH="$PWD/build/bin"
+          c++ -O2 -std=c++17 -Iengine/include -Iengine/ggml/include scripts/dory11ar.cpp -Lbuild/bin -lllama -lggml -lggml-base -o "$RUNNER_TEMP/score"
+          python -m pip install numpy==2.3.5
+      - name: Fetch and verify NVIDIA BF16
+        run: |
+          curl -fsSL --retry 2 --retry-all-errors --max-time 600 -o "$RUNNER_TEMP/guest.gguf" 'https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/resolve/a08b6fd522cfca5b2a5d63cb075073da944125c9/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf'
+          echo "9cbc59e3100d768affe4372fb0cc5cbc2ed28c3e19529171aadd254f344ccd17  $RUNNER_TEMP/guest.gguf" | sha256sum -c -
+      - name: Separate sessions without answer history
+        run: |
+          export LD_LIBRARY_PATH="$PWD/build/bin" PYTHONPATH=src:scripts
+          for k in 1 2 4; do
+            /usr/bin/time -v python scripts/guest11ar.py "$RUNNER_TEMP/score" "$RUNNER_TEMP/guest.gguf" "$k"
+          done
