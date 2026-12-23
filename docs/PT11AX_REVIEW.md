@@ -1,0 +1,5 @@
+# PT11AX · Nachprüfung zur Vereinfachung
+
+Die ersten Messungen liegen bereits vor. Auf den alten Arbeitsblättern hat die erweiterte Liste an Beispielen geschadet. Auch mit der richtigen Regel und korrekten Zahlen ist der Fehler bei dreistelligen Eingaben zu groß. In einigen Koeffizienten stecken sehr kleine Reste. Die nun folgenden Vergleiche auf denselben Aufgaben sind explorativ.
+
+Eine Kopie jedes Schülers darf versuchen, pro Rechenweg einen kleinen gemeinsamen Nenner zu finden. Nur wenn **jede** seiner 5.025 bekannten Eingaben innerhalb der früheren Toleranz dasselbe Ergebnis liefert, übernimmt er die einfache Darstellung für diese Prüfung. Nenner bis 64 im Rechenbudget. Keine Vorgabe des richtigen Ausdrucks. Zweite Frage für die Kopie ist, ob einzelne Dialogantworten auch bei anderen Formulierungen mitreden sollten. Dazu werden die eigenen Zuordnungen in sechs Falten geteilt. Die Antwort mit mehr korrekt vorhergesagten Trainingszuordnungen gewinnt. Bei Gleichstand bleiben Einzelfälle auf den ursprünglichen Wortlaut beschränkt. Keine der Entscheidungen verwendet die Ergebnisse der Blattprüfung. Die zwölf Einzelfälle bleiben im Original erhalten.

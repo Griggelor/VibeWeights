@@ -1,0 +1,31 @@
+Line contains id, intended operation on four available input fields in fixed order, no need to specify which fields when obvious. Unused fields are irrelevant. Positive inputs. Coordinates grouped by point. Matrix row-major. Use the actual intended concept.
+gesamt a+b total
+rest a-b difference
+gruppen a*b equal groups
+doppelt 2*a double
+mittel (a+b+c)/3 mean
+umfang 2*(a+b) rectangle perimeter
+dreieck a*b/2 triangle area base and altitude
+tempo a/b average speed
+parabel a*d*d+b*d+c quadratic polynomial value
+steigung 2*a*d+b slope quadratic at last field
+integral a*d*d/2+b*d integral of linear function from zero to d
+skalar a*c+b*d dot product of two 2D vectors
+det a*d-b*c 2 by 2 matrix determinant
+spur a+d 2 by 2 matrix trace
+gewinn (a-b)*c-d profit, sale price unit cost quantity fixed costs
+schleife a*(a+1)/2 calls in triangular loop 1 to n
+platten a*b+c*d area of two rectangles
+versand a*b+c+d selling price times quantity plus postage and fee
+rahmen 2*(a+b+c+d) perimeter of two rectangles
+abstand (a-c)**2+(b-d)**2 squared distance in plane
+quader 2*(a*b+a*c+b*c) cuboid surface
+streuung a*a+b*b+c*c+d*d sum of squares of four measurements
+kasse a*b+c-d total checkout with deposit and discount
+streifen (a+b)*c+d combined area of two fabric strips with equal length plus waste
+rand 6*(a+b) total length of edging on three identical rectangles
+preis (a*b+c*d)/2 two items at half price, two prices each with quantity
+weg a+b*(c+d) starting distance plus steady speed times two time periods
+delta (a+b-c-d)**2 squared difference of pair sums
+schachtel 2*a*b*c cuboid volume with doubled height
+erlös a*(b+c)-d theater tickets over two days minus venue rental
