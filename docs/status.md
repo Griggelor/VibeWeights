@@ -1,4 +1,6 @@
-# Development status · PT11AP
+# Development status · PT11AQ
+
+> **PT11AQ · 23 December 2026.** [Recurrent specialists and depth distillation](PT11AQ_RESULTS.md) · [Study design](COURSE11AQ.md) · [Dory assessment](DORY2_ASSESSMENT.md) · [Roadmap](ACTIVE_ROADMAP.md). All four sensor learners improved at one step after mixed-depth training compared with equal updates at one step. Running four steps at inference increased mean error in all four sensor lines. Four steps improved all video lines. Dreaming helped the fast video path less than replaying observed targets. Original specialists and core preserved. No Dory weights imported or automatic promotion.
 
 > **PT11AP · 23 December 2026.** [Self-selected forecasts](PT11AP_RESULTS.md) · [Study design and checkpoints](COURSE11AP.md) · [Roadmap](ACTIVE_ROADMAP.md). Four continuing pupils made 2,880 decisions. None of their four most frequently demonstrated forecasts met all confirmation criteria. In a separate replay, retaining earlier specialists helped all 34 questions practiced in both halves with identical subsequent examples. An independent reader performed almost identically on initial and trained specialist features. Protected paths verified. No merging of specialists, core update or promotion to PT12.
 
