@@ -1,0 +1,50 @@
+name: PT11AL validate TriFinger timestamps and array sizes
+on:
+  push:
+    branches: [research/pt11al-self]
+    paths: ['.github/workflows/pt11al-formats.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  formats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          curl -fsSL --http1.1 --retry 2 --retry-all-errors --max-time 180 -o index.db https://download.is.tue.mpg.de/rrc2020/rrc2020_dataset_index.db
+          echo 'deb7e9f9f2e26b3c2e3c6478cd5122e5cb9287b287c0e4783465b5780aa837af  index.db' | sha256sum -c -
+          python - <<'PY'
+          import sqlite3
+          c=sqlite3.connect('file:index.db?mode=ro', uri=True)
+          robots=c.execute('select robot_name, count(*) from jobs where challenge_phase=2 and max_height_10>.05 and furthest_from_start_10>.08 group by robot_name having count(*)>=3 order by robot_name').fetchall()
+          print('ROBOTS',robots)
+          ids=[]
+          for robot,_ in robots[:4]:
+           ids.extend([r[0] for r in c.execute('select job_id from jobs where challenge_phase=2 and max_height_10>.05 and furthest_from_start_10>.08 and robot_name=? order by job_id limit 3',(robot,))])
+          print('JOBS',ids)
+          open('pilot','w').write(str(ids[0]))
+          PY
+          python -m pip install numpy==2.2.6 zarr==2.18.7 numcodecs==0.15.1 opencv-python-headless==4.12.0.88
+          curl -fsSL --http1.1 --retry 2 --retry-all-errors --max-time 180 -o sample.zip "https://download.is.tue.mpg.de/rrc2020/zarr/$(cat pilot).zip"
+          sha256sum sample.zip
+          python - <<'PY'
+          import numpy as np,zarr
+          d=zarr.open_group("sample.zip",mode="r")
+          print(d.tree())
+          print("DETAILS", d.images.chunks,d.attrs["goal"], d.attrs["robot_name"],np.quantile(d.object_pose.confidence[:],[0,.1,.5,.9,1]))
+          print("RANGE", d.map_robot_to_camera_index[:].min(),d.map_robot_to_camera_index[:].max(),d.object_pose.position[0])
+          PY
