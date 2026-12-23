@@ -35,7 +35,7 @@ def filter_change(delta, new, old, mu=1.):
 def practice(pool, source, start, steps, mode):
     """Fixed batch per step. Only new latents and the decoder receive gradients."""
     n = len(source)-start
-    if mode not in ('raw', 'slow', 'cycle', 'anchor') or n < 6 or n % 6 or start < n:
+    if mode not in ('raw', 'slow', 'cycle', 'anchor', 'pause', 'swap') or n < 6 or n % 6 or start < n:
         raise ValueError('invalid course')
     if not np.all(source.max(-1) >= .9):
         raise ValueError('requires complete confirmed tables')
@@ -44,7 +44,7 @@ def practice(pool, source, start, steps, mode):
     z, w = pool.latent[start:], pool.decoder
     m = [np.zeros_like(z), np.zeros_like(w)]
     v = [np.zeros_like(z), np.zeros_like(w)]
-    count = n//3 if mode in ('cycle', 'anchor') else 0
+    count = n//3 if mode in ('cycle', 'anchor', 'pause', 'swap') else 0
     for t in range(1, steps+1):
         fresh = start+(np.arange(n-count)+(t-1)*(n-count)) % n
         old = (np.arange(count)+(t-1)*count) % start
@@ -52,7 +52,7 @@ def practice(pool, source, start, steps, mode):
         x = pool.latent[ids]
         p = softmax((x@w).reshape(-1, 2, 4, 4))
         grad = p-y[ids]
-        if mode == 'anchor':
+        if mode in ('anchor', 'pause', 'swap'):
             # Across all revisits of a world alternate its two teacher types.
             k = count//2
             j = n-count
@@ -60,11 +60,15 @@ def practice(pool, source, start, steps, mode):
                 j += k
             sl = slice(j, j+k)
             q, target = twostep(p[sl]), dreams[ids[sl]]
+            if mode == 'swap':
+                target = np.roll(target, 1, axis=0)
             ranks = np.argsort(np.argsort(-((q-target)**2).sum(-1).reshape(k, -1),
                                            kind='stable'), axis=1)
             mask = ranks.reshape(q.shape[:-1]) < 8
             g = reverse(p[sl], -target/np.maximum(q, 1.e-12)*mask[..., None])
             grad[sl] = p[sl]*(g-(g*p[sl]).sum(-1, keepdims=True))
+            if mode == 'pause':
+                grad[sl] = 0.
         error = grad.reshape(n, 32)
         dz = np.zeros_like(z)
         dz[fresh-start] = error[:len(fresh)]@w.T
@@ -73,4 +77,4 @@ def practice(pool, source, start, steps, mode):
             v[i] = .999*v[i]+.001*diff**2
             rate = .0035 if i == 1 and mode == 'slow' else .035
             a -= rate*(m[i]/(1-.9**t))/(np.sqrt(v[i]/(1-.999**t))+1.e-8)
-    return n*steps*8
+    return (n-(count//2 if mode == 'pause' else 0))*steps*8

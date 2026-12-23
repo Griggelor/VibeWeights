@@ -6,18 +6,19 @@ from life11as import DEST, digest, encode, require, labels, probabilities, softm
 from vibeweights.dream11as import Pool
 from vibeweights.repair11at import practice, filter_change
 
-ARMS = ('raw', 'slow', 'cycle', 'anchor', 'private', 'ccf025', 'ccf1', 'ccf4', 'scale', 'shuffle')
+ARMS = ('raw', 'slow', 'cycle', 'anchor', 'private', 'ccf025', 'ccf1', 'ccf4', 'scale', 'shuffle', 'pause', 'swap', 'combined')
 
 
 def branch(seed, checkpoint, source, start, mode):
     p = Pool.load(json.loads(encode(checkpoint)))
     p.expand(len(source)-start)
     before = p.decoder.copy()
-    count = practice(p, source, start, 45, mode if mode in ('cycle', 'anchor', 'slow') else 'raw')
+    training = mode if mode in ('cycle', 'anchor', 'slow', 'pause', 'swap') else 'raw'
+    count = practice(p, source, start, 45, 'anchor' if mode == 'combined' else training)
     delta = p.decoder-before
     old, new = p.latent[:start], p.latent[start:]
     info = dict(labels=count, raw=digest(p.save()))
-    if mode in ('ccf025', 'ccf1', 'ccf4', 'scale', 'shuffle'):
+    if mode in ('ccf025', 'ccf1', 'ccf4', 'scale', 'shuffle', 'combined'):
         if mode == 'shuffle':
             idx = np.random.default_rng([seed, start, 99]).permutation(len(source))
             old, new = p.latent[idx[:start]], p.latent[idx[start:]]
@@ -68,6 +69,13 @@ def study(seed, line, trace):
         timings[mode] = round(perf_counter()-start_time, 6)
         data[mode] = records
     require(all(data[m][0]['raw'] == data['raw'][0]['raw'] for m in ARMS
-                if m not in ('cycle', 'anchor', 'slow')), 'unpaired updates')
+                if m not in ('cycle', 'anchor', 'slow', 'swap', 'pause', 'combined')), 'unpaired updates')
+    require(data['combined'][0]['raw'] == data['anchor'][0]['raw'], 'anchor mismatch')
+    probe = Pool.load(baseline)
+    probe.expand(12)
+    start_time = perf_counter()
+    for _ in range(500):
+        filter_change(probe.decoder, probe.latent[24:], probe.latent[:24])
+    timings['filter_500'] = round(perf_counter()-start_time, 6)
     require(pool.save() == baseline, 'checkpoint changed')
     return dict(initial=int(initial.sum()), rare=rare.tolist(), arms=data), timings
