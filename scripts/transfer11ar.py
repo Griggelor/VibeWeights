@@ -1,6 +1,6 @@
 """Replay a recorded question transcript. Keep the independent exam out of inference."""
 import copy
-from itertools import product
+from itertools import combinations, product
 import json
 from pathlib import Path
 import subprocess
@@ -116,3 +116,40 @@ def evaluate(records):
         require(out == predictions[k], 'rollback changed answers')
     return dict(results=results, sources=sources, lessons=lessons, states=states,
                 cases=len(CASES), predictions=digest(predictions))
+
+
+def diagnose(transfer):
+    """Post-hoc intervention, not part of the guest's score. One or two new observations."""
+    source = transfer['states']['4']
+    net = Learner().load({'weights': source['weights']})
+    op, x = net.ask()
+    pair = next(r for r in transfer['lessons']['4'][8:]
+                if None not in r['hypothesis'] and len(set(r['hypothesis'])) == 2)
+    order = [int(y == truth(pair['ops'], pair['x'])) for y in pair['hypothesis']]
+    require(sum(order) == 1, 'no informative comparison')
+    net.teach(op, x, truth([op], x))
+    cases = dict(neither=source, direction=dict(source, direction=order),
+                 primitive=dict(net.save(), direction=source['direction']),
+                 both=dict(net.save(), direction=order))
+    outputs = worker(cases)
+    # Equal-budget sensitivity check. All subsets of two rejected queries.
+    # Present primitive feedback first, then evaluate any direction examples.
+    rejected = [i for i, row in enumerate(transfer['lessons']['4']) if not row['confirmed']]
+    alternatives = {}
+    for indices in combinations(rejected, 2):
+        test = Learner().load({'weights': source['weights']})
+        votes = np.array(source['direction'])
+        for index in indices:
+            row = transfer['lessons']['4'][index]
+            ops, item = row['ops'], row['x']
+            y = truth(ops, item)
+            if len(ops) == 1:
+                test.teach(ops[0], item, y)
+            else:
+                hypotheses = [test.predict(path, item) for path in (ops, ops[::-1])]
+                if None not in hypotheses and len(set(hypotheses)) == 2:
+                    votes += np.array(hypotheses) == y
+        alternatives[str(indices)] = dict(test.save(), direction=votes.tolist())
+    trials = {key: mark(out) for key, out in worker(alternatives).items()}
+    return dict(primitive=[op, x], comparison=pair, scores={k: mark(v) for k, v in outputs.items()},
+                pairs=trials, mean_random=sum(r['correct'] for r in trials.values())/len(trials))

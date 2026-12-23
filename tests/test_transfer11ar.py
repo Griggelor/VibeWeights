@@ -60,3 +60,19 @@ class TransferTest(unittest.TestCase):
             evaluate(rows)
         with self.assertRaises((AssertionError, ValueError, RuntimeError)):
             evaluate(rows[:-1])
+
+    def test_isolated_direction_and_fact(self):
+        from transfer11ar import diagnose
+        incomplete, logs = lesson(lambda t: TABLE[t] if t != prompt([0], 3)
+                                  and 'then' not in t else (TABLE[t]+1) % 4)
+        frozen = copy.deepcopy(incomplete)
+        result = diagnose({'states': {'4': incomplete}, 'lessons': {'4': logs}})
+        scores = result['scores']
+        self.assertEqual(incomplete, frozen)
+        self.assertEqual(result['primitive'], [0, 3])
+        self.assertEqual(scores['both']['correct'], 480)
+        self.assertEqual(len(result['pairs']), 10)
+        self.assertLess(result['mean_random'], scores['both']['correct'])
+        for group in ('direction', 'primitive'):
+            self.assertLess(scores['neither']['correct'], scores[group]['correct'])
+            self.assertLess(scores[group]['correct'], 480)
