@@ -1,0 +1,263 @@
+{
+ "seed": 16522,
+ "parent": "7b4b2b9ce6b89d1ddddf10312bf35dbac9c19d1b649ed7b7d74cbb287a919730",
+ "lesson": [
+  {
+   "question": "Wie viele Kilometer schafft der Wagen pro Stunde",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": 0.6666666666666666,
+   "options": 3,
+   "op": 8
+  },
+  {
+   "question": "Addiere den Startwert zu sich selbst",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": 12.0,
+   "options": 1,
+   "op": 3
+  },
+  {
+   "question": "Beide Artikel kosten heute die Hälfte des normalen Gesamtbetrags",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": 37.0,
+   "options": 1,
+   "op": 52
+  },
+  {
+   "question": "Welchen Betrag bezahle ich mit beiden Versandkosten",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": 63.0,
+   "options": 1,
+   "op": 42
+  },
+  {
+   "question": "Ein Theater verkauft an zwei Abenden Karten und bezahlt den Saal",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": 80.0,
+   "options": 1,
+   "op": 49
+  },
+  {
+   "question": "Bestimme die Länge aller Kanten von drei identischen Rechtecken",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": 90.0,
+   "options": 1,
+   "op": 51
+  },
+  {
+   "question": "Differenziere die quadratische Funktion an der angegebenen Stelle",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": 57.0,
+   "options": 2,
+   "op": 28
+  },
+  {
+   "question": "Alle sechs Seiten der Schachtel werden beklebt, wie viel Papier wird benötigt",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": 258.0,
+   "options": 1,
+   "op": 45
+  },
+  {
+   "question": "Drei Noten zählen gleich viel, wie lautet der Schnitt",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": 6.666666666666667,
+   "options": 1,
+   "op": 10
+  },
+  {
+   "question": "Ein Fahrzeug startet mit Vorsprung und fährt zwei Abschnitte mit konstantem Tempo",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": 87.0,
+   "options": 1,
+   "op": 50
+  },
+  {
+   "question": "Setze die letzte Zahl in das quadratische Polynom ein",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": 137.0,
+   "options": 1,
+   "op": 16
+  },
+  {
+   "question": "Ziehe die zweite Menge von der ersten ab",
+   "x": [
+    6.0,
+    9.0,
+    5.0,
+    4.0
+   ],
+   "y": -3.0,
+   "options": 1,
+   "op": 1
+  }
+ ],
+ "n": 7680,
+ "scores": {
+  "none": [
+   5635
+  ],
+  "chosen": [
+   6663
+  ],
+  "random_text": [
+   5963,
+   5635,
+   5759,
+   5868,
+   5873,
+   5856,
+   6210,
+   6087,
+   6080,
+   5744,
+   6079,
+   5864,
+   6089,
+   5855,
+   6085,
+   5861,
+   6097,
+   6088,
+   5998,
+   5987,
+   5854,
+   5759,
+   5757,
+   5881,
+   5855,
+   5863,
+   5861,
+   6095,
+   5746,
+   5973,
+   6081,
+   5968
+  ],
+  "random_numbers": [
+   6546,
+   6663,
+   6542,
+   6546,
+   6663,
+   6663,
+   6663,
+   6663,
+   6663,
+   6663,
+   6558,
+   6552,
+   6663,
+   6663,
+   6552,
+   6546,
+   6549,
+   6663,
+   6663,
+   6546,
+   6546,
+   6663,
+   6663,
+   6552,
+   6663,
+   6545,
+   6435,
+   6663,
+   6545,
+   6663,
+   6663,
+   6663
+  ],
+  "random_both": [
+   5963,
+   5635,
+   5759,
+   5868,
+   5873,
+   5856,
+   6092,
+   6087,
+   5963,
+   5744,
+   5962,
+   5864,
+   6089,
+   5855,
+   6085,
+   5861,
+   6097,
+   6088,
+   5998,
+   5987,
+   5854,
+   5759,
+   5757,
+   5881,
+   5855,
+   5863,
+   5861,
+   6095,
+   5746,
+   5973,
+   6081,
+   5968
+  ]
+ },
+ "extended": "6ff6ea5fe50fd8e102243e30c59ecc9f547871294c600b35bd363d3d17746141",
+ "next": "013d202f7f57289aee008450b965e85b19af7339e2d813303a4f7f3ae26b5c08"
+}

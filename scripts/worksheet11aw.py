@@ -115,6 +115,8 @@ class Pupil:
                hashes=self.bank.hashes,agenda=self.plan.state(),rng=self.rng.bit_generator.state,
                hand=h,cues=list(self.book.cues.items()),pending=self.book.pending,trials=self.book.trials,
                traces=self.traces,redirect=self.redirect)
+        if self.book.notes:
+            m['notes']=self.book.notes
         a.update(formula=self.book.w,track=self.track,count=self.ask.count,reward=self.ask.reward)
         return m,a
 
@@ -129,6 +131,7 @@ class Pupil:
         p.hand=Hand.load(m['hand'],a)
         p.book=Notebook(a['formula'],m['cues'])
         p.book.pending=m['pending']
+        p.book.notes=m.get('notes',{})
         p.book.trials=m['trials']
         p.traces=m['traces']
         p.redirect=m['redirect']

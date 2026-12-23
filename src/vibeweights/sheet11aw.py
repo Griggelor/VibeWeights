@@ -81,10 +81,13 @@ class Notebook:
         self.w=w.copy()
         self.cues=dict(cues)
         self.pending={}
+        self.notes={}
         self.cache={}
         self.trials=0
 
     def route(self,text):
+        if text in self.notes:
+            return self.notes[text],1.
         if text in self.cues:
             return self.cues[text],1.
         if text not in self.cache:
@@ -130,7 +133,7 @@ class Notebook:
 
     def link(self,text,k):
         self.cues[text]=k
-        self.pending.pop(text)
+        self.pending.pop(text,None)
         self.cache.clear()
 
     def solve(self,op,x):
@@ -140,6 +143,8 @@ class Notebook:
 
 
 def recognize(hand,images):
+    if images.dtype!=np.uint8:
+        raise ValueError("use byte-scale handwriting")
     model=hand.net if hand.old is None or hand.loss[0]<=hand.loss[1] else hand.old
     p=model.scores(images.reshape(-1,196).astype(float)/255.)[:,1:]
     return (p/p.sum(1,keepdims=True)).reshape(*images.shape[:-1],9)
