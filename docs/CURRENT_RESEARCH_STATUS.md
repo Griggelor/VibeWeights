@@ -1,4 +1,6 @@
-# Current research status · PT11BA
+# Current research status · PT11BB
+
+> **PT11BB · 23 December 2026.** [Transfer and retention](PT11BB_RESULTS.md) · [Run the measurement lab](COURSE11BB.md) · [Roadmap](ACTIVE_ROADMAP.md). The saved learner now has all twelve prepared quantum calculations. After an isolated restart, forced answers improved from 25 to 38 correct out of 48. With uncertainty checks, 17 answers were correct and 31 triggered a question. All 378 previous routing decisions were preserved. The lab also handles structured measurement notes and nine scenes from a known motion experiment. Open physics dialogue remains out of scope for this prototype.
 
 > **PT11BA · 23 December 2026.** [Self-selected assimilation](PT11BA_RESULTS.md) · [Run the offline learner](COURSE11BA.md) · [Roadmap](ACTIVE_ROADMAP.md). The learner chose eight of twelve quantum calculations in each run. After an isolated restart, the first saved child solved 25 of 48 questions end to end. Withholding whole predicted classes during rehearsal reduced lost answers from 19.75 to four on average. Correct direct instruction still outperformed donor supervision on the 42 follow-up prompts. No general physics dialogue or new foundation model.
 

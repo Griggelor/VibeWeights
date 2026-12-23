@@ -2,6 +2,16 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## 23.12.2026 · PT11BB, vom Spezialisten zur eigenständigen Rechnung
+
+[Ausgangscommit PT11BA](https://github.com/Griggelor/VibeWeights/commit/9d60ace7e528ef7d4ca0a7ed17af69110ba5c163) · [Vorhaben](PT11BB_PLAN.md) · [Messbericht](PT11BB_RESULTS.md) · [Nachbau](COURSE11BB.md) · [Rohdaten](evidence/pt11/compiler11bb)
+
+Die Hypothese war, dass eine getrennt gespeicherte Erweiterung vier offene Rechenwege übernehmen kann und dabei die früheren Leistungen erhält. Vier Durchgänge mit je 24 gemischten Angeboten nutzten einen gelernten Gewichtsleser für Sinusnetze und beobachtete Antworten bei unbekannter Struktur. Alle 16 Übernahmen blieben auf getrennten Prüfpunkten unter 0,03 RMSE. Der vorab gewählte erste Stand erreichte nach dem Neustart ohne Spender 38 statt 25 von 48 Aufgaben mit vorgeschriebener Antwort. Alle 378 früheren Sprachentscheidungen blieben gleich. Mit Unsicherheitsprüfung ergaben sich 17 richtige Antworten und 31 Rückfragen. Zwei fachfremde Eingaben rutschten durch.
+
+**Fehler und Änderungen.** Der [Qwen-Vergleich](https://github.com/Griggelor/VibeWeights/actions/runs/51445667047) wählte das Mittel nach Schicht 12. Der lokale Leser mit getrennter Behandlung von Achse, Vorzeichen und Zahl schnitt besser ab. Bei 24 Texten fehlte ihm zunächst die Einheit „von hundert“. Nach manueller Ergänzung wurde ein weiterer Satz aus 48 Texten geprüft. Im Film verursachten zwei Hörfehler acht falsche Vorhersagen. Die nachträgliche Prüfung der Hörsicherheit markierte beide sowie eine korrekt erkannte Szene. Nur mit simulierten richtigen Bestätigungen gelangen alle 36 Vorhersagen aus den erkannten Szenen.
+
+**Integration.** Bei der [ersten Wiederholung](https://github.com/Griggelor/VibeWeights/actions/runs/51447568811) fehlte der Film im kleinen Studio-Datensatz. Der Workflow erstellt ihn jetzt mit dem PT11AY-Skript und den neun vorhandenen Aufnahmen neu. Die [zweite Wiederholung](https://github.com/Griggelor/VibeWeights/actions/runs/51447767134) bestand die Ergebnisprüfung, 990 Tests samt zusätzlicher Kontrolle der früheren Lernstände, Browserprüfung und Windows-Start. Getestet wurde auf CPU. Die alte Windows-Ausgabe und der Weltbildkern bleiben unverändert. Die nächste Prüfung soll gezielte Rückfragen gegen bloßes Bestätigen und Auslassen vergleichen.
+
 ## 23.12.2026 · PT11BA, Auswahl und Erhalt fremder Fähigkeiten
 
 [Ausgangscommit PT11AZ](https://github.com/Griggelor/VibeWeights/commit/fc48f5904946f7916868f413a3a9093f484de941) · [Versuchsplan und nachträgliche Korrektur](PT11BA_PLAN.md) · [Auswertung](PT11BA_RESULTS.md) · [Quellstand und Nachbau](COURSE11BA.md)

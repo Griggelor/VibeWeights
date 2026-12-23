@@ -1,6 +1,8 @@
 # Kann VibeWeights sich selbst unterrichten?
 
-23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md) · [PT11BA](PT11BA_RESULTS.md) · [PT11AZ](PT11AZ_RESULTS.md) · [PT11AY](PT11AY_RESULTS.md) · [PT11AX](PT11AX_RESULTS.md) · [PT11AW](PT11AW_RESULTS.md) · [PT11AV](PT11AV_RESULTS.md)
+23. Dezember 2026 · [Roadmap](ACTIVE_ROADMAP.md) · [Bildungsweg](EDUCATION_AND_WORLD_MODEL.md) · [Weltmodell und Revision](EVOLUTIONARY_WORLD_MODEL.md) · [PT11BB](PT11BB_RESULTS.md) · [PT11BA](PT11BA_RESULTS.md) · [PT11AZ](PT11AZ_RESULTS.md) · [PT11AY](PT11AY_RESULTS.md) · [PT11AX](PT11AX_RESULTS.md) · [PT11AW](PT11AW_RESULTS.md) · [PT11AV](PT11AV_RESULTS.md)
+
+**PT11BB · 23. Dezember 2026.** Bei 31 von 48 Physikfragen war der [Entscheidungskopf](PT11BB_RESULTS.md) unsicher. Bei 21 davon hätte der ursprüngliche Vorschlag gestimmt. Eine mögliche nächste Übung ist, zwei plausible Lesarten selbst zu formulieren und eine einzige Beobachtung zu suchen, bei der sie verschiedene Ergebnisse liefern.
 
 **PT11BA · 23. Dezember 2026.** Der [Assimilator](PT11BA_RESULTS.md) verbirgt zur Probe eine Antwort oder gleich alle Antworten derselben vermuteten Klasse. In vier Läufen entschied er sich für ein Viertel der Sprachänderung. Die Prüfung verwendet Spenderurteile. Ein gemeinsamer Fehler von Schüler und Spender kann dabei unentdeckt bleiben.
 
