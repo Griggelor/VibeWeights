@@ -1,0 +1,1082 @@
+[
+  {
+    "seed": 18521,
+    "private": 0,
+    "focus": 0,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 1,
+      "independent": 0,
+      "planned": 1
+    },
+    "loss": [
+      0.24888336307515768,
+      0.24874307907667248
+    ],
+    "predicted": {
+      "planned": [
+        0.40601869102847127,
+        0.40072406508550545
+      ],
+      "independent": [
+        0.4025980034366095,
+        0.40283233767564525
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18521,
+    "private": 0,
+    "focus": 1,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 0,
+      "late_wrong": 1,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.2607135074127351,
+      0.2803042686368257
+    ],
+    "predicted": {
+      "planned": [
+        0.4230324401077505,
+        0.43336541822969105
+      ],
+      "independent": [
+        0.42278525853644905,
+        0.4341109691138117
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18521,
+    "private": 0,
+    "focus": 2,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 0,
+      "late_wrong": 1,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.24619000631394952,
+      0.2618729868365937
+    ],
+    "predicted": {
+      "planned": [
+        0.40195407395108945,
+        0.40988194252842564
+      ],
+      "independent": [
+        0.4124325435211076,
+        0.4299663622221417
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18521,
+    "private": 1,
+    "focus": 0,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 1,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 1,
+      "planned": 1
+    },
+    "loss": [
+      0.2931710398302218,
+      0.28490531185191875
+    ],
+    "predicted": {
+      "planned": [
+        0.41363367066068757,
+        0.3937498622424156
+      ],
+      "independent": [
+        0.4126654626462165,
+        0.403599342345801
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18521,
+    "private": 1,
+    "focus": 1,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 1,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.2740438267685014,
+      0.27781905013983005
+    ],
+    "predicted": {
+      "planned": [
+        0.38983032175128823,
+        0.39776184994869307
+      ],
+      "independent": [
+        0.39299584579412344,
+        0.41107359649690167
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18521,
+    "private": 1,
+    "focus": 2,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 1,
+      "planned": 0
+    },
+    "loss": [
+      0.2915669019234102,
+      0.28534377917711234
+    ],
+    "predicted": {
+      "planned": [
+        0.3941191034937084,
+        0.3991240070358155
+      ],
+      "independent": [
+        0.40866606229284463,
+        0.3990368897477286
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18521,
+    "private": 2,
+    "focus": 0,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 1,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 0,
+      "planned": 1
+    },
+    "loss": [
+      0.25306979248405104,
+      0.25008088595190764
+    ],
+    "predicted": {
+      "planned": [
+        0.34930710065439663,
+        0.344462432058873
+      ],
+      "independent": [
+        0.3455383338316207,
+        0.34996277018516436
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18521,
+    "private": 2,
+    "focus": 1,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 0,
+      "late_accurate": 1,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 1
+    },
+    "loss": [
+      0.27219718365441864,
+      0.2614254603655575
+    ],
+    "predicted": {
+      "planned": [
+        0.38288382225394896,
+        0.37215437337933294
+      ],
+      "independent": [
+        0.36605631793322774,
+        0.37821313038081245
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18521,
+    "private": 2,
+    "focus": 2,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.2582726888943557,
+      0.2593105892802017
+    ],
+    "predicted": {
+      "planned": [
+        0.3684461608297546,
+        0.3710577907516701
+      ],
+      "independent": [
+        0.36527987784056687,
+        0.3681617145510843
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18522,
+    "private": 0,
+    "focus": 0,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 1,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 1,
+      "planned": 1
+    },
+    "loss": [
+      0.24546761535326744,
+      0.24659589803826928
+    ],
+    "predicted": {
+      "planned": [
+        0.38309092281974877,
+        0.3795573276107273
+      ],
+      "independent": [
+        0.3886745493648632,
+        0.3815772408121378
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18522,
+    "private": 0,
+    "focus": 1,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 1
+    },
+    "loss": [
+      0.24892142239881934,
+      0.2487812727933604
+    ],
+    "predicted": {
+      "planned": [
+        0.3869933464813578,
+        0.37832846114794516
+      ],
+      "independent": [
+        0.38152512229347596,
+        0.38526726003258654
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18522,
+    "private": 0,
+    "focus": 2,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.24304952385341408,
+      0.2472542049335673
+    ],
+    "predicted": {
+      "planned": [
+        0.3784130529093148,
+        0.38037860912841365
+      ],
+      "independent": [
+        0.3655979155632821,
+        0.3745513601245989
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18522,
+    "private": 1,
+    "focus": 0,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 0,
+      "late_accurate": 1,
+      "late_wrong": 0,
+      "late_hidden": 1,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.27206477987661287,
+      0.2795987407056065
+    ],
+    "predicted": {
+      "planned": [
+        0.3820275843882183,
+        0.38555956236687333
+      ],
+      "independent": [
+        0.38335049447189107,
+        0.38672382275868133
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18522,
+    "private": 1,
+    "focus": 1,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.2609636936194923,
+      0.2830347747850973
+    ],
+    "predicted": {
+      "planned": [
+        0.38998436317525215,
+        0.41359671080301164
+      ],
+      "independent": [
+        0.39949457748727984,
+        0.4189755246012852
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18522,
+    "private": 1,
+    "focus": 2,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.277828598305024,
+      0.31221000504203245
+    ],
+    "predicted": {
+      "planned": [
+        0.4021046789961186,
+        0.4499023191248321
+      ],
+      "independent": [
+        0.372670817116646,
+        0.4318694103277683
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18522,
+    "private": 2,
+    "focus": 0,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 0,
+      "early_hidden": 1,
+      "late_accurate": 0,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 1,
+      "planned": 1
+    },
+    "loss": [
+      0.2828694840276957,
+      0.2707917781143433
+    ],
+    "predicted": {
+      "planned": [
+        0.3837273249100834,
+        0.3797474562821576
+      ],
+      "independent": [
+        0.37418768282071396,
+        0.36967584803247827
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18522,
+    "private": 2,
+    "focus": 1,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 0,
+      "early_hidden": 1,
+      "late_accurate": 0,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.26885433461566466,
+      0.2825811569593535
+    ],
+    "predicted": {
+      "planned": [
+        0.4023156060740806,
+        0.4285097467770749
+      ],
+      "independent": [
+        0.4004769354595323,
+        0.4284381413850747
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18522,
+    "private": 2,
+    "focus": 2,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 0,
+      "early_hidden": 1,
+      "late_accurate": 1,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.25991317577293893,
+      0.2713571544600218
+    ],
+    "predicted": {
+      "planned": [
+        0.3801082216225309,
+        0.3987723246513613
+      ],
+      "independent": [
+        0.34969370038601505,
+        0.3805901924925839
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18523,
+    "private": 0,
+    "focus": 0,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 1,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 1,
+      "planned": 1
+    },
+    "loss": [
+      0.27123066390088985,
+      0.2688973536751312
+    ],
+    "predicted": {
+      "planned": [
+        0.40680569985016896,
+        0.40019684410121936
+      ],
+      "independent": [
+        0.39088962811069133,
+        0.38441426871222245
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18523,
+    "private": 0,
+    "focus": 1,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 1,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 1,
+      "planned": 1
+    },
+    "loss": [
+      0.26813922418798136,
+      0.2790504820740642
+    ],
+    "predicted": {
+      "planned": [
+        0.40791423292728896,
+        0.3984192055055949
+      ],
+      "independent": [
+        0.41535887434546437,
+        0.40942946806092606
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18523,
+    "private": 0,
+    "focus": 2,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 1,
+      "planned": 1
+    },
+    "loss": [
+      0.2695386635455217,
+      0.2561238468116887
+    ],
+    "predicted": {
+      "planned": [
+        0.38856340388398647,
+        0.3874161619213899
+      ],
+      "independent": [
+        0.3778362835066685,
+        0.3745795242148445
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18523,
+    "private": 1,
+    "focus": 0,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 1,
+      "late_wrong": 0,
+      "late_hidden": 1,
+      "independent": 1,
+      "planned": 0
+    },
+    "loss": [
+      0.2925243607399957,
+      0.3144590572671229
+    ],
+    "predicted": {
+      "planned": [
+        0.42037223252506545,
+        0.42727789923951726
+      ],
+      "independent": [
+        0.4025321341579922,
+        0.38576192741643806
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18523,
+    "private": 1,
+    "focus": 1,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.27243609411147224,
+      0.28787978371396045
+    ],
+    "predicted": {
+      "planned": [
+        0.40924875129085386,
+        0.4239105976858708
+      ],
+      "independent": [
+        0.4007821260539992,
+        0.4252826501203497
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18523,
+    "private": 1,
+    "focus": 2,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.26676819516791284,
+      0.2979949232346373
+    ],
+    "predicted": {
+      "planned": [
+        0.38372679850254715,
+        0.41178131080529967
+      ],
+      "independent": [
+        0.3731631833883018,
+        0.4069292404980401
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18523,
+    "private": 2,
+    "focus": 0,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 1,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 1,
+      "planned": 1
+    },
+    "loss": [
+      0.2938910450689379,
+      0.2751744883165593
+    ],
+    "predicted": {
+      "planned": [
+        0.41172072548348687,
+        0.38935068758462354
+      ],
+      "independent": [
+        0.372211522605014,
+        0.3668816200375724
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18523,
+    "private": 2,
+    "focus": 1,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.2673320321942881,
+      0.28359356945421865
+    ],
+    "predicted": {
+      "planned": [
+        0.3795387254863418,
+        0.39835768378160924
+      ],
+      "independent": [
+        0.3718326056693178,
+        0.40378744310551623
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18523,
+    "private": 2,
+    "focus": 2,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.25536105276238724,
+      0.26662481969183266
+    ],
+    "predicted": {
+      "planned": [
+        0.35068233612350475,
+        0.35898599554709937
+      ],
+      "independent": [
+        0.3475120414741015,
+        0.3577103384212035
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18524,
+    "private": 0,
+    "focus": 0,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 1,
+      "planned": 1
+    },
+    "loss": [
+      0.27457325134304233,
+      0.26196987604845984
+    ],
+    "predicted": {
+      "planned": [
+        0.3960675956506125,
+        0.38648967830447895
+      ],
+      "independent": [
+        0.39086073525036014,
+        0.3854551260759304
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18524,
+    "private": 0,
+    "focus": 1,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 0,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.296556064260046,
+      0.2757221312537424
+    ],
+    "predicted": {
+      "planned": [
+        0.40735424935367076,
+        0.4153794863238347
+      ],
+      "independent": [
+        0.41594491107269627,
+        0.42799022146756877
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18524,
+    "private": 0,
+    "focus": 2,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 0,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.24536709523059497,
+      0.2557501283175022
+    ],
+    "predicted": {
+      "planned": [
+        0.38670029354535096,
+        0.40593283781252326
+      ],
+      "independent": [
+        0.3929605778500205,
+        0.40772715292384504
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18524,
+    "private": 1,
+    "focus": 0,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 1,
+      "late_accurate": 1,
+      "late_wrong": 0,
+      "late_hidden": 0,
+      "independent": 1,
+      "planned": 0
+    },
+    "loss": [
+      0.3019781598296299,
+      0.2926195250121646
+    ],
+    "predicted": {
+      "planned": [
+        0.38487888582444635,
+        0.3891093618840056
+      ],
+      "independent": [
+        0.37956946491584004,
+        0.37687914236822073
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18524,
+    "private": 1,
+    "focus": 1,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 1,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 1,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.2709807832755861,
+      0.2729050765769944
+    ],
+    "predicted": {
+      "planned": [
+        0.37505772791767855,
+        0.39079301628823626
+      ],
+      "independent": [
+        0.3848456887721648,
+        0.3943454164469182
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18524,
+    "private": 1,
+    "focus": 2,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 0,
+      "late_hidden": 1,
+      "independent": 0,
+      "planned": 1
+    },
+    "loss": [
+      0.2710823211347619,
+      0.27222627601460797
+    ],
+    "predicted": {
+      "planned": [
+        0.4002630735188464,
+        0.3981854531439785
+      ],
+      "independent": [
+        0.3842236723846943,
+        0.38467665124325773
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18524,
+    "private": 2,
+    "focus": 0,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 0,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 1,
+      "planned": 1
+    },
+    "loss": [
+      0.298727313579579,
+      0.2761544946310173
+    ],
+    "predicted": {
+      "planned": [
+        0.407546004195217,
+        0.3619101353265372
+      ],
+      "independent": [
+        0.38287563321609275,
+        0.35872931538945413
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18524,
+    "private": 2,
+    "focus": 1,
+    "action": {
+      "early_accurate": 1,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 1,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 1,
+      "planned": 0
+    },
+    "loss": [
+      0.26820064966054624,
+      0.27657851630642666
+    ],
+    "predicted": {
+      "planned": [
+        0.36706122569519034,
+        0.3791462791433661
+      ],
+      "independent": [
+        0.3896319075302889,
+        0.38627202776202013
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  },
+  {
+    "seed": 18524,
+    "private": 2,
+    "focus": 2,
+    "action": {
+      "early_accurate": 0,
+      "early_wrong": 0,
+      "early_hidden": 0,
+      "late_accurate": 1,
+      "late_wrong": 1,
+      "late_hidden": 1,
+      "independent": 0,
+      "planned": 0
+    },
+    "loss": [
+      0.25170327947810905,
+      0.2577377992722167
+    ],
+    "predicted": {
+      "planned": [
+        0.35483154931663097,
+        0.3624888932044956
+      ],
+      "independent": [
+        0.34722275159876564,
+        0.3521517870121293
+      ]
+    },
+    "manifest": "9a5b08b247784616f443901596a4e15401aa8551cb8e3bc20d367b87581dd568"
+  }
+]

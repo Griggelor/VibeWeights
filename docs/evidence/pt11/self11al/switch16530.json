@@ -1,0 +1,126 @@
+{
+  "criterion": "zero_mismatch_both_routes_all_sets_and_at_least_8_rare",
+  "groups": {
+    "revised": {
+      "cost": {
+        "audit_rows": 512,
+        "challenge_pool_rows": 2048,
+        "rare_pool_rows": 4096,
+        "representative_rows": 512,
+        "train_rows": 2048
+      },
+      "eligible": 4,
+      "insufficient_rare": 0,
+      "missing_newest": 0,
+      "no_distinct_route": 0,
+      "pass": 0,
+      "reject": 4,
+      "restored": 4,
+      "sets": {
+        "challenge": {
+          "cases": 256,
+          "mismatch": [
+            210,
+            143
+          ]
+        },
+        "rare": {
+          "cases": 256,
+          "mismatch": [
+            89,
+            70
+          ]
+        },
+        "representative": {
+          "cases": 512,
+          "mismatch": [
+            161,
+            113
+          ]
+        }
+      },
+      "tasks": 4
+    },
+    "stable": {
+      "cost": {
+        "audit_rows": 1024,
+        "challenge_pool_rows": 4096,
+        "rare_pool_rows": 8192,
+        "representative_rows": 1024,
+        "train_rows": 4096
+      },
+      "eligible": 8,
+      "insufficient_rare": 0,
+      "missing_newest": 0,
+      "no_distinct_route": 0,
+      "pass": 0,
+      "reject": 8,
+      "restored": 8,
+      "sets": {
+        "challenge": {
+          "cases": 512,
+          "mismatch": [
+            200,
+            353
+          ]
+        },
+        "rare": {
+          "cases": 512,
+          "mismatch": [
+            119,
+            171
+          ]
+        },
+        "representative": {
+          "cases": 1024,
+          "mismatch": [
+            154,
+            257
+          ]
+        }
+      },
+      "tasks": 8
+    }
+  },
+  "proof": {
+    "core": "e625f3fff46b94b72828fca1060a742943c301449e6381cc0a21629b6ea011fd",
+    "core_checked": 1024,
+    "parent": "51442db9ed5ef76cc08cf773cc6d952401b880ceca32dd991e511e93d5f16396",
+    "private": "6aa75f4438611a89dea353f5c3937be32881b3b5b2cd5a6a302a47f813743b3c",
+    "private_checked": 256
+  },
+  "routes": {
+    "dependent": {
+      "a": 2753,
+      "b": 2753,
+      "changed": 0,
+      "gain": 0,
+      "loss": 0,
+      "missing": 0,
+      "n": 3232,
+      "routes": 101
+    },
+    "rare": {
+      "a": 80,
+      "b": 80,
+      "changed": 0,
+      "gain": 0,
+      "ids": [
+        0,
+        2,
+        4
+      ],
+      "loss": 0,
+      "missing": 0,
+      "n": 96,
+      "routes": 3,
+      "uses": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "seed": 16530,
+  "text": 8704
+}
