@@ -121,3 +121,12 @@ class Evidence(unittest.TestCase):
         self.assertEqual(row['all']['mm_sum'],30.)
         self.assertEqual(row['still']['within20'],2)
         self.assertEqual(row['no_force']['n'],2)
+
+    def test_force_offsets_and_short_spikes_are_rejected(self):
+        from force11al import contact
+        trace = np.full((1000,3),.12)
+        trace[250:290,:2] += .2
+        trace[350:800,0] += .3
+        self.assertIsNone(contact(trace)[2])
+        trace[500:600,1] += .2
+        self.assertEqual(contact(trace)[2],500)
