@@ -1,5 +1,236 @@
 # VibeWeights · Entwicklungsroadmap
 
+**24. Dezember 2026 · Gesamtplan ab [PT11BB](PT11BB_RESULTS.md)** · [Ausgangscommit](https://github.com/Griggelor/VibeWeights/commit/83fc00de0fdecd0c727ca2d71bdee670d0fc3759) · [Messlabor](COURSE11BB.md) · [Versuchsfolge](#nächste-entwicklungsschritte) · [Forschung](#forschung-und-übertragbarkeit) · [Gesamtnachweis](#gesamtnachweis) · [Bisherige Ergebnisse](#was-bereits-funktioniert)
+
+**Als Nächstes PT11BC.** Der fortgeführte Schüler soll im Gespräch erkennen, ob eine Frage in sein Fach fällt, ob eine Angabe fehlt und welche Rückfrage die Lösung ändert. Danach prüfen wir am selben Schüler, ob er aus Fehlern bessere Lernentscheidungen entwickelt und neue Fähigkeiten dauerhaft integrieren kann. Die Arbeiten ab BC sind geplant. Letzter ausgeführter Entwicklungsstand bleibt BB.
+
+**Woran man einen Durchbruch erkennen würde.** Nach mehreren Fachwechseln lernt dieselbe Population mit weniger Hilfe eine ihr fremde Regel, nutzt sie in freier Sprache, behält frühere Fähigkeiten und kann eine falsche Regel gezielt widerrufen. Gibt man ihr neu entwickeltes Lernverfahren einem frischen Schüler, lernt auch dieser schneller. Zusätzliche Experten verbessern den Ertrag pro Ressource oder erschließen Fähigkeiten, die bei gleicher Rechenzeit sonst fehlen. Diese Aussagen brauchen getrennte Kontrollen und am Ende einen gemeinsamen Lauf.
+
+## Zielbild und Zuständigkeiten
+
+Die [Population](POPULATION_FIRST_LEARNING_ARCHITECTURE.md) bleibt die lernende Einheit. Ein durchgängiger Entwicklungszweig verbindet die fünf Ziele. Der Sprachzugang macht beobachtbar, was die Population selbst kann. Für eine Aussage über ein lernendes LLM muss zusätzlich der generative Sprachpfad nachweislich lernen.
+
+| Ziel | Was sich entwickeln darf | Woran wir den Beitrag erkennen |
+|---|---|---|
+| Umgebung | Lokale Aktivierung, Einladung, Empfang, Rollen, Denktiefe und Abbruch auf Ebene des Kopfs, der Gruppe, zwischen Gruppen und der Population | Bei ausgeschaltetem Austausch oder vertauschten Nachrichten ändert sich die passende Leistung. Gedankenschritte und ausgegebene Tokens getrennt zählen. |
+| Basisintelligenz | Eigene Begriffe, sprachliche Beziehungen, Kausalmodelle und Erklärungen | Neue Formulierung, neue Kombination und Intervention gelingen nach Neustart. Eine Korrektur wirkt nur im gültigen Bereich. |
+| Assimilation | Geburt durch Kopie, Mutation, Rekombination, Gewichtstransfer oder einen lernenden Expertengenerator (LGM) | Zusatznutzen nach Entfernen des Spenders. Bei sozialer Spezialisierung zählt der Beitrag zur Gruppe. |
+| Recherche | Selbst erkannte Wissenslücke, Wahl der Quelle, gezielte Frage und Gegenprobe | Bei gleichem Informationsbudget seltener falsche Gewissheit, bessere Vorhersagen und überprüfbare Herkunft. |
+| Neugier und Exploration | Übungswahl, Träume, Hypothesen und neue Lernverfahren | Mehr späterer Transfer als mit zyklischem Unterricht, einfacher Fehlersuche oder Wiederholung echter Beobachtungen. |
+
+**Schutz und Freiheit.** Die Köpfe entscheiden lokal über Beteiligung, Zusammenarbeit und Lernvorschläge. Es gibt keine zentrale fachliche Zuteilung. Die Laufzeit verwaltet Identitäten, Versionen, Kosten und Zugriffsrechte. Eine unabhängige Prüfung entscheidet über die Übernahme eines konkreten Kandidaten in eine aktive Rolle. [Geburt, Erprobung und Verantwortung](OPEN_EVOLUTIONARY_BIRTH_AND_SOCIAL_MATURATION.md) bleiben getrennt. Auch ein unreifer Spezialist darf entstehen und vorübergehend mitarbeiten. Keine feste Zahl von Köpfen, vordefinierte Fachtaxonomie oder dauerhafte Obergrenze für Denkschritte.
+
+**Weltbildkern.** Beobachtung, Schluss, persönliche Korrektur und simulierte Gegenwelt behalten Quelle, Zeit, Geltungsbereich und Revision. Widersprüche lösen neue Vorhersagen und Gegenproben aus. Bestätigte Randkorrekturen entwerten abhängige Schlüsse gezielt. [Tragende Annahmen und Werte](EVOLUTIONARY_WORLD_MODEL.md) bleiben in dieser Versuchsserie schreibgeschützt. Kandidaten für eine Revision sind isoliert prüfbar. Weder häufige Wiederholung noch Konsens verwandelt eine Simulation in eine unabhängige Beobachtung. Lernverfahren dürfen ihre Aufgaben und internen Bewertungen ändern. Geschützte Daten, externe Prüfung, Freigaberechte und Ressourcengrenzen liegen außerhalb ihrer Änderungsbefugnis.
+
+## Ausgangslage und Gegenproben
+
+- **Sprache und Rechnen.** [BB](PT11BB_RESULTS.md) vermittelt zwölf vorbereitete Physikfunktionen. Der Anstieg von 25 auf 38 richtige Pflichtantworten bei 48 Aufgaben stammt aus vier neuen Rechenwegen. Die alte Sprachzuordnung blieb gleich. Mit Rückfragen gelangen 17 richtige Direktantworten und 31 Enthaltungen. Bei 21 dieser Enthaltungen wäre die Erstwahl richtig gewesen. Das allein sagt noch nicht, ob die jeweilige Rückfrage sinnvoll war.
+- **Erfahrung.** In [AN](PT11AN_RESULTS.md) half die weitergegebene Übungsmethode vier von acht Empfängern. In [AQ](PT11AQ_RESULTS.md) lag der Traum in allen vier Videolinien hinter echter Wiederholung. In [AS](PT11AS_RESULTS.md) schlug eine einfache Bewegungsschwelle die lernende Auswahl. Diese Kontrollen bleiben im Vergleich.
+- **Erhalt.** In [BA](PT11BA_RESULTS.md) verringerte die Probe mit vollständig ausgesparten Klassen die mittlere Zahl verdrängter Antworten von 19,75 auf vier. In [AC](PT11AC_RESULTS.md) verdeckte eine Sprachprüfung 129 Verluste, weil die betroffenen Wege ungenutzt blieben. Deshalb jede Konsolidierung direkt je Fähigkeit und im vollständigen Gespräch prüfen.
+
+### Nachprüfung vom 24. Dezember
+
+Erneute CPU-Prüfung mit Python 3.12.16 und NumPy 2.3.5 am oben verlinkten Commit. [Elternstand](evidence/pt11/assimilation11ba/protected.json) und [Erweiterung](evidence/pt11/compiler11bb/extension.json) stimmten mit den Prüfsummen in [restart.json](evidence/pt11/compiler11bb/restart.json) überein. In einem leeren Verzeichnis mit diesen beiden Dateien und den drei Laufzeitmodulen lief `python -I -S -B -X utf8 lab11bb.py --worker`. Die Auswertung erfolgte außerhalb des Prozesses nach [study11bb.py](../scripts/study11bb.py). 378/378 alte Entscheidungen unverändert, 38/48 und 17/17 bei 31 Rückfragen reproduziert. Ein zusätzliches Leerzeichen in einer Kopie des Elternstands führte zum erwarteten Abbruch vor der Ausgabe. Kein neues Training des Schülers, kein Windows- oder vollständiger Medientest.
+
+Bei den [24 weiteren und zwölf fachfremden Fragen](evidence/pt11/compiler11bb/language.json) stimmten alle 36 Entscheidungen samt Abstand mit dem Archiv überein. 18 richtige direkte Antworten, sechs Rückfragen innerhalb des Fachs, zwei falsche Annahmen außerhalb. Die normierten Abstände für Börsenkorrelation und Spiegelung der Y-Achse betrugen 0,706 und 0,820. Nur drei der 18 richtigen Direktantworten erreichten einen größeren Abstand als beide Fehlannahmen. Ein höherer globaler Grenzwert allein würde mindestens 15 richtige Direktantworten kosten. Diese Fälle sind ab jetzt Diagnosematerial.
+
+## Nächste Entwicklungsschritte
+
+Die Kürzel ordnen Versuche und Ergebnisse. P0 bezeichnet die nächsten Experimente, P1 die darauf aufbauenden Vergleiche und P2 die Erweiterung nach den ersten belastbaren Befunden. Sie legen dem Netz keine unveränderliche Lernabfolge auf. Ein gescheiterter Kandidat bleibt als Befund erhalten. Unabhängige Versuche laufen vom letzten bestätigten Stand weiter. Weitere Aufgaben zu Sprache, Medien, Transfer und Ressourcen stehen unter [Begleitende Versuche](#begleitende-versuche).
+
+| Phase | Ergebnis und Versuch | Entscheidung für die Fortsetzung |
+|---|---|---|
+| **P0 · PT11BC** | Sprachliche Deutung, fachliche Zuständigkeit und gezielte Rückfrage im gespeicherten Schüler. Erster kompletter Weg über Studio, isolierten Neustart und Widerruf. | Mehr richtig abgeschlossene Aufgaben bei gleicher Hilfe ohne zusätzlichen Fehlzugriff auf fremde Fächer. Bei Misserfolg getrennt untersuchen, ob Wahrnehmung, Auswahl, Rückfrage oder Rechnung scheitert. |
+| **P0 · PT11BD** | Aus Erfolgen, Irrwegen und Reparaturen lernen. Pro Kopf vor der Handlung die erwartete Folge festhalten, danach mit unabhängig prüfbarem Ergebnis vergleichen. | Gemischte Erfahrungen müssen die stärkere Kontrolle aus reinen Erfolgen und gewöhnlicher Wiederholung auf neuen Fällen übertreffen. Erinnern und Gewichtslernen getrennt ausweisen. |
+| **P0 · PT11BE** | Eigene Gegenwelten und Aufgaben erzeugen. Vom selben Zustand aus Frage, andere Einladung, andere Denktiefe, direkte Antwort und Enthaltung erproben, soweit sachlich möglich. | Vorab geschätzter Nutzen muss späteren realen Lerngewinn vorhersagen. Gegen zufällige Übung, zyklischen Wechsel, größte Abweichung und echte Wiederholung bei gleichen Kosten prüfen. |
+| **P1 · PT11BF** | Neue Fähigkeiten auf privaten Kopien desselben Elternstands lernen. Kooperation, Zusammenführung und erneutes Unterrichten konkurrieren lassen. Die technische Eignung für DESA schon parallel zu BC klären. | Schwächste Fähigkeit, Schäden und Kosten entscheiden mit. Bei ungeeigneten Matrizen oder verlorenen Fähigkeiten bleiben die Spezialisten separat ansprechbar. |
+| **P1 · PT11BG** | Lern- und Prüfstrategien über Generationen weiterentwickeln. Erste Messung einer unveränderten Strategie schon bei BC sichern. | Eine erlernte Strategie hilft auch einem frischen Schüler bei fremden Aufgaben. Bleibt der Gewinn an den bisherigen Gewichten hängen, als Fachlernen verbuchen. |
+| **P1 · PT11BH** | Eigenständige Expertengeneration und soziale Entwicklung. Bei einer offenen Lücke Wiederverwendung, neue Kommunikationswege, Kopie, Mutation, Rekombination, LGM und externe Assimilation erproben. | Gegen gleich große zufällige Erweiterung und feste Population testen. Nach Ende der Starthilfe den kausalen Beitrag des Kindes und Erhalt seltener Kompetenzen prüfen. |
+| **P1 · PT11BI** | Freie, mehrturnige Sprache und überprüfbare Herleitungen mit dem lernenden Sprachpfad. Frühe kleine Textprobe bereits bei BC, später gesprochener Unterricht, Bild, Film und Recherche. | Geänderte Modellgewichte müssen neue Antworten oder begründete Enthaltungen ohne Beispielabruf bewirken. Separat zeigen, welchen Anteil Sprachmodell, Spezialisten und externe Werkzeuge haben. |
+| **P2 · PT11BJ** | Langzeitunterricht, kontrolliertes Wachstum und lokale Ressourcenmessung. Aufwand ab BC mitführen. Präzision, Lernrate und Speicherorganisation getrennt variieren. | Mit zunehmender Erfahrung bessere Übertragung oder weniger Aufwand für gleiche Qualität. Ressourcen und Fehlerraten über die gesamte Serie ausweisen. |
+| **PT11BK** | Den besten belegten Stand in einem unterbrechbaren gemeinsamen Lernlauf prüfen. Komponenten einzeln abschalten und dieselben Ausgangsstände erneut benutzen. | Die Freigabe zur nächsten Schulstufe folgt dem gemeinsamen Nachweis. Bei Lücken nur die betroffene Aussage zurückstellen. |
+
+### PT11BC im Detail
+
+**Erste Hypothese.** Der Abstand zwischen zwei Sprachbewertungen zeigt, wie deutlich der Schüler eine Deutung bevorzugt. Er sagt wenig darüber aus, ob überhaupt eine passende Fähigkeit vorhanden ist. Eine zweite, an überprüfbaren Folgen gelernte Einschätzung könnte die beiden Fälle unterscheiden. Die Gegenhypothese lautet, dass eine einfache Prüfung auf vorhandene Angaben und bekannte Begriffe ebenso gut ist.
+
+1. **Ausgangspunkt sichern.** Den [Entscheidungsweg](../src/vibeweights/compiler11bb.py) über [Messlabor](../scripts/lab11bb.py) und [Studio](../scripts/studio11ay.py) bis zu Antwort, Rückfrage oder offenem Fall verfolgen. Elternstand, gewählten Kopf, Eingabemerkmale, Alternativen, tatsächliche Verwendung und nachfolgende Rechnung zuordnen. In einem kurzen echten Lauf eine Frage klären, korrigieren, speichern, neu öffnen und widerrufen. Den unveränderten BB-Weg separat aufrufen können.
+2. **Neue Aufgaben trennen.** Eindeutige, mehrdeutige, fachfremde und im Fach noch ungelernte Fälle getrennt erzeugen. Ganze Autoren, Bedeutungsgruppen und Messvorschriften für die Bestätigung zurückhalten. Nahe Textvarianten und identische Szenen bleiben in derselben Teilmenge. Zusätzlich zu Physik eine sprachliche Alltagsregel mit Ausnahme und späterer Korrektur verwenden. Keine bloße Umbenennung der zwölf Rechnungen.
+3. **Die entscheidende Information finden.** Beispiel „Wie weit fährt der Wagen in drei Sekunden?“ Geschwindigkeit und gegebenenfalls Bewegungsannahme fehlen. „Der Wagen fährt gleichmäßig mit zwei Metern pro Sekunde“ macht die Strecke bestimmbar. „Er hält nach einer Sekunde an“ ändert die Antwort. In einer zweiten Variante fehlt nach einer Rückfrage weiterhin Information. Vermutungen, tatsächlich erfragte Angaben und verfügbare Beobachtungen auseinanderhalten.
+4. **Vergleich.** BB unverändert, neu kalibrierte Schwelle, einfache Prüfung auf fehlende Angaben, zufällige zulässige Rückfrage und gelernte Wahl. Gleiche Informationsmöglichkeiten und dieselbe Antwortquelle. Für die Hauptmessung höchstens eine Rückfrage, zusätzlich Dialoge mit frei gewählter Zahl von Rückfragen im protokollierten Gesamtbudget. Antwortquelle liefert nur die angefragte Information. Ein Versuch mit vollständiger Lösungshilfe dient als Obergrenze.
+5. **Hauptmaß.** Anteil korrekt gelöster Aufgaben nach maximal einer Rückfrage unter allen durch diese Hilfe lösbaren Fällen. Je Familie mitteln. Direkte Treffer, weiterhin unbegründete Aussagen, unnötige Fragen bei vollständiger Angabe, beantwortbare Enthaltungen und falsche Fachannahmen separat ausweisen. Die stärkste einfache Variante auf Entwicklungsfällen bestimmen und vor der Bestätigung einfrieren. Bei mehr falschen Fachannahmen oder falschen direkten Antworten keine Übernahme aufgrund eines höheren Gesamtschnitts.
+6. **Kausalität.** Antwort auf die Rückfrage entfernen, durch eine plausible andere ersetzen und die korrekte Folgerung vorab bestimmen. Eine irrelevante Antwort darf die Rechnung nicht ändern. Ein fachfremder Text mit denselben Schlüsselwörtern muss offenbleiben. Im Fall einer falschen Bestätigung prüfen, ob der nächste unabhängige Gegenbeleg den Fehler korrigiert. Ausgelassene und falsch gelöste Fälle bleiben im Nenner ihrer Gruppe.
+
+**Übergabe für die erste Implementierungsrunde.** Am aktuellen Forschungszweig beginnen. Vor dem Training einen BC-Versuchsplan nach [BB](PT11BB_PLAN.md) mit getrennten Datensätzen, Vergleichsverfahren, Stichprobenplanung und Auswertungsregeln festhalten. Tests für die Fehlerklasse ergänzen, dann kleiner Durchlauf und erst danach der größere Versuch. Versionsgebundene Entscheidungen, anonyme Zählwerte, Ergebnisbericht, Neustartprüfung und Nachbau nach dem [bisherigen Muster](COURSE11BB.md) im Repository sichern. Keine privaten Gesprächsinhalte oder versiegelten Aufgaben in den Lernzustand übernehmen.
+
+## Forschung und Übertragbarkeit
+
+### BD und BE · Was hätte den Fehler verhindert?
+
+[VIVID](https://arxiv.org/abs/2612.38171) berichtet für Qwen3-4B im Mittel 72,0 % Erfolg im ersten Versuch gegenüber 66,7 % bei ausschließlich erfolgreichen Verläufen. Im Training gewichtet ein nachträglicher Bewerter einzelne Schritte. Das Vorzeichen des Lernsignals bleibt an die beobachtete Leistung gebunden. Bei der Auswertung entfallen Abruf und Bewerter. [CLS-RSI](https://arxiv.org/abs/2612.35114) prüft lokale Änderungen rasch und verallgemeinert sie erst nach einer zweiten Prüfung. Dort ändern sich Anweisungen, Fertigkeiten und Code bei eingefrorenem Sprachmodell. Beide Arbeiten motivieren unterschiedliche Versuche.
+
+- **Wachphase.** Vor dem Handeln festhalten, was ein Kopf erwartet und welche Beobachtung dagegen spräche. Nachher Erfolg, Fehler, Reparatur und ungeklärte Folgen getrennt zuordnen. Bei unklarer Ursache die Episode als offene Frage behalten. Eine richtige Endantwort kann eine falsche Zwischenentscheidung verdecken.
+- **Traumphase.** Aus einem früheren Zustand jeweils eine Entscheidung ändern. Nur bei rekonstruierbaren Folgen einen Kausalvergleich melden. Vorhersagen des eigenen Simulators bleiben Hypothesen, bis eine unabhängige Beobachtung oder Rechnung sie prüft. Gegenproben mit vertauschten Bewertungen, falscher Belohnung, einer fehlenden Ursache und zwei Köpfen mit demselben Irrtum vorsehen.
+- **Konsolidierung.** Eine lokale Änderung zuerst gegen passende frühere Erfolge und Fehler prüfen. Dann zeitversetzt auf neue Kontexte und seltene Aufgaben übertragen. Bei fehlender Übertragbarkeit eng begrenzt behalten oder zurücknehmen. Training mit gleicher Zahl von Schritten und Beispielen gegen Erfolg allein, gemischte Verläufe ohne Schrittbewertung und echte Wiederholung messen. Den Beitrag des Bewerters bei identischen Verläufen isolieren.
+- **Getrennte Nachweise.** Im normalen Gespräch dürfen Herkunft und Abruf helfen. Für den Nachweis in Gewichten eine unabhängige Kopie ausschließlich mit Architektur, vereinbarten eingefrorenen Basisteilen und gelerntem Zustand starten. Verlauf, episodischen Speicher, Lösungstabellen, Spender und nachträglichen Bewerter entfernen. Geänderte Gewichte gegen die früheren tauschen und wiederherstellen. Der jeweilige Effekt muss entsprechend verschwinden und zurückkehren.
+
+### BF · Welche Teile eines Spezialisten lassen sich verbinden?
+
+[DESA](https://arxiv.org/abs/2612.39741) verteilt bei Experten aus derselben Modellbasis die Stärke ihrer Gewichtsänderungen in einem gemeinsamen Spektralraum neu. In Tabelle 2 erreichen fünf Sprachspezialisten zusammen 68,62 % mittlere Genauigkeit gegenüber 66,57 % mit TSV und 67,21 % bei Gleichverteilung. Die 82,29 % beschreiben den mittleren Anteil am ursprünglichen Zugewinn über der Basis. Eine Untergrenze für den Gewichtsanteil garantiert keine erhaltene Fähigkeit. Ohne abschließende Normierung sank das Ergebnis im Versuch der Autoren auf 4,08 %.
+
+**Eigene technische Vorprüfung.** Die [Referenzimplementierung](https://github.com/bjzhb666/DESA/blob/9e9cafcdb064228f23549d5d059948ff7fad0a2a/desa.py) mittelt Vektoren und weicht bei mehr Experten als der kleineren Matrixdimension auf das Mittel aus. Im [BB-Generator](../scripts/networks11bb.py) teilen die sechs ausgewählten Spezialisten einer Bauart vor der Umordnung die Merkmalsmatrizen. Nur der eindimensionale Auslesevektor variiert. Der CPU-Aufruf von `teach` bestätigte das für alle acht Gruppen der vier Zufallsstarts. Ein direkter Vergleich auf diesen Spendern würde keinen spektralen Vorteil prüfen. Das ist eine Form- und Datenprüfung. Die externe Merge-Implementierung wurde nicht ausgeführt.
+
+<details>
+<summary>Nachbau der Prüfung an den BB-Spendern</summary>
+
+Ab dem Projektordner mit Python und NumPy ausführen. Vollständige Module für Netzwerk, Physik und Transfer verwenden.
+
+```bash
+PYTHONPATH=src:scripts OPENBLAS_NUM_THREADS=1 python - <<'PY'
+import numpy as np
+from networks11bb import teach
+for seed in range(18100,18104):
+    rng = np.random.default_rng(seed)
+    for gated, width in [(False,139+seed%37),(True,254+seed%41)]:
+        models = teach(rng,width,gated)
+        group = [m for i,m in enumerate(models) if (i+seed)%2 == gated]
+        assert len(group) == 6
+        assert all(m.w.shape == (width,3) and np.array_equal(m.w,group[0].w) for m in group)
+        assert all(np.array_equal(m.v,group[0].v) for m in group)
+        assert all(m.r.ndim == 1 for m in group)
+        assert len({m.r.tobytes() for m in group}) == 6
+        print(seed, width, len(group))
+PY
+```
+
+Erwartet werden pro Zufallsstart zwei Gruppen zu je sechs Funktionen, mit Breiten 146 bis 149 und 273 bis 276. Nach der zufälligen Umordnung ist auch die Lage der Neuronen zu berücksichtigen.
+
+</details>
+
+**Versuchsfolge.**
+
+1. Kopien eines gemeinsamen Elternstands mit identischen Eingangs- und Ausgangsbedeutungen getrennt trainieren. Zuerst eine kleine lernende Matrix mit mehreren fachlich unterschiedlichen, von null verschiedenen Änderungen. Für unterschiedliche Bauarten den bisherigen Verhaltensweg oder eine geprüfte [Relay-Verbindung](RELAY_ASSIMILATION_QUOKKA.md) verwenden. Keine Zusammenführung bloß aufgrund gleicher Form.
+2. Gemeinsame Basis, Reihenfolge, Rang, Norm, Präzision, Pfad je Tensor und Anteil tatsächlich spektral behandelter Änderungen aufzeichnen. Nulländerung, permutierte Achsen, identische und entgegengesetzte Kandidaten, zu kleine Dimensionen, extreme Größenverhältnisse und unzulässige Zahlen prüfen. Bei verdeckter Mittelung keine Aussage über DESA. Parameter ausschließlich auf getrennten Entwicklungsdaten wählen.
+3. Unveränderten Elternstand, fortlaufendes Training, getrennt kooperierende Köpfe, Mittelung, TSV, Gleichverteilung, DESA und evolutionär gewählte Verteilung vergleichen. Direkten Unterricht mit demselben Zugang zu Sollwerten mitführen. Bei LoRA die vollständigen Änderungen im selben Koordinatensystem vergleichen und das Gesamtbudget für Rang und gespeicherte Parameter angleichen. [Continual Learning Without Forgetting?](https://arxiv.org/abs/2612.38495) fand bei drei Fächern in 24 von 24 Konfigurationen besseren Allgemeinerhalt durch Zusammenführung, allerdings mit dreifachem Rang. Bei zwei Fächern war der Befund gemischt.
+4. Zusammenführung ist eine mögliche Mutation. Nach dem Neustart jede Fähigkeit direkt, mit freier Formulierung und nach späterem Unterricht prüfen. Absolute Leistung und verlorene Einzelfälle haben Vorrang vor instabilen Quotienten bei winzigen Ausgangsgewinnen. Erst danach mit einem kompatiblen realen Basismodell und zugehörigen Adaptern replizieren. Herkunft und Nutzungsrechte vor Übernahme klären.
+
+### BG · Kann der Schüler sein Lernen verbessern?
+
+[Multivac-RSI](https://arxiv.org/abs/2612.39353) trennt die Veränderung des Lösungsverfahrens von dessen Ausführung und Prüfung. In Tabelle 8 steigt der normierte Wert auf sechs unbekannten LABS-Instanzen bei zwölf Lösungsversuchen von 0,86 auf 0,93, wenn die Übungsbank mitentwickelt wird. Die zusätzliche Entwicklung der Übungsbank kostet Arbeit. In einem anderen Versuch verschlechtert GEPA den Testfehler von 19,16 auf 26,05. Wir übernehmen die Trennung von Rollen und die Gegenprobe auf fremden Aufgaben.
+
+**Drei Ebenen erfassen.** Erstens löst der Schüler Aufgaben. Zweitens verändert er, welche Beispiele, Rückfragen, Kommunikationspartner, Mutationen und Wiederholungen er nutzt. Drittens verändert er das Verfahren, mit dem solche Lernstrategien vorgeschlagen und ausgewählt werden. Alle drei Ebenen versionieren. Eine bessere Aufgabe, eine bessere Auswahlregel und ein besseres Verfahren zum Finden solcher Regeln sind verschiedene Ergebnisse.
+
+| Versuch | Was wird übertragen? | Wodurch könnte ein scheinbarer Gewinn entstehen? |
+|---|---|---|
+| Referenz | Früherer Schüler und frühere Lernregel | Wiederholung, zusätzliche Rechenzeit oder Testkenntnis |
+| Fachlernen | Neuer Gewichtsstand mit früherer Lernregel | Bessere Ausgangsleistung vor dem ersten neuen Beispiel |
+| Methodentransfer | Nur die neue Lernregel auf identischen frischen Schülern, ohne Fachdaten und Antwortarchiv | Verstecktes Fachwissen in der Regel. Bedeutungen, Symbole und Zuordnungen erst nach ihrem Einfrieren ziehen. |
+| Zusammenspiel | Neuer Gewichtsstand mit neuer Regel und alle gekreuzten Kontrollen | Gewinn nur bei einem bestimmten Elternstand |
+| Rekursion | Früheres und neu entwickeltes Verfahren zur Erzeugung von Lernregeln auf denselben neuen Startpopulationen | Mehr Suchversuche, leichtere Übungsbank oder Anpassung an die interne Bewertung |
+
+**Prüfung.** Feste Lernregel, nur lernender Schüler, nur veränderliche Übungsbank und gemeinsame Entwicklung getrennt messen. Zusätzlich eine gleich teure Zufallssuche und das beste einfache Verfahren. Das interne Übungsangebot darf sich mitentwickeln. Eine unabhängige Abschlussprüfung bleibt versiegelt. Alte und neue Strategien an denselben frischen und fortgeführten Schülern bei 0, 1, 4 und 16 bestätigten Beispielen sowie nach zwei weiteren Fachwechseln prüfen. Ausgangshöhe, mittleren Zuwachs gegenüber null Beispielen, Aufwand bis zum Lernziel und Altverluste getrennt ausweisen. Bei Deckeneffekten neue, schwierigere Aufgaben für die nächste Serie vorsehen.
+
+Ein einzelner Sprung belegt einen lokalen Vorteil. Für wiederholte Selbstverbesserung mindestens drei aufeinanderfolgende Entwicklungsübergänge mit neuen Aufgabenfamilien vorplanen. Den Trend über alle Übergänge gegen eine gleich oft neu gestartete Suche testen. Jede Generation einschließlich Rückfällen berichten. Für die stärkere Behauptung, dass auch das Finden besserer Lernregeln besser wird, muss zusätzlich der letzte Tabellenversuch bestehen.
+
+### BH bis BJ · Wachstum, Sprache und Ressourcen
+
+**Herkunft eines neuen Kopfes.** Liegt eine Wissenslücke vor, zunächst mit den richtigen Eingabedaten und einem erreichbaren kompetenten Partner prüfen, ob Zugang oder Wissen fehlt. Die Population darf auch unabhängig von akuten Lücken explorieren. Mutanten können neue Darstellungen, Einladungen und Verbindungen lernen. Der LGM soll aus unterschiedlich aufgebauten Beispielnetzen einen einsatzfähigen Kandidaten erzeugen. Ganze Architekturfamilien zurückhalten. Gegen zufällige Initialisierung, Kopie, direktes Training und Verhaltensübertragung bei gleicher Hilfe messen. Ein selten genutzter Spezialist kann wertvoll sein. Auslagerung und Wiederaufnahme einschließlich Lernzustand testen. Eine gezielte Entfernung eines unersetzlichen Experten muss die zugehörige Prüfung verschlechtern.
+
+**Vom Schüler zum lernenden Sprachmodell.** Im ersten kleinen Versuch eine neue erfundene Regel mit Ausnahme über mehrere Gesprächsrunden lehren. Neue Fragen erfordern Kombinationen, die im Unterricht nie als fertige Antwort vorkamen. Den tatsächlich generierten Text einschließlich freier erster Tokenwahl, Begründung und Enthaltung auswerten. Gleiche Modellbasis mit eingefrorenem Sprachpfad, nur Abruf, privater Gewichtsänderung und vollständiger Kooperation vergleichen. Beim Tausch der Gewichte die übrigen Teile festhalten. Sprachliche Oberfläche und rechnerische Richtigkeit unabhängig prüfen. Wenn nur die Auswahl einer vorbereiteten Funktion besser wird, ist genau diese Auswahl gelernt. Eine Aussage über ein LLM braucht anschließend die Wiederholung an einem realen generativen Modell mit nachvollziehbarem Gewichtsstand.
+
+**Unterricht in größerem Umfang.** Vom einzelnen erklärten Vorgang über getrennte Unterrichtsblöcke bis zu gemischten Kursen aus Text, Ton und Film gehen. Die ersten Vergleiche nutzen dieselben Inhalte einzeln und kombiniert. Ganze Sprecher, Autoren, Videos, Aufnahmeorte und Aufgabenmechanismen zurückhalten. Untertitel, Dateinamen und wiederholte Ausschnitte als Abkürzungen ausschließen. Nach Kursen mit zeitlichen Lücken frühere Aufgaben ohne Hinweise wiederholen. In der Recherche zwei unabhängige Quellen von bloßen Kopien unterscheiden, widersprechende und veraltete Quellen einspielen. Der Lernende soll entscheiden, wann zusätzliche Daten die Vorhersage tatsächlich verändern. Der [Bildungsplan](EDUCATION_AND_WORLD_MODEL.md) führt von der Vorschule bis zur Oberstufe. Vorgezogene Physikproben ersetzen keine Schulstufe.
+
+**Präzision als Versuchsvariable.** [Less Precision, Less Forgetting](https://arxiv.org/abs/2612.39602) berichtet in einer Konfiguration mit vollständigem Training 16,28 Punkte weniger mittleren Verlust. Bei LoRA trat wenig Vergessen in beiden Präzisionen auf. Auf Kopien FP32 und BF16 für Parameter, Gradienten und Optimiererzustand einzeln sowie gemeinsam vergleichen. Rechengenauigkeit, Lernrate, Anteil auf null gerundeter Änderungen und gleicher Erwerb neuer Fähigkeiten kontrollieren. Für die Zusammenführung Differenzen vor und nach Rundung prüfen. Kein pauschaler Wechsel der Kernpräzision.
+
+**Skalierung auf Windows und Strix Halo.** Drei Größen unabhängig variieren. Erst Lernstoff bei konstanter Population, dann verfügbare Köpfe bei konstantem Stoff, schließlich aktive Rechenzeit bei gleichem Bestand. Gegen eine feste Population mit der eingesparten Zeit für Übung oder längeres Denken vergleichen. Nach kleiner Vorprobe stufenweise vergrößern. Vor 5.000 und 20.000 Unterrichtseinheiten Spitzenbedarf und Ertrag auf dem Gerät messen. Frühzeitig abbrechen und geordnet sichern, wenn der vorab aus der Gerätemessung abgeleitete Speicherrahmen überschritten wird, Auslagerung zunimmt oder Fortschritt ausbleibt. Keine Addition überlappender Angaben zum gemeinsamen und dedizierten Speicher.
+
+Je Niveau richtige neue und erhaltene Fähigkeiten, aktive und gespeicherte Parameter, Aufrufe, Nachrichten, verworfene Kandidaten, Lehrerhilfe, Such- und Prüfzeit, Startkosten, Speichermaximum und Größe des gespeicherten Zustands erfassen. Leistung bei gleichem Aufwand und Aufwand bis zur Zielqualität getrennt berichten. Erfolgloses Training mit seinen Kosten mitzählen. Selbstskalierung verlangt eine vom System selbst gewählte Erweiterung, Wiederverwendung oder Verkleinerung mit Vorteil gegenüber dem festen Vergleich. Mehr Parameter allein sind kein Nachweis.
+
+## Gesamtnachweis
+
+**Ein durchgehender BK-Lauf je unabhängiger Linie.** Einen Schüler im Studio unterrichten, eine Information gezielt fehlen lassen, eine Korrektur einspielen, ein anderes Fach lehren, eine selbst entworfene Übung und eine Wachstumsentscheidung beobachten. Eine belegte Änderung privat übernehmen. Während der nächsten Aktualisierung abbrechen und wiederherstellen. Nach einem weiteren Fachwechsel ohne Verlauf, Abruf und Spender prüfen, anschließend eine Quelle widerrufen und auch Folgeschlüsse kontrollieren. Am Ende nur das entwickelte Lernverfahren auf einen frischen Schüler übertragen. Für jede beanspruchte Fähigkeit muss der tatsächliche Pfad in derselben Linie belegt sein. Ein nachträglich zusammengesetztes Bestresultat aus verschiedenen Linien reicht nicht.
+
+| Aussage | Notwendiger Nachweis | Was die Aussage widerlegt oder offenlässt |
+|---|---|---|
+| Selbstlernen | Eigene Erfahrungen verbessern unbekannte Aufgaben nach isoliertem Neustart. Aus- und Wiedereinbau der Gewichtsänderung erklärt den Effekt. | Gleiche Leistung mit altem Modell und bloßem Abruf oder Gewinn nur mit Spender |
+| Selbstverbesserung | Neue Lernstrategie erhöht auf frischen Schülern den Zuwachs je Beispiel gegenüber der stärksten vorab gewählten Kontrolle. | Höherer Startwert, mehr Hilfe oder nur bekannte Aufgabentypen |
+| Selbstskalierung | Eigene Kapazitätsentscheidungen erhöhen bei gleichem Aufwand den Ertrag oder senken bei gleicher Qualität den Aufwand über mehrere Größenstufen. | Mehr Ressourcen ohne belastbaren Mehrwert, verlorene seltene Fähigkeiten oder steigende Auslagerung |
+| Sprachliche Allgemeinheit | Frei erzeugte richtige Folgerungen in mehreren getrennten Fach- und Sprachfamilien, einschließlich Revision und begründetem Nichtwissen | Ausschließlich eine feste Auswahl, nachgeschaltete Korrektur oder vorgegebene Textschablone |
+| Schutz und Erhalt | Geschützte Zustände unverändert. Berechtigte Korrekturen lokal, Neustart konsistent, Widerruf wirksam. Früheres Können direkt und im Gespräch erhalten. | Verdeckter Umweg, wiederbelebte falsche Quelle, unerlaubte Kernänderung oder nicht reproduzierbarer Stand |
+
+**Auswertungsregel.** Vor jeder Bestätigung Aufgabenfamilien, Varianten, primäre Kennzahl, praktisch relevanten Mindestgewinn, zulässige Nebenverluste und Stoppregeln festschreiben. Pilotdaten bestimmen die nötige Zahl unabhängiger Lernlinien und Familien. Vier Zufallsstarts desselben Elternstands sind keine vier unabhängigen Populationen. Gleiche Aufgaben und Startbedingungen paaren. Unterschiede mit 95-%-Intervallen über unabhängige Linien und Aufgabenfamilien berichten, keine künstliche Vergrößerung durch Paraphrasen. Bei zu wenigen unabhängigen Fällen bleibt das Ergebnis explorativ. Einen Vorteil erst bestätigen, wenn die untere Grenze den vorab bestimmten Mindestgewinn übersteigt und die Schadensgrenzen eingehalten werden. Abschließend an neuen, bis dahin unangetasteten Familien wiederholen. Bereits eingesehene Prüfungen werden Diagnosedaten.
+
+**Bei Fehlern.** Abhängige Übernahmen stoppen, letzten konsistenten Zustand laden und erste abweichende Entscheidung prüfen. Fehler beim Speichern, fremden Elternstand, verlorene Rückmeldung, verspätete Nachricht nach Widerruf und Neustart während einer Änderung gezielt provozieren. Jede bestätigte Korrektur darf genau einmal wirken. Herkunft, Modell- und Strategierevision, genutzten Ausweichweg und Kosten nachvollziehbar halten. Keine aktive Übernahme bei ungeklärtem Schutzverstoß.
+
+**Reichweite.** BC bis BK sind ein Forschungsplan für die gemeinsame Lernlinie. PT12 braucht fachübergreifende Übertragung und Erhalt. Die weitergehende Aussage über ein dauerhaft selbstlernendes, sich verbesserndes und skalierendes Sprachmodell verlangt alle fünf Nachweise gemeinsam. Auch ein erfolgreicher Lauf gilt zunächst nur für die geprüften Bereiche und Budgets.
+
+## Begleitende Versuche
+
+**PT11BC · Welche Rückfrage klärt die Aufgabe?** Der Schüler soll konkurrierende Deutungen einer Aufgabe aufstellen und selbst entscheiden, welche fehlende Angabe den größten Unterschied macht. Bei vertauschten Basen, Vorzeichen und Einheiten gezielt nachfragen. Eine unbekannte Aufgabe als Wissenslücke erkennen. Die Leistung vor und nach höchstens einer Rückfrage sowie den Anteil unnötiger Fragen getrennt messen. Neue Autoren und bislang ungesehene Messvorschriften für die Abschlussprüfung zurückhalten.
+
+Für den Transfer eine weitere Netzfamilie und, sofern geeignete prüfbare Paare vorliegen, einen echten LoRA-Adapter mit zugehörigem Basismodell erproben. Den Nutzen gegen gleich teuren direkten Unterricht und zufällige Fragewahl prüfen. Für ausgewählte Fälle Herleitungen mit einer unabhängigen Matrixrechnung testen. Frühere Sprachentscheidungen, Elternstände und Weltbildkern erhalten. Auch nach dem Entfernen der Spender prüfen, welche Aussagen sich noch begründen lassen.
+
+**Anschließende Sprachprobe · Welche Handlung meint ein gesprochener Satz?** Die Unterschiede zwischen bekanntem Aufgabennamen und einer anderen Formulierung stehen im Vordergrund. Neue Autoren, Stimmen und vollständige Bedeutungsgruppen getrennt zurückhalten. Kurze zusammenhängende deutsche Äußerungen mit veränderlicher Wortstellung, Zahl und Einheit anbieten. Eine Zahl kann sich auf Zeit, Tempo, Weg oder eine andere Größe beziehen. Die Schüler sollen die erforderliche Rückfrage und die nützliche Gegenprobe selbst wählen. Die geschützten alten Stände für Vergleich und Wiederherstellung erhalten.
+
+Im Physikversuch die festen Zeitfenster und den einzigen vorgegebenen Bildausschnitt allmählich variieren. Die Lernenden sollen selbst entdecken, welcher Vorgang zu welcher Aussage gehört. Neben gleichförmiger Fahrt auch Pausen, Richtungswechsel und mehrere Körper untersuchen. Bild und Sprache gezielt vertauschen. Den Unterschied zwischen einer erfolgreichen Eigenerklärung und unabhängiger Überprüfung messen. Die bisherigen Versuche belegen noch kein Verständnis beliebiger Erklärvideos.
+
+Im Studio eigene Rückmeldungen mit früheren Fähigkeiten abgleichen. Eine einzelne Erklärung darf eng gültig bleiben. Die Entscheidung zur weiteren Übertragung an unabhängigen Fällen messen. Rechenzeit und Speicher auf dem Strix Halo zuerst im lokalen Studio messen. Für größere Eingabemengen auf derselben Maschine die Laufzeit ganzer Unterrichtsblöcke einschließlich Datenbewegung vergleichen, bevor ein weiterer Ausführungspfad zum Standard wird.
+
+**Skalierung und spätere Schulstufen.** Vor dem vollständigen Ausbau auf 5.000 und danach 20.000 Einheiten Ressourcen auf dem physischen Windows-Gerät mit Strix Halo messen. Kurslänge nach nachgewiesenem zusätzlichem Lernertrag wählen. PT12 setzt verlässliche Übertragung und Erhalt über Fachwechsel voraus. Diese Versuchsentscheidungen begrenzen die Lebensdauer von Methoden und Populationen nicht.
+
+### Was die externen Befunde am Plan ändern
+
+Die [Nachrechnung zu mini-AGI](CONTINUAL_LEARNING_MINI_AGI.md) macht die unterschiedliche Lerngeschwindigkeit gemeinsam und lokal genutzter Gewichte zu einer prüfbaren Hypothese. Die [Analyse von Matilda Quokka](RELAY_ASSIMILATION_QUOKKA.md) ergänzt einen gezielten Versuch zur Verbindung kompatibler vortrainierter Abschnitte. Beides sind Vorschläge für die folgende Lernlinie. Die ersten eigenen Ergebnisse zu Erhalt und Erprobung stehen oben.
+
+| Wann | Neue Entscheidung | Erforderliche Gegenprobe |
+|---|---|---|
+| PT06T | Für Eigenaktivierung, Einladung, Empfang und Fortsetzung getrennt erfassen, was sich bei einer Korrektur bewegt. Die erfolgreiche Einladung bleibt Referenz. | Ein Zehntel ihrer Lernrate würde den belegten Wechsel nach zwei Beispielen verhindern. Fehlende Kompetenz und falsche Partnerwahl getrennt diagnostizieren. |
+| PT07 | Langsamen gemeinsamen Teil und schnelle lokale Gewichte in getrennten Kopien untersuchen. Block- und Wechselunterricht bei identischem Stoff vergleichen. | Gleiche Raten, global reduzierte Raten, nur gemeinsamer Teil mit Faktor 0,1 und eingefrorener gemeinsamer Teil. Erwerb, Erhalt, schlechtestes Fach und Kosten getrennt messen. |
+| PT08 | Neue Varianten vorübergehend fair erproben, unabhängig davon, ob sie durch Mutation, Rekombination oder Import entstanden sind. Ungenutzte Varianten reversibel auslagern. | Nach Ende der Starthilfe den tatsächlichen Zusatznutzen messen. Seltene Fähigkeiten sowie eine vollständige Wiederherstellung einschließlich Lernzustand prüfen. |
+| PT09 | Tragende Erkenntnisse und gemeinsam genutzte Parameter unabhängig untersuchen. | Die gleiche Abhängigkeit bei unterschiedlichen Lernraten prüfen. Ein langsames Gewicht allein belegt kein Kernwissen. |
+| PT10–PT15 | Unterricht nach Lernfortschritt und Rückfällen erproben. Eigene Traumaufgaben gegen gleich teure Wiederholung und Fachwechsel testen. | Eine alte Fähigkeit vollständig aussparen. Abschlussdaten bleiben der Unterrichtssteuerung verborgen. Die Wirkung nach längeren Pausen erneut messen. |
+| Bei nachgewiesener Lücke | Einen kleinen neuen Experten mit einer affinen Relay-Schicht zwischen kompatiblen Spenderabschnitten prüfen. | Gegen Identität, ungepaarte Anker, zusätzliche Tiefe desselben Elternteils, direkten Unterricht und soziale Kooperation vergleichen. Nutzung ohne vollständige Spendermodelle nachweisen. |
+
+**Frühere Priorität vor PT11M** – Im damaligen Vergleich Unsicherheitswahl, lokale vier Werte, vollständige Kopie und gleich großen Speicher mit einer einfacheren Lernregel prüfen. Fragen, tatsächliche Lehrerhilfe, Speicher und Zeit getrennt zählen. Falsche Zuordnung und verdeckte Zwischenfehler gezielt testen. Die feste Fachkennung ist noch eine externe Hilfe. Die normale Einladungsrate bleibt erhalten. Zusätzliche Fremdgewichte bleiben an einen konkreten Kompetenzbedarf gebunden.
+
+### Verlässlicher Unterricht und eigenes Fragen
+
+| Schritt | Experiment | Woran wir Fortschritt erkennen |
+|---|---|---|
+| PT06T · Unterricht zusammenführen | Neue Formulierungen aus PT06N mit getrennten Lesern und der adressbezogenen Korrektur aus PT06S verbinden. Alte Sensorpositionen bewahren. Rückfragen bei unbekannter Wortfolge, gleichzeitig unsicheren Beobachtungen, widersprüchlichem Unterricht und fehlenden Kontrollen prüfen. | Mehrere Formulierungen erreichen dieselbe Bedeutung und dieselbe Ausnahme. Keine Verschiebung der Einladungen durch eine neue Formulierung. Sprachform, Ausnahme und Partnerwechsel getrennt widerrufbar, auch nach Neustart. |
+| PT07 · Langzeitstabilität | Sitzungen, Fächer und Lehrpersonen abwechseln. Konkurrierende Korrekturen, veraltete Vorschläge, Abbruch, Neuöffnung und zeitlich versetzte Prüfungen einschließen. | Alle unberührten Kontrollen und gültigen Änderungen bleiben erhalten. Widerrufenes Wissen gilt auch nach Wiederherstellung als inaktiv. |
+| PT08 · Gedächtnis und Abhängigkeiten | Die heutigen Kapazitätsgrenzen messen und erweitern. Aussagen, Quellen, Welt, Zeit, Gültigkeit und abhängige Schlüsse mit dem bestehenden Wissensjournal verbinden. Kontext, Abruf und neuronales Lernen getrennt prüfen. | Größere wiederherstellbare Bestände, keine stillen Überschreibungen. Nach Revisionen werden genau die betroffenen Folgerungen zur erneuten Prüfung markiert. Kosten und Grenzen für jede Größenstufe offenlegen. |
+| PT09 · Weltmodell und Kernwissen | [Abhängigkeiten gezielt prüfen](EDUCATION_AND_WORLD_MODEL.md) und konkurrierende Vorhersagen vor einer Beobachtung registrieren. [Erste selbst gewählte Frage](DREAMING_AND_SELF_TEACHING.md) in isolierten Gegenwelten gegen Zufall und feste Auswahl vergleichen. | Eine Intervention ändert die passenden Erwartungen. Neue Gegenbelege revidieren auch tragende Annahmen. Unentscheidbare Fälle dürfen offenbleiben. Keine Fiktion gelangt als Beleg in die reale Welt. |
+| PT10 · Automatisierte Lehrumgebung | Unterricht, eigene Aufgabenvorschläge, zulässige Rückfragen, verdeckte Prüfungen, Wiederholung, Versionsstände und Kostenerfassung verbinden. | Jeder Entwicklungsschritt ist rekonstruierbar. Lehrende, Lernende und Prüfverfahren haben getrennte Rollen. Auch Fehlversuche, fremde Hilfe und Folgeschäden bleiben sichtbar. |
+
+Für Wiederholungen von PT06T gilt die bisherige Sprachprüfung weiter. Mindestens 75 % je Kategorie und insgesamt an frischen Beispielen, keine falsche aktivierte Bedeutung und alle Schutzkontrollen. Keine Änderung ohne bestätigten Vorschlag. Die Kosten der zwei Nachfragen messen und bei gleicher Zahl von Belegen gegen einfachen direkten Unterricht prüfen. Die lokale Vorprüfung in #921 nutzte bekanntes Material und eine gemeinsame Grammatik. Beim Hinzufügen eines Musters verschoben sich dort alle vier alten Positionen im neu aufgebauten Sensor. Eine Rückübersetzung auf die alten Positionen gelang für 16/16 Varianten. Das genügt noch nicht für die integrierte Abnahme.
+
+### Vom ersten Schultag zum Selbstunterricht
+
+Der [Bildungsplan](EDUCATION_AND_WORLD_MODEL.md) beschreibt Fächer, Vergleich mehrerer Lehrpläne, Voraussetzungen und Prüfungen. Die [Planung für selbst erzeugte Aufgaben](DREAMING_AND_SELF_TEACHING.md) beginnt mit PT09 im Kleinen. Im Schulversuch sollen sich sowohl die fachlichen Fähigkeiten als auch die Fähigkeit, lohnende Fragen zu finden, weiterentwickeln.
+
+| Schritt | Bildungsabschnitt | Zusätzlicher Nachweis |
+|---|---|---|
+| PT11 | Vorschule und Klassen 1–2 | Identität, Mengen, einfache Sprache und Beziehungen an veränderten Situationen bewahren. |
+| PT12 | Gesamte Grundschule | Frühere Fähigkeiten nach Fachwechsel erhalten. Aus Beispielen eine neue Aufgabe mit eigener Begründung lösen. |
+| PT13 | Sekundarstufe I | Abstraktion, Quellenkritik und kausale Übertragung über mehrere Fächer. Bekannte und fiktive Mechanismen auseinanderhalten. |
+| PT14 | Oberstufe | Komplexe Probleme neu kombinieren, konkurrierende Erklärungen prüfen, Unsicherheit und Grenzen begründen. Abdeckung und Lücken je Lehrplan offenlegen. |
+| PT15 | Selbstständiges Weiterlernen | Neue Probleme entdecken, prüfbare Thesen bilden und das eigene Fragen über mehrere Generationen verbessern. Zugewinn bei gleicher Hilfe und gleichem Budget auch mit fremden Lernenden und ungesehenen Welten zeigen. |
+
+**Integration bleibt Teil der Lernlinie.** Nachkommen bei einer verbleibenden Lücke gegen direkten Unterricht, vollständige Suche über dieselben Möglichkeiten und bereits verfügbare Zusammenarbeit prüfen. Den eigenständigen Nutzen bei gleichen Informationen und Kosten zeigen. Verlust alter Fähigkeiten und Fehlantworten erfassen. Anschließend die physische Zielprüfung unter Windows auf Strix Halo durchführen. Neutrale Exploration bleibt im Forschungsbudget möglich.
+
+Vor neuen Läufen Aufgaben, Kontrollen, erlaubte Eingaben, Schwellen und Abbruchbedingungen fixieren. Bei einem Fehler an der ersten falschen Entscheidung ansetzen und bisherige Evidenz erhalten. In Entwicklungsrunden keine Testpakete erstellen. Nur auf ausdrückliche Anfrage werden neue Nutzertests als vollständiges portables Windows-x64-Paket mit eigener geprüfter Python-Laufzeit, Anleitung, Übung und Selbsttest ausgeliefert.
+
+## Grenzen und Wiederaufnahme
+
+**Phi.** Die native Anschlussfrage betrifft die freie Wahl des ersten Tokens. Ein neuer Versuch muss die beabsichtigte Antwort gegenüber dem tatsächlichen Vokabular und der Enthaltung bewerten. Vor jeder Optimierung die Trennbarkeit von gültigen und ungültigen Fällen am eingefrorenen Modell untersuchen. Bei einer Intervention den Spielraum der letzten Projektion, die trainierte Schreibweise, die Gegenklasse und die Enthaltung getrennt prüfen. Kein pauschales Erhöhen der Normgrenze. Die ursprünglichen PT03-Fragen bleiben Diagnosematerial.
+
+**Fremdgewichte und weitere Modelle.** PT11AZ und PT11BA trennen Sprachzugang, Lernen aus Bewertungen und die direkte Übersetzung von Gewichten. Den Nutzen des isolierten Fragments bei entferntem Quellmodell weiterhin an getrennten Aufgaben messen. Keine parallele Entwicklung eines Ensembles zur Antwortwahl.
+
+**Langfristiges Ziel.** [Population, eigenständige Nachkommen und Kooperation](POPULATION_FIRST_LEARNING_ARCHITECTURE.md), [Sprachlernen](EVOLUTIONARY_CONVERSATIONAL_LEARNING.md), Recherche und Exploration bleiben erhalten. Ein Spezialist kann eine lokal eng begrenzte Aufgabe erfüllen, ohne alle Fähigkeiten selbst zu besitzen. Produktive Verantwortung setzt einen eigenständigen Nachweis voraus.
+
+## Verlauf bis PT11BB
+
 23. Dezember 2026 · [PT11BB](PT11BB_RESULTS.md) · [PT11BA](PT11BA_RESULTS.md) · [PT11AZ](PT11AZ_RESULTS.md) · [PT11AY](PT11AY_RESULTS.md) · [PT11AX](PT11AX_RESULTS.md) · [PT11AW](PT11AW_RESULTS.md) · [PT11AV](PT11AV_RESULTS.md) · [PT11AU](PT11AU_RESULTS.md) · [PT11AT](PT11AT_RESULTS.md) · [PT11AS](PT11AS_RESULTS.md) · [PT11AR](PT11AR_RESULTS.md) · [PT11AQ](PT11AQ_RESULTS.md) · [PT11AP](PT11AP_RESULTS.md) · [PT11AO](PT11AO_RESULTS.md) · [PT11AN](PT11AN_RESULTS.md) · [PT11AM](PT11AM_RESULTS.md) · [PT11AL](PT11AL_RESULTS.md) · [PT11AK](PT11AK_RESULTS.md) · [PT11AJ](PT11AJ_RESULTS.md) · [PT11AI](PT11AI_RESULTS.md) · [PT11AH](PT11AH_RESULTS.md) · [PT11AG](PT11AG_RESULTS.md) · [PT11AF](PT11AF_RESULTS.md) · [PT11AE](PT11AE_RESULTS.md) · [PT11AD](PT11AD_RESULTS.md) · [PT11AC](PT11AC_RESULTS.md) · [PT11AB](PT11AB_RESULTS.md) · [PT11AA](PT11AA_RESULTS.md) · [PT11Z](PT11Z_RESULTS.md) · [PT11Y](PT11Y_RESULTS.md) · [PT11X](PT11X_RESULTS.md) · [PT11W](PT11W_RESULTS.md) · [PT11V](PT11V_RESULTS.md) · [PT11U](PT11U_RESULTS.md) · [PT11T](PT11T_RESULTS.md) · [PT11S](PT11S_RESULTS.md) · [PT11R](PT11R_RESULTS.md) · [PT11Q](PT11Q_RESULTS.md) · [PT11P](PT11P_RESULTS.md) · [PT11O](PT11O_RESULTS.md) · [PT11N](PT11N_RESULTS.md) · [PT11M](PT11M_RESULTS.md) · [PT11L](PT11L_RESULTS.md) · [PT11K](PT11K_RESULTS.md) · [PT11J](PT11J_RESULTS.md) · [PT11I](PT11I_RESULTS.md) · [PT11H](PT11H_RESULTS.md) · [Lernfähigkeit](LEARNING_CAPACITY.md) · [PT11G](PT11G_RESULTS.md) · [PT11F](PT11F_RESULTS.md) · [PT11E](PT11E_RESULTS.md) · [PT11D](PT11D_RESULTS.md) · [PT11C](PT11C_RESULTS.md) · [PT11A/B](PT11_RESULTS.md) · [PT10F–J](PT10_FJ_RESULTS.md) · [PT10A–E](PT10_RESULTS.md) · [PT09B–E und PT10](PT09_10_RESULTS.md) · [Ergebnisse PT07](PT07_RESULTS.md) · [Wissensrevision](PT08_CAPACITY_RESULTS.md) · [Evolution](PT08_PROBATION.md) · [Fragewahl](PT09_QUESTIONS.md) · [Forschungsfunde](GROUNDING_AND_TASK_SELECTION.md) · [PT06S](PT06S_RESULTS.md) · [Korrekturdialog](PT06S_DIALOG.md) · [PT06R](PT06R_RESULTS.md) · [Versuchsdialog](PT06R_DIALOG.md) · [PT06N](PT06N_RESULTS.md) · [Unterricht](PT06N_INQUIRY.md) · [Varianten](PT06V_RESULTS.md) · [Lernmechanismen](PT06M_MECHANISMS.md) · [Sprachlernen](PT06L_RESULTS.md) · [Übergabe](HANDOFF_PT06L.md) · [Bisheriger Stand](HANDOFF_PT06.md) · [Entscheidung für den Lernpfad](LEARNING_DECISION_08.md) · [Bisheriger Plan](https://github.com/Griggelor/VibeWeights/blob/635ac380c4ac239054a75465a6a3b2affc51062b/docs/ACTIVE_ROADMAP.md)
 
 **Nächstes Ziel ist ein verlässlicher, per Sprache unterrichtbarer lokaler Experte.** Bestätigte Regeln sollen über einen Neustart hinweg anwendbar, korrigierbar und widerrufbar bleiben. Neue Situationen müssen auch dann richtig beantwortet werden, wenn die fertige Antwort nie vorgegeben wurde. Unbekannte oder mehrdeutige Fälle sollen zu einer Enthaltung oder Rückfrage führen. Eine einzige Lernlinie hat Vorrang.
@@ -8,7 +239,7 @@
 
 **Leitlinie für jede Schulstufe.** [Lernfähigkeit über den aktuellen Versuch hinaus](LEARNING_CAPACITY.md). Grenzen des Versuchsbudgets, erweiterbare Lernentscheidungen und Schreibrechte des Weltbildkerns getrennt halten. Für neue Grenzen Herkunft und Kosten festhalten. Prüfen, wann die Köpfe mit einer bislang nicht verfügbaren Alternative besser lernen können. Eine bewährte Lösung bleibt als Vergleich und Rückkehrmöglichkeit erhalten.
 
-## Was bereits funktioniert
+### Was bereits funktioniert
 
 - [PT03](PT03_SCOPE_RESULTS.md) übergibt die passende bestätigte Regel in beiden Reihenfolgen an Phi. Seine freie Anwendung gelingt bei 16/16 Beispielen je Reihenfolge. Die Auswahl ist auf feste englische Frageformen begrenzt.
 - [PT03 ohne Abruf](PT03_RESULTS.md) endet bei beiden veränderten Phi-Zuständen mit **STOP_PRACTICE**. Die Entwicklung, Kalibrierung und Abschlussprüfung bleiben geschlossen. [Geometrie und Lernziele](PT03_DIAGNOSIS.md) und [native Messung](PT03_NATIVE.md) erklären, welche Konkurrenz bei der Ausgabe tatsächlich vorliegt.
@@ -93,68 +324,3 @@
 - [PT11BA](PT11BA_RESULTS.md) übernimmt acht von zwölf selbst gewählten Physikrechnungen je Lauf aus trainierten Spezialisten. Der [gespeicherte Schüler](COURSE11BA.md) benötigt dafür keinen Spender. Auf 48 Physikfragen mit Sprache und Zahlen gelingen 25. Rückprüfung an ganzen Klassen mindert das Verdrängen alter Zuordnungen.
 
 - [PT11BB](PT11BB_RESULTS.md) erweitert den [geschützten Schüler](COURSE11BB.md) auf zwölf vorbereitete Physikfunktionen. Der Neustart erhält alle 378 früheren Zuordnungen. Bei erzwungener Antwort gelingen 38 von 48 Aufgaben. Mit Rückfragen gibt es 17 richtige Antworten und 31 offene Fälle. Zwei von zwölf fachfremden Fragen werden weiterhin angenommen.
-
-## Nächste Entwicklungsschritte
-
-**PT11BC · Welche Rückfrage klärt die Aufgabe?** Der Schüler soll konkurrierende Deutungen einer Aufgabe aufstellen und selbst entscheiden, welche fehlende Angabe den größten Unterschied macht. Bei vertauschten Basen, Vorzeichen und Einheiten gezielt nachfragen. Eine unbekannte Aufgabe als Wissenslücke erkennen. Die Leistung vor und nach höchstens einer Rückfrage sowie den Anteil unnötiger Fragen getrennt messen. Neue Autoren und bislang ungesehene Messvorschriften für die Abschlussprüfung zurückhalten.
-
-Für den Transfer eine weitere Netzfamilie und, sofern geeignete prüfbare Paare vorliegen, einen echten LoRA-Adapter mit zugehörigem Basismodell erproben. Den Nutzen gegen gleich teuren direkten Unterricht und zufällige Fragewahl prüfen. Für ausgewählte Fälle Herleitungen mit einer unabhängigen Matrixrechnung testen. Frühere Sprachentscheidungen, Elternstände und Weltbildkern erhalten. Auch nach dem Entfernen der Spender prüfen, welche Aussagen sich noch begründen lassen.
-
-**Anschließende Sprachprobe · Welche Handlung meint ein gesprochener Satz?** Die Unterschiede zwischen bekanntem Aufgabennamen und einer anderen Formulierung stehen im Vordergrund. Neue Autoren, Stimmen und vollständige Bedeutungsgruppen getrennt zurückhalten. Kurze zusammenhängende deutsche Äußerungen mit veränderlicher Wortstellung, Zahl und Einheit anbieten. Eine Zahl kann sich auf Zeit, Tempo, Weg oder eine andere Größe beziehen. Die Schüler sollen die erforderliche Rückfrage und die nützliche Gegenprobe selbst wählen. Die geschützten alten Stände für Vergleich und Wiederherstellung erhalten.
-
-Im Physikversuch die festen Zeitfenster und den einzigen vorgegebenen Bildausschnitt allmählich variieren. Die Lernenden sollen selbst entdecken, welcher Vorgang zu welcher Aussage gehört. Neben gleichförmiger Fahrt auch Pausen, Richtungswechsel und mehrere Körper untersuchen. Bild und Sprache gezielt vertauschen. Den Unterschied zwischen einer erfolgreichen Eigenerklärung und unabhängiger Überprüfung messen. Die bisherigen Versuche belegen noch kein Verständnis beliebiger Erklärvideos.
-
-Im Studio eigene Rückmeldungen mit früheren Fähigkeiten abgleichen. Eine einzelne Erklärung darf eng gültig bleiben. Die Entscheidung zur weiteren Übertragung an unabhängigen Fällen messen. Rechenzeit und Speicher auf dem Strix Halo zuerst im lokalen Studio messen. Für größere Eingabemengen auf derselben Maschine die Laufzeit ganzer Unterrichtsblöcke einschließlich Datenbewegung vergleichen, bevor ein weiterer Ausführungspfad zum Standard wird.
-
-**Skalierung und spätere Schulstufen.** Vor dem vollständigen Ausbau auf 5.000 und danach 20.000 Einheiten Ressourcen auf dem physischen Windows-Gerät mit Strix Halo messen. Kurslänge nach nachgewiesenem zusätzlichem Lernertrag wählen. PT12 setzt verlässliche Übertragung und Erhalt über Fachwechsel voraus. Diese Versuchsentscheidungen begrenzen die Lebensdauer von Methoden und Populationen nicht.
-
-### Was die externen Befunde am Plan ändern
-
-Die [Nachrechnung zu mini-AGI](CONTINUAL_LEARNING_MINI_AGI.md) macht die unterschiedliche Lerngeschwindigkeit gemeinsam und lokal genutzter Gewichte zu einer prüfbaren Hypothese. Die [Analyse von Matilda Quokka](RELAY_ASSIMILATION_QUOKKA.md) ergänzt einen gezielten Versuch zur Verbindung kompatibler vortrainierter Abschnitte. Beides sind Vorschläge für die folgende Lernlinie. Die ersten eigenen Ergebnisse zu Erhalt und Erprobung stehen oben.
-
-| Wann | Neue Entscheidung | Erforderliche Gegenprobe |
-|---|---|---|
-| PT06T | Für Eigenaktivierung, Einladung, Empfang und Fortsetzung getrennt erfassen, was sich bei einer Korrektur bewegt. Die erfolgreiche Einladung bleibt Referenz. | Ein Zehntel ihrer Lernrate würde den belegten Wechsel nach zwei Beispielen verhindern. Fehlende Kompetenz und falsche Partnerwahl getrennt diagnostizieren. |
-| PT07 | Langsamen gemeinsamen Teil und schnelle lokale Gewichte in getrennten Kopien untersuchen. Block- und Wechselunterricht bei identischem Stoff vergleichen. | Gleiche Raten, global reduzierte Raten, nur gemeinsamer Teil mit Faktor 0,1 und eingefrorener gemeinsamer Teil. Erwerb, Erhalt, schlechtestes Fach und Kosten getrennt messen. |
-| PT08 | Neue Varianten vorübergehend fair erproben, unabhängig davon, ob sie durch Mutation, Rekombination oder Import entstanden sind. Ungenutzte Varianten reversibel auslagern. | Nach Ende der Starthilfe den tatsächlichen Zusatznutzen messen. Seltene Fähigkeiten sowie eine vollständige Wiederherstellung einschließlich Lernzustand prüfen. |
-| PT09 | Tragende Erkenntnisse und gemeinsam genutzte Parameter unabhängig untersuchen. | Die gleiche Abhängigkeit bei unterschiedlichen Lernraten prüfen. Ein langsames Gewicht allein belegt kein Kernwissen. |
-| PT10–PT15 | Unterricht nach Lernfortschritt und Rückfällen erproben. Eigene Traumaufgaben gegen gleich teure Wiederholung und Fachwechsel testen. | Eine alte Fähigkeit vollständig aussparen. Abschlussdaten bleiben der Unterrichtssteuerung verborgen. Die Wirkung nach längeren Pausen erneut messen. |
-| Bei nachgewiesener Lücke | Einen kleinen neuen Experten mit einer affinen Relay-Schicht zwischen kompatiblen Spenderabschnitten prüfen. | Gegen Identität, ungepaarte Anker, zusätzliche Tiefe desselben Elternteils, direkten Unterricht und soziale Kooperation vergleichen. Nutzung ohne vollständige Spendermodelle nachweisen. |
-
-**Frühere Priorität vor PT11M** – Im damaligen Vergleich Unsicherheitswahl, lokale vier Werte, vollständige Kopie und gleich großen Speicher mit einer einfacheren Lernregel prüfen. Fragen, tatsächliche Lehrerhilfe, Speicher und Zeit getrennt zählen. Falsche Zuordnung und verdeckte Zwischenfehler gezielt testen. Die feste Fachkennung ist noch eine externe Hilfe. Die normale Einladungsrate bleibt erhalten. Zusätzliche Fremdgewichte bleiben an einen konkreten Kompetenzbedarf gebunden.
-
-### Verlässlicher Unterricht und eigenes Fragen
-
-| Schritt | Experiment | Woran wir Fortschritt erkennen |
-|---|---|---|
-| PT06T · Unterricht zusammenführen | Neue Formulierungen aus PT06N mit getrennten Lesern und der adressbezogenen Korrektur aus PT06S verbinden. Alte Sensorpositionen bewahren. Rückfragen bei unbekannter Wortfolge, gleichzeitig unsicheren Beobachtungen, widersprüchlichem Unterricht und fehlenden Kontrollen prüfen. | Mehrere Formulierungen erreichen dieselbe Bedeutung und dieselbe Ausnahme. Keine Verschiebung der Einladungen durch eine neue Formulierung. Sprachform, Ausnahme und Partnerwechsel getrennt widerrufbar, auch nach Neustart. |
-| PT07 · Langzeitstabilität | Sitzungen, Fächer und Lehrpersonen abwechseln. Konkurrierende Korrekturen, veraltete Vorschläge, Abbruch, Neuöffnung und zeitlich versetzte Prüfungen einschließen. | Alle unberührten Kontrollen und gültigen Änderungen bleiben erhalten. Widerrufenes Wissen gilt auch nach Wiederherstellung als inaktiv. |
-| PT08 · Gedächtnis und Abhängigkeiten | Die heutigen Kapazitätsgrenzen messen und erweitern. Aussagen, Quellen, Welt, Zeit, Gültigkeit und abhängige Schlüsse mit dem bestehenden Wissensjournal verbinden. Kontext, Abruf und neuronales Lernen getrennt prüfen. | Größere wiederherstellbare Bestände, keine stillen Überschreibungen. Nach Revisionen werden genau die betroffenen Folgerungen zur erneuten Prüfung markiert. Kosten und Grenzen für jede Größenstufe offenlegen. |
-| PT09 · Weltmodell und Kernwissen | [Abhängigkeiten gezielt prüfen](EDUCATION_AND_WORLD_MODEL.md) und konkurrierende Vorhersagen vor einer Beobachtung registrieren. [Erste selbst gewählte Frage](DREAMING_AND_SELF_TEACHING.md) in isolierten Gegenwelten gegen Zufall und feste Auswahl vergleichen. | Eine Intervention ändert die passenden Erwartungen. Neue Gegenbelege revidieren auch tragende Annahmen. Unentscheidbare Fälle dürfen offenbleiben. Keine Fiktion gelangt als Beleg in die reale Welt. |
-| PT10 · Automatisierte Lehrumgebung | Unterricht, eigene Aufgabenvorschläge, zulässige Rückfragen, verdeckte Prüfungen, Wiederholung, Versionsstände und Kostenerfassung verbinden. | Jeder Entwicklungsschritt ist rekonstruierbar. Lehrende, Lernende und Prüfverfahren haben getrennte Rollen. Auch Fehlversuche, fremde Hilfe und Folgeschäden bleiben sichtbar. |
-
-Für Wiederholungen von PT06T gilt die bisherige Sprachprüfung weiter. Mindestens 75 % je Kategorie und insgesamt an frischen Beispielen, keine falsche aktivierte Bedeutung und alle Schutzkontrollen. Keine Änderung ohne bestätigten Vorschlag. Die Kosten der zwei Nachfragen messen und bei gleicher Zahl von Belegen gegen einfachen direkten Unterricht prüfen. Die lokale Vorprüfung in #921 nutzte bekanntes Material und eine gemeinsame Grammatik. Beim Hinzufügen eines Musters verschoben sich dort alle vier alten Positionen im neu aufgebauten Sensor. Eine Rückübersetzung auf die alten Positionen gelang für 16/16 Varianten. Das genügt noch nicht für die integrierte Abnahme.
-
-### Vom ersten Schultag zum Selbstunterricht
-
-Der [Bildungsplan](EDUCATION_AND_WORLD_MODEL.md) beschreibt Fächer, Vergleich mehrerer Lehrpläne, Voraussetzungen und Prüfungen. Die [Planung für selbst erzeugte Aufgaben](DREAMING_AND_SELF_TEACHING.md) beginnt mit PT09 im Kleinen. Im Schulversuch sollen sich sowohl die fachlichen Fähigkeiten als auch die Fähigkeit, lohnende Fragen zu finden, weiterentwickeln.
-
-| Schritt | Bildungsabschnitt | Zusätzlicher Nachweis |
-|---|---|---|
-| PT11 | Vorschule und Klassen 1–2 | Identität, Mengen, einfache Sprache und Beziehungen an veränderten Situationen bewahren. |
-| PT12 | Gesamte Grundschule | Frühere Fähigkeiten nach Fachwechsel erhalten. Aus Beispielen eine neue Aufgabe mit eigener Begründung lösen. |
-| PT13 | Sekundarstufe I | Abstraktion, Quellenkritik und kausale Übertragung über mehrere Fächer. Bekannte und fiktive Mechanismen auseinanderhalten. |
-| PT14 | Oberstufe | Komplexe Probleme neu kombinieren, konkurrierende Erklärungen prüfen, Unsicherheit und Grenzen begründen. Abdeckung und Lücken je Lehrplan offenlegen. |
-| PT15 | Selbstständiges Weiterlernen | Neue Probleme entdecken, prüfbare Thesen bilden und das eigene Fragen über mehrere Generationen verbessern. Zugewinn bei gleicher Hilfe und gleichem Budget auch mit fremden Lernenden und ungesehenen Welten zeigen. |
-
-**Integration bleibt Teil der Lernlinie.** Nachkommen bei einer verbleibenden Lücke gegen direkten Unterricht, vollständige Suche über dieselben Möglichkeiten und bereits verfügbare Zusammenarbeit prüfen. Den eigenständigen Nutzen bei gleichen Informationen und Kosten zeigen. Verlust alter Fähigkeiten und Fehlantworten erfassen. Anschließend die physische Zielprüfung unter Windows auf Strix Halo durchführen. Neutrale Exploration bleibt im Forschungsbudget möglich.
-
-Vor neuen Läufen Aufgaben, Kontrollen, erlaubte Eingaben, Schwellen und Abbruchbedingungen fixieren. Bei einem Fehler an der ersten falschen Entscheidung ansetzen und bisherige Evidenz erhalten. In Entwicklungsrunden keine Testpakete erstellen. Nur auf ausdrückliche Anfrage werden neue Nutzertests als vollständiges portables Windows-x64-Paket mit eigener geprüfter Python-Laufzeit, Anleitung, Übung und Selbsttest ausgeliefert.
-
-## Grenzen und Wiederaufnahme
-
-**Phi.** Die native Anschlussfrage betrifft die freie Wahl des ersten Tokens. Ein neuer Versuch muss die beabsichtigte Antwort gegenüber dem tatsächlichen Vokabular und der Enthaltung bewerten. Vor jeder Optimierung die Trennbarkeit von gültigen und ungültigen Fällen am eingefrorenen Modell untersuchen. Bei einer Intervention den Spielraum der letzten Projektion, die trainierte Schreibweise, die Gegenklasse und die Enthaltung getrennt prüfen. Kein pauschales Erhöhen der Normgrenze. Die ursprünglichen PT03-Fragen bleiben Diagnosematerial.
-
-**Fremdgewichte und weitere Modelle.** PT11AZ und PT11BA trennen Sprachzugang, Lernen aus Bewertungen und die direkte Übersetzung von Gewichten. Den Nutzen des isolierten Fragments bei entferntem Quellmodell weiterhin an getrennten Aufgaben messen. Keine parallele Entwicklung eines Ensembles zur Antwortwahl.
-
-**Langfristiges Ziel.** [Population, eigenständige Nachkommen und Kooperation](POPULATION_FIRST_LEARNING_ARCHITECTURE.md), [Sprachlernen](EVOLUTIONARY_CONVERSATIONAL_LEARNING.md), Recherche und Exploration bleiben erhalten. Ein Spezialist kann eine lokal eng begrenzte Aufgabe erfüllen, ohne alle Fähigkeiten selbst zu besitzen. Produktive Verantwortung setzt einen eigenständigen Nachweis voraus.
