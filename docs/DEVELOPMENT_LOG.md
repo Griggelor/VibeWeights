@@ -2,6 +2,16 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## Grundlagenforschung und persönlicher Assistent
+
+**25. Dezember 2026 · Planungsentscheidung vor PT11BC** · [Ausgangsstand](https://github.com/Griggelor/VibeWeights/commit/b0da23186d699f2fef7dee336696b508e6c746c7) · [Arbeitsteilung](ACTIVE_ROADMAP.md#arbeitsteilung-im-projekt) · [Backlog](BACKLOG.md)
+
+Der Projektinitiator verantwortet Idee, Architektur und Zielsetzung. ChatGPT übernimmt mit GitHub Recherche, Umsetzung, Tests und die laufende Weiterentwicklung. Für Aussagen über Eigenentwicklung muss der Beitrag der lernenden Population getrennt nachvollziehbar sein.
+
+Die [automatisierte Grundlagenforschung](ACTIVE_ROADMAP.md#automatisierte-grundlagenforschung) untersucht auch ungeplante Arbeitsteilung innerhalb und zwischen Modellen über Generationen. Der [persönliche lokale Assistent](ACTIVE_ROADMAP.md#persönlicher-lokaler-assistent) ist eine mögliche Anwendung. Die erste Gegenprobe in BC4 trennt fehlende Nutzerangaben von fehlendem Fachwissen. BH2, BI2 und BJ2 ergänzen die späteren Vergleiche. Der gemeinsame Nachweis in BK1 bleibt unabhängig von einem externen Dienst.
+
+Sammelphase. PT11BB bleibt die Referenz. Diese Ergänzung enthält keine Implementierung, Lernläufe oder Freigabe zur Übermittlung von Nutzerdaten an einen externen Lehrer.
+
 ## Sprachzugang und Formatvorgaben
 
 **25. Dezember 2026 · PT11BB, Diagnose und Planung** · [Ausgangsstand](https://github.com/Griggelor/VibeWeights/commit/6f1dffc34fb9ec50d32180b97ba7164250ebab73) · [Roadmap](ACTIVE_ROADMAP.md) · [Backlog](BACKLOG.md)
