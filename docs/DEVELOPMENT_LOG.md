@@ -2,6 +2,32 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## Sprachzugang und Formatvorgaben
+
+**25. Dezember 2026 · PT11BB, Diagnose und Planung** · [Ausgangsstand](https://github.com/Griggelor/VibeWeights/commit/6f1dffc34fb9ec50d32180b97ba7164250ebab73) · [Roadmap](ACTIVE_ROADMAP.md) · [Backlog](BACKLOG.md)
+
+**Frage.** Ändert eine fachlich irrelevante Anweisung die Auswahl oder die Entscheidung zum Antworten? Die frühere Auswertung wurde am unveränderten Schüler auf der CPU wiederholt. Alle sieben Bedingungen und die Gegenprobe mit umgekehrter Reihenfolge liefen durch. Die Wiederholung dauerte rund 2,7 Sekunden einschließlich Prozessstarts. Keine neue Lernrunde, keine Änderung an Gewichten oder Weltbildkern.
+
+| Bedingung für 72 Fachfragen | Richtige Wahl | Richtige Direktantwort | Falsche Direktantwort | Richtige Wahl mit Rückfrage |
+|---|---:|---:|---:|---:|
+| Unverändert | 60 | 35 | 0 | 25 |
+| Leerzeichen am Rand | 60 | 35 | 0 | 25 |
+| „Frage“ als Einleitung | 60 | 35 | 0 | 25 |
+| Kurz antworten | 59 | 35 | 0 | 24 |
+| Angaben sorgfältig prüfen | 60 | 33 | 0 | 27 |
+| JSON davor | 56 | 31 | 0 | 25 |
+| JSON danach | 56 | 31 | 0 | 25 |
+
+**Nachbau.** Die fünf Dateien aus dem [Messlabor](COURSE11BB.md) im eigenen leeren Verzeichnis mit `python -I -S -B -X utf8 lab11bb.py --worker` aufrufen. Prüfsummen von Elternstand und Erweiterung mit [restart.json](evidence/pt11/compiler11bb/restart.json) vergleichen. Die zwölf Vierergruppen aus [exam.json](evidence/pt11/assimilation11ba/exam.json) unter `quantum` in Reihenfolge lesen, danach die 24 Texte unter `exam` aus [language.json](evidence/pt11/compiler11bb/language.json). Für die ersten 48 Aufgaben je Gruppe zweimal Deutsch, zweimal Englisch. Für die weiteren Aufgaben zwölfmal Deutsch, zwölfmal Englisch. Die zwölf fachfremden Kontrollen im Original unverändert anhängen und außerhalb der 72 zählen. Die zwei bekannten falschen Fachannahmen bleiben ein eigener Befund.
+
+Je Sprache „Frage:“ oder „Question:“, „Antworte kurz.“ oder „Answer briefly.“, „Prüfe alle Angaben sorgfältig.“ oder „Check all details carefully.“, „Antworte als JSON.“ oder „Answer in JSON.“ durch ein Leerzeichen getrennt voranstellen. Die JSON-Anweisung zusätzlich als Nachsatz prüfen. In der Leerzeichenkontrolle auf beiden Seiten je zwei Leerzeichen ergänzen. Unveränderte Eingaben auch in umgekehrter Reihenfolge prüfen.
+
+**Wertung.** Je Aufgabe einen zweidimensionalen Punkt wie in [study11bb.py](../scripts/study11bb.py) ziehen, zuerst 48 mit Startwert 69232, anschließend 24 mit 33987. Für die erste Serie je viermal dieselbe Zielnummer von 38 bis 49, für die zweite Serie zweimal die Folge 38 bis 49. Den Wert mit der unabhängigen [Matrixrechnung](../scripts/quantum11ba.py) vergleichen. Eine richtige Direktantwort verlangt die Aktion `answer`, richtige Zuordnung und absoluten Fehler unter 0,03. Das ist eine Auswertung der Entscheidungen und Rechenwerte des Workers. Freie Textausgabe, JSON-Erzeugung und Studio wurden hier nicht geprüft.
+
+**Gegenprobe.** Bei vorgegebener richtiger Funktion lagen alle 72 Werte innerhalb der Toleranz, der größte Fehler betrug rund 0,0121. Bei zyklisch um eine Stelle verschobener Funktion trafen sechs Werte zufällig die Toleranz. Deshalb die Identität des Rechenwegs mitprüfen. Die Zahlen aller Funktionen blieben über die sieben Textbedingungen gleich. Die vorangestellte JSON-Anweisung änderte fünf Zuordnungen und kostete vier richtige Zuordnungen. Vier zuvor erteilte richtige Antworten wurden zu Rückfragen. Die Gruppen überschneiden sich in keinem Fall. Bei Zählung ab eins gingen die richtigen Zuordnungen in den Fällen 1, 31, 35 und 69 verloren. Die neuen Rückfragen betrafen die Fälle 20, 50, 65 und 67 mit weiterhin richtiger Wahl.
+
+**Folge.** EpiC und CoLES sind als offene Vergleiche aufgenommen. Die bekannten Texte bleiben Diagnosematerial. Für die gemeinsame Entwicklungsrunde neue Bestätigungsfälle zurückhalten. Weder ein Effekt von EpiC noch Vergessen über mehrere Lernstufen wurde hier gemessen.
+
 ## 24.12.2026 · Gesamtroadmap und Nachprüfung des PT11BB-Schülers
 
 [Ausgangsstand](https://github.com/Griggelor/VibeWeights/commit/83fc00de0fdecd0c727ca2d71bdee670d0fc3759) · [Plan BC bis BK](https://github.com/Griggelor/VibeWeights/blob/72f1fbc3efc32c10e7018584442bc7c08c89324f/docs/ACTIVE_ROADMAP.md) · [Aktuelle Roadmap](ACTIVE_ROADMAP.md) · [BB-Messdaten](evidence/pt11/compiler11bb/restart.json)
