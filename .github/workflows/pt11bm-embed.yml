@@ -40,6 +40,7 @@ jobs:
           if [[ -f az/routes.npz ]]; then args=(--az az/routes.npz); fi
           python -u scripts/lexical11bm.py --teacher source --acquire --student student --evaluate lexical.json "${args[@]}"
           python scripts/lexical11bm.py --student student --anchors Apfel Tisch Kopf --words apple table head
+          python -u scripts/dictionary11bm.py --teacher source --evaluate dictionary.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -47,4 +48,5 @@ jobs:
           path: |
             transfer.log
             lexical.json
+            dictionary.json
           retention-days: 7
