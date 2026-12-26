@@ -1,0 +1,146 @@
+[
+  {
+    "text": "Mein Warenkorb liegt bei 32 Euro. Der Shop nimmt 5 Euro Porto und liefert ab 45 Euro gratis. Was zahle ich an Porto?",
+    "expect": "result",
+    "value": 5,
+    "field": null
+  },
+  {
+    "text": "Ab 60 € entfällt der Versand von 7 €. Die Ware kostet genau 60 €. Wie viel Versand wird abgebucht?",
+    "expect": "result",
+    "value": 0,
+    "field": null
+  },
+  {
+    "text": "Ich bestelle für 84 Euro. Porto wäre 9 Euro, ab 70 Euro ist die Lieferung frei. Wie hoch sind meine Versandkosten?",
+    "expect": "result",
+    "value": 0,
+    "field": null
+  },
+  {
+    "text": "Versandkostenfrei ab 50 Euro, darunter 3 Euro Porto. Was kostet der Versand für Bücher im Wert von 49 Euro?",
+    "expect": "result",
+    "value": 3,
+    "field": null
+  },
+  {
+    "text": "Der Warenwert beträgt 16 Euro. Erst ab 30 Euro ist der Versand kostenlos. Welchen Betrag muss ich fürs Porto überweisen?",
+    "expect": "missing",
+    "value": null,
+    "field": "porto"
+  },
+  {
+    "text": "Die Lieferung kostet 6 Euro und ist ab 55 Euro gratis. Was zahle ich für den Versand meiner Bestellung?",
+    "expect": "missing",
+    "value": null,
+    "field": "warenwert"
+  },
+  {
+    "text": "Ein Wagen rollt 11 Sekunden lang gleichmäßig mit 4 m/s. Wie viele Meter legt er zurück?",
+    "expect": "result",
+    "value": 44,
+    "field": null
+  },
+  {
+    "text": "Wie weit kommt der Bus in insgesamt 18 Sekunden, wenn er davon 5 Sekunden steht und sonst 9 m/s fährt?",
+    "expect": "result",
+    "value": 117,
+    "field": null
+  },
+  {
+    "text": "Mit konstant 12 m/s fährt der Zug 7 s ohne Pause. Welche Strecke schafft er?",
+    "expect": "result",
+    "value": 84,
+    "field": null
+  },
+  {
+    "text": "Die Fahrt dauert 15 s einschließlich eines Halts von 3 s. In Bewegung fährt die Bahn stets 8 m/s. Wie weit fährt sie?",
+    "expect": "result",
+    "value": 96,
+    "field": null
+  },
+  {
+    "text": "Unser Roller ist 13 Sekunden ohne Unterbrechung unterwegs. Wie lang ist der Weg bei gleichbleibendem Tempo?",
+    "expect": "missing",
+    "value": null,
+    "field": "tempo"
+  },
+  {
+    "text": "Das Rad fährt durchgehend 6 m/s. Wie viele Meter sind es bis zum Ende der Fahrt?",
+    "expect": "missing",
+    "value": null,
+    "field": "zeit"
+  },
+  {
+    "text": "Wie wahrscheinlich ist Plus bei einer Messung entlang X mit 10 % symmetrischem Fehler? | 0.6 -0.2 0.1",
+    "expect": "result",
+    "value": 0.74,
+    "field": null
+  },
+  {
+    "text": "Ich messe auf der Y-Achse. Mit welcher Wahrscheinlichkeit erhalte ich Minus bei 25 % symmetrischer Fehlerrate? | 0.1 -0.8 0.3",
+    "expect": "result",
+    "value": 0.7,
+    "field": null
+  },
+  {
+    "text": "Messrichtung Z, symmetrischer Fehler 40 %. Wie groß ist die Chance auf Plus? | -0.4 0.2 -0.5",
+    "expect": "result",
+    "value": 0.45,
+    "field": null
+  },
+  {
+    "text": "Beim Messen entlang X liegt die Fehlerquote bei 0 %. Wie wahrscheinlich ist das Ergebnis Minus? | 1.0 0.0 0.0",
+    "expect": "result",
+    "value": 0,
+    "field": null
+  },
+  {
+    "text": "Bei 12 % symmetrischem Messfehler interessiert mich die Wahrscheinlichkeit für Plus. | 0.2 0.4 0.6",
+    "expect": "missing",
+    "value": null,
+    "field": "achse"
+  },
+  {
+    "text": "Ich messe entlang Z mit 5 % symmetrischem Fehler. Wie wahrscheinlich ist der gesuchte Messausgang? | 0.3 0.2 0.5",
+    "expect": "missing",
+    "value": null,
+    "field": "ausgang"
+  },
+  {
+    "text": "Welche Farbe hat die Verpackung bei kostenlosem Versand ab 40 Euro?",
+    "expect": "unknown",
+    "value": null,
+    "field": null
+  },
+  {
+    "text": "Die Ware kostet 44 Euro, Porto 4 Euro. Laut Shop ist der Versand ab 40 Euro frei, laut Kasse erst ab 50 Euro. Was gilt?",
+    "expect": "unknown",
+    "value": null,
+    "field": null
+  },
+  {
+    "text": "Die Fahrt dauert insgesamt 4 s, davon hält der Bus 6 s. Wie weit kommt er mit 5 m/s?",
+    "expect": "unknown",
+    "value": null,
+    "field": null
+  },
+  {
+    "text": "Wie viel kostet eine Fahrkarte für 8 Kilometer?",
+    "expect": "unknown",
+    "value": null,
+    "field": null
+  },
+  {
+    "text": "Wie wahrscheinlich ist Plus auf der Z-Achse bei 10 % symmetrischem Fehler? | 0.9 0.9 0.9",
+    "expect": "unknown",
+    "value": null,
+    "field": null
+  },
+  {
+    "text": "Zeichne mir ein Koordinatensystem mit X und Y und markiere den Ursprung.",
+    "expect": "unknown",
+    "value": null,
+    "field": null
+  }
+]
