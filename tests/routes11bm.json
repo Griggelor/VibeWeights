@@ -1,0 +1,234 @@
+[
+  {
+    "text": "Wie weit liegen die zwei Koordinatenpaare auseinander? Bitte den euklidischen Abstand gleich quadrieren.",
+    "slot": 0
+  },
+  {
+    "text": "Wie viel Zaun braucht man rund um einen rechteckigen Garten?",
+    "slot": 1
+  },
+  {
+    "text": "Nimm für die Determinante der 2×2-Matrix das Produkt von links oben nach rechts unten und zieh das der anderen Diagonale ab.",
+    "slot": 2
+  },
+  {
+    "text": "Kannst du mir das Skalarprodukt der beiden Pfeile ausrechnen?",
+    "slot": 3
+  },
+  {
+    "text": "Wie viele sind es alles in allem?",
+    "slot": 4
+  },
+  {
+    "text": "Multipliziere die beiden Angaben miteinander.",
+    "slot": 5
+  },
+  {
+    "text": "Was bleibt vom Umsatz, wenn ich die laufenden Stückkosten und den festen Kostenblock bezahle?",
+    "slot": 6
+  },
+  {
+    "text": "Bilde nur über die ersten drei Einträge den arithmetischen Durchschnitt.",
+    "slot": 7
+  },
+  {
+    "text": "Wie steil verläuft die Tangente an die Parabel an dieser Stelle?",
+    "slot": 8
+  },
+  {
+    "text": "Welche y-Koordinate hat der Punkt auf dem Graphen der quadratischen Gleichung bei diesem x?",
+    "slot": 9
+  },
+  {
+    "text": "Verringere die erste Zahl um die zweite.",
+    "slot": 10
+  },
+  {
+    "text": "Ich hätte gern das Doppelte vom Anfangswert.",
+    "slot": 11
+  },
+  {
+    "text": "Wie teuer wird die Bestellung inklusive Versand und Bearbeitungsgebühr bei diesem Einzelpreis und dieser Stückzahl?",
+    "slot": 12
+  },
+  {
+    "text": "Beide rechteckigen Beete sollen je eine Einfassung bekommen. Welche Gesamtlänge muss ich kaufen?",
+    "slot": 13
+  },
+  {
+    "text": "Wie oft läuft der innere Schleifenrumpf bei dreieckiger Iteration?",
+    "slot": 14
+  },
+  {
+    "text": "Integriere die Gerade über das angegebene Intervall.",
+    "slot": 15
+  },
+  {
+    "text": "Bestimme den Flächeninhalt des Dreiecks anhand seiner Basis und der zugehörigen Höhe.",
+    "slot": 16
+  },
+  {
+    "text": "Wie viele Quadratmeter haben die zwei rechteckigen Zimmer in Summe?",
+    "slot": 17
+  },
+  {
+    "text": "Addiere ausschließlich die Einträge auf der Hauptdiagonalen der Matrix.",
+    "slot": 18
+  },
+  {
+    "text": "Wie schnell war ich im Schnitt, wenn du Fahrtdauer und Kilometerstandsdifferenz kennst?",
+    "slot": 19
+  },
+  {
+    "text": "Wie viel Papier bedeckt alle sechs Seiten des quaderförmigen Pakets ohne Überlappung?",
+    "slot": 20
+  },
+  {
+    "text": "Für zwei Stoffbahnen brauche ich noch eine Reserve für Schnittabfälle. Wie viel Stoff muss ich einplanen?",
+    "slot": 21
+  },
+  {
+    "text": "Jeden der vier Messpunkte einzeln ins Quadrat setzen, dann alles addieren.",
+    "slot": 22
+  },
+  {
+    "text": "Berechne den Kassenbon aus Flaschenanzahl und Preis pro Flasche, rechne das Pfand drauf und zieh den Nachlass ab.",
+    "slot": 23
+  },
+  {
+    "text": "Drei Runden außen um den rechteckigen Sportplatz ergeben welche Laufdistanz?",
+    "slot": 24
+  },
+  {
+    "text": "Wir teilen uns die Rechnung für zwei Artikel je zur Hälfte. Wie viel zahle ich?",
+    "slot": 25
+  },
+  {
+    "text": "Was ist das doppelte Volumen der Box?",
+    "slot": 26
+  },
+  {
+    "text": "Zum bisherigen Kilometerstand kommt die Fahrt in zwei Zeitabschnitten mit unverändertem Tempo. Wo steht der Zähler danach?",
+    "slot": 27
+  },
+  {
+    "text": "Addiere jeweils zwei Nachbarn zu einem Paar und gib mir das Quadrat der Differenz dieser Summen.",
+    "slot": 28
+  },
+  {
+    "text": "Wie viel bleibt aus dem Ticketverkauf am Samstag und Sonntag übrig, sobald die Saalmiete bezahlt ist?",
+    "slot": 29
+  },
+  {
+    "text": "Wir wählen aus jeder der vier Kategorien genau einen Eintrag. Wie viele Auswahlen gibt es?",
+    "slot": 30
+  },
+  {
+    "text": "Gib mir den Flächeninhalt des größeren der zwei rechteckigen Grundstücke.",
+    "slot": 31
+  },
+  {
+    "text": "Welcher Abstand ergibt sich, wenn wir den Sicherheitszuschlag zur vorgeschriebenen Mindestdistanz addieren?",
+    "slot": 32
+  },
+  {
+    "text": "Die quadratische Platte ist in zwei Stücke geteilt. Wie lang war ihre Kante, wenn beide Flächeninhalte bekannt sind?",
+    "slot": 33
+  },
+  {
+    "text": "Zwei Läufer starten gleichzeitig auf parallelen Bahnen. Wie weit liegt der schnellere nach der angegebenen Dauer vorn?",
+    "slot": 34
+  },
+  {
+    "text": "Wie lang ist die kürzere der beiden Routen mit dem Auto?",
+    "slot": 35
+  },
+  {
+    "text": "Um wie viele Kilometer unterscheiden sich die schon gefahrenen Distanzen?",
+    "slot": 36
+  },
+  {
+    "text": "Wie weit bin ich vor und nach dem Zwischenstopp insgesamt gefahren?",
+    "slot": 37
+  },
+  {
+    "text": "Mit welcher Wahrscheinlichkeit liefert eine Messung entlang der x-Achse den Eigenwert +1?",
+    "slot": 38
+  },
+  {
+    "text": "Wie wahrscheinlich ist das positive Resultat bei einer Messung von Pauli-Y?",
+    "slot": 39
+  },
+  {
+    "text": "Ich messe in der Rechenbasis Z. Welche Chance hat das Bit 0?",
+    "slot": 40
+  },
+  {
+    "text": "Wie groß ist die Nachweiswahrscheinlichkeit am hellen Port des Interferometers?",
+    "slot": 41
+  },
+  {
+    "text": "Berechne den Erwartungswert des Produkts der beiden Spinresultate im Singulett.",
+    "slot": 42
+  },
+  {
+    "text": "Wie oft stimmen die zwei Messergebnisse beim Singulett voraussichtlich überein?",
+    "slot": 43
+  },
+  {
+    "text": "Welchen Reinheitsgrad besitzt die Dichtematrix nach dem Verlust von Phasenkohärenz?",
+    "slot": 44
+  },
+  {
+    "text": "Welche CHSH-Zahl erreicht der gemischte Werner-Zustand?",
+    "slot": 45
+  },
+  {
+    "text": "Wie wahrscheinlich bleibt die Anregung im Kanal mit Amplitudendämpfung erhalten?",
+    "slot": 46
+  },
+  {
+    "text": "Bestimme für die Observable σₓ das mittlere Quadrat der Abweichung vom Erwartungswert.",
+    "slot": 47
+  },
+  {
+    "text": "Wie hoch ist nach dem depolarisierenden Kanal die Fidelity bezüglich |+⟩?",
+    "slot": 48
+  },
+  {
+    "text": "Für das Bellpaar Φ⁺ interessiert mich die Wahrscheinlichkeit, dass beide Seiten gleichzeitig +1 messen.",
+    "slot": 49
+  },
+  {
+    "text": "Kannst du mir aus den Messwerten den Median heraussuchen?",
+    "slot": -1
+  },
+  {
+    "text": "Wie lang ist die Diagonale eines Rechtecks?",
+    "slot": -1
+  },
+  {
+    "text": "Berechne das Kreuzprodukt der beiden Vektoren.",
+    "slot": -1
+  },
+  {
+    "text": "Gib die Nullstellen der Parabel an.",
+    "slot": -1
+  },
+  {
+    "text": "Wie viel Liter fasst der zylindrische Tank?",
+    "slot": -1
+  },
+  {
+    "text": "Bestimme den Eigenvektor zum kleinsten Eigenwert der Matrix.",
+    "slot": -1
+  },
+  {
+    "text": "Wie groß ist die Entropie des Werner-Zustands?",
+    "slot": -1
+  },
+  {
+    "text": "Übersetze den Satz über den Stoffverschnitt ins Dänische.",
+    "slot": -1
+  }
+]
