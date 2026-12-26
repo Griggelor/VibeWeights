@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from dataclasses import dataclass, replace
 from itertools import product
+import hashlib
 import json
 import math
 import re
@@ -199,7 +200,10 @@ def parse_task(text):
 
 
 def read_policy(path, anchor):
-    data = json.loads(path.read_bytes())
+    raw = path.read_bytes().replace(b'\r\n', b'\n')
+    if hashlib.sha256(raw).hexdigest() != '980591e0295e9f1451f205b93496dd04aa681eebc396007d36ef4c54b3669b78':
+        raise ValueError('Veränderte Rückfragegewichte.')
+    data = json.loads(raw)
     w = data.get('weights') if isinstance(data, dict) else None
     if (not isinstance(w, list) or len(w) != 5 or data.get('version') != 1
             or data.get('anchor') != anchor

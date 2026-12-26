@@ -14,7 +14,7 @@ from vibeweights.child11ba import Child
 from vibeweights.compiler11bb import verify_child
 from vibeweights.dialog11bb import lab
 from vibeweights.questions11bc import (Frame, DOMAINS, UNITS, candidates, decide,
-                                       parse_task, possibilities, select)
+                                       parse_task, possibilities, read_policy, select)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'docs/evidence/pt11'
@@ -296,9 +296,13 @@ def run():
     child, lesson, anchor = parent()
     training = fit()
     frozen = json.loads((OUT / 'policy.json').read_bytes())
-    if frozen != dict(version=1, anchor=anchor, **{k: training[k] for k in ('weights', 'threshold', 'control')}):
+    # Only the numerical rebuild may deviate slightly between BLAS kernels.
+    # All scored arms run on the byte-pinned policy and exact control selection.
+    pinned = read_policy(OUT / 'policy.json', anchor)
+    if (not np.allclose(pinned, training['weights'], rtol=0., atol=5e-11)
+            or any(training[k] != frozen[k] for k in ('control', 'threshold'))):
         raise ValueError('Policy changed after development')
-    model = child, lesson, training['weights'], training['threshold']
+    model = child, lesson, pinned, frozen['threshold']
     families = {}
     controls = training['control']
     for family in DOMAINS:

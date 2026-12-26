@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from study11bc import OUT, attempt, parent, policy, resolvable, verify_request
+from study11bc import OUT, parent, policy, resolvable, verify_request
 from studio11ay import ROOT, Studio
 from vibeweights.questions11bc import (Frame, candidates, decide, parse_task, read_policy,
                                        select)
@@ -82,7 +82,15 @@ class Questions(unittest.TestCase):
         self.assertNotEqual(select(options, self.weights), select(options, [-v for v in self.weights]))
         self.assertFalse(resolvable(f, {'halt': 'nie', 'tempo': 2, 'zeit': 3}))
         self.assertEqual(decide(f, self.reader, self.weights, allow_question=False)['kind'], 'unknown')
-        self.assertEqual(policy(), json.loads((OUT / 'policy.json').read_bytes()))
+        rebuilt = policy()
+        stored = json.loads((OUT / 'policy.json').read_bytes())
+        for a, b in zip(rebuilt.pop('weights'), stored.pop('weights'), strict=True):
+            self.assertAlmostEqual(a, b, delta=5e-11)
+        self.assertEqual(rebuilt, stored)
+        bad = self.folder / 'bad.json'
+        bad.write_bytes((OUT / 'policy.json').read_bytes() + b' ')
+        with self.assertRaises(ValueError):
+            read_policy(bad, self.anchor)
         with self.assertRaises(ValueError):
             read_policy(OUT / 'policy.json', 'mismatched')
 
