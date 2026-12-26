@@ -1,8 +1,8 @@
-name: PT11BN offline regression
+name: PT11BO offline regression
 on:
   push:
-    branches: [research/pt11bc-questions, research/pt11bl-continuity, research/pt11bm-learning, research/pt11bn-feedback]
-    paths: ['.github/workflows/pt11bc-check.yml', 'src/vibeweights/**', 'scripts/**', 'tests/**', 'studio/**', 'docs/evidence/pt11/questions11bc/policy.json']
+    branches: [research/pt11bc-questions, research/pt11bl-continuity, research/pt11bm-learning, research/pt11bn-feedback, research/pt11bo-inquiry]
+    paths: ['.github/workflows/pt11bc-check.yml', 'src/vibeweights/**', 'scripts/**', 'tests/**', 'studio/**', 'docs/evidence/pt11/questions11bc/policy.json', 'docs/evidence/pt11/inquiry11bo/decisions.json', 'docs/evidence/pt11/inquiry11bo/transfer.json', 'docs/evidence/pt11/inquiry11bo/filter.json', 'docs/evidence/pt11/inquiry11bo/rule.json', 'docs/evidence/pt11/inquiry11bo/study.json', 'docs/evidence/pt11/inquiry11bo/followup.json']
   workflow_dispatch:
     inputs:
       studio_run_id:
@@ -46,6 +46,13 @@ jobs:
           retention-days: 3
       - name: Check frozen question policy and retained routes
         run: |
+          python scripts/fit11bo.py --out "$RUNNER_TEMP/rule.json"
+          python scripts/filter11bo.py --out "$RUNNER_TEMP/filter.json"
+          python scripts/study11bo.py --out "$RUNNER_TEMP/study.json"
+          python scripts/transfer11bo.py --out "$RUNNER_TEMP/followup.json"
+          for file in rule filter study followup; do
+            cmp "docs/evidence/pt11/inquiry11bo/$file.json" "$RUNNER_TEMP/$file.json"
+          done
           python scripts/restart11bc.py
           python scripts/study11bc.py
           git diff --exit-code -- docs/evidence/pt11
@@ -90,6 +97,11 @@ jobs:
           python scripts/bridge11bn.py docs/evidence/pt11/feedback11bn/decisions.json --out "$RUNNER_TEMP/bridge.json"
           python scripts/listen11bn.py demo --pocket "$RUNNER_TEMP/pocket/model.vwp" --out "$RUNNER_TEMP/demo.vwp"
           python scripts/listen11bn.py listen "$RUNNER_TEMP/demo.vwp" data/clips/9.wav
+          key=$(python scripts/listen11bn.py show "$RUNNER_TEMP/demo.vwp" | python -c "import json,sys; print(json.load(sys.stdin)['heads'][0])")
+          python scripts/capsule11bo.py export "$RUNNER_TEMP/demo.vwp" "$key" --out "$RUNNER_TEMP/head.vwh"
+          python scripts/listen11bn.py forget "$RUNNER_TEMP/demo.vwp" "$key" --out "$RUNNER_TEMP/receiver.vwp"
+          python scripts/capsule11bo.py import "$RUNNER_TEMP/receiver.vwp" "$RUNNER_TEMP/head.vwh" --out "$RUNNER_TEMP/reunited.vwp"
+          cmp "$RUNNER_TEMP/demo.vwp" "$RUNNER_TEMP/reunited.vwp"
           python scripts/population11bn.py --model "$RUNNER_TEMP/pocket/model.vwp" --out "$RUNNER_TEMP/population.json"
           python scripts/trajectory11bm.py > "$RUNNER_TEMP/trajectory.json"
           python -c "import json,sys; print(json.load(open(sys.argv[1]))['correct_first'])" "$RUNNER_TEMP/trajectory.json"

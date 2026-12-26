@@ -110,6 +110,8 @@ def main():
     for name in ("export", "import", "trial"):
         command = commands.add_parser(name)
         command.add_argument("--out", type=Path, required=True)
+        if name == "import":
+            command.add_argument("--reserve", type=Path, help="Local N x 480 feature array (.npy)")
         if name == "trial":
             command.add_argument("--data", type=Path, default=Path("data"))
             command.add_argument("--model", type=Path, default=Path("tmp/bm/pocket/model.vwp"))
@@ -123,15 +125,26 @@ def main():
         print(json.dumps(report["totals"]))
         return
     population = Population.decode(args.model.read_bytes())
+    details = {}
     if args.command == "export":
         key = args.head
         body = export_head(population, key)
     else:
         with Path(args.capsule).open("rb") as source:
-            joined, key = import_head(population, source.read(SIZE+1))
+            capsule = source.read(SIZE+1)
+        if args.reserve is None:
+            joined, key = import_head(population, capsule)
+        else:
+            import numpy as np
+            from vibeweights.protect11bo import protect
+            reserve = np.lib.format.open_memmap(args.reserve, mode="r")
+            if args.reserve.stat().st_size != reserve.offset + reserve.nbytes:
+                raise ValueError("unexpected data after reserve")
+            joined, key, count, shift = protect(population, capsule, reserve)
+            details = dict(reserve_changes_before=count, reserve_changes_after=0, shift=shift)
         body = joined.encode()
     save(args.out, body)
-    print(json.dumps(dict(head=key, bytes=len(body), sha256=sha256(body).hexdigest())))
+    print(json.dumps(dict(head=key, bytes=len(body), sha256=sha256(body).hexdigest(), **details)))
 
 
 if __name__ == "__main__":
