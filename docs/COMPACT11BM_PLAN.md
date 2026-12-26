@@ -1,0 +1,14 @@
+# PT11BM · Direkter Transfer des Sprachrouters
+
+Ausgangsstand 27ab5359. Vor der Auswertung eingefrorenes Ziel ist ein eigenständiges Kind mit allen 50 Sprachrouten aus BA und den zwölf numerischen Köpfen aus BA und BB. Nur die beiden gespeicherten Zustände dürfen in die Konstruktion eingehen. Keine Beispieltexte, Antworten, Aufrufe des Lehrers, Gradienten oder Kalibrierung. Die Zuordnungen der vorhandenen Merkmale bleiben Wissen des Spenders. Andere BB-Funktionen wie Video und Notizen gehören nicht zum Ziel. Der Übertragungsweg sagt nichts über freie Textgenerierung oder die Entstehung der ursprünglichen Gewichte aus.
+
+## Annahme und Gegenprobe
+
+Die 6.744 Richtungsvektoren der BA-Zuordnung enthalten exakt gleiche Zeilen mit teils verschiedenen Skalen. Die Struktur soll sich durch Inhaltsvergleich selbst ergeben. Wir teilen identische Richtungen und behalten Skalen und Auswertungsreihenfolge exakt bei. Der Empfänger verwendet diese gemeinsam genutzten Gewichte direkt. Wir vergleichen die kleinere verlustfreie Darstellung der Skalen (direkt oder indirekt nach Dateiumfang) mit einer dichten int8-Matrix samt binären float64-Skalen und denselben Metadaten unter demselben LZMA-Codec. Falls der einfache Codec allein reicht, ist der zusätzliche Platzgewinn entsprechend klein. Getrennt messen wir Datei und Zahl der tatsächlich gehaltenen Richtungsgewichte. Keine Zusage zu Laufzeit oder Gesamt-RAM. Eine zyklische Vertauschung der Ausgangskanten ohne Umbenennung muss die Zuordnung deutlich schädigen.
+
+## Entscheidung
+
+- Weniger als 40 % der ursprünglichen Dateigröße von BA und BB zusammen, weniger als die dichte Binärreferenz und höchstens halb so viele Richtungsgewichte wie BA. Für den Vergleich mit BA und BB zusätzlich den Umfang der tatsächlich übernommenen Felder ausweisen.
+- Alle Richtungen und Skalen verlustfrei, alle 378 historischen Routen erhalten. Entscheidungen einschließlich Status und Abstand auf Altbestand, BB-Fragen und neuen unabhängig erstellten Fällen identisch zur Referenz. Keine Anpassung nach Einsicht. Fehler bei erzwungener Wahl, bei beantworteten Fällen und bei Ablehnungen separat melden. Für die Negativkontrolle mindestens Halbierung der korrekten Zuweisungen auf den 48 alten Physikfragen.
+- Nach Neustart nur Laufzeit und Kind im leeren Verzeichnis, isolierter Python-Interpreter ohne Projektimporte, Dateizugriff und Netz nach Initialisierung überwacht. Unbeschriftete Aufgaben, externe Auswertung. Zwölf Rechenköpfe bei 1.024 neuen gleichverteilten Punkten (NumPy 116211) und 81 Rasterpunkten einschließlich Rändern unverändert und je unter 0,03 RMSE gegen unabhängige Matrixrechnung. Sonst kein erfolgreicher Transfer.
+- Beschädigte Zustände und falsche Ausgangsstände ablehnen. Keine automatische Ablösung des geschützten Pfads. Der feste Schwellenwert von BB wird mit übertragen und unabhängig von seinem Abschneiden beibehalten.
