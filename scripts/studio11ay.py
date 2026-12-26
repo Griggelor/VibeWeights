@@ -3,6 +3,7 @@ import os
 for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):
     os.environ[k]='1'
 import argparse,base64,io,json,platform,re,secrets,socket,sys,threading,time,wave,webbrowser
+import shutil,tempfile
 from datetime import datetime
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -99,11 +100,27 @@ class Studio:
         key='s-'+secrets.token_hex(12)
         s=self.model
         p=self.local/(key+'.npz')
-        token=write(p,*s.export())
-        read(p,token)
-        row=dict(label=label.strip(),step=s.plan.t,seed=s.seed,mode=s.plan.mode,
-                 date=datetime.now().strftime('%d.%m.%Y %H:%M'),token=token,parent=self.current)
-        save_json(p.with_suffix('.json'),row)
+        # Publish the catalogue entry only after a verified exclusive write.
+        # A failed attempt must not remove an existing snapshot with the same key.
+        meta=p.with_suffix('.json')
+        if meta.exists():
+            raise FileExistsError(meta)
+        with tempfile.TemporaryDirectory(dir=self.local) as folder:
+            temp=Path(folder)/p.name
+            token=write(temp,*s.export())
+            row=dict(label=label.strip(),step=s.plan.t,seed=s.seed,mode=s.plan.mode,
+                     date=datetime.now().strftime('%d.%m.%Y %H:%M'),token=token,parent=self.current)
+            target=p.open('xb')
+            try:
+                with target,temp.open('rb') as src:
+                    shutil.copyfileobj(src,target)
+                read(p,token)
+                save_json(temp.with_suffix('.json'),row)
+                temp.with_suffix('.json').replace(meta)
+            except BaseException:
+                if not meta.exists():
+                    p.unlink(missing_ok=True)
+                raise
         self.row,self.current=row,key
         return self.state()
 

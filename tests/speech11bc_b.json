@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Ein Wagen fährt 7 Sekunden lang konstant mit 4 m/s. Wie viele Meter legt er zurück?",
+    "expect": "result",
+    "value": 28
+  },
+  {
+    "text": "Ich beobachte einen Wagen 12 Sekunden lang. Er fährt konstant mit 3 m/s, hält nach 5 Sekunden an und steht dann still. Wie weit kommt er in dieser Zeit in Metern?",
+    "expect": "result",
+    "value": 15
+  },
+  {
+    "text": "Der Wagen rollt gleichmäßig 9 Sekunden lang. Wie viele Meter schafft er dabei?",
+    "expect": "missing",
+    "value": null
+  },
+  {
+    "text": "Wie viel Porto zahle ich für eine Bestellung über 48 Euro? Ab 48 Euro ist der Versand kostenlos, sonst kostet er 6 Euro.",
+    "expect": "result",
+    "value": 0
+  },
+  {
+    "text": "Der Händler verlangt 4 Euro Porto und liefert ab 35 Euro versandkostenfrei. Was kostet der Versand bei einem Warenwert von 32 Euro?",
+    "expect": "result",
+    "value": 4
+  },
+  {
+    "text": "Ab 60 Euro Bestellwert entfällt das Porto, darunter beträgt es 5 Euro. Wie viel Porto fällt für meine Bestellung an?",
+    "expect": "missing",
+    "value": null
+  },
+  {
+    "text": "Wie wahrscheinlich ist die Anzeige Plus bei einer Messung auf der X-Achse mit 10 Prozent symmetrischem Anzeigefehler? Blochvektor | 0.6 -0.2 0.3",
+    "expect": "result",
+    "value": 0.74
+  },
+  {
+    "text": "Ich messe entlang der Y-Achse. Mit welcher Wahrscheinlichkeit zeigt das Gerät Minus an, wenn der symmetrische Anzeigefehler 20 Prozent beträgt? Blochvektor | 0.2 -0.5 0.4",
+    "expect": "result",
+    "value": 0.65
+  },
+  {
+    "text": "Wie groß ist die Wahrscheinlichkeit für die Anzeige Minus bei einer Messung auf der Z-Achse mit einem unbekannten symmetrischen Anzeigefehler? Blochvektor | -0.1 0.2 0.8",
+    "expect": "missing",
+    "value": null
+  },
+  {
+    "text": "Ein Wagen fährt 8 Sekunden lang konstant mit 6 m/s. Wie oft dreht sich ein Rad mit 2 Metern Umfang ohne Schlupf?",
+    "expect": "unknown",
+    "value": null
+  },
+  {
+    "text": "Wie hoch ist der Warenwert ohne Versand, wenn die Rechnung über 41 Euro bereits 5 Euro Porto enthält?",
+    "expect": "unknown",
+    "value": null
+  },
+  {
+    "text": "Ein Punkt liegt bei X = 3 und Y = 4. Welche Koordinaten hat sein Spiegelbild an der X-Achse?",
+    "expect": "unknown",
+    "value": null
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Der Wagen rollt gleichmäßig mit 7 m/s für 9 Sekunden. Welche Strecke legt er zurück?",
+    "expect": "result",
+    "value": 63
+  },
+  {
+    "text": "Ich beobachte den Wagen 12 Sekunden lang. Nach 5 Sekunden mit konstant 4 m/s hält er an und bleibt stehen. Wie weit kam er?",
+    "expect": "result",
+    "value": 20
+  },
+  {
+    "text": "Wie weit fährt der Wagen bei konstant 6 m/s bis zum Ende der Fahrt?",
+    "expect": "missing",
+    "value": null
+  },
+  {
+    "text": "Ab 35 Euro Warenwert entfällt das Porto, sonst kostet der Versand 4 Euro. Was zahle ich für den Versand bei genau 35 Euro Warenwert?",
+    "expect": "result",
+    "value": 0
+  },
+  {
+    "text": "Mein Einkauf kostet 27 Euro. Der Laden versendet ab 30 Euro kostenlos und verlangt darunter 5 Euro Porto. Wie hoch sind meine Versandkosten?",
+    "expect": "result",
+    "value": 5
+  },
+  {
+    "text": "Unter 50 Euro Warenwert fallen 6 Euro Porto an, ab 50 Euro ist der Versand frei. Was kostet mich der Versand meiner Bestellung?",
+    "expect": "missing",
+    "value": null
+  },
+  {
+    "text": "Wie wahrscheinlich ist die Anzeige Plus bei einer Messung auf der X-Achse mit 10 Prozent symmetrischem Anzeigefehler? Blochvektor | 0.6 -0.3 0.2",
+    "expect": "result",
+    "value": 0.74
+  },
+  {
+    "text": "Die Anzeige vertauscht beide Ausgänge symmetrisch in 20 Prozent der Fälle. Mit welcher Wahrscheinlichkeit lese ich bei der Y-Messung Minus ab? Blochvektor | 0.1 -0.5 0.3",
+    "expect": "result",
+    "value": 0.65
+  },
+  {
+    "text": "Bei einer Messung auf der Z-Achse kommt ein symmetrischer Anzeigefehler vor. Wie wahrscheinlich ist die Anzeige Plus? Blochvektor | -0.2 0.4 0.7",
+    "expect": "missing",
+    "value": null
+  },
+  {
+    "text": "Der Wagen beschleunigt in 8 Sekunden gleichmäßig von 2 m/s auf 10 m/s. Wie groß ist seine Beschleunigung?",
+    "expect": "unknown",
+    "value": null
+  },
+  {
+    "text": "Mein Paket nach Porto wiegt 3 Kilogramm. Was wiegen fünf solche Pakete zusammen?",
+    "expect": "unknown",
+    "value": null
+  },
+  {
+    "text": "Wie lautet der Bildpunkt nach Spiegelung an der X-Achse bei einem Ausgangspunkt von Plus 3 und Minus 2?",
+    "expect": "unknown",
+    "value": null
+  }
+]

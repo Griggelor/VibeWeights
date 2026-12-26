@@ -64,6 +64,7 @@ jobs:
           path: data
           github-token: ${{ github.token }}
       - run: |
+          python scripts/study11bk.py
           python tests/browser11bc.py
           mkdir shots
           python scripts/studio11ay.py --port 8735 --no-browser &

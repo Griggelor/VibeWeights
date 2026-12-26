@@ -1,0 +1,7 @@
+# BC4 · Getrennte Folgeprobe für freie Formulierungen
+
+Der eingefrorene Hauptversuch erkannte keine der neun fachlichen Anfragen seines zweiten Autors. Sie gelten ab jetzt ausschließlich als Entwicklungsbeispiele für einen separaten manuellen Leser. Der erste Bericht und die ursprüngliche Grammatik bleiben unverändert.
+
+Zwei andere Agenten haben je zwölf weitere Texte verfasst. Sie haben keine Fragen des ersten Autors und keine Grammatik zur Ausgestaltung erhalten. Die Texte werden erst nach dem Einfrieren des Lesers geöffnet. Alle Autoren arbeiten mit verwandten KI-Modellen. Keine Annahme statistischer Unabhängigkeit und keine Übernahme ohne weitere Tests.
+
+Unveränderte fünf Gewichte der Rückfragewahl, gleiche Messvorschrift und gleiche Aufgabenfamilien. Veränderte Interpretation von Größen, Ausnahmen und gebräuchlichen Einheiten. Keine Textsuche nach vollständigen Fragen und keine abgespeicherten Referenzlösungen im Laufzeitpfad. Konservative Entscheidung bei Mehrdeutigkeit. Getrennt messen, ob Ergebnis, notwendige Rückfrage oder Nichtzuständigkeit stimmen. Toleranz 1e-8. Die Erwartung „Rückfrage“ misst nur den Handlungstyp, keine Qualität der Frage. Pro Autor mindestens sechs von neun Fachfällen richtig, keine falsche direkte Zahl und keine Annahme der drei fachfremden Fälle. Nach erster Auswertung keine Nachbesserung an diesen Autoren. Kleine CPU-Probe unter zehn Sekunden, keine externe Hilfe.

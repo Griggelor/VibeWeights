@@ -51,6 +51,11 @@ class Frame:
             raise ValueError('Bitte mindestens eine Angabe machen.')
         for key, value in self.facts.items():
             allowed = DOMAINS[self.family].get(key, ())
+            # The separate prose reader may supply a *known* decimal quantity.
+            # Unobserved alternatives stay on the original integer grid.
+            if type(value) is float and key in UNITS and allowed:
+                if 0 <= value <= max(n for n in allowed if type(n) is int):
+                    continue
             if type(value) not in (int, str) or value not in allowed:
                 raise ValueError('Angabe außerhalb des Versuchsbereichs.')
         if len(self.vector) != (3 if self.family == 'messnotiz' else 0):
