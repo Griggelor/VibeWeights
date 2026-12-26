@@ -2,6 +2,16 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## Prioritätsentscheidung nach PT11BO · 26. Dezember 2026
+
+[Stand 17e5dd4d](https://github.com/Griggelor/VibeWeights/commit/17e5dd4dce72a3b1070442215ce9c28d72e38e91) · [Forschungsziel und Übergabe](MODULAR_COMPETENCE_TRANSFER.md) · [Roadmap](ACTIVE_ROADMAP.md) · [Backlog](BACKLOG.md)
+
+Der Projektinitiator priorisiert die parallele Ausbildung kleiner Spezialisten, ihre Kombination in einer größeren Population und spätere individuelle Upgrades. Vier Stufen führen von identischer Basis über auseinanderentwickelte Verwandte und unterschiedliche Architekturen zur autonomen evolutionären Population.
+
+Der [Geschwisterversuch](SIBLINGS11BO_RESULTS.md) erreichte in allen 20 Aufteilungen denselben Endstand wie die gemeinsame Aufnahme. In 14 Fällen wurde ein Kopf übertragen. Die [Empfängerprüfung](PROTECT11BO_RESULTS.md) verfehlte im zweiten Durchlauf den Schutz früherer Fähigkeiten. Damit bleibt offen, ob eine bessere Version selektiv und dauerhaft wirkt und wie viel Lernaufwand sich bei größeren Modellen einsparen lässt.
+
+Für PT11BP wird ein Vergleich von Ersatz, Ergänzung, unverändertem Modell und lokalem Nachlernen vorgeschlagen. Bei Rücknahme des Upgrades muss ein später unabhängig gelernter Kopf erhalten bleiben. Diese Entscheidung ändert die Planung. Es gab in diesem Schritt keinen neuen Modelllauf und keine Änderung am Studio.
+
 ## Entwicklungsrunde PT11BO
 
 **26. Dezember 2026** · [Ausgang dc8c623f](https://github.com/Griggelor/VibeWeights/commit/dc8c623f9916f1718a86c303d6175e4f25e886db) · [Vorabplan](PT11BO_PLAN.md) · [Code 8f67c11c](https://github.com/Griggelor/VibeWeights/commit/8f67c11c296db1e88f2e13267d33997d179be891) · [Ergebnisse](PT11BO_RESULTS.md) · [Nachbau](COURSE11BO.md) · [Evidenz](evidence/pt11/inquiry11bo/)

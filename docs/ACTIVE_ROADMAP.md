@@ -4,7 +4,9 @@
 
 **Fünfte Entwicklungsrunde PT11BO.** [Ergebnisse](PT11BO_RESULTS.md) · [Lokal ausführen](COURSE11BO.md) · [Messdaten](evidence/pt11/inquiry11bo/) · [GitHub-Prüfung](https://github.com/Griggelor/VibeWeights/actions/runs/52013454318). Die erste Regel zur Fragewahl scheiterte bei unzuverlässigem Unterricht. Auf einer weiteren getrennten Wortliste reduzierte ein erlernter lokaler Filter die falschen Vorschläge von acht auf drei bei vier zusätzlichen Lücken. Zwei getrennt weiterlernende Nachfolger einer eingefrorenen Basis können einen eigenen Hörkopf in 5.232 Byte weitergeben und wieder entfernen. Der Empfänger verlor trotz Gegenprüfung frühere Treffer. Die Laborpfade sind von Studio getrennt. [Ausgang PT11BN](PT11BN_RESULTS.md)
 
-**Nächste Priorität.** Der Schüler soll aus tatsächlicher späterer Nutzung einschätzen, ob eine Lektion ihren Preis wert ist. Beim Hören muss er mit beschränktem Speicher auch solche Erfahrungen bewahren, für die kein eigener Spezialist aufgenommen wurde. Für beide Aufgaben fehlt der Nachweis auf neuen, natürlich verbundenen Beobachtungen. Die Übernahme in die aktive Population bleibt offen.
+**Zentrale Forschungspriorität ab 26. Dezember 2026 · [Modulare, evolutionäre Kompetenzassimilation](MODULAR_COMPETENCE_TRANSFER.md).** Kleine Lernende sollen parallel Fähigkeiten erwerben. Eine größere Population soll diese kombinieren und einzelne Fähigkeiten aktualisieren können, ohne das gesamte Modell neu zu trainieren. Wie sie sich spezialisiert, bleibt offen. PT11BO zeigt die Aufnahme einzelner Hörköpfe bei identischer Basis. Der selektive Ersatz einer nützlichen Fähigkeit und die Skalierung auf ein generatives Sprachmodell sind offen.
+
+**Nächster Versuchsvorschlag PT11BP.** Einen vorhandenen Spezialisten verbessern, danach unabhängig weiterlernen und nur das Upgrade zurücknehmen. Mit begrenztem Speicher auch Erfahrungen ohne eigenen Spezialisten schützen. Im Sprachpfad den Wert einer Lektion anhand tatsächlicher späterer Nutzung prüfen. Neue Personen und natürlich verbundene Beobachtungen bleiben für eine Bestätigung erforderlich.
 
 **Woran man einen Durchbruch erkennen würde.** Nach mehreren Fachwechseln lernt dieselbe Population mit weniger Hilfe eine ihr fremde Regel, nutzt sie in freier Sprache, behält frühere Fähigkeiten und kann eine falsche Regel gezielt widerrufen. Gibt man ihr neu entwickeltes Lernverfahren einem frischen Schüler, lernt auch dieser schneller. Zusätzliche Experten verbessern den Ertrag pro Ressource oder erschließen Fähigkeiten, die bei gleicher Rechenzeit sonst fehlen. Diese Aussagen brauchen getrennte Kontrollen und am Ende einen gemeinsamen Lauf.
 
@@ -83,6 +85,17 @@ Die Kürzel ordnen Versuche und Ergebnisse. P0 bezeichnet die erste gemeinsame V
 | **P1 · PT11BI** | Freie, mehrturnige Sprache und überprüfbare Herleitungen mit dem lernenden Sprachpfad. Frühe kleine Textprobe bereits bei BC, später tokenweiser EpiC-Vergleich, gesprochener Unterricht, Bild, Film und Recherche. In BI2 die Wahl einer gezielten Fachfrage und den Nutzen des festen Lehrers prüfen. | Geänderte Modellgewichte müssen neue Antworten oder begründete Enthaltungen ohne Beispielabruf bewirken. Separat zeigen, welchen Anteil Sprachmodell, Spezialisten und externe Werkzeuge haben. |
 | **P2 · PT11BJ** | Langzeitunterricht, kontrolliertes Wachstum und lokale Ressourcenmessung. Aufwand ab BC mitführen. In BJ2 Personalisierung und externe Hilfe über wiederkehrende Aufgaben messen. Minimale und adaptive Wiederholung gegen Lernen ohne Wiederholung prüfen. Präzision, Lernrate und Speicherorganisation getrennt variieren. | Mit zunehmender Erfahrung bessere Übertragung oder weniger Aufwand für gleiche Qualität. Ressourcen und Fehlerraten über die gesamte Serie ausweisen. |
 | **PT11BK** | Den besten belegten Stand in einem unterbrechbaren gemeinsamen Lernlauf prüfen. Komponenten einzeln abschalten und dieselben Ausgangsstände erneut benutzen. | Die Freigabe zur nächsten Schulstufe folgt dem gemeinsamen Nachweis. Bei Lücken nur die betroffene Aussage zurückstellen. |
+
+### Vier Stufen der Kompetenzassimilation
+
+| Stufe | Stand | Kriterium für den nächsten Nachweis |
+|---|---|---|
+| 1 · Identische Basis | Teilnachweis PT11BO | Ein Upgrade verbessert unbekannte Fälle. Frühere Fähigkeiten bleiben innerhalb vorab festgelegter Verlustgrenzen. Nach Rücknahme bleibt später unabhängig Gelerntes erhalten. |
+| 2 · Gemeinsame Abstammung | Offen | Trotz veränderter innerer Gewichte und Strukturen gelingt die Anpassung mit weniger Aufwand als lokales Nachlernen bei gleicher Qualität. |
+| 3 · Unterschiedliche Architekturen | Offen | Eine erlernte Übersetzung vermittelt dauerhaft nutzbare Fähigkeiten. Der Empfänger löst neue Aufgaben auch ohne Quelle und gespeicherte Antworten. |
+| 4 · Evolutionäre Population | Langzeitziel | Lernende erkennen Lücken, entwickeln und kombinieren Spezialisten und vererben auch bessere Lernverfahren. Mehrere Generationen übertreffen Kontrollen ohne Austausch und mit festen Regeln bei gleichem Aufwand. |
+
+[Versuchsplan und Einstieg für PT11BP](MODULAR_COMPETENCE_TRANSFER.md) · [Arbeitspakete](BACKLOG.md). Die folgenden Vergleiche zu Empfängerschutz, Lernverfahren, freier Sprache und Ressourcen bleiben Teil des Nachweises.
 
 ### Folgerungen aus PT11BO
 

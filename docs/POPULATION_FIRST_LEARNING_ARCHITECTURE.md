@@ -1,6 +1,8 @@
 # VibeWeights — populationszentriertes Gesamtkonzept
 Nutzerpräzisierung 13.12.2026 · verbindliche Synthese und Priorisierung der Vision v0.5, Architektur v0.6, des evolutionären Populationsvertrags und des LLM Generator Model (LGM). Zielarchitektur, keine Behauptung einer bereits abgeschlossenen Implementierung.
 
+**Fortschreibung vom 26. Dezember 2026.** [Modulare, evolutionäre Kompetenzassimilation](MODULAR_COMPETENCE_TRANSFER.md) verbindet die bisherigen Ziele mit der [aktuellen Roadmap](ACTIVE_ROADMAP.md). Spezialisten sollen in derselben Population getrennt lernen, zusammenwirken und einzeln aktualisiert werden können. Freie Sprache und der geschützte Weltbildkern bleiben Teil des Ziels. Die folgenden datierten Angaben beschreiben den damaligen Stand.
+
 **Nutzerentscheidung 13.12.2026:** [Evolutionäres Lernen aus Sprache](EVOLUTIONARY_CONVERSATIONAL_LEARNING.md) hat nun Forschungspriorität. Freie Konversation, sprachliche Fakten, Korrektur und semantischer Transfer im gemeinsamen evolutionären Environment; isolierte Numerik nur technische Grundlage.
 
 **Status und Zielbild 13.12.2026:** [Assimilationsstand und reale Sprachnachweise](ASSIMILATION_TARGET_AND_STATUS.md). Erhalt der eigenen Architektur, sofortiger Wissenszugang, langfristige evolutionäre Sprachkompetenz und Generator als zusätzlicher Geburtsweg. Kein automatischer Erfolg aus technischer Reproduktion.

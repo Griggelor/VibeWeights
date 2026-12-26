@@ -6,6 +6,22 @@
 
 Die [Arbeitsteilung](ACTIVE_ROADMAP.md#arbeitsteilung-im-projekt) gilt für alle Aufgaben. In den Versuchsberichten Vorgaben des Projektinitiators, Beiträge von ChatGPT und selbst entstandene Fähigkeiten getrennt belegen.
 
+## PT11BP · Selektives Upgrade und Rücknahme
+
+[Vier Stufen und Versuchsplan](MODULAR_COMPETENCE_TRANSFER.md) · [Roadmap](ACTIVE_ROADMAP.md). Vorschlag für die nächste Runde. Die folgenden Schritte konkretisieren bestehende Aufgaben und ändern die Pilotzählung nicht.
+
+- [ ] **Ausgangsstand sichern.** BO auf gemeinsamer Basis nachstellen. Prüfmaterial, Gewinnziel, erlaubte Einzelverluste, Budget und Abbruchkriterien vor Auswahl des Kandidaten festlegen. Bekannte Stimmen von unabhängiger Bestätigung trennen.
+- [ ] **Gezielt ersetzen.** Eine nützliche Version A1 durch A2 ersetzen. Unveränderten Empfänger, zusätzlich aufgenommenen Kopf und lokales Nachlernen vergleichen. Auch einen schlechteren Kandidaten prüfen. Antworten mit abgeschaltetem A2 messen.
+- [ ] **Früheres Können schützen.** Die Verluste der BO-Reihe mit Versatz 700 untersuchen. Zufällige und gezielt verkleinerte Reserve bei gleichem Speicher gegen die volle Reserve prüfen. Stimmen ohne eigenen Kopf gesondert bewerten.
+- [ ] **Rücknahme nach weiterem Lernen.** Nach A2 eine unabhängige Fähigkeit B lernen, neu starten und nur A2 durch A1 ersetzen. Mit einem Lauf A1 plus B ohne Upgrade vergleichen. Persönliche Zustände, Kern und andere Köpfe prüfen. Doppelte, veraltete, beschädigte und unpassende Lieferungen sowie einen Abbruch testen.
+- [ ] **Sprachpfad und Aufwand.** Neue Lektionen frei anwenden, eine davon revidieren und die spätere Nutzung zählen. Lokalen Filter und Häufigkeitsregel vergleichen. Kosten für Lernen, Suche, Kontrolle, Speicher und tatsächliche Nutzung mitführen.
+
+### Weitere Forschungsziele
+
+- [ ] **Stufe 2.** Bei wachsender Abweichung vom gemeinsamen Vorfahren die Anpassung gegen Adapter und lokales Lernen prüfen.
+- [ ] **Stufe 3.** Zwischen verschiedenen Architekturen übertragen. Wirkung nach Entfernung von Quelle und Cache gegen gleich teuren Unterricht und vertauschte Verbindungen messen.
+- [ ] **Stufe 4.** Über Generationen selbst gewählte Partner, konkurrierende Spezialisten und vererbte Lernverfahren gegen zufällige Partnerwahl, feste Verfahren und fehlenden Austausch vergleichen.
+
 ## Reihenfolge nach dem Review
 
 Die [fünfte Runde BO](PT11BO_RESULTS.md) baut auf [BN](PT11BN_RESULTS.md) auf. [Nachbau](COURSE11BO.md) · [Prüfprotokoll](evidence/pt11/inquiry11bo/verification.json). 13 von 18 Pilotaufgaben bleiben abgeschlossen. Die fünf übrigen Gesamtaufgaben erfordern weitere unabhängige Prüfungen.

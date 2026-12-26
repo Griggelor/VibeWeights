@@ -1,6 +1,8 @@
 # VibeWeights — Zielbild und Assimilationsstand
 13.12.2026 · verbindliche Nutzerpriorität: sprachlich-semantisches Lernen aus Konversation, evolutionäre Expertenpopulation; zusammenfassender Status zu dev475. Bestehende fünf Ziele, Architektur und Abnahmegates unverändert. Kein neuer monolithischer Agent, keine zweite Runtime.
 
+**Fortschreibung vom 26. Dezember 2026.** [Modulare, evolutionäre Kompetenzassimilation](MODULAR_COMPETENCE_TRANSFER.md) verbindet die bisherigen Ziele mit der [aktuellen Roadmap](ACTIVE_ROADMAP.md). Spezialisten sollen in derselben Population getrennt lernen, zusammenwirken und einzeln aktualisiert werden können. Freie Sprache und der geschützte Weltbildkern bleiben Teil des Ziels. Die folgenden datierten Angaben beschreiben den damaligen Stand.
+
 ## Klares Zielbild
 Ein täglich nutzbares, selbstorganisierendes neuronales Ökosystem, das durch normale freie Konversation, Recherche und eigene Erfahrung dauerhaft mehr weiß und kann. Heterogene neuronale Experten kommunizieren latent, beteiligen sich dezentral und bilden variable überlappende Gruppen; Sprache ist Ein-/Ausgabe und Lernquelle, nicht eine zentrale Denksteuerung. Bestehende vier rekursive Ebenen, unabhängige Ergebnisprüfung, getrennte technische Ressourcensteuerung. Der Nutzer muss nicht manuell Trainingsbeispiele, Experten oder Lernalgorithmen auswählen.
 
