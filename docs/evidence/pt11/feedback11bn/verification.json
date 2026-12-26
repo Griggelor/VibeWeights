@@ -287,5 +287,82 @@
     "differing_model_digests": 114,
     "all_other_report_fields_equal": true
   },
-  "posthoc_protocol": "Re-run each budget 0 to 12 with the target rule. At budget 12 separately replace each one answer with the lexicographically first incorrect German anchor, then restore and check the original cost. Weight 5."
+  "posthoc_protocol": "Re-run each budget 0 to 12 with the target rule. At budget 12 separately replace each one answer with the lexicographically first incorrect German anchor, then restore and check the original cost. Weight 5.",
+  "test_runs": {
+    "code": "680b62ba0d7143a5615ac39ac45049c9c7e88a44",
+    "environments": {
+      "local": "Linux x86_64, Python 3.12.16, NumPy 2.3.5, 1 BLAS thread, selected working copy",
+      "github": "Ubuntu GitHub Actions, Python 3.12, NumPy 2.3.5, full checkout, see .github/workflows/pt11bc-check.yml"
+    },
+    "completed_unittest_suites": [
+      {
+        "environment": "local",
+        "command": "python -m unittest discover -s tests -p 'test_*11bn.py'",
+        "total": 30,
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 1.766,
+        "observed_warnings": [],
+        "aborted": false,
+        "hung": false
+      },
+      {
+        "environment": "local",
+        "command": "python -m unittest discover -s tests -p 'test_*11*.py'",
+        "total": 226,
+        "passed": 226,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 23.62,
+        "observed_warnings": [],
+        "aborted": false,
+        "hung": false
+      },
+      {
+        "environment": "github",
+        "command": "python -m unittest discover -s tests -p 'test_*11*.py'",
+        "total": 1202,
+        "passed": 1202,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 61.681,
+        "observed_warnings": [],
+        "aborted": false,
+        "hung": false
+      },
+      {
+        "environment": "github",
+        "command": "python tests/reviewstudio11bl.py",
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 8.892,
+        "observed_warnings": [],
+        "aborted": false,
+        "hung": false
+      },
+      {
+        "environment": "github",
+        "command": "python tests/lineage11bl.py",
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "seconds": 5.063,
+        "observed_warnings": [],
+        "aborted": false,
+        "hung": false
+      }
+    ],
+    "browser_and_integration": {
+      "workflow_step": "Studio, lineage and browser regression",
+      "seconds": 124,
+      "result": "success",
+      "startup": "First HTTP readiness probe on 127.0.0.1:8735 preceded server readiness. Automatic retry succeeded. Chrome checks completed.",
+      "commands": ".github/workflows/pt11bc-check.yml"
+    },
+    "platforms_not_run": "No Windows or Strix Halo runner in this experiment."
+  }
 }
