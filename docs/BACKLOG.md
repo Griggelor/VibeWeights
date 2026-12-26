@@ -1,6 +1,6 @@
-# VibeWeights · Backlog nach PT11BN
+# VibeWeights · Backlog nach PT11BO
 
-**26. Dezember 2026 · Vierte Entwicklungsrunde** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
+**26. Dezember 2026 · Fünfte Entwicklungsrunde** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
 
 [Ergebnisse BC bis BK](PT11BC_RESULTS.md) · [Nachbau](COURSE11BC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/807bd4995c402217ec4019968a8cd8d239e1aae2). 13 von 18 Vergleichsaufgaben sind im Pilotmaßstab untersucht. Ein Haken bezeichnet einen abgeschlossenen Versuch einschließlich negativer Befunde. Er ist keine Freigabe für die aktive Population. Alle fünf offenen Pakete haben erste Messergebnisse. Die [zweite Runde BL](PT11BL_RESULTS.md) vertieft vier der offenen Pakete. [Wiederholung](COURSE11BL.md) und [Protokolle](evidence/pt11/continuity11bl/) sind verfügbar. Die Prüfung des Laborzugangs ist als Teil von BK1 bestanden. Keine der fünf Gesamtaufgaben ist vollständig belegt.
 
@@ -8,12 +8,12 @@ Die [Arbeitsteilung](ACTIVE_ROADMAP.md#arbeitsteilung-im-projekt) gilt für alle
 
 ## Reihenfolge nach dem Review
 
-Die [vierte Runde BN](PT11BN_RESULTS.md) baut auf [BM](PT11BM_RESULTS.md) auf. [Nachbau](COURSE11BN.md) und [Messdaten](evidence/pt11/feedback11bn/) stehen bereit. Es bleibt bei 13 von 18 Pilotaufgaben. Alle fünf offenen Pakete brauchen unabhängige oder umfassendere Nachweise.
+Die [fünfte Runde BO](PT11BO_RESULTS.md) baut auf [BN](PT11BN_RESULTS.md) auf. [Nachbau](COURSE11BO.md) · [Prüfprotokoll](evidence/pt11/inquiry11bo/verification.json). 13 von 18 Pilotaufgaben bleiben abgeschlossen. Die fünf übrigen Gesamtaufgaben erfordern weitere unabhängige Prüfungen.
 
-1. **BI2 und BG2.** Die Wahl zwischen Fragen, Bestätigen und Auslassen an getrennten Beispielen erlernen. Vorab Kosten, Budget, Quellenwechsel und korrelierte Fehlauskünfte festlegen. Bei bekannten und fehlenden Ankern gegen die feste Auswahl aus BN testen. Anschließend die gelernte Strategie an einen frischen Schüler weitergeben.
-2. **BI1 und BJ2.** Neue Stimmen und unabhängig verbundene Beobachtungen beschaffen. Fehlende Paare zulassen. Das Zuständigkeitsneuron gegen einfache Abstände und einen gemeinsamen Kopf prüfen. Alte und zwischenzeitlich erworbene Fähigkeiten getrennt bewerten. Die dritte Reihe aus BN darf keine Kalibrierungsgrundlage für eine neue Bestätigung sein.
-3. **BK1.** Unterricht, Anwendung im freien Sprachpfad, Revision, Widerruf einer einzelnen Quelle und Neustart im selben Schüler verbinden. Gegen feste Halbierung mit Abwertung um 0,85, neutrale Schüler und unabhängig gestartete Kopien prüfen.
-4. **BJ1.** Auf Strix Halo den Punkt bestimmen, ab dem die lokale Wiederverwendung günstiger wird. Zeit, Arbeitsspeicher, Modellzugriff, alle verworfenen Schritte und Qualität pro Anfrage mit der besten einfachen Alternative vergleichen.
+1. **BI2 und BG2.** Prognose der späteren Nutzung erlernen und bei Aufgabenwechsel zurücknehmen. Neue Begriffe in ungeordneter Folge, teils wiederkehrend und teils einmalig. Nullstart, historische Auskünfte zu realen Kosten, gemeinsame Quellenfehler, Plausibilitätsfehler und plötzlicher Wechsel. Vergleich gegen den lokalen Filter ohne Auskünfte, bisherigen Plan und eine einfache Häufigkeitsregel. Alle Kandidaten auf demselben Strom bewerten. Der Rechenfall von 48 identischen Nutzungen ist kein Zielwert.
+2. **BI1 und BJ2.** Die 450 eigenen Prüfaufnahmen gegen eine gleichmäßig und eine gezielt verkleinerte Reserve vergleichen. Frühere Stimmen mit und ohne eigenen Kopf getrennt bewerten. Im Versuch mit Versatz 700 fehlen vier vermiedene Einzelverluste. Neue Personen und natürliche Zuordnungen für Bestätigung vorsehen. Keine weitere Schwellenwahl auf dem bekannten Prüfmaterial.
+3. **BK1.** Unterricht, Anwendung im freien Sprachpfad, Revision, Widerruf einer Quelle und Neustart im selben Schüler verbinden. Gegen festes Modell ohne Unterricht, gespeicherte Beispiele und ungeprüfte Übernahme abgrenzen. Erst nach dieser Prüfung über einen Studio-Standard entscheiden.
+4. **BJ1.** Leistungsaufnahme, Rechenzeit und Speicher für Spender, Auswahl, Empfängerschutz und Inferenz auf Strix Halo vergleichen. Übertragungsgröße, temporäre Daten und dauerhafte lokale Speicherung trennen.
 
 ## P0 · Gemeinsame Entwicklungsrunde
 
@@ -35,12 +35,16 @@ Die [vierte Runde BN](PT11BN_RESULTS.md) baut auf [BM](PT11BM_RESULTS.md) auf. [
 - [x] **BH2 · Austausch zwischen Individuen.** Nach BH1 mit BG2 die [beiden sozialen Ebenen](ACTIVE_ROADMAP.md#automatisierte-grundlagenforschung) in vier Kombinationen prüfen. Beobachten, ob ohne Rollenvorgaben neue Arbeitsteilung entsteht. Mit isolierten Individuen und festen Rollen bei gleichem Aufwand vergleichen. Vermutete Beiträge durch Entzug und Wiederherstellung testen. Erhalt nach Partnerwechsel und über Generationen unabhängig messen. [Versuch](SOCIETY11BH_RESULTS.md)
 - [ ] **BI1 · Freie Sprache und Medien.** Eine erste kurze Sprachprobe schon in BC4 integrieren. Später an einem generativen Modell den tokenweisen EpiC-Versuch mit gleicher Vorgeschichte und gleichem Rechenbudget durchführen. Gewichtstausch, deaktivierter Abruf und neue Formulierungen müssen die Ursache zeigen. Sprachinhalt, Ausgabeformat, Sensorleistung und externe Hilfe auch bei Ton, Film und Recherche trennen.
 
+  **BI1 nach BO.** [Getrennte Geschwister](SIBLINGS11BO_RESULTS.md) erreichen dieselben Gewichte wie gemeinsame Aufnahme. [Empfängerschutz](PROTECT11BO_RESULTS.md) reduziert frühere Bruttoverluste in der zweiten Reihe von 29 auf elf. Ziel höchstens sieben.
+
   **BI1 nach BN.** Die [Hörpopulation](PT11BN_RESULTS.md) übertrifft die fortlaufende Anpassung. Mit Schutz erreicht die dritte Reihe 78,6 % des privilegierten Zugewinns. Unabhängige Personen und freie Formulierungen fehlen.
 
   **BI1 nach BM.** [Pocket](POCKET11BM.md) erhält alle 472 geprüften Entscheidungen, auch die falschen. Der [Hörerschüler](VOICES11BM_RESULTS.md) gewinnt mit eigener Schrittwahl 92 Treffer. [Vollständige Vertauschungen](PAIRGUARD11BM_RESULTS.md) abgefangen, Teilstörungen offen. Bekanntes Wortmaterial und gekennzeichnete Paarbildung begrenzen die Aussage.
 
   **BI1 nach BL.** [Rollen und Regelfälle](READING11BL_RESULTS.md) und [getrennter Test](evidence/pt11/continuity11bl/blind11bl.json). Der neue Leser trifft 27/27 bekannte und 2/18 getrennte Fälle. Der frühere experimentelle Leser erreicht 20/27 und 13/18 bei gleicher strenger Wertung. Keiner erfüllt die Freigabe. Generative Sprache und frische Medien bleiben offen.
 - [ ] **BI2 · Situativ vom festen Lehrer lernen.** Nach BC4 und BI1 die gezielte Frage gegen lokale Lösung, pauschale Delegation einer synthetischen Aufgabe und bloßen Abruf vergleichen. Gleiche Lehrerversion und gleiche Obergrenzen für Kosten und Hilfe festhalten. Falsche Antwort, Zeitüberschreitung und gesperrte Verbindung testen. Markierte private Testdaten dürfen weder im ausgehenden Text noch in Metadaten oder öffentlichen Logs erscheinen. Simulation und freigegebenen Liveversuch getrennt ausweisen. Es gelten die [Versuchsgrenzen](ACTIVE_ROADMAP.md#persönlicher-lokaler-assistent).
+
+  **BI2 nach BO.** [Zwei neue Wortlisten](PT11BO_RESULTS.md). Beim ersten Versuch 78,44 statt 76. Beim zweiten 50,71 statt 71, die lokale Variante ohne Fragen erreicht 50. Einmaliger Zusatznutzen der Anfragen verfehlt.
 
   **BI2 nach BN.** [Zwölf englische Auskünfte](PT11BN_RESULTS.md) senken den Aufwand bei 60 Ankern von 85 auf 76 Punkte, bei 80 steigt er von 71 auf 80. Eine falsche Antwort kann den Erfolg umkehren.
 
@@ -52,6 +56,8 @@ Die [vierte Runde BN](PT11BN_RESULTS.md) baut auf [BM](PT11BM_RESULTS.md) auf. [
 
 - [ ] **BJ1 · Wiederholung und Skalierung.** Kosten ab BC1 erfassen. Keine, geringe feste und selbst gewählte Wiederholung bei gleichem Aufwand vergleichen. Tatsächliche Fallzahlen je Fach angeben. Zuerst ausgefallene oder seltene Fähigkeiten prüfen. Präzision und Lernrate getrennt variieren. Vor großen Unterrichtsblöcken auf Strix Halo Ertrag, Laufzeit und Speicher messen.
 
+  **BJ1 nach BO.** Eine [Kapsel](CAPSULE11BO_RESULTS.md) kostet 5.232 Byte, die lokale Schutzprüfung 1.728.000 Byte Tonmerkmale. Messung auf Zielhardware fehlt.
+
   **BJ1 nach BN.** [Messung](PT11BN_RESULTS.md) mit 5.164 zusätzlichen Byte je Kopf. Alle Zuständigkeitsneuronen werden ausgewertet. Zeit und Energie über die gesamte Nutzungsdauer bleiben offen.
 
   **BJ1 nach BM.** [Zifferngewichte](SENSOR11BM_RESULTS.md) auf Platte 31.142 statt 473.376 Byte. Gleiche Zahl von Rechenoperationen im dichten Vorwärtslauf. Kein Beleg für abnehmenden Gesamtaufwand oder eingesparte Vortrainingstoken.
@@ -59,12 +65,16 @@ Die [vierte Runde BN](PT11BN_RESULTS.md) baut auf [BM](PT11BM_RESULTS.md) auf. [
   **BJ1 unverändert offen.** [Kleine CPU-Probe](REPLAY11BJ_RESULTS.md) ausgeführt. Speicherspitzen, Geschwindigkeit und Ertrag auf Strix Halo vor größeren Läufen messen.
 - [ ] **BJ2 · Langfristige persönliche Anpassung.** Nach BI2 dieselbe Fachaufgabe für zwei synthetische Nutzer mit gegensätzlichen Arbeitsweisen lösen. Nur ein Profil korrigieren, wechseln, neu starten und widerrufen. Mit statischem Profil und reinem Notizabruf vergleichen. Bei erhaltener Qualität weniger externe Fragen und geringere Gesamtkosten je korrekt gelöster Folgeaufgabe nachweisen. Fehler, Enthaltungen, Speicher und Zeit mitzählen. Für Gewichtslernen zusätzlich offline ohne Abruf mit alter und neuer Gewichtsrevision prüfen.
 
+  **BJ2 nach BO.** [Quellenbuch](COURSE11BO.md) mit Widerspruch, Korrektur, Entzug und dauerhaft gezählten Auskünften. Identitäten und Unabhängigkeit der Quellen bleiben simuliert.
+
   **BJ2 nach BN.** [Gezielter Widerruf](SCOPED11BN_RESULTS.md) erhält 120 von 120 unabhängigen Erstfragen nach Neustart. Bestätigte Wissensquellen im gemeinsamen Modell bleiben offen.
 
   **BJ2 nach BM.** Die [optionale lokale Fragewahl](COURSE11BM.md) speichert erfolgreiche Rückmeldungen, Zähler und numerische Kontextmerkmale. Neustart, Zugriff durch veraltete Sitzungen und Widerruf zwischen zwei Profilen geprüft. Gezielter Entzug ohne vollständiges Zurücksetzen der Übung fehlt.
 
   **BJ2 nach BL.** [Zwei lokale Profile und Revisionen](ASSISTANT11BL_RESULTS.md) mit Entzug, Neuberechnung, Prozesswechsel und Korrektur einer Formatvorgabe geprüft. Bei Belegvorrang 456/512 richtige, 56 offene Antworten, zwei nachgewiesene Gegenwelten. Dauerhafte persönliche Lernwirkung und geringere Gesamtkosten bei gleicher Qualität fehlen.
 - [ ] **BK1 · Gemeinsamer Lauf.** Alle belegten Teile in derselben fortgeführten Linie prüfen. Nach Unterbrechung, Neustart, Widerruf und Fachwechseln das Lernverfahren allein auf einen frischen Schüler übertragen. Ergebnisse, Ausweichpfade, Kosten, negative Befunde und geschützte Zustände nach dem [Gesamtnachweis](ACTIVE_ROADMAP.md#gesamtnachweis) dokumentieren. Den persönlichen Assistenten als gesonderte Anwendungsprobe auswerten. Auch im Offlinebetrieb muss erkennbar sein, welche Hilfe tatsächlich wirkte.
+
+  **BK1 nach BO.** [Zweite Regelgeneration](TRANSFER11BO_PLAN.md) ohne Zugriff auf Wörter des Vorgängers im Nachfolger. Erste positive Übertragung auf neuer Liste, offene Sprache und gemeinsame Langzeitprobe fehlen.
 
   **BK1 nach BN.** [Einzelne Spezialisten entfernen](COURSE11BN.md) und [Bereiche verlernen](SCOPED11BN_RESULTS.md) geprüft. Ein durchgängiger Lernlauf über Generationen fehlt.
 

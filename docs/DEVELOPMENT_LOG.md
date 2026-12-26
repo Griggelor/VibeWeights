@@ -2,6 +2,16 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## Entwicklungsrunde PT11BO
+
+**26. Dezember 2026** · [Ausgang dc8c623f](https://github.com/Griggelor/VibeWeights/commit/dc8c623f9916f1718a86c303d6175e4f25e886db) · [Vorabplan](PT11BO_PLAN.md) · [Code 8f67c11c](https://github.com/Griggelor/VibeWeights/commit/8f67c11c296db1e88f2e13267d33997d179be891) · [Ergebnisse](PT11BO_RESULTS.md) · [Nachbau](COURSE11BO.md) · [Evidenz](evidence/pt11/inquiry11bo/)
+
+**Quellen und Lernverfahren.** Eine erste, aus 389 früheren Verbindungen gelernte Regel überträgt die Wahl von Frage, Gegenprüfung und Verzicht in 305 Byte. Der [erste neue Wortschatz](https://github.com/Griggelor/VibeWeights/actions/runs/52011736937) verfehlt den Vergleich mit 78,44 gegen 76. Die richtige Auskunft zu sheep wurde auf agnello fehlübertragen. [Folgeplan](TRANSFER11BO_PLAN.md) für einen zweiten Schüler mit 54 weiteren gelernten Gewichten. Auf der [zweiten Wortliste](https://github.com/Griggelor/VibeWeights/actions/runs/52012494898) von acht auf drei falsche Vorschläge, 31 auf 35 unnötige Lücken. Preis 71 auf 50 lokal oder 50,71 mit Fragen. Die angenommene wiederholte Verwendung muss durch echte Nutzung überprüft werden. Quellenvoten sind widerrufbar, die Kosten bleiben gezählt. CRLF-Eingaben und Austausch der Lehrertabelle in der Versuchsauswertung abgesichert.
+
+**Kopfentwicklung.** [Kalibrierung](HEARING11BO_RESULTS.md) erhält mehr als 80 Prozent des privilegierten Zugewinns in beiden neuen Reihen. [Kompakttransfer](CAPSULE11BO_RESULTS.md) benötigt 5.232 Byte bei identischer Basis. [Getrenntes Lernen](SIBLINGS11BO_RESULTS.md) bringt +401 auf der dritten Stimme und 52 verlorene Treffer auf früheren neuen Stimmen. Die [Empfängerprüfung](PROTECT11BO_RESULTS.md) mit eigener Reserve senkt diese Zahl auf zwölf, im Folgelauf von 29 auf elf. Die zweite Reihe scheitert am relativen Schutzziel.
+
+**Prüfung.** 35 neue und 261 lokal verfügbare Tests. Im [GitHub-Lauf](https://github.com/Griggelor/VibeWeights/actions/runs/52013454318) 1.237 Tests und Studio mit Chrome, Wiederaufbau der Regeln, beide Sprachberichte sowie Kapselrundlauf bestanden. Die großen Hörreihen wurden lokal wiederholt. Keine Aktivierung im Studio. [Backlog](BACKLOG.md) mit Nutzungsprognose, kleineren Reserven, freier Sprache und Zielhardware.
+
 ## Entwicklungsrunde PT11BN
 
 **26. Dezember 2026** · [Ausgang c12927a2](https://github.com/Griggelor/VibeWeights/commit/c12927a25ef9e289d09a6e1ac15fec9d3aa20f16) · [Vorabplan](PT11BN_PLAN.md) · [Code 680b62ba](https://github.com/Griggelor/VibeWeights/commit/680b62ba0d7143a5615ac39ac45049c9c7e88a44) · [Auswertung](PT11BN_RESULTS.md) · [Nachbau](COURSE11BN.md) · [Evidenz](evidence/pt11/feedback11bn/)
