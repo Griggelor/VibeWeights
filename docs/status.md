@@ -1,4 +1,6 @@
-# Development status · PT11BB
+# Development status · PT11BC–BK pilots
+
+> **PT11BC–BK · 26 December 2026.** [Results](PT11BC_RESULTS.md) · [Try the offline dialogue](COURSE11BC.md) · [Open work](BACKLOG.md). The optional Studio reader solved 185 of 185 structured cases that could be resolved with one answer or less. All 13 gains over the preselected control came from shipping fees. A separate experimental reader handled 13 of 18 new natural-language cases and made one unsupported claim. PT11BB remains the reference. The experiments do not establish self-improvement across generations.
 
 > **PT11BB · 23 December 2026.** [Transfer and retention](PT11BB_RESULTS.md) · [Run the measurement lab](COURSE11BB.md) · [Roadmap](ACTIVE_ROADMAP.md). The saved learner now has all twelve prepared quantum calculations. After an isolated restart, forced answers improved from 25 to 38 correct out of 48. With uncertainty checks, 17 answers were correct and 31 triggered a question. All 378 previous routing decisions were preserved. The lab also handles structured measurement notes and nine scenes from a known motion experiment. Open physics dialogue remains out of scope for this prototype.
 
