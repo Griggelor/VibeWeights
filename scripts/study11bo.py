@@ -10,6 +10,7 @@ from compile11bo import ROOT, TEST, material
 from bridge11bn import truth
 from vibeweights.bridge11bn import Bridge, unique
 from vibeweights.sources11bo import SourceBook
+from vibeweights.qwen11az import REV
 from vibeweights.strategy11bo import Planner, Rule, History
 
 EVIDENCE = ROOT/'docs/evidence/pt11/inquiry11bo'
@@ -19,11 +20,25 @@ SEEDS = range(72600, 72664)
 COLUMNS = ('calls', 'second', 'conflicts', 'wrong', 'missed', 'gained', 'lost')
 
 
+RULE_SHA = '9c97025f0ce4407b5d61ffed5d6352d8b06f957c648a3fd188f52e82ff0ce62a'
+GRAPH_SHA = '81b02dd00f2c925b64217c68081ab5543cdb8cedc064252b73a0947e949d8855'
+
+
+def inherited(path):
+    rule = Rule.from_report(path.read_bytes())
+    if sha256(rule.encode()).hexdigest() != RULE_SHA:
+        raise ValueError('different strategy')
+    return rule
+
+
 def checked(path):
-    raw = path.read_bytes()
+    raw = path.read_bytes().replace(b'\r\n', b'\n')
     record = json.loads(raw, object_pairs_hook=unique)
     _, groups = material()
-    if record['test'] != TEST or set(record['graphs']) != set(map(str, groups)):
+    if (record.get('source') != REV or record.get('test') != TEST or
+            set(record['graphs']) != set(map(str, groups)) or
+            sha256(json.dumps(record['graphs'], sort_keys=True, separators=(',', ':'),
+                              allow_nan=False).encode()).hexdigest() != GRAPH_SHA):
         raise ValueError('wrong table')
     for n, anchors in groups.items():
         if anchors != record['graphs'][str(n)]['anchors']:
@@ -137,7 +152,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     graphs, table = checked(args.table)
-    rule = Rule.from_report(args.rule.read_bytes())
+    rule = inherited(args.rule)
     rows = json.loads((ROOT/'tests/hidden11bo.json').read_bytes())
     results = {}
     for n, graph in graphs.items():

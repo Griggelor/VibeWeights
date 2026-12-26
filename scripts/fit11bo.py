@@ -17,9 +17,10 @@ def loss(value, target):
 
 
 def fit():
-    if sha256(PARENT.read_bytes()).hexdigest() != '6326b7fcfa2b5306840ca202691148ec5369ade84dc234e63729414563a9bff3':
+    parent = PARENT.read_bytes().replace(b'\r\n', b'\n')
+    if sha256(parent).hexdigest() != '6326b7fcfa2b5306840ca202691148ec5369ade84dc234e63729414563a9bff3':
         raise ValueError('different parent')
-    data = json.loads(PARENT.read_bytes())
+    data = json.loads(parent)
     raw = (ROOT/'tests/hidden11bn.json').read_bytes().replace(b'\r\n', b'\n')
     if sha256(raw).hexdigest() != data['test']:
         raise ValueError('different lessons')
