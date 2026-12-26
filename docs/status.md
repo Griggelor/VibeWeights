@@ -1,4 +1,6 @@
-# Development status · PT11BM
+# Development status · PT11BN
+
+> **PT11BN · 26 December 2026.** [Measurements and review](PT11BN_RESULTS.md) · [Run locally](COURSE11BN.md) · [Roadmap](ACTIVE_ROADMAP.md). Studio can now forget one family of question preferences while keeping the others. In the lab, twelve simulated English answers improved French and Italian decisions from 119 to 128 out of 160. One wrong answer could erase the cost advantage. Removable speech specialists scored 10,108 out of 12,000 on new voices in the third series, compared with 9,466 for sequential training. One previously correct old prediction was lost. This series missed the target for learning gain. All series reuse recordings from six speakers. Both transfers remain experimental.
 
 > **PT11BM · 26 December 2026.** [Results and limitations](PT11BM_RESULTS.md) · [Run locally](COURSE11BM.md) · [Roadmap](ACTIVE_ROADMAP.md). Studio now supports opt-in learning across restarts. A compact speech learner used paired images to choose its own updates and improved from 928 to 1,020 correct answers on 1,200 held-out recordings. The pairs were built using class labels. A comparison rule transferred to a second vocabulary and made 153 correct decisions out of 180. A simpler rule made fewer false suggestions. Neither experimental transfer runs by default.
 

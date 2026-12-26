@@ -1,0 +1,118 @@
+{
+  "trials": [
+    {
+      "seed": 7100,
+      "replies": 99,
+      "steps": [
+        {
+          "scope": "fahrt",
+          "changed": 5,
+          "cold_matches": 10,
+          "preserved": 20,
+          "updates": 48
+        },
+        {
+          "scope": "versand",
+          "changed": 5,
+          "cold_matches": 20,
+          "preserved": 10,
+          "updates": 24
+        },
+        {
+          "scope": "messnotiz",
+          "changed": 5,
+          "cold_matches": 30,
+          "preserved": 0,
+          "updates": 0
+        }
+      ]
+    },
+    {
+      "seed": 7101,
+      "replies": 101,
+      "steps": [
+        {
+          "scope": "fahrt",
+          "changed": 5,
+          "cold_matches": 10,
+          "preserved": 20,
+          "updates": 48
+        },
+        {
+          "scope": "versand",
+          "changed": 5,
+          "cold_matches": 20,
+          "preserved": 10,
+          "updates": 24
+        },
+        {
+          "scope": "messnotiz",
+          "changed": 4,
+          "cold_matches": 30,
+          "preserved": 0,
+          "updates": 0
+        }
+      ]
+    },
+    {
+      "seed": 7102,
+      "replies": 101,
+      "steps": [
+        {
+          "scope": "fahrt",
+          "changed": 2,
+          "cold_matches": 10,
+          "preserved": 20,
+          "updates": 48
+        },
+        {
+          "scope": "versand",
+          "changed": 2,
+          "cold_matches": 20,
+          "preserved": 10,
+          "updates": 24
+        },
+        {
+          "scope": "messnotiz",
+          "changed": 5,
+          "cold_matches": 30,
+          "preserved": 0,
+          "updates": 0
+        }
+      ]
+    },
+    {
+      "seed": 7103,
+      "replies": 100,
+      "steps": [
+        {
+          "scope": "fahrt",
+          "changed": 6,
+          "cold_matches": 10,
+          "preserved": 20,
+          "updates": 48
+        },
+        {
+          "scope": "versand",
+          "changed": 6,
+          "cold_matches": 20,
+          "preserved": 10,
+          "updates": 24
+        },
+        {
+          "scope": "messnotiz",
+          "changed": 6,
+          "cold_matches": 30,
+          "preserved": 0,
+          "updates": 0
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "changed": 56,
+    "cold_matches": 240,
+    "preserved": 120
+  },
+  "process_restarts": 12
+}

@@ -1,0 +1,291 @@
+{
+  "sha256": {
+    "admission.json": "3ed047aee28c5cb51d0e2b4b67e88defaa7e13240595cc8ed457a3dfd022e55a",
+    "bridge.json": "cf2f080e19ea6ea2bfa193b92239edfa8a4a4d3a85749124e7308b4f51c7ff15",
+    "decisions.json": "6326b7fcfa2b5306840ca202691148ec5369ade84dc234e63729414563a9bff3",
+    "demo.json": "83a5705ab12fef2ce63d189bd15b6aa56876e1cf7bd8cdf245a703525bf5519b",
+    "expert.json": "c77eebc78163996d61298a05687208df3d6fedd5527fa6a3f8aabe84bf50842a",
+    "inquiry.json": "994d1790bc84a006000b75743bcc03241b248b302228c88f2ef5a1f9c3c05814",
+    "population.json": "9d5e25011e72bc20d800bc9bcc645b916ca0d4835985c374e00f7c00d467512f",
+    "reserve.json": "66a79bb209fba7419bc20cdb7783d77eef914e7ce7a44d4dc81b170fcdfa285a",
+    "retain.json": "7a957ce9e45d57df782b3ff75c5c89a63074fd2e1bc4eed1ec5ab0ef74c9a142",
+    "scoped.json": "68da7926d4ea5613390867884082a6868d51dc13c327d02503f95f6e8efe8993"
+  },
+  "reaggregated_population_rows": 300,
+  "reaggregated_expert_rows": 2730,
+  "losses_including_queries_old_loss_weights_1_5": {
+    "0": {
+      "base": [
+        3086,
+        3086
+      ],
+      "last": [
+        3156,
+        3464
+      ],
+      "sequential": [
+        3349,
+        3373
+      ],
+      "group": [
+        2577,
+        2613
+      ],
+      "guard": [
+        2697,
+        2701
+      ]
+    },
+    "100": {
+      "base": [
+        3037,
+        3037
+      ],
+      "last": [
+        2999,
+        3251
+      ],
+      "sequential": [
+        3227,
+        3287
+      ],
+      "group": [
+        2465,
+        2489
+      ],
+      "guard": [
+        2563,
+        2567
+      ]
+    },
+    "200": {
+      "base": [
+        3052,
+        3052
+      ],
+      "last": [
+        3143,
+        3423
+      ],
+      "sequential": [
+        3257,
+        3293
+      ],
+      "group": [
+        2486,
+        2510
+      ],
+      "guard": [
+        2628,
+        2632
+      ]
+    }
+  },
+  "posthoc": {
+    "40": {
+      "prefix_cost_by_query_count": [
+        83,
+        82,
+        73,
+        64,
+        65,
+        61,
+        60,
+        61,
+        57,
+        57,
+        58,
+        54,
+        60
+      ],
+      "one_false_answer_cost": {
+        "ensieve": 70,
+        "enpyramid": 70,
+        "enelevator": 70,
+        "entorch": 70,
+        "enpuma": 70,
+        "enladder": 70,
+        "entruck": 70,
+        "endune": 70,
+        "enradish": 70,
+        "enbanana": 70,
+        "enfireplace": 65,
+        "endustbin": 60
+      }
+    },
+    "60": {
+      "prefix_cost_by_query_count": [
+        85,
+        84,
+        83,
+        74,
+        75,
+        76,
+        77,
+        73,
+        69,
+        68,
+        79,
+        80,
+        76
+      ],
+      "one_false_answer_cost": {
+        "ensieve": 86,
+        "enradish": 86,
+        "enelevator": 86,
+        "enlentil": 86,
+        "enteapot": 86,
+        "entorch": 86,
+        "enpuma": 86,
+        "enpyramid": 86,
+        "enladder": 86,
+        "enpram": 76,
+        "entruck": 86,
+        "enbanana": 86
+      }
+    },
+    "80": {
+      "prefix_cost_by_query_count": [
+        71,
+        70,
+        69,
+        70,
+        69,
+        70,
+        81,
+        81,
+        82,
+        83,
+        79,
+        80,
+        80
+      ],
+      "one_false_answer_cost": {
+        "ensieve": 90,
+        "enradish": 90,
+        "enteapot": 90,
+        "enladder": 90,
+        "entorch": 90,
+        "enpram": 80,
+        "enlentil": 90,
+        "entruck": 90,
+        "enaerodrome": 90,
+        "enfireplace": 85,
+        "encourgette": 85,
+        "enhood": 85
+      }
+    }
+  },
+  "clips": {
+    "1": {
+      "suggestion": 1,
+      "head": "5ee719fc55a1a40fa0fb48ed80a71e7c151e837bc2e70c75529facfa01b3a250",
+      "base": 1
+    },
+    "2": {
+      "suggestion": 2,
+      "head": "5ee719fc55a1a40fa0fb48ed80a71e7c151e837bc2e70c75529facfa01b3a250",
+      "base": 2
+    },
+    "3": {
+      "suggestion": 3,
+      "head": "5ee719fc55a1a40fa0fb48ed80a71e7c151e837bc2e70c75529facfa01b3a250",
+      "base": 3
+    },
+    "4": {
+      "suggestion": 4,
+      "head": "5ee719fc55a1a40fa0fb48ed80a71e7c151e837bc2e70c75529facfa01b3a250",
+      "base": 4
+    },
+    "5": {
+      "suggestion": 5,
+      "head": "5ee719fc55a1a40fa0fb48ed80a71e7c151e837bc2e70c75529facfa01b3a250",
+      "base": 5
+    },
+    "6": {
+      "suggestion": 8,
+      "head": "base",
+      "base": 8
+    },
+    "7": {
+      "suggestion": 7,
+      "head": "5ee719fc55a1a40fa0fb48ed80a71e7c151e837bc2e70c75529facfa01b3a250",
+      "base": 7
+    },
+    "8": {
+      "suggestion": 8,
+      "head": "base",
+      "base": 8
+    },
+    "9": {
+      "suggestion": 9,
+      "head": "5ee719fc55a1a40fa0fb48ed80a71e7c151e837bc2e70c75529facfa01b3a250",
+      "base": 1
+    }
+  },
+  "after_removal": {
+    "heads": [
+      "adbee54c55f1e5bc0ae7195b82fd72e2f8a597d6a9fb6aae869e65fd2a9026de",
+      "dadcdf9c5bd19c13973249795ef2d66e845e8b3cbede340ffa9dc15963c29258"
+    ],
+    "bytes": 33480,
+    "sha256": "d53347422a6b4001ed50fc4f17eeb04fccc0e26d44e7d3b5533370ffc07f0886"
+  },
+  "start": "c12927a25ef9e289d09a6e1ac15fec9d3aa20f16",
+  "code": "680b62ba0d7143a5615ac39ac45049c9c7e88a44",
+  "encoder": {
+    "run": 52007799788,
+    "commit": "9c56d6c23be97c59fa5986a8702e54bc603593f3",
+    "table_sha256": "6326b7fcfa2b5306840ca202691148ec5369ade84dc234e63729414563a9bff3"
+  },
+  "github": {
+    "run": 52009465683,
+    "pt11_unittest": 1202,
+    "studio_unittest_groups": [
+      7,
+      3
+    ],
+    "studio": "success",
+    "browser": "selective revoke, retained pending question, confirmed erasure OK",
+    "demo": {
+      "heads": [
+        "139c76a89d26be506d1024958a5770ea2ed4a2f9fddb3431f3b37ca27c994cc0",
+        "1c9115dd44578791874797bec4487b5611d2c3741b6b62c134b4070a82b6308e",
+        "952ee31de0b99e067811188079a368af1a99abbc2c0a3b09beffa03b8d41262a"
+      ],
+      "bytes": 38644,
+      "sha256": "29616c4d1e29ed8434528e9bc7fd49ceb5f2931b569b0717db8ccb9e08d2f90d",
+      "simulated_questions": 36
+    },
+    "initial_population_summary_equal": true
+  },
+  "local": {
+    "pt11_subset": 226,
+    "pt11bn": 30,
+    "byte_identical_reports_hashseed": {
+      "bridge": 123,
+      "expert": 11
+    },
+    "duplicate_command_status_updates": {
+      "before": [
+        200,
+        0
+      ],
+      "after": [
+        400,
+        1
+      ]
+    }
+  },
+  "portability": {
+    "env": {
+      "OPENBLAS_CORETYPE": "Haswell",
+      "NPY_DISABLE_CPU_FEATURES": "AVX512F"
+    },
+    "haswell_reproduced_github_demo_sha256": true,
+    "reserve_rows": 120,
+    "differing_model_digests": 114,
+    "all_other_report_fields_equal": true
+  },
+  "posthoc_protocol": "Re-run each budget 0 to 12 with the target rule. At budget 12 separately replace each one answer with the lexicographically first incorrect German anchor, then restore and check the original cost. Weight 5."
+}

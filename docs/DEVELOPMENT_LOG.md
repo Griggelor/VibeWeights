@@ -2,6 +2,16 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## Entwicklungsrunde PT11BN
+
+**26. Dezember 2026** · [Ausgang c12927a2](https://github.com/Griggelor/VibeWeights/commit/c12927a25ef9e289d09a6e1ac15fec9d3aa20f16) · [Vorabplan](PT11BN_PLAN.md) · [Code 680b62ba](https://github.com/Griggelor/VibeWeights/commit/680b62ba0d7143a5615ac39ac45049c9c7e88a44) · [Auswertung](PT11BN_RESULTS.md) · [Nachbau](COURSE11BN.md) · [Evidenz](evidence/pt11/feedback11bn/)
+
+**Unterricht nach der Übernahme.** Der [4B-Encoderlauf](https://github.com/Griggelor/VibeWeights/actions/runs/52007799788) erzeugte drei Tabellen für einen neuen Wortschatz. Bei 60 Ankern verringerten zwölf englische Auskünfte die Kosten französischer und italienischer Entscheidungen von 85 auf 76, bei 80 stiegen sie von 71 auf 80. Elf von zwölf absichtlich falsch erteilten Einzelauskünften kippten den Hauptvergleich. Herkunft, Berichtigung, Widerruf und Neustart geprüft. Den Zeitpunkt zum Aufhören und eine unabhängige Bestätigung vor neuen Versuchen festlegen.
+
+**Stimmen.** Gezielte Auskünfte schadeten alten Fähigkeiten, eine Schutzprojektion dämpfte den neuen Gewinn auf 29 von 92. Mit eigenem Ausgang und gelernter Zuständigkeit in einer weiteren Auslosung +82 ohne alte Verluste. Mit drei neuen Stimmen blieb die Gruppe zuerst hinter einem gemeinsamen Kopf zurück. Die Prüfung des tatsächlich gewählten Ausgangs erhöhte die Zahl der Linien mit mehreren aktiven Spezialisten von vier auf 14. Bei strengerer Schwelle je ein alter Bruttoverlust. Die dritte Reihe gewinnt 1.021 Treffer gegenüber der Basis und verfehlt das 80-Prozent-Ziel um 19. Gleiche sechs Stimmen, künstliche Paare, simulierte Antworten. Kein automatischer Einsatz.
+
+**Studio und Qualität.** Gezielte Widerrufe über zwölf Neustarts. Veraltete Sitzungen nach externer Änderung und doppelte HTTP-Felder abgesichert. [1.202 Tests und Studio mit Chrome](https://github.com/Griggelor/VibeWeights/actions/runs/52009465683) bestanden. 120 Varianten unter geänderten Recheneinstellungen wiederholt. Modellprüfsummen abweichend, protokollierte Ergebnisse gleich. Nächste Schritte sind unabhängige Stimmen, Quellenfehler, begründete Enthaltung und der gemeinsame Sprachpfad. [Backlog](BACKLOG.md)
+
 ## Entwicklungsrunde PT11BM
 
 **26. Dezember 2026** · [Ausgang 27ab5359](https://github.com/Griggelor/VibeWeights/commit/27ab5359c20c2a37e208c252f0eeb907f63ce898) · [Plan vor den Messungen](PT11BM_PLAN.md) · [Code 08aaedd5](https://github.com/Griggelor/VibeWeights/commit/08aaedd549433dd41703a426c852e11e363257ae) · [Auswertung und Gegenprüfungen](PT11BM_RESULTS.md) · [Nachbau](COURSE11BM.md) · [Evidenz](evidence/pt11/learning11bm/)
