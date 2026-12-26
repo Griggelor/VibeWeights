@@ -28,12 +28,12 @@ class Dispatch:
             raise ValueError('invalid acoustic input')
         best = np.zeros(len(x))
         owner = np.zeros(len(x), dtype=np.int32)
-        reference_sizes = [len(x)]
+        positive = [None]
         with np.errstate(over='raise', invalid='raise'):
             acoustic = x.astype(float, copy=not x.flags.c_contiguous)
             for i, (gate, threshold, params) in enumerate(self._checks, 1):
                 margin = np.einsum('ij,j->i', acoustic, gate[:-1]) + gate[-1]
-                reference_sizes.append(np.count_nonzero(margin > 0))
+                positive.append(margin > 0)
                 # Strict improvement preserves BW's sorted-key tie priority.
                 better = margin > best
                 if not better.any():
@@ -61,14 +61,22 @@ class Dispatch:
             for i in np.unique(owner):
                 rows = np.flatnonzero(owner == i)
                 w, bias = self._readouts[i]
-                if len(rows) == 1 and reference_sizes[i] > 1:
-                    # Avoid a GEMM -> GEMV change in BLAS summation order. BW
-                    # evaluates the base on all rows, a solo on positive margins.
-                    block = np.zeros((2, hidden.shape[1]), hidden.dtype)
-                    block[0] = hidden[rows[0]]
-                    logits = (block @ w)[:1] + bias
+                # Keep the reference GEMM shape AND each winner's row position.
+                # BLAS may accumulate a final partial tile in a different order.
+                # Only selected inputs are copied. Other positions are zero,
+                # never another input's activation. No softmax on padding.
+                if i == 0:
+                    size, positions = len(x), rows
                 else:
+                    reference = np.flatnonzero(positive[i])
+                    size = len(reference)
+                    positions = np.searchsorted(reference, rows)
+                if len(rows) == size:
                     logits = hidden[rows] @ w + bias
+                else:
+                    block = np.zeros((size, hidden.shape[1]), hidden.dtype)
+                    block[positions] = hidden[rows]
+                    logits = (block @ w)[positions] + bias
                 p = np.exp(logits - logits.max(axis=1, keepdims=True))
                 scores[rows] = p / p.sum(axis=1, keepdims=True)
         return scores, owner

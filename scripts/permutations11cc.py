@@ -37,7 +37,7 @@ def line(seed):
     return assay(weights, facts, closed, held, cal, test, frame, objects, seed)
 
 
-def assay(weights, facts, closed, held, cal, test, frame, objects, seed, *, shuffle=False):
+def assay(weights, facts, closed, held, cal, test, frame, objects, seed, *, shuffle=False, anonymous=None):
     """Compare all permutations on one frozen evaluation block."""
     if (len(np.unique(np.r_[cal, test])) != len(cal)+len(test)
             or len(objects) != len(cal) or len(held[1]) != 16*bz.N):
@@ -46,9 +46,14 @@ def assay(weights, facts, closed, held, cal, test, frame, objects, seed, *, shuf
     known = closed[0].reshape(bz.N,16,-1)[test].reshape(-1,bz.WIDTH)
     explicit = held[1].reshape(bz.N,16)[test].ravel()
     original = closed[1].reshape(bz.N,16)[test]
-    anon, index = np.unique(given[:, bz.N:], axis=0, return_index=True)
-    inputs = np.vstack((known, given, np.pad(anon, ((0,0),(bz.N,0)))))
-    if len(known) != 16*len(test) or len(index) != 64:
+    if anonymous is None:
+        raw, index = np.unique(given[:, bz.N:], axis=0, return_index=True)
+        anon = np.pad(raw, ((0,0),(bz.N,0)))
+        anonymous_labels = explicit[index]
+    else:
+        anon, anonymous_labels = anonymous
+    inputs = np.vstack((known, given, anon))
+    if len(known) != 16*len(test) or len(anon) != 64 or anonymous_labels.shape != (64,):
         raise AssertionError('missing conditions')
 
     def predict(model):
@@ -68,7 +73,7 @@ def assay(weights, facts, closed, held, cal, test, frame, objects, seed, *, shuf
         correct = memory.reshape(-1,16) == (original + shifts[:,None]) % 4
         counts[''.join(map(str,perm))] = dict(
             changed=int(correct[shifts != 0].sum()), untouched=int(correct[shifts == 0].sum()),
-            explicit=int((override == explicit).sum()), anonymous=int((empty == explicit[index]).sum()),
+            explicit=int((override == explicit).sum()), anonymous=int((empty == anonymous_labels).sum()),
             altered=int((response != base).sum()))
     return dict(seed=seed, model=sha256(b''.join(p.tobytes() for p in weights)).hexdigest(),
                 counts=counts, original=int((base[:len(known)] == original.ravel()).sum()),

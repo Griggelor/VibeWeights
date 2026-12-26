@@ -110,6 +110,15 @@ class DispatchTest(TestCase):
                 hidden.reset_mock()
                 outputs.reset_mock()
 
+    def test_partial_blas_tiles_keep_their_original_positions(self):
+        blob = fixture([("bias", 1, .2), ("diagonal", 2, 48)], learned=True)
+        rng = np.random.default_rng(1284)
+        for n in (5, 11, 12, 13, 23, 24, 25, 99, 127, 131, 301):
+            x = rng.normal(size=(n, 480))
+            x[::3, -60:] = 0
+            self.compare(blob, x)
+            self.compare(blob, x[::-1])
+
     def test_invalid_input_and_policy(self):
         from vibeweights.dispatch11bx import Dispatch
         blob = fixture([("bias", 1, 1)])
