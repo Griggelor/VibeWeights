@@ -1,4 +1,4 @@
-"""Reproduce the BO controls and BP–BV studies on the reference CPU environment."""
+"""Reproduce the BO controls and BP–BW studies on the reference CPU environment."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -68,7 +68,8 @@ def replay(data, folder, jobs):
          ('diagnose11bq', 'lineage11bq/diagnosis', (*media, '--source', folder/'lineage.json'))],
         [('relay11br', 'relay11br/relay', media),
          ('exchange11bs', 'exchange11bs/exchange', media),
-         ('exchange11bs', 'exchange11bs/separate', (*media, '--separate'))],
+         ('exchange11bs', 'exchange11bs/separate', (*media, '--separate')),
+         ('team11bw', 'team11bw/team', media)],
         [('routing11bt', 'routing11bt/routing', (*media, '--reference', folder/'lineage.json')),
          ('blocks11bt', 'routing11bt/blocks', (*media, '--source', folder/'routing.json')),
          ('shrink11bu', 'shrink11bu/shrink', (*media, '--reference', folder/'routing.json')),
