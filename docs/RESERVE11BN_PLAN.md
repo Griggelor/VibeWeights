@@ -1,0 +1,7 @@
+# PT11BN · Welche Stimme darf einen Experten aktivieren?
+
+Die Prüfung des tatsächlichen Ausgangs erhöhte die Zahl eingesetzter Spezialisten, aber auf den alten Aufnahmen gingen weiterhin neun bzw. sechs zuvor richtige Ergebnisse verloren. Nach dieser Beobachtung prüfen wir eine feste Anforderung an den Abstand der Zuständigkeitswahl. Der alte Ausgang bleibt zuständig, bis das lineare Neuron über die Mitte zwischen neutral (0) und neu (+1) hinausgeht. Die Aktivierung ist keine kalibrierte Wahrscheinlichkeit.
+
+Gegenprobe mit identischen Köpfen ohne Anforderung. Die zusätzliche Schranke gilt erst während der Ausführung und ändert weder Auskünfte noch die bereits abgeschlossene Zulassung. Ein justierter Kopf enthält dieselben Gewichte und eine um 0,5 gesenkten Bias. Vergleich der gesamten Kosten und der alten Bruttoverluste, auch gegen die Einzelanpassung. Die bisherigen Kriterien der Mehrfachprobe weiter anwenden. Kein nachträgliches Optimieren der Schwelle auf den Prüfdaten.
+
+Zusätzlich zu den untersuchten beiden Serien den unveränderten Vergleich mit Startwertversatz 200 durchführen. Erwartung in dieser dritten Serie ist weniger alte Verluste als ohne Schranke, mindestens 80 Prozent des ursprünglichen Nettozuwachses der privilegierten Wahl, mindestens zehn Linien mit zwei eingesetzten Spezialisten und positive Differenz zur fortlaufenden Anpassung auf neuen Aufnahmen. Preiskontrolle bei gleichgewichteten Fällen sowie fünffachem Gewicht für jeden verlorenen alten Treffer. Die Zahl neuer Personen bleibt null.

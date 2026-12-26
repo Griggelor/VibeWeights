@@ -87,6 +87,10 @@ jobs:
           assert pairs['passed'] and pairs['no_swap_steps'] and pairs['swaps']['flagged']==270
           print('Transfer, restart and complete swaps OK', voices['totals']['paired_select'])
           PY
+          python scripts/bridge11bn.py docs/evidence/pt11/feedback11bn/decisions.json --out "$RUNNER_TEMP/bridge.json"
+          python scripts/listen11bn.py demo --pocket "$RUNNER_TEMP/pocket/model.vwp" --out "$RUNNER_TEMP/demo.vwp"
+          python scripts/listen11bn.py listen "$RUNNER_TEMP/demo.vwp" data/clips/9.wav
+          python scripts/population11bn.py --model "$RUNNER_TEMP/pocket/model.vwp" --out "$RUNNER_TEMP/population.json"
           python scripts/trajectory11bm.py > "$RUNNER_TEMP/trajectory.json"
           python -c "import json,sys; print(json.load(open(sys.argv[1]))['correct_first'])" "$RUNNER_TEMP/trajectory.json"
           python scripts/study11bk.py
