@@ -1,7 +1,7 @@
-name: PT11BM offline regression
+name: PT11BN offline regression
 on:
   push:
-    branches: [research/pt11bc-questions, research/pt11bl-continuity, research/pt11bm-learning]
+    branches: [research/pt11bc-questions, research/pt11bl-continuity, research/pt11bm-learning, research/pt11bn-feedback]
     paths: ['.github/workflows/pt11bc-check.yml', 'src/vibeweights/**', 'scripts/**', 'tests/**', 'studio/**', 'docs/evidence/pt11/questions11bc/policy.json']
   workflow_dispatch:
     inputs:

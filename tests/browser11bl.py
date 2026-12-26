@@ -68,6 +68,7 @@ def exercise():
             p.select_option('#reader','adaptive')
             q=press(None,'Fahrt zeit 9 s')
             assert q['selection']=='adaptive' and q['updates']==0
+            assert p.locator('.dialog-mode').last.inner_text()=='Selbstlernen · lokal gespeichert'
             unit={'tempo':'m/s','halt':'s'}[q['field']]
             learned=press(None,f"Angabe {q['field']} 0 {unit}")
             assert learned['value']==0 and learned['updates']==1
@@ -81,7 +82,16 @@ def exercise():
             assert press('#qualify')['lab']
             p.click('#nav-chat')
             p.select_option('#reader','adaptive')
-            assert press(None,'Fahrt zeit 5 s')['updates']==1
+            q=press(None,'Fahrt zeit 5 s')
+            assert q['updates']==1
+            r=press(None,'Widerruf Versand')
+            assert r['cleared_scope']=='versand' and r['updates']==1
+            unit={'tempo':'m/s','halt':'s'}[q['field']]
+            assert press(None,f"Angabe {q['field']} 0 {unit}")['updates']==2
+            assert press(None,'Widerruf Fahrt')['updates']==0
+            p.get_by_text('Lernwerte für Fahrt gelöscht.',exact=True).wait_for()
+            p.get_by_text('0 Rückmeldungen in den übrigen Bereichen.',exact=True).wait_for()
+            print('Studio BN: selective revoke, retained pending question, confirmed erasure OK')
             assert press(None,'Widerruf')['updates']==0
             p.get_by_text('Lokale Lernwerte gelöscht.',exact=True).wait_for()
             assert press(None,'Messnotiz Plus | 0 1 0')['field']=='achse'

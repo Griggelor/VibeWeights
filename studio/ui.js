@@ -126,14 +126,18 @@ function examples(){
 }
 examples();
 $('legacy').onchange=()=>{$('reader').disabled=$('legacy').checked;if($('legacy').checked)$('reader').value='local';examples()};
-$('reader').onchange=()=>{examples();if($('reader').value==='adaptive')note('Frageerfolge, Zahlengrenzen und die letzte Zahl je Kontext bleiben lokal erhalten. Korrektur oder Widerruf leert das Training.');else if($('reader').value==='practice')note('Fragewahl lernt aus Abschlüssen. Korrektur oder Widerruf leert die Übung.');else if($('reader').value==='questions')note('Rückfragen · Angabe tempo 2 m/s, Korrektur tempo 3 m/s. Merken überschreibt die lokale Notiz.');else if($('reader').value==='lab')note('Physikfragen, Messnotizen und gespeicherte Filmszenen');else if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
+$('reader').onchange=()=>{examples();if($('reader').value==='adaptive')note('Frageerfolge, Zahlengrenzen und die letzte Zahl je Kontext bleiben lokal erhalten. „Widerruf Fahrt“ löscht nur Fahrten. Korrektur oder Widerruf ohne Bereich leert das Training.');else if($('reader').value==='practice')note('Fragewahl lernt aus Abschlüssen. Korrektur oder Widerruf leert die Übung.');else if($('reader').value==='questions')note('Rückfragen · Angabe tempo 2 m/s, Korrektur tempo 3 m/s. Merken überschreibt die lokale Notiz.');else if($('reader').value==='lab')note('Physikfragen, Messnotizen und gespeicherte Filmszenen');else if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
 $('send').onsubmit=e=>{e.preventDefault();sendChat($('question').value.trim())};
 function sendChat(text,confirm=null){
  if(!text||waiting)return;
+ const argsReader=$('reader').value,conversation=$('reader').selectedOptions[0].textContent;
  $('thread').querySelector('.welcome')?.remove();$('thread').append(el('div',text,'msg mine'));$('question').value='';
  api('chat',{text,confirm,reader:$('reader').value,legacy:$('legacy').checked},res=>{
-  let msg=el('div','','msg');msg.append(el(res.kind==='result'?'strong':'div',res.reply));
-  if(res.cleared===true)msg.append(el('div','Lokale Lernwerte gelöscht.','source'));
+  let msg=el('div','','msg');
+  if(['adaptive','questions','practice'].includes(argsReader))msg.append(el('div',conversation,'source dialog-mode'));
+  msg.append(el(res.kind==='result'?'strong':'div',res.reply));
+  if(res.cleared_scope)msg.append(el('div',res.updates+(res.updates===1?' Rückmeldung':' Rückmeldungen')+' in den übrigen Bereichen.','source'));
+  else if(res.cleared===true)msg.append(el('div','Lokale Lernwerte gelöscht.','source'));
   else if(Number.isInteger(res.updates))msg.append(el('div',res.updates+(res.updates===1?' Rückmeldung':' Rückmeldungen')+(Number.isInteger(res.regions)?' · lokal gespeichert · '+res.regions+' Bereichsteilungen':' in dieser Sitzung'),'source'));
   if(res.selection==='deduced')msg.append(el('div','Nur diese Angabe kann die Aufgabe sofort klären.','source'));
   if(Number.isInteger(res.confirm)){

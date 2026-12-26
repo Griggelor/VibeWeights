@@ -80,6 +80,10 @@ def encode(obj):
     return json.dumps(obj,sort_keys=True,allow_nan=False,separators=(',',':')).encode()
 
 
+class ProfileConflict(ValueError):
+    """This session no longer owns the stored revision."""
+
+
 class Profile:
     """One compare-and-swap revision per local profile, including tombstones."""
     def __init__(self, path, anchor):
@@ -144,7 +148,7 @@ class Profile:
             actual=sha256(raw).hexdigest() if type(raw) is bytes else None
             if (rev!=revision or check!=self.receipt or actual!=self.receipt
                     or (raw is not None and type(raw) is not bytes)):
-                raise ValueError('Übung in anderer Sitzung geändert. Stand neu laden.')
+                raise ProfileConflict('Übung in anderer Sitzung geändert. Seite neu laden und Aufgabe erneut stellen.')
             if session is None:
                 return revision
             version=revision+1

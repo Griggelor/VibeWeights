@@ -95,11 +95,16 @@ class Studio:
         from vibeweights.questions11bc import Conversation
         from vibeweights.practice11bl import Practice
         if d['reader']=='adaptive':
-            from vibeweights.durable11bm import Durable
+            from vibeweights.scoped11bn import Scoped
+            from vibeweights.durable11bm import ProfileConflict
             try:
-                candidate=self.adaptive or Durable(LESSON,self.extension['reader'],weights,
+                candidate=self.adaptive or Scoped(LESSON,self.extension['reader'],weights,
                                                    path=self.local/'fragen11bm.sqlite3')
                 reply=candidate.execute(d['text'])
+            except ProfileConflict:
+                self.adaptive=None
+                self.revision=secrets.token_hex(12)
+                raise
             except sqlite3.Error as err:
                 raise ValueError('Lokaler Lernstand nicht verfügbar. Eingabe nicht gespeichert.') from err
             self.adaptive=candidate
@@ -380,7 +385,11 @@ class Handler(BaseHTTPRequestHandler):
             n=int(self.headers.get('Content-Length','0'))
             if not 0<n<=5000000:
                 return self.output(413,dict(error='Datei zu groß. Bitte eine kurze Aufnahme wählen.'))
-            d=json.loads(self.rfile.read(n))
+            from vibeweights.questions11bc import unique_fields
+            try:
+                d=json.loads(self.rfile.read(n),object_pairs_hook=unique_fields)
+            except (ValueError, RecursionError) as err:
+                raise ValueError('Ungültiger Auftrag oder doppelte JSON-Felder.') from err
             with self.server.studio.lock:
                 if not isinstance(d,dict):
                     raise ValueError('Ungültiger Auftrag.')
