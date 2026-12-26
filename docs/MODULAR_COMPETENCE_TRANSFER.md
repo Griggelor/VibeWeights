@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-**Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. PT11BP ist der vorgeschlagene nächste Versuch. Seine Umsetzung und Abnahme stehen aus.
+**Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
 [Roadmap](ACTIVE_ROADMAP.md) · [Backlog](BACKLOG.md) · [Populationsarchitektur](POPULATION_FIRST_LEARNING_ARCHITECTURE.md) · [Bisherige Assimilationswege](ASSIMILATION_TARGET_AND_STATUS.md)
 
@@ -46,11 +46,22 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
-**Arbeitszweig** [research/pt11bo-inquiry](https://github.com/Griggelor/VibeWeights/tree/research/pt11bo-inquiry) · [letzter geprüfter Code 8f67c11c](https://github.com/Griggelor/VibeWeights/commit/8f67c11c296db1e88f2e13267d33997d179be891) · [1.237 Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52013454318) · [Nachbau](COURSE11BO.md) · [Prüfprotokoll](evidence/pt11/inquiry11bo/verification.json)
+**26. Dezember 2026 · Forschungsstand PT11BP bis PT11BW.** [Code 90e30297](https://github.com/Griggelor/VibeWeights/commit/90e30297c5f05f26edfb33ddd70dc3609c9b238e) · [GitHub-Prüfung](https://github.com/Griggelor/VibeWeights/actions/runs/52020319255) · [Nachbau](COURSE11BP.md) · [Prüfprotokoll](evidence/pt11/upgrade11bp/verification.json). Studio und die aktive Population bleiben unverändert. Alle neuen Messungen sind Laborversuche mit bereits bekannten Daten.
 
-Vom aktuellen Stand des Forschungszweigs ausgehen. Vor Beginn auf neuere Änderungen prüfen. Der Kurzstand in der README und die Roadmap verweisen hierher. Das Studio hat weiterhin seinen bisherigen Standard. Die großen Hörversuche benötigen die unveränderten AY-Daten und den BM-Export. Die Anleitung beschreibt die Abhängigkeit vom befristeten CI-Archiv. Ohne Mediendaten können die synthetischen Kontrollen und die Sprachversuche mit den vorhandenen Tabellen laufen.
+Arbeitszweig [research/pt11bo-inquiry](https://github.com/Griggelor/VibeWeights/tree/research/pt11bo-inquiry). Mit dem neuesten Branchstand einschließlich der Dokumentation fortfahren. Der letzte Code vor dieser Reihe war [PT11BO](COURSE11BO.md).
 
-### PT11BP · Eine vorhandene Fähigkeit ersetzen
+| Stufe | Was im Labor funktioniert | Was offen bleibt |
+|---|---|---|
+| 1 · Gleiche Basis | [BP](PT11BP_RESULTS.md) übernahm 23 Upgrades. Bei allen 23 stellte die selektive Rücknahme nach B den richtigen Kontrollstand wieder her. [BW](PT11BW_RESULTS.md) bindet zusätzliche Entscheidungen an die jeweilige Revision und gibt bei Veto einem anderen geeigneten Kopf eine Chance. | BP verfehlt in einer Reihe das Nutzenziel. BW verwendet erzwungene Wechsel auf Kopien. [Weniger Reservetöne](RESERVE11BP_RESULTS.md) reichen nicht aus. |
+| 2 · Abweichende Nachfolger | [BQ](PT11BQ_RESULTS.md) ordnet innere Einheiten nach Weiterlernen zu. [BT](PT11BT_RESULTS.md) und [BU](PT11BU_RESULTS.md) verfehlen die Balance aus Schutz und Zielwirkung. [BV](PT11BV_RESULTS.md) erfüllt mit einem getrennten Kalibrierblock alle acht Schutzvergleiche. | Ein gleich ausgestattetes lokales Modell bleibt beim Ziel vorn. Zusätzliche Aufnahmen und Kosten müssen in allen Armen berücksichtigt werden. |
+| 3 · Andere Architekturen | [BR](PT11BR_RESULTS.md) erreicht ohne Spender auf 100 Ankern 3.415 von 3.600 Zieltreffern. | Einfacher Unterricht mit zehn Rohausgaben erzielt 3.416 bei weniger Speicher. Keine freie Generierung oder Aufnahme in einen gemeinsamen Sprachmodellkern. |
+| 4 · Evolutionärer Austausch | [BS](PT11BS_RESULTS.md) wählt über drei Generationen nützliche Partner. Die Gruppe übertrifft Einzelköpfe bei der gemeinsamen Wertung zweier Eingaben. | Der Vorteil des mitgebrachten Lernsignals verschwindet bei getrennten Lernblöcken. [Sprachunterricht](USAGE11BP_RESULTS.md) reagiert auf Nachfrage, verursacht aber zusätzliche Fehlerkosten. |
+
+**Als Nächstes PT11BX.** Den geprüften Mehrkopfpfad aus BW mit der Übernahmeprüfung und dem Journal aus BP verbinden. Gewichte und Zuständigkeitsprüfung müssen für den gesamten Lebenszyklus dieselbe Revision haben. Eine Änderung nach der Prüfung muss die Zusage ungültig machen. Beim Rückbau müssen alle später unabhängig gelernten Zustände erhalten bleiben. Gleichzeitig nur einmal die gemeinsame innere Darstellung berechnen und den Ausgang erst nach endgültiger Auswahl ausführen. Gegen den unveränderten BW-Leser und die einfache BO-Auswahl auf denselben Aufgaben prüfen. Neue Personen und natürliche Zuordnungen bleiben für eine Bestätigung erforderlich.
+
+[Einordnung aktueller Arbeiten](TRANSFER_RESEARCH_11BP.md) · [Entwicklungsjournal](DEVELOPMENT_LOG.md) · [Backlog](BACKLOG.md)
+
+### Ursprünglicher Auftrag an PT11BP · Eine vorhandene Fähigkeit ersetzen
 
 **Erste Frage.** Kann ein Empfänger einen besseren Spezialisten übernehmen, wenn die alte Version bereits nützlich ist und nach ihrer Aufnahme weitere Fähigkeiten hinzugekommen sind?
 

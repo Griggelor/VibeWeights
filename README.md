@@ -1,6 +1,8 @@
 # VibeWeights
 
-> **Research priority · 26 December 2026.** [Modular competence transfer and PT11BP handoff](docs/MODULAR_COMPETENCE_TRANSFER.md) · [Roadmap](docs/ACTIVE_ROADMAP.md). The next proposed experiment replaces one specialist on a shared base and tests whether reverting that upgrade preserves later independent learning.
+> **PT11BP–BW · 26 December 2026.** [Selective upgrades](docs/PT11BP_RESULTS.md) · [Competing specialists](docs/PT11BW_RESULTS.md) · [Transfer across architectures](docs/PT11BR_RESULTS.md) · [Reproduce](docs/COURSE11BP.md) · [Current roadmap](docs/ACTIVE_ROADMAP.md). All 23 accepted acoustic upgrades could be reverted after further learning. A separately calibrated veto retained about 93% of the unprotected team's gain on three learned voices while reducing interference on an unfamiliar voice. These are exploratory lab results on six reused speakers. Studio defaults remain unchanged.
+
+> **Research priority.** [Modular competence transfer and current handoff](docs/MODULAR_COMPETENCE_TRANSFER.md). Next, bind upgrade review, routing and selective rollback to one revision and avoid redundant inference.
 
 > **PT11BO · 26 December 2026.** [Measurements](docs/PT11BO_RESULTS.md) · [Run locally](docs/COURSE11BO.md) · [Roadmap](docs/ACTIVE_ROADMAP.md). A small decision rule learned from earlier vocabularies reduced wrong suggestions from eight to three on the second disjoint list, while leaving four more avoidable gaps. For one use, local decisions cost less than asking for help. Two learners with the same frozen base can exchange a speech specialist in 5,232 bytes. The transfer improved recognition of a new voice and lost some previous correct answers. Both paths remain offline experiments.
 

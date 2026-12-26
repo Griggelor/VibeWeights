@@ -1,28 +1,34 @@
-# VibeWeights · Backlog nach PT11BO
+# VibeWeights · Backlog nach PT11BW
 
-**26. Dezember 2026 · Fünfte Entwicklungsrunde** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
+**26. Dezember 2026 · Sechste Entwicklungsrunde** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
 
 [Ergebnisse BC bis BK](PT11BC_RESULTS.md) · [Nachbau](COURSE11BC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/807bd4995c402217ec4019968a8cd8d239e1aae2). 13 von 18 Vergleichsaufgaben sind im Pilotmaßstab untersucht. Ein Haken bezeichnet einen abgeschlossenen Versuch einschließlich negativer Befunde. Er ist keine Freigabe für die aktive Population. Alle fünf offenen Pakete haben erste Messergebnisse. Die [zweite Runde BL](PT11BL_RESULTS.md) vertieft vier der offenen Pakete. [Wiederholung](COURSE11BL.md) und [Protokolle](evidence/pt11/continuity11bl/) sind verfügbar. Die Prüfung des Laborzugangs ist als Teil von BK1 bestanden. Keine der fünf Gesamtaufgaben ist vollständig belegt.
 
 Die [Arbeitsteilung](ACTIVE_ROADMAP.md#arbeitsteilung-im-projekt) gilt für alle Aufgaben. In den Versuchsberichten Vorgaben des Projektinitiators, Beiträge von ChatGPT und selbst entstandene Fähigkeiten getrennt belegen.
 
-## PT11BP · Selektives Upgrade und Rücknahme
+## Aktiver Einstieg nach PT11BW
 
-[Vier Stufen und Versuchsplan](MODULAR_COMPETENCE_TRANSFER.md) · [Roadmap](ACTIVE_ROADMAP.md). Vorschlag für die nächste Runde. Die folgenden Schritte konkretisieren bestehende Aufgaben und ändern die Pilotzählung nicht.
+**26. Dezember 2026 · Forschungsstand PT11BP bis PT11BW.** [Code 90e30297](https://github.com/Griggelor/VibeWeights/commit/90e30297c5f05f26edfb33ddd70dc3609c9b238e) · [GitHub-Prüfung](https://github.com/Griggelor/VibeWeights/actions/runs/52020319255) · [Nachbau](COURSE11BP.md) · [Prüfprotokoll](evidence/pt11/upgrade11bp/verification.json). Studio und die aktive Population bleiben unverändert. Alle neuen Messungen sind Laborversuche mit bereits bekannten Daten.
 
-- [ ] **Ausgangsstand sichern.** BO auf gemeinsamer Basis nachstellen. Prüfmaterial, Gewinnziel, erlaubte Einzelverluste, Budget und Abbruchkriterien vor Auswahl des Kandidaten festlegen. Bekannte Stimmen von unabhängiger Bestätigung trennen.
-- [ ] **Gezielt ersetzen.** Eine nützliche Version A1 durch A2 ersetzen. Unveränderten Empfänger, zusätzlich aufgenommenen Kopf und lokales Nachlernen vergleichen. Auch einen schlechteren Kandidaten prüfen. Antworten mit abgeschaltetem A2 messen.
-- [ ] **Früheres Können schützen.** Die Verluste der BO-Reihe mit Versatz 700 untersuchen. Zufällige und gezielt verkleinerte Reserve bei gleichem Speicher gegen die volle Reserve prüfen. Stimmen ohne eigenen Kopf gesondert bewerten.
-- [ ] **Rücknahme nach weiterem Lernen.** Nach A2 eine unabhängige Fähigkeit B lernen, neu starten und nur A2 durch A1 ersetzen. Mit einem Lauf A1 plus B ohne Upgrade vergleichen. Persönliche Zustände, Kern und andere Köpfe prüfen. Doppelte, veraltete, beschädigte und unpassende Lieferungen sowie einen Abbruch testen.
-- [ ] **Sprachpfad und Aufwand.** Neue Lektionen frei anwenden, eine davon revidieren und die spätere Nutzung zählen. Lokalen Filter und Häufigkeitsregel vergleichen. Kosten für Lernen, Suche, Kontrolle, Speicher und tatsächliche Nutzung mitführen.
+**Als Nächstes PT11BX.** Den geprüften Mehrkopfpfad aus BW mit der Übernahmeprüfung und dem Journal aus BP verbinden. Gewichte und Zuständigkeitsprüfung müssen für den gesamten Lebenszyklus dieselbe Revision haben. Eine Änderung nach der Prüfung muss die Zusage ungültig machen. Beim Rückbau müssen alle später unabhängig gelernten Zustände erhalten bleiben. Gleichzeitig nur einmal die gemeinsame innere Darstellung berechnen und den Ausgang erst nach endgültiger Auswahl ausführen. Gegen den unveränderten BW-Leser und die einfache BO-Auswahl auf denselben Aufgaben prüfen. Neue Personen und natürliche Zuordnungen bleiben für eine Bestätigung erforderlich.
 
-### Weitere Forschungsziele
+- [ ] **BX1 · Gemeinsamer Empfänger.** Vorher, nachher und im Widerruf gemeinsame Zuordnung von Kopf, Filter, Platz und Revision prüfen. Unterbrochener Wechsel, konkurrierende Aufnahme, veraltete Prüfung, doppelte Lieferung, verändertes Veto, falsche Basis und überlappende Gruppen. Später unabhängig Gelerntes und geschützte Zustände in jeder Gegenprobe kontrollieren.
+- [ ] **BX2 · Rechenpfad.** Aufwand in BW pro 900 Fälle rund 22 ms statt 4 ms Prozess-CPU. Frühe Auswahl mit gemeinsamem Eingang gegen alle Besitzer, Wahrscheinlichkeiten und konkrete Endergebnisse von BW prüfen. Einen besonderen Behandlungspfad für seltene numerische Gleichstände nur bei reproduziertem Bedarf erwägen.
+- [ ] **BX3 · Unabhängigkeit.** Neue Stimmen und natürliche Paarungen, aufteilungssichere Übungen, gleiche Arbeits- und Informationsbudgets für Transfer und lokales Nachlernen. Prüfung nach weiteren Fachwechseln. Strix-Halo-Messung, freie generative Sprache und echte persönliche Profile stehen aus.
 
-- [ ] **Stufe 2.** Bei wachsender Abweichung vom gemeinsamen Vorfahren die Anpassung gegen Adapter und lokales Lernen prüfen.
-- [ ] **Stufe 3.** Zwischen verschiedenen Architekturen übertragen. Wirkung nach Entfernung von Quelle und Cache gegen gleich teuren Unterricht und vertauschte Verbindungen messen.
-- [ ] **Stufe 4.** Über Generationen selbst gewählte Partner, konkurrierende Spezialisten und vererbte Lernverfahren gegen zufällige Partnerwahl, feste Verfahren und fehlenden Austausch vergleichen.
+## PT11BP bis PT11BW · Durchgeführte Versuche
 
-## Reihenfolge nach dem Review
+Die Haken gelten für Laborvergleiche. Negative Resultate bleiben sichtbar. Die fünf umfassenden Forschungsaufgaben bleiben offen.
+
+- [x] **BO nachbauen und Ersatz prüfen.** [A1, A2, Ergänzung, lokales Nachlernen, Entzug, defekter Kandidat und Neustart](PT11BP_RESULTS.md). 23 Rücknahmen erfolgreich, 40 falsche Kandidaten abgewiesen. Eine von zwei Reihen unter 80 %.
+- [x] **Frühere Stimmen schützen.** [Volle, zufällige, gezielte und komprimierte Reserve](RESERVE11BP_RESULTS.md). Die zweite BO-Reihe bleibt über der Verlustgrenze.
+- [x] **Wechselnder Sprachunterricht.** [Tatsächliche spätere Nutzung](USAGE11BP_RESULTS.md) mit Revision, Widerruf und Neustart. Mehrkosten der neuen Auswahl. Nur Wortebene.
+- [x] **Stufe 2 untersuchen.** [Abweichende Geschwister](PT11BQ_RESULTS.md), [Fremdstimmen](PT11BT_RESULTS.md), [Korrelationsgewicht](PT11BU_RESULTS.md) und [Kalibrierblock](PT11BV_RESULTS.md). Besserer Schutz im Labor. Kein allgemeiner Vorteil gegenüber vollem lokalem Lernen.
+- [x] **Stufe 3 untersuchen.** [Unterschiedliche Architekturen](PT11BR_RESULTS.md). Der einfachere Logit-Unterricht bleibt die Referenz.
+- [x] **Stufe 4 untersuchen.** [Vererbung und Partnerwahl](PT11BS_RESULTS.md). Partnerwahl hilft, Vererbung getrennt nicht belegt.
+- [x] **Eingriffe kombinieren.** [Veto im Verbund nach Austausch](PT11BW_RESULTS.md). Beide Entwicklungsreihen erfüllen die Grenzen, ohne Aktivierung in Studio.
+
+## Historische Reihenfolge nach dem Review
 
 Die [fünfte Runde BO](PT11BO_RESULTS.md) baut auf [BN](PT11BN_RESULTS.md) auf. [Nachbau](COURSE11BO.md) · [Prüfprotokoll](evidence/pt11/inquiry11bo/verification.json). 13 von 18 Pilotaufgaben bleiben abgeschlossen. Die fünf übrigen Gesamtaufgaben erfordern weitere unabhängige Prüfungen.
 

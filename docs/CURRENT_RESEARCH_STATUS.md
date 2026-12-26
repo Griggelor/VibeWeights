@@ -1,4 +1,6 @@
-# Current research status · PT11BB
+# Current research status · PT11BW
+
+> **26 December 2026.** [Current handoff](MODULAR_COMPETENCE_TRANSFER.md) · [Results and controls](PT11BP_RESULTS.md) · [Multi-head routing](PT11BW_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md) · [Reproduction](COURSE11BP.md). The current experiments separate transfer, retention, partner selection and the cost of routing. The reports below describe earlier milestones. See the [development log](DEVELOPMENT_LOG.md) for all intermediate rounds.
 
 > **PT11BB · 23 December 2026.** [Transfer and retention](PT11BB_RESULTS.md) · [Run the measurement lab](COURSE11BB.md) · [Roadmap](ACTIVE_ROADMAP.md). The saved learner now has all twelve prepared quantum calculations. After an isolated restart, forced answers improved from 25 to 38 correct out of 48. With uncertainty checks, 17 answers were correct and 31 triggered a question. All 378 previous routing decisions were preserved. The lab also handles structured measurement notes and nine scenes from a known motion experiment. Open physics dialogue remains out of scope for this prototype.
 

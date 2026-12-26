@@ -1,0 +1,171 @@
+{
+  "start": "d14506180ac5cf42903d20c1ac7d25bfba3c5c9d",
+  "code": "90e30297c5f05f26edfb33ddd70dc3609c9b238e",
+  "local": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "environment": "Linux AMD EPYC 9V74, PYTHONPATH=src:scripts, OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1, native CPU",
+    "tests": {
+      "command": "python -m unittest discover -s tests -p 'test_*11b[opqrstuvw].py'",
+      "passed": 88,
+      "failures": 0,
+      "skips": 0,
+      "seconds": 5.768
+    },
+    "replay": {
+      "command": "PYTHONHASHSEED=196 python scripts/replay11bp.py --out tmp/complete --jobs 4",
+      "matched": 17,
+      "normalized": "Ignore elapsed and CPU times and the BQ timing predicate only. See scripts/replay11bp.py.",
+      "controls": "Summary arithmetic, selective restoration of head keys and revisions, condition limits, paired voice deltas checked independently.",
+      "reports": [
+        {
+          "name": "inquiry11bo/siblings",
+          "seconds": 16.966,
+          "normalized_sha256": "00a502f0936d44f198a67fb729ccc0db3deb0f5a260c90061f6bb3702a963493",
+          "sha256": "56e076f2283b44e78796c5fe2139f8019b2b846153f960c20a804316a922fd84",
+          "byte_identical": true
+        },
+        {
+          "name": "inquiry11bo/protect",
+          "seconds": 17.333,
+          "normalized_sha256": "9ef687afb021632da38c9e5f0d906735dc9855c985bd2af40d24eb50cb24e43b",
+          "sha256": "e8d755258bee97897d385eb2e99a490b2d49fd5a7aa9c1f0e935e6efa07446c4",
+          "byte_identical": true
+        },
+        {
+          "name": "upgrade11bp/upgrade",
+          "seconds": 38.032,
+          "normalized_sha256": "6a4c32a54cf5bd5b8dec6acb90ac43fd987fda1b3c49cb278badb55bd095918f",
+          "sha256": "671467f6c0c79cd74567d77c720e26437748b063ad635a6d350b763692b291dc",
+          "byte_identical": false
+        },
+        {
+          "name": "upgrade11bp/reserve",
+          "seconds": 25.006,
+          "normalized_sha256": "3b7dd88bf82a53a0f324be52195d73715810d2fd934814d3cd4bb30b9038dd24",
+          "sha256": "03e9d46ac47fe714097e8cc1b93db5b14149cc2301ff15efe34bf8ee2275ba63",
+          "byte_identical": true
+        },
+        {
+          "name": "upgrade11bp/reserve_int8",
+          "seconds": 22.195,
+          "normalized_sha256": "300a22bb961869c552320430b8a3491159ec2b10d72bebb420a995ed84e2c358",
+          "sha256": "f367d1cb480bd240d28a7319141b66e3ed75890d31351066019dbda1ec9e5112",
+          "byte_identical": true
+        },
+        {
+          "name": "upgrade11bp/usage",
+          "seconds": 47.328,
+          "normalized_sha256": "5b7daf025cf82e5c510fb21c90c2da20ac7a66b5c93060547094fcfb723f66c4",
+          "sha256": "e7ec744ce485ececcd51f5f5b4a5e77e02502064fcd460cb90c4d803be8f9039",
+          "byte_identical": true
+        },
+        {
+          "name": "upgrade11bp/usage_language",
+          "seconds": 0.363,
+          "normalized_sha256": "dc3902a27d218dea6a9858558ef6edb4cf8b4b58db8b0fd6ef26daf3dfeac8c9",
+          "sha256": "e46b00484cbc6a9fde474291573ba994f4bfcd84401d8718c54b9a4c8f7105b7",
+          "byte_identical": true
+        },
+        {
+          "name": "lineage11bq/lineage",
+          "seconds": 80.315,
+          "normalized_sha256": "f4c0f2da32e1e973ae92e9674fef0f6bc139d88abcc6bf279ff9acb6ceb56ac3",
+          "sha256": "b8a418abc1b805d8282a92f171dec233138c07f040cc5088f99bebcbd161f011",
+          "byte_identical": false
+        },
+        {
+          "name": "lineage11bq/diagnosis",
+          "seconds": 46.346,
+          "normalized_sha256": "f78c1d1f3080bdb8e18179dfd919bec5fae2ab8e74bb4a31ec5ae4c927d109ae",
+          "sha256": "56036b4dd48faabb778813a4a0dbe800c55cd176a2653cd6c5abfd66b9f2a0af",
+          "byte_identical": true
+        },
+        {
+          "name": "routing11bt/routing",
+          "seconds": 40.169,
+          "normalized_sha256": "7ef643da5216b3cc45ff9d6f442a6ec71cacf751b6a106c728d9dc78901bd087",
+          "sha256": "b9756b901ed7389941a3ccb6eeb24bb2ef330c856d043634b87426c3ce89da96",
+          "byte_identical": false
+        },
+        {
+          "name": "routing11bt/blocks",
+          "seconds": 3.211,
+          "normalized_sha256": "436a245eb3b1744062ec46a316816991e1bc5233577e86e2bf814224ba26d425",
+          "sha256": "1a5a1caed05380cdccc92183db4da805b56689e9ac3b460c18472b5dc9cf1c85",
+          "byte_identical": true
+        },
+        {
+          "name": "shrink11bu/shrink",
+          "seconds": 56.506,
+          "normalized_sha256": "b6756120d2e4cf98025f1930ef7cff3cf21781bfb4efee48e6d4b27b17c146df",
+          "sha256": "cc4d95d3c7774efd94775848399ac87fc83d3f6fc565caa6e75c5aad14ebdab9",
+          "byte_identical": false
+        },
+        {
+          "name": "calibrate11bv/calibration",
+          "seconds": 91.145,
+          "normalized_sha256": "49fce67e34b6a15d69ca1337cde0dc2bf3c6c6aead3663a8ceb64f55d715528a",
+          "sha256": "1a57689dd11b4c75242f8750b27decdb2f008c5ed694fd09368b8635e1810c16",
+          "byte_identical": false
+        },
+        {
+          "name": "relay11br/relay",
+          "seconds": 19.281,
+          "normalized_sha256": "f2dc68e7cb6794cc2e75b8f50a14cb81eafa895444e31d2794020041c4d1c7e2",
+          "sha256": "991af6ecdfe2dbf3597eb5112c52cbb65758a652376fc804c935c1cdcacf5f1c",
+          "byte_identical": false
+        },
+        {
+          "name": "exchange11bs/exchange",
+          "seconds": 58.827,
+          "normalized_sha256": "73508862fb682012d55eaaa7d873d799c3ef53221afddcd13fc617e534fea340",
+          "sha256": "d2e2a8f0d4bbf6ab1aa10417b642164c64140d8f535fc1a1a1f7c0cda675b54e",
+          "byte_identical": false
+        },
+        {
+          "name": "exchange11bs/separate",
+          "seconds": 36.658,
+          "normalized_sha256": "0c40939257b0fc6a7742e2b3e89dc7c95b7fb0f1a7e64af7dd450ee3279c535e",
+          "sha256": "e7b6d44e8e0a2c3def260a7a493d185a52dd8227ac74e650d33b65db965d0e9f",
+          "byte_identical": false
+        },
+        {
+          "name": "team11bw/team",
+          "seconds": 39.248,
+          "normalized_sha256": "6d4f6d577bfd15a471a39a98d1b21a1859107f80592c36870f6afbc712615143",
+          "sha256": "410ad46bab43abab39c67e1476d9f92cc6d57a8775ed5342b7ecd7d244a5304b",
+          "byte_identical": false
+        }
+      ]
+    }
+  },
+  "github": {
+    "run": 52020319255,
+    "regression": {
+      "job": 160842918785,
+      "passed": 1290,
+      "seconds": 65.418,
+      "failures": 0,
+      "skips": 0
+    },
+    "studio": {
+      "job": 160842919157,
+      "conclusion": "success",
+      "browser": true
+    },
+    "warning": "Actions targeting Node 20 ran under Node 24. Media replay was performed locally."
+  },
+  "limitations": [
+    "Six reused speakers and constructed pairs. No independent confirmation, no live studio upgrade, no LLM merge, no target APU or energy test.",
+    "Synthetic profile and core markers only. SQLite integrity assumes a trusted local journal.",
+    "BW checks forced swaps in snapshots. BP checks admitted updates in transactions. Joint admission not enabled."
+  ],
+  "development_findings": [
+    "BO weight hashes differed with forced Haswell. Both reference files identical under original CPU settings.",
+    "Pre-fix journal accepted historical conflicts, suffix loss and a reserved source. Three red tests subsequently passed.",
+    "Initial BQ smoke stopped on a training return tuple. Initial BV control comparison rejected equivalent JSON list and tuple. Both rerun after corrections.",
+    "First BS fresh treatment reused private evaluations. Added reset and separate-block controls. First BW isolation excluded two baseline arms, final measurements cover all five."
+  ]
+}
