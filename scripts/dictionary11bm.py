@@ -100,7 +100,7 @@ def evaluate(blob,full,items,unknown,universal):
     if isolated[:len(queries)]!=[anchors[i] for i in report['student']['predictions']]:
         raise AssertionError('restart')
     rejected=sum(w is None for w in isolated[len(queries):])
-    if rejected!=sum(w not in model.vectors for w in outside):
+    if rejected!=len(outside) or any(w in model.vectors for w in outside):
         raise AssertionError('novel word')
     english=queries[:n]
     later=queries[n:]
@@ -134,7 +134,7 @@ def evaluate(blob,full,items,unknown,universal):
     return dict(words=len(model.vectors),bytes=len(blob),classes=n,known_queries=3*n,
                 nonidentical=match.count(False),outside=len(outside),rejected=rejected,
                 bank_weight_bytes=base.nbytes,restarted=True,metrics=report,active=study,
-                pass_transfer=len(blob)<50000 and count('student')>=.95*count('full')
+                pass_transfer=rejected==len(outside)==36 and len(blob)<50000 and count('student')>=.95*count('full')
                 and count('student')>=10+max(count('spelling'),count('permuted')))
 
 

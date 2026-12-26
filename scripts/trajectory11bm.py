@@ -104,6 +104,7 @@ def score(folder,fields,seed,phase):
             with tempfile.TemporaryDirectory() as td:
                 branch=deepcopy(learner)
                 branch.profile.path=Path(td)/'trial.sqlite3'
+                branch.profile.path.touch(mode=0o600)
                 branch.profile.path.write_bytes(learner.profile.path.read_bytes())
                 data={'tempo':'0 m/s' if target=='tempo' else '2 m/s',
                       'halt':'0 s' if target=='halt' else 'nie'}

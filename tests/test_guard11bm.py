@@ -2,6 +2,7 @@
 from contextlib import closing
 from pathlib import Path
 import sqlite3
+import os
 import tempfile
 import unittest
 
@@ -144,3 +145,22 @@ class DurableGuard(unittest.TestCase):
         blob, = self.sql('SELECT state FROM progress')[0]
         self.assertNotIn(b'Messnotiz', blob)
         self.assertNotIn(b'0.1 0.2 0.3', blob)
+
+    def test_removed_database_is_not_recreated_by_live_session(self):
+        self.learn(self.agent)
+        self.path.unlink()
+        with self.assertRaises((sqlite3.Error, OSError, ValueError)):
+            self.agent.execute('Widerruf')
+        self.assertFalse(self.path.exists())
+        self.assertEqual(self.start().updates, 0)
+
+    @unittest.skipUnless(os.name == 'posix', 'POSIX file modes')
+    def test_permissions_rechecked_on_every_open(self):
+        self.learn(self.agent)
+        self.path.chmod(0o644)
+        with self.assertRaises(ValueError):
+            self.agent.execute('Widerruf')
+        with self.assertRaises(ValueError):
+            self.start()
+        self.path.chmod(0o600)
+        self.assertEqual(self.start().updates, 1)

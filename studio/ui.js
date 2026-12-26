@@ -133,7 +133,8 @@ function sendChat(text,confirm=null){
  $('thread').querySelector('.welcome')?.remove();$('thread').append(el('div',text,'msg mine'));$('question').value='';
  api('chat',{text,confirm,reader:$('reader').value,legacy:$('legacy').checked},res=>{
   let msg=el('div','','msg');msg.append(el(res.kind==='result'?'strong':'div',res.reply));
-  if(Number.isInteger(res.updates))msg.append(el('div',res.updates+(res.updates===1?' Rückmeldung':' Rückmeldungen')+(Number.isInteger(res.regions)?' · lokal gespeichert · '+res.regions+' Bereichsteilungen':' in dieser Sitzung'),'source'));
+  if(res.cleared===true)msg.append(el('div','Lokale Lernwerte gelöscht.','source'));
+  else if(Number.isInteger(res.updates))msg.append(el('div',res.updates+(res.updates===1?' Rückmeldung':' Rückmeldungen')+(Number.isInteger(res.regions)?' · lokal gespeichert · '+res.regions+' Bereichsteilungen':' in dieser Sitzung'),'source'));
   if(res.selection==='deduced')msg.append(el('div','Nur diese Angabe kann die Aufgabe sofort klären.','source'));
   if(Number.isInteger(res.confirm)){
    const accept=el('button','Ja, diesen Rechenweg verwenden','outline');accept.type='button';

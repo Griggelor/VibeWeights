@@ -400,8 +400,8 @@ class Handler(BaseHTTPRequestHandler):
             self.output(500,dict(error='Der Vorgang ist fehlgeschlagen. Den letzten Stand neu laden.'))
 
 
-def serve(root=ROOT,port=0,browser=True):
-    session=Studio(root)
+def serve(root=ROOT,port=0,browser=True,*,personal=None):
+    session=Studio(root,personal)
     with ThreadingHTTPServer(('127.0.0.1',port),Handler) as server:
         server.studio=session
         server.token=secrets.token_hex(24)
@@ -425,7 +425,7 @@ if __name__=='__main__':
     modes.add_argument('--adaptive',action='store_true',help='Lernende Fragewahl mit lokaler Speicherung')
     modes.add_argument('--practice',action='store_true',help='Lokale Fragewahl aus Sitzungsfeedback über JSON-Zeilen')
     modes.add_argument('--questions',action='store_true',help='Lokaler Rückfragedialog über JSON-Zeilen')
-    a.add_argument('--personal',type=Path,help='Ablage für den lokalen Rückfragedialog')
+    a.add_argument('--personal',type=Path,help='Lokaler Profilordner für Studio und Rückfragedialoge')
     p=a.parse_args()
     if p.questions or p.practice or p.adaptive:
         reader="adaptive" if p.adaptive else ("practice" if p.practice else "questions")
@@ -437,4 +437,4 @@ if __name__=='__main__':
                 reply=dict(kind='error',reply=str(exc))
             print(json.dumps(reply,allow_nan=False),flush=True)
     else:
-        serve(p.root,p.port,not p.no_browser)
+        serve(p.root,p.port,not p.no_browser,personal=p.personal)

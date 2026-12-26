@@ -83,6 +83,7 @@ def exercise():
             p.select_option('#reader','adaptive')
             assert press(None,'Fahrt zeit 5 s')['updates']==1
             assert press(None,'Widerruf')['updates']==0
+            p.get_by_text('Lokale Lernwerte gelöscht.',exact=True).wait_for()
             assert press(None,'Messnotiz Plus | 0 1 0')['field']=='achse'
             assert press(None,'Angabe achse X')['value']==.5
             print('Studio BM: adaptive, storage after requalification, revision, revoke, measurement OK')

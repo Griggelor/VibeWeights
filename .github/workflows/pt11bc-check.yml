@@ -76,6 +76,7 @@ jobs:
           python scripts/continuity11bl.py
           python tests/reviewstudio11bl.py
           python tests/lineage11bl.py
+          python tests/profiles11bm.py
           python tests/browser11bl.py
           python tests/browser11bc.py
           mkdir shots

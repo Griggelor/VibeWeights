@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import random
 import sqlite3
+import stat
 
 from .access11bc import strip_style
 from .adaptive11bm import Adaptive, AdaptivePractice, Bank, Expert, RATES, number
@@ -93,7 +94,12 @@ class Profile:
             os.close(fd)
 
     def connection(self):
-        db=sqlite3.connect(self.path,timeout=2.)
+        meta=self.path.lstat()
+        if not stat.S_ISREG(meta.st_mode) or meta.st_nlink!=1:
+            raise ValueError('Ungeeigneter Speicherpfad.')
+        if os.name=='posix' and (meta.st_mode & 0o077 or meta.st_uid!=os.geteuid()):
+            raise ValueError('Die lokale Lerndatei muss dem eigenen Konto allein gehören (0600).')
+        db=sqlite3.connect(self.path.absolute().as_uri()+'?mode=rw',uri=True,timeout=2.)
         try:
             require(db.execute('PRAGMA secure_delete=ON').fetchone()==(1,))
             return db
@@ -192,6 +198,7 @@ class Durable(AdaptivePractice):
             candidate.revision=candidate.profile.check(self.revision,candidate,delete=deleted)
         else:
             self.profile.check(self.revision)
+        result['cleared']=deleted
         result['selection']=candidate.route
         result['regions']=sum(len(b.experts)//len(RATES)-1 for b in candidate.policy.banks.values())
         self.__dict__.update(candidate.__dict__)
