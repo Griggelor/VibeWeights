@@ -4,6 +4,11 @@ on:
     branches: [research/pt11bc-questions, research/pt11bl-continuity, research/pt11bm-learning]
     paths: ['.github/workflows/pt11bc-check.yml', 'src/vibeweights/**', 'scripts/**', 'tests/**', 'studio/**', 'docs/evidence/pt11/questions11bc/policy.json']
   workflow_dispatch:
+    inputs:
+      studio_run_id:
+        description: Workflow run with the trusted AY studio-smoke artifact
+        type: string
+        default: '51412756919'
 permissions:
   contents: read
   actions: read
@@ -60,7 +65,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: studio-smoke
-          run-id: 51412756919
+          run-id: ${{ inputs.studio_run_id || '51412756919' }}
           path: data
           github-token: ${{ github.token }}
       - name: Studio, lineage and browser regression
@@ -70,6 +75,18 @@ jobs:
           exec > >(tee studio.log) 2>&1
           python scripts/compact11bm.py --evaluate
           python scripts/pocket11bm.py --data data --out "$RUNNER_TEMP/pocket" --examples
+          python scripts/voices11bm.py --model "$RUNNER_TEMP/pocket/model.vwp" --out "$RUNNER_TEMP/voices.json"
+          python scripts/pairguard11bm.py --model "$RUNNER_TEMP/pocket/model.vwp" --voices "$RUNNER_TEMP/voices.json" --out "$RUNNER_TEMP/pairs.json"
+          python - "$RUNNER_TEMP" <<'PY'
+          from pathlib import Path
+          import json, sys
+          root = Path(sys.argv[1])
+          voices = json.loads((root/'voices.json').read_bytes())
+          pairs = json.loads((root/'pairs.json').read_bytes())
+          assert voices['restarts']==114 and voices['selection_passed']
+          assert pairs['passed'] and pairs['no_swap_steps'] and pairs['swaps']['flagged']==270
+          print('Transfer, restart and complete swaps OK', voices['totals']['paired_select'])
+          PY
           python scripts/trajectory11bm.py > "$RUNNER_TEMP/trajectory.json"
           python -c "import json,sys; print(json.load(open(sys.argv[1]))['correct_first'])" "$RUNNER_TEMP/trajectory.json"
           python scripts/study11bk.py

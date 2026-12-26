@@ -84,6 +84,7 @@ def main():
     parser.add_argument('--lists',type=Path,help='JSON language code to list of unpaired words')
     parser.add_argument('--export',type=Path)
     parser.add_argument('--instruct',action='store_true')
+    parser.add_argument('--adjust',choices=('none','aligned','partial'))
     parser.add_argument('--evaluate',type=Path)
     args=parser.parse_args()
     from vibeweights.qwen11az import Qwen,acquire,REV
@@ -95,12 +96,12 @@ def main():
     if args.lists and args.export and not args.evaluate:
         lists=json.loads(args.lists.read_bytes())
         keys,h,info=encode(model,codec,lists,args.instruct)
-        data=convert(keys,adjust(keys,h,'aligned'))
+        data=convert(keys,adjust(keys,h,args.adjust or 'aligned'))
         with args.export.open('xb') as f:
             f.write(data)
         print(dict(info,bytes=len(data)))
         return
-    if args.lists or args.export or not args.evaluate or args.instruct:
+    if args.lists or args.export or not args.evaluate or args.instruct or args.adjust:
         parser.error('specify --evaluate or --lists and --export')
     src=(ROOT/'tests/transfer11bm.json').read_bytes().replace(b'\r\n',b'\n')
     if sha256(src).hexdigest()!=TEST:
