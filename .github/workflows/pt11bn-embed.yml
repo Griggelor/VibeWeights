@@ -1,0 +1,39 @@
+name: PT11BN sparse multilingual decisions
+on:
+  push:
+    branches: [research/pt11bn-feedback]
+    paths: ['.github/workflows/pt11bn-embed.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    env:
+      PYTHONPATH: src:scripts
+      OPENBLAS_NUM_THREADS: '4'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create independent decision tables after weight transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee transfer.log) 2>&1
+          python -m pip install numpy==2.3.5
+          python -u scripts/compile11bn.py --teacher source --acquire --out decisions.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decisions
+          path: |
+            transfer.log
+            decisions.json
+          retention-days: 7
