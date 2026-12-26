@@ -99,10 +99,10 @@ class Studio:
             self.practice=candidate
         else:
             candidate=self.dialog
-            if candidate is None or isinstance(candidate,Practice):
+            if candidate is None:
                 candidate=Conversation(self.local/'notiz11bc.json',LESSON,self.extension['reader'],weights)
             reply=candidate.execute(d['text'])
-        self.dialog=candidate
+            self.dialog=candidate
         return reply
 
     def catalogue(self):
@@ -411,14 +411,17 @@ if __name__=='__main__':
     a.add_argument('--port',type=int,default=0)
     a.add_argument('--no-browser',action='store_true')
     a.add_argument('--root',type=Path,default=ROOT)
-    a.add_argument('--questions',action='store_true',help='Lokaler Rückfragedialog über JSON-Zeilen')
-    a.add_argument('--personal',type=Path,help='Ablage für --questions')
+    modes=a.add_mutually_exclusive_group()
+    modes.add_argument('--practice',action='store_true',help='Lokale Fragewahl aus Sitzungsfeedback über JSON-Zeilen')
+    modes.add_argument('--questions',action='store_true',help='Lokaler Rückfragedialog über JSON-Zeilen')
+    a.add_argument('--personal',type=Path,help='Ablage für den lokalen Rückfragedialog')
     p=a.parse_args()
-    if p.questions:
+    if p.questions or p.practice:
+        reader="practice" if p.practice else "questions"
         studio=Studio(p.root,p.personal,questions_only=True)
         for line in sys.stdin:
             try:
-                reply=studio.handle(dict(op='chat',reader='questions',text=json.loads(line)))
+                reply=studio.handle(dict(op='chat',reader=reader,text=json.loads(line)))
             except (ValueError,TypeError,KeyError,OSError) as exc:
                 reply=dict(kind='error',reply=str(exc))
             print(json.dumps(reply,allow_nan=False),flush=True)

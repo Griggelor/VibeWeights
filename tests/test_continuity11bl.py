@@ -1,6 +1,8 @@
 from pathlib import Path
 import json
 import random
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -26,6 +28,17 @@ class PolicyTests(unittest.TestCase):
         self.assertFalse(check(dict(expect='result', value=0), dict(kind='result', value=False), False))
         self.assertFalse(check(dict(expect='missing',field='tempo'),
                                dict(kind='missing',field='tempo',to='nutzer'), 'Was fehlt?'))
+
+    def test_mixed_protocol_counts_every_question(self):
+        from mixed11bl import session, ARMS
+        from study11bc import parent, OUT
+        from vibeweights.questions11bc import read_policy
+        _, lesson, anchor = parent()
+        recorded = json.loads((ROOT/'docs/evidence/pt11/continuity11bl/mixed11bl.json').read_bytes())
+        got = session('change','fahrt',0,20,anchor,lesson['reader'],read_policy(OUT/'policy.json',anchor))
+        self.assertEqual(set(got),set(ARMS))
+        self.assertTrue(all(48<=n<=64 for row in got.values() for n in row))
+        self.assertEqual(got,recorded['results']['change']['by_family']['fahrt'][0])
 
     def test_paired_worlds(self):
         for family in ['versand', 'fahrt']:
@@ -79,7 +92,7 @@ class LocalSession(unittest.TestCase):
         self.assertEqual((done['updates'],done['value']),(1,6))
         with self.assertRaises(ValueError):
             self.send('Korrektur zeit 3 kg')
-        self.assertEqual(self.app.dialog.updates,1)
+        self.assertEqual(self.app.practice.updates,1)
         result = self.send('Korrektur zeit 4 s')
         self.assertEqual((result['updates'], result['value']), (0,8))
         for cmd in ('Merken','Öffnen','Frage: Widerruf'):
@@ -89,7 +102,7 @@ class LocalSession(unittest.TestCase):
 
     def test_counter_changes_actual_next_request_and_is_revocable(self):
         self.send('Fahrt zeit 5 s')
-        self.app.dialog.rng.seed(123)
+        self.app.practice.rng.seed(123)
         def block(useful):
             hits = []
             for n in range(52):
@@ -102,10 +115,10 @@ class LocalSession(unittest.TestCase):
             self.assertGreater(sum(hits[-32:]),23)
         block('tempo')
         block('halt')
-        self.assertEqual(self.app.dialog.updates,104)
+        self.assertEqual(self.app.practice.updates,104)
         self.send('Widerruf')
-        self.assertEqual(self.app.dialog.policy.counts,{})
-        self.assertEqual(self.app.dialog.updates,0)
+        self.assertEqual(self.app.practice.policy.counts,{})
+        self.assertEqual(self.app.practice.updates,0)
 
     def test_stale_dialog_and_lost_source(self):
         self.send('Versand Warenwert 5 €, Porto 3 €, Freigrenze 20 €','questions')
@@ -131,6 +144,27 @@ class LocalSession(unittest.TestCase):
         self.send('Fahrt zeit 3 s','questions')
         self.assertEqual(self.send('Fahrt zeit 3 s')['updates'],1)
 
+    def test_two_pending_questions_stay_separate(self):
+        self.assertEqual(self.send('Fahrt zeit 3 s, halt nie','questions')['field'],'tempo')
+        self.assertEqual(self.send('Fahrt tempo 4 m/s, halt nie')['field'],'zeit')
+        self.assertEqual(self.send('Angabe tempo 2 m/s','questions')['value'],6)
+        self.assertEqual(self.send('Angabe zeit 2 s')['value'],8)
+
+    def test_without_media_over_real_cli(self):
+        cmd = [sys.executable,'-B',str(ROOT/'scripts/studio11ay.py'),'--practice',
+               '--personal',str(self.path)]
+        def exchange(messages):
+            data = ''.join(json.dumps(t)+'\n' for t in messages)
+            proc = subprocess.run(cmd, input=data, text=True, capture_output=True,
+                                  cwd=ROOT, timeout=15, check=True)
+            return [json.loads(line) for line in proc.stdout.splitlines()]
+        q, a, saved, done = exchange(['Fahrt zeit 3 s, halt nie','Angabe tempo 4 m/s',
+                                      'Merken','Widerruf'])
+        self.assertEqual((q['field'],a['value'],saved['kind'],done['updates']),
+                         ('tempo',12,'error',0))
+        self.assertEqual(exchange(['Fahrt zeit 3 s'])[0]['updates'],0)
+        self.assertFalse(list(self.path.iterdir()))
+
     def test_bad_checkpoint_is_not_used(self):
         self.send('Fahrt zeit 2 s')
         fake = self.path / 'copy'
@@ -139,3 +173,4 @@ class LocalSession(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.send('Fahrt zeit 3 s')
         self.assertIsNone(self.app.dialog)
+        self.assertIsNone(self.app.practice)
