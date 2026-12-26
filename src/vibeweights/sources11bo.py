@@ -56,6 +56,10 @@ class SourceBook:
         return obj
 
     @property
+    def identity(self):
+        return self._bridge.identity
+
+    @property
     def revision(self):
         with self._lock:
             return self._revision
