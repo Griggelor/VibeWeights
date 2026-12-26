@@ -1,0 +1,11 @@
+# PT11BO · Vorabplan zur akustischen Zuständigkeit
+
+**Hypothese.** Der höchste außerhalb des jeweiligen Trainingsblocks gemessene Ausschlag auf alten Tönen eignet sich als individuelle Schwelle. Falls einzelne alte Ausreißer die Wahl dominieren oder frühe Stimmen später verdrängt werden, kann der neue Zugewinn zu klein bleiben.
+
+Vor der ersten Messung festgelegt. Alle 20 Dreieraufteilungen der [BN-Population](POPULATION11BN_PLAN.md) mit Startversatz 300 und 400. Dieselben sechs Personen und Aufnahmen. Neu sind nur Zufallsstarts und Auslosungen. Kein Anpassen an Endprüfungen, auch nicht an Versatz 200. Unveränderte Lern-, Reserve- und Prüfindizes, Bildzuordnung mit bekannten Ziffern, bis zu zwölf simulierte Auskünfte pro neuer Stimme. Je Linie genau einmal lernen und mit BN-Gruppenprüfung aufnehmen. Erst danach die Ausführung variieren.
+
+- Basis, letzter Ausgang, gemeinsamer fortlaufender Ausgang, privilegierte Wahl per Sprecherkennung.
+- Gruppe und feste Schwelle 0,5 wie in BN.
+- Hauptversuch mit fünf gleich großen Blöcken der bereits gemischten alten Reserve. Jeweils die 200 übrigen alten und dieselben ersten 200 neuen Töne wie in BN für das lineare Neuron nutzen. Für jeden der 250 alten Töne nur seine Aktivierung außerhalb des Trainingsblocks zählen. Das Maximum, mindestens null, vom Bias des unveränderten BN-Neurons abziehen. Keine Ziffern, zusätzlichen Aufnahmen oder früheren neuen Stimmen für die Kalibrierung. Die erste BN-Grenze wird weiterverwendet. Der Wert schützt die Kreuzvalidierungsstichprobe nur unter ihren jeweiligen Neuronen, er garantiert keinen Schutz unbekannter Aufnahmen.
+
+**Entscheidung je Reihe.** Keine verlorenen alten Basistreffer, mindestens 80 % des positiven neuen Nettozuwachses mit Stimmkennung, mehr neue Treffer als mit letztem und fortlaufendem Ausgang sowie mindestens zehn Linien mit mehreren aktiven Spezialisten. Zusätzlich die etwas schwächere BN-Regel ausweisen. Verluste trotz positiver Nettobilanz und später verlorene neue Treffer getrennt zählen. Nur bei Erfolg beider Reihen weiterverfolgen. Keine Produktfreigabe. Die unveränderten Kontrollpfade an einer vollständigen Linie mit BN abgleichen. Abbruch bei Abweichung, fehlender Linie, Drift nach isoliertem Neustart oder nicht rückholbarer Basis nach Entnahme.
