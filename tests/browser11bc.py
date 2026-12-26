@@ -28,7 +28,8 @@ def exercise():
         p.on('pageerror', lambda error: issues.append(str(error)))
         def send(q, expected):
             p.fill('#question', q)
-            with p.expect_response(lambda r: r.url.endswith('/api')) as res:
+            with p.expect_response(lambda r: r.url.endswith('/api') and
+                                   r.request.post_data_json['op']=='chat') as res:
                 p.press('#question', 'Enter')
             assert res.value.status == 200
             p.locator('body:not(.waiting)').wait_for()
@@ -37,7 +38,10 @@ def exercise():
         for phase in range(3):
             with launch(Path(td)) as server:
                 try:
-                    p.goto('http://' + server.host + '/')
+                    with p.expect_response(lambda r: r.url.endswith('/api') and
+                                           r.request.post_data_json['op']=='experiment'):
+                        p.goto('http://' + server.host + '/')
+                    p.locator('body:not(.waiting)').wait_for()
                     p.wait_for_selector('#who:not(:empty)')
                     p.select_option('#reader', 'questions')
                     if phase == 0:

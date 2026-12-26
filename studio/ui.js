@@ -231,4 +231,4 @@ clicked('read',()=>{
  for(let y=0;y<280;y++)for(let x=0;x<280;x++)pixels[Math.floor(y/20)*14+Math.floor(x/20)]+=d[(y*280+x)*4+3]/(255*400);
  api('draw',{pixels:pixels.map(v=>Math.min(1,v))},r=>$('digit').textContent='Gelesen   '+r.digit)
 });
-show('chat');api('state',{},s=>{render(s,true);setTimeout(()=>experiment(true),30)});
+show('chat');api('state',{},s=>{render(s,true);queueMicrotask(()=>experiment(true))});
