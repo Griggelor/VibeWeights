@@ -131,13 +131,16 @@ def select(options, weights, mode='learned', threshold=0., rng=None):
     return max(options, key=lambda k: score(options[k][0], weights))
 
 
-def decide(frame, reader, weights, style='plain', mode='learned', threshold=0., rng=None, *, allow_question=True):
+def decide(frame, reader, weights, style='plain', mode='learned', threshold=0., rng=None, *, allow_question=True, chooser=None):
     rows = frame.completions(reader)
     options = candidates(rows)
     if not options:
         value = rows[0][1]
         return dict(kind='result', value=value, reply=display(value, style))
-    key = select(options, weights, mode, threshold, rng) if allow_question else None
+    key = None
+    if allow_question:
+        key = (select(options, weights, mode, threshold, rng) if chooser is None
+               else chooser(options))
     if key is None:
         return dict(kind='unknown', reply=display('Mir fehlen Angaben.', style))
     return dict(kind='missing', field=key, to=source(key), reply=display(QUESTIONS[key], style))
@@ -217,20 +220,37 @@ def read_policy(path, anchor):
     return tuple(w)
 
 
+def unique_fields(pairs):
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise ValueError('Doppelte Angabe in der Notiz.')
+    return record
+
+
 class Conversation:
     """One local scratch note. Only explicit save persists a structured task."""
-    def __init__(self, path, anchor, reader, weights):
-        self.path, self.anchor, self.reader, self.weights = Path(path), anchor, reader, weights
+    def __init__(self, path, anchor, reader, weights, *, parser=parse_task):
+        self.parser = parser
+        self.path = Path(path) if path is not None else None
+        self.anchor, self.reader, self.weights = anchor, reader, weights
         self.clear()
 
     def clear(self):
         self.frame, self.style, self.pending = None, 'plain', None
+        self.loaded = None
+
+    def choose(self, options):
+        return select(options, self.weights)
 
     def execute(self, text):
         content, style = strip_style(text)
         command, _, rest = content.casefold().partition(' ')
-        if command in ('merken', 'öffnen', 'widerruf') and content != text.strip():
+        if command in ('merken', 'öffnen', 'widerruf') and (self.path is None or content != text.strip()):
             raise ValueError('Notizbefehle nur einzeln und ohne Zusätze eingeben.')
+        if command in ('merken', 'angabe', 'korrektur', 'widerruf') and self.loaded is not None:
+            if not self.path.is_file() or self.path.read_bytes() != self.loaded:
+                self.clear()
+                raise ValueError('Notiz geändert oder widerrufen. Bitte erneut öffnen.')
         if command == 'widerruf' and not rest:
             self.path.unlink(missing_ok=True)
             self.clear()
@@ -240,11 +260,13 @@ class Conversation:
                 raise ValueError('Keine aktive Aufgabe.')
             payload = dict(version=1, anchor=self.anchor, family=self.frame.family,
                            facts=self.frame.facts, vector=self.frame.vector)
+            data = json.dumps(payload, allow_nan=False).encode()
             tmp = tempfile.NamedTemporaryFile(dir=self.path.parent, delete=False)
             try:
                 with tmp:
-                    tmp.write(json.dumps(payload, allow_nan=False).encode())
+                    tmp.write(data)
                 Path(tmp.name).replace(self.path)
+                self.loaded = data
             finally:
                 Path(tmp.name).unlink(missing_ok=True)
             return dict(kind='info', reply='Aktuellen Fall lokal gespeichert.')
@@ -252,10 +274,14 @@ class Conversation:
             self.clear()
             if not self.path.exists():
                 return dict(kind='unknown', reply='Keine Notiz vorhanden.')
-            d = json.loads(self.path.read_bytes())
-            if not isinstance(d, dict) or d.get('version') != 1 or d.get('anchor') != self.anchor:
+            raw = self.path.read_bytes()
+            d = json.loads(raw, object_pairs_hook=unique_fields)
+            if (not isinstance(d, dict) or set(d) != {'version','anchor','family','facts','vector'}
+                    or type(d['version']) is not int or d['version'] != 1 or d['anchor'] != self.anchor
+                    or not isinstance(d['family'], str) or not isinstance(d['vector'], list)):
                 raise ValueError('Notiz gehört zu einem anderen Lernstand.')
             self.frame = Frame(d['family'], d['facts'], tuple(d['vector']))
+            self.loaded = raw
         elif command in ('angabe', 'korrektur'):
             key, _, raw = rest.strip().partition(' ')
             if self.frame is None or (command == 'angabe' and key != self.pending):
@@ -267,12 +293,12 @@ class Conversation:
             self.clear()
             self.style = style
             try:
-                self.frame = parse_task(content)
+                self.frame = self.parser(content)
             except ValueError:
                 return dict(kind='unknown', reply=display('Keine eindeutige bekannte Aufgabe.', style))
         if style != 'plain':
             self.style = style
-        result = decide(self.frame, self.reader, self.weights, self.style)
+        result = decide(self.frame, self.reader, self.weights, self.style, chooser=self.choose)
         self.pending = result.get('field')
         if self.pending:
             example = {'achse': 'X', 'ausgang': 'Plus', 'halt': 'nie'}.get(self.pending)

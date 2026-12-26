@@ -1,0 +1,141 @@
+from pathlib import Path
+import json
+import random
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from studio11ay import Studio, ROOT
+from study11bi2 import Fixed, Local, Profile, parameters
+from vibeweights.outcomes11bl import OutcomePolicy
+from vibeweights.continuity11bl import PARENT, LESSON, checked
+from vibeweights.questions11bc import Conversation
+from blind11bl import check
+from outcomes11bl import pair, probe, reboot
+
+
+class PolicyTests(unittest.TestCase):
+    def test_strict_outcomes_and_receipts(self):
+        reader, weights = parameters()
+        user = Local('weights', reader, weights)
+        user.profiles['x'] = Profile('plain')
+        before = user.snapshot()
+        for bad in (None, 1, 'failure', ['unknown']):
+            self.assertIsNone(user.solve('x', 0, 22, 4, Fixed('false'), lambda *args: bad))
+            self.assertEqual(user.snapshot(), before)
+        self.assertFalse(check(dict(expect='result', value=0), dict(kind='result', value=False), False))
+        self.assertFalse(check(dict(expect='missing',field='tempo'),
+                               dict(kind='missing',field='tempo',to='nutzer'), 'Was fehlt?'))
+
+    def test_paired_worlds(self):
+        for family in ['versand', 'fahrt']:
+            for n in (1, 7, 18):
+                options, results = probe(family,n,*parameters())
+                self.assertEqual(len(options), 2)
+                for key in options:
+                    self.assertNotEqual(results[0][key],results[1][key])
+
+    def test_real_state_transfer_without_examples(self):
+        p = OutcomePolicy()
+        for _ in range(32):
+            p.observe(['zeit','tempo'], 'zeit', True)
+            p.observe(['zeit','tempo'], 'tempo', False)
+        q = OutcomePolicy.restore(reboot([p.export()])[0])
+        for seed in range(25):
+            self.assertEqual(q.choose(['tempo','zeit'],random.Random(seed)),
+                             p.choose(['zeit','tempo'],random.Random(seed)))
+        self.assertEqual(q.choose(['tempo','zeit'],random.Random(1)),'zeit')
+        self.assertEqual(q.choose(['tempo'],random.Random(1)),'tempo')
+        for wrong in (True, 1.0, 4):
+            with self.assertRaises(ValueError):
+                OutcomePolicy.restore({**p.export(), 'version':wrong})
+        with self.assertRaises(ValueError):
+            q.observe(['zeit','tempo'], 'zeit', 'failure')
+        with self.assertRaises(ValueError):
+            OutcomePolicy.restore(dict(version=1, decay=1, groups=[[['a'],[[3,2]]]]))
+
+
+class LocalSession(unittest.TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name)
+        self.app = Studio(ROOT, self.path, questions_only=True)
+
+    def send(self, text, reader='practice', **extra):
+        return self.app.handle(dict(op='chat',reader=reader,text=text,**extra))
+
+    def test_training_is_local_and_no_fabricated_answer(self):
+        first = self.send('Fahrt zeit 3 s')
+        self.assertEqual(first['updates'],0)
+        field = first['field']
+        other = 'tempo' if field == 'halt' else 'halt'
+        facts = dict(tempo='2 m/s', halt='nie')
+        with self.assertRaises(ValueError):
+            self.send(f'Angabe {other} {facts[other]}')
+        more = self.send(f'Angabe {field} {facts[field]}')
+        self.assertEqual((more['updates'],more['kind'],more['field']),(1,'missing',other))
+        done = self.send(f'Angabe {other} {facts[other]}')
+        self.assertEqual((done['updates'],done['value']),(1,6))
+        with self.assertRaises(ValueError):
+            self.send('Korrektur zeit 3 kg')
+        self.assertEqual(self.app.dialog.updates,1)
+        result = self.send('Korrektur zeit 4 s')
+        self.assertEqual((result['updates'], result['value']), (0,8))
+        for cmd in ('Merken','Öffnen','Frage: Widerruf'):
+            with self.assertRaises(ValueError):
+                self.send(cmd)
+        self.assertEqual(list(self.path.iterdir()),[])
+
+    def test_counter_changes_actual_next_request_and_is_revocable(self):
+        self.send('Fahrt zeit 5 s')
+        self.app.dialog.rng.seed(123)
+        def block(useful):
+            hits = []
+            for n in range(52):
+                field = self.send(f'Fahrt zeit {1+n%20} s')['field']
+                answers = dict(tempo='0 m/s' if useful=='tempo' else '2 m/s',
+                               halt='0 s' if useful=='halt' else 'nie')
+                result = self.send(f'Angabe {field} {answers[field]}')
+                self.assertEqual(result['kind']=='result',field==useful)
+                hits.append(field==useful)
+            self.assertGreater(sum(hits[-32:]),23)
+        block('tempo')
+        block('halt')
+        self.assertEqual(self.app.dialog.updates,104)
+        self.send('Widerruf')
+        self.assertEqual(self.app.dialog.policy.counts,{})
+        self.assertEqual(self.app.dialog.updates,0)
+
+    def test_stale_dialog_and_lost_source(self):
+        self.send('Versand Warenwert 5 €, Porto 3 €, Freigrenze 20 €','questions')
+        self.send('Merken','questions')
+        old = self.app.revision
+        self.send('Öffnen','questions')
+        with self.assertRaises(ValueError):
+            self.send('Widerruf','questions',revision=old)
+        self.assertEqual(self.send('Öffnen','questions')['value'],3)
+        other = Studio(ROOT, self.path, questions_only=True)
+        other.handle(dict(op='chat',reader='questions',text='Widerruf'))
+        with self.assertRaises(ValueError):
+            self.send('Merken','questions')
+        self.assertFalse(list(self.path.iterdir()))
+
+    def test_reader_change_cannot_cancel_training(self):
+        field = self.send('Fahrt zeit 3 s')['field']
+        unit = 's' if field == 'halt' else 'm/s'
+        self.send(f'Angabe {field} 0 {unit}')
+        with self.assertRaises(ValueError):
+            self.send('Angabe tempo 2 m/s','questions')
+        self.assertEqual(self.send('Fahrt zeit 3 s')['updates'],1)
+        self.send('Fahrt zeit 3 s','questions')
+        self.assertEqual(self.send('Fahrt zeit 3 s')['updates'],1)
+
+    def test_bad_checkpoint_is_not_used(self):
+        self.send('Fahrt zeit 2 s')
+        fake = self.path / 'copy'
+        fake.write_bytes(self.app.extension_file.read_bytes()+b' ')
+        self.app.extension_file = fake
+        with self.assertRaises(ValueError):
+            self.send('Fahrt zeit 3 s')
+        self.assertIsNone(self.app.dialog)

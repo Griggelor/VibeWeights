@@ -25,6 +25,12 @@ def note(text,rule,expanded=True):
         raise ValueError('Bitte einen kurzen Messaufbau angeben.')
     if words(text).intersection(('nicht','kein','keine','ohne','statt','not','except')):
         raise ValueError('Bitte den Messaufbau positiv und ohne Alternativen beschreiben.')
+    if (re.search(r'[−±‰²³]|[-+]\s*\d|\b(?:oder|or|alternativ|weder|noch)\b',text,re.I)
+            or re.search(r'\b[a-w]\b|[€$£]|(?:%|\bprozent\b)\s*(?:/|\b(?:pro|je|kg|m|sekunden?|s|km|rad|grad)\b)',text,re.I)):
+        raise ValueError('Bitte eine eindeutige Messnotiz ohne Alternativen verwenden.')
+    if numbers(text) and not re.search(
+            r'(?<![\d.,])\d+(?:[.,]\d+)?\s*(?:%(?!\w)|prozent\b|von\s+hundert\b)',text,re.I):
+        raise ValueError('Bitte eine symmetrische Fehlerrate in Prozent angeben.')
     try:
         index=lookup(text,rule['axis'])
     except ValueError:

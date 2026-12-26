@@ -64,7 +64,9 @@ def diagnose(*, direct=None, found=None, activated=None, decision=None,
         raise TypeError("Pro Ebene bool oder None angeben.")
     output = None
     if value is not None and rendered is not None:
-        if style == "json":
+        if type(value) not in (str, int, float) or (type(value) is float and not math.isfinite(value)):
+            output = False
+        elif style == "json":
             try:
                 # Reject duplicate fields, type changes and bool == 1.
                 pairs = json.loads(rendered, object_pairs_hook=tuple)

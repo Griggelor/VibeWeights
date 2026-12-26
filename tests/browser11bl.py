@@ -1,0 +1,82 @@
+"""Chrome and HTTP checks on the real fixture with a disposable profile only."""
+import http.client
+import json
+from pathlib import Path
+import shutil
+import tempfile
+
+from playwright.sync_api import sync_playwright
+from browser11bc import launch
+
+
+def exercise():
+    with tempfile.TemporaryDirectory() as td, sync_playwright() as pw, launch(Path(td)) as server:
+        browser = pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),
+                                     headless=True, args=['--no-sandbox'])
+        issues = []
+        p = browser.new_page(viewport={'width': 1360, 'height': 850})
+        p.set_default_timeout(45000)
+        p.on('pageerror', lambda error: issues.append(str(error)))
+
+        def api(expected, **query):
+            conn = http.client.HTTPConnection(server.host, timeout=15)
+            try:
+                conn.request('POST','/api',json.dumps(query),
+                             {'Content-Type':'application/json','X-Studio':server.token})
+                r = conn.getresponse()
+                assert r.status == expected, (query['op'], r.status)
+                return json.loads(r.read())
+            finally:
+                conn.close()
+
+        def press(selector, text=None):
+            if text is not None:
+                p.fill('#question', text)
+            with p.expect_response(lambda r: r.url.endswith('/api')) as res:
+                if text is not None:
+                    p.press('#question','Enter')
+                else:
+                    p.click(selector)
+            assert res.value.status == 200, res.value.text()
+            p.locator('body:not(.waiting)').wait_for()
+            return res.value.json()
+
+        try:
+            old = api(200, op='state')
+            api(400, op='save', label='no revision', current=old['current'])
+            with p.expect_response(lambda r: r.url.endswith('/api') and
+                                   r.request.post_data_json['op']=='experiment'):
+                p.goto('http://' + server.host + '/')
+            p.locator('body:not(.waiting)').wait_for()
+            p.click('#nav-learn')
+            p.select_option('#budget','64')
+            snap = press('#train')
+            assert snap['row']['step']==8256 and not snap['lab']
+            assert p.locator('#reader option[value="practice"]').is_disabled()
+            verified = press('#qualify')
+            assert verified['qualification']['replayed']==64
+            assert '8 Kontrollen' in p.inner_text('#accessnote')
+            p.click('#nav-chat')
+            p.select_option('#reader','practice')
+            first = press(None, 'Fahrt zeit 3 s')
+            unit = {'halt':'s','tempo':'m/s'}[first['field']]
+            reply = press(None, f"Angabe {first['field']} 0 {unit}")
+            assert reply['value']==0 and reply['updates']==1
+            p.get_by_text('1 Rückmeldung in dieser Sitzung', exact=True).wait_for()
+            api(400, op='detach', current=snap['current'], revision=first['revision'])
+            api(400, op='chat', reader='practice', text='Widerruf', current=snap['current'])
+            p.select_option('#reader','lab')
+            assert abs(press(None, 'CHSH 45 Grad 1')['value']-8**.5) < .00002
+            p.click('#nav-learn')
+            assert not press('#qualify')['lab']
+            assert p.locator('#reader option[value="lab"]').is_disabled()
+            assert p.locator('#reader option[value="practice"]').is_disabled()
+            assert not issues, issues
+            print('Studio BL: 64 steps, 8 controls, practice, stale/absent revisions, lab, detach OK')
+        finally:
+            browser.close()
+            server.shutdown()
+
+
+if __name__ == '__main__':
+    exercise()

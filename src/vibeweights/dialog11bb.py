@@ -54,6 +54,11 @@ def lab(model,child,extension,text,confirm=None):
     previous=answer(model,text)
     if previous.get('direct') or previous['kind']=='info':
         return previous
+    # Reject incompatible axes and suffixes before fallible free routing.
+    if (re.search(r'\b(?:pauli|achse)\s*[- ]?\s*[a-w]\b|\b[a-w][ -](?:achse|messung)\b',text,re.I)
+            or re.search(r'[−±‰²³€$£]|\b(?:oder|statt|nicht|kein|ohne)\b',text,re.I)
+            or re.search(r'\d\s*(?!(?:grad|rad(?:iant)?|pi|π)\b)[^\W\d_]', text, re.I)):
+        return ask('Bitte Achse, Vorzeichen und Einheit eindeutig angeben.')
     cue,values=parse(text)
     tokens=re.findall(r'\b(?:grad|rad|radiant|pi)\b|°|π',cue.casefold())
     if len(set(tokens))>1:
@@ -84,6 +89,11 @@ def lab(model,child,extension,text,confirm=None):
         return ask('Diesen Messaufbau kenne ich noch nicht.')
     if len(values)!=2:
         return ask('Bitte zwei Werte angeben. Ohne Einheit gilt die Normierung auf −1 bis 1.')
+    if unit and family=='strength':
+        parts=list(re.finditer(NUMBER,text))
+        marker=re.search(r'(?:grad|rad(?:iant)?|pi)\b|°|π',text,re.I)
+        if len(tokens)!=1 or not marker or not parts[0].end()<=marker.start()<parts[1].start():
+            return ask('Nur der erste Wert ist ein Winkel. Bitte danach den Anteil angeben.')
     a,b=angles(extension,i,values,unit)
     value=point(extension,i,a,b,child)
     info=f'Winkel {a:.4g} π, '+(f'zweiter Winkel {b:.4g} π' if family=='angles' else f'Anteil {(1+b)/2:.4g}')

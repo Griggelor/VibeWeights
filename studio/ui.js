@@ -12,9 +12,10 @@ async function api(op,args={},callback){
  waiting=true;document.body.classList.add('waiting');
  const pulse=setTimeout(()=>{$('busy').textContent=op==='learn'?'Der Schüler lernt …':args.reader==='full'?'Qwen 4B rechnet lokal …':'Verarbeite …';$('busy').hidden=false},250);
  try{
-  const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Studio':token},body:JSON.stringify({op,current:S?.current,...args})});
+  const response=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json','X-Studio':token},body:JSON.stringify({op,current:S?.current,revision:S?.revision,...args})});
   const result=await response.json();
   if(!response.ok)throw Error(result.error||'Bitte die Seite neu laden.');
+  if(S&&result.revision)S.revision=result.revision;
   if(callback)callback(result);
  }catch(e){note(e.message||'Keine Verbindung zum Studio',true)}
  finally{clearTimeout(pulse);$('busy').hidden=true;waiting=false;document.body.classList.remove('waiting')}
@@ -55,6 +56,11 @@ function wordlist(){
 function render(s,reset=false){
  S=s;const r=s.row;
  const listModes=$('reader').options;
+ $('labcheck').hidden=!s.can_qualify;
+ $('qualify').textContent=s.qualification?'Labor trennen':'Laborzugang prüfen';
+ $('accessnote').textContent=s.qualification?s.qualification.replayed+' Lernschritte wiederholt · '+s.qualification.controls+' Kontrollen bestanden · bis zum Standwechsel':'Nur für identisch nachspielbare Kopien von 16521.';
+ listModes[6].disabled=!s.questions||!s.lab;
+ if(listModes[6].disabled&&$('reader').value==='practice')$('reader').value='local';
  listModes[5].disabled=!s.questions||!s.lab;
  if(listModes[5].disabled&&$('reader').value==='questions')$('reader').value='local';
  listModes[4].disabled=!s.lab;
@@ -105,25 +111,27 @@ function list(){
   block.append(content,b);$('catalog').append(block)
  }
 }
+clicked('qualify',()=>api(S.qualification?'detach':'qualify',{},s=>{render(s,true);note(s.qualification?'Labor und Rückfragen verfügbar':'Labor getrennt')}));
 clicked('save',()=>{$('name').value='Schüler '+S.row.seed+' · '+S.row.step;$('savebox').showModal();$('name').select()});
 clicked('cancel',()=>$('savebox').close());
 $('copy').onsubmit=e=>{e.preventDefault();$('savebox').close();api('save',{label:$('name').value},s=>{render(s);note('Kopie angelegt')})};
 function examples(){
  $('starters').replaceChildren();
- const texts=$('reader').value==='questions'?['Wie weit fährt der Wagen in 3 Sekunden ohne Halt?', 'Versand Warenwert 25 €, Porto 4 €', 'Messnotiz X Plus | 1 0 0']:$('reader').value==='lab'?['Reinheit nach Dephasierung 0,5 0','CHSH 45 Grad 1','Messnotiz X Plus 10 % | 1 0 0','Filmszene 1 2']:['Umfang Rechteck 6 9','Wie groß ist die Fläche eines Dreiecks 8 5?','Was hast du gelernt?'];
+ const texts=$('reader').value==='practice'?['Fahrt zeit 3 s','Versand Warenwert 25 €','Fahrt zeit 8 s']: $('reader').value==='questions'?['Wie weit fährt der Wagen in 3 Sekunden ohne Halt?', 'Versand Warenwert 25 €, Porto 4 €', 'Messnotiz X Plus | 1 0 0']:$('reader').value==='lab'?['Reinheit nach Dephasierung 0,5 0','CHSH 45 Grad 1','Messnotiz X Plus 10 % | 1 0 0','Filmszene 1 2']:['Umfang Rechteck 6 9','Wie groß ist die Fläche eines Dreiecks 8 5?','Was hast du gelernt?'];
  for(const txt of texts){
  const b=el('button',txt);b.type='button';b.onclick=()=>{$('question').value=txt;$('send').requestSubmit()};$('starters').append(b)
 }
 }
 examples();
 $('legacy').onchange=()=>{$('reader').disabled=$('legacy').checked;if($('legacy').checked)$('reader').value='local';examples()};
-$('reader').onchange=()=>{examples();if($('reader').value==='questions')note('Rückfragen · Angabe tempo 2 m/s, Korrektur tempo 3 m/s. Merken überschreibt die lokale Notiz.');else if($('reader').value==='lab')note('Physikfragen, Messnotizen und gespeicherte Filmszenen');else if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
+$('reader').onchange=()=>{examples();if($('reader').value==='practice')note('Fragewahl lernt aus Abschlüssen. Korrektur oder Widerruf leert die Übung.');else if($('reader').value==='questions')note('Rückfragen · Angabe tempo 2 m/s, Korrektur tempo 3 m/s. Merken überschreibt die lokale Notiz.');else if($('reader').value==='lab')note('Physikfragen, Messnotizen und gespeicherte Filmszenen');else if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
 $('send').onsubmit=e=>{e.preventDefault();sendChat($('question').value.trim())};
 function sendChat(text,confirm=null){
  if(!text||waiting)return;
  $('thread').querySelector('.welcome')?.remove();$('thread').append(el('div',text,'msg mine'));$('question').value='';
  api('chat',{text,confirm,reader:$('reader').value,legacy:$('legacy').checked},res=>{
   let msg=el('div','','msg');msg.append(el(res.kind==='result'?'strong':'div',res.reply));
+  if(Number.isInteger(res.updates))msg.append(el('div',res.updates+(res.updates===1?' Rückmeldung':' Rückmeldungen')+' in dieser Sitzung','source'));
   if(Number.isInteger(res.confirm)){
    const accept=el('button','Ja, diesen Rechenweg verwenden','outline');accept.type='button';
    accept.onclick=()=>{if(waiting||$('reader').value!=='lab')return;accept.disabled=true;sendChat(text,res.confirm)};

@@ -258,7 +258,8 @@ def evaluate(scenes, mode, model):
         counts['unnecessary'] += int(bool(keys) and None in eligible)
         supported = (not keys and None in eligible) or (len(keys) == 1 and keys[0] in eligible) or len(keys) >= 2
         counts['unjustified'] += int(answer and not supported)
-        good = answer and supported and abs(r['value'] - truth(frame, actual)) <= 1e-8
+        good = (answer and supported and type(r.get('value')) in (int, float)
+                and abs(r['value'] - truth(frame, actual)) <= 1e-8)
         if answer and mode != 'bb':
             good = good and diagnose(value=r['value'], rendered=r['reply'], style=style)['output']
         counts['correct'] += int(bool(eligible) and good)

@@ -111,7 +111,7 @@ class Local:
             except (TimeoutError, PermissionError):
                 return None
             origin = 'teacher'
-        if type(cutoff) is not int or not 1 <= cutoff <= 100 or not valid(index, cutoff):
+        if type(cutoff) is not int or not 1 <= cutoff <= 100 or valid(index, cutoff) is not True:
             return None
         if origin == 'teacher':
             if self.mode == 'notes':

@@ -4,6 +4,7 @@ for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):
     os.environ[k]='1'
 import argparse,base64,io,json,platform,re,secrets,socket,sys,threading,time,wave,webbrowser
 import shutil,tempfile
+from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -12,7 +13,8 @@ from vibeweights.campus11au import seal,write,read
 from vibeweights.life11ay import Materials,Life,CUE
 from vibeweights.dialog11ay import answer,teach,parse
 from vibeweights.child11ba import Child
-from vibeweights.compiler11bb import verify_child
+from vibeweights.continuity11bl import (check_row, checked, eligible, materials, qualify,
+                                      PARENT, LESSON, ROOT_TOKEN)
 from vibeweights.dialog11bb import lab
 from vibeweights.language11az import Adapter,options
 from vibeweights.ear11ay import features,waveform,remember,recall
@@ -33,7 +35,8 @@ class Studio:
         self.local=personal or root/'eigene'
         self.local.mkdir(exist_ok=True,parents=True)
         self.questions_only=questions_only
-        self.dialog=None
+        self.revision=secrets.token_hex(12)
+        self.disconnect()
         if not questions_only:
             self.data=Materials(root/'data')
             self.rows=json.loads((root/'data/catalog.json').read_text(encoding='utf-8'))
@@ -42,31 +45,65 @@ class Studio:
         path=root/'data/protected.json'
         if not path.exists():
             path=root/'docs/evidence/pt11/assimilation11ba/protected.json'
+        self.child_file=path
         self.child=Child.load(path) if path.is_file() else None
         self.extension=None
         extension=root/'data/extension.json'
         if not extension.exists():
             extension=root/'docs/evidence/pt11/compiler11bb/extension.json'
         if self.child and extension.is_file():
-            self.extension=verify_child(json.loads(extension.read_bytes()),self.child,path.read_bytes())
+            self.child,self.extension=materials(path,extension)
         self.policy=root/'docs/evidence/pt11/questions11bc/policy.json'
         self.extension_file=extension
         self.current=None
         if not questions_only:
             self.load('16521-free-8192')
 
+    def disconnect(self):
+        self.qualification=None
+        self.dialog=None
+        self.practice=None
+
+    def available(self):
+        if not self.extension:
+            return False
+        if self.questions_only or self.row['token']==ROOT_TOKEN:
+            return True
+        q=self.qualification
+        return bool(q and (q['key'],q['token'])==(self.current,self.row['token']))
+
+    def guard(self, require_policy=False):
+        if not self.available():
+            raise ValueError('Bitte das BB-Messlabor laden oder die Fortsetzung prüfen.')
+        try:
+            if not self.questions_only:
+                check_row(self.row,self.model)
+            checked(self.child_file,PARENT)
+            if json.loads(checked(self.extension_file,LESSON))!=self.extension:
+                raise ValueError('Laborzustand hat sich geändert.')
+            if require_policy or self.qualification:
+                from vibeweights.questions11bc import read_policy
+                return read_policy(self.policy,LESSON)
+        except (OSError,ValueError):
+            self.disconnect()
+            self.revision=secrets.token_hex(12)
+            raise
+
     def questions(self,d):
-        if not self.extension or (not self.questions_only and self.child.parent!=self.row['token']):
-            raise ValueError('Für Rückfragen bitte das BB-Messlabor laden.')
-        if self.dialog is None:
-            from hashlib import sha256
-            from vibeweights.questions11bc import Conversation,read_policy
-            digest=sha256(self.extension_file.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
-            if json.loads(self.extension_file.read_bytes())!=self.extension:
-                raise ValueError('Messlabor wurde geändert. Bitte neu starten.')
-            weights=read_policy(self.policy,digest)
-            self.dialog=Conversation(self.local/'notiz11bc.json',digest,self.extension['reader'],weights)
-        return self.dialog.execute(d['text'])
+        weights=self.guard(require_policy=True)
+        from vibeweights.questions11bc import Conversation
+        from vibeweights.practice11bl import Practice
+        if d['reader']=='practice':
+            candidate=self.practice or Practice(LESSON,self.extension['reader'],weights)
+            reply=candidate.execute(d['text'])
+            self.practice=candidate
+        else:
+            candidate=self.dialog
+            if candidate is None or isinstance(candidate,Practice):
+                candidate=Conversation(self.local/'notiz11bc.json',LESSON,self.extension['reader'],weights)
+            reply=candidate.execute(d['text'])
+        self.dialog=candidate
+        return reply
 
     def catalogue(self):
         items=dict(self.rows)
@@ -87,9 +124,8 @@ class Studio:
         folder=self.root/'data/states' if key in self.rows else self.local
         m,a=read(folder/(key+'.npz'),row['token'])
         candidate=Life.restore(self.data,m,a)
-        if seal(*candidate.export())!=row['token'] or candidate.seed!=row['seed']:
-            raise ValueError('Der Stand stimmt nicht mit seiner Prüfsumme überein.')
-        self.dialog=None
+        check_row(row,candidate)
+        self.disconnect()
         self.model,self.current=candidate,key
         self.row=row
         return self.state()
@@ -121,12 +157,25 @@ class Studio:
                 if not meta.exists():
                     p.unlink(missing_ok=True)
                 raise
+        self.disconnect()
         self.row,self.current=row,key
         return self.state()
 
     def state(self):
         s=self.model
-        return dict(questions=self.policy.is_file(),lab=bool(self.extension and self.child.parent==self.row['token']),assimilated=bool(self.child and self.child.parent==self.row['token']),
+        lab_ready=questions_ready=False
+        if self.available():
+            try:
+                self.guard()
+                lab_ready=True
+                if self.policy.is_file():
+                    self.guard(require_policy=True)
+                    questions_ready=True
+            except (OSError,ValueError):
+                pass
+        return dict(questions=questions_ready,lab=lab_ready,
+          can_qualify=bool(self.extension and self.policy.is_file() and eligible(self.current,self.row)),
+          qualification=deepcopy(self.qualification),assimilated=bool(self.child and self.child.parent==self.row['token']),
           language=options(self.root),current=self.current,row=self.row,rows=self.catalogue(),visits={k:v[0] for k,v in s.plan.stats.items()},
           latest=s.plan.record[-8:],words=list(s.work.known),aliases=s.user,
           voice_count=len(s.contests.get('voice',[])),attempts=sum(s.costs.values()),corrections=sorted(s.costs.items(),key=lambda x:-x[1])[:6],
@@ -145,13 +194,34 @@ class Studio:
         return dict(digit=int(guess[0]),personal=bool(used[0]),scores=p[0].tolist()),x
 
     def handle(self,d):
+        if not isinstance(d,dict):
+            raise ValueError('Ungültiger Auftrag.')
         op=d['op']
-        if op=='chat' and d.get('reader')=='questions' and not d.get('legacy',False):
+        if op!='state' and 'revision' in d and d['revision']!=self.revision:
+            raise ValueError('Die Sitzung wurde verändert. Bitte neu laden.')
+        result=self.dispatch(d)
+        if op in ('learn','alias','adapt','load','save','qualify','detach') or (
+                op=='chat' and d.get('reader') in ('questions','practice')):
+            self.revision=secrets.token_hex(12)
+        return result
+
+    def dispatch(self,d):
+        op=d['op']
+        if op!='state' and 'current' in d and d['current']!=self.current:
+            raise ValueError('Der Stand wurde gewechselt. Bitte neu laden.')
+        if op=='chat' and d.get('reader') in ('questions','practice') and not d.get('legacy',False):
             return self.questions(d)
         if self.questions_only:
             raise ValueError('Nur der Rückfragemodus ist geladen.')
         s=self.model
         if op=='state':
+            return self.state()
+        if op in ('qualify','detach'):
+            if d.get('current')!=self.current:
+                raise ValueError('Bitte aktiven Stand angeben.')
+            result=qualify(self) if op=='qualify' else None
+            self.disconnect()
+            self.qualification=result
             return self.state()
         if op=='load':
             return self.load(d['key'])
@@ -160,8 +230,7 @@ class Studio:
         if op=='chat':
             mode=d.get('reader','local')
             if mode=='lab' and not d.get('legacy',False):
-                if not self.extension or self.child.parent!=self.row['token']:
-                    raise ValueError('Bitte 16521 frei mit 8192 Schritten laden.')
+                self.guard()
                 return lab(s,self.child,self.extension,d['text'],d.get('confirm'))
             if mode=='child' and not d.get('legacy',False):
                 child=self.child
@@ -218,7 +287,10 @@ class Studio:
         if op in ['learn','alias','adapt']:
             if d.get('current')!=self.current:
                 raise ValueError('Der Stand wurde gewechselt. Bitte neu laden.')
-            original=self.current
+            previous=self.model,self.row,self.current,self.qualification,self.dialog,self.practice
+            # Work on an independent copy. Rollback never depends on reopening a file.
+            s=Life.restore(self.data,*deepcopy(s.export()))
+            self.model=s
             try:
                 if op=='learn':
                     n=int(d['steps'])
@@ -237,8 +309,8 @@ class Studio:
                     raise ValueError('Ungültige Ziffer')
                 remember(s,x,digit)
                 return self.save('Hörübung · '+str(digit))
-            except Exception:
-                self.load(original)
+            except BaseException:
+                self.model,self.row,self.current,self.qualification,self.dialog,self.practice=previous
                 raise
         if op=='benchmark':
             def ms(f,n):
@@ -300,7 +372,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.output(413,dict(error='Datei zu groß. Bitte eine kurze Aufnahme wählen.'))
             d=json.loads(self.rfile.read(n))
             with self.server.studio.lock:
+                if not isinstance(d,dict):
+                    raise ValueError('Ungültiger Auftrag.')
+                if 'revision' not in d and (d.get('op') in (
+                        'load','save','learn','alias','adapt','qualify','detach') or
+                        (d.get('op')=='chat' and d.get('reader') in ('questions','practice'))):
+                    raise ValueError('Bitte zuerst die Sitzungsrevision mit state abrufen.')
                 result=self.server.studio.handle(d)
+                if isinstance(result,dict):
+                    result['revision']=self.server.studio.revision
             self.output(200,result)
         except (BrokenPipeError,ConnectionResetError):
             return
