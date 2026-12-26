@@ -1,0 +1,50 @@
+name: PT11BM multilingual weight transfer
+on:
+  push:
+    branches: [research/pt11bm-learning]
+    paths: ['.github/workflows/pt11bm-embed.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    env:
+      PYTHONPATH: src:scripts
+      OPENBLAS_NUM_THREADS: '4'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        id: previous
+        continue-on-error: true
+        with:
+          name: language
+          run-id: 51425445609
+          github-token: ${{ github.token }}
+          path: az
+      - name: Transfer the full token table before reading the evaluation
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee transfer.log) 2>&1
+          python -m pip install numpy==2.3.5
+          args=()
+          if [[ -f az/routes.npz ]]; then args=(--az az/routes.npz); fi
+          python -u scripts/lexical11bm.py --teacher source --acquire --student student --evaluate lexical.json "${args[@]}"
+          python scripts/lexical11bm.py --student student --anchors Apfel Tisch Kopf --words apple table head
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lexical
+          path: |
+            transfer.log
+            lexical.json
+          retention-days: 7
