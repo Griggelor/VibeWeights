@@ -22,18 +22,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Compare unpaired language projections
+      - name: Transfer a local rejection rule to a disjoint vocabulary
         shell: bash
         run: |
           set -euo pipefail
           exec > >(tee transfer.log) 2>&1
           python -m pip install numpy==2.3.5
-          python -u scripts/align11bm.py --teacher source --acquire --evaluate alignment.json
+          python -u scripts/rank11bm.py --teacher source --acquire --evaluate ranking.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: alignment
+          name: ranking
           path: |
             transfer.log
-            alignment.json
+            ranking.json
           retention-days: 7
