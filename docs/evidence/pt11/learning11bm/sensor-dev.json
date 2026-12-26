@@ -1,0 +1,276 @@
+{
+  "stage": "dev",
+  "token": "9eb62076e6e38ccb33887dea26d745eb81d47ed5acb82ac57473d3ba32814df6",
+  "digits": {
+    "n": 2000,
+    "passed": true,
+    "restart_matches": 2000,
+    "restart_ms": 207.68186100031016,
+    "compile_ms": [
+      0.612109,
+      0.647984,
+      1.184209
+    ],
+    "unpack_ms": [
+      0.06655,
+      0.076605,
+      0.252148
+    ],
+    "results": {
+      "teacher": {
+        "correct": 1940,
+        "agree": 2000,
+        "lost": 0,
+        "gained": 0,
+        "confident": 1851,
+        "confident_errors": 13,
+        "bytes": 159056,
+        "dense_bytes": 159056,
+        "macs": 19776,
+        "batch_ms": [
+          3.286528,
+          4.262234,
+          7.743294
+        ],
+        "mse": 0.0
+      },
+      "max4": {
+        "correct": 1928,
+        "agree": 1969,
+        "lost": 20,
+        "gained": 8,
+        "confident": 1810,
+        "confident_errors": 18,
+        "bytes": 10779,
+        "dense_bytes": 79528,
+        "macs": 19776,
+        "batch_ms": [
+          1.544871,
+          2.398414,
+          3.721501
+        ],
+        "mse": 0.003492529566488456
+      },
+      "opt2": {
+        "correct": 1650,
+        "agree": 1652,
+        "lost": 313,
+        "gained": 23,
+        "confident": 1358,
+        "confident_errors": 72,
+        "bytes": 5835,
+        "dense_bytes": 79528,
+        "macs": 19776,
+        "batch_ms": [
+          1.914426,
+          3.142701,
+          4.79874
+        ],
+        "mse": 0.03906394578223318
+      },
+      "opt8": {
+        "correct": 1940,
+        "agree": 2000,
+        "lost": 0,
+        "gained": 0,
+        "confident": 1852,
+        "confident_errors": 13,
+        "bytes": 20667,
+        "dense_bytes": 79528,
+        "macs": 19776,
+        "batch_ms": [
+          1.538832,
+          1.729668,
+          2.188358
+        ],
+        "mse": 1.0551334243659258e-05
+      },
+      "half8": {
+        "correct": 1601,
+        "agree": 1612,
+        "lost": 355,
+        "gained": 16,
+        "confident": 941,
+        "confident_errors": 60,
+        "bytes": 10395,
+        "dense_bytes": 39784,
+        "macs": 9888,
+        "batch_ms": [
+          1.101044,
+          2.001286,
+          4.523305
+        ]
+      },
+      "shift": {
+        "correct": 1,
+        "agree": 1,
+        "lost": 1940,
+        "gained": 1,
+        "confident": 1828,
+        "confident_errors": 1827,
+        "bytes": 10779,
+        "dense_bytes": 79528,
+        "macs": 19776,
+        "batch_ms": [
+          1.47724,
+          1.862298,
+          2.461909
+        ],
+        "mse": 0.03048141109258828
+      },
+      "opt4": {
+        "correct": 1933,
+        "agree": 1979,
+        "lost": 13,
+        "gained": 6,
+        "confident": 1828,
+        "confident_errors": 17,
+        "bytes": 10779,
+        "dense_bytes": 79528,
+        "macs": 19776,
+        "batch_ms": [
+          1.366964,
+          1.73067,
+          1.986445
+        ],
+        "mse": 0.0029574893554551018
+      }
+    }
+  },
+  "speech": {
+    "n": 250,
+    "passed": true,
+    "restart_matches": 250,
+    "restart_ms": 168.23135999948136,
+    "compile_ms": [
+      1.061555,
+      1.281025,
+      1.382477
+    ],
+    "unpack_ms": [
+      0.087311,
+      0.088934,
+      0.397648
+    ],
+    "results": {
+      "teacher": {
+        "correct": 248,
+        "agree": 250,
+        "lost": 0,
+        "gained": 0,
+        "confident": 244,
+        "confident_errors": 0,
+        "bytes": 314320,
+        "dense_bytes": 314320,
+        "macs": 39200,
+        "batch_ms": [
+          0.567823,
+          0.650016,
+          0.726161
+        ],
+        "mse": 0.0
+      },
+      "max4": {
+        "correct": 248,
+        "agree": 250,
+        "lost": 0,
+        "gained": 0,
+        "confident": 244,
+        "confident_errors": 0,
+        "bytes": 20363,
+        "dense_bytes": 157160,
+        "macs": 39200,
+        "batch_ms": [
+          0.282525,
+          0.304257,
+          1.327074
+        ],
+        "mse": 0.0001692127364592607
+      },
+      "opt2": {
+        "correct": 249,
+        "agree": 249,
+        "lost": 0,
+        "gained": 1,
+        "confident": 240,
+        "confident_errors": 0,
+        "bytes": 10563,
+        "dense_bytes": 157160,
+        "macs": 39200,
+        "batch_ms": [
+          0.281833,
+          0.291688,
+          0.414223
+        ],
+        "mse": 0.0018816838594007828
+      },
+      "opt8": {
+        "correct": 248,
+        "agree": 250,
+        "lost": 0,
+        "gained": 0,
+        "confident": 244,
+        "confident_errors": 0,
+        "bytes": 39963,
+        "dense_bytes": 157160,
+        "macs": 39200,
+        "batch_ms": [
+          0.281944,
+          0.341533,
+          2.051092
+        ],
+        "mse": 5.02284028920835e-07
+      },
+      "half8": {
+        "correct": 247,
+        "agree": 249,
+        "lost": 1,
+        "gained": 0,
+        "confident": 221,
+        "confident_errors": 0,
+        "bytes": 20043,
+        "dense_bytes": 78600,
+        "macs": 19600,
+        "batch_ms": [
+          0.188454,
+          0.221853,
+          0.427562
+        ]
+      },
+      "shift": {
+        "correct": 0,
+        "agree": 0,
+        "lost": 248,
+        "gained": 0,
+        "confident": 244,
+        "confident_errors": 244,
+        "bytes": 20363,
+        "dense_bytes": 157160,
+        "macs": 39200,
+        "batch_ms": [
+          0.280882,
+          0.290015,
+          0.367032
+        ],
+        "mse": 0.0021725133859734442
+      },
+      "opt4": {
+        "correct": 248,
+        "agree": 250,
+        "lost": 0,
+        "gained": 0,
+        "confident": 244,
+        "confident_errors": 0,
+        "bytes": 20363,
+        "dense_bytes": 157160,
+        "macs": 39200,
+        "batch_ms": [
+          0.282945,
+          0.34651,
+          1.456398
+        ],
+        "mse": 0.0001373319400239418
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "physics_slots": 12,
+  "route": {
+    "action": "review",
+    "slot": 40,
+    "margin": 0.6969609108498644,
+    "name": "Null im Z-Basistest"
+  },
+  "calculate": {
+    "slot": 40,
+    "name": "Null im Z-Basistest",
+    "estimate": 1.0000032173166509
+  },
+  "rejected": 3,
+  "digits": {
+    "correct": true,
+    "count": 1
+  },
+  "speech": {
+    "correct": true,
+    "count": 1
+  },
+  "model_bytes": 174119,
+  "sha256": "ea66949e368ec685b1b6a1b3a37c03e70fdc018e39967d6595d1eab28d2fbc61",
+  "runtime_bytes": 15007
+}

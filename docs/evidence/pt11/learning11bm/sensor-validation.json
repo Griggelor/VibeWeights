@@ -1,0 +1,276 @@
+{
+  "stage": "validation",
+  "token": "9eb62076e6e38ccb33887dea26d745eb81d47ed5acb82ac57473d3ba32814df6",
+  "digits": {
+    "n": 8000,
+    "passed": true,
+    "restart_matches": 8000,
+    "restart_ms": 221.68272099952446,
+    "compile_ms": [
+      0.675505,
+      0.977158,
+      1.418842
+    ],
+    "unpack_ms": [
+      0.066319,
+      0.071738,
+      0.182865
+    ],
+    "results": {
+      "teacher": {
+        "correct": 7833,
+        "agree": 8000,
+        "lost": 0,
+        "gained": 0,
+        "confident": 7541,
+        "confident_errors": 42,
+        "bytes": 159056,
+        "dense_bytes": 159056,
+        "macs": 19776,
+        "batch_ms": [
+          14.233885,
+          15.772969,
+          19.134568
+        ],
+        "mse": 0.0
+      },
+      "max4": {
+        "correct": 7782,
+        "agree": 7886,
+        "lost": 76,
+        "gained": 25,
+        "confident": 7430,
+        "confident_errors": 52,
+        "bytes": 10779,
+        "dense_bytes": 79528,
+        "macs": 19776,
+        "batch_ms": [
+          8.95242,
+          10.166744,
+          11.463353
+        ],
+        "mse": 0.003492529566488456
+      },
+      "opt2": {
+        "correct": 6693,
+        "agree": 6719,
+        "lost": 1190,
+        "gained": 50,
+        "confident": 5743,
+        "confident_errors": 277,
+        "bytes": 5835,
+        "dense_bytes": 79528,
+        "macs": 19776,
+        "batch_ms": [
+          8.189053,
+          10.202078,
+          12.135953
+        ],
+        "mse": 0.03906394578223318
+      },
+      "opt8": {
+        "correct": 7834,
+        "agree": 7993,
+        "lost": 2,
+        "gained": 3,
+        "confident": 7541,
+        "confident_errors": 43,
+        "bytes": 20667,
+        "dense_bytes": 79528,
+        "macs": 19776,
+        "batch_ms": [
+          7.372867,
+          7.861812,
+          12.567361
+        ],
+        "mse": 1.0551334243659258e-05
+      },
+      "half8": {
+        "correct": 6406,
+        "agree": 6428,
+        "lost": 1470,
+        "gained": 43,
+        "confident": 4022,
+        "confident_errors": 262,
+        "bytes": 10395,
+        "dense_bytes": 39784,
+        "macs": 9888,
+        "batch_ms": [
+          4.67228,
+          5.213433,
+          6.43616
+        ]
+      },
+      "shift": {
+        "correct": 16,
+        "agree": 10,
+        "lost": 7826,
+        "gained": 9,
+        "confident": 7491,
+        "confident_errors": 7490,
+        "bytes": 10779,
+        "dense_bytes": 79528,
+        "macs": 19776,
+        "batch_ms": [
+          7.243863,
+          7.498787,
+          8.900843
+        ],
+        "mse": 0.03048141109258828
+      },
+      "opt4": {
+        "correct": 7798,
+        "agree": 7920,
+        "lost": 55,
+        "gained": 20,
+        "confident": 7491,
+        "confident_errors": 46,
+        "bytes": 10779,
+        "dense_bytes": 79528,
+        "macs": 19776,
+        "batch_ms": [
+          7.445667,
+          8.33985,
+          12.317216
+        ],
+        "mse": 0.0029574893554551018
+      }
+    }
+  },
+  "speech": {
+    "n": 500,
+    "passed": true,
+    "restart_matches": 500,
+    "restart_ms": 141.47120000052382,
+    "compile_ms": [
+      1.134424,
+      1.576033,
+      6.45578
+    ],
+    "unpack_ms": [
+      0.086931,
+      0.114973,
+      1.425942
+    ],
+    "results": {
+      "teacher": {
+        "correct": 433,
+        "agree": 500,
+        "lost": 0,
+        "gained": 0,
+        "confident": 416,
+        "confident_errors": 26,
+        "bytes": 314320,
+        "dense_bytes": 314320,
+        "macs": 39200,
+        "batch_ms": [
+          1.129156,
+          1.283067,
+          1.617911
+        ],
+        "mse": 0.0
+      },
+      "max4": {
+        "correct": 431,
+        "agree": 494,
+        "lost": 4,
+        "gained": 2,
+        "confident": 415,
+        "confident_errors": 27,
+        "bytes": 20363,
+        "dense_bytes": 157160,
+        "macs": 39200,
+        "batch_ms": [
+          0.595985,
+          0.699581,
+          0.996938
+        ],
+        "mse": 0.0001692127364592607
+      },
+      "opt2": {
+        "correct": 428,
+        "agree": 474,
+        "lost": 14,
+        "gained": 9,
+        "confident": 371,
+        "confident_errors": 16,
+        "bytes": 10563,
+        "dense_bytes": 157160,
+        "macs": 39200,
+        "batch_ms": [
+          0.548184,
+          0.767853,
+          1.500435
+        ],
+        "mse": 0.0018816838594007828
+      },
+      "opt8": {
+        "correct": 433,
+        "agree": 500,
+        "lost": 0,
+        "gained": 0,
+        "confident": 415,
+        "confident_errors": 26,
+        "bytes": 39963,
+        "dense_bytes": 157160,
+        "macs": 39200,
+        "batch_ms": [
+          0.577518,
+          0.681594,
+          1.07157
+        ],
+        "mse": 5.02284028920835e-07
+      },
+      "half8": {
+        "correct": 424,
+        "agree": 482,
+        "lost": 11,
+        "gained": 2,
+        "confident": 301,
+        "confident_errors": 7,
+        "bytes": 20043,
+        "dense_bytes": 78600,
+        "macs": 19600,
+        "batch_ms": [
+          0.358909,
+          0.426941,
+          2.572465
+        ]
+      },
+      "shift": {
+        "correct": 0,
+        "agree": 0,
+        "lost": 433,
+        "gained": 0,
+        "confident": 415,
+        "confident_errors": 415,
+        "bytes": 20363,
+        "dense_bytes": 157160,
+        "macs": 39200,
+        "batch_ms": [
+          0.550748,
+          0.640191,
+          2.749461
+        ],
+        "mse": 0.0021725133859734442
+      },
+      "opt4": {
+        "correct": 432,
+        "agree": 495,
+        "lost": 3,
+        "gained": 2,
+        "confident": 415,
+        "confident_errors": 24,
+        "bytes": 20363,
+        "dense_bytes": 157160,
+        "macs": 39200,
+        "batch_ms": [
+          0.556797,
+          0.652901,
+          0.93837
+        ],
+        "mse": 0.0001373319400239418
+      }
+    }
+  }
+}

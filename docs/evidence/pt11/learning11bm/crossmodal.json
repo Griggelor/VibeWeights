@@ -1,0 +1,1651 @@
+{
+  "passed": false,
+  "wins": 0,
+  "rejected_all": true,
+  "train": 300,
+  "test": 200,
+  "retention": 250,
+  "baseline": {
+    "restart": 450,
+    "bytes": 23116,
+    "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+    "delta_l2": 0.0,
+    "new": {
+      "correct": 177,
+      "gained": 0,
+      "lost": 0,
+      "confident": 165,
+      "confident_errors": 7
+    },
+    "old": {
+      "correct": 248,
+      "gained": 0,
+      "lost": 0,
+      "confident": 244,
+      "confident_errors": 0
+    }
+  },
+  "rollback": {
+    "restart": 450,
+    "bytes": 23116,
+    "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+    "delta_l2": 0.0,
+    "new": {
+      "correct": 177,
+      "gained": 0,
+      "lost": 0,
+      "confident": 165,
+      "confident_errors": 7
+    },
+    "old": {
+      "correct": 248,
+      "gained": 0,
+      "lost": 0,
+      "confident": 244,
+      "confident_errors": 0
+    }
+  },
+  "runs": [
+    {
+      "seed": 1101,
+      "paired": {
+        "eligible": 277,
+        "agreed": 237,
+        "blocked": false,
+        "used": 277,
+        "update_ms": 8.34738099729293,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "bab16cb9627d0131e84bf5cb1b9555cf848051b17c5b475bfb0e54fbdb75a75f",
+        "delta_l2": 1.0962285995483398,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 229,
+          "confident_errors": 0
+        }
+      },
+      "half": {
+        "exploratory": true,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "a05e8abe7778d283be1011514b2cc662c892f7365725b5d4a0b61f9ea7c5b2ed",
+        "delta_l2": 0.5481142997741699,
+        "new": {
+          "correct": 189,
+          "gained": 12,
+          "lost": 0,
+          "confident": 173,
+          "confident_errors": 3
+        },
+        "old": {
+          "correct": 249,
+          "gained": 2,
+          "lost": 1,
+          "confident": 245,
+          "confident_errors": 0
+        }
+      },
+      "audio": {
+        "eligible": 238,
+        "agreed": 238,
+        "blocked": false,
+        "used": 238,
+        "update_ms": 5.4145089998201,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "03eb25db7493189c8ce84974d0d221a4d3bd7074018afa3e8b3a818a623ce238",
+        "delta_l2": 0.0779060497879982,
+        "new": {
+          "correct": 176,
+          "gained": 0,
+          "lost": 1,
+          "confident": 168,
+          "confident_errors": 8
+        },
+        "old": {
+          "correct": 249,
+          "gained": 1,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "shuffle": {
+        "eligible": 277,
+        "agreed": 27,
+        "blocked": false,
+        "used": 277,
+        "update_ms": 6.103162999352207,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "aecb5d6325efb28a675987f0c265801f82a6c6063980a951c9bd5ab67b4c5e89",
+        "delta_l2": 4.903380393981934,
+        "new": {
+          "correct": 84,
+          "gained": 6,
+          "lost": 99,
+          "confident": 0,
+          "confident_errors": 0
+        },
+        "old": {
+          "correct": 195,
+          "gained": 1,
+          "lost": 54,
+          "confident": 16,
+          "confident_errors": 0
+        }
+      },
+      "shift": {
+        "eligible": 277,
+        "agreed": 0,
+        "blocked": false,
+        "used": 277,
+        "update_ms": 4.403579001518665,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "508449d1752fab44b644d38a35bf3367b9a835af2cc8de3696154853f1030e93",
+        "delta_l2": 4.835804462432861,
+        "new": {
+          "correct": 2,
+          "gained": 0,
+          "lost": 175,
+          "confident": 96,
+          "confident_errors": 96
+        },
+        "old": {
+          "correct": 66,
+          "gained": 0,
+          "lost": 182,
+          "confident": 45,
+          "confident_errors": 32
+        }
+      },
+      "safe_shuffle": {
+        "eligible": 277,
+        "agreed": 27,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 0.8259409987658728,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "safe_shift": {
+        "eligible": 277,
+        "agreed": 0,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 0.7987610006239265,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "direct": {
+        "eligible": 300,
+        "agreed": 255,
+        "blocked": false,
+        "used": 300,
+        "update_ms": 5.641728999762563,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "e79fef9c9d8602e49c12bc65d4cbe5b25410b3e09775f31b2869932838d7dfba",
+        "delta_l2": 1.0813509225845337,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "signal": false
+    },
+    {
+      "seed": 1102,
+      "paired": {
+        "eligible": 259,
+        "agreed": 224,
+        "blocked": false,
+        "used": 259,
+        "update_ms": 5.569199998717522,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "25e80de1b9b114076e0f304c6e5036e046ec12b439879079703cac22c7086f53",
+        "delta_l2": 1.077959418296814,
+        "new": {
+          "correct": 196,
+          "gained": 21,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 229,
+          "confident_errors": 0
+        }
+      },
+      "half": {
+        "exploratory": true,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "bbfdc8b304600a4d2db1e27991853a5572a1f32da461fcaf652c385e9ba302bb",
+        "delta_l2": 0.5389797687530518,
+        "new": {
+          "correct": 189,
+          "gained": 12,
+          "lost": 0,
+          "confident": 171,
+          "confident_errors": 3
+        },
+        "old": {
+          "correct": 249,
+          "gained": 2,
+          "lost": 1,
+          "confident": 245,
+          "confident_errors": 0
+        }
+      },
+      "audio": {
+        "eligible": 238,
+        "agreed": 238,
+        "blocked": false,
+        "used": 238,
+        "update_ms": 5.043739998654928,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "356f5d211382dbf54adbb8580a2d0f1ca577a07b67265ae33ef7cb5a2d6a6dd8",
+        "delta_l2": 0.0779060497879982,
+        "new": {
+          "correct": 176,
+          "gained": 0,
+          "lost": 1,
+          "confident": 168,
+          "confident_errors": 8
+        },
+        "old": {
+          "correct": 249,
+          "gained": 1,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "shuffle": {
+        "eligible": 259,
+        "agreed": 31,
+        "blocked": false,
+        "used": 259,
+        "update_ms": 3.7493659983738326,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "9b565ed2c122f8a38497210b4780c919211dbabf231436918736efc5ab0d0258",
+        "delta_l2": 4.924069404602051,
+        "new": {
+          "correct": 106,
+          "gained": 6,
+          "lost": 77,
+          "confident": 0,
+          "confident_errors": 0
+        },
+        "old": {
+          "correct": 200,
+          "gained": 2,
+          "lost": 50,
+          "confident": 15,
+          "confident_errors": 0
+        }
+      },
+      "shift": {
+        "eligible": 259,
+        "agreed": 0,
+        "blocked": false,
+        "used": 259,
+        "update_ms": 4.036125999846263,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "51e1e87ecaaabb35c8308777bce06c116b04a8c9ef26c6918af5e484be456334",
+        "delta_l2": 4.829554080963135,
+        "new": {
+          "correct": 2,
+          "gained": 0,
+          "lost": 175,
+          "confident": 94,
+          "confident_errors": 94
+        },
+        "old": {
+          "correct": 66,
+          "gained": 0,
+          "lost": 182,
+          "confident": 48,
+          "confident_errors": 33
+        }
+      },
+      "safe_shuffle": {
+        "eligible": 259,
+        "agreed": 31,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 1.4052119986445177,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "safe_shift": {
+        "eligible": 259,
+        "agreed": 0,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 0.7503280030505266,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "direct": {
+        "eligible": 300,
+        "agreed": 255,
+        "blocked": false,
+        "used": 300,
+        "update_ms": 4.2057809987454675,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "4f09597ad6950d7dd946a11bd875c8bbd8e0a23efe6252dd8f6ede77a9d76de7",
+        "delta_l2": 1.0813510417938232,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "signal": false
+    },
+    {
+      "seed": 1103,
+      "paired": {
+        "eligible": 272,
+        "agreed": 230,
+        "blocked": false,
+        "used": 272,
+        "update_ms": 6.593729001906468,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "89238fcede92116f4748ecbd48591d4962a946426e828af9d2c6bfe69a09eb26",
+        "delta_l2": 1.082886815071106,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 176,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 228,
+          "confident_errors": 0
+        }
+      },
+      "half": {
+        "exploratory": true,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "33a8180262845fdad85106d956ca9e237d97de98fbddd579cb90fa368577aa43",
+        "delta_l2": 0.541443407535553,
+        "new": {
+          "correct": 189,
+          "gained": 12,
+          "lost": 0,
+          "confident": 173,
+          "confident_errors": 3
+        },
+        "old": {
+          "correct": 249,
+          "gained": 2,
+          "lost": 1,
+          "confident": 245,
+          "confident_errors": 0
+        }
+      },
+      "audio": {
+        "eligible": 238,
+        "agreed": 238,
+        "blocked": false,
+        "used": 238,
+        "update_ms": 4.008222997072153,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "8458806b5849cd559a86da111a2c281a70f4adb8389182cf52ae6b396baea682",
+        "delta_l2": 0.0779060497879982,
+        "new": {
+          "correct": 176,
+          "gained": 0,
+          "lost": 1,
+          "confident": 168,
+          "confident_errors": 8
+        },
+        "old": {
+          "correct": 249,
+          "gained": 1,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "shuffle": {
+        "eligible": 272,
+        "agreed": 28,
+        "blocked": false,
+        "used": 272,
+        "update_ms": 4.933102998620598,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "df63eb5c5dbb545269c47cff5ebc479c999c0320f618e62217e20385fddcc024",
+        "delta_l2": 4.902481555938721,
+        "new": {
+          "correct": 106,
+          "gained": 9,
+          "lost": 80,
+          "confident": 0,
+          "confident_errors": 0
+        },
+        "old": {
+          "correct": 200,
+          "gained": 1,
+          "lost": 49,
+          "confident": 14,
+          "confident_errors": 0
+        }
+      },
+      "shift": {
+        "eligible": 272,
+        "agreed": 0,
+        "blocked": false,
+        "used": 272,
+        "update_ms": 5.105240998091176,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "4f6d98bf90f3fe58381fe37a96f7195d679a0e35edcac7f4c6d5dc2d21a8f72a",
+        "delta_l2": 4.843911647796631,
+        "new": {
+          "correct": 2,
+          "gained": 0,
+          "lost": 175,
+          "confident": 97,
+          "confident_errors": 97
+        },
+        "old": {
+          "correct": 66,
+          "gained": 0,
+          "lost": 182,
+          "confident": 52,
+          "confident_errors": 39
+        }
+      },
+      "safe_shuffle": {
+        "eligible": 272,
+        "agreed": 28,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 1.0193820016866084,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "safe_shift": {
+        "eligible": 272,
+        "agreed": 0,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 0.7345140002144035,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "direct": {
+        "eligible": 300,
+        "agreed": 255,
+        "blocked": false,
+        "used": 300,
+        "update_ms": 5.922258998907637,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "c46f6071e1d89b163e53c9bf10dd0c700af63d82ffc91d8db8a5b0ac3d7b0480",
+        "delta_l2": 1.0813510417938232,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "signal": false
+    },
+    {
+      "seed": 1104,
+      "paired": {
+        "eligible": 273,
+        "agreed": 231,
+        "blocked": false,
+        "used": 273,
+        "update_ms": 4.944681000779383,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "c2a3d8177fb7b5fdb7877aeff5ab156adcf1b7069909303ed6182a0f0a831d52",
+        "delta_l2": 1.0869910717010498,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 176,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "half": {
+        "exploratory": true,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "866480574a311643b59a7bdfd365230c05bb6fd1f9deb503d715c7cc834dd313",
+        "delta_l2": 0.5434955358505249,
+        "new": {
+          "correct": 189,
+          "gained": 12,
+          "lost": 0,
+          "confident": 173,
+          "confident_errors": 3
+        },
+        "old": {
+          "correct": 249,
+          "gained": 2,
+          "lost": 1,
+          "confident": 245,
+          "confident_errors": 0
+        }
+      },
+      "audio": {
+        "eligible": 238,
+        "agreed": 238,
+        "blocked": false,
+        "used": 238,
+        "update_ms": 5.178561998036457,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "4cdfae7dff9a33c16de15b972594c6cbde35bad93854d1402a8d83ad6af65853",
+        "delta_l2": 0.0779060497879982,
+        "new": {
+          "correct": 176,
+          "gained": 0,
+          "lost": 1,
+          "confident": 168,
+          "confident_errors": 8
+        },
+        "old": {
+          "correct": 249,
+          "gained": 1,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "shuffle": {
+        "eligible": 273,
+        "agreed": 29,
+        "blocked": false,
+        "used": 273,
+        "update_ms": 4.75481999819749,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "ca063009418f6fe8659fdad95e16ad24d5b82506252c2b77b721acc68672f073",
+        "delta_l2": 4.819372177124023,
+        "new": {
+          "correct": 95,
+          "gained": 6,
+          "lost": 88,
+          "confident": 0,
+          "confident_errors": 0
+        },
+        "old": {
+          "correct": 197,
+          "gained": 1,
+          "lost": 52,
+          "confident": 13,
+          "confident_errors": 0
+        }
+      },
+      "shift": {
+        "eligible": 273,
+        "agreed": 0,
+        "blocked": false,
+        "used": 273,
+        "update_ms": 6.907058999786386,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "143c8a57f0ce56f525edbdad36ef287b2b880f1703992a1852747dc68e2cbdf3",
+        "delta_l2": 4.842587471008301,
+        "new": {
+          "correct": 2,
+          "gained": 0,
+          "lost": 175,
+          "confident": 95,
+          "confident_errors": 95
+        },
+        "old": {
+          "correct": 66,
+          "gained": 0,
+          "lost": 182,
+          "confident": 51,
+          "confident_errors": 38
+        }
+      },
+      "safe_shuffle": {
+        "eligible": 273,
+        "agreed": 29,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 0.904558997717686,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "safe_shift": {
+        "eligible": 273,
+        "agreed": 0,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 0.8249200000136625,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "direct": {
+        "eligible": 300,
+        "agreed": 255,
+        "blocked": false,
+        "used": 300,
+        "update_ms": 5.922516000282485,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "2b87e698fd474be501445ab5d1fe7d7aaf18ac91b42aca5e4c4fa0d252a33ae3",
+        "delta_l2": 1.0813510417938232,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "signal": false
+    },
+    {
+      "seed": 1105,
+      "paired": {
+        "eligible": 274,
+        "agreed": 237,
+        "blocked": false,
+        "used": 274,
+        "update_ms": 5.729385000449838,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "7f431211d3f0f058963adba3df16f015ff867ebcc5c006a8b0c4854c2e80f6d1",
+        "delta_l2": 1.0663208961486816,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "half": {
+        "exploratory": true,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "9c749045e0e928df25701a34a8552412a616d28d38ef45745fda81eb10526d67",
+        "delta_l2": 0.5331604480743408,
+        "new": {
+          "correct": 189,
+          "gained": 12,
+          "lost": 0,
+          "confident": 172,
+          "confident_errors": 3
+        },
+        "old": {
+          "correct": 249,
+          "gained": 2,
+          "lost": 1,
+          "confident": 245,
+          "confident_errors": 0
+        }
+      },
+      "audio": {
+        "eligible": 238,
+        "agreed": 238,
+        "blocked": false,
+        "used": 238,
+        "update_ms": 5.529650003154529,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "fba80464af81f9a16cb412bf35a3fe508b742c4a224e59d0a8c0d73a9ee4869f",
+        "delta_l2": 0.0779060497879982,
+        "new": {
+          "correct": 176,
+          "gained": 0,
+          "lost": 1,
+          "confident": 168,
+          "confident_errors": 8
+        },
+        "old": {
+          "correct": 249,
+          "gained": 1,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "shuffle": {
+        "eligible": 274,
+        "agreed": 30,
+        "blocked": false,
+        "used": 274,
+        "update_ms": 4.692761998740025,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "a005cbc79bf59c7591c2487125ece66733172fda089455cfc1da1c5343ef2709",
+        "delta_l2": 4.82086181640625,
+        "new": {
+          "correct": 107,
+          "gained": 9,
+          "lost": 79,
+          "confident": 0,
+          "confident_errors": 0
+        },
+        "old": {
+          "correct": 202,
+          "gained": 1,
+          "lost": 47,
+          "confident": 16,
+          "confident_errors": 0
+        }
+      },
+      "shift": {
+        "eligible": 274,
+        "agreed": 0,
+        "blocked": false,
+        "used": 274,
+        "update_ms": 4.275455001334194,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "66ae4cf150e3062b0975f185e03161d49b8a370a843539b8e8dd3dfa1f4c390c",
+        "delta_l2": 4.838267803192139,
+        "new": {
+          "correct": 2,
+          "gained": 0,
+          "lost": 175,
+          "confident": 96,
+          "confident_errors": 96
+        },
+        "old": {
+          "correct": 66,
+          "gained": 0,
+          "lost": 182,
+          "confident": 47,
+          "confident_errors": 33
+        }
+      },
+      "safe_shuffle": {
+        "eligible": 274,
+        "agreed": 30,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 0.8566479991714004,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "safe_shift": {
+        "eligible": 274,
+        "agreed": 0,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 1.0503480007173494,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "direct": {
+        "eligible": 300,
+        "agreed": 255,
+        "blocked": false,
+        "used": 300,
+        "update_ms": 4.710188000899507,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "dd54f85ce4f68d3506462f17a78bd35df2003c12f811f1e5adc9cf8f98da6c40",
+        "delta_l2": 1.0813509225845337,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "signal": false
+    },
+    {
+      "seed": 1106,
+      "paired": {
+        "eligible": 263,
+        "agreed": 222,
+        "blocked": false,
+        "used": 263,
+        "update_ms": 5.835500000102911,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "ab838cbc7d32b1eb45279d505ccace369add81c87b7189674d4a68377632ee86",
+        "delta_l2": 1.1041138172149658,
+        "new": {
+          "correct": 196,
+          "gained": 21,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 2
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 228,
+          "confident_errors": 0
+        }
+      },
+      "half": {
+        "exploratory": true,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "46b58fde256fbf2e87437b8fb0ff4e8d815a5467d22abba40b1d3c8e813ef951",
+        "delta_l2": 0.5520569086074829,
+        "new": {
+          "correct": 189,
+          "gained": 12,
+          "lost": 0,
+          "confident": 173,
+          "confident_errors": 3
+        },
+        "old": {
+          "correct": 249,
+          "gained": 2,
+          "lost": 1,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "audio": {
+        "eligible": 238,
+        "agreed": 238,
+        "blocked": false,
+        "used": 238,
+        "update_ms": 5.2599239970732015,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "6ac4ae6932283db1ce047d31f36725ccedccc2b123d12df48223de360f9444a8",
+        "delta_l2": 0.0779060497879982,
+        "new": {
+          "correct": 176,
+          "gained": 0,
+          "lost": 1,
+          "confident": 168,
+          "confident_errors": 8
+        },
+        "old": {
+          "correct": 249,
+          "gained": 1,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "shuffle": {
+        "eligible": 263,
+        "agreed": 25,
+        "blocked": false,
+        "used": 263,
+        "update_ms": 9.627187002479332,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "649839af065e2b86fb006d83d3605b84b34f69425a758db0b2febe71ff86a1c1",
+        "delta_l2": 4.919641017913818,
+        "new": {
+          "correct": 103,
+          "gained": 5,
+          "lost": 79,
+          "confident": 0,
+          "confident_errors": 0
+        },
+        "old": {
+          "correct": 188,
+          "gained": 1,
+          "lost": 61,
+          "confident": 8,
+          "confident_errors": 0
+        }
+      },
+      "shift": {
+        "eligible": 263,
+        "agreed": 0,
+        "blocked": false,
+        "used": 263,
+        "update_ms": 7.931588999781525,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "9531addeb4d03de4885d7481162aa8825227b443e076e668651764edf0d88ce6",
+        "delta_l2": 4.839040279388428,
+        "new": {
+          "correct": 2,
+          "gained": 0,
+          "lost": 175,
+          "confident": 96,
+          "confident_errors": 96
+        },
+        "old": {
+          "correct": 64,
+          "gained": 0,
+          "lost": 184,
+          "confident": 47,
+          "confident_errors": 34
+        }
+      },
+      "safe_shuffle": {
+        "eligible": 263,
+        "agreed": 25,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 0.9487360002822243,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "safe_shift": {
+        "eligible": 263,
+        "agreed": 0,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 0.7119100009731483,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "direct": {
+        "eligible": 300,
+        "agreed": 255,
+        "blocked": false,
+        "used": 300,
+        "update_ms": 5.223660002229735,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "e934ab4e926f4346642f7401dca3565cef21582dd02de646be8329e863b6dfd8",
+        "delta_l2": 1.0813509225845337,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "signal": false
+    },
+    {
+      "seed": 1107,
+      "paired": {
+        "eligible": 274,
+        "agreed": 235,
+        "blocked": false,
+        "used": 274,
+        "update_ms": 6.241019000299275,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "93d28b3146ebe0609e232ee052421d3e0482e5b4505eb8ad709306470f66e61c",
+        "delta_l2": 1.0766173601150513,
+        "new": {
+          "correct": 194,
+          "gained": 19,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "half": {
+        "exploratory": true,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "e2f7325f6e78d4ef69bae570cdc2e12b2a1a7341e80b6573bb837e8adce6cede",
+        "delta_l2": 0.5383086800575256,
+        "new": {
+          "correct": 189,
+          "gained": 12,
+          "lost": 0,
+          "confident": 172,
+          "confident_errors": 3
+        },
+        "old": {
+          "correct": 249,
+          "gained": 2,
+          "lost": 1,
+          "confident": 245,
+          "confident_errors": 0
+        }
+      },
+      "audio": {
+        "eligible": 238,
+        "agreed": 238,
+        "blocked": false,
+        "used": 238,
+        "update_ms": 5.051812000601785,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "855f34be0edb5553ba243616c860c7b788316def7bbcc3dc01e65935ece1774b",
+        "delta_l2": 0.0779060497879982,
+        "new": {
+          "correct": 176,
+          "gained": 0,
+          "lost": 1,
+          "confident": 168,
+          "confident_errors": 8
+        },
+        "old": {
+          "correct": 249,
+          "gained": 1,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "shuffle": {
+        "eligible": 274,
+        "agreed": 23,
+        "blocked": false,
+        "used": 274,
+        "update_ms": 6.039645999408094,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "9d4ef1e3a7f3e539f7b92e55f55b0dd1556c54b75438d64c80ed65f8c10a0e0b",
+        "delta_l2": 4.910358428955078,
+        "new": {
+          "correct": 92,
+          "gained": 4,
+          "lost": 89,
+          "confident": 0,
+          "confident_errors": 0
+        },
+        "old": {
+          "correct": 202,
+          "gained": 1,
+          "lost": 47,
+          "confident": 16,
+          "confident_errors": 0
+        }
+      },
+      "shift": {
+        "eligible": 274,
+        "agreed": 0,
+        "blocked": false,
+        "used": 274,
+        "update_ms": 6.157963998703053,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0218bd6012989b3cdf3b64226ae6eef1fe327f7838c1b281a8ec19a88713e3e1",
+        "delta_l2": 4.844429969787598,
+        "new": {
+          "correct": 2,
+          "gained": 0,
+          "lost": 175,
+          "confident": 97,
+          "confident_errors": 97
+        },
+        "old": {
+          "correct": 66,
+          "gained": 0,
+          "lost": 182,
+          "confident": 46,
+          "confident_errors": 33
+        }
+      },
+      "safe_shuffle": {
+        "eligible": 274,
+        "agreed": 23,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 1.018180002574809,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "safe_shift": {
+        "eligible": 274,
+        "agreed": 0,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 1.2123619999329094,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "direct": {
+        "eligible": 300,
+        "agreed": 255,
+        "blocked": false,
+        "used": 300,
+        "update_ms": 5.392483002651716,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "66327382df1cb4661b93db6866443eac38d071c778db696de3c75caef6e2e8de",
+        "delta_l2": 1.0813510417938232,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "signal": false
+    },
+    {
+      "seed": 1108,
+      "paired": {
+        "eligible": 267,
+        "agreed": 230,
+        "blocked": false,
+        "used": 267,
+        "update_ms": 5.620646999886958,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "c08620c2b1ca3b651ed0ed3869650483229973776123de027ed8eae6b061a296",
+        "delta_l2": 1.0861369371414185,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 176,
+          "confident_errors": 2
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "half": {
+        "exploratory": true,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "c1711f675b03ca3379d69d89a62cd5ac248bdf413551ec91039ef39891835378",
+        "delta_l2": 0.5430684685707092,
+        "new": {
+          "correct": 189,
+          "gained": 12,
+          "lost": 0,
+          "confident": 173,
+          "confident_errors": 3
+        },
+        "old": {
+          "correct": 249,
+          "gained": 2,
+          "lost": 1,
+          "confident": 243,
+          "confident_errors": 0
+        }
+      },
+      "audio": {
+        "eligible": 238,
+        "agreed": 238,
+        "blocked": false,
+        "used": 238,
+        "update_ms": 5.262858998321462,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "65fd779884360284745ea9c32cc6aa7158f6f66f99154f3a1918d27f9529fef7",
+        "delta_l2": 0.0779060423374176,
+        "new": {
+          "correct": 176,
+          "gained": 0,
+          "lost": 1,
+          "confident": 168,
+          "confident_errors": 8
+        },
+        "old": {
+          "correct": 249,
+          "gained": 1,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "shuffle": {
+        "eligible": 267,
+        "agreed": 34,
+        "blocked": false,
+        "used": 267,
+        "update_ms": 8.368025002710056,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "846bb3eaa7b64b3b30336e73bfd45dc25cfc3749cb7c6b6698b5e7c3da18035f",
+        "delta_l2": 4.820568084716797,
+        "new": {
+          "correct": 130,
+          "gained": 3,
+          "lost": 50,
+          "confident": 0,
+          "confident_errors": 0
+        },
+        "old": {
+          "correct": 198,
+          "gained": 0,
+          "lost": 50,
+          "confident": 2,
+          "confident_errors": 0
+        }
+      },
+      "shift": {
+        "eligible": 267,
+        "agreed": 0,
+        "blocked": false,
+        "used": 267,
+        "update_ms": 4.907274000288453,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "199a5d818a87c07a5c72c7aaebffbc39704e6d605ff20caf31e888caa7d6da39",
+        "delta_l2": 4.812483787536621,
+        "new": {
+          "correct": 2,
+          "gained": 0,
+          "lost": 175,
+          "confident": 93,
+          "confident_errors": 93
+        },
+        "old": {
+          "correct": 71,
+          "gained": 0,
+          "lost": 177,
+          "confident": 49,
+          "confident_errors": 32
+        }
+      },
+      "safe_shuffle": {
+        "eligible": 267,
+        "agreed": 34,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 1.017489001242211,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "safe_shift": {
+        "eligible": 267,
+        "agreed": 0,
+        "blocked": true,
+        "used": 0,
+        "update_ms": 8.628176001366228,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "0847fd38e5280c824ee05680e05fdc80b11cfaa8d6b68cf7bc0c2904a32338db",
+        "delta_l2": 0.0,
+        "new": {
+          "correct": 177,
+          "gained": 0,
+          "lost": 0,
+          "confident": 165,
+          "confident_errors": 7
+        },
+        "old": {
+          "correct": 248,
+          "gained": 0,
+          "lost": 0,
+          "confident": 244,
+          "confident_errors": 0
+        }
+      },
+      "direct": {
+        "eligible": 300,
+        "agreed": 255,
+        "blocked": false,
+        "used": 300,
+        "update_ms": 5.268106000585249,
+        "restart": 450,
+        "bytes": 23116,
+        "sha256": "88534c0d4f4703713023539cbfe4c4c6c6dfd1c2cb63365db3b11eb14b63f8b8",
+        "delta_l2": 1.0813510417938232,
+        "new": {
+          "correct": 195,
+          "gained": 20,
+          "lost": 2,
+          "confident": 177,
+          "confident_errors": 1
+        },
+        "old": {
+          "correct": 246,
+          "gained": 2,
+          "lost": 4,
+          "confident": 230,
+          "confident_errors": 0
+        }
+      },
+      "signal": false
+    }
+  ],
+  "seconds": 10.552016432997334
+}

@@ -1,0 +1,4415 @@
+{
+  "half_passed": false,
+  "selection_passed": true,
+  "rejected_all": true,
+  "totals": {
+    "base": {
+      "new": {
+        "correct": 928,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 83
+      },
+      "old": {
+        "correct": 2934,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 11
+      },
+      "two_three": {
+        "correct": 176,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 25
+      }
+    },
+    "audio": {
+      "new": {
+        "correct": 929,
+        "lost": 10,
+        "gained": 11,
+        "confident_errors": 88
+      },
+      "old": {
+        "correct": 2934,
+        "lost": 2,
+        "gained": 2,
+        "confident_errors": 10
+      },
+      "two_three": {
+        "correct": 178,
+        "lost": 1,
+        "gained": 3,
+        "confident_errors": 29
+      }
+    },
+    "direct": {
+      "new": {
+        "correct": 1125,
+        "lost": 9,
+        "gained": 206,
+        "confident_errors": 7
+      },
+      "old": {
+        "correct": 2912,
+        "lost": 38,
+        "gained": 16,
+        "confident_errors": 15
+      },
+      "two_three": {
+        "correct": 220,
+        "lost": 2,
+        "gained": 46,
+        "confident_errors": 0
+      }
+    },
+    "paired": {
+      "new": {
+        "correct": 1127,
+        "lost": 8,
+        "gained": 207,
+        "confident_errors": 8
+      },
+      "old": {
+        "correct": 2910,
+        "lost": 40,
+        "gained": 16,
+        "confident_errors": 17
+      },
+      "two_three": {
+        "correct": 219,
+        "lost": 3,
+        "gained": 46,
+        "confident_errors": 0
+      }
+    },
+    "paired_half": {
+      "new": {
+        "correct": 1046,
+        "lost": 1,
+        "gained": 119,
+        "confident_errors": 22
+      },
+      "old": {
+        "correct": 2931,
+        "lost": 13,
+        "gained": 10,
+        "confident_errors": 8
+      },
+      "two_three": {
+        "correct": 197,
+        "lost": 1,
+        "gained": 22,
+        "confident_errors": 5
+      }
+    },
+    "paired_select": {
+      "new": {
+        "correct": 1020,
+        "lost": 2,
+        "gained": 94,
+        "confident_errors": 39
+      },
+      "old": {
+        "correct": 2933,
+        "lost": 9,
+        "gained": 8,
+        "confident_errors": 10
+      },
+      "two_three": {
+        "correct": 195,
+        "lost": 1,
+        "gained": 20,
+        "confident_errors": 13
+      }
+    },
+    "half200": {
+      "new": {
+        "correct": 1043,
+        "lost": 2,
+        "gained": 117,
+        "confident_errors": 25
+      },
+      "old": {
+        "correct": 2932,
+        "lost": 12,
+        "gained": 10,
+        "confident_errors": 9
+      },
+      "two_three": {
+        "correct": 196,
+        "lost": 1,
+        "gained": 21,
+        "confident_errors": 7
+      }
+    },
+    "full200": {
+      "new": {
+        "correct": 1118,
+        "lost": 10,
+        "gained": 200,
+        "confident_errors": 12
+      },
+      "old": {
+        "correct": 2914,
+        "lost": 37,
+        "gained": 17,
+        "confident_errors": 18
+      },
+      "two_three": {
+        "correct": 213,
+        "lost": 6,
+        "gained": 43,
+        "confident_errors": 2
+      }
+    },
+    "audio200": {
+      "new": {
+        "correct": 929,
+        "lost": 11,
+        "gained": 12,
+        "confident_errors": 90
+      },
+      "old": {
+        "correct": 2934,
+        "lost": 2,
+        "gained": 2,
+        "confident_errors": 12
+      },
+      "two_three": {
+        "correct": 178,
+        "lost": 1,
+        "gained": 3,
+        "confident_errors": 29
+      }
+    },
+    "shuffle": {
+      "new": {
+        "correct": 928,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 83
+      },
+      "old": {
+        "correct": 2934,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 11
+      },
+      "two_three": {
+        "correct": 176,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 25
+      }
+    },
+    "shuffle_half": {
+      "new": {
+        "correct": 928,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 83
+      },
+      "old": {
+        "correct": 2934,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 11
+      },
+      "two_three": {
+        "correct": 176,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 25
+      }
+    },
+    "shuffle_select": {
+      "new": {
+        "correct": 928,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 83
+      },
+      "old": {
+        "correct": 2934,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 11
+      },
+      "two_three": {
+        "correct": 176,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 25
+      }
+    },
+    "shift": {
+      "new": {
+        "correct": 928,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 83
+      },
+      "old": {
+        "correct": 2934,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 11
+      },
+      "two_three": {
+        "correct": 176,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 25
+      }
+    },
+    "shift_half": {
+      "new": {
+        "correct": 928,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 83
+      },
+      "old": {
+        "correct": 2934,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 11
+      },
+      "two_three": {
+        "correct": 176,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 25
+      }
+    },
+    "shift_select": {
+      "new": {
+        "correct": 928,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 83
+      },
+      "old": {
+        "correct": 2934,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 11
+      },
+      "two_three": {
+        "correct": 176,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 25
+      }
+    },
+    "swap": {
+      "new": {
+        "correct": 921,
+        "lost": 172,
+        "gained": 165,
+        "confident_errors": 83
+      },
+      "old": {
+        "correct": 2666,
+        "lost": 286,
+        "gained": 18,
+        "confident_errors": 57
+      },
+      "two_three": {
+        "correct": 9,
+        "lost": 167,
+        "gained": 0,
+        "confident_errors": 80
+      }
+    },
+    "swap_half": {
+      "new": {
+        "correct": 1015,
+        "lost": 20,
+        "gained": 107,
+        "confident_errors": 31
+      },
+      "old": {
+        "correct": 2920,
+        "lost": 23,
+        "gained": 9,
+        "confident_errors": 9
+      },
+      "two_three": {
+        "correct": 156,
+        "lost": 20,
+        "gained": 0,
+        "confident_errors": 19
+      }
+    },
+    "swap_select": {
+      "new": {
+        "correct": 942,
+        "lost": 0,
+        "gained": 14,
+        "confident_errors": 77
+      },
+      "old": {
+        "correct": 2931,
+        "lost": 3,
+        "gained": 0,
+        "confident_errors": 11
+      },
+      "two_three": {
+        "correct": 176,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 25
+      }
+    },
+    "rollback": {
+      "new": {
+        "correct": 928,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 83
+      },
+      "old": {
+        "correct": 2934,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 11
+      },
+      "two_three": {
+        "correct": 176,
+        "lost": 0,
+        "gained": 0,
+        "confident_errors": 25
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 1,
+      "source_sha256": "1232acc921d306db8ed615fe97d99c01d8cd95bd64d47b7300c810f296c5195f",
+      "results": {
+        "base": {
+          "info": {},
+          "sha256": "5a23f945d83f296df598fad011b0a0978368bc6f532eeae62592d6fd69b25c12",
+          "new": {
+            "correct": 107,
+            "gained": 0,
+            "lost": 0,
+            "confident": 94,
+            "confident_errors": 35
+          },
+          "old": {
+            "correct": 485,
+            "gained": 0,
+            "lost": 0,
+            "confident": 472,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 0,
+            "confident": 17,
+            "confident_errors": 16
+          }
+        },
+        "audio": {
+          "info": {
+            "eligible": 117,
+            "agreed": 117,
+            "blocked": false,
+            "used": 117
+          },
+          "sha256": "9b06bc76f6125631e03d3da380a2bc6ae6b47f3fef2cb82d45c2d25e69a03ca8",
+          "new": {
+            "correct": 106,
+            "gained": 1,
+            "lost": 2,
+            "confident": 101,
+            "confident_errors": 38
+          },
+          "old": {
+            "correct": 485,
+            "gained": 0,
+            "lost": 0,
+            "confident": 474,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 0,
+            "confident": 21,
+            "confident_errors": 20
+          }
+        },
+        "direct": {
+          "info": {
+            "eligible": 300,
+            "agreed": 210,
+            "blocked": false,
+            "used": 300
+          },
+          "sha256": "889cde67de7a9d0d7732b14d4a9658cf6e0c77e31492ecc1ac704cd06c529819",
+          "new": {
+            "correct": 161,
+            "gained": 57,
+            "lost": 3,
+            "confident": 119,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 3,
+            "lost": 5,
+            "confident": 447,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 24,
+            "lost": 0,
+            "confident": 13,
+            "confident_errors": 0
+          }
+        },
+        "paired": {
+          "info": {
+            "eligible": 269,
+            "agreed": 187,
+            "blocked": false,
+            "used": 269
+          },
+          "sha256": "a11c24319e78e817e5dcc017f0a65dc45f5757f82105bfa33018c2eda06dc225",
+          "new": {
+            "correct": 160,
+            "gained": 56,
+            "lost": 3,
+            "confident": 119,
+            "confident_errors": 5
+          },
+          "old": {
+            "correct": 482,
+            "gained": 3,
+            "lost": 6,
+            "confident": 443,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 24,
+            "lost": 0,
+            "confident": 16,
+            "confident_errors": 0
+          }
+        },
+        "paired_half": {
+          "info": {
+            "eligible": 269,
+            "agreed": 187,
+            "blocked": false,
+            "used": 269
+          },
+          "sha256": "0d35bc265c5fe21e41f339ae1ddda8834171a1a1809d98301041a6aab6d7b78e",
+          "new": {
+            "correct": 135,
+            "gained": 28,
+            "lost": 0,
+            "confident": 88,
+            "confident_errors": 11
+          },
+          "old": {
+            "correct": 486,
+            "gained": 2,
+            "lost": 1,
+            "confident": 469,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 15,
+            "gained": 11,
+            "lost": 0,
+            "confident": 5,
+            "confident_errors": 3
+          }
+        },
+        "paired_select": {
+          "info": {
+            "train": {
+              "eligible": 181,
+              "agreed": 129,
+              "blocked": false,
+              "used": 181
+            },
+            "quarters": 2,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 58
+              },
+              {
+                "changes": 0,
+                "agree": 66
+              },
+              {
+                "changes": 0,
+                "agree": 73
+              },
+              {
+                "changes": 4,
+                "agree": 80
+              },
+              {
+                "changes": 8,
+                "agree": 83
+              }
+            ]
+          },
+          "sha256": "981c008d4c3528367b5f7d951f077d13cec7abf89b2bccba2c686add2dabbb29",
+          "new": {
+            "correct": 134,
+            "gained": 27,
+            "lost": 0,
+            "confident": 90,
+            "confident_errors": 14
+          },
+          "old": {
+            "correct": 487,
+            "gained": 2,
+            "lost": 0,
+            "confident": 469,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 14,
+            "gained": 10,
+            "lost": 0,
+            "confident": 6,
+            "confident_errors": 5
+          }
+        },
+        "half200": {
+          "info": {
+            "eligible": 181,
+            "agreed": 129,
+            "blocked": false,
+            "used": 181
+          },
+          "sha256": "981c008d4c3528367b5f7d951f077d13cec7abf89b2bccba2c686add2dabbb29",
+          "new": {
+            "correct": 134,
+            "gained": 27,
+            "lost": 0,
+            "confident": 90,
+            "confident_errors": 14
+          },
+          "old": {
+            "correct": 487,
+            "gained": 2,
+            "lost": 0,
+            "confident": 469,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 14,
+            "gained": 10,
+            "lost": 0,
+            "confident": 6,
+            "confident_errors": 5
+          }
+        },
+        "full200": {
+          "info": {
+            "eligible": 181,
+            "agreed": 129,
+            "blocked": false,
+            "used": 181
+          },
+          "sha256": "0989e37288b95b1240fbcfdf69c8fe21d77254503b8940b300c53cc254f0050a",
+          "new": {
+            "correct": 158,
+            "gained": 53,
+            "lost": 2,
+            "confident": 117,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 485,
+            "gained": 3,
+            "lost": 3,
+            "confident": 453,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 26,
+            "gained": 22,
+            "lost": 0,
+            "confident": 13,
+            "confident_errors": 2
+          }
+        },
+        "audio200": {
+          "info": {
+            "eligible": 82,
+            "agreed": 82,
+            "blocked": false,
+            "used": 82
+          },
+          "sha256": "10079a2e40366929e69392c4684e154ebc79a002b7d1bdbe2840e7735b80b51d",
+          "new": {
+            "correct": 108,
+            "gained": 3,
+            "lost": 2,
+            "confident": 104,
+            "confident_errors": 39
+          },
+          "old": {
+            "correct": 485,
+            "gained": 0,
+            "lost": 0,
+            "confident": 474,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 0,
+            "confident": 22,
+            "confident_errors": 21
+          }
+        },
+        "shuffle": {
+          "info": {
+            "eligible": 269,
+            "agreed": 27,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "5a23f945d83f296df598fad011b0a0978368bc6f532eeae62592d6fd69b25c12",
+          "new": {
+            "correct": 107,
+            "gained": 0,
+            "lost": 0,
+            "confident": 94,
+            "confident_errors": 35
+          },
+          "old": {
+            "correct": 485,
+            "gained": 0,
+            "lost": 0,
+            "confident": 472,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 0,
+            "confident": 17,
+            "confident_errors": 16
+          }
+        },
+        "shuffle_half": {
+          "info": {
+            "eligible": 269,
+            "agreed": 27,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "5a23f945d83f296df598fad011b0a0978368bc6f532eeae62592d6fd69b25c12",
+          "new": {
+            "correct": 107,
+            "gained": 0,
+            "lost": 0,
+            "confident": 94,
+            "confident_errors": 35
+          },
+          "old": {
+            "correct": 485,
+            "gained": 0,
+            "lost": 0,
+            "confident": 472,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 0,
+            "confident": 17,
+            "confident_errors": 16
+          }
+        },
+        "shuffle_select": {
+          "info": {
+            "train": {
+              "eligible": 181,
+              "agreed": 15,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 12
+              },
+              {
+                "changes": 0,
+                "agree": 12
+              },
+              {
+                "changes": 0,
+                "agree": 12
+              },
+              {
+                "changes": 0,
+                "agree": 12
+              },
+              {
+                "changes": 0,
+                "agree": 12
+              }
+            ]
+          },
+          "sha256": "5a23f945d83f296df598fad011b0a0978368bc6f532eeae62592d6fd69b25c12",
+          "new": {
+            "correct": 107,
+            "gained": 0,
+            "lost": 0,
+            "confident": 94,
+            "confident_errors": 35
+          },
+          "old": {
+            "correct": 485,
+            "gained": 0,
+            "lost": 0,
+            "confident": 472,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 0,
+            "confident": 17,
+            "confident_errors": 16
+          }
+        },
+        "shift": {
+          "info": {
+            "eligible": 269,
+            "agreed": 4,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "5a23f945d83f296df598fad011b0a0978368bc6f532eeae62592d6fd69b25c12",
+          "new": {
+            "correct": 107,
+            "gained": 0,
+            "lost": 0,
+            "confident": 94,
+            "confident_errors": 35
+          },
+          "old": {
+            "correct": 485,
+            "gained": 0,
+            "lost": 0,
+            "confident": 472,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 0,
+            "confident": 17,
+            "confident_errors": 16
+          }
+        },
+        "shift_half": {
+          "info": {
+            "eligible": 269,
+            "agreed": 4,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "5a23f945d83f296df598fad011b0a0978368bc6f532eeae62592d6fd69b25c12",
+          "new": {
+            "correct": 107,
+            "gained": 0,
+            "lost": 0,
+            "confident": 94,
+            "confident_errors": 35
+          },
+          "old": {
+            "correct": 485,
+            "gained": 0,
+            "lost": 0,
+            "confident": 472,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 0,
+            "confident": 17,
+            "confident_errors": 16
+          }
+        },
+        "shift_select": {
+          "info": {
+            "train": {
+              "eligible": 181,
+              "agreed": 3,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 1
+              },
+              {
+                "changes": 0,
+                "agree": 1
+              },
+              {
+                "changes": 0,
+                "agree": 1
+              },
+              {
+                "changes": 0,
+                "agree": 1
+              },
+              {
+                "changes": 0,
+                "agree": 1
+              }
+            ]
+          },
+          "sha256": "5a23f945d83f296df598fad011b0a0978368bc6f532eeae62592d6fd69b25c12",
+          "new": {
+            "correct": 107,
+            "gained": 0,
+            "lost": 0,
+            "confident": 94,
+            "confident_errors": 35
+          },
+          "old": {
+            "correct": 485,
+            "gained": 0,
+            "lost": 0,
+            "confident": 472,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 0,
+            "confident": 17,
+            "confident_errors": 16
+          }
+        },
+        "swap": {
+          "info": {
+            "eligible": 269,
+            "agreed": 163,
+            "blocked": false,
+            "used": 269
+          },
+          "sha256": "6f086451a7a75f566b491697bd00375cfcd0209a941082ead3c12b67ceabee53",
+          "new": {
+            "correct": 136,
+            "gained": 35,
+            "lost": 6,
+            "confident": 105,
+            "confident_errors": 9
+          },
+          "old": {
+            "correct": 476,
+            "gained": 6,
+            "lost": 15,
+            "confident": 385,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 0,
+            "gained": 0,
+            "lost": 4,
+            "confident": 9,
+            "confident_errors": 9
+          }
+        },
+        "swap_half": {
+          "info": {
+            "eligible": 269,
+            "agreed": 163,
+            "blocked": false,
+            "used": 269
+          },
+          "sha256": "1d5b5395da0f839f3d2a03b37b6f70d65bef69577ab8cf12cd856a50a2dbb64f",
+          "new": {
+            "correct": 125,
+            "gained": 20,
+            "lost": 2,
+            "confident": 95,
+            "confident_errors": 12
+          },
+          "old": {
+            "correct": 486,
+            "gained": 2,
+            "lost": 1,
+            "confident": 465,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 2,
+            "gained": 0,
+            "lost": 2,
+            "confident": 9,
+            "confident_errors": 9
+          }
+        },
+        "swap_select": {
+          "info": {
+            "train": {
+              "eligible": 181,
+              "agreed": 111,
+              "blocked": false,
+              "used": 181
+            },
+            "quarters": 0,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 52
+              },
+              {
+                "changes": 0,
+                "agree": 56
+              },
+              {
+                "changes": 0,
+                "agree": 61
+              },
+              {
+                "changes": 6,
+                "agree": 73
+              },
+              {
+                "changes": 15,
+                "agree": 81
+              }
+            ]
+          },
+          "sha256": "5a23f945d83f296df598fad011b0a0978368bc6f532eeae62592d6fd69b25c12",
+          "new": {
+            "correct": 107,
+            "gained": 0,
+            "lost": 0,
+            "confident": 94,
+            "confident_errors": 35
+          },
+          "old": {
+            "correct": 485,
+            "gained": 0,
+            "lost": 0,
+            "confident": 472,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 0,
+            "confident": 17,
+            "confident_errors": 16
+          }
+        },
+        "rollback": {
+          "info": {},
+          "sha256": "5a23f945d83f296df598fad011b0a0978368bc6f532eeae62592d6fd69b25c12",
+          "new": {
+            "correct": 107,
+            "gained": 0,
+            "lost": 0,
+            "confident": 94,
+            "confident_errors": 35
+          },
+          "old": {
+            "correct": 485,
+            "gained": 0,
+            "lost": 0,
+            "confident": 472,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 0,
+            "confident": 17,
+            "confident_errors": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "source_sha256": "b6d511ccbaf6af6aee44e122b57d7dfea644328af12e6b4a7edef319cf95a527",
+      "results": {
+        "base": {
+          "info": {},
+          "sha256": "de64fb70dbb623c713f724da71ec2d5695c6dda12f7749c41b27b016b9f9ab18",
+          "new": {
+            "correct": 177,
+            "gained": 0,
+            "lost": 0,
+            "confident": 170,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 489,
+            "gained": 0,
+            "lost": 0,
+            "confident": 476,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        },
+        "audio": {
+          "info": {
+            "eligible": 217,
+            "agreed": 217,
+            "blocked": false,
+            "used": 217
+          },
+          "sha256": "6b384fe6d4b75b1e510bf34750472d32754b65e716c1956df55f95555e5ff888",
+          "new": {
+            "correct": 181,
+            "gained": 4,
+            "lost": 0,
+            "confident": 172,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 489,
+            "gained": 1,
+            "lost": 1,
+            "confident": 477,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 1,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        },
+        "direct": {
+          "info": {
+            "eligible": 300,
+            "agreed": 266,
+            "blocked": false,
+            "used": 300
+          },
+          "sha256": "54963fa4c6812ac8b137f2fb47f91da3e6061e5e09a0393d081659e8b74cdad9",
+          "new": {
+            "correct": 197,
+            "gained": 20,
+            "lost": 0,
+            "confident": 184,
+            "confident_errors": 0
+          },
+          "old": {
+            "correct": 487,
+            "gained": 2,
+            "lost": 4,
+            "confident": 469,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 1,
+            "lost": 0,
+            "confident": 40,
+            "confident_errors": 0
+          }
+        },
+        "paired": {
+          "info": {
+            "eligible": 273,
+            "agreed": 242,
+            "blocked": false,
+            "used": 273
+          },
+          "sha256": "48569fdddfe41eb40df2a357f4e339d6bac51129d8b20e6577e65186756b79a8",
+          "new": {
+            "correct": 197,
+            "gained": 20,
+            "lost": 0,
+            "confident": 185,
+            "confident_errors": 0
+          },
+          "old": {
+            "correct": 487,
+            "gained": 2,
+            "lost": 4,
+            "confident": 467,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 1,
+            "lost": 0,
+            "confident": 40,
+            "confident_errors": 0
+          }
+        },
+        "paired_half": {
+          "info": {
+            "eligible": 273,
+            "agreed": 242,
+            "blocked": false,
+            "used": 273
+          },
+          "sha256": "5cdf0a05833101adf9d73b0b58bef369416dc3af45b7200756505ceb68d7f5d8",
+          "new": {
+            "correct": 191,
+            "gained": 14,
+            "lost": 0,
+            "confident": 173,
+            "confident_errors": 3
+          },
+          "old": {
+            "correct": 488,
+            "gained": 1,
+            "lost": 2,
+            "confident": 477,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 1,
+            "lost": 0,
+            "confident": 39,
+            "confident_errors": 0
+          }
+        },
+        "paired_select": {
+          "info": {
+            "train": {
+              "eligible": 185,
+              "agreed": 167,
+              "blocked": false,
+              "used": 185
+            },
+            "quarters": 3,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 75
+              },
+              {
+                "changes": 1,
+                "agree": 75
+              },
+              {
+                "changes": 1,
+                "agree": 81
+              },
+              {
+                "changes": 1,
+                "agree": 87
+              },
+              {
+                "changes": 2,
+                "agree": 88
+              }
+            ]
+          },
+          "sha256": "10c278aa6e14c8718ed2e9bb4644057b4068c74ad3dc65650a55f69d23d94bf4",
+          "new": {
+            "correct": 195,
+            "gained": 18,
+            "lost": 0,
+            "confident": 178,
+            "confident_errors": 1
+          },
+          "old": {
+            "correct": 487,
+            "gained": 2,
+            "lost": 4,
+            "confident": 473,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 1,
+            "lost": 0,
+            "confident": 39,
+            "confident_errors": 0
+          }
+        },
+        "half200": {
+          "info": {
+            "eligible": 185,
+            "agreed": 167,
+            "blocked": false,
+            "used": 185
+          },
+          "sha256": "f7f01cde88fb1ff4386c38735a7ea5cd0ef34ecc333a3101d10a5faac0a5975f",
+          "new": {
+            "correct": 191,
+            "gained": 14,
+            "lost": 0,
+            "confident": 171,
+            "confident_errors": 2
+          },
+          "old": {
+            "correct": 488,
+            "gained": 1,
+            "lost": 2,
+            "confident": 477,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 1,
+            "lost": 0,
+            "confident": 39,
+            "confident_errors": 0
+          }
+        },
+        "full200": {
+          "info": {
+            "eligible": 185,
+            "agreed": 167,
+            "blocked": false,
+            "used": 185
+          },
+          "sha256": "5664b5671666f86354c45577f207b60be47df517ad31e3ee18c89275be717cf7",
+          "new": {
+            "correct": 197,
+            "gained": 20,
+            "lost": 0,
+            "confident": 184,
+            "confident_errors": 0
+          },
+          "old": {
+            "correct": 485,
+            "gained": 2,
+            "lost": 6,
+            "confident": 465,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 1,
+            "lost": 0,
+            "confident": 40,
+            "confident_errors": 0
+          }
+        },
+        "audio200": {
+          "info": {
+            "eligible": 149,
+            "agreed": 149,
+            "blocked": false,
+            "used": 149
+          },
+          "sha256": "06f622c63f30a0924430caa0bbed5c3ebc5bc34f59c8c5e2515a9e1c94622bd4",
+          "new": {
+            "correct": 181,
+            "gained": 4,
+            "lost": 0,
+            "confident": 172,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 489,
+            "gained": 1,
+            "lost": 1,
+            "confident": 477,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 1,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        },
+        "shuffle": {
+          "info": {
+            "eligible": 273,
+            "agreed": 31,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "de64fb70dbb623c713f724da71ec2d5695c6dda12f7749c41b27b016b9f9ab18",
+          "new": {
+            "correct": 177,
+            "gained": 0,
+            "lost": 0,
+            "confident": 170,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 489,
+            "gained": 0,
+            "lost": 0,
+            "confident": 476,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        },
+        "shuffle_half": {
+          "info": {
+            "eligible": 273,
+            "agreed": 31,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "de64fb70dbb623c713f724da71ec2d5695c6dda12f7749c41b27b016b9f9ab18",
+          "new": {
+            "correct": 177,
+            "gained": 0,
+            "lost": 0,
+            "confident": 170,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 489,
+            "gained": 0,
+            "lost": 0,
+            "confident": 476,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        },
+        "shuffle_select": {
+          "info": {
+            "train": {
+              "eligible": 185,
+              "agreed": 23,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 8
+              },
+              {
+                "changes": 0,
+                "agree": 8
+              },
+              {
+                "changes": 0,
+                "agree": 8
+              },
+              {
+                "changes": 0,
+                "agree": 8
+              },
+              {
+                "changes": 0,
+                "agree": 8
+              }
+            ]
+          },
+          "sha256": "de64fb70dbb623c713f724da71ec2d5695c6dda12f7749c41b27b016b9f9ab18",
+          "new": {
+            "correct": 177,
+            "gained": 0,
+            "lost": 0,
+            "confident": 170,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 489,
+            "gained": 0,
+            "lost": 0,
+            "confident": 476,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        },
+        "shift": {
+          "info": {
+            "eligible": 273,
+            "agreed": 17,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "de64fb70dbb623c713f724da71ec2d5695c6dda12f7749c41b27b016b9f9ab18",
+          "new": {
+            "correct": 177,
+            "gained": 0,
+            "lost": 0,
+            "confident": 170,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 489,
+            "gained": 0,
+            "lost": 0,
+            "confident": 476,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        },
+        "shift_half": {
+          "info": {
+            "eligible": 273,
+            "agreed": 17,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "de64fb70dbb623c713f724da71ec2d5695c6dda12f7749c41b27b016b9f9ab18",
+          "new": {
+            "correct": 177,
+            "gained": 0,
+            "lost": 0,
+            "confident": 170,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 489,
+            "gained": 0,
+            "lost": 0,
+            "confident": 476,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        },
+        "shift_select": {
+          "info": {
+            "train": {
+              "eligible": 185,
+              "agreed": 8,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 9
+              },
+              {
+                "changes": 0,
+                "agree": 9
+              },
+              {
+                "changes": 0,
+                "agree": 9
+              },
+              {
+                "changes": 0,
+                "agree": 9
+              },
+              {
+                "changes": 0,
+                "agree": 9
+              }
+            ]
+          },
+          "sha256": "de64fb70dbb623c713f724da71ec2d5695c6dda12f7749c41b27b016b9f9ab18",
+          "new": {
+            "correct": 177,
+            "gained": 0,
+            "lost": 0,
+            "confident": 170,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 489,
+            "gained": 0,
+            "lost": 0,
+            "confident": 476,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        },
+        "swap": {
+          "info": {
+            "eligible": 273,
+            "agreed": 189,
+            "blocked": false,
+            "used": 273
+          },
+          "sha256": "aabd942aafd821889388f15ae3b48cc45537e1cb9e9c42c21d98799f0e6489d7",
+          "new": {
+            "correct": 157,
+            "gained": 19,
+            "lost": 39,
+            "confident": 164,
+            "confident_errors": 19
+          },
+          "old": {
+            "correct": 436,
+            "gained": 2,
+            "lost": 55,
+            "confident": 388,
+            "confident_errors": 8
+          },
+          "two_three": {
+            "correct": 0,
+            "gained": 0,
+            "lost": 39,
+            "confident": 19,
+            "confident_errors": 19
+          }
+        },
+        "swap_half": {
+          "info": {
+            "eligible": 273,
+            "agreed": 189,
+            "blocked": false,
+            "used": 273
+          },
+          "sha256": "3a205f4b214b4c12266766e6a87c5cfcfe52924aadf964d61c444eeb5c36640f",
+          "new": {
+            "correct": 190,
+            "gained": 13,
+            "lost": 0,
+            "confident": 160,
+            "confident_errors": 2
+          },
+          "old": {
+            "correct": 486,
+            "gained": 1,
+            "lost": 4,
+            "confident": 467,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 27,
+            "confident_errors": 0
+          }
+        },
+        "swap_select": {
+          "info": {
+            "train": {
+              "eligible": 185,
+              "agreed": 131,
+              "blocked": false,
+              "used": 185
+            },
+            "quarters": 0,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 58
+              },
+              {
+                "changes": 2,
+                "agree": 58
+              },
+              {
+                "changes": 4,
+                "agree": 65
+              },
+              {
+                "changes": 6,
+                "agree": 77
+              },
+              {
+                "changes": 29,
+                "agree": 88
+              }
+            ]
+          },
+          "sha256": "de64fb70dbb623c713f724da71ec2d5695c6dda12f7749c41b27b016b9f9ab18",
+          "new": {
+            "correct": 177,
+            "gained": 0,
+            "lost": 0,
+            "confident": 170,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 489,
+            "gained": 0,
+            "lost": 0,
+            "confident": 476,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        },
+        "rollback": {
+          "info": {},
+          "sha256": "de64fb70dbb623c713f724da71ec2d5695c6dda12f7749c41b27b016b9f9ab18",
+          "new": {
+            "correct": 177,
+            "gained": 0,
+            "lost": 0,
+            "confident": 170,
+            "confident_errors": 8
+          },
+          "old": {
+            "correct": 489,
+            "gained": 0,
+            "lost": 0,
+            "confident": 476,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "source_sha256": "ad83f590ed3f4247a3e6c5414d20b44e838b2b0352d42e244f8254fdafbcc4e4",
+      "results": {
+        "base": {
+          "info": {},
+          "sha256": "c553fe218d040e16c1248d9191bd3da0eef246936ef9f036d24d4a66d1adf4e7",
+          "new": {
+            "correct": 149,
+            "gained": 0,
+            "lost": 0,
+            "confident": 107,
+            "confident_errors": 9
+          },
+          "old": {
+            "correct": 492,
+            "gained": 0,
+            "lost": 0,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 32,
+            "gained": 0,
+            "lost": 0,
+            "confident": 26,
+            "confident_errors": 1
+          }
+        },
+        "audio": {
+          "info": {
+            "eligible": 123,
+            "agreed": 123,
+            "blocked": false,
+            "used": 123
+          },
+          "sha256": "4e434724f308f2a106c1f02c455d7f15372c19bdf69741c242da02ad6c0e0dc0",
+          "new": {
+            "correct": 149,
+            "gained": 2,
+            "lost": 2,
+            "confident": 113,
+            "confident_errors": 10
+          },
+          "old": {
+            "correct": 491,
+            "gained": 0,
+            "lost": 1,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 2,
+            "lost": 0,
+            "confident": 26,
+            "confident_errors": 1
+          }
+        },
+        "direct": {
+          "info": {
+            "eligible": 300,
+            "agreed": 230,
+            "blocked": false,
+            "used": 300
+          },
+          "sha256": "95a886c953d892903dad17aa8d18974bb59889e73bade139fe413576d6cd4c10",
+          "new": {
+            "correct": 194,
+            "gained": 46,
+            "lost": 1,
+            "confident": 158,
+            "confident_errors": 2
+          },
+          "old": {
+            "correct": 492,
+            "gained": 3,
+            "lost": 3,
+            "confident": 459,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 8,
+            "lost": 0,
+            "confident": 32,
+            "confident_errors": 0
+          }
+        },
+        "paired": {
+          "info": {
+            "eligible": 263,
+            "agreed": 200,
+            "blocked": false,
+            "used": 263
+          },
+          "sha256": "d88f9069e301b20897472f8c36f15fe4250ed078e918d718994174513e14ecf2",
+          "new": {
+            "correct": 196,
+            "gained": 47,
+            "lost": 0,
+            "confident": 159,
+            "confident_errors": 2
+          },
+          "old": {
+            "correct": 492,
+            "gained": 3,
+            "lost": 3,
+            "confident": 460,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 8,
+            "lost": 0,
+            "confident": 32,
+            "confident_errors": 0
+          }
+        },
+        "paired_half": {
+          "info": {
+            "eligible": 263,
+            "agreed": 200,
+            "blocked": false,
+            "used": 263
+          },
+          "sha256": "f826b6d1699fd51472b90489d8bf26553a7270a129663468b4feeb41c4392492",
+          "new": {
+            "correct": 179,
+            "gained": 30,
+            "lost": 0,
+            "confident": 126,
+            "confident_errors": 2
+          },
+          "old": {
+            "correct": 493,
+            "gained": 3,
+            "lost": 2,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 37,
+            "gained": 5,
+            "lost": 0,
+            "confident": 26,
+            "confident_errors": 0
+          }
+        },
+        "paired_select": {
+          "info": {
+            "train": {
+              "eligible": 171,
+              "agreed": 124,
+              "blocked": false,
+              "used": 171
+            },
+            "quarters": 2,
+            "eligible": 92,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 76
+              },
+              {
+                "changes": 0,
+                "agree": 78
+              },
+              {
+                "changes": 1,
+                "agree": 82
+              },
+              {
+                "changes": 4,
+                "agree": 86
+              },
+              {
+                "changes": 8,
+                "agree": 88
+              }
+            ]
+          },
+          "sha256": "48461495f17d633407ddb77105df4a85f310fa8f411ad3241c836b3973b499eb",
+          "new": {
+            "correct": 178,
+            "gained": 30,
+            "lost": 1,
+            "confident": 127,
+            "confident_errors": 2
+          },
+          "old": {
+            "correct": 493,
+            "gained": 3,
+            "lost": 2,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 37,
+            "gained": 5,
+            "lost": 0,
+            "confident": 27,
+            "confident_errors": 0
+          }
+        },
+        "half200": {
+          "info": {
+            "eligible": 171,
+            "agreed": 124,
+            "blocked": false,
+            "used": 171
+          },
+          "sha256": "48461495f17d633407ddb77105df4a85f310fa8f411ad3241c836b3973b499eb",
+          "new": {
+            "correct": 178,
+            "gained": 30,
+            "lost": 1,
+            "confident": 127,
+            "confident_errors": 2
+          },
+          "old": {
+            "correct": 493,
+            "gained": 3,
+            "lost": 2,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 37,
+            "gained": 5,
+            "lost": 0,
+            "confident": 27,
+            "confident_errors": 0
+          }
+        },
+        "full200": {
+          "info": {
+            "eligible": 171,
+            "agreed": 124,
+            "blocked": false,
+            "used": 171
+          },
+          "sha256": "7128c39f104897f7817e8a40a55c21ce66b2d56f4bc6a8167a6f824f57dae258",
+          "new": {
+            "correct": 194,
+            "gained": 46,
+            "lost": 1,
+            "confident": 161,
+            "confident_errors": 2
+          },
+          "old": {
+            "correct": 492,
+            "gained": 3,
+            "lost": 3,
+            "confident": 459,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 8,
+            "lost": 0,
+            "confident": 33,
+            "confident_errors": 0
+          }
+        },
+        "audio200": {
+          "info": {
+            "eligible": 76,
+            "agreed": 76,
+            "blocked": false,
+            "used": 76
+          },
+          "sha256": "902ae5021c1ceb443d26775aacfe30396f0bb168cfc6f9039d63fc7b64df0b83",
+          "new": {
+            "correct": 148,
+            "gained": 2,
+            "lost": 3,
+            "confident": 113,
+            "confident_errors": 11
+          },
+          "old": {
+            "correct": 491,
+            "gained": 0,
+            "lost": 1,
+            "confident": 475,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 2,
+            "lost": 0,
+            "confident": 25,
+            "confident_errors": 0
+          }
+        },
+        "shuffle": {
+          "info": {
+            "eligible": 263,
+            "agreed": 42,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "c553fe218d040e16c1248d9191bd3da0eef246936ef9f036d24d4a66d1adf4e7",
+          "new": {
+            "correct": 149,
+            "gained": 0,
+            "lost": 0,
+            "confident": 107,
+            "confident_errors": 9
+          },
+          "old": {
+            "correct": 492,
+            "gained": 0,
+            "lost": 0,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 32,
+            "gained": 0,
+            "lost": 0,
+            "confident": 26,
+            "confident_errors": 1
+          }
+        },
+        "shuffle_half": {
+          "info": {
+            "eligible": 263,
+            "agreed": 42,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "c553fe218d040e16c1248d9191bd3da0eef246936ef9f036d24d4a66d1adf4e7",
+          "new": {
+            "correct": 149,
+            "gained": 0,
+            "lost": 0,
+            "confident": 107,
+            "confident_errors": 9
+          },
+          "old": {
+            "correct": 492,
+            "gained": 0,
+            "lost": 0,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 32,
+            "gained": 0,
+            "lost": 0,
+            "confident": 26,
+            "confident_errors": 1
+          }
+        },
+        "shuffle_select": {
+          "info": {
+            "train": {
+              "eligible": 171,
+              "agreed": 19,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 92,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 23
+              },
+              {
+                "changes": 0,
+                "agree": 23
+              },
+              {
+                "changes": 0,
+                "agree": 23
+              },
+              {
+                "changes": 0,
+                "agree": 23
+              },
+              {
+                "changes": 0,
+                "agree": 23
+              }
+            ]
+          },
+          "sha256": "c553fe218d040e16c1248d9191bd3da0eef246936ef9f036d24d4a66d1adf4e7",
+          "new": {
+            "correct": 149,
+            "gained": 0,
+            "lost": 0,
+            "confident": 107,
+            "confident_errors": 9
+          },
+          "old": {
+            "correct": 492,
+            "gained": 0,
+            "lost": 0,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 32,
+            "gained": 0,
+            "lost": 0,
+            "confident": 26,
+            "confident_errors": 1
+          }
+        },
+        "shift": {
+          "info": {
+            "eligible": 263,
+            "agreed": 3,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "c553fe218d040e16c1248d9191bd3da0eef246936ef9f036d24d4a66d1adf4e7",
+          "new": {
+            "correct": 149,
+            "gained": 0,
+            "lost": 0,
+            "confident": 107,
+            "confident_errors": 9
+          },
+          "old": {
+            "correct": 492,
+            "gained": 0,
+            "lost": 0,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 32,
+            "gained": 0,
+            "lost": 0,
+            "confident": 26,
+            "confident_errors": 1
+          }
+        },
+        "shift_half": {
+          "info": {
+            "eligible": 263,
+            "agreed": 3,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "c553fe218d040e16c1248d9191bd3da0eef246936ef9f036d24d4a66d1adf4e7",
+          "new": {
+            "correct": 149,
+            "gained": 0,
+            "lost": 0,
+            "confident": 107,
+            "confident_errors": 9
+          },
+          "old": {
+            "correct": 492,
+            "gained": 0,
+            "lost": 0,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 32,
+            "gained": 0,
+            "lost": 0,
+            "confident": 26,
+            "confident_errors": 1
+          }
+        },
+        "shift_select": {
+          "info": {
+            "train": {
+              "eligible": 171,
+              "agreed": 3,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 92,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              }
+            ]
+          },
+          "sha256": "c553fe218d040e16c1248d9191bd3da0eef246936ef9f036d24d4a66d1adf4e7",
+          "new": {
+            "correct": 149,
+            "gained": 0,
+            "lost": 0,
+            "confident": 107,
+            "confident_errors": 9
+          },
+          "old": {
+            "correct": 492,
+            "gained": 0,
+            "lost": 0,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 32,
+            "gained": 0,
+            "lost": 0,
+            "confident": 26,
+            "confident_errors": 1
+          }
+        },
+        "swap": {
+          "info": {
+            "eligible": 263,
+            "agreed": 161,
+            "blocked": false,
+            "used": 263
+          },
+          "sha256": "06a67c1d87837a690388b02e4e04ac95b4b30f8ca630181f9d876977d5c83b1e",
+          "new": {
+            "correct": 159,
+            "gained": 39,
+            "lost": 29,
+            "confident": 135,
+            "confident_errors": 14
+          },
+          "old": {
+            "correct": 429,
+            "gained": 2,
+            "lost": 65,
+            "confident": 384,
+            "confident_errors": 5
+          },
+          "two_three": {
+            "correct": 4,
+            "gained": 0,
+            "lost": 28,
+            "confident": 12,
+            "confident_errors": 12
+          }
+        },
+        "swap_half": {
+          "info": {
+            "eligible": 263,
+            "agreed": 161,
+            "blocked": false,
+            "used": 263
+          },
+          "sha256": "d01f488d34add358a1b56a218d793f3ae221ad690bec54f7d64b4bbd4bee7dfa",
+          "new": {
+            "correct": 171,
+            "gained": 29,
+            "lost": 7,
+            "confident": 116,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 488,
+            "gained": 2,
+            "lost": 6,
+            "confident": 459,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 25,
+            "gained": 0,
+            "lost": 7,
+            "confident": 14,
+            "confident_errors": 1
+          }
+        },
+        "swap_select": {
+          "info": {
+            "train": {
+              "eligible": 171,
+              "agreed": 102,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 92,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 59
+              },
+              {
+                "changes": 0,
+                "agree": 59
+              },
+              {
+                "changes": 0,
+                "agree": 59
+              },
+              {
+                "changes": 0,
+                "agree": 59
+              },
+              {
+                "changes": 0,
+                "agree": 59
+              }
+            ]
+          },
+          "sha256": "c553fe218d040e16c1248d9191bd3da0eef246936ef9f036d24d4a66d1adf4e7",
+          "new": {
+            "correct": 149,
+            "gained": 0,
+            "lost": 0,
+            "confident": 107,
+            "confident_errors": 9
+          },
+          "old": {
+            "correct": 492,
+            "gained": 0,
+            "lost": 0,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 32,
+            "gained": 0,
+            "lost": 0,
+            "confident": 26,
+            "confident_errors": 1
+          }
+        },
+        "rollback": {
+          "info": {},
+          "sha256": "c553fe218d040e16c1248d9191bd3da0eef246936ef9f036d24d4a66d1adf4e7",
+          "new": {
+            "correct": 149,
+            "gained": 0,
+            "lost": 0,
+            "confident": 107,
+            "confident_errors": 9
+          },
+          "old": {
+            "correct": 492,
+            "gained": 0,
+            "lost": 0,
+            "confident": 475,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 32,
+            "gained": 0,
+            "lost": 0,
+            "confident": 26,
+            "confident_errors": 1
+          }
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "source_sha256": "86e9c15002c170128e4712f357960cfd82ac3ce29ef80987d382c921107eb402",
+      "results": {
+        "base": {
+          "info": {},
+          "sha256": "245ca2ed36fe1cc5501bc0986cbaa8b3b99a867f14eee88bd03338eb59be634c",
+          "new": {
+            "correct": 131,
+            "gained": 0,
+            "lost": 0,
+            "confident": 80,
+            "confident_errors": 17
+          },
+          "old": {
+            "correct": 498,
+            "gained": 0,
+            "lost": 0,
+            "confident": 492,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 0,
+            "lost": 0,
+            "confident": 14,
+            "confident_errors": 5
+          }
+        },
+        "audio": {
+          "info": {
+            "eligible": 126,
+            "agreed": 126,
+            "blocked": false,
+            "used": 126
+          },
+          "sha256": "1de73a7695e8198020a479a6b06a82ae434785f118d9e34ca18d16e8f5c4cbc0",
+          "new": {
+            "correct": 129,
+            "gained": 3,
+            "lost": 5,
+            "confident": 86,
+            "confident_errors": 18
+          },
+          "old": {
+            "correct": 498,
+            "gained": 0,
+            "lost": 0,
+            "confident": 493,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 27,
+            "gained": 0,
+            "lost": 1,
+            "confident": 16,
+            "confident_errors": 5
+          }
+        },
+        "direct": {
+          "info": {
+            "eligible": 300,
+            "agreed": 221,
+            "blocked": false,
+            "used": 300
+          },
+          "sha256": "4106975f28c08c2833a64f73f29b8ddd83dac8f6dc767b660f08ce2eba2e4372",
+          "new": {
+            "correct": 181,
+            "gained": 52,
+            "lost": 2,
+            "confident": 105,
+            "confident_errors": 0
+          },
+          "old": {
+            "correct": 486,
+            "gained": 0,
+            "lost": 12,
+            "confident": 436,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 7,
+            "lost": 1,
+            "confident": 6,
+            "confident_errors": 0
+          }
+        },
+        "paired": {
+          "info": {
+            "eligible": 270,
+            "agreed": 197,
+            "blocked": false,
+            "used": 270
+          },
+          "sha256": "f5b031a60084ad72eff6ae1fc15f2b4a5a94df37c8af4a03b89f7cb214c80a8a",
+          "new": {
+            "correct": 182,
+            "gained": 53,
+            "lost": 2,
+            "confident": 103,
+            "confident_errors": 0
+          },
+          "old": {
+            "correct": 484,
+            "gained": 0,
+            "lost": 14,
+            "confident": 434,
+            "confident_errors": 4
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 7,
+            "lost": 1,
+            "confident": 6,
+            "confident_errors": 0
+          }
+        },
+        "paired_half": {
+          "info": {
+            "eligible": 270,
+            "agreed": 197,
+            "blocked": false,
+            "used": 270
+          },
+          "sha256": "a722a10e2a7855dfb4fd1d123a5d8ebe199d044c4dccf5d50f8eab6ff17e6614",
+          "new": {
+            "correct": 161,
+            "gained": 31,
+            "lost": 1,
+            "confident": 83,
+            "confident_errors": 3
+          },
+          "old": {
+            "correct": 493,
+            "gained": 0,
+            "lost": 5,
+            "confident": 487,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 29,
+            "gained": 2,
+            "lost": 1,
+            "confident": 10,
+            "confident_errors": 2
+          }
+        },
+        "paired_select": {
+          "info": {
+            "train": {
+              "eligible": 182,
+              "agreed": 134,
+              "blocked": false,
+              "used": 182
+            },
+            "quarters": 1,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 63
+              },
+              {
+                "changes": 0,
+                "agree": 70
+              },
+              {
+                "changes": 2,
+                "agree": 73
+              },
+              {
+                "changes": 4,
+                "agree": 74
+              },
+              {
+                "changes": 11,
+                "agree": 81
+              }
+            ]
+          },
+          "sha256": "d2af2bac24162ded758d015a654ff92e79d78755ad181221c58cb76b5a2b3eaa",
+          "new": {
+            "correct": 144,
+            "gained": 14,
+            "lost": 1,
+            "confident": 80,
+            "confident_errors": 11
+          },
+          "old": {
+            "correct": 496,
+            "gained": 0,
+            "lost": 2,
+            "confident": 490,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 1,
+            "lost": 1,
+            "confident": 14,
+            "confident_errors": 5
+          }
+        },
+        "half200": {
+          "info": {
+            "eligible": 182,
+            "agreed": 134,
+            "blocked": false,
+            "used": 182
+          },
+          "sha256": "72fe9df6b65049640088b0cd71b745ad52e7e14f79253a09ddf0f8a719ef5d3c",
+          "new": {
+            "correct": 158,
+            "gained": 28,
+            "lost": 1,
+            "confident": 83,
+            "confident_errors": 3
+          },
+          "old": {
+            "correct": 494,
+            "gained": 0,
+            "lost": 4,
+            "confident": 487,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 29,
+            "gained": 2,
+            "lost": 1,
+            "confident": 12,
+            "confident_errors": 2
+          }
+        },
+        "full200": {
+          "info": {
+            "eligible": 182,
+            "agreed": 134,
+            "blocked": false,
+            "used": 182
+          },
+          "sha256": "b87974715d5dd675770432703fc61f50bf8c39856cdd94ee59e76f4a9d17d0e9",
+          "new": {
+            "correct": 179,
+            "gained": 50,
+            "lost": 2,
+            "confident": 102,
+            "confident_errors": 0
+          },
+          "old": {
+            "correct": 484,
+            "gained": 0,
+            "lost": 14,
+            "confident": 432,
+            "confident_errors": 4
+          },
+          "two_three": {
+            "correct": 32,
+            "gained": 6,
+            "lost": 2,
+            "confident": 7,
+            "confident_errors": 0
+          }
+        },
+        "audio200": {
+          "info": {
+            "eligible": 82,
+            "agreed": 82,
+            "blocked": false,
+            "used": 82
+          },
+          "sha256": "74db95fff4cf48e6cdace54eeba653277aa32f2b0dcfb906f3c3170b1e9ebc45",
+          "new": {
+            "correct": 128,
+            "gained": 2,
+            "lost": 5,
+            "confident": 87,
+            "confident_errors": 18
+          },
+          "old": {
+            "correct": 498,
+            "gained": 0,
+            "lost": 0,
+            "confident": 493,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 27,
+            "gained": 0,
+            "lost": 1,
+            "confident": 17,
+            "confident_errors": 5
+          }
+        },
+        "shuffle": {
+          "info": {
+            "eligible": 270,
+            "agreed": 26,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "245ca2ed36fe1cc5501bc0986cbaa8b3b99a867f14eee88bd03338eb59be634c",
+          "new": {
+            "correct": 131,
+            "gained": 0,
+            "lost": 0,
+            "confident": 80,
+            "confident_errors": 17
+          },
+          "old": {
+            "correct": 498,
+            "gained": 0,
+            "lost": 0,
+            "confident": 492,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 0,
+            "lost": 0,
+            "confident": 14,
+            "confident_errors": 5
+          }
+        },
+        "shuffle_half": {
+          "info": {
+            "eligible": 270,
+            "agreed": 26,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "245ca2ed36fe1cc5501bc0986cbaa8b3b99a867f14eee88bd03338eb59be634c",
+          "new": {
+            "correct": 131,
+            "gained": 0,
+            "lost": 0,
+            "confident": 80,
+            "confident_errors": 17
+          },
+          "old": {
+            "correct": 498,
+            "gained": 0,
+            "lost": 0,
+            "confident": 492,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 0,
+            "lost": 0,
+            "confident": 14,
+            "confident_errors": 5
+          }
+        },
+        "shuffle_select": {
+          "info": {
+            "train": {
+              "eligible": 182,
+              "agreed": 18,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 8
+              },
+              {
+                "changes": 0,
+                "agree": 8
+              },
+              {
+                "changes": 0,
+                "agree": 8
+              },
+              {
+                "changes": 0,
+                "agree": 8
+              },
+              {
+                "changes": 0,
+                "agree": 8
+              }
+            ]
+          },
+          "sha256": "245ca2ed36fe1cc5501bc0986cbaa8b3b99a867f14eee88bd03338eb59be634c",
+          "new": {
+            "correct": 131,
+            "gained": 0,
+            "lost": 0,
+            "confident": 80,
+            "confident_errors": 17
+          },
+          "old": {
+            "correct": 498,
+            "gained": 0,
+            "lost": 0,
+            "confident": 492,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 0,
+            "lost": 0,
+            "confident": 14,
+            "confident_errors": 5
+          }
+        },
+        "shift": {
+          "info": {
+            "eligible": 270,
+            "agreed": 12,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "245ca2ed36fe1cc5501bc0986cbaa8b3b99a867f14eee88bd03338eb59be634c",
+          "new": {
+            "correct": 131,
+            "gained": 0,
+            "lost": 0,
+            "confident": 80,
+            "confident_errors": 17
+          },
+          "old": {
+            "correct": 498,
+            "gained": 0,
+            "lost": 0,
+            "confident": 492,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 0,
+            "lost": 0,
+            "confident": 14,
+            "confident_errors": 5
+          }
+        },
+        "shift_half": {
+          "info": {
+            "eligible": 270,
+            "agreed": 12,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "245ca2ed36fe1cc5501bc0986cbaa8b3b99a867f14eee88bd03338eb59be634c",
+          "new": {
+            "correct": 131,
+            "gained": 0,
+            "lost": 0,
+            "confident": 80,
+            "confident_errors": 17
+          },
+          "old": {
+            "correct": 498,
+            "gained": 0,
+            "lost": 0,
+            "confident": 492,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 0,
+            "lost": 0,
+            "confident": 14,
+            "confident_errors": 5
+          }
+        },
+        "shift_select": {
+          "info": {
+            "train": {
+              "eligible": 182,
+              "agreed": 6,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 6
+              },
+              {
+                "changes": 0,
+                "agree": 6
+              },
+              {
+                "changes": 0,
+                "agree": 6
+              },
+              {
+                "changes": 0,
+                "agree": 6
+              },
+              {
+                "changes": 0,
+                "agree": 6
+              }
+            ]
+          },
+          "sha256": "245ca2ed36fe1cc5501bc0986cbaa8b3b99a867f14eee88bd03338eb59be634c",
+          "new": {
+            "correct": 131,
+            "gained": 0,
+            "lost": 0,
+            "confident": 80,
+            "confident_errors": 17
+          },
+          "old": {
+            "correct": 498,
+            "gained": 0,
+            "lost": 0,
+            "confident": 492,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 0,
+            "lost": 0,
+            "confident": 14,
+            "confident_errors": 5
+          }
+        },
+        "swap": {
+          "info": {
+            "eligible": 270,
+            "agreed": 176,
+            "blocked": false,
+            "used": 270
+          },
+          "sha256": "62c5ba7565b1091ba8592f623227bf4f66637a64801d6762ce77bf3484d27b08",
+          "new": {
+            "correct": 154,
+            "gained": 47,
+            "lost": 24,
+            "confident": 95,
+            "confident_errors": 0
+          },
+          "old": {
+            "correct": 462,
+            "gained": 0,
+            "lost": 36,
+            "confident": 353,
+            "confident_errors": 4
+          },
+          "two_three": {
+            "correct": 5,
+            "gained": 0,
+            "lost": 23,
+            "confident": 0,
+            "confident_errors": 0
+          }
+        },
+        "swap_half": {
+          "info": {
+            "eligible": 270,
+            "agreed": 176,
+            "blocked": false,
+            "used": 270
+          },
+          "sha256": "6f439de3e3fc9e20f98ceb4060c9f5090ad8eaf43a17bf2eabed928a96472660",
+          "new": {
+            "correct": 158,
+            "gained": 31,
+            "lost": 4,
+            "confident": 80,
+            "confident_errors": 6
+          },
+          "old": {
+            "correct": 493,
+            "gained": 0,
+            "lost": 5,
+            "confident": 478,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 24,
+            "gained": 0,
+            "lost": 4,
+            "confident": 7,
+            "confident_errors": 5
+          }
+        },
+        "swap_select": {
+          "info": {
+            "train": {
+              "eligible": 182,
+              "agreed": 115,
+              "blocked": false,
+              "used": 182
+            },
+            "quarters": 1,
+            "eligible": 88,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 61
+              },
+              {
+                "changes": 1,
+                "agree": 67
+              },
+              {
+                "changes": 3,
+                "agree": 69
+              },
+              {
+                "changes": 7,
+                "agree": 72
+              },
+              {
+                "changes": 24,
+                "agree": 83
+              }
+            ]
+          },
+          "sha256": "d6a1ffcd8cf064f316466e2d47e3d6cd56d4ac2fd7aea0063c10b932ef7ce059",
+          "new": {
+            "correct": 145,
+            "gained": 14,
+            "lost": 0,
+            "confident": 78,
+            "confident_errors": 11
+          },
+          "old": {
+            "correct": 495,
+            "gained": 0,
+            "lost": 3,
+            "confident": 488,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 0,
+            "lost": 0,
+            "confident": 12,
+            "confident_errors": 5
+          }
+        },
+        "rollback": {
+          "info": {},
+          "sha256": "245ca2ed36fe1cc5501bc0986cbaa8b3b99a867f14eee88bd03338eb59be634c",
+          "new": {
+            "correct": 131,
+            "gained": 0,
+            "lost": 0,
+            "confident": 80,
+            "confident_errors": 17
+          },
+          "old": {
+            "correct": 498,
+            "gained": 0,
+            "lost": 0,
+            "confident": 492,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 0,
+            "lost": 0,
+            "confident": 14,
+            "confident_errors": 5
+          }
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "source_sha256": "76bba21882a07cee72e776d3a3649d64c3176a4c219c97b33ff6715f35ceb1c9",
+      "results": {
+        "base": {
+          "info": {},
+          "sha256": "5b14200dc934158418510a5bf8495956d44e5de93a1bfc34a7d0082d4ec81f05",
+          "new": {
+            "correct": 189,
+            "gained": 0,
+            "lost": 0,
+            "confident": 174,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 0,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 35,
+            "confident_errors": 0
+          }
+        },
+        "audio": {
+          "info": {
+            "eligible": 241,
+            "agreed": 241,
+            "blocked": false,
+            "used": 241
+          },
+          "sha256": "635e49b0a4a4fa5dc4326ca54572335acae4e65e2d88adc776e235cd0412e926",
+          "new": {
+            "correct": 190,
+            "gained": 1,
+            "lost": 0,
+            "confident": 178,
+            "confident_errors": 3
+          },
+          "old": {
+            "correct": 484,
+            "gained": 1,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 36,
+            "confident_errors": 0
+          }
+        },
+        "direct": {
+          "info": {
+            "eligible": 300,
+            "agreed": 269,
+            "blocked": false,
+            "used": 300
+          },
+          "sha256": "40182b4710f85353f7106fde62c261a1279d2be2dab2b04bc72a8c762262ad2c",
+          "new": {
+            "correct": 197,
+            "gained": 8,
+            "lost": 0,
+            "confident": 183,
+            "confident_errors": 0
+          },
+          "old": {
+            "correct": 487,
+            "gained": 6,
+            "lost": 2,
+            "confident": 464,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 40,
+            "gained": 1,
+            "lost": 0,
+            "confident": 38,
+            "confident_errors": 0
+          }
+        },
+        "paired": {
+          "info": {
+            "eligible": 278,
+            "agreed": 247,
+            "blocked": false,
+            "used": 278
+          },
+          "sha256": "537e9d8345247e72661e68f5229033db1a05885d609c4cc844c541a0bac39e7e",
+          "new": {
+            "correct": 196,
+            "gained": 8,
+            "lost": 1,
+            "confident": 182,
+            "confident_errors": 0
+          },
+          "old": {
+            "correct": 487,
+            "gained": 6,
+            "lost": 2,
+            "confident": 460,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 1,
+            "lost": 1,
+            "confident": 36,
+            "confident_errors": 0
+          }
+        },
+        "paired_half": {
+          "info": {
+            "eligible": 278,
+            "agreed": 247,
+            "blocked": false,
+            "used": 278
+          },
+          "sha256": "88014f97389a032ce17f96ed9b3c589b36a24db43b12858679fe23fffda1c070",
+          "new": {
+            "correct": 195,
+            "gained": 6,
+            "lost": 0,
+            "confident": 178,
+            "confident_errors": 2
+          },
+          "old": {
+            "correct": 486,
+            "gained": 3,
+            "lost": 0,
+            "confident": 474,
+            "confident_errors": 1
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 36,
+            "confident_errors": 0
+          }
+        },
+        "paired_select": {
+          "info": {
+            "train": {
+              "eligible": 184,
+              "agreed": 166,
+              "blocked": false,
+              "used": 184
+            },
+            "quarters": 0,
+            "eligible": 94,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 81
+              },
+              {
+                "changes": 3,
+                "agree": 84
+              },
+              {
+                "changes": 4,
+                "agree": 87
+              },
+              {
+                "changes": 4,
+                "agree": 88
+              },
+              {
+                "changes": 7,
+                "agree": 88
+              }
+            ]
+          },
+          "sha256": "5b14200dc934158418510a5bf8495956d44e5de93a1bfc34a7d0082d4ec81f05",
+          "new": {
+            "correct": 189,
+            "gained": 0,
+            "lost": 0,
+            "confident": 174,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 0,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 35,
+            "confident_errors": 0
+          }
+        },
+        "half200": {
+          "info": {
+            "eligible": 184,
+            "agreed": 166,
+            "blocked": false,
+            "used": 184
+          },
+          "sha256": "6625482982138202bdc5d63888de6311127c0f86e626299b49f99fadf8b8ceda",
+          "new": {
+            "correct": 195,
+            "gained": 6,
+            "lost": 0,
+            "confident": 177,
+            "confident_errors": 2
+          },
+          "old": {
+            "correct": 485,
+            "gained": 3,
+            "lost": 1,
+            "confident": 475,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 35,
+            "confident_errors": 0
+          }
+        },
+        "full200": {
+          "info": {
+            "eligible": 184,
+            "agreed": 166,
+            "blocked": false,
+            "used": 184
+          },
+          "sha256": "462617cbb9b8f6db5a9d8dcc43d8740aca6c14e2a87a9b0cad5aa917a0101439",
+          "new": {
+            "correct": 194,
+            "gained": 8,
+            "lost": 3,
+            "confident": 182,
+            "confident_errors": 1
+          },
+          "old": {
+            "correct": 488,
+            "gained": 7,
+            "lost": 2,
+            "confident": 462,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 37,
+            "gained": 1,
+            "lost": 3,
+            "confident": 34,
+            "confident_errors": 0
+          }
+        },
+        "audio200": {
+          "info": {
+            "eligible": 168,
+            "agreed": 168,
+            "blocked": false,
+            "used": 168
+          },
+          "sha256": "c7cb0ea20fdaf3d24f67309f4e526b96442b240d7db89d0a206bc201967a286c",
+          "new": {
+            "correct": 190,
+            "gained": 1,
+            "lost": 0,
+            "confident": 177,
+            "confident_errors": 3
+          },
+          "old": {
+            "correct": 484,
+            "gained": 1,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 36,
+            "confident_errors": 0
+          }
+        },
+        "shuffle": {
+          "info": {
+            "eligible": 278,
+            "agreed": 20,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "5b14200dc934158418510a5bf8495956d44e5de93a1bfc34a7d0082d4ec81f05",
+          "new": {
+            "correct": 189,
+            "gained": 0,
+            "lost": 0,
+            "confident": 174,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 0,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 35,
+            "confident_errors": 0
+          }
+        },
+        "shuffle_half": {
+          "info": {
+            "eligible": 278,
+            "agreed": 20,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "5b14200dc934158418510a5bf8495956d44e5de93a1bfc34a7d0082d4ec81f05",
+          "new": {
+            "correct": 189,
+            "gained": 0,
+            "lost": 0,
+            "confident": 174,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 0,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 35,
+            "confident_errors": 0
+          }
+        },
+        "shuffle_select": {
+          "info": {
+            "train": {
+              "eligible": 184,
+              "agreed": 16,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 94,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 4
+              },
+              {
+                "changes": 0,
+                "agree": 4
+              },
+              {
+                "changes": 0,
+                "agree": 4
+              },
+              {
+                "changes": 0,
+                "agree": 4
+              },
+              {
+                "changes": 0,
+                "agree": 4
+              }
+            ]
+          },
+          "sha256": "5b14200dc934158418510a5bf8495956d44e5de93a1bfc34a7d0082d4ec81f05",
+          "new": {
+            "correct": 189,
+            "gained": 0,
+            "lost": 0,
+            "confident": 174,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 0,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 35,
+            "confident_errors": 0
+          }
+        },
+        "shift": {
+          "info": {
+            "eligible": 278,
+            "agreed": 0,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "5b14200dc934158418510a5bf8495956d44e5de93a1bfc34a7d0082d4ec81f05",
+          "new": {
+            "correct": 189,
+            "gained": 0,
+            "lost": 0,
+            "confident": 174,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 0,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 35,
+            "confident_errors": 0
+          }
+        },
+        "shift_half": {
+          "info": {
+            "eligible": 278,
+            "agreed": 0,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "5b14200dc934158418510a5bf8495956d44e5de93a1bfc34a7d0082d4ec81f05",
+          "new": {
+            "correct": 189,
+            "gained": 0,
+            "lost": 0,
+            "confident": 174,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 0,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 35,
+            "confident_errors": 0
+          }
+        },
+        "shift_select": {
+          "info": {
+            "train": {
+              "eligible": 184,
+              "agreed": 0,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 94,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              }
+            ]
+          },
+          "sha256": "5b14200dc934158418510a5bf8495956d44e5de93a1bfc34a7d0082d4ec81f05",
+          "new": {
+            "correct": 189,
+            "gained": 0,
+            "lost": 0,
+            "confident": 174,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 0,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 35,
+            "confident_errors": 0
+          }
+        },
+        "swap": {
+          "info": {
+            "eligible": 278,
+            "agreed": 192,
+            "blocked": false,
+            "used": 278
+          },
+          "sha256": "047efc52a70876de4e2f0f27a8e707b8a2bc52f06c262f745c250265d974553c",
+          "new": {
+            "correct": 157,
+            "gained": 7,
+            "lost": 39,
+            "confident": 173,
+            "confident_errors": 24
+          },
+          "old": {
+            "correct": 415,
+            "gained": 6,
+            "lost": 74,
+            "confident": 389,
+            "confident_errors": 25
+          },
+          "two_three": {
+            "correct": 0,
+            "gained": 0,
+            "lost": 39,
+            "confident": 24,
+            "confident_errors": 24
+          }
+        },
+        "swap_half": {
+          "info": {
+            "eligible": 278,
+            "agreed": 192,
+            "blocked": false,
+            "used": 278
+          },
+          "sha256": "8ada84d9f5bc3f7e6c88be33b4606afdda47ed929fe303cbaf5b95f1af7d0e98",
+          "new": {
+            "correct": 194,
+            "gained": 6,
+            "lost": 1,
+            "confident": 167,
+            "confident_errors": 3
+          },
+          "old": {
+            "correct": 484,
+            "gained": 3,
+            "lost": 2,
+            "confident": 457,
+            "confident_errors": 0
+          },
+          "two_three": {
+            "correct": 38,
+            "gained": 0,
+            "lost": 1,
+            "confident": 21,
+            "confident_errors": 1
+          }
+        },
+        "swap_select": {
+          "info": {
+            "train": {
+              "eligible": 184,
+              "agreed": 129,
+              "blocked": false,
+              "used": 184
+            },
+            "quarters": 0,
+            "eligible": 94,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 63
+              },
+              {
+                "changes": 3,
+                "agree": 66
+              },
+              {
+                "changes": 7,
+                "agree": 69
+              },
+              {
+                "changes": 11,
+                "agree": 75
+              },
+              {
+                "changes": 37,
+                "agree": 87
+              }
+            ]
+          },
+          "sha256": "5b14200dc934158418510a5bf8495956d44e5de93a1bfc34a7d0082d4ec81f05",
+          "new": {
+            "correct": 189,
+            "gained": 0,
+            "lost": 0,
+            "confident": 174,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 0,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 35,
+            "confident_errors": 0
+          }
+        },
+        "rollback": {
+          "info": {},
+          "sha256": "5b14200dc934158418510a5bf8495956d44e5de93a1bfc34a7d0082d4ec81f05",
+          "new": {
+            "correct": 189,
+            "gained": 0,
+            "lost": 0,
+            "confident": 174,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 0,
+            "lost": 0,
+            "confident": 473,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 39,
+            "gained": 0,
+            "lost": 0,
+            "confident": 35,
+            "confident_errors": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 6,
+      "source_sha256": "caa79f091d801821be67a3ae2c0e295d1ed205d5416bc65691785c4682ea4184",
+      "results": {
+        "base": {
+          "info": {},
+          "sha256": "66551430c7df2e76664f489bc5b605bd9bdb0bdbeffb311f0dfc0e2202042991",
+          "new": {
+            "correct": 175,
+            "gained": 0,
+            "lost": 0,
+            "confident": 164,
+            "confident_errors": 10
+          },
+          "old": {
+            "correct": 487,
+            "gained": 0,
+            "lost": 0,
+            "confident": 479,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 0,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        },
+        "audio": {
+          "info": {
+            "eligible": 220,
+            "agreed": 220,
+            "blocked": false,
+            "used": 220
+          },
+          "sha256": "600e915e6843343cc657e0a32a6a6de32f7dc532fc176fc7a07a65e0849cb5da",
+          "new": {
+            "correct": 174,
+            "gained": 0,
+            "lost": 1,
+            "confident": 167,
+            "confident_errors": 11
+          },
+          "old": {
+            "correct": 487,
+            "gained": 0,
+            "lost": 0,
+            "confident": 478,
+            "confident_errors": 2
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 0,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        },
+        "direct": {
+          "info": {
+            "eligible": 300,
+            "agreed": 249,
+            "blocked": false,
+            "used": 300
+          },
+          "sha256": "4953827b23c917c3115e03d9d996b0c0c274fa3c94891c7bc2e57c0c8085b8c8",
+          "new": {
+            "correct": 195,
+            "gained": 23,
+            "lost": 3,
+            "confident": 172,
+            "confident_errors": 1
+          },
+          "old": {
+            "correct": 477,
+            "gained": 2,
+            "lost": 12,
+            "confident": 452,
+            "confident_errors": 6
+          },
+          "two_three": {
+            "correct": 38,
+            "gained": 5,
+            "lost": 1,
+            "confident": 32,
+            "confident_errors": 0
+          }
+        },
+        "paired": {
+          "info": {
+            "eligible": 272,
+            "agreed": 225,
+            "blocked": false,
+            "used": 272
+          },
+          "sha256": "f0d341081296c460dfabc27788bfd251369d64d8f13c7981dbba4b19241caef0",
+          "new": {
+            "correct": 196,
+            "gained": 23,
+            "lost": 2,
+            "confident": 171,
+            "confident_errors": 1
+          },
+          "old": {
+            "correct": 478,
+            "gained": 2,
+            "lost": 11,
+            "confident": 454,
+            "confident_errors": 7
+          },
+          "two_three": {
+            "correct": 38,
+            "gained": 5,
+            "lost": 1,
+            "confident": 31,
+            "confident_errors": 0
+          }
+        },
+        "paired_half": {
+          "info": {
+            "eligible": 272,
+            "agreed": 225,
+            "blocked": false,
+            "used": 272
+          },
+          "sha256": "c881b4b853b073c6d7e774cd4b14dd3984ffa4499b1a9e32a141f3d4d870f981",
+          "new": {
+            "correct": 185,
+            "gained": 10,
+            "lost": 0,
+            "confident": 170,
+            "confident_errors": 1
+          },
+          "old": {
+            "correct": 485,
+            "gained": 1,
+            "lost": 3,
+            "confident": 469,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 37,
+            "gained": 3,
+            "lost": 0,
+            "confident": 33,
+            "confident_errors": 0
+          }
+        },
+        "paired_select": {
+          "info": {
+            "train": {
+              "eligible": 182,
+              "agreed": 151,
+              "blocked": false,
+              "used": 182
+            },
+            "quarters": 1,
+            "eligible": 90,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 74
+              },
+              {
+                "changes": 1,
+                "agree": 78
+              },
+              {
+                "changes": 2,
+                "agree": 80
+              },
+              {
+                "changes": 7,
+                "agree": 82
+              },
+              {
+                "changes": 8,
+                "agree": 86
+              }
+            ]
+          },
+          "sha256": "c192c1c51fe04fef7ba91a65ee9ed6be72ec9fda49cc26e50600302c4685e4a1",
+          "new": {
+            "correct": 180,
+            "gained": 5,
+            "lost": 0,
+            "confident": 168,
+            "confident_errors": 7
+          },
+          "old": {
+            "correct": 487,
+            "gained": 1,
+            "lost": 1,
+            "confident": 477,
+            "confident_errors": 4
+          },
+          "two_three": {
+            "correct": 37,
+            "gained": 3,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        },
+        "half200": {
+          "info": {
+            "eligible": 182,
+            "agreed": 151,
+            "blocked": false,
+            "used": 182
+          },
+          "sha256": "3ccd78f18da1759fbb0a831f19fbf0bb1483f3c1d0b09b4b26ba1c640d80bd42",
+          "new": {
+            "correct": 187,
+            "gained": 12,
+            "lost": 0,
+            "confident": 170,
+            "confident_errors": 2
+          },
+          "old": {
+            "correct": 485,
+            "gained": 1,
+            "lost": 3,
+            "confident": 470,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 37,
+            "gained": 3,
+            "lost": 0,
+            "confident": 32,
+            "confident_errors": 0
+          }
+        },
+        "full200": {
+          "info": {
+            "eligible": 182,
+            "agreed": 151,
+            "blocked": false,
+            "used": 182
+          },
+          "sha256": "fde27b4fe3e8c9e7f94c28356e64df7e27bfd03f960908b9051af99bb5dd6932",
+          "new": {
+            "correct": 196,
+            "gained": 23,
+            "lost": 2,
+            "confident": 167,
+            "confident_errors": 1
+          },
+          "old": {
+            "correct": 480,
+            "gained": 2,
+            "lost": 9,
+            "confident": 452,
+            "confident_errors": 7
+          },
+          "two_three": {
+            "correct": 38,
+            "gained": 5,
+            "lost": 1,
+            "confident": 30,
+            "confident_errors": 0
+          }
+        },
+        "audio200": {
+          "info": {
+            "eligible": 141,
+            "agreed": 141,
+            "blocked": false,
+            "used": 141
+          },
+          "sha256": "b817e854296cd29be914818e8caffdc9a047fd4734c3b4927e45a285ac34798f",
+          "new": {
+            "correct": 174,
+            "gained": 0,
+            "lost": 1,
+            "confident": 166,
+            "confident_errors": 11
+          },
+          "old": {
+            "correct": 487,
+            "gained": 0,
+            "lost": 0,
+            "confident": 479,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 0,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        },
+        "shuffle": {
+          "info": {
+            "eligible": 272,
+            "agreed": 29,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "66551430c7df2e76664f489bc5b605bd9bdb0bdbeffb311f0dfc0e2202042991",
+          "new": {
+            "correct": 175,
+            "gained": 0,
+            "lost": 0,
+            "confident": 164,
+            "confident_errors": 10
+          },
+          "old": {
+            "correct": 487,
+            "gained": 0,
+            "lost": 0,
+            "confident": 479,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 0,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        },
+        "shuffle_half": {
+          "info": {
+            "eligible": 272,
+            "agreed": 29,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "66551430c7df2e76664f489bc5b605bd9bdb0bdbeffb311f0dfc0e2202042991",
+          "new": {
+            "correct": 175,
+            "gained": 0,
+            "lost": 0,
+            "confident": 164,
+            "confident_errors": 10
+          },
+          "old": {
+            "correct": 487,
+            "gained": 0,
+            "lost": 0,
+            "confident": 479,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 0,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        },
+        "shuffle_select": {
+          "info": {
+            "train": {
+              "eligible": 182,
+              "agreed": 19,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 90,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 10
+              },
+              {
+                "changes": 0,
+                "agree": 10
+              },
+              {
+                "changes": 0,
+                "agree": 10
+              },
+              {
+                "changes": 0,
+                "agree": 10
+              },
+              {
+                "changes": 0,
+                "agree": 10
+              }
+            ]
+          },
+          "sha256": "66551430c7df2e76664f489bc5b605bd9bdb0bdbeffb311f0dfc0e2202042991",
+          "new": {
+            "correct": 175,
+            "gained": 0,
+            "lost": 0,
+            "confident": 164,
+            "confident_errors": 10
+          },
+          "old": {
+            "correct": 487,
+            "gained": 0,
+            "lost": 0,
+            "confident": 479,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 0,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        },
+        "shift": {
+          "info": {
+            "eligible": 272,
+            "agreed": 0,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "66551430c7df2e76664f489bc5b605bd9bdb0bdbeffb311f0dfc0e2202042991",
+          "new": {
+            "correct": 175,
+            "gained": 0,
+            "lost": 0,
+            "confident": 164,
+            "confident_errors": 10
+          },
+          "old": {
+            "correct": 487,
+            "gained": 0,
+            "lost": 0,
+            "confident": 479,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 0,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        },
+        "shift_half": {
+          "info": {
+            "eligible": 272,
+            "agreed": 0,
+            "blocked": true,
+            "used": 0
+          },
+          "sha256": "66551430c7df2e76664f489bc5b605bd9bdb0bdbeffb311f0dfc0e2202042991",
+          "new": {
+            "correct": 175,
+            "gained": 0,
+            "lost": 0,
+            "confident": 164,
+            "confident_errors": 10
+          },
+          "old": {
+            "correct": 487,
+            "gained": 0,
+            "lost": 0,
+            "confident": 479,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 0,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        },
+        "shift_select": {
+          "info": {
+            "train": {
+              "eligible": 182,
+              "agreed": 0,
+              "blocked": true,
+              "used": 0
+            },
+            "quarters": 0,
+            "eligible": 90,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              },
+              {
+                "changes": 0,
+                "agree": 0
+              }
+            ]
+          },
+          "sha256": "66551430c7df2e76664f489bc5b605bd9bdb0bdbeffb311f0dfc0e2202042991",
+          "new": {
+            "correct": 175,
+            "gained": 0,
+            "lost": 0,
+            "confident": 164,
+            "confident_errors": 10
+          },
+          "old": {
+            "correct": 487,
+            "gained": 0,
+            "lost": 0,
+            "confident": 479,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 0,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        },
+        "swap": {
+          "info": {
+            "eligible": 272,
+            "agreed": 187,
+            "blocked": false,
+            "used": 272
+          },
+          "sha256": "0ac7e844dd0c511eb83cfedf49a156b5bd4768453967a96d691f4ccdfc0a347e",
+          "new": {
+            "correct": 158,
+            "gained": 18,
+            "lost": 35,
+            "confident": 150,
+            "confident_errors": 17
+          },
+          "old": {
+            "correct": 448,
+            "gained": 2,
+            "lost": 41,
+            "confident": 378,
+            "confident_errors": 13
+          },
+          "two_three": {
+            "correct": 0,
+            "gained": 0,
+            "lost": 34,
+            "confident": 16,
+            "confident_errors": 16
+          }
+        },
+        "swap_half": {
+          "info": {
+            "eligible": 272,
+            "agreed": 187,
+            "blocked": false,
+            "used": 272
+          },
+          "sha256": "2de9f7024523862a661874c873b0db5960eae0e09eeae51f0678a303748b87de",
+          "new": {
+            "correct": 177,
+            "gained": 8,
+            "lost": 6,
+            "confident": 148,
+            "confident_errors": 4
+          },
+          "old": {
+            "correct": 483,
+            "gained": 1,
+            "lost": 5,
+            "confident": 461,
+            "confident_errors": 5
+          },
+          "two_three": {
+            "correct": 28,
+            "gained": 0,
+            "lost": 6,
+            "confident": 11,
+            "confident_errors": 3
+          }
+        },
+        "swap_select": {
+          "info": {
+            "train": {
+              "eligible": 182,
+              "agreed": 126,
+              "blocked": false,
+              "used": 182
+            },
+            "quarters": 0,
+            "eligible": 90,
+            "candidates": [
+              {
+                "changes": 0,
+                "agree": 61
+              },
+              {
+                "changes": 4,
+                "agree": 62
+              },
+              {
+                "changes": 4,
+                "agree": 65
+              },
+              {
+                "changes": 11,
+                "agree": 75
+              },
+              {
+                "changes": 24,
+                "agree": 85
+              }
+            ]
+          },
+          "sha256": "66551430c7df2e76664f489bc5b605bd9bdb0bdbeffb311f0dfc0e2202042991",
+          "new": {
+            "correct": 175,
+            "gained": 0,
+            "lost": 0,
+            "confident": 164,
+            "confident_errors": 10
+          },
+          "old": {
+            "correct": 487,
+            "gained": 0,
+            "lost": 0,
+            "confident": 479,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 0,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        },
+        "rollback": {
+          "info": {},
+          "sha256": "66551430c7df2e76664f489bc5b605bd9bdb0bdbeffb311f0dfc0e2202042991",
+          "new": {
+            "correct": 175,
+            "gained": 0,
+            "lost": 0,
+            "confident": 164,
+            "confident_errors": 10
+          },
+          "old": {
+            "correct": 487,
+            "gained": 0,
+            "lost": 0,
+            "confident": 479,
+            "confident_errors": 3
+          },
+          "two_three": {
+            "correct": 34,
+            "gained": 0,
+            "lost": 0,
+            "confident": 31,
+            "confident_errors": 3
+          }
+        }
+      }
+    }
+  ],
+  "seconds": 16.765256108999893,
+  "restarts": 114,
+  "files": {
+    "digits.npz": "3401d35f7b9df67d62c63d52859a4fbbd4df06795a8138352240008a4893ab92",
+    "speech.npz": "1a4ef6d82a233b821a6c0028e71def28a0b3f8fe5caa684609d07be4177fa600"
+  }
+}
