@@ -65,6 +65,27 @@ def exercise():
             p.get_by_text('1 Rückmeldung in dieser Sitzung', exact=True).wait_for()
             api(400, op='detach', current=snap['current'], revision=first['revision'])
             api(400, op='chat', reader='practice', text='Widerruf', current=snap['current'])
+            p.select_option('#reader','adaptive')
+            q=press(None,'Fahrt zeit 9 s')
+            assert q['selection']=='adaptive' and q['updates']==0
+            unit={'tempo':'m/s','halt':'s'}[q['field']]
+            learned=press(None,f"Angabe {q['field']} 0 {unit}")
+            assert learned['value']==0 and learned['updates']==1
+            p.get_by_text('1 Rückmeldung · lokal gespeichert · 0 Bereichsteilungen',exact=True).wait_for()
+            api(400, op='chat', reader='adaptive', text='Widerruf', current=snap['current'])
+            api(400, op='chat', reader='adaptive', text='Widerruf', current=snap['current'],
+                revision=q['revision'])
+            p.click('#nav-learn')
+            assert not press('#qualify')['lab']
+            assert p.locator('#reader option[value="adaptive"]').is_disabled()
+            assert press('#qualify')['lab']
+            p.click('#nav-chat')
+            p.select_option('#reader','adaptive')
+            assert press(None,'Fahrt zeit 5 s')['updates']==1
+            assert press(None,'Widerruf')['updates']==0
+            assert press(None,'Messnotiz Plus | 0 1 0')['field']=='achse'
+            assert press(None,'Angabe achse X')['value']==.5
+            print('Studio BM: adaptive, storage after requalification, revision, revoke, measurement OK')
             p.select_option('#reader','lab')
             assert abs(press(None, 'CHSH 45 Grad 1')['value']-8**.5) < .00002
             p.click('#nav-learn')

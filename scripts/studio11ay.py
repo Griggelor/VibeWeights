@@ -3,7 +3,7 @@ import os
 for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):
     os.environ[k]='1'
 import argparse,base64,io,json,platform,re,secrets,socket,sys,threading,time,wave,webbrowser
-import shutil,tempfile
+import shutil,tempfile,sqlite3
 from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
@@ -63,6 +63,7 @@ class Studio:
         self.qualification=None
         self.dialog=None
         self.practice=None
+        self.adaptive=None
 
     def available(self):
         if not self.extension:
@@ -93,7 +94,16 @@ class Studio:
         weights=self.guard(require_policy=True)
         from vibeweights.questions11bc import Conversation
         from vibeweights.practice11bl import Practice
-        if d['reader']=='practice':
+        if d['reader']=='adaptive':
+            from vibeweights.durable11bm import Durable
+            try:
+                candidate=self.adaptive or Durable(LESSON,self.extension['reader'],weights,
+                                                   path=self.local/'fragen11bm.sqlite3')
+                reply=candidate.execute(d['text'])
+            except sqlite3.Error as err:
+                raise ValueError('Lokaler Lernstand nicht verfügbar. Eingabe nicht gespeichert.') from err
+            self.adaptive=candidate
+        elif d['reader']=='practice':
             candidate=self.practice or Practice(LESSON,self.extension['reader'],weights)
             reply=candidate.execute(d['text'])
             self.practice=candidate
@@ -201,7 +211,7 @@ class Studio:
             raise ValueError('Die Sitzung wurde verändert. Bitte neu laden.')
         result=self.dispatch(d)
         if op in ('learn','alias','adapt','load','save','qualify','detach') or (
-                op=='chat' and d.get('reader') in ('questions','practice')):
+                op=='chat' and d.get('reader') in ('questions','practice','adaptive')):
             self.revision=secrets.token_hex(12)
         return result
 
@@ -209,7 +219,7 @@ class Studio:
         op=d['op']
         if op!='state' and 'current' in d and d['current']!=self.current:
             raise ValueError('Der Stand wurde gewechselt. Bitte neu laden.')
-        if op=='chat' and d.get('reader') in ('questions','practice') and not d.get('legacy',False):
+        if op=='chat' and d.get('reader') in ('questions','practice','adaptive') and not d.get('legacy',False):
             return self.questions(d)
         if self.questions_only:
             raise ValueError('Nur der Rückfragemodus ist geladen.')
@@ -287,7 +297,7 @@ class Studio:
         if op in ['learn','alias','adapt']:
             if d.get('current')!=self.current:
                 raise ValueError('Der Stand wurde gewechselt. Bitte neu laden.')
-            previous=self.model,self.row,self.current,self.qualification,self.dialog,self.practice
+            previous=self.model,self.row,self.current,self.qualification,self.dialog,self.practice,self.adaptive
             # Work on an independent copy. Rollback never depends on reopening a file.
             s=Life.restore(self.data,*deepcopy(s.export()))
             self.model=s
@@ -310,7 +320,7 @@ class Studio:
                 remember(s,x,digit)
                 return self.save('Hörübung · '+str(digit))
             except BaseException:
-                self.model,self.row,self.current,self.qualification,self.dialog,self.practice=previous
+                self.model,self.row,self.current,self.qualification,self.dialog,self.practice,self.adaptive=previous
                 raise
         if op=='benchmark':
             def ms(f,n):
@@ -376,7 +386,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise ValueError('Ungültiger Auftrag.')
                 if 'revision' not in d and (d.get('op') in (
                         'load','save','learn','alias','adapt','qualify','detach') or
-                        (d.get('op')=='chat' and d.get('reader') in ('questions','practice'))):
+                        (d.get('op')=='chat' and d.get('reader') in ('questions','practice','adaptive'))):
                     raise ValueError('Bitte zuerst die Sitzungsrevision mit state abrufen.')
                 result=self.server.studio.handle(d)
                 if isinstance(result,dict):
@@ -412,12 +422,13 @@ if __name__=='__main__':
     a.add_argument('--no-browser',action='store_true')
     a.add_argument('--root',type=Path,default=ROOT)
     modes=a.add_mutually_exclusive_group()
+    modes.add_argument('--adaptive',action='store_true',help='Lernende Fragewahl mit lokaler Speicherung')
     modes.add_argument('--practice',action='store_true',help='Lokale Fragewahl aus Sitzungsfeedback über JSON-Zeilen')
     modes.add_argument('--questions',action='store_true',help='Lokaler Rückfragedialog über JSON-Zeilen')
     a.add_argument('--personal',type=Path,help='Ablage für den lokalen Rückfragedialog')
     p=a.parse_args()
-    if p.questions or p.practice:
-        reader="practice" if p.practice else "questions"
+    if p.questions or p.practice or p.adaptive:
+        reader="adaptive" if p.adaptive else ("practice" if p.practice else "questions")
         studio=Studio(p.root,p.personal,questions_only=True)
         for line in sys.stdin:
             try:

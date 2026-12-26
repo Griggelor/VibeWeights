@@ -59,6 +59,8 @@ function render(s,reset=false){
  $('labcheck').hidden=!s.can_qualify;
  $('qualify').textContent=s.qualification?'Labor trennen':'Laborzugang prüfen';
  $('accessnote').textContent=s.qualification?s.qualification.replayed+' Lernschritte wiederholt · '+s.qualification.controls+' Kontrollen bestanden · bis zum Standwechsel':'Nur für identisch nachspielbare Kopien von 16521.';
+ listModes[7].disabled=!s.questions||!s.lab;
+ if(listModes[7].disabled&&$('reader').value==='adaptive')$('reader').value='local';
  listModes[6].disabled=!s.questions||!s.lab;
  if(listModes[6].disabled&&$('reader').value==='practice')$('reader').value='local';
  listModes[5].disabled=!s.questions||!s.lab;
@@ -117,21 +119,22 @@ clicked('cancel',()=>$('savebox').close());
 $('copy').onsubmit=e=>{e.preventDefault();$('savebox').close();api('save',{label:$('name').value},s=>{render(s);note('Kopie angelegt')})};
 function examples(){
  $('starters').replaceChildren();
- const texts=$('reader').value==='practice'?['Fahrt zeit 3 s','Versand Warenwert 25 €','Fahrt zeit 8 s']: $('reader').value==='questions'?['Wie weit fährt der Wagen in 3 Sekunden ohne Halt?', 'Versand Warenwert 25 €, Porto 4 €', 'Messnotiz X Plus | 1 0 0']:$('reader').value==='lab'?['Reinheit nach Dephasierung 0,5 0','CHSH 45 Grad 1','Messnotiz X Plus 10 % | 1 0 0','Filmszene 1 2']:['Umfang Rechteck 6 9','Wie groß ist die Fläche eines Dreiecks 8 5?','Was hast du gelernt?'];
+ const texts=['adaptive','practice'].includes($('reader').value)?['Fahrt zeit 3 s','Versand Warenwert 25 €','Fahrt zeit 8 s']: $('reader').value==='questions'?['Wie weit fährt der Wagen in 3 Sekunden ohne Halt?', 'Versand Warenwert 25 €, Porto 4 €', 'Messnotiz X Plus | 1 0 0']:$('reader').value==='lab'?['Reinheit nach Dephasierung 0,5 0','CHSH 45 Grad 1','Messnotiz X Plus 10 % | 1 0 0','Filmszene 1 2']:['Umfang Rechteck 6 9','Wie groß ist die Fläche eines Dreiecks 8 5?','Was hast du gelernt?'];
  for(const txt of texts){
  const b=el('button',txt);b.type='button';b.onclick=()=>{$('question').value=txt;$('send').requestSubmit()};$('starters').append(b)
 }
 }
 examples();
 $('legacy').onchange=()=>{$('reader').disabled=$('legacy').checked;if($('legacy').checked)$('reader').value='local';examples()};
-$('reader').onchange=()=>{examples();if($('reader').value==='practice')note('Fragewahl lernt aus Abschlüssen. Korrektur oder Widerruf leert die Übung.');else if($('reader').value==='questions')note('Rückfragen · Angabe tempo 2 m/s, Korrektur tempo 3 m/s. Merken überschreibt die lokale Notiz.');else if($('reader').value==='lab')note('Physikfragen, Messnotizen und gespeicherte Filmszenen');else if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
+$('reader').onchange=()=>{examples();if($('reader').value==='adaptive')note('Frageerfolge, Zahlengrenzen und die letzte Zahl je Kontext bleiben lokal erhalten. Korrektur oder Widerruf leert das Training.');else if($('reader').value==='practice')note('Fragewahl lernt aus Abschlüssen. Korrektur oder Widerruf leert die Übung.');else if($('reader').value==='questions')note('Rückfragen · Angabe tempo 2 m/s, Korrektur tempo 3 m/s. Merken überschreibt die lokale Notiz.');else if($('reader').value==='lab')note('Physikfragen, Messnotizen und gespeicherte Filmszenen');else if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
 $('send').onsubmit=e=>{e.preventDefault();sendChat($('question').value.trim())};
 function sendChat(text,confirm=null){
  if(!text||waiting)return;
  $('thread').querySelector('.welcome')?.remove();$('thread').append(el('div',text,'msg mine'));$('question').value='';
  api('chat',{text,confirm,reader:$('reader').value,legacy:$('legacy').checked},res=>{
   let msg=el('div','','msg');msg.append(el(res.kind==='result'?'strong':'div',res.reply));
-  if(Number.isInteger(res.updates))msg.append(el('div',res.updates+(res.updates===1?' Rückmeldung':' Rückmeldungen')+' in dieser Sitzung','source'));
+  if(Number.isInteger(res.updates))msg.append(el('div',res.updates+(res.updates===1?' Rückmeldung':' Rückmeldungen')+(Number.isInteger(res.regions)?' · lokal gespeichert · '+res.regions+' Bereichsteilungen':' in dieser Sitzung'),'source'));
+  if(res.selection==='deduced')msg.append(el('div','Nur diese Angabe kann die Aufgabe sofort klären.','source'));
   if(Number.isInteger(res.confirm)){
    const accept=el('button','Ja, diesen Rechenweg verwenden','outline');accept.type='button';
    accept.onclick=()=>{if(waiting||$('reader').value!=='lab')return;accept.disabled=true;sendChat(text,res.confirm)};

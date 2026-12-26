@@ -14,10 +14,10 @@
 <div id="layout">
 <article>
 <section id="chat" class="panel talk">
- <div class="row cap"><div class="stack"><b id="talklabel">Im Gespräch</b><label class="mode">Sprachzugang <select id="reader"><option value="local">Schüler</option><option value="compact" disabled>Gewichtsauszug</option><option value="full" disabled>Qwen 4B · erst einrichten</option><option value="child" disabled>Assimiliert · 16521</option><option value="lab" disabled>Messlabor · 16521</option><option value="questions" disabled>Rückfragen · Versuch</option><option value="practice" disabled>Rückfragen lernen · Sitzung</option></select></label></div><label class="switch"><input id="legacy" type="checkbox"> Nur früherer Wortschatz</label></div>
+ <div class="row cap"><div class="stack"><b id="talklabel">Im Gespräch</b><label class="mode">Sprachzugang <select id="reader"><option value="local">Schüler</option><option value="compact" disabled>Gewichtsauszug</option><option value="full" disabled>Qwen 4B · erst einrichten</option><option value="child" disabled>Assimiliert · 16521</option><option value="lab" disabled>Messlabor · 16521</option><option value="questions" disabled>Rückfragen · Versuch</option><option value="practice" disabled>Rückfragen lernen · Sitzung</option><option value="adaptive" disabled>Selbstlernen · lokal gespeichert</option></select></label></div><label class="switch"><input id="legacy" type="checkbox"> Nur früherer Wortschatz</label></div>
  <div id="thread" aria-live="polite"></div>
  <form id="send"><div class="starters" id="starters"></div><div class="input"><input id="question" autocomplete="off" maxlength="500" required placeholder="Frag mich etwas mit Zahlen …" aria-label="Nachricht"><button aria-label="Senden" id="go">↑</button></div>
- <div class="fine">Antworten aus gelernten Rechenwegen. Im Übungsmodus gelten Rückfrageerfahrungen nur für die Sitzung.</div></form>
+ <div class="fine">Antworten aus gelernten Rechenwegen. Die Sitzungsübung ist flüchtig. Selbstlernen speichert lokale Lernwerte. „Widerruf“ löscht sie.</div></form>
 </section>
 <section id="lab" hidden>
  <div class="panel pad">
