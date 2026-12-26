@@ -1,0 +1,142 @@
+{
+  "reference": "27ab5359c20c2a37e208c252f0eeb907f63ce898",
+  "code": "08aaedd549433dd41703a426c852e11e363257ae",
+  "date": "2026-12-26",
+  "runs": [
+    {
+      "id": 52002178300,
+      "sha": "bf76ddc67057a0d6c2c43ba5b79a3f574f3423c6",
+      "conclusion": "success",
+      "duration_seconds": 97
+    },
+    {
+      "id": 52002896695,
+      "sha": "ce979125adfbde0556b9c71ab21a4e2ff1281d39",
+      "conclusion": "success",
+      "duration_seconds": 136
+    },
+    {
+      "id": 52003493147,
+      "sha": "aae6e5ce18102241c223d6d27a78b9161aa6b7de",
+      "conclusion": "success",
+      "duration_seconds": 175
+    },
+    {
+      "id": 52004620766,
+      "sha": "4aad06dc6f597821de9169aea4c51e159c4b8732",
+      "conclusion": "success",
+      "duration_seconds": 407
+    },
+    {
+      "id": 52005036590,
+      "sha": "08aaedd549433dd41703a426c852e11e363257ae",
+      "conclusion": "success",
+      "duration_seconds": 139
+    }
+  ],
+  "local": {
+    "system": "Linux x86_64 AMD EPYC 9V74",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "blas_threads": 1,
+    "bm_tests": 58,
+    "subset_including_bm": 196,
+    "before_guard_errors": 3,
+    "after_guard_errors": 0,
+    "additional_permissions_failures_before_fix": 2,
+    "guard_total_final": 10,
+    "http_history_before": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "http_history_after": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "trajectory_reproduction": "equal except wall clock",
+    "not_run": [
+      "physical microphone",
+      "Strix Halo",
+      "Windows package",
+      "full repository beyond PT11",
+      "paid external teacher"
+    ]
+  },
+  "github": {
+    "test_pattern": "test_*11*.py",
+    "passed": 1172,
+    "skipped": 0,
+    "studio_additional": [
+      7,
+      3
+    ],
+    "studio_fixture_run": 51412756919,
+    "learner_restarts": 114,
+    "browser_mobile_width": 390,
+    "opt_in_adaptive": true,
+    "multilingual_threads": 4,
+    "model": "5cf2132abc99cad020ac570b19d031efec650f2b",
+    "teacher_files_sha256": {
+      "tokenizer.json": "83cdf8c3a34f68862319cb1810ee7b1e2c0a44e0864ae930194ddb76bb7feb8d",
+      "model-00001-of-00002.safetensors": "e70bfe3c970523fb7ef4eddffed2254ce3f1e7150c3de2af4342de129dd756f8",
+      "model-00002-of-00002.safetensors": "ed1b87c8e9eb7e535a1a155e4fd00d9f4dba80e58a6db48a4c9f82cede7079c1"
+    }
+  },
+  "recount": {
+    "language": "all ranked predictions including all controls",
+    "exploratory_semantic_mutual": {
+      "correct": 149,
+      "missed": 28,
+      "wrong": 3
+    },
+    "all_voice_totals": true,
+    "all_complete_swaps": true,
+    "all_partial_rows": true,
+    "local_pocket_rebuild": true
+  },
+  "evidence_sha256": {
+    "alignment.json": "76856e8d6f8986e1faa470194295dcbb6640d6f9a33c3733c267ecb255d17936",
+    "challenge.json": "af6795184089fab7c3bc8e5957f1eba457c609b8601322e9cf0cf76cc39fc407",
+    "compact.json": "09304c60984df276aea0f590d5f3cc30eb45194b6ae20f517c25185c9885aaa8",
+    "crossmodal.json": "4f573b0a9d35fb2ca9ef324289b8f5d37988f1e3d975a91f1538aad30e0dc752",
+    "dictionary.json": "ea32ec5ca82af7c6b5ae8086145517bc78ddc3295f82144dd56d3103b1f6ab17",
+    "lexical.json": "fc91dac4ed88c3778161e24ac73121a55604403c2c66db33b67fa38b4713db8f",
+    "method.json": "ffd0913366f6bd3ad01b5b3848613964eca30ca91fecce3e3a8ad92b2c157f1f",
+    "odd.json": "79f4988b552ffe45261f687c4e43b716b7b325ba48dd873002e4ef430b0081c7",
+    "pairguard.json": "d3bce6adbbe1e1cf0943626aad12a165dd356a8dbbb3a6bde6c2e954eee9c8b2",
+    "partial.json": "c5b8fe1270b5e3fcabb8e6b8c8a83933bd1723f907f531d3c7df6dc3dd59d540",
+    "pocket.json": "ada65196b40504cb4a8e35a04d1d3db4fb14ed07fbf8638f8f0c765eecbc305f",
+    "ranking.json": "62acfbb0883e4759826180b34e65230fa3191ff4e1b4cf64aa3c016fddacb392",
+    "sensor-dev.json": "f71b21fc733ae7ad1e416901a3c1dfb6d219ff67bbc76acacca68485aa329d00",
+    "sensor-validation.json": "b97f51b9124464683893abdb17bcf65498a3a877c1317f4022138360ffc9cbd7",
+    "trajectory.json": "b27fa13f4200f188b2e6e5c31835aa2f9a0bdfbffee0af926e2e80bade723661",
+    "voices.json": "fc10c5b04da83550b46989542ba623751326e04a57fee720fedf2cb777be63c3"
+  },
+  "inputs_sha256": {
+    "data/digits.npz": "3401d35f7b9df67d62c63d52859a4fbbd4df06795a8138352240008a4893ab92",
+    "data/speech.npz": "1a4ef6d82a233b821a6c0028e71def28a0b3f8fe5caa684609d07be4177fa600",
+    "data/states/16521-free-8192.npz": "6e7b2dea42d88ed10c32af19c6023c465f9edf8bdb469e12c9026cee97a13e7b",
+    "docs/ALIGN11BM_PLAN.md": "41b09bb3bd40f7fe6c0bb5527ff4693809a8230c8b4e7a0cfea765cc846aa451",
+    "docs/CHALLENGE11BM_PLAN.md": "111bc9deb0067325cd1a8db4d0a1fa7bf5e8d385def9b4efa0339791df278f77",
+    "docs/COMPACT11BM_PLAN.md": "6233bedf54ec85b25008856dae7f73d60dd98bf9b0f6cd27c977760aba60d815",
+    "docs/CROSSMODAL11BM_PLAN.md": "f4445b358583f359fd7336f92ebd19927676a6a1436146acc979bf8a95dec86c",
+    "docs/DICTIONARY11BM_PLAN.md": "10a1bdcb3d6afade207b1b63179d740fc8f1efb1521aa4e305cd60e503611348",
+    "docs/METHOD11BM_PLAN.md": "b272f5ce8ee5ada36dd29a000416c6fbb89f47378b2f92899cd755d6ed1eaba8",
+    "docs/PAIRGUARD11BM_PLAN.md": "a55a5c439fc09bb1364a6a506aa6c393de7191617224300c97f212ca89ec29f0",
+    "docs/PARTIAL11BM_PLAN.md": "bffa4e82d713b3137c59a4ea6dd9135b62bbd1481cb497f3e21fee125237f132",
+    "docs/PT11BM_PLAN.md": "b54831bdfa25d2369728989b129cabc63eb486bbe3f46655055115e19951ac5e",
+    "docs/RANK11BM_PLAN.md": "b3d2f89c67316f5d4f77fbf09cb849d7308314d76ad9bbc90ac5ed8c94cf1222",
+    "docs/SENSOR11BM_PLAN.md": "477b8d64dd453bca6fa4df9bc1502a787b6785f063e3480eb19beaa0527bc042",
+    "docs/TRAJECTORY11BM_PLAN.md": "0ca884a8c77ca8ed82d3f021cac67dab369492a833a5916497dc3b5b6a86afba",
+    "docs/VOICES11BM_PLAN.md": "577afb25642d126344b5a697c9dd5d8276baf38c8ae13c60d1af11d7a77a7f6d",
+    "tests/concepts11bm.json": "ea5c8815d399b636738f89c834040a1690e67bc1c213335a1d4ee5357990dfd9",
+    "tests/novel11bm.json": "e8413ff12656ef709c9806f8b00305e6ac88eb307bd3d046c2a694af3bfabda8",
+    "tests/routes11bm.json": "41084d5d9f3f662bd9f23e35e9b689098e6ecbe1419da8b7ecb1d562a30f5161",
+    "tests/transfer11bm.json": "dfe91321e319073f1c79155228dc48879792f93d965134e60340f6b3f2caf4df",
+    "tests/vocabulary11bm.json": "6c38eba20f21901627a4debf9c0ad2d58c9c15303e234132b1cf70ca611ccb15"
+  }
+}

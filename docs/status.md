@@ -1,4 +1,6 @@
-# Development status · PT11BL
+# Development status · PT11BM
+
+> **PT11BM · 26 December 2026.** [Results and limitations](PT11BM_RESULTS.md) · [Run locally](COURSE11BM.md) · [Roadmap](ACTIVE_ROADMAP.md). Studio now supports opt-in learning across restarts. A compact speech learner used paired images to choose its own updates and improved from 928 to 1,020 correct answers on 1,200 held-out recordings. The pairs were built using class labels. A comparison rule transferred to a second vocabulary and made 153 correct decisions out of 180. A simpler rule made fewer false suggestions. Neither experimental transfer runs by default.
 
 > **PT11BL · 26 December 2026.** [Review and results](PT11BL_RESULTS.md) · [Try session learning](COURSE11BL.md) · [Roadmap](ACTIVE_ROADMAP.md). Studio can verify a continued learner against the original and restore lab access for one session. In 2,048 mixed synthetic tasks with a sudden shift, an optional question selector required 3,460 replies versus 3,571 for the frozen policy. Both solved every task. A cumulative counter did better under stable conditions. The new language parser passed 27 of 27 familiar cases but only 2 of 18 independently written cases. It stays disabled.
 
