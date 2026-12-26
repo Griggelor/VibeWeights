@@ -1,0 +1,64 @@
+name: PT11BC offline regression
+on:
+  push:
+    branches: [research/pt11bc-questions]
+    paths: ['.github/workflows/pt11bc-check.yml', 'src/vibeweights/**', 'scripts/**', 'tests/**', 'studio/**', 'docs/evidence/pt11/questions11bc/policy.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install numpy==2.3.5 pillow==13.0.0 imageio-ffmpeg==0.6.0
+          ln -s "$(python -c 'import imageio_ffmpeg as ff; print(ff.get_ffmpeg_exe())')" "$RUNNER_TEMP/ffmpeg"
+          export PATH="$RUNNER_TEMP:$PATH"
+          python -m unittest discover -s tests -p 'test_*11*.py'
+          python scripts/restart11bc.py
+          python scripts/study11bc.py
+          git diff --exit-code -- docs/evidence/pt11
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install numpy==2.3.5 playwright
+          which google-chrome
+      - uses: actions/download-artifact@v4
+        with:
+          name: studio-smoke
+          run-id: 51412756919
+          path: data
+          github-token: ${{ github.token }}
+      - run: |
+          python tests/browser11bc.py
+          mkdir shots
+          python scripts/studio11ay.py --port 8735 --no-browser &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 8 --retry-connrefused -fsS http://127.0.0.1:8735/ -o /dev/null
+          python tests/browser11bb.py
+          python tests/browser11ba.py
+          python tests/browser11ay.py

@@ -27,12 +27,15 @@ def save_json(path,obj):
 
 
 class Studio:
-    def __init__(self,root,personal=None):
+    def __init__(self,root,personal=None,*,questions_only=False):
         self.root=root
         self.local=personal or root/'eigene'
         self.local.mkdir(exist_ok=True,parents=True)
-        self.data=Materials(root/'data')
-        self.rows=json.loads((root/'data/catalog.json').read_text(encoding='utf-8'))
+        self.questions_only=questions_only
+        self.dialog=None
+        if not questions_only:
+            self.data=Materials(root/'data')
+            self.rows=json.loads((root/'data/catalog.json').read_text(encoding='utf-8'))
         self.lock=threading.Lock()
         self.adapter=None
         path=root/'data/protected.json'
@@ -45,8 +48,24 @@ class Studio:
             extension=root/'docs/evidence/pt11/compiler11bb/extension.json'
         if self.child and extension.is_file():
             self.extension=verify_child(json.loads(extension.read_bytes()),self.child,path.read_bytes())
+        self.policy=root/'docs/evidence/pt11/questions11bc/policy.json'
+        self.extension_file=extension
         self.current=None
-        self.load('16521-free-8192')
+        if not questions_only:
+            self.load('16521-free-8192')
+
+    def questions(self,d):
+        if not self.extension or (not self.questions_only and self.child.parent!=self.row['token']):
+            raise ValueError('Für Rückfragen bitte das BB-Messlabor laden.')
+        if self.dialog is None:
+            from hashlib import sha256
+            from vibeweights.questions11bc import Conversation,read_policy
+            digest=sha256(self.extension_file.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+            if json.loads(self.extension_file.read_bytes())!=self.extension:
+                raise ValueError('Messlabor wurde geändert. Bitte neu starten.')
+            weights=read_policy(self.policy,digest)
+            self.dialog=Conversation(self.local/'notiz11bc.json',digest,self.extension['reader'],weights)
+        return self.dialog.execute(d['text'])
 
     def catalogue(self):
         items=dict(self.rows)
@@ -69,6 +88,7 @@ class Studio:
         candidate=Life.restore(self.data,m,a)
         if seal(*candidate.export())!=row['token'] or candidate.seed!=row['seed']:
             raise ValueError('Der Stand stimmt nicht mit seiner Prüfsumme überein.')
+        self.dialog=None
         self.model,self.current=candidate,key
         self.row=row
         return self.state()
@@ -89,7 +109,7 @@ class Studio:
 
     def state(self):
         s=self.model
-        return dict(lab=bool(self.extension and self.child.parent==self.row['token']),assimilated=bool(self.child and self.child.parent==self.row['token']),
+        return dict(questions=self.policy.is_file(),lab=bool(self.extension and self.child.parent==self.row['token']),assimilated=bool(self.child and self.child.parent==self.row['token']),
           language=options(self.root),current=self.current,row=self.row,rows=self.catalogue(),visits={k:v[0] for k,v in s.plan.stats.items()},
           latest=s.plan.record[-8:],words=list(s.work.known),aliases=s.user,
           voice_count=len(s.contests.get('voice',[])),attempts=sum(s.costs.values()),corrections=sorted(s.costs.items(),key=lambda x:-x[1])[:6],
@@ -109,6 +129,10 @@ class Studio:
 
     def handle(self,d):
         op=d['op']
+        if op=='chat' and d.get('reader')=='questions' and not d.get('legacy',False):
+            return self.questions(d)
+        if self.questions_only:
+            raise ValueError('Nur der Rückfragemodus ist geladen.')
         s=self.model
         if op=='state':
             return self.state()
@@ -290,5 +314,16 @@ if __name__=='__main__':
     a.add_argument('--port',type=int,default=0)
     a.add_argument('--no-browser',action='store_true')
     a.add_argument('--root',type=Path,default=ROOT)
+    a.add_argument('--questions',action='store_true',help='Lokaler Rückfragedialog über JSON-Zeilen')
+    a.add_argument('--personal',type=Path,help='Ablage für --questions')
     p=a.parse_args()
-    serve(p.root,p.port,not p.no_browser)
+    if p.questions:
+        studio=Studio(p.root,p.personal,questions_only=True)
+        for line in sys.stdin:
+            try:
+                reply=studio.handle(dict(op='chat',reader='questions',text=json.loads(line)))
+            except (ValueError,TypeError,KeyError,OSError) as exc:
+                reply=dict(kind='error',reply=str(exc))
+            print(json.dumps(reply,allow_nan=False),flush=True)
+    else:
+        serve(p.root,p.port,not p.no_browser)

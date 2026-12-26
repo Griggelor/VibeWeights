@@ -55,6 +55,8 @@ function wordlist(){
 function render(s,reset=false){
  S=s;const r=s.row;
  const listModes=$('reader').options;
+ listModes[5].disabled=!s.questions||!s.lab;
+ if(listModes[5].disabled&&$('reader').value==='questions')$('reader').value='local';
  listModes[4].disabled=!s.lab;
  if(!s.lab&&$('reader').value==='lab')$('reader').value='local';
  listModes[3].disabled=!s.assimilated;
@@ -108,14 +110,14 @@ clicked('cancel',()=>$('savebox').close());
 $('copy').onsubmit=e=>{e.preventDefault();$('savebox').close();api('save',{label:$('name').value},s=>{render(s);note('Kopie angelegt')})};
 function examples(){
  $('starters').replaceChildren();
- const texts=$('reader').value==='lab'?['Reinheit nach Dephasierung 0,5 0','CHSH 45 Grad 1','Messnotiz X Plus 10 % | 1 0 0','Filmszene 1 2']:['Umfang Rechteck 6 9','Wie groß ist die Fläche eines Dreiecks 8 5?','Was hast du gelernt?'];
+ const texts=$('reader').value==='questions'?['Wie weit fährt der Wagen in 3 Sekunden ohne Halt?', 'Versand Warenwert 25 €, Porto 4 €', 'Messnotiz X Plus | 1 0 0']:$('reader').value==='lab'?['Reinheit nach Dephasierung 0,5 0','CHSH 45 Grad 1','Messnotiz X Plus 10 % | 1 0 0','Filmszene 1 2']:['Umfang Rechteck 6 9','Wie groß ist die Fläche eines Dreiecks 8 5?','Was hast du gelernt?'];
  for(const txt of texts){
  const b=el('button',txt);b.type='button';b.onclick=()=>{$('question').value=txt;$('send').requestSubmit()};$('starters').append(b)
 }
 }
 examples();
 $('legacy').onchange=()=>{$('reader').disabled=$('legacy').checked;if($('legacy').checked)$('reader').value='local';examples()};
-$('reader').onchange=()=>{examples();if($('reader').value==='lab')note('Physikfragen, Messnotizen und gespeicherte Filmszenen');else if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
+$('reader').onchange=()=>{examples();if($('reader').value==='questions')note('Rückfragen · Angabe tempo 2 m/s, Korrektur tempo 3 m/s. Merken überschreibt die lokale Notiz.');else if($('reader').value==='lab')note('Physikfragen, Messnotizen und gespeicherte Filmszenen');else if($('reader').value==='child')note('Physikbeispiel „CHSH 0,25 1“. Angaben a und b von −1 bis 1.');else if($('reader').value!=='local')note('Experimenteller Vorschlag aus 38 Rechenwegen. Ergebnis prüfen.')};
 $('send').onsubmit=e=>{e.preventDefault();sendChat($('question').value.trim())};
 function sendChat(text,confirm=null){
  if(!text||waiting)return;
