@@ -1,0 +1,113 @@
+{
+  "start": "9e6bf8150aa9b5908ccac69947065f27fdb169b3",
+  "code": "a319c95c279431676dd2a811e4f805196ca1b7c1",
+  "cale": "a2c0a5f1e4fbc1ad5eaf836d8ae57fe6aa14ee4d",
+  "platform": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "machine": "x86_64",
+    "host": "Linux AMD EPYC 9V74, one OpenBLAS thread per study"
+  },
+  "tests": {
+    "local_native": {
+      "passed": 44,
+      "seconds": 4.48
+    },
+    "local_haswell": {
+      "passed": 44,
+      "seconds": 4.002
+    },
+    "github": {
+      "run": 52023642219,
+      "regression_job": 160853517810,
+      "passed": 1334,
+      "seconds": 103.828,
+      "failures": 0,
+      "skips": 0,
+      "studio_job": 160853518036,
+      "studio": "success",
+      "browser": true,
+      "note": "Actions targeting Node 20 run under Node 24."
+    }
+  },
+  "replay": {
+    "command": "PYTHONHASHSEED=222 python scripts/replay11bx.py --out tmp/final-bx --jobs 5",
+    "matched": 8,
+    "studies": [
+      {
+        "study": "receipt11bx",
+        "seconds": 57.95,
+        "exact_bytes": false,
+        "stable_sha256": "a6dfdb05a61c9c46ebb4ef56435c073b45f482315940784e0eeadf8b7f058b84",
+        "sha256": "351d9c618ebc00dcf295e2bc0fa2d7e515a9797f0cb63d58e6b8401c39c08727",
+        "note": "Final BX reader timings replace the pre-fix comparison target. Confirmed independently in another process. Seconds refer to the full replay."
+      },
+      {
+        "study": "separate11bz",
+        "seconds": 76.135,
+        "exact_bytes": true,
+        "stable_sha256": "1ee50ca49d5260d23118fb6e4170438860b91212967ea1a835e6a545f3d6504a",
+        "sha256": "e8d3dfc57e27aac67ea2b250047a37688fd1a857aac8d99ed6b58e9c63bde4f3"
+      },
+      {
+        "study": "subspace11ca",
+        "seconds": 56.404,
+        "exact_bytes": true,
+        "stable_sha256": "4629cbb3d6d0ad629bffa85d3a07ae3da1a9214a7b7f124e0d646bf3427b9fea",
+        "sha256": "d567aba19a23152c8bda937f3e82a09389c96a87e7eb2d10ef19c46ae30a586a"
+      },
+      {
+        "study": "permutations11cc",
+        "seconds": 63.617,
+        "exact_bytes": true,
+        "stable_sha256": "f252aed5ce9c0e414f90d75bdc8395b3eca0577ec916687c7dad9fd395074066",
+        "sha256": "97765af69e152762499d6aa37cef118e68702f93d555d92392e932388449f48e"
+      },
+      {
+        "study": "robust11ce",
+        "seconds": 122.792,
+        "exact_bytes": true,
+        "stable_sha256": "f741f9017adbf709cd99a7a46b7f96081ea94191afcfa4f0f27bb7b5bf8f6166",
+        "sha256": "ea08fce0b66272bac33256be6a5fe51e2b6dac7b63f8890d4bb76be7a5955926"
+      },
+      {
+        "study": "support11cd",
+        "seconds": 66.976,
+        "exact_bytes": true,
+        "stable_sha256": "1888a3eacfb49baca9e886c2f44a207435327a078b0617a0be5cd4797f528a13",
+        "sha256": "af6ddfff7f20a4e9924a1fbb373c327ac3765359ee588360aeda902dc2fbd6a7"
+      },
+      {
+        "study": "chain11cb",
+        "seconds": 51.84,
+        "exact_bytes": false,
+        "stable_sha256": "cbb4853d48fc8c74f1764709c445ad8f433af6892663c3a5a64ffcd3de9c6f05",
+        "sha256": "cacacd41d232909b6ca9166a7ec87454757ec29694f6b76e8148e1aa23188d2b"
+      },
+      {
+        "study": "carve11by",
+        "seconds": 66.68,
+        "exact_bytes": true,
+        "stable_sha256": "ec21e85c6377d70ce609e2e63b44d65fcb52632a23518a489a197bb5b5850c59",
+        "sha256": "9eb5e14d5f74f0f9e03d6341932ebb040fa09724544f31b5a48cf05b47c70966"
+      }
+    ]
+  },
+  "cross_checks": {
+    "bx_by_bw_lines": 40,
+    "ce_models": 40,
+    "ce_memory": 303829,
+    "ce_given": 307198,
+    "ce_unchanged_in_swaps": 46019
+  },
+  "findings": [
+    "First regression failed on the Haswell BLAS tail. Matched original GEMM positions with zero rows and repeated the full comparison.",
+    "CA pairing initially relied on sorted objects. Partners are now assigned by class and tested after permutation.",
+    "BX rechecks provenance after review.",
+    "CE uses random extra observations, 12 balanced anchors and known objects. Experiments apply one edit at a time."
+  ],
+  "limits": [
+    "No Qwen generation, Apple MLX, Strix or live profile test. Six prior AY voices for BX/BY. No independent new speakers.",
+    "Synthetic BZ to CE tasks, repeated queries per learner. No proof of erasure, free reasoning, or independent fact editing."
+  ]
+}

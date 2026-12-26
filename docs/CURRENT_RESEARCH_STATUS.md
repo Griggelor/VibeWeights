@@ -1,4 +1,6 @@
-# Current research status · PT11BW
+# Current research status · PT11CE
+
+> **PT11BX–CE.** [Current handoff](MODULAR_COMPETENCE_TRANSFER.md) · [Evidence behind Cale](CALE_TRANSFER.md) · [Acoustic revisions](PT11BX_RESULTS.md) · [Controlled interventions](PT11CC_RESULTS.md) · [Reproduce](COURSE11BX.md) · [Roadmap](ACTIVE_ROADMAP.md). In a controlled four-class task, 60 extra observations helped apply a remapping learned from 12 example pairs. Accuracy across the final conditions rose from 86.79% to 98.90%. These are repeated queries in 20 synthetic worlds. Neither knowledge erasure nor a general reasoning core is established. Studio defaults remain unchanged.
 
 > **26 December 2026.** [Current handoff](MODULAR_COMPETENCE_TRANSFER.md) · [Results and controls](PT11BP_RESULTS.md) · [Multi-head routing](PT11BW_RESULTS.md) · [Roadmap](ACTIVE_ROADMAP.md) · [Reproduction](COURSE11BP.md). The current experiments separate transfer, retention, partner selection and the cost of routing. The reports below describe earlier milestones. See the [development log](DEVELOPMENT_LOG.md) for all intermediate rounds.
 

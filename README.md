@@ -1,8 +1,10 @@
 # VibeWeights
 
+> **PT11BX–CE.** [Current handoff](docs/MODULAR_COMPETENCE_TRANSFER.md) · [Evidence behind Cale](docs/CALE_TRANSFER.md) · [Acoustic revisions](docs/PT11BX_RESULTS.md) · [Controlled interventions](docs/PT11CC_RESULTS.md) · [Reproduce](docs/COURSE11BX.md) · [Roadmap](docs/ACTIVE_ROADMAP.md). In a controlled four-class task, 60 extra observations helped apply a remapping learned from 12 example pairs. Accuracy across the final conditions rose from 86.79% to 98.90%. These are repeated queries in 20 synthetic worlds. Neither knowledge erasure nor a general reasoning core is established. Studio defaults remain unchanged.
+
 > **PT11BP–BW · 26 December 2026.** [Selective upgrades](docs/PT11BP_RESULTS.md) · [Competing specialists](docs/PT11BW_RESULTS.md) · [Transfer across architectures](docs/PT11BR_RESULTS.md) · [Reproduce](docs/COURSE11BP.md) · [Current roadmap](docs/ACTIVE_ROADMAP.md). All 23 accepted acoustic upgrades could be reverted after further learning. A separately calibrated veto retained about 93% of the unprotected team's gain on three learned voices while reducing interference on an unfamiliar voice. These are exploratory lab results on six reused speakers. Studio defaults remain unchanged.
 
-> **Research priority.** [Modular competence transfer and current handoff](docs/MODULAR_COMPETENCE_TRANSFER.md). Next, bind upgrade review, routing and selective rollback to one revision and avoid redundant inference.
+> **Research priority.** [Modular competence transfer and current handoff](docs/MODULAR_COMPETENCE_TRANSFER.md). Next, revise one fact while retaining other objects with the same original property. Test multiple independent edits and selective rollback.
 
 > **PT11BO · 26 December 2026.** [Measurements](docs/PT11BO_RESULTS.md) · [Run locally](docs/COURSE11BO.md) · [Roadmap](docs/ACTIVE_ROADMAP.md). A small decision rule learned from earlier vocabularies reduced wrong suggestions from eight to three on the second disjoint list, while leaving four more avoidable gaps. For one use, local decisions cost less than asking for help. Two learners with the same frozen base can exchange a speech specialist in 5,232 bytes. The transfer improved recognition of a new voice and lost some previous correct answers. Both paths remain offline experiments.
 

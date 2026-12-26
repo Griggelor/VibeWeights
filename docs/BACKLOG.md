@@ -1,20 +1,29 @@
-# VibeWeights · Backlog nach PT11BW
+# VibeWeights · Backlog nach PT11CE
 
-**26. Dezember 2026 · Sechste Entwicklungsrunde** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
+**26. Dezember 2026 · Siebte Entwicklungsrunde** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
 
 [Ergebnisse BC bis BK](PT11BC_RESULTS.md) · [Nachbau](COURSE11BC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/807bd4995c402217ec4019968a8cd8d239e1aae2). 13 von 18 Vergleichsaufgaben sind im Pilotmaßstab untersucht. Ein Haken bezeichnet einen abgeschlossenen Versuch einschließlich negativer Befunde. Er ist keine Freigabe für die aktive Population. Alle fünf offenen Pakete haben erste Messergebnisse. Die [zweite Runde BL](PT11BL_RESULTS.md) vertieft vier der offenen Pakete. [Wiederholung](COURSE11BL.md) und [Protokolle](evidence/pt11/continuity11bl/) sind verfügbar. Die Prüfung des Laborzugangs ist als Teil von BK1 bestanden. Keine der fünf Gesamtaufgaben ist vollständig belegt.
 
 Die [Arbeitsteilung](ACTIVE_ROADMAP.md#arbeitsteilung-im-projekt) gilt für alle Aufgaben. In den Versuchsberichten Vorgaben des Projektinitiators, Beiträge von ChatGPT und selbst entstandene Fähigkeiten getrennt belegen.
 
-## Aktiver Einstieg nach PT11BW
+## Aktiver Einstieg nach PT11CE
 
-**26. Dezember 2026 · Forschungsstand PT11BP bis PT11BW.** [Code 90e30297](https://github.com/Griggelor/VibeWeights/commit/90e30297c5f05f26edfb33ddd70dc3609c9b238e) · [GitHub-Prüfung](https://github.com/Griggelor/VibeWeights/actions/runs/52020319255) · [Nachbau](COURSE11BP.md) · [Prüfprotokoll](evidence/pt11/upgrade11bp/verification.json). Studio und die aktive Population bleiben unverändert. Alle neuen Messungen sind Laborversuche mit bereits bekannten Daten.
+**Forschungsstand PT11BX bis PT11CE.** [Code a319c95c](https://github.com/Griggelor/VibeWeights/commit/a319c95c279431676dd2a811e4f805196ca1b7c1) · [1.334 Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52023642219) · [Alle acht Versuche](COURSE11BX.md) · [Prüfprotokoll](evidence/pt11/receipt11bx/verification.json) · [Cale und Übertragbarkeit](CALE_TRANSFER.md). Studio und die aktive Population bleiben unverändert.
 
-**Als Nächstes PT11BX.** Den geprüften Mehrkopfpfad aus BW mit der Übernahmeprüfung und dem Journal aus BP verbinden. Gewichte und Zuständigkeitsprüfung müssen für den gesamten Lebenszyklus dieselbe Revision haben. Eine Änderung nach der Prüfung muss die Zusage ungültig machen. Beim Rückbau müssen alle später unabhängig gelernten Zustände erhalten bleiben. Gleichzeitig nur einmal die gemeinsame innere Darstellung berechnen und den Ausgang erst nach endgültiger Auswahl ausführen. Gegen den unveränderten BW-Leser und die einfache BO-Auswahl auf denselben Aufgaben prüfen. Neue Personen und natürliche Zuordnungen bleiben für eine Bestätigung erforderlich.
+**Als Nächstes PT11CF.** Ein einzelnes bekanntes Objekt korrigieren, während andere Objekte mit demselben bisherigen Wert unverändert bleiben. Auch die neuen Nachbarn im Zielwert und widersprechende aktuelle Angaben kontrollieren. Auf bekannten und neuen Formulierungen vor und nach weiteren Korrekturen messen. Mehrere unabhängige Änderungen speichern, selektiv widerrufen und gegen getrennt aufgebauten Kontrollstand prüfen. Eine lokale Ausnahmetabelle, ein vollständiger Lernschritt, eine gezielte Zeilenänderung und der Eingriff in gelernte Richtungen erhalten dieselbe Information. Vorab Kosten, verfügbare Aufsicht, Zieltreffer und tolerierte Bruttoverluste festschreiben. Kein Eingriff in den Weltbildkern.
 
-- [ ] **BX1 · Gemeinsamer Empfänger.** Vorher, nachher und im Widerruf gemeinsame Zuordnung von Kopf, Filter, Platz und Revision prüfen. Unterbrochener Wechsel, konkurrierende Aufnahme, veraltete Prüfung, doppelte Lieferung, verändertes Veto, falsche Basis und überlappende Gruppen. Später unabhängig Gelerntes und geschützte Zustände in jeder Gegenprobe kontrollieren.
-- [ ] **BX2 · Rechenpfad.** Aufwand in BW pro 900 Fälle rund 22 ms statt 4 ms Prozess-CPU. Frühe Auswahl mit gemeinsamem Eingang gegen alle Besitzer, Wahrscheinlichkeiten und konkrete Endergebnisse von BW prüfen. Einen besonderen Behandlungspfad für seltene numerische Gleichstände nur bei reproduziertem Bedarf erwägen.
-- [ ] **BX3 · Unabhängigkeit.** Neue Stimmen und natürliche Paarungen, aufteilungssichere Übungen, gleiche Arbeits- und Informationsbudgets für Transfer und lokales Nachlernen. Prüfung nach weiteren Fachwechseln. Strix-Halo-Messung, freie generative Sprache und echte persönliche Profile stehen aus.
+- [ ] **CF1 · Selektive Korrektur.** Objekt statt Klasse. Gleiche Ausgangseigenschaft, ähnliche Merkmale, Umformulierung, unbekannte Objekte und bisher richtige Nachbarantworten prüfen. Beste einfache Methode als Vergleich. Betroffene Beispiele nach Herkunft und Geltungsbereich trennen.
+- [ ] **CF2 · Beständigkeit.** Korrekturen mit zeitlicher Gültigkeit, späterer unabhängiger Lektion und selektivem Entzug. Nach Neustart jeden Stand gegen einen Neuaufbau messen. Abhängige Änderungen vor dem Entzug erkennen. Die Versuche CC bis CE begannen stets von einer unveränderten Kopie.
+- [ ] **CF3 · Sprache und Skalierung.** Übertragbarkeit auf einen echten Sprachpfad mit widersprechendem Kontext testen. Elternmodell, allgemeine Verkleinerung, zufällige Maske, spezialisierte Auswahl und einfacher Unterricht. Neue Autoren und Aufgaben, freie Antwort, Auswahl, Wahrscheinlichkeit und begründete Enthaltung getrennt erfassen. PLE und gemeinsame Basis vollständig bilanzieren. [Cale-Prüfung](CALE_TRANSFER.md).
+- [ ] **BX3 · Unabhängigkeit.** Neue Stimmen und natürliche Paarungen, Transfer gegen die gleiche lokale Lernmenge. Strix Halo, Energie, reale Profile und generative Sprache bleiben offen. Konservativen Empfänger auf entgangenen Nutzen prüfen, ohne die Kontrollfälle zum Training zu verwenden.
+
+## PT11BX bis PT11CE · Abgeschlossene Laborversuche
+
+- [x] **BX1 und BX2.** [Gemeinsame Aufnahme und Ausführung](PT11BX_RESULTS.md), beide Ausweichpfade, konkurrierende Autoren, Absturz, Rücknahme und Vergleich der Wahrscheinlichkeiten.
+- [x] **BY.** [Spuren und vier Bit](PT11BY_RESULTS.md). Ein einfaches quantisiertes Update ist die stärkere Alternative. Kein genereller Vorteil der Auswahl weniger Zeilen.
+- [x] **BZ und CA.** [Entfernung und Änderung](PT11BZ_RESULTS.md). Verdeckte Restinformation trotz Ausgabeverlust. Keine belegte Löschung.
+- [x] **CB.** [Befehlsfolgen](PT11CB_RESULTS.md) bis 21 Schritte nach selektivem Transfer. Vergleichstabelle gleich gut.
+- [x] **CC, CD und CE.** [Vier Eigenschaften mit 24 Permutationen](PT11CC_RESULTS.md), getrennte Budgets, zufällige Zusatzbeobachtungen und vermischte Eingaben.
 
 ## PT11BP bis PT11BW · Durchgeführte Versuche
 
