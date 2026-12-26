@@ -1,4 +1,6 @@
-# Development status · PT11BC–BK pilots
+# Development status · PT11BL
+
+> **PT11BL · 26 December 2026.** [Review and results](PT11BL_RESULTS.md) · [Try session learning](COURSE11BL.md) · [Roadmap](ACTIVE_ROADMAP.md). Studio can verify a continued learner against the original and restore lab access for one session. In 2,048 mixed synthetic tasks with a sudden shift, an optional question selector required 3,460 replies versus 3,571 for the frozen policy. Both solved every task. A cumulative counter did better under stable conditions. The new language parser passed 27 of 27 familiar cases but only 2 of 18 independently written cases. It stays disabled.
 
 > **PT11BC–BK · 26 December 2026.** [Results](PT11BC_RESULTS.md) · [Try the offline dialogue](COURSE11BC.md) · [Open work](BACKLOG.md). The optional Studio reader solved 185 of 185 structured cases that could be resolved with one answer or less. All 13 gains over the preselected control came from shipping fees. A separate experimental reader handled 13 of 18 new natural-language cases and made one unsupported claim. PT11BB remains the reference. The experiments do not establish self-improvement across generations.
 

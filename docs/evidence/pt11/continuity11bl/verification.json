@@ -1,0 +1,253 @@
+{
+  "date": "2026-12-26",
+  "base": "cdea7e464c5c7709ca39c9b3ff221a20672f86e4",
+  "tested": "375cfd2a11ce462b66c116810337bd72423205a7",
+  "scope": "Studio, continuation, laboratory, questions and evaluation. Offline experiments only.",
+  "review": {
+    "before": {
+      "test_boolean_is_not_a_measurement": "fail",
+      "test_saved_note_has_strict_schema": "fail",
+      "test_study_does_not_count_an_injected_boolean": "fail",
+      "test_failed_training_does_not_depend_on_rereading_original": "fail",
+      "test_failed_training_keeps_unsaved_dialog": "fail",
+      "test_lab_keeps_arithmetic_words": "pass",
+      "test_lab_preserves_units": "pass",
+      "test_lab_rejects_conflicts_even_with_confirmation": "fail",
+      "test_metadata_must_match_restored_plan": "fail",
+      "test_stale_requests_neither_switch_nor_publish_nor_revoke": "fail"
+    },
+    "after": {
+      "test_boolean_is_not_a_measurement": "pass",
+      "test_saved_note_has_strict_schema": "pass",
+      "test_study_does_not_count_an_injected_boolean": "pass",
+      "test_failed_training_does_not_depend_on_rereading_original": "pass",
+      "test_failed_training_keeps_unsaved_dialog": "pass",
+      "test_lab_keeps_arithmetic_words": "pass",
+      "test_lab_preserves_units": "pass",
+      "test_lab_rejects_conflicts_even_with_confirmation": "pass",
+      "test_metadata_must_match_restored_plan": "pass",
+      "test_stale_requests_neither_switch_nor_publish_nor_revoke": "pass"
+    },
+    "before_verdict": "FAIL",
+    "after_verdict": "PASS WITH RESIDUAL RISKS"
+  },
+  "local": {
+    "os": "Linux",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pt11_subset": 138,
+    "included_bl": 35,
+    "separate_real_studio_and_lineage": [
+      7,
+      3
+    ],
+    "unchanged_routes": 378
+  },
+  "github": {
+    "run": 51997280474,
+    "full_pt11": 1114,
+    "includes_local_subset": true,
+    "steps": [
+      {
+        "job": "regression",
+        "job_id": 160769010570,
+        "conclusion": "success"
+      },
+      {
+        "job": "studio",
+        "job_id": 160769010808,
+        "conclusion": "success"
+      }
+    ],
+    "browsers": [
+      "browser11bl.py",
+      "browser11bc.py",
+      "browser11bb.py",
+      "browser11ba.py",
+      "browser11ay.py"
+    ],
+    "outcome": "success",
+    "prior_runs": [
+      {
+        "run": 51996723729,
+        "studio": "failed",
+        "reason": "BC test consumed preview response"
+      },
+      {
+        "run": 51996936039,
+        "studio": "success",
+        "regression": "success"
+      }
+    ]
+  },
+  "exclusions": [
+    "physical Strix Halo",
+    "Windows package",
+    "network teacher",
+    "long-term retention",
+    "generative transfer",
+    "full repository audit"
+  ],
+  "artifacts": [
+    {
+      "path": "docs/evidence/pt11/continuity11bl/assistant11bl.json",
+      "size": 32793,
+      "sha256": "b0ea0eba86ce3677b46f6276e48806f49d96df870702d8bb392bbd8d4d04c55a"
+    },
+    {
+      "path": "docs/evidence/pt11/continuity11bl/assistant11bl_hybrid.json",
+      "size": 16733,
+      "sha256": "7fd3ec2b15ee68391af979b3e3dba7d6b3d836da195da0dd82872eb36dfc531a"
+    },
+    {
+      "path": "docs/evidence/pt11/continuity11bl/blind11bl.json",
+      "size": 6405,
+      "sha256": "71c534c2d607bc82e0973e9e798b0f62b0bb3fb2985df01d9b31bd27fcfd4f8a"
+    },
+    {
+      "path": "docs/evidence/pt11/continuity11bl/continuity11bl.json",
+      "size": 521,
+      "sha256": "782d4c391933a841722a496ec1beeb9c58f320c7c6cabdb9df219f36a8b30b2b"
+    },
+    {
+      "path": "docs/evidence/pt11/continuity11bl/mixed11bl.json",
+      "size": 13514,
+      "sha256": "3431336c183848d0fbe5a8deec7b2d8e80799ba568e9ffd565ef3b2f13a78e29"
+    },
+    {
+      "path": "docs/evidence/pt11/continuity11bl/outcomes11bl.json",
+      "size": 5703,
+      "sha256": "c1d7deb883980f6bf3123f08ae6cb2257f7c1dd4a847daed16821abbec53e9af"
+    },
+    {
+      "path": "docs/evidence/pt11/continuity11bl/reading11bl.json",
+      "size": 13144,
+      "sha256": "60cddcf03663e0ccf470c43c48b7487601a5842f72c94245dbdcef5faa771306"
+    },
+    {
+      "path": "docs/evidence/pt11/continuity11bl/replay11bl.json",
+      "size": 410,
+      "sha256": "92322a06d41cc91f9342946680cf5eb8a8c565126741afd57d63aa678435e142"
+    },
+    {
+      "path": "scripts/assistant11bl.py",
+      "size": 12833,
+      "sha256": "c751191d2314e1825a855031c162b02ceb375b05f24e42d8f3bd2fa084e2fde6"
+    },
+    {
+      "path": "scripts/blind11bl.py",
+      "size": 3260,
+      "sha256": "9bb3dc9a2649aa43578486dfcd2fb6e65a8ea053122ed22c2e3a76c6eec9c6c0"
+    },
+    {
+      "path": "scripts/continuity11bl.py",
+      "size": 3497,
+      "sha256": "af4c1987163f60111ea4f751811fa9e8488fe5af9505070a35fdb7ff37610d27"
+    },
+    {
+      "path": "scripts/mixed11bl.py",
+      "size": 4982,
+      "sha256": "4b0e18fea41ca7534ff22d93cddae6eadb771359f42f1da1839aeed673537d25"
+    },
+    {
+      "path": "scripts/outcomes11bl.py",
+      "size": 6801,
+      "sha256": "a5a109de1bcc62af1f6291b90f455c638a409f97a73663cb5459c11f482c3177"
+    },
+    {
+      "path": "scripts/reading11bl.py",
+      "size": 3001,
+      "sha256": "7754c0f643f79cd194406957ed93cdecda3b5a5fa4db35e7e6323352b953e461"
+    },
+    {
+      "path": "scripts/replay11bl.py",
+      "size": 2896,
+      "sha256": "44b2d2b57e019720fdd567393d9ed5c40acdea20644a6cfd7425df850f078942"
+    },
+    {
+      "path": "scripts/studio11ay.py",
+      "size": 20148,
+      "sha256": "748fbcfe463339c33c8ad4d026b444a5fa01e811e05221d31895b43cac80574e"
+    },
+    {
+      "path": "src/vibeweights/assistant11bl.py",
+      "size": 14343,
+      "sha256": "45870212906b8f4cb7865bdc7fe13b97646abf7e9551aab124f70f66e3cdbdb1"
+    },
+    {
+      "path": "src/vibeweights/continuity11bl.py",
+      "size": 3591,
+      "sha256": "e91176ac5a8f93a8a8f3e811dbfdee5e7f91652ab4ceb8983171e88c5f528301"
+    },
+    {
+      "path": "src/vibeweights/outcomes11bl.py",
+      "size": 2788,
+      "sha256": "a5d11de856b950f57859002660c4f97c44f3ae3761127d97607c452948e667ca"
+    },
+    {
+      "path": "src/vibeweights/practice11bl.py",
+      "size": 2051,
+      "sha256": "eca5768055eec7d3c719e6f89408e1be33a7f2196c88a75bb0eb81fe6097a6e7"
+    },
+    {
+      "path": "src/vibeweights/reading11bl.py",
+      "size": 14115,
+      "sha256": "ae6a7f6c0acb0c6db65487aaa79e8305bd394c8449c2cca594300cb52aa27635"
+    },
+    {
+      "path": "studio/index.html",
+      "size": 7967,
+      "sha256": "d4d24b37503b45086da37c6ef9ed77eda5bd5814baa7d35b359aa1d6fb519953"
+    },
+    {
+      "path": "studio/ui.js",
+      "size": 16854,
+      "sha256": "ba441f0de85ecd5ea454998ab182b1b585ca3d220f4ef50dfe232b2479d65df7"
+    },
+    {
+      "path": "tests/browser11bc.py",
+      "size": 3448,
+      "sha256": "32cd599d0f3c697fadae4c691e8fcf07479902991456ffed2b9423903a56b79f"
+    },
+    {
+      "path": "tests/browser11bl.py",
+      "size": 3740,
+      "sha256": "ce936eefc03b843d0d2f76ac86c6ab4740fde1a4fedd309bd83442ca029f1948"
+    },
+    {
+      "path": "tests/independent11bl.json",
+      "size": 4448,
+      "sha256": "ef5fa33579296e45d23f7fd16ffff11d8d23c2f2cbcb4ed7ea9c86c3148ef5f5"
+    },
+    {
+      "path": "tests/lineage11bl.py",
+      "size": 2089,
+      "sha256": "811844b5e5464145ee46cca2cf3de1f03353ae21ce16198fcaa670d5da7fb87d"
+    },
+    {
+      "path": "tests/reviewstudio11bl.py",
+      "size": 6810,
+      "sha256": "53aad2d4c578d77f6906a26cab71af3cc284a53a20acfeb30d1c744be3039117"
+    },
+    {
+      "path": "tests/test_assistant11bl.py",
+      "size": 11978,
+      "sha256": "f9fedbfb4230dc53217dbda3653c41e339df0253400b437cf01c539037b82cb5"
+    },
+    {
+      "path": "tests/test_continuity11bl.py",
+      "size": 8508,
+      "sha256": "9a9a9e066c01162f28b017a188b695cc6743d4807233c7f4f5f3c4114ffcf112"
+    },
+    {
+      "path": "tests/test_reading11bl.py",
+      "size": 7336,
+      "sha256": "11bdeeb6ff0633e2154a022412296e459562458437a415848ff0d835588931d9"
+    },
+    {
+      "path": "tests/test_review11bl.py",
+      "size": 2558,
+      "sha256": "ea1500f64b3c1497d8ec951febec6566c1db31956a849d5785efa9039ab0d591"
+    }
+  ]
+}
