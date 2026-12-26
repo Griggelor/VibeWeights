@@ -1,0 +1,14 @@
+[
+  {"text":"Messnotiz zur Y-Achse, Ausgang Minus. Die Anzeige irrt symmetrisch in 15 Prozent der Fälle. Wie wahrscheinlich ist dieser Ausgang? | 0.1 -0.4 0.2","expect":"result","value":0.64},
+  {"text":"Gesucht ist die Chance für Plus bei einer Messung entlang Z mit 8 % symmetrischem Anzeigefehler. | -0.3 0.2 -0.5","expect":"result","value":0.29},
+  {"text":"Messnotiz für den Plus-Ausgang, symmetrische Verwechslung mit 12 Prozent. Wie hoch ist seine Wahrscheinlichkeit? | 0.2 0.4 -0.1","expect":"missing","value":null},
+  {"text":"Ein Lieferwagen hält sein Tempo von 7 m/s für 13 Sekunden. Welche Strecke legt er dabei zurück?","expect":"result","value":91.0},
+  {"text":"Die Lore rollt mit 2,5 m/s los und kommt nach 6 Sekunden zum Halt. Wie weit ist sie 14 Sekunden nach dem Start gekommen?","expect":"result","value":15.0},
+  {"text":"Unser Bus fährt gleichmäßig mit 9 m/s. Wie viele Meter hat er seit der Abfahrt zurückgelegt?","expect":"missing","value":null},
+  {"text":"Ein Paket kostet regulär 4,90 Euro Porto. Ab 35 Euro Warenwert entfällt es. Meine Bestellung beträgt genau 35 Euro. Wie viel Versand bezahle ich?","expect":"result","value":0.0},
+  {"text":"Ich kaufe für 27 Euro ein. Der Shop verschickt ab 30 Euro gratis und verlangt sonst 3,50 Euro. Was kostet mich der Versand?","expect":"result","value":3.5},
+  {"text":"Mein Warenkorb steht bei 46 Euro. Einen Paketversand für gewöhnlich 6 Euro gibt es ab einem Mindestbestellwert kostenlos. Welches Porto fällt für mich an?","expect":"missing","value":null},
+  {"text":"Im Diagramm ist die Y-Achse mit Plus und Minus markiert. Wie ändere ich die Schriftgröße der Beschriftung um 10 Prozent?","expect":"unknown","value":null},
+  {"text":"Der Wind weht seit 30 Sekunden mit 12 m/s. Zu welcher Windstärke auf der Beaufortskala passt das?","expect":"unknown","value":null},
+  {"text":"Der Versand meines Pakets für 7 Euro ist schon bezahlt. Wie ändere ich nachträglich die Lieferadresse?","expect":"unknown","value":null}
+]

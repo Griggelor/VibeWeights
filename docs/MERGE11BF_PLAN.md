@@ -1,0 +1,17 @@
+# PT11BF2 · Vorabplan für spektrale Zusammenführung
+
+Diagnose am BF1-Aufbau ab 9826846190, vor dem eigenen BF2-Training und ohne Zugriff auf Ergebnisse der BF2-Aufgaben. BF1 und BD nutzen dieselben Sprachmuster. Keine unabhängige Bestätigung. Ausgangspunkt sind drei private Residuen auf identischer BB-Basis mit denselben 50 geordneten Ein- und Ausgangsachsen. Kein Eingriff in Eltern, Dialog oder Weltbild.
+
+## Hypothese und Kontrollen
+
+Eine andere Verteilung der Energie im gleichen Spektralraum erhält mehr richtige Fachentscheidungen. Die Gegenhypothese ist, dass Mitteln oder direkter Unterricht ausreichen oder ungenutzte Singulärrichtungen das Ergebnis verändern. Vier Starts 12101–12104. Je 96 Sollwerte und 96 Updates, drei Fachänderungen Rang vier oder eine gemeinsame Rang zwölf. Nach Zusammenführung maximal Rang zwölf und 1.200 Float64-Werte als Faktorbudget. Keine Gleichsetzung von Rechenzeit und Updates. CPU-Grenze 120 s. BB, fortlaufender und verschränkter direkter Unterricht, Kooperation durch Wahrscheinlichkeitsmittel, Mittelung, TSV, Gleichverteilung und DESA vergleichen. Reihenfolge der Fachblöcke 0,1,2. Nachträglich noch acht Beispiele aus dem ersten Lernblock bei gleicher Ranggrenze wiederholen und Schäden ermitteln.
+
+Grundlage sind [Zhao et al., Anhang B](https://arxiv.org/html/2612.39741v2) und das geprüfte [Originalmodul](https://github.com/bjzhb666/DESA/blob/9e9cafcdb064228f23549d5d059948ff7fad0a2a/desa.py). Eigene NumPy-Rechnung mit polaren Faktoren per SVD und abschließender Energienormierung. Keine Übernahme oder Ausführung fremden Codes. TSV mit Exponent 0, Gleichverteilung mit 1, DESA mit 1,5 und vorab festem Mindestanteil 0,88 der ursprünglichen Energie des stärksten Spenders, globaler Faktor 1. Die Wahl des stärksten Spenders ist eine lokale Annahme. Der Originalversuch bestimmt die gefährdete Domäne auf Entwicklungsdaten.
+
+Für die Vergleichsrechnung gemäß Dimensionsregel jeweils 16 Richtungen je Spender einschließlich numerischer Nullrichtungen. Gegenprobe mit den vier belegten Richtungen je Fach. Zeilen und Spalten gemeinsam permutieren und nach dem Zusammenführen zurückdrehen. Eine relative Änderung über 1e-8 oder ein veränderter Trefferstand sperrt die Interpretation als alleinigen Effekt der Energieverteilung. Bei echter Rangdefizienz des gemeinsamen Rahmens konservativ sperren. Vektoren und zu kleine Dimensionen ausdrücklich als Mittelung behandeln. Verwechselte Achsen, falsche Basis, identische, gegensätzliche, leere, extreme und nicht endliche Änderungen prüfen.
+
+Zusätzliche explorative Mutation der Verteilung nur im kompakten Raum. Zwei Generationen mit je sechs Verschiebungen zwischen Paaren um zunächst 0,1 und dann 0,05, Start bei Gleichverteilung. Auswahl nach geringster mittlerer Kreuzentropie auf 24 separaten Entwicklungsfragen aus den Bezeichnungen der BB-Köpfe. Diese Variante erhält Zusatzinformation und zählt separat. Alle anderen Parameter bleiben unverändert.
+
+## Entscheidung
+
+Nach isoliertem Neustart ohne Spender auf den 96 BF1-Prüfaufgaben jede Fachgruppe einzeln gegen unabhängige Dichtematrix prüfen, mit der BF1-Auswertung abgleichen. Je Lauf mindestens zwei zusätzliche Treffer gegenüber der stärksten regulären Kontrolle, keine zusätzlichen Verluste gegenüber der verlustärmsten trainierten Kontrolle, kein Rückgang beim schwächsten Fach und stabile Achsen wären Voraussetzungen für eine weitere Bestätigungsrunde. Keine Übernahme auf dieser Diagnose. Ausgefallene Pfade und Unterschiede zur Publikation ausdrücklich berichten.
