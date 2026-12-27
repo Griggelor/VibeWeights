@@ -1,6 +1,8 @@
-# Development status · PT11BO
+# Development status · PT11CM
 
-> **Research priority · 26 December 2026.** [Modular competence transfer and PT11BP handoff](MODULAR_COMPETENCE_TRANSFER.md) · [Roadmap](ACTIVE_ROADMAP.md). The next proposed experiment replaces one specialist on a shared base and tests whether reverting that upgrade preserves later independent learning.
+> **27 December 2026 · PT11CF–CM.** [Handoff](MODULAR_COMPETENCE_TRANSFER.md) · [Run the offline experiment](COURSE11CF.md) · [Results and controls](PT11CL_RESULTS.md) · [GitHub checks](https://github.com/Griggelor/VibeWeights/actions/runs/52091886742). The recipient reuses two learned transitions from an existing VibeWeights network. Four to six endpoint answers were enough to find and verify each of 48 compatible symbol mappings in a four-state machine. A lookup table ties its performance. [The Cale experiment](PT11CH_RESULTS.md) used a manually identified inference in one archived response. No Qwen weights were imported. The actual 5.9B MLX run is pending. Studio and the active population are unchanged.
+
+> **Research priority · 26 December 2026.** [Modular competence transfer, initial PT11BP plan](MODULAR_COMPETENCE_TRANSFER.md) · [Roadmap](ACTIVE_ROADMAP.md). The initial experiment proposed replacing a specialist on a shared base and testing whether reverting that upgrade preserved later independent learning.
 
 > **PT11BO · 26 December 2026.** [Measurements](PT11BO_RESULTS.md) · [Run locally](COURSE11BO.md) · [Roadmap](ACTIVE_ROADMAP.md). A small decision rule learned from earlier vocabularies reduced wrong suggestions from eight to three on the second disjoint list, while leaving four more avoidable gaps. For one use, local decisions cost less than asking for help. Two learners with the same frozen base can exchange a speech specialist in 5,232 bytes. The transfer improved recognition of a new voice and lost some previous correct answers. Both paths remain offline experiments.
 

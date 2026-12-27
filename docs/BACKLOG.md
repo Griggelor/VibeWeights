@@ -1,21 +1,33 @@
-# VibeWeights · Backlog nach PT11CE
+# VibeWeights · Backlog nach PT11CM
 
-**26. Dezember 2026 · Siebte Entwicklungsrunde** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
+**27. Dezember 2026 · Forschungsstand PT11CM** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
 
 [Ergebnisse BC bis BK](PT11BC_RESULTS.md) · [Nachbau](COURSE11BC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/807bd4995c402217ec4019968a8cd8d239e1aae2). 13 von 18 Vergleichsaufgaben sind im Pilotmaßstab untersucht. Ein Haken bezeichnet einen abgeschlossenen Versuch einschließlich negativer Befunde. Er ist keine Freigabe für die aktive Population. Alle fünf offenen Pakete haben erste Messergebnisse. Die [zweite Runde BL](PT11BL_RESULTS.md) vertieft vier der offenen Pakete. [Wiederholung](COURSE11BL.md) und [Protokolle](evidence/pt11/continuity11bl/) sind verfügbar. Die Prüfung des Laborzugangs ist als Teil von BK1 bestanden. Keine der fünf Gesamtaufgaben ist vollständig belegt.
 
 Die [Arbeitsteilung](ACTIVE_ROADMAP.md#arbeitsteilung-im-projekt) gilt für alle Aufgaben. In den Versuchsberichten Vorgaben des Projektinitiators, Beiträge von ChatGPT und selbst entstandene Fähigkeiten getrennt belegen.
 
-## Aktiver Einstieg nach PT11CE
+## Aktiver Einstieg nach PT11CM
 
-**Forschungsstand PT11BX bis PT11CE.** [Code a319c95c](https://github.com/Griggelor/VibeWeights/commit/a319c95c279431676dd2a811e4f805196ca1b7c1) · [1.334 Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52023642219) · [Alle acht Versuche](COURSE11BX.md) · [Prüfprotokoll](evidence/pt11/receipt11bx/verification.json) · [Cale und Übertragbarkeit](CALE_TRANSFER.md). Studio und die aktive Population bleiben unverändert.
+**27. Dezember 2026 · PT11CF bis CM.** [Einstieg und Nachbau](COURSE11CF.md) · [Code cae07d52](https://github.com/Griggelor/VibeWeights/commit/cae07d521975168b300e68c244d08319a427beba) · [1.399 Regressionstests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52091886742). Aktive Population, Studio und Weltbildkern bleiben unverändert.
 
-**Als Nächstes PT11CF.** Ein einzelnes bekanntes Objekt korrigieren, während andere Objekte mit demselben bisherigen Wert unverändert bleiben. Auch die neuen Nachbarn im Zielwert und widersprechende aktuelle Angaben kontrollieren. Auf bekannten und neuen Formulierungen vor und nach weiteren Korrekturen messen. Mehrere unabhängige Änderungen speichern, selektiv widerrufen und gegen getrennt aufgebauten Kontrollstand prüfen. Eine lokale Ausnahmetabelle, ein vollständiger Lernschritt, eine gezielte Zeilenänderung und der Eingriff in gelernte Richtungen erhalten dieselbe Information. Vorab Kosten, verfügbare Aufsicht, Zieltreffer und tolerierte Bruttoverluste festschreiben. Kein Eingriff in den Weltbildkern.
+Die [letzte Laborrunde](PT11CL_RESULTS.md) erreichte die gesetzten Ziele für Umkodierung und Prüfung eines kleinen Rechenkerns. Die [Aufzeichnung des echten R2](CALE11CI.md), sprachlicher Transfer und Schutz gegen eine gemeinsam falsche Quelle bleiben offen.
 
-- [ ] **CF1 · Selektive Korrektur.** Objekt statt Klasse. Gleiche Ausgangseigenschaft, ähnliche Merkmale, Umformulierung, unbekannte Objekte und bisher richtige Nachbarantworten prüfen. Beste einfache Methode als Vergleich. Betroffene Beispiele nach Herkunft und Geltungsbereich trennen.
-- [ ] **CF2 · Beständigkeit.** Korrekturen mit zeitlicher Gültigkeit, späterer unabhängiger Lektion und selektivem Entzug. Nach Neustart jeden Stand gegen einen Neuaufbau messen. Abhängige Änderungen vor dem Entzug erkennen. Die Versuche CC bis CE begannen stets von einer unveränderten Kopie.
+## Als Nächstes
+
+- [ ] **CN1 · Spendernachweis.** R2-Lauf mit vertrauenswürdigem lokalem Export, Fingerabdruck, Hardwarestand und Einzelantworten. Den auf [CH und CI](PT11CH_RESULTS.md) festgelegten Filter unverändert anwenden. Bei ungeeigneter Antwortqualität den Weg für diese Fähigkeit beenden.
+- [ ] **CN2 · Bedeutung statt Kennungen.** Getrennte Autoren und Formulierungen für Annahmen, Schluss, Widerspruch und Enthaltung. Unabhängige Benennung von Ursachen und Folgen aus mindestens zwei Themen. Die Zuordnung darf keine einprogrammierten Antworten enthalten. Ganze Themen zurückhalten, korrekte Begründung und sinnvolle Nachfrage prüfen. Eine gleich teure lokale Belehrung und einen direkten logischen Prüfer als Kontrolle behalten.
+- [ ] **CN3 · Selbstprüfung und Herkunft.** Einen fehlerhaften gemeinsamen Ursprung zweier Messungen erkennen. Abhängige Aussagen zusammenfassen. Gegenprobe aus einem anderen Beobachtungskanal wählen und bei fehlender unabhängiger Evidenz Verzicht messen. Gegen Aufrufkosten und falsch ausgelassene Diagnosen abwägen. Erst nach Schutzprüfung und Neustart weitergeben.
+- [ ] **CF1/2 · Restgrenzen.** Unbekannte, nichtorthogonale Identitäten, echte zeitliche Gültigkeit sowie Abhängigkeiten über mehrere Objekte. In CF sind nur exakte Objektcodes und geordnete Revisionen belegt.
 - [ ] **CF3 · Sprache und Skalierung.** Übertragbarkeit auf einen echten Sprachpfad mit widersprechendem Kontext testen. Elternmodell, allgemeine Verkleinerung, zufällige Maske, spezialisierte Auswahl und einfacher Unterricht. Neue Autoren und Aufgaben, freie Antwort, Auswahl, Wahrscheinlichkeit und begründete Enthaltung getrennt erfassen. PLE und gemeinsame Basis vollständig bilanzieren. [Cale-Prüfung](CALE_TRANSFER.md).
 - [ ] **BX3 · Unabhängigkeit.** Neue Stimmen und natürliche Paarungen, Transfer gegen die gleiche lokale Lernmenge. Strix Halo, Energie, reale Profile und generative Sprache bleiben offen. Konservativen Empfänger auf entgangenen Nutzen prüfen, ohne die Kontrollfälle zum Training zu verwenden.
+
+## PT11CF bis PT11CM · Abgeschlossene Laborversuche
+
+- [x] **CF.** Einzeländerung, Nachbarn, spätere Revision und selektive Rücknahme auf bekannten Codes.
+- [x] **CG.** 20 Ursprungsstände rekonstruiert, eigener Rechenkern exportiert und nach Neustart mit unabhängig gelernten Fakten genutzt.
+- [x] **CH und CI.** Eine echte archivierte Verhaltensspur und Gegenbeispiele geprüft. Aufnehmer und Abweisungspfad getestet. Die reale 5,9B-Messung gehört zu CN1.
+- [x] **CJ und CK.** 27 unvollständige Diagnosen nachgewiesen und mit selbst gewählten Strecken sowie doppelter Paarung bereinigt. Zwei abgestimmte falsche Angaben bleiben ein Gegenbeispiel.
+- [x] **CL und CM.** Unbekannte Umkodierung ermittelt. 1.008 falsche Zuordnungen durch Gegenfragen erkannt. Gesamtversuch mit Ausführung auf der eigenen Gewichtsdatei nach Neustart.
 
 ## PT11BX bis PT11CE · Abgeschlossene Laborversuche
 

@@ -1,6 +1,10 @@
 # VibeWeights — Zielbild und Assimilationsstand
 13.12.2026 · verbindliche Nutzerpriorität: sprachlich-semantisches Lernen aus Konversation, evolutionäre Expertenpopulation; zusammenfassender Status zu dev475. Bestehende fünf Ziele, Architektur und Abnahmegates unverändert. Kein neuer monolithischer Agent, keine zweite Runtime.
 
+**27. Dezember 2026 · PT11CF bis CM.** [Einstieg und Nachbau](COURSE11CF.md) · [Code cae07d52](https://github.com/Griggelor/VibeWeights/commit/cae07d521975168b300e68c244d08319a427beba) · [1.399 Regressionstests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52091886742). Aktive Population, Studio und Weltbildkern bleiben unverändert.
+
+[CG](PT11CG_RESULTS.md) übernimmt gelernte Gewichte aus dem eigenen Netz. [CL und CM](PT11CL_RESULTS.md) ermitteln und prüfen die Symbolzuordnung durch ausgewählte Endwertfragen. [CH und CI](PT11CH_RESULTS.md) trennen eine manuell erschlossene Verhaltensspur aus dem Cale-Archiv von der noch ausstehenden Messung mit dem echten 5,9B-Spender. Die Prüfungen für freien Sprachtransfer und die aktive Population bleiben offen.
+
 **Fortschreibung vom 26. Dezember 2026.** [Modulare, evolutionäre Kompetenzassimilation](MODULAR_COMPETENCE_TRANSFER.md) verbindet die bisherigen Ziele mit der [aktuellen Roadmap](ACTIVE_ROADMAP.md). Spezialisten sollen in derselben Population getrennt lernen, zusammenwirken und einzeln aktualisiert werden können. Freie Sprache und der geschützte Weltbildkern bleiben Teil des Ziels. Die folgenden datierten Angaben beschreiben den damaligen Stand.
 
 ## Klares Zielbild

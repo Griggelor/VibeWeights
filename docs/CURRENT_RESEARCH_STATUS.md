@@ -1,4 +1,6 @@
-# Current research status · PT11CE
+# Current research status · PT11CM
+
+> **27 December 2026 · PT11CF–CM.** [Handoff](MODULAR_COMPETENCE_TRANSFER.md) · [Run the offline experiment](COURSE11CF.md) · [Results and controls](PT11CL_RESULTS.md) · [GitHub checks](https://github.com/Griggelor/VibeWeights/actions/runs/52091886742). The recipient reuses two learned transitions from an existing VibeWeights network. Four to six endpoint answers were enough to find and verify each of 48 compatible symbol mappings in a four-state machine. A lookup table ties its performance. [The Cale experiment](PT11CH_RESULTS.md) used a manually identified inference in one archived response. No Qwen weights were imported. The actual 5.9B MLX run is pending. Studio and the active population are unchanged.
 
 > **PT11BX–CE.** [Current handoff](MODULAR_COMPETENCE_TRANSFER.md) · [Evidence behind Cale](CALE_TRANSFER.md) · [Acoustic revisions](PT11BX_RESULTS.md) · [Controlled interventions](PT11CC_RESULTS.md) · [Reproduce](COURSE11BX.md) · [Roadmap](ACTIVE_ROADMAP.md). In a controlled four-class task, 60 extra observations helped apply a remapping learned from 12 example pairs. Accuracy across the final conditions rose from 86.79% to 98.90%. These are repeated queries in 20 synthetic worlds. Neither knowledge erasure nor a general reasoning core is established. Studio defaults remain unchanged.
 
