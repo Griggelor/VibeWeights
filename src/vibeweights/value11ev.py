@@ -178,6 +178,16 @@ class Returns:
         self._visits.append(row)
         self._journal.append(['observe',[[w,c,n] for (w,c), n in sorted(row.items())]])
 
+    @property
+    def completed(self):
+        return len(self._visits)
+
+    def lessons(self):
+        """Decisions and latest reviews in acquisition order, including absences."""
+        return tuple((trial, entry[2], entry[3], self._current.get(trial.key))
+                     for entry in self._journal if entry[0] == 'buy'
+                     for trial in (Trial(*entry[1]),))
+
     def estimate(self, demand, *, quality=True, split=True, memory='all'):
         """Return a scorer of transferable value, in units per future use."""
         dist = dict(demand)

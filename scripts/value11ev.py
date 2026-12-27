@@ -104,7 +104,7 @@ def select(policy, offers, budget, state, traffic, epoch, snapshot, rng):
     return tuple(result)
 
 
-def play(root, group, policy, seed):
+def play(root, group, policy, seed, *, capture=None):
     branch = initial()
     traffic = Traffic(branch, 'latest' if policy in ('recent','latest') else 'periods')
     state = Returns(ep.SCOPE, CHANNELS)
@@ -176,6 +176,8 @@ def play(root, group, policy, seed):
                 pending[turn+1].append(Review(key,1,turn+1,good,bad))
         turns.append([branch.pin, [o.key for o in plan]])
     raw = branch.council.pack()
+    if capture is not None:
+        capture(raw, state.pack())
     if root is not None:
         dest = root/ep.pin(raw)
         if not dest.exists():
