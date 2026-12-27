@@ -1,0 +1,51 @@
+name: PT11CN public donor inventory
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths: ['.github/workflows/pt11cn-source.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check official weight publication and tensor manifests only
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen
+          from urllib.error import HTTPError, URLError
+          import hashlib, json, re
+          def fetch(url):
+              with urlopen(url, timeout=20) as response:
+                  data = response.read(4000001)
+                  if len(data) > 4000000:
+                      raise ValueError('metadata too large')
+                  return data
+          for variant in ('5.9B-Reasoning-Core-MLX', '3B-Reasoning-Core-BF16'):
+              name = 'parkingsoman/Qwen4-35B-A3B-' + variant
+              try:
+                  info = json.loads(fetch('https://huggingface.co/api/models/' + name + '?blobs=true'))
+                  rev = info['sha']
+                  if not re.fullmatch('[a-f0-9]{40}', rev):
+                      raise ValueError('revision')
+                  print('VWRESULT', name, rev)
+                  for item in info['siblings']:
+                      path = item['rfilename']
+                      if re.fullmatch(r'[\w.-]+\.(?:json|safetensors|model)', path, re.ASCII):
+                          print('VWRESULT', path, item.get('size'), item.get('lfs', {}).get('sha256'))
+                  if variant.startswith('5'):
+                      for path in ('core_meta.json','model.safetensors.index.json','config.json'):
+                          data = fetch('https://huggingface.co/' + name + '/resolve/' + rev + '/' + path)
+                          meta = json.loads(data)
+                          print('VWRESULT', path, hashlib.sha256(data).hexdigest())
+                          if path == 'core_meta.json':
+                              print('VWRESULT', ascii(meta['layers']['L00'])[:1400])
+                          if path == 'model.safetensors.index.json':
+                              print('VWRESULT', ascii([k for k in meta['weight_map'] if '.layers.0.' in k])[:1800])
+                          if path == 'config.json':
+                              keys = ('hidden_size','num_experts_per_tok','norm_topk_prob','num_experts')
+                              print('VWRESULT', ascii({k:meta['text_config'].get(k) for k in keys}))
+              except (HTTPError, URLError, TimeoutError, ValueError, KeyError) as err:
+                  print('VWRESULT', name, 'unavailable', type(err).__name__, getattr(err,'code',None))
+          PY
