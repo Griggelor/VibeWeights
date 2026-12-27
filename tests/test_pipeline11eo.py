@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parents[1]/'scripts'
 
 class Pipeline(unittest.TestCase):
     def test_isolation_and_two_step_learning(self):
-        for panel in ('ek', 'next'):
+        for panel in ('ek', 'next', 'probe'):
             pool, teacher, exam = lesson.split(HERE, panel)
             self.assertEqual(len(pool['offers']), 36)
             self.assertFalse(set(pool['offers']) & {x[0] for x in exam['reserve']})
