@@ -26,7 +26,7 @@ def assess(head):
     return raw, proposed
 
 
-def fit(root):
+def fit(root, *, followup=None):
     train = lab.inventory()+list(lab.TRAIN_NOUNS)
     y = np.r_[np.ones(96), -np.ones(32)]
     file = root/'sparse.vw'
@@ -82,6 +82,8 @@ def fit(root):
                       exact_stable=int((~changed).sum()), tested=int(perturbed.size), violations=0,
                       additional=lab.tally([v for v, p in zip(votes, old, strict=True) if p is None]),
                       coverage=valid.astype(bool).sum().item() >= 512)
+        if followup is not None:
+            followup(root, donor, weights, head, votes, perturbed)
         with (root/'audit.json').open('x') as out:
             json.dump(report, out, sort_keys=True, allow_nan=False)
 

@@ -33,3 +33,24 @@ class SparseHead(unittest.TestCase):
                     SparsePreference(path, sha256(blob).hexdigest())
             with self.assertRaises(ValueError):
                 pack(words[:-1], encode(parts))
+
+    def test_exact_common_contribution_cancels_for_unequal_lengths(self):
+        from vibeweights import bounded11dl
+        from vibeweights.compact11dl import BoundedPreference
+        parts = np.zeros((26, 128))
+        parts[0, 0] = 9.
+        parts[1] = .01
+        with tempfile.TemporaryDirectory() as work:
+            for cls, codec in [(SparsePreference, encode), (BoundedPreference, bounded11dl.encode)]:
+                blob = pack(list(ascii_lowercase), codec(parts))
+                path = Path(work)/'head.vw'
+                path.write_bytes(blob)
+                head = cls(path, sha256(blob).hexdigest())
+                self.assertIsNone(head.cancelled('abc', 'aabbcc'))
+                self.assertEqual(head.cancelled('ab', 'aacc'), 1)
+                self.assertEqual(head.cancelled('aacc', 'ab'), -1)
+                self.assertIsNone(head.cancelled('ab', 'acc'))
+                self.assertEqual(head.cancelled('b', 'c'), 1)
+                with self.assertRaises(ValueError):
+                    other = SparsePreference if cls is BoundedPreference else BoundedPreference
+                    other(path, sha256(blob).hexdigest())
