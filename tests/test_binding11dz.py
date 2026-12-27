@@ -36,6 +36,8 @@ class IncidentalAdjectives(unittest.TestCase):
         old = observer(base)
         active = replace(old, model=extra)
         for text in ('While Uma is away Paz greets Rio at the first stop',
+                     'While Uma is away Paz warmly greets Rio at the first stop',
+                     'Paz warmly greets Rio near Uma on the second floor',
                      'Paz greets Rio near Uma on the second floor'):
             with self.subTest(text=text):
                 gold = ('Paz', 'greets', 'Rio')

@@ -42,9 +42,10 @@ def locate(frame, families):
         return None
     people = [i for i, w in enumerate(words) if w == '#']
     verb = words.index('*')
-    if len(cues) == 1 and words[verb-1:verb+2] == ('#', '*', '#'):
-        # An isolated rank word can modify an incidental noun. Both direct
-        # verb slots already have named occupants, so preserve the base route.
+    if len(cues) == 1 and (words[verb-1:verb+2] == ('#', '*', '#')
+                            or people[0] < verb < people[-1] < cues[0]):
+        # A late incidental noun can carry a rank even with intervening adverbs.
+        # Keep the original reading when both sides already contain names.
         return None
     if mode == 'ordinal' or mode == 'both' and len(cues) == 1:
         if len(cues) != 1:
