@@ -157,11 +157,14 @@ def downstream(c, exam, parent):
     """Known EL role meanings, unseen German scene, two new English event directions."""
     from vibeweights.triad11du import parse
     from itertools import permutations
-    table = dict(bahn=('assistant', 'coordinator', 'manager'),
-                 garten=('coordinator', 'manager', 'assistant'),
-                 musik=('manager', 'assistant', 'coordinator'))
-    if set(c.school.router.labels) == {'gericht', 'klinik', 'werkstatt'}:
-        table = dict(gericht=table['bahn'], klinik=table['garten'], werkstatt=table['musik'])
+    # Gold follows the original seed order by world, independent of the
+    # recipient's router, learned heads or predicted context.
+    labels = sorted({label for _, label in exam['old']})
+    if len(labels) != 3:
+        raise ValueError('expected three seed worlds')
+    table = dict(zip(labels, (('assistant', 'coordinator', 'manager'),
+                              ('coordinator', 'manager', 'assistant'),
+                              ('manager', 'assistant', 'coordinator')), strict=True))
     ledger = Counter(right=0, wrong=0, missing=0, false=0, abstained=0, calls=0)
     for context, world, _ in exam['reserve']:
         for i, cue in enumerate(CUES):

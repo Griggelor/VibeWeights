@@ -1,0 +1,118 @@
+name: PT11EQ2 evaluate detached R2 on the third inquiry panel
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths: ['.github/workflows/pt11eq2-ask.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      PYTHONPATH: src:scripts
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: AVX512F
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install only NumPy
+        run: python -m pip install numpy==2.3.5
+
+      - name: Fit local components without the test inventory
+        run: |
+          mkdir local
+          python -u scripts/curriculum11dg.py --out local fit
+          python -u scripts/context11dk.py --out local fit
+          python -u scripts/compare11dr.py --out local fit
+          python -u scripts/remedy11dt.py --out local fit
+          python -u scripts/study11du.py --out local fit
+      - name: Compile contrasts
+        run: |
+          python -u scripts/refer11dz.py fit --out local
+      - name: Prepare frozen recipient
+        run: |
+          python -u scripts/route11eb.py --out local fit
+      - name: Verify the synthetic positive control before using a donor
+        run: python -u scripts/teach11ef3.py check --out local --front detached
+      - name: Fetch pinned backbone and tokenizer only
+        run: |
+          python -u - <<'PY'
+          from pathlib import Path
+          import subprocess, resource, time, json
+          from vibeweights import native11cr as cr
+          dest = Path('detached')
+          dest.mkdir()
+          def download(folder, name):
+              print('start', name, flush=True)
+              url = f'https://huggingface.co/parkingsoman/Qwen4-35B-A3B-5.9B-Reasoning-Core-MLX/resolve/{cr.R2}/{name}'
+              dst = Path(folder)/name
+              subprocess.run(['curl','-fsSL','--proto','=https','--proto-redir','=https',
+                              '--connect-timeout','20','--max-time','420','--retry','2',
+                              '--max-filesize','6000000000','-o',str(dst),url], check=True)
+              print('downloaded', name, dst.stat().st_size)
+              return dst
+          start = time.perf_counter()
+          for name in (cr.TOKENIZER, cr.BACKBONE):
+              download(dest, name)
+          print("VWINFO timing", json.dumps(dict(stage="download", download_s=time.perf_counter()-start,
+                rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                bytes=sum(p.stat().st_size for p in dest.iterdir()))))
+          PY
+      - name: Separate views and compile unlabeled priorities
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/held"
+          for panel in probe; do
+            python -W error scripts/lesson11ek.py --out "$panel" --panel "$panel"
+            mkdir "$RUNNER_TEMP/held/$panel"
+            mv "$panel"/{exam,teacher}.json "$RUNNER_TEMP/held/$panel/"
+          done
+          mv scripts/probe_{backstube,funk,gipfel}.json "$RUNNER_TEMP/held/"
+          for panel in probe; do
+            python -W error scripts/ask11ek.py extract --out "$panel" --front detached
+          done
+          python -c "import shutil; shutil.rmtree('detached')"
+      - name: Ask with no examination files or donor weights
+        shell: bash
+        run: |
+          set -euo pipefail
+          for panel in probe; do
+            mv "$RUNNER_TEMP/held/$panel/teacher.json" "$panel/"
+            python -W error scripts/ask11ek.py train --out "$panel" --front detached --native --follow
+            mv "$panel"/{pool,teacher,hint}.json "$RUNNER_TEMP/held/$panel/"
+          done
+      - name: Evaluate the restarted EL recipient and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          for panel in probe; do
+            mv "$RUNNER_TEMP/held/$panel/exam.json" "$panel/"
+            python -W error scripts/ask11ek.py run --out "$panel" --front detached --host local
+            PYTHONHASHSEED=122 python -W error scripts/ask11ek.py replay --out "$panel" --front detached --host local
+            python - "$panel" <<'PYCODE'
+          import json, pathlib, sys, hashlib
+          raw = (pathlib.Path(sys.argv[1])/'inquiry.json').read_bytes()
+          data = json.loads(raw)
+          print('EKFILE', sys.argv[1], hashlib.sha256(raw).hexdigest(), len(raw))
+          print('EKSOURCE', json.dumps(data['donor']))
+          for b, arms in data['budgets'].items():
+              for k in ('native','shuffled'):
+                  r = arms[k]
+                  print('EKARM', sys.argv[1], b, k, json.dumps([r['runs'][0],len(set(x['model'] for x in r['runs']))],separators=(',',':')))
+          PYCODE
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pt11eq2-inquiry
+          path: probe/inquiry.json
+          retention-days: 7
+          if-no-files-found: error

@@ -47,7 +47,7 @@ def split(folder, panel='ek'):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--panel', choices=('ek','next'), default='ek')
+    parser.add_argument('--panel', choices=('ek','next','probe'), default='ek')
     args = parser.parse_args()
     root = args.out
     root.mkdir(exist_ok=True)
