@@ -204,7 +204,8 @@ class Bound:
         from .reference11dz import Extension
         from .attribute11ea import Open
         from .select11eb import Selector
-        if (type(self.parent) is not Guarded or type(self.model) not in (Head, Extension, Open, Selector)
+        from .alias11ef import AliasHead
+        if (type(self.parent) is not Guarded or type(self.model) not in (Head, Extension, Open, Selector, AliasHead)
                 or type(self.registry) is not frozenset or not all(map(_name, self.registry))
                 or type(self.occupations) is not frozenset
                 or not all(type(w) is str and re.fullmatch('[a-z]{1,64}', w)
