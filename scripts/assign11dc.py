@@ -51,10 +51,10 @@ def fit():
     return counts
 
 
-def evaluate(counts, score=None, *, forced=None, compact=None):
+def evaluate(counts, score=None, *, forced=None, compact=None, topics=TOPICS):
     decisions, correct, wrong, tied = [], [], [], []
     hits = unsupported = 0
-    for topic in TOPICS:
+    for topic in topics:
         expected = None
         for rules, facts, query, gold, swapped in challenge(topic):
             if forced is None:
@@ -75,7 +75,7 @@ def evaluate(counts, score=None, *, forced=None, compact=None):
             hits += int(code == gold)
             unsupported += int(code != gold and code < 2)
         {0: tied, 1: correct, -1: wrong}[expected].append(topic[0])
-    if len(decisions) != 1536:
+    if len(decisions) != 64*len(topics):
         raise ArithmeticError('wrong comparison size')
     return dict(pairs=len(correct), mismatched=wrong, ties=tied, correct=hits,
                 unsupported=unsupported, abstain=decisions.count(4),
