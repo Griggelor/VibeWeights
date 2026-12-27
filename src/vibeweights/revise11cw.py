@@ -1,4 +1,5 @@
 """Minimum-L2 lexical corrections. Recompute from the original to revoke reviews."""
+from collections.abc import Mapping
 from numbers import Integral
 
 import numpy as np
@@ -6,23 +7,45 @@ import numpy as np
 from .lexical11ct import LexicalHeads, _word, encode_words
 
 
-def _groups(model, anchors, reviews):
+def _groups(model, anchors, reviews, preserve):
     if (not isinstance(model, LexicalHeads) or not isinstance(anchors, dict)
             or not isinstance(reviews, dict) or len(anchors) + len(reviews) > 512
-            or not anchors.keys().isdisjoint(reviews)):
+            or not anchors.keys().isdisjoint(reviews)
+            or isinstance(preserve, (Mapping, str, bytes))):
         raise ValueError('invalid revision inputs, overlap or budget')
     groups = {}
-    for items in (anchors, reviews):
-        for key, label in items.items():
-            if (type(key) is not tuple or len(key) != 2 or type(key[0]) is not str
-                    or key[0] not in model.names or not isinstance(label, Integral)
-                    or isinstance(label, bool) or label not in (-1, 1)):
-                raise ValueError('expected (known topic, word) and an integer polarity')
-            topic, word = key
-            rows = groups.setdefault(topic, [])
-            if len(rows) >= 128:
-                raise ValueError('per-topic revision budget exceeded')
-            rows.append((_word(word), int(label), key in anchors))
+    seen = set()
+
+    def add(key, label, kind):
+        if (type(key) is not tuple or len(key) != 2 or type(key[0]) is not str
+                or key[0] not in model.names):
+            raise ValueError('expected (known topic, word)')
+        topic, word = key
+        _word(word)
+        if key in seen or len(seen) >= 512:
+            raise ValueError('revision overlap or budget exceeded')
+        seen.add(key)
+        rows = groups.setdefault(topic, [])
+        if len(rows) >= 128:
+            raise ValueError('per-topic revision budget exceeded')
+        if kind == 'preserve':
+            # Capture only the original decision, including abstentions. Its
+            # score constraint never contributes to the anchor magnitude.
+            label = model.predict(topic, word)
+        elif not isinstance(label, Integral) or isinstance(label, bool) or label not in (-1, 1):
+            raise ValueError('expected an integer polarity')
+        rows.append((word, int(label), kind))
+
+    for key, label in anchors.items():
+        add(key, label, 'anchor')
+    for key, label in reviews.items():
+        add(key, label, 'review')
+    try:
+        protected = iter(preserve)
+    except TypeError as exc:
+        raise ValueError('expected an iterable of unlabeled pairs') from exc
+    for key in protected:
+        add(key, None, 'preserve')
     return groups
 
 
@@ -30,13 +53,13 @@ def _correct(model, topic, rows, table):
     column = model.names.index(topic)
     ids = [encode_words(model.ranks, word) for word, _, _ in rows]
     labels = np.array([label for _, label, _ in rows])
-    fixed = np.array([anchor for _, _, anchor in rows])
+    fixed = np.array([kind == 'anchor' for _, _, kind in rows])
     old = model.table[:, column]
     scores = np.array([old[tokens].mean(dtype=np.float64) for tokens in ids])
     correct = np.array([model.predict(topic, word) == label for word, label, _ in rows])
     if not correct[fixed].all():
         raise ValueError('anchor is not correct before revision')
-    if not fixed.all() and set(labels[fixed]) != {-1, 1}:
+    if any(kind == 'review' for _, _, kind in rows) and set(labels[fixed]) != {-1, 1}:
         raise ValueError('each reviewed topic needs anchors of both polarities')
     if correct.all():
         return scores
@@ -69,13 +92,16 @@ def _correct(model, topic, rows, table):
     return targets
 
 
-def revise(model, anchors, reviews):
+def revise(model, anchors, reviews, *, preserve=()):
     """Return a detached lexical model or reject the whole revision.
 
     anchors and reviews map distinct (topic, word) pairs to -1 or +1.
+    preserve supplies distinct, unlabeled (topic, word) pairs whose original
+    scores and decisions must survive, including ties. They share the budget
+    of 512 total and 128 per topic and cannot substitute for either anchor.
     The input is never updated. Only listed words have score guarantees.
     """
-    groups = _groups(model, anchors, reviews)
+    groups = _groups(model, anchors, reviews, preserve)
     table = model.table.copy()
     checks = []
     for topic in sorted(groups):

@@ -68,6 +68,46 @@ class Revision(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'incompatible'):
             revise(self.model, self.anchors, {('x', 'fcc'): 1})
 
+    def test_preserve_prevents_unasked_flip_and_false_certainty(self):
+        reviews = {('x', 'ccccd'): 1}
+        plain = revise(self.model, self.anchors, reviews)
+        self.assertEqual(self.model.predict('x', 'cca'), -1)
+        self.assertEqual(plain.predict('x', 'cca'), 1)
+        self.assertEqual(self.model.predict('x', 'cc'), 0)
+        self.assertEqual(plain.predict('x', 'cc'), 1)
+        protected = [('x', 'cca'), ('x', 'cc'), ('x', 'cce'), ('z', 'd')]
+        safe = revise(self.model, self.anchors, reviews, preserve=iter(protected))
+        for topic, word in protected:
+            self.assertEqual(safe.predict(topic, word), self.model.predict(topic, word))
+            index = safe.names.index(topic)
+            np.testing.assert_allclose(safe.scores(word)[index], self.model.scores(word)[index],
+                                       atol=1e-14, rtol=2e-5)
+        # Preserving cc forces all of the +9 correction into d. The median
+        # of the two anchor magnitudes is 3, independent of protected words.
+        self.assertAlmostEqual(safe.scores('d')[0], 9)
+        self.assertAlmostEqual(safe.scores('ccccd')[0], 3)
+        self.assertEqual(safe.pack(), revise(self.model, self.anchors, reviews,
+                                             preserve=reversed(protected)).pack())
+        self.assertEqual(plain.pack(), revise(self.model, self.anchors, reviews,
+                                              preserve=()).pack())
+
+    def test_preserve_is_not_a_label_or_anchor(self):
+        with patch('numpy.linalg.lstsq', side_effect=AssertionError('unexpected solve')):
+            for bad in ([('x', 'b')], [('x', 'd')], [('x', 'e')]*2,
+                        [('x', 'e', 1)], {('x', 'e'): 1}, [('bad', 'cc')],
+                        [('x', 'bad!')], None, [('x', 'g'*n) for n in range(1, 129)]):
+                with self.subTest(case=str(bad)[:40]), self.assertRaises(ValueError):
+                    revise(self.model, self.anchors, {('x', 'd'): 1}, preserve=bad)
+            with self.assertRaisesRegex(ValueError, 'both polarities'):
+                revise(self.model, {('x', 'b'): 1}, {('x', 'd'): 1},
+                       preserve=[('x', 'a')])
+
+    def test_preserve_conflict_rejects_all_topics(self):
+        anchors = self.anchors | {('y', 'a'): 1, ('y', 'b'): -1}
+        with self.assertRaisesRegex(ValueError, 'incompatible'):
+            revise(self.model, anchors, {('x', 'd'): 1, ('y', 'de'): 1},
+                   preserve=[('y', 'ed')])
+
     def test_infeasible_after_rounding(self):
         # The real-valued minimum adds 3 to each token. At this magnitude
         # both corrections disappear on export, making the result a tie.

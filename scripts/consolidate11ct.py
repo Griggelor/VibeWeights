@@ -68,6 +68,30 @@ def layers(store, config, meta, routes):
         del apply, layer
 
 
+def _detach(root, out, store):
+    lex = cr.Lexicon(root/cr.TOKENIZER, store)
+    heads = _fit(lex)
+    model, audit = ct.project(lex, dict(zip(cs.WORDS, heads, strict=True)))
+    raw = model.pack()
+    pin = sha256(raw).hexdigest()
+    dest = out/'lexical.vw'
+    dest.write_bytes(raw)
+    detached = ct.LexicalHeads.load(dest, pin)
+    baseline = evaluate(detached, (lex, heads))
+    print('consolidation', audit, len(raw), flush=True)
+    return lex, audit, raw, pin, detached, baseline
+
+
+def heads_only(root, out):
+    """Use only the original vocabulary and backbone. Never open an MoE shard."""
+    out.mkdir(parents=True, exist_ok=False)
+    with cr.donor_files([root/cr.BACKBONE]) as store:
+        _, audit, raw, pin, _, baseline = _detach(root, out, store)
+    return dict(family='r2-heads', revision=cr.R2, projection=audit,
+                tensor_bytes=(root/cr.BACKBONE).stat().st_size,
+                package_bytes=len(raw), digest=pin, outputs=[baseline['votes']], detached=baseline)
+
+
 def build(root, out):
     out.mkdir(parents=True, exist_ok=False)
     config, meta = [cr.parse_json(cr.checked_data(root/n)) for n in (cr.CONFIG, cr.META)]
@@ -78,16 +102,7 @@ def build(root, out):
     files = [root/n for n in (cr.BACKBONE, cr.FIRST, cr.SECOND)]
     routes, alternatives = [], {}
     with cr.donor_files(files) as store:
-        lex = cr.Lexicon(root/cr.TOKENIZER, store)
-        heads = _fit(lex)
-        model, audit = ct.project(lex, dict(zip(cs.WORDS, heads, strict=True)))
-        raw = model.pack()
-        pin = sha256(raw).hexdigest()
-        dest = out/'lexical.vw'
-        dest.write_bytes(raw)
-        detached = ct.LexicalHeads.load(dest, pin)
-        baseline = evaluate(detached, (lex, heads))
-        print('consolidation', audit, len(raw), flush=True)
+        lex, audit, raw, pin, detached, baseline = _detach(root, out, store)
 
         def inspect_votes(name, votes):
             if name == 'embedding':
@@ -116,14 +131,17 @@ def main():
     mode.add_argument('--word')
     parser.add_argument('--topic', choices=cs.WORDS)
     parser.add_argument('--digest')
+    parser.add_argument('--heads-only', action='store_true')
     args = parser.parse_args()
+    if args.heads_only and args.model_dir is None:
+        parser.error('--heads-only requires --model-dir')
     target = args.out/'report.json'
     if args.model_dir is not None:
         if args.out.resolve().is_relative_to(args.model_dir.resolve()):
             parser.error('output must be outside source')
         if args.digest is not None or args.topic:
             parser.error('build only needs source and output')
-        data = build(args.model_dir, args.out)
+        data = (heads_only if args.heads_only else build)(args.model_dir, args.out)
         line = json.dumps(data, separators=(',', ':'), allow_nan=False)
         target.write_text(line+'\n', encoding='utf-8')
         print('VWRESULT report', line)

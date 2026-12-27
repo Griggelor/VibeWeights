@@ -187,6 +187,12 @@ runpy.run_path(str(root/'scripts'/'consolidate11ct.py'), run_name='__main__')
             self.assertEqual(calls, [(i, (88, 2048), True) for i in range(40)])
             self.assertEqual(result['distinct_experts'], [1]*40)
             self.assertEqual(result['projection']['tokens'], 53)
+            for n in (cr.CONFIG, cr.META, cr.FIRST, cr.SECOND):
+                (source/n).unlink()
+            minimal = lab.heads_only(source, self.root/'minimal')
+            for key in ('digest', 'outputs', 'detached', 'projection', 'package_bytes'):
+                self.assertEqual(minimal[key], result[key])
+            self.assertEqual(len(calls), 40)
             self.assertEqual(result['study']['candidates'], 81)
             self.assertEqual(result['alternative_logic']['vote'], result['detached']['logic']['paths']['model'])
             with self.assertRaises(FileExistsError):
