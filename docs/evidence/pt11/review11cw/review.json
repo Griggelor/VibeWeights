@@ -1,0 +1,231 @@
+{
+  "run": 52105150939,
+  "job": 161115087663,
+  "commit": "81e840cacaeb5cf211bb5b786016985b7a5b813a",
+  "report": {
+    "family": "ct",
+    "parent": "d6bb2d286ad4d27b39ccdf0ab8096e64e6d6f0f799e92a15f33d3450aff458a5",
+    "previous": {
+      "asked": [
+        [
+          "size",
+          "puny"
+        ],
+        [
+          "size",
+          "undersized"
+        ],
+        [
+          "speed",
+          "breakneck"
+        ],
+        [
+          "speed",
+          "supersonic"
+        ],
+        [
+          "temperature",
+          "subzero"
+        ],
+        [
+          "temperature",
+          "glacial"
+        ],
+        [
+          "volume",
+          "soundless"
+        ],
+        [
+          "volume",
+          "noiseless"
+        ]
+      ],
+      "found": 3,
+      "beats_random": true,
+      "original": {
+        "hits": 25,
+        "ties": 0,
+        "reverse": {
+          "hits": 432,
+          "wrong": 0,
+          "missed": 336,
+          "unsupported": 288,
+          "withheld": 2016
+        }
+      },
+      "abstain": {
+        "hits": 20,
+        "ties": 8,
+        "reverse": {
+          "hits": 352,
+          "wrong": 0,
+          "missed": 416,
+          "unsupported": 152,
+          "withheld": 2152
+        }
+      },
+      "exact": {
+        "hits": 28,
+        "ties": 0,
+        "reverse": {
+          "hits": 584,
+          "wrong": 0,
+          "missed": 184,
+          "unsupported": 184,
+          "withheld": 2120
+        }
+      },
+      "revised": {
+        "hits": 28,
+        "ties": 0,
+        "reverse": {
+          "hits": 584,
+          "wrong": 0,
+          "missed": 184,
+          "unsupported": 184,
+          "withheld": 2120
+        }
+      },
+      "random": {
+        "found": 1.75,
+        "reverse": {
+          "hits": 511.5,
+          "wrong": 0,
+          "missed": 256.5,
+          "unsupported": 220.5,
+          "withheld": 2083.5
+        }
+      },
+      "sha256": "5a67f1f45fb317d212708a2eca11b79d7078bb21cad1b30fdb0de7db794b2bfd",
+      "weights_changed": 7,
+      "old_hits": 18,
+      "new_hits": 18,
+      "old_flips": 0,
+      "unasked_flips": 0
+    },
+    "transfer": {
+      "hits": 24,
+      "ties": 0,
+      "reverse": {
+        "hits": 386,
+        "wrong": 0,
+        "missed": 382,
+        "unsupported": 286,
+        "withheld": 2018
+      }
+    },
+    "new": {
+      "asked": [
+        [
+          "size",
+          "mammoth"
+        ],
+        [
+          "size",
+          "oversized"
+        ],
+        [
+          "speed",
+          "sprinting"
+        ],
+        [
+          "speed",
+          "zippy"
+        ],
+        [
+          "temperature",
+          "polar"
+        ],
+        [
+          "temperature",
+          "blazing"
+        ],
+        [
+          "volume",
+          "rustling"
+        ],
+        [
+          "volume",
+          "muffled"
+        ]
+      ],
+      "found": 4,
+      "beats_random": false,
+      "original": {
+        "hits": 24,
+        "ties": 0,
+        "reverse": {
+          "hits": 386,
+          "wrong": 0,
+          "missed": 382,
+          "unsupported": 286,
+          "withheld": 2018
+        }
+      },
+      "abstain": {
+        "hits": 20,
+        "ties": 8,
+        "reverse": {
+          "hits": 302,
+          "wrong": 0,
+          "missed": 466,
+          "unsupported": 166,
+          "withheld": 2138
+        }
+      },
+      "exact": {
+        "hits": 28,
+        "ties": 0,
+        "reverse": {
+          "hits": 630,
+          "wrong": 0,
+          "missed": 138,
+          "unsupported": 234,
+          "withheld": 2070
+        }
+      },
+      "revised": {
+        "hits": 27,
+        "ties": 0,
+        "reverse": {
+          "hits": 606,
+          "wrong": 0,
+          "missed": 162,
+          "unsupported": 306,
+          "withheld": 1998
+        }
+      },
+      "random": {
+        "found": 2,
+        "reverse": {
+          "hits": 472.125,
+          "wrong": 0,
+          "missed": 295.875,
+          "unsupported": 223.875,
+          "withheld": 2080.125
+        }
+      },
+      "sha256": "5dfe1609379dac5274ef62217e4e8bef253b2f7085234e391a60520ffedc9c02",
+      "weights_changed": 8,
+      "old_hits": 18,
+      "new_hits": 18,
+      "old_flips": 0,
+      "unasked_flips": 1
+    },
+    "outputs": [
+      "e869330a8e19d276bd191482ee46932f0c0893409f0b6bff189cf044ad9f4ad5",
+      "7ac550a9a115d4cb0ded4d15a89d2d33b654cc6455b8b6b37e856f29818d7a30",
+      "deddf9e173c053a712c56f6a03853df3e20427c9ce86c5eae0cda6045efa743a"
+    ]
+  },
+  "restart": [
+    "e869330a8e19d276bd191482ee46932f0c0893409f0b6bff189cf044ad9f4ad5 7ac550a9a115d4cb0ded4d15a89d2d33b654cc6455b8b6b37e856f29818d7a30 deddf9e173c053a712c56f6a03853df3e20427c9ce86c5eae0cda6045efa743a"
+  ],
+  "ct_replication": {
+    "original_run": 52104498312,
+    "identical_report": true,
+    "outputs": [
+      "6938f86ec14aa3307f0cd98cf37e7ae9796d3270848e3c3776fe4e8d1ea34281"
+    ]
+  }
+}

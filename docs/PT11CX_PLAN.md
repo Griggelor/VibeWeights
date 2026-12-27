@@ -1,0 +1,8 @@
+# PT11CX · Schutz vor Nebenwirkungen einer Übernahme
+
+**Nachträglicher Reparaturversuch.** [CW](PT11CW_RESULTS.md) hat auf 32 neuen Wörtern eine ungefragte Entscheidung verändert. Der Versuch soll den beobachteten Fehler erklären und absichern. Es gibt keine neue unabhängige Stichprobe.
+
+- Aus dem gepinnten R2-Vokabular und der Basisdatei allein das CT-Paket wiederherstellen. Der Fingerabdruck muss mit dem ursprünglichen Vollversuch einschließlich aller 40 MLPs übereinstimmen. Das ist der Nachweis, welche Daten zur Übernahme der vier Richtungen tatsächlich erforderlich sind.
+- Nach Entzug der Quelldateien dasselbe Paket, dieselben acht CW-Auskünfte und dieselben 32 bekannten Anker verwenden. Das ungeschützte Update muss seine alte Prüfsumme und genau eine unbeabsichtigte Änderung erneut ergeben. Die ungefragte Entscheidung und die Überschneidung in den geänderten Tokenzeilen lokalisieren.
+- Nebenbedingungen für alle 80 weiteren beobachteten Wort-Thema-Paare setzen. Nur die bisherigen eigenen Scores erhalten, auch wenn sie falsch sind. Der Aktualisierung werden weder die richtigen Pole dieser 80 Fälle noch Logikziele übergeben. Erhalt der 32 Anker, der 80 ungefragten Entscheidungen, der bereits richtigen Auskünfte und Erfüllung aller acht Auskünfte nach FP32-Rundung und Neustart prüfen. Bei Unvereinbarkeit den Vorschlag vollständig verwerfen.
+- Bei Erfolg müssen die 120 Entscheidungen den exakten Einzelausnahmen entsprechen. Erwartet sind in CW 28 Worttreffer, 630 richtige und 234 unbegründete Rückwärtsschlüsse. Ein Gewinn gegenüber den Einzelausnahmen oder ein verlässlicher Schutz bisher unbeobachteter Wörter ist damit nicht belegt. Ein allgemeines Freigabeverfahren benötigt unabhängige Evidenz und weitere Fälle.
