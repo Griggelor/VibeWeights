@@ -57,6 +57,23 @@ def affine8(tensors, name, group, row=None):
     return result.reshape(*w.shape[:-1], w.shape[-1]*4)
 
 
+def encode_words(ranks, text):
+    if not isinstance(text, str) or not re.fullmatch(' ?[A-Za-z]+( [A-Za-z]+)*', text):
+        raise ValueError('only space-separated ASCII words')
+    ids = []
+    for word in re.findall(' ?[A-Za-z]+', text):
+        tokens = [bytes([v]) for v in word.encode()]
+        while len(tokens) > 1:
+            pairs = [(ranks.get(a+b, float('inf')), i)
+                     for i, (a, b) in enumerate(zip(tokens, tokens[1:]))]
+            rank, i = min(pairs)
+            if rank == float('inf'):
+                break
+            tokens[i:i+2] = [tokens[i]+tokens[i+1]]
+        ids.extend(ranks[part] for part in tokens)
+    return ids
+
+
 class Lexicon:
     """Input features for isolated English words. No inferred special tokens or chat template."""
     def __init__(self, path, tensors):
@@ -72,20 +89,7 @@ class Lexicon:
         self.tensors = tensors
 
     def ids(self, text):
-        if not isinstance(text, str) or not re.fullmatch(' ?[A-Za-z]+( [A-Za-z]+)*', text):
-            raise ValueError('only space-separated ASCII words')
-        ids = []
-        for word in re.findall(' ?[A-Za-z]+', text):
-            tokens = [bytes([v]) for v in word.encode()]
-            while len(tokens) > 1:
-                pairs = [(self.ranks.get(a+b, float('inf')), i)
-                         for i, (a, b) in enumerate(zip(tokens, tokens[1:]))]
-                rank, i = min(pairs)
-                if rank == float('inf'):
-                    break
-                tokens[i:i+2] = [tokens[i]+tokens[i+1]]
-            ids.extend(self.ranks[part] for part in tokens)
-        return ids
+        return encode_words(self.ranks, text)
 
     def __call__(self, text):
         return np.mean([affine8(self.tensors, EMBED, 64, i) for i in self.ids(text)], axis=0)
@@ -212,7 +216,7 @@ def export_layer(root, layer, out):
     except (KeyError, TypeError) as err:
         raise ValueError('missing R2 metadata') from err
     paths = [root/BACKBONE]
-    if meta['moe_shards'] != [FIRST, SECOND]:
+    if meta.get('moe_shards') != [FIRST, SECOND]:
         raise ValueError('unknown R2 shards')
     for shard in meta['moe_shards']:
         candidate = root/shard

@@ -1,4 +1,4 @@
-"""Offline R2 integration fixtures. Only the source digest table is substituted."""
+"""Offline R2 fixtures with test-only source pins and one injected write failure."""
 import base64
 from hashlib import sha256
 import json
@@ -148,7 +148,7 @@ class NativeLayer(unittest.TestCase):
             np.testing.assert_array_equal(y[1], 0.)
 
     def test_missing_recipe_fields_rejected_at_load(self):
-        _, _, _ = cr.export_layer(self.root, 7, self.out)
+        cr.export_layer(self.root, 7, self.out)
         raw = raw_entries(self.out)
         info = json.loads(raw["vw.layer.spec"][2])
         for path in [("schema",), ("meta",), ("norm",), ("quant", SELECTOR),
@@ -269,10 +269,11 @@ class NativeLayer(unittest.TestCase):
                         ("U8", np.zeros((2, 1), "u1")),
                         ("U32", np.zeros(2, "<u4"))]:
             write_fixture(self.out, {"vw.layer.spec": (kind, a)})
-            with self.assertRaises(ValueError):
+            error = "duplicate JSON key" if a.size > 2 else "invalid transfer spec"
+            with self.assertRaisesRegex(ValueError, error):
                 cr.Layer.load(self.out, digest(self.out))
 
-    def test_affine8_unequal_groups_signed_scales_and_unaligned_bytes(self):
+    def test_affine8_unequal_groups_signed_scales_and_byte_order(self):
         # Little-endian column order is visible in all four bytes of each U32.
         data = {"p.weight": np.full((1, 32), 0xFE810200, "<u4"),
                 "p.scales": np.array([[.25, -.5]], "<f2"),

@@ -1,0 +1,77 @@
+{
+  "run": 52103558132,
+  "job": 161109883770,
+  "commit": "a7149737478f939510c9a2016024ec7e6bcbd13f",
+  "report": {
+    "channels": 72,
+    "expert": {
+      "bytes": 884779,
+      "environment": {
+        "removed": {
+          "max_error": null,
+          "published": 0,
+          "status": "STAGNATION",
+          "steps": 0
+        },
+        "separate": {
+          "max_error": 3.4133573645345194e-7,
+          "published": 2,
+          "status": "OK",
+          "steps": 2
+        },
+        "shared": {
+          "max_error": 3.4133573645345194e-7,
+          "published": 2,
+          "status": "OK",
+          "steps": 1
+        }
+      },
+      "heads": {
+        "argmax_changes_vs_identity": 6,
+        "argmax_differences": 0,
+        "argmax_differences_vs_dense": 0,
+        "dense_shared": {
+          "head_rows": 12,
+          "kernel_calls": 1,
+          "kernel_rows": 12
+        },
+        "max_abs_difference": 5.662441253662109e-7,
+        "max_abs_vs_dense": 5.066394805908203e-7,
+        "max_abs_vs_identity": 1.6897041201591492,
+        "requested": {
+          "left": 6,
+          "right": 6
+        },
+        "rows": 12,
+        "separate": {
+          "head_rows": 12,
+          "kernel_calls": 2,
+          "kernel_rows": 12
+        },
+        "shared": {
+          "head_rows": 12,
+          "kernel_calls": 1,
+          "kernel_rows": 9
+        }
+      },
+      "relative_error": 3.3302731818330865e-7,
+      "sha256": "9d9aba94a17c6336ef5bfef13761bd7ff95ffbe80a4485369ac367fa8065f7a6"
+    },
+    "family": "u17d",
+    "layer": 0,
+    "numpy": "2.3.5",
+    "outputs": [
+      "94cb53abd3cf32271458a3efcb399c940cf34a89dd81c37bbcdc2258f811315c"
+    ],
+    "python": "3.12.16",
+    "read": 884736,
+    "revision": "3a3acaf3dd60e557e9f19d7326421622e7117e54",
+    "seconds": 3.682,
+    "selected": 0,
+    "source_sha256": "2854d33dbec4b6898a5b40feb20fd1bfd9db7b4bc876a4ed64b4219de0748b76",
+    "verified": 5923195400
+  },
+  "restart": [
+    "u17d native-only ['94cb53abd3cf32271458a3efcb399c940cf34a89dd81c37bbcdc2258f811315c']"
+  ]
+}

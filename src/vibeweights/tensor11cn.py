@@ -153,7 +153,15 @@ class SafeTensorSet(Mapping):
         """Load a single row or an indexed prefix without expanding other experts."""
         return self._read(name, index if type(index) is tuple else (index,))
 
-    def _read(self, name, indices):
+    def rows(self, name, start, stop):
+        """Read a contiguous, nonempty span without decoding an entire table."""
+        shape = self.shape(name)
+        if (type(start) is not int or type(stop) is not int or not shape
+                or not 0 <= start < stop <= shape[0]):
+            raise ValueError('invalid tensor rows')
+        return self._read(name, (), (start, stop))
+
+    def _read(self, name, indices, span=None):
         f, offset, shape, kind = self._items[name]
         dtype = np.dtype(DTYPES[kind])
         for index in indices:
@@ -161,6 +169,10 @@ class SafeTensorSet(Mapping):
                 raise ValueError('invalid tensor index')
             shape = shape[1:]
             offset += index * prod(shape) * dtype.itemsize
+        if span is not None:
+            start, end = span
+            offset += start * prod(shape[1:]) * dtype.itemsize
+            shape = (end-start, *shape[1:])
         count = prod(shape)
         if count * (4 if kind == 'BF16' else dtype.itemsize) > self._limit:
             raise ValueError('tensor exceeds per-array budget, use slice')

@@ -1,0 +1,295 @@
+{
+  "run": 52103558132,
+  "job": 161109883450,
+  "commit": "a7149737478f939510c9a2016024ec7e6bcbd13f",
+  "report": {
+    "active": 256,
+    "declared": null,
+    "embedding_bytes": 224128,
+    "environment": {
+      "removed": {
+        "max_error": null,
+        "published": 0,
+        "status": "STAGNATION",
+        "steps": 0
+      },
+      "separate": {
+        "max_error": 1.8964560222212157e-7,
+        "published": 2,
+        "status": "OK",
+        "steps": 2
+      },
+      "shared": {
+        "max_error": 1.8964560222212157e-7,
+        "published": 2,
+        "status": "OK",
+        "steps": 1
+      }
+    },
+    "expert": {
+      "bytes": 245860,
+      "environment": {
+        "removed": {
+          "max_error": null,
+          "published": 0,
+          "status": "STAGNATION",
+          "steps": 0
+        },
+        "separate": {
+          "max_error": 3.4001272955497264e-7,
+          "published": 2,
+          "status": "OK",
+          "steps": 2
+        },
+        "shared": {
+          "max_error": 3.4001272955497264e-7,
+          "published": 2,
+          "status": "OK",
+          "steps": 1
+        }
+      },
+      "heads": {
+        "argmax_changes_vs_identity": 6,
+        "argmax_differences": 0,
+        "argmax_differences_vs_dense": 0,
+        "dense_shared": {
+          "head_rows": 12,
+          "kernel_calls": 1,
+          "kernel_rows": 12
+        },
+        "max_abs_difference": 1.2665987014770508e-7,
+        "max_abs_vs_dense": 2.086162567138672e-7,
+        "max_abs_vs_identity": 1.6702223867177963,
+        "requested": {
+          "left": 6,
+          "right": 6
+        },
+        "rows": 12,
+        "separate": {
+          "head_rows": 12,
+          "kernel_calls": 2,
+          "kernel_rows": 12
+        },
+        "shared": {
+          "head_rows": 12,
+          "kernel_calls": 1,
+          "kernel_rows": 9
+        }
+      },
+      "relative_error": 2.8887822125440596e-7,
+      "sha256": "bfe41086bd256acf5e8d16470eade7afa1542d828bfecb9a12db4665e6ced04c"
+    },
+    "expert_count": 63,
+    "extraction": {
+      "files": [
+        "backbone.safetensors",
+        "packed_moe-00001-of-00002.safetensors"
+      ],
+      "read": 386487808,
+      "tensors": 38,
+      "verified": 6952371536
+    },
+    "family": "r2",
+    "heads": {
+      "argmax_changes_vs_identity": 6,
+      "argmax_differences": 0,
+      "argmax_differences_vs_dense": 0,
+      "dense_shared": {
+        "head_rows": 12,
+        "kernel_calls": 1,
+        "kernel_rows": 12
+      },
+      "max_abs_difference": 5.960464477539062e-7,
+      "max_abs_vs_dense": 5.960464477539062e-7,
+      "max_abs_vs_identity": 1.5053759310394526,
+      "requested": {
+        "left": 6,
+        "right": 6
+      },
+      "rows": 12,
+      "separate": {
+        "head_rows": 12,
+        "kernel_calls": 2,
+        "kernel_rows": 12
+      },
+      "shared": {
+        "head_rows": 12,
+        "kernel_calls": 1,
+        "kernel_rows": 9
+      }
+    },
+    "layer": 0,
+    "layer_bytes": 193249372,
+    "layer_sha256": "78cbb3dbd154597c862780255b3c82263eda4b24cfd00e58adb7bb1caeeeaa5a",
+    "matrix_macs": 160038912,
+    "meaning": {
+      "fit": 32,
+      "paths": {
+        "chars": {
+          "hits": 14,
+          "points": 14.5,
+          "ties": 1,
+          "topic_hits": [
+            5,
+            2,
+            3,
+            4
+          ]
+        },
+        "embedding": {
+          "hits": 18,
+          "permuted": {
+            "mean": 11.984,
+            "q95": 15
+          },
+          "points": 18,
+          "previous_topic": {
+            "hits": 12,
+            "points": 12,
+            "ties": 0,
+            "topic_hits": [
+              4,
+              1,
+              2,
+              5
+            ]
+          },
+          "signal": true,
+          "ties": 0,
+          "topic_hits": [
+            6,
+            4,
+            5,
+            3
+          ]
+        },
+        "mlp": {
+          "added_value": false,
+          "hits": 16,
+          "old_head": {
+            "hits": 12,
+            "points": 12,
+            "ties": 0,
+            "topic_hits": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          "permuted": {
+            "mean": 12.453,
+            "q95": 16
+          },
+          "points": 16,
+          "previous_topic": {
+            "hits": 14,
+            "points": 14,
+            "ties": 0,
+            "topic_hits": [
+              5,
+              5,
+              2,
+              2
+            ]
+          },
+          "signal": false,
+          "ties": 0,
+          "topic_hits": [
+            4,
+            3,
+            5,
+            4
+          ]
+        },
+        "residual": {
+          "added_value": false,
+          "hits": 17,
+          "old_head": {
+            "hits": 16,
+            "points": 16,
+            "ties": 0,
+            "topic_hits": [
+              6,
+              3,
+              4,
+              3
+            ]
+          },
+          "permuted": {
+            "mean": 11.938,
+            "q95": 16
+          },
+          "points": 17,
+          "previous_topic": {
+            "hits": 10,
+            "points": 10,
+            "ties": 0,
+            "topic_hits": [
+              3,
+              1,
+              2,
+              4
+            ]
+          },
+          "signal": true,
+          "ties": 0,
+          "topic_hits": [
+            6,
+            3,
+            5,
+            3
+          ]
+        },
+        "word": {
+          "hits": 0,
+          "points": 12,
+          "ties": 24,
+          "topic_hits": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "role_swap": true,
+      "test": 24,
+      "topics": [
+        "temperature",
+        "speed",
+        "size",
+        "volume"
+      ]
+    },
+    "norm": true,
+    "norm_relative_difference": 0.4247051179409027,
+    "numpy": "2.3.5",
+    "outputs": [
+      "dbf78e645bea69bfeb1fe1e4821de5c0517daf5dbdf7b14b8a0878c65879aefd",
+      "cc725c50204f23d585aefb920fb05228b7e57ac5a1fa97132473ccf2728c1acd"
+    ],
+    "python": "3.12.16",
+    "relative_error": 3.497313107122312e-7,
+    "revision": "5b39047f897f55256877fd3b2c8127516fe4d198",
+    "seconds": 10.175,
+    "selected": 253,
+    "source_sha256": {
+      "backbone.safetensors": "53c44cab9a8a149b2e173c552d3d7db3825182c4e0159f9a073b573f1d2685aa",
+      "packed_moe-00001-of-00002.safetensors": "7a4a441a3ad78c471431c985f71c98cdbe41d09d1e07a88c320b38ab533ab7e5"
+    },
+    "top8": [
+      253,
+      139,
+      250,
+      210,
+      29,
+      254,
+      198,
+      196
+    ]
+  },
+  "restart": [
+    "r2 native-only ['dbf78e645bea69bfeb1fe1e4821de5c0517daf5dbdf7b14b8a0878c65879aefd', 'cc725c50204f23d585aefb920fb05228b7e57ac5a1fa97132473ccf2728c1acd']"
+  ]
+}
