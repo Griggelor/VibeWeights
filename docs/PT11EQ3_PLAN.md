@@ -1,0 +1,7 @@
+# PT11EQ3 · Belegter EQ-Zweig nach Neustart
+
+Die [erste Messung](PT11EQ_RESULTS.md) bleibt unverändert. Hypothese: Elterninstanz, vollständige Unterrichtsbelege und getrennte Prüferfahrungen reichen aus, um den Zweig samt Ablehnungen ohne Modellspender und Dialogspeicher wiederherzustellen. Ein versiegelter Stand muss auf den vom Host erwarteten Elternstand und die erwartete Zweigversion passen. Fehlende, manipulierte, widersprüchliche oder nur gleichursprünglich bestätigte Belege dürfen keine Freigabe ergeben. Rücknahme muss die Elternbytes liefern.
+
+Auf den vier bisherigen Themen mit beiden Rollenbelegungen den Gegenbeispielarm mit und ohne eine zusätzliche Formulierung vergleichen. Ein anderer Ursprung muss die Ablehnung in einer erweiterten, sonst beantwortbaren Szene bestätigen. Keine Wortersetzungstabelle. Neue Wortfolgen und Zusätze, frühere Ablehnungen, harmlose Nachbarsätze, Rollentreffer und vollständig neue Umschreibungen getrennt messen. Zusätzlich eine als harmlos markierte Szene mit beiden Sperrwörtern als gezielte Gegenprobe gegen Übergeneralisierung prüfen. Kosten in Rückmeldungen und gespeicherten Bytes. Eine neue Fehlersperre schließt eine allgemeine Freigabe aus.
+
+Ein isolierter neuer Python-Prozess erhält nur den versiegelten Stand, die erwarteten Prüfsummen und neue Fragen ohne Lösung. Vergleiche Antwortpfade mit dem Zustand vor Neustart und kontrolliere eine echte Rücknahme. Keine Persistenz im produktiven Kern. Herkunft, Aktualität der Prüfsummen und synthetische Urteile bleiben Hostannahmen.
