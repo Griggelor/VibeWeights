@@ -8,6 +8,7 @@ import numpy as np
 
 from . import certain11dh
 from .concord11ds import PairGate
+from .observe11ee import ObservationGate
 from .environment import Signal, identifier
 from .feedback11dh import Book
 from .open11df import Case, _verb
@@ -51,7 +52,7 @@ class EventExpert:
     counts: np.ndarray
     book: Book
     observer: "Guarded | Bound | Duet | Intake | None" = None
-    gate: PairGate | None = None
+    gate: PairGate | ObservationGate | None = None
 
     def __post_init__(self):
         identifier(self.instance)
@@ -60,8 +61,13 @@ class EventExpert:
                 or not isinstance(self.reader, RoleReader) or type(self.counts) is not np.ndarray
                 or self.counts.shape != (32, 4) or self.counts.dtype != np.dtype('<u4')):
             raise ValueError('incompatible role reader, learned head or testimony scope')
-        if self.gate is not None and (type(self.gate) is not PairGate or self.gate.ledger.scope != self.scope):
+        if self.gate is not None and (type(self.gate) not in (PairGate, ObservationGate)
+                                      or self.gate.ledger.scope != self.scope):
             raise ValueError('invalid report gate or mismatched scope')
+        if type(self.gate) is ObservationGate:
+            from .triad11du import Duet
+            if type(self.observer) is not Duet:
+                raise ValueError('observation requires two incident-bound readers')
         if self.observer is not None:
             from .assurance11do import Guarded
             from .triad11du import Bound, Duet
@@ -119,6 +125,8 @@ class EventExpert:
             return ()
         if self.gate is not None:
             if facts[0] != facts[1]:
+                return ()
+            if type(self.gate) is ObservationGate and not self.gate.supports(facts[0]):
                 return ()
             facts = facts[:1]
         case = Case(rules, facts, negative)
