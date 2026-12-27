@@ -203,7 +203,8 @@ class Bound:
     def __post_init__(self):
         from .reference11dz import Extension
         from .attribute11ea import Open
-        if (type(self.parent) is not Guarded or type(self.model) not in (Head, Extension, Open)
+        from .select11eb import Selector
+        if (type(self.parent) is not Guarded or type(self.model) not in (Head, Extension, Open, Selector)
                 or type(self.registry) is not frozenset or not all(map(_name, self.registry))
                 or type(self.occupations) is not frozenset
                 or not all(type(w) is str and re.fullmatch('[a-z]{1,64}', w)
