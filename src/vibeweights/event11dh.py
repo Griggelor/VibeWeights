@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import json
 import re
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -11,6 +12,9 @@ from .feedback11dh import Book
 from .open11df import Case, _verb
 from .roles11dg import RoleReader
 from .tensor11cn import parse_json
+
+if TYPE_CHECKING:
+    from .assurance11do import Guarded
 
 
 # DG2 supplies positive observations only. These overt operators can invalidate
@@ -43,6 +47,7 @@ class EventExpert:
     reader: RoleReader
     counts: np.ndarray
     book: Book
+    observer: "Guarded | None" = None
 
     def __post_init__(self):
         identifier(self.instance)
@@ -51,6 +56,10 @@ class EventExpert:
                 or not isinstance(self.reader, RoleReader) or type(self.counts) is not np.ndarray
                 or self.counts.shape != (32, 4) or self.counts.dtype != np.dtype('<u4')):
             raise ValueError('incompatible role reader, learned head or testimony scope')
+        if self.observer is not None:
+            from .assurance11do import Guarded
+            if type(self.observer) is not Guarded or self.observer.reader.roles != self.reader:
+                raise ValueError('observer must use the installed role reader')
         # A later edit to a training table cannot silently change an installed expert.
         frozen = np.frombuffer(self.counts.tobytes(), '<u4').reshape(32, 4)
         object.__setattr__(self, 'counts', frozen)
@@ -87,7 +96,8 @@ class EventExpert:
             return ()
         rules, negative, texts = pending
         names = tuple(sorted((rules[0][0], rules[0][2])))
-        facts = tuple(self.reader.discover(text, names) for text in texts)
+        reader = self.reader if self.observer is None else self.observer
+        facts = tuple(reader.discover(text, names) for text in texts)
         if (any(f is None or not _verb(f[1]) for f in facts)
                 or any(w.lower() in _OPERATORS for t in texts for w in t.split() if w not in names)):
             return ()
