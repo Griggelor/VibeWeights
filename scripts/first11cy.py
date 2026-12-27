@@ -57,9 +57,9 @@ def check_moe(front, root, record, idx, pre, result, trace, ref):
     return errors
 
 
-def verify(front, root, record, idx, stream):
+def verify(front, root, record, idx, stream, *, reference=oracle11cy.reference):
     pre, result, trace = front.block(stream[None], idx, augmented=idx == 1)
-    ref = oracle11cy.reference(stream, front.weights[idx], front.cfg)
+    ref = reference(stream, front.weights[idx], front.cfg)
     errors = {k: relative(pre[k][0], v) for k, v in ref.items()}
     if not max(errors.values()) < 1e-4:
         raise ArithmeticError(f'context mismatch {errors}')

@@ -4,7 +4,7 @@ import re
 
 import numpy as np
 
-from . import native11cr as cr
+from . import full11di, native11cr as cr
 from .context11cy import context, mix, shapes, unpack
 from .tensor11cn import SafeTensorSet, parse_json
 
@@ -51,15 +51,16 @@ class _Subset:
 
 
 def prefix(index):
-    if type(index) is not int or index not in (0, 1, 2):
-        raise ValueError('only the first three linear blocks are supported')
+    if type(index) is not int or index not in (0, 1, 2, 3):
+        raise ValueError('only the first four blocks are supported')
     return BASE+f'layers.{index}.'
 
 
 def _check(cfg, depth):
-    if (type(depth) is not int or depth not in (1, 2, 3) or type(cfg) is not dict
+    if (type(depth) is not int or depth not in (1, 2, 3, 4) or type(cfg) is not dict
             or any(cfg.get(k) != v for k, v in SPEC.items())
-            or cfg.get('layer_types', [])[:depth] != ['linear_attention']*depth):
+            or cfg.get('layer_types', [])[:depth] != (['linear_attention']*3+['full_attention'])[:depth]
+            or (depth == 4 and any(cfg.get(k) != v for k, v in full11di.SPEC.items()))):
         raise ValueError('unexpected front-end configuration')
 
 
@@ -77,7 +78,8 @@ def export(root, out, *, depth=1):
         ranks = cr.Lexicon(root/cr.TOKENIZER, source).ranks
         words = sorted((i, token.decode('ascii')) for token, i in ranks.items() if _WORD.fullmatch(token))
         ids = [row[0] for row in words]
-        names = sorted(k for k in source if k.startswith(stems) and '.mlp.' not in k)
+        names = sorted(k for k in source if k.startswith(stems) and '.mlp.' not in k
+                       and '.self_attn.indexer.' not in k)
         quant = {k: v for k, v in cfg['quantization'].items() if k+'.weight' in names}
         info = dict(schema='vw-front-1', revision=cr.R2, depth=depth, words=words,
                     config=text_cfg, quant=quant)
@@ -166,8 +168,10 @@ class Front:
                     for k, shape in required.items()):
                 raise ValueError('invalid final mixer')
             self.weights = [decode(source, prefix(idx), info['quant'], audit) for idx in range(self.depth)]
-            for weights in self.weights:
-                if any(k not in weights or weights[k].shape != shape for k, shape in shapes(self.cfg).items()):
+            for i, weights in enumerate(self.weights):
+                required = full11di.shapes(self.cfg) if i == 3 else shapes(self.cfg)
+                if (i == 3 and weights.keys() != required.keys()) or any(
+                        k not in weights or weights[k].shape != shape for k, shape in required.items()):
                     raise ValueError('incorrect layer shape')
         self.mlps = [cr.Layer.load(root/f'mlp{i}.safetensors', v['pin'])
                      for i, v in enumerate(record['mlps'])]
@@ -196,7 +200,8 @@ class Front:
             raise ValueError('layer unavailable')
         if type(augmented) is not bool or augmented != (idx+1 in self.cfg['ple_layer_ids']):
             raise ValueError('incorrect PLE stage')
-        pre = context(x, self.weights[idx], self.cfg)
+        compute = full11di.context if idx == 3 else context
+        pre = compute(x, self.weights[idx], self.cfg)
         flat = pre['mlp'].reshape(-1, self.cfg['hidden_size'])
         branch, trace = self.mlps[idx].forward(flat, norm_topk_prob=True)
         return pre, inject(pre, branch), trace

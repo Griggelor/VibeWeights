@@ -1,0 +1,66 @@
+name: PT11DI native R2 first full attention
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths: ['.github/workflows/pt11di-fourth.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src:scripts
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: AVX512F
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install only NumPy
+        run: python -m pip install numpy==2.3.5
+      - name: Check and detach on the published data, then discard source files
+        run: |
+          python -u - <<'PY'
+          import subprocess, tempfile
+          from pathlib import Path
+          import depth11cy as lab
+          from vibeweights import native11cr as cr
+          dest = Path('detached')
+          def download(folder, name):
+              print('start', name, flush=True)
+              url = f'https://huggingface.co/parkingsoman/Qwen4-35B-A3B-5.9B-Reasoning-Core-MLX/resolve/{cr.R2}/{name}'
+              dst = Path(folder)/name
+              subprocess.run(['curl','-fsSL','--proto','=https','--proto-redir','=https',
+                              '--connect-timeout','20','--max-time','420','--retry','2',
+                              '--max-filesize','6000000000','-o',str(dst),url], check=True)
+              print('downloaded', name, dst.stat().st_size)
+              return dst
+          with tempfile.TemporaryDirectory() as work:
+              for name in [cr.CONFIG, cr.META, cr.TOKENIZER, cr.BACKBONE, cr.FIRST]:
+                  download(work,name)
+              record = lab.cy.export(Path(work),dest,depth=4)
+          assert not Path(work).exists()
+          def sources():
+              for name in lab.store.SHARDS:
+                  with tempfile.TemporaryDirectory() as folder:
+                      yield download(folder, name)
+                  assert not Path(folder).exists()
+          lab.prepare(dest, record, sources())
+          PY
+      - name: Validate multilayer state and measure all relation probes
+        run: python -u scripts/fourth11di.py --out detached --run
+      - name: Repeat from detached weights and selected PLE rows
+        run: python -u scripts/fourth11di.py --out detached --replay
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fourth-report
+          path: detached/report.json
+          retention-days: 7
+          if-no-files-found: error
