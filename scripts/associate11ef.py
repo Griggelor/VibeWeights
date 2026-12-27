@@ -19,18 +19,19 @@ WORDS = tuple(sorted(TERMS+CUES))
 du = eb.du
 
 
-def compile_tables(inputs, outputs):
+def compile_tables(inputs, outputs, terms=TERMS, cues=CUES):
+    words = tuple(sorted(terms+cues))
     def make(x):
-        return Lexicon.from_vectors(TERMS, CUES, x)
-    if inputs.shape != outputs.shape or inputs.shape[0] != len(WORDS):
+        return Lexicon.from_vectors(terms, cues, x)
+    if inputs.shape != outputs.shape or inputs.shape[0] != len(words):
         raise ValueError('incompatible readouts')
     grams = []
-    for w in WORDS:
+    for w in words:
         s = '^'+w+'$'
         grams.append([s[i:i+n] for n in (2, 3) for i in range(len(s)+1-n)])
     keys = sorted(set().union(*grams))
     block = make(outputs)
-    matrix = np.frombuffer(block.data, dtype='i1').reshape(len(CUES), -1)
+    matrix = np.frombuffer(block.data, dtype='i1').reshape(len(cues), -1)
     return dict(block=block, inputs=make(inputs),
                 shifted=replace(block, data=np.roll(matrix, 1, axis=1).tobytes()),
                 spelling=make([[seq.count(g) for g in keys] for seq in grams]),
@@ -93,17 +94,18 @@ def cost(row, positive, negative):
     return (5*row['wrong']+row['absent'])*negative + 4*row['false']*positive
 
 
-def inventory():
+def inventory(pairs=PAIRS, unknown=UNKNOWN):
+    terms = tuple(sorted(x for x, _ in pairs))
     a, b, c = du.NAMES
-    for i, (term, cue) in enumerate(PAIRS+tuple(zip(TERMS, UNKNOWN))):
-        other = TERMS[(TERMS.index(term)+7) % len(TERMS)]
+    for i, (term, cue) in enumerate(pairs+tuple(zip(terms, unknown))):
+        other = terms[(terms.index(term)+7) % len(terms)]
         for x, y in ((term, other), (other, term)):
             start = f'with {a} as the {x} and {b} as the {y} '
             who = a if x == term else b
             for j, (text, event) in enumerate((
                 (f'the {cue} salutes {c}', (who, 'salutes', c)),
                 (f'{c} comforts the {cue}', (c, 'comforts', who)))):
-                yield j, i, start+text, event if i < len(PAIRS) else None
+                yield j, i, start+text, event if i < len(pairs) else None
 
 
 def recipient(root):
@@ -111,8 +113,8 @@ def recipient(root):
     return replace(base, model=replace(base.model, phrases=True))
 
 
-def exercise(observer, rules):
-    samples = list(inventory())
+def exercise(observer, rules, pairs=PAIRS, unknown=UNKNOWN):
+    samples = list(inventory(pairs, unknown))
     if len({s[2] for s in samples}) != 144:
         raise ArithmeticError('duplicate host examples')
     events, reports, paths = [], [], []

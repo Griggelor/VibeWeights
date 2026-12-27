@@ -30,8 +30,11 @@ def parse_json(raw):
             raise ValueError('nonfinite JSON value')
         return number
 
-    data = json.loads(raw.decode('utf-8'), object_pairs_hook=no_duplicates,
-                      parse_constant=invalid_number, parse_float=finite)
+    try:
+        data = json.loads(raw.decode('utf-8'), object_pairs_hook=no_duplicates,
+                          parse_constant=invalid_number, parse_float=finite)
+    except RecursionError as exc:
+        raise ValueError('JSON nesting too deep') from exc
     if type(data) is not dict:
         raise ValueError('expected JSON object')
     return data

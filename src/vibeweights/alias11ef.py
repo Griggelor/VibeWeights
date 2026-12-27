@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -11,6 +12,10 @@ from .attribute11ea import _CONNECTORS
 from .reader11dm import _HAZARDS
 from .select11eb import Selector
 from .tensor11cn import parse_json
+
+
+if TYPE_CHECKING:
+    from .mutual11ef2 import Bank
 
 
 def _vocab(words):
@@ -99,10 +104,11 @@ def slots(words):
 @dataclass(frozen=True, slots=True)
 class AliasHead:
     parent: Selector
-    lexicon: Lexicon
+    lexicon: 'Lexicon | Bank'
 
     def __post_init__(self):
-        if type(self.parent) is not Selector or type(self.lexicon) is not Lexicon:
+        from .mutual11ef2 import Bank
+        if type(self.parent) is not Selector or type(self.lexicon) not in (Lexicon, Bank):
             raise ValueError('invalid alias head')
         reserved = {w for a, b, _ in self.parent.expert.parent.families for w in (a, b)}
         if reserved.intersection(self.lexicon.terms+self.lexicon.cues):
