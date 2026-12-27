@@ -1,0 +1,51 @@
+{
+  "schema": "vw-ek-index-1",
+  "baseline": "926f751c37f2a24a4fbcd79731614c0a8b1f7319",
+  "code": "634ac4dbf7aa28b7f342cfe798cbb7e348c2a393",
+  "growth": "bbdde425865cbf87d22c8f8ddfbc6c6d0af7e0de",
+  "workflow": 52166216328,
+  "job": 161310413353,
+  "artifact": 17997349388,
+  "reports": {
+    "council11el.json": {
+      "sha256": "2796268cf1dcc38b6fab8cdc890618aba3485866d7d05e34c458a905b1eb1c6c",
+      "bytes": 6092,
+      "source": "local replay"
+    },
+    "durable11en.json": {
+      "sha256": "efa03b58ee676fd601eb5525c53b6c406209c392421f11a029b90f11aeca0552",
+      "bytes": 2550,
+      "source": "local replay"
+    },
+    "ek.json": {
+      "sha256": "f1ad8c20855792eb599a4c3472d55b1d673b707133193da0c97670517065e919",
+      "bytes": 219343,
+      "source": "action artifact"
+    },
+    "growth-ek.json": {
+      "sha256": "3bf3f2bec29636a4e57edc23253fc74ff07b8e45a46d6728abaef6fd814cf5c1",
+      "bytes": 24010,
+      "source": "local replay"
+    },
+    "growth-next.json": {
+      "sha256": "8ed63eb2d342e6a40cc10b2eec3827d4fb9fe2074587c992f8267e9aa9775610",
+      "bytes": 24623,
+      "source": "local replay"
+    },
+    "next.json": {
+      "sha256": "b8636f7f8d74bb946be5e705d3919d1036a0581c8d71fef93e749d11bed54534",
+      "bytes": 215842,
+      "source": "action artifact"
+    },
+    "places11em.json": {
+      "sha256": "dcdb3be8b1b7701cca7e0c7fb880d2316d23b91e4894eea7e5ab5f325defc5c4",
+      "bytes": 5081,
+      "source": "local replay"
+    },
+    "timing.json": {
+      "sha256": "195b9b84d842be62fc63f83df700d059346a7ed1e0fdd172407f734b06469181",
+      "bytes": 1472,
+      "source": "action log"
+    }
+  }
+}

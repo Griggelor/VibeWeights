@@ -1,5 +1,11 @@
 # Cale und VibeWeights · Was lässt sich aus einem Spender herauslösen?
 
+**27. Dezember 2026 · EK2** · [Prüfung der Frageauswahl](PT11EK_RESULTS.md) · [R2-Auftrag](https://github.com/Griggelor/VibeWeights/actions/runs/52166216328)
+
+Die W8-Eingänge beeinflussen jetzt optional die Reihenfolge der Rückfragen. Nach der Übersetzung bleiben pro angebotenem Wort nur Prioritäten für die Unterrichtsphase. Der endgültige Empfänger benötigt weder sie noch den Spender. A erreichte 15 von 36 gegenüber 16 lokal und 15 bei permutierten Prioritäten. B erreichte 12 von 36 gegenüber 11 lokal und sieben permutiert. Damit sind die Eingangsgewichte als abtrennbare Hilfe bestätigt ausführbar. Der Zusatznutzen schwankt. Keine Standardschicht, kein unbestätigter Faktenimport und keine allgemeine Logikzusage.
+
+### Vorheriger Stand
+
 **27. Dezember 2026 · PT11EG bis EJ** · [Nachbau](COURSE11EG.md) · [Code eb9e302e](https://github.com/Griggelor/VibeWeights/commit/eb9e302e3f28e54582cbebb9ea00871b7d45cb7f) · [1.938 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52156115919) · [Neun Messberichte](evidence/pt11/transfer11eg/index.json)
 
 **Direkte Gewichtsübernahme.** Auf drei frischen Listen ergaben 45 Antwortbits mit den [R2-Eingängen allein](PT11EG_RESULTS.md) 22 bestätigte Verbindungen. Beide Auslesestellen ergaben zusammen 18, direkter Unterricht neun. Bei 24 Fragen lieferte direkter Unterricht 24 statt 14. EG3 reproduzierte alle Eingangsvektoren und 10.944 numerischen Antworten ohne den ersten Block. Download 2,59 statt 6,96 GB. Nach dem Import reichen für diesen Versuch 1.471 Byte an bestätigten Einheiten zusätzlich zum eigenen Leser.

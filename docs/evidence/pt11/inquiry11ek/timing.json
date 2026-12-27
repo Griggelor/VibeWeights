@@ -1,0 +1,98 @@
+{
+  "panels": [
+    "ek",
+    "next"
+  ],
+  "seconds_per_16_starts": {
+    "bits_active": [
+      0.156804,
+      0.16854
+    ],
+    "bits_direct": [
+      0.061716,
+      0.064873
+    ],
+    "bits_uncertain": [
+      0.100276,
+      0.103361
+    ],
+    "bits_random": [
+      0.062445,
+      0.064429
+    ],
+    "bits_initial": [
+      0.018312,
+      0.019195
+    ],
+    "bits_silent": [
+      0.02395,
+      0.018289
+    ],
+    "bits_confirmed": [
+      0.158632,
+      0.153892
+    ],
+    "bits_frequent": [
+      0.091052,
+      0.091651
+    ],
+    "bits_random_word": [
+      0.090781,
+      0.092027
+    ],
+    "bits_native": [
+      0.154506,
+      0.159096
+    ],
+    "bits_shuffled": [
+      0.165961,
+      0.175677
+    ],
+    "calls_active": [
+      0.143465,
+      0.155383
+    ],
+    "calls_direct": [
+      0.057737,
+      0.060656
+    ],
+    "calls_uncertain": [
+      0.093065,
+      0.096484
+    ],
+    "calls_random": [
+      0.058304,
+      0.061719
+    ],
+    "calls_initial": [
+      0.01851,
+      0.019179
+    ],
+    "calls_silent": [
+      0.017566,
+      0.018342
+    ],
+    "calls_confirmed": [
+      0.138476,
+      0.142284
+    ],
+    "calls_frequent": [
+      0.087108,
+      0.088767
+    ],
+    "calls_random_word": [
+      0.085375,
+      0.087195
+    ],
+    "calls_native": [
+      0.143216,
+      0.147583
+    ],
+    "calls_shuffled": [
+      0.153066,
+      0.160709
+    ]
+  },
+  "download_seconds": 7.186583225,
+  "bytes": 2588964370
+}
