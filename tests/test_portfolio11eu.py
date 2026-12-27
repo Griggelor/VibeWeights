@@ -153,3 +153,41 @@ class Portfolio(unittest.TestCase):
         a = self.receipt('pine', 'red flag', checks=[example('cedar extra', None)])
         b = self.receipt('cedar', 'white mark')
         self.assert_conflict(a, b)
+
+    def test_unanswered_positive_probe_cannot_be_vetoed_or_answered_wrongly(self):
+        b = self.receipt('cedar', 'white mark')
+        for text, expected, reason in [('pine hill white mark', 'doctor', 'conflict'),
+                                       ('cedar forest', 'artist', 'unknown')]:
+            a = self.receipt('pine', 'red flag', checks=[example(text, expected)])
+            self.assertEqual(self.join(a).ask('quiz', text, 'spark').reason, reason)
+            self.assert_conflict(a, b)
+
+    def test_empty_membership_cannot_authorize_a_detached_council(self):
+        a = self.receipt('pine', 'red flag')
+        branch = self.join(a)
+        for parent in (branch.active, branch.active.council, None):
+            with self.assertRaises(ValueError):
+                assemble(parent, (), ())
+
+    def test_five_members_are_not_limited_to_the_four_topic_panel(self):
+        words = ('pine', 'oak', 'elm', 'cedar', 'birch')
+        members = tuple(self.receipt(word, 'red flag') for word in words)
+        branch = self.join(*members)
+        self.assertEqual(len(branch.active.council.heads), 7)
+        self.assertEqual(len(branch.active.council.school.history), 12)
+        owners = set()
+        for word in words:
+            result = branch.ask('quiz', 'green '+word, 'spark')
+            self.assertEqual(result.answer, 'doctor')
+            owners.add(result.expert)
+        self.assertEqual(len(owners), 5)
+        self.assertNotIn(None, owners)
+        self.assertEqual(branch.ask('quiz', 'sea red flag', 'spark').reason, 'withheld')
+
+    def test_equal_empty_answers_do_not_hide_a_new_veto(self):
+        text = 'white mark extra'
+        a = self.receipt('pine', 'red flag', checks=[example(text, None)])
+        b = self.receipt('cedar', 'white mark')
+        self.assertEqual(self.join(a).ask('quiz', text, 'spark').reason, 'unknown')
+        self.assertEqual(self.join(b).ask('quiz', text, 'spark').reason, 'withheld')
+        self.assert_conflict(a, b)
