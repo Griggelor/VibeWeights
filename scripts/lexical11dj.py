@@ -39,6 +39,16 @@ def choice(head, stable):
             for a in TEST_VERBS for b in TEST_NOUNS]
 
 
+def fold_rows(source, count, weights):
+    output = np.empty((count, 3))
+    for start in range(0, count, 512):
+        end = min(start+512, count)
+        chunk = {cr.EMBED+'.'+part: source.rows(cr.EMBED+'.'+part, start, end)
+                 for part in ('weight', 'scales', 'biases')}
+        output[start:end] = dj.project(cr.affine8(chunk, cr.EMBED, 64), weights)
+    return output
+
+
 def fit(root):
     train = inventory()+list(TRAIN_NOUNS)
     y = np.r_[np.ones(96), -np.ones(32)]
@@ -47,19 +57,19 @@ def fit(root):
         tokens = [k.decode() for k in donor.ranks]
         if len(tokens) != 25301 or list(donor.ranks.values()) != list(range(len(tokens))):
             raise ArithmeticError('unexpected tokenizer')
-        original = cr.affine8(donor.source, cr.EMBED, 64)
 
         def ids(w):
             return cr.encode_words(donor.ranks, w)
 
-        def matrix(rows, words):
-            return np.stack([rows[ids(w)].mean(axis=0, dtype=float) for w in words])
+        def matrix(words, offset=0):
+            def row(i):
+                return cr.affine8(donor.source, cr.EMBED, 64, (i+offset) % len(tokens))
+            return np.stack([np.mean([row(i) for i in ids(w)], axis=0, dtype=float) for w in words])
 
-        taught = matrix(original, train)
+        taught = matrix(train)
         weights = dj.fit(taught, y)
         # Freeze the entire package before reading the held-out lists.
-        projection = np.vstack([dj.project(original[i:i+512], weights)
-                                for i in range(0, len(tokens), 512)])
+        projection = fold_rows(donor.source, len(tokens), weights)
         blob = dj.pack(tokens, projection)
         with path.open('xb') as f:
             f.write(blob)
@@ -68,7 +78,7 @@ def fit(root):
         test = list(TEST_VERBS+TEST_NOUNS)
         if len(set(train+test)) != 192:
             raise ValueError('word overlap')
-        held = matrix(original, test)
+        held = matrix(test)
         base = gaps(held @ weights.sum(axis=1))
         ref = signs(base)
         stable = choice(head, True)
@@ -96,7 +106,7 @@ def fit(root):
         chars = character(train+test)
         controls = dict(spelling=compare(np.stack([chars[w] for w in train+test])),
                         lengths=compare(np.array([[len(w), len(ids(w))] for w in train+test])),
-                        shifted=compare(matrix(np.roll(original, 1, axis=0), train+test)))
+                        shifted=compare(matrix(train+test, offset=-1)))
         proof = dict(bytes=len(blob), pin=pin, de=DE_PIN, controls=controls, tokens=len(tokens),
                      score_drift=float(score_drift), reference=tally(ref), stable=tally(stable),
                      fragile=int(fragile.sum()), max_changed=int(changed.sum(axis=0).max()),

@@ -47,3 +47,31 @@ class Package(unittest.TestCase):
         self.data[1, 1] = np.nan
         with self.assertRaises(ValueError):
             dj.pack(self.words, self.data)
+
+    def test_projection_under_real_reader_budget_including_last_partial_chunk(self):
+        import json
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
+        from lexical11dj import fold_rows
+        from vibeweights import native11cr as cr
+        from vibeweights.tensor11cn import SafeTensorSet
+        count = 1025
+        raw = bytearray()
+        header = {}
+        values = (np.arange(count) % 256).astype('u1')
+        for field, kind, array in (
+                ('weight', 'U32', np.repeat(values[:, None], 2048, axis=1).view('<u4')),
+                ('scales', 'BF16', np.full((count, 32), 0x3f80, '<u2')),
+                ('biases', 'BF16', np.zeros((count, 32), '<u2'))):
+            start = len(raw)
+            raw.extend(array.tobytes())
+            header[cr.EMBED+'.'+field] = dict(dtype=kind, shape=array.shape, data_offsets=[start, len(raw)])
+        info = json.dumps(header).encode()
+        self.path.write_bytes(len(info).to_bytes(8, 'little')+info+raw)
+        weights = np.zeros((2048, 2))
+        weights[0] = [2., -1.]
+        with SafeTensorSet([self.path], max_bytes=2 << 20) as source:
+            with self.assertRaisesRegex(ValueError, 'per-array budget'):
+                cr.affine8(source, cr.EMBED, 64)
+            rows = fold_rows(source, count, weights)
+            np.testing.assert_array_equal(rows, values[:, None]*np.array([[1., -4., 2.]]))

@@ -47,7 +47,7 @@ jobs:
           PY
       - name: Fit recipient role reader
         run: python -u scripts/curriculum11dg.py --out local fit
-      - name: Fold original rows and audit label flips
+      - name: Stream 512 rows per slice and audit label flips
         run: python -u scripts/lexical11dj.py --out local fit
       - name: Remove intermediate donor before opening the new head
         run: rm -- local/relations.safetensors
