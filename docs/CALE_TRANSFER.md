@@ -1,5 +1,11 @@
 # Cale und VibeWeights · Was lässt sich aus einem Spender herauslösen?
 
+**27. Dezember 2026 · EQ2** · [Dritte Gruppe](PT11EQ2_RESULTS.md) · [R2-Auftrag](https://github.com/Griggelor/VibeWeights/actions/runs/52169680436) · [Bericht](evidence/pt11/utility11ep/probe.json)
+
+Im dritten Vergleich lösen lokale und native Prioritäten bei 144 Bit je sechs von 36 Szenen. Vertauschte Prioritäten lösen fünf. Bei zwölf Fragen liegt lokal mit sieben vor sechs nativen Treffern. Bei 144 Bit ergeben die drei Gruppen zusammen 33/108 für beide Varianten. Die frühere 1/24-Messung EH3 prüft eine andere, direkte Projektion. Die native Auslese ist reproduzierbar einsetzbar, der allgemeine Mehrwert bleibt offen. Der nächste Beitrag muss gegenüber dem lokalen Verfahren den eigenen Zusatznutzen unter Berücksichtigung der Auslesekosten zeigen. Der Einsatz bleibt optional.
+
+### Vorheriger Stand
+
 **27. Dezember 2026 · EK2** · [Prüfung der Frageauswahl](PT11EK_RESULTS.md) · [R2-Auftrag](https://github.com/Griggelor/VibeWeights/actions/runs/52166216328)
 
 Die W8-Eingänge beeinflussen jetzt optional die Reihenfolge der Rückfragen. Nach der Übersetzung bleiben pro angebotenem Wort nur Prioritäten für die Unterrichtsphase. Der endgültige Empfänger benötigt weder sie noch den Spender. A erreichte 15 von 36 gegenüber 16 lokal und 15 bei permutierten Prioritäten. B erreichte 12 von 36 gegenüber 11 lokal und sieben permutiert. Damit sind die Eingangsgewichte als abtrennbare Hilfe bestätigt ausführbar. Der Zusatznutzen schwankt. Keine Standardschicht, kein unbestätigter Faktenimport und keine allgemeine Logikzusage.

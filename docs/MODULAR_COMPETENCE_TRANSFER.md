@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11EO](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11EP](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11EU](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11EV](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,13 +48,25 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**27. Dezember 2026 · PT11EP bis EU** · [Nachbau](COURSE11EP.md) · [Code e0a9090e](https://github.com/Griggelor/VibeWeights/commit/e0a9090e135209c18ab6df000f94d53b8a188d83) · [2.038 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52170976210) · [Neun Berichte](evidence/pt11/utility11ep/index.json)
+
+**Was soll als Nächstes gelernt werden?** [EP und EP2](PT11EP_RESULTS.md) verwenden bestätigte spätere Erfolge und berichtigte Fehler der eigenen Fragen. Die Mischung zweier Gedächtnisvarianten reagierte nach Themenwechseln zu langsam. [ET](PT11ET_RESULTS.md) zählt auch früher ungelöste Anfragen mit erkennbarem Thema. Bei stabiler und wechselnder Nutzung erreicht das Verfahren zusammen 208,29 von 320 gegenüber 205,02 mit der letzten Runde und 173,21 mit EP. Keine Überlegenheit bei Gleichverteilung. Synthetische Versuche mit gleich teuren, korrekten Auskünften.
+
+**Wie wachsen neue Fachbereiche?** [EQ](PT11EQ_RESULTS.md) kann aus einer übersehenen Fehlantwort, einer offenen Frage und einem Gegenbeispiel eine neue Zuständigkeit vorschlagen. 24/32 neue Rollenentscheidungen gelangen, acht blieben offen. [EQ3](PT11EQ3_RESULTS.md) erhält die Ablehnungen über Neustarts. Zusätzliche Formulierungen sperrten 16 harmlose Doppelereignisse. [EU](PT11EU_RESULTS.md) setzt vier getrennt gelernte Spezialisierungen auf zwei vorhandene Köpfe. Über alle 48 Reihenfolgen sind die Endstände je Rollenbelegung gleich. Acht selektive Rücknahmen bewahrten die übrigen Köpfe. Elternstand und vollständige Belege bleiben nötig.
+
+**Was ist vertrauenswürdig?** [ER](PT11ER_RESULTS.md) verbindet Fragen, Rollen und Buchungen in einer gemeinsamen lokalen Revision. Nach einem Quellenwechsel genügten je sieben zusätzliche Antworten gegenüber zehn für Neuunterricht. [ES](PT11ES_RESULTS.md) sperrt zwölf gemeinsame Fehler bei offengelegter Abstammung. Verschwiegene Verbindungen erlauben weiterhin zwölf falsche Zusagen. Der [native R2-Hinweis](PT11EQ2_RESULTS.md) ergab auf der dritten Gruppe bei 144 Bit Gleichstand mit sechs Treffern und bei zwölf Fragen einen Treffer weniger. Keine allgemeine Aktivierung.
+
+**Nächster Versuch [PT11EV](BACKLOG.md#nächste-arbeitspakete).** Tatsächlichen Lerngewinn, Nachfrage und Preis pro Frage gemeinsam schätzen. Gegen die letzte informative Runde vergleichen. Unzuverlässige Quellen und abweichende Rollenhäufigkeiten einführen. Den unabhängigen Prüfstrom beibehalten. Danach die Bindung von Ablehnungen an den richtigen Vorgang und den widerrufbaren, dauerhaften Unterricht mehrerer Beiträge vertiefen. Kein automatischer Schreibpfad in den Weltbildkern.
+
+### Vorherige Runde ab PT11EK
+
 **27. Dezember 2026 · PT11EK bis EO** · [Nachbau](COURSE11EK.md) · [Code bbdde425](https://github.com/Griggelor/VibeWeights/commit/bbdde425865cbf87d22c8f8ddfbc6c6d0af7e0de) · [1.971 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52166758991) · [Sieben Berichte und Zeiten](evidence/pt11/inquiry11ek/index.json)
 
 **Welche Bedeutung fehlt?** [EK und EK2](PT11EK_RESULTS.md) erkennen ungelöste Unterrichtsszenen und wählen Fragen nach erwarteter Wiederverwendung und Kosten. Nach dem Fehlschluss aus „die“ trennt der zweite Versuch indirekte Hinweise von bestätigten Bedeutungen. Die lokale Wahl löst 16 und 11 von jeweils 36 Szenen. Mit dem abnehmbaren [Cale-Eingang](CALE_TRANSFER.md) sind es 15 und 12. Alle vier Varianten lassen sämtliche offenen Kontrollen unbeantwortet. Kein allgemeiner Vorsprung für Cale. Das alte EH3-Ergebnis von 1/24 bleibt eine andere Aufgabe.
 
 **Wer übernimmt die Aufgabe?** Der [Verbund EL](PT11EL_RESULTS.md) trennt Auswahl und Rollenwissen. [EO](PT11EO_RESULTS.md) beginnt mit leeren Köpfen. Der erste wirksame Beleg aktiviert eine Spezialisierung. Leere oder vollständig strittige Köpfe fallen aus dem aktiven Verbund. Der bisherige Kontextleser und die zulässigen Fachbereiche sind vorgegeben. Mehrere fehlerhafte Quellen können sich in [EM](PT11EM_RESULTS.md) weiterhin gegenseitig bestätigen. Die [dauerhafte Mehrlehrerbuchung EN](PT11EN_RESULTS.md) läuft getrennt vom EK-Dialog. Sie erhielt alle neun Kontrollstände nach Korrektur, Rücknahme und erneuter Korrektur.
 
-**Nächster Versuch [PT11EP](BACKLOG.md#nächste-arbeitspakete).** Die spätere Nützlichkeit von Lernfragen aus eigener Erfahrung schätzen. Der häufigste Unterrichtsbedarf gewann nur auf einer der beiden Gruppen. Reihenfolgen mit gleichem Budget vergleichen. Den aktuellen Inhalt als Entwicklungsmaterial behandeln, neue Aufgaben verdeckt halten und weder den aktiven Weltbildkern noch Fakten automatisch verändern.
+**Damaliger Plan [PT11EP](BACKLOG.md#nächste-arbeitspakete).** Die spätere Nützlichkeit von Lernfragen aus eigener Erfahrung schätzen. Der häufigste Unterrichtsbedarf gewann nur auf einer der beiden Gruppen. Reihenfolgen mit gleichem Budget vergleichen. Den aktuellen Inhalt als Entwicklungsmaterial behandeln, neue Aufgaben verdeckt halten und weder den aktiven Weltbildkern noch Fakten automatisch verändern.
 
 ### Vorherige Runde ab PT11EG
 
