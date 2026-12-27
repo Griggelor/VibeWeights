@@ -113,16 +113,17 @@ class Selector:
         if frame.blocked:
             return None, 'operator'
         base = self.expert.parent
-        if any(t in frame.tokens for a, b, _ in base.families for t in (a, b)):
-            return base.predict(frame), 'known'
+        known = any(t in frame.tokens for a, b, _ in base.families for t in (a, b))
         if self.places:
             from .place11ei2 import resolve
             handled, prepared = resolve(frame)
             if handled:
-                if prepared is None:
+                if prepared is None or known:
                     return None, 'place_conflict'
                 event, path = replace(self.expert, strict=True).infer(prepared)
                 return (event, 'place') if path == 'single' else (None, 'place_unresolved')
+        if known:
+            return base.predict(frame), 'known'
         if '=' not in masked(frame):
             return base.predict(frame), 'unique'
         score = (1. if self.mode == 'always' else

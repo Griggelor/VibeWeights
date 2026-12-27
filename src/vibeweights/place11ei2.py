@@ -4,13 +4,25 @@ from dataclasses import replace
 from .attribute11ea import _CONNECTORS
 
 
+def _presence(prefix):
+    # This optional grammar does not interpret e.g. 'looking at the tower'
+    # as a location for the observer.
+    if prefix[:1] == ('is',):
+        prefix = prefix[1:]
+    return prefix in ((), ('on', 'duty'), ('waiting',), ('standing',), ('seated',),
+                      ('sitting',), ('posted',), ('stationed',), ('resting',))
+
+
 def resolve(frame):
     """Return (handled, shortened). Never silently relax a conflicting relation."""
     w, p = frame.tokens, frame.tokens.index('*')
     locations = ('at', 'by')
     refs = [i for i in range(len(w)-2)
             if w[i] == 'the' and w[i+1] in ('one', 'person') and w[i+2] in locations]
-    if not refs or not all(t in w for t in locations):
+    mixed = all(t in w for t in locations)
+    named_places = [w[i+2] for i in range(len(w)-2)
+                    if w[i] in locations and w[i+1] == 'the']
+    if not refs or not (mixed or len(named_places) >= 3):
         return False, None
     blocked = True, None
     if frame.blocked or len(refs) != 1:
@@ -19,10 +31,15 @@ def resolve(frame):
     if q+5 > len(w) or w[q+3] != 'the' or w[q+4] in _CONNECTORS | {'*', '#'}:
         return blocked
     # The named participant, predicate and reference form a contiguous clause.
+    relative = False
     if q+5 == p and w[p+1:p+2] == ('#',):
         begin, end = q, p+2
     elif p and q == p+1 and w[p-1] == '#':
         begin, end = p-1, q+5
+    elif q >= 4 and w[q-4:q] == ('it', 'is', '#', 'whom') and q+5 == p:
+        # The fronted object is the only name in this clause. Moving it
+        # past the verb cannot change the relative order of any two names.
+        begin, end, relative = q-4, p+1, True
     else:
         return blocked
     if begin and end == len(w):
@@ -44,7 +61,7 @@ def resolve(frame):
     for phrase in (left[start+1:], right[1:]):
         if (len(phrase) < 3 or phrase[-3] not in locations or phrase[-2] != 'the'
                 or phrase[-1] in _CONNECTORS | {'*', '#'}
-                or any(t in locations for t in phrase[:-3])):
+                or not _presence(phrase[:-3])):
             return blocked
         places.append((phrase[-3], phrase[-1]))
     a, b = places
@@ -52,4 +69,6 @@ def resolve(frame):
         return blocked
     pair = ('#', 'as', a[1], 'and', '#', 'as', b[1])
     clause = w[begin:q]+('the', w[q+4])+w[q+5:end]
+    if relative:
+        clause = ('the', w[q+4], '*', '#')
     return True, replace(frame, tokens=pair+clause if front else clause+pair)

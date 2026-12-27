@@ -1,4 +1,4 @@
-name: PT11EI2 separate mixed locative references from direct reports
+name: PT11EI3 require a unique location and preserve fronted objects
 on:
   push:
     branches: [research/pt11bo-inquiry]
@@ -47,6 +47,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pt11ei2-places-report
-          path: local/places.json
+          path: local/repaired.json
           retention-days: 7
           if-no-files-found: error

@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter
 from dataclasses import replace
-from itertools import combinations, permutations
+from itertools import combinations, permutations, product
 from pathlib import Path
 
 import wording11eb2 as wording
@@ -48,6 +48,31 @@ def compare(observer, table, known):
                 excluded=sorted(excluded), cost=cost, host=scores[0], pin=pin, calls=len(queries))
 
 
+def diagnostics(model):
+    prefixes = ('', 'is ', 'is on duty ', 'waiting ', 'standing ', 'seated ', 'posted ', 'resting ')
+    a, b, c = du.NAMES
+    hits = errors = blocked = 0
+    for x, y, left, right in product(prefixes, prefixes, ('at', 'by'), ('at', 'by')):
+        intro = f'while {a} {x}{left} the shed and {b} {y}{right} the dock '
+        tail = f'it is {c} whom the one '
+        for marker, place, actor in ((left, 'shed', a), (right, 'dock', b)):
+            t = intro+tail+f'{marker} the {place} salutes'
+            answer, path = model.infer(du.parse(t, du.NAMES))
+            if answer == (actor, 'salutes', c) and path == 'place':
+                hits += 1
+            else:
+                errors += 1
+        for t in (intro+tail+'at the park salutes',
+                  intro.replace('dock', 'shed')+tail+'at the shed salutes',
+                  intro.replace('shed', 'left')+tail+f'{left} the left salutes'):
+            if model.infer(du.parse(t, du.NAMES)) != (None, 'place_conflict'):
+                raise ArithmeticError('unexpected fallback in ambiguous construction')
+            blocked += 1
+    if errors:
+        raise ArithmeticError('fronted object lost on normalization')
+    return dict(correct=hits, errors=errors, blocked=blocked)
+
+
 def study(root):
     base = eb.models(root)['learned']
     old = replace(base, model=replace(base.model, phrases=True))
@@ -68,7 +93,8 @@ def study(root):
     quay = retained['eb2']['after'][0] == '+'
     success = (quay and b['cost'] < a['cost'] and '!' not in b['all_forms']
                and all(not (d['lost'] or d['new']) for d in [delta, *retained.values()]))
-    return dict(schema='vw-ei2-1', published=0, baseline=a, current=b, delta=delta,
+    return dict(schema='vw-ei3-1', published=0, baseline=a, current=b, delta=delta,
+                relative=diagnostics(new.model),
                 retained=retained, success=success, quay=quay)
 
 
@@ -77,4 +103,4 @@ if __name__ == '__main__':
     parser.add_argument('stage', choices=('run', 'replay'))
     parser.add_argument('--out', required=True, type=Path)
     args = parser.parse_args()
-    du.lab.emit(args.out/'places.json', study(args.out), args.stage == 'replay')
+    du.lab.emit(args.out/'repaired.json', study(args.out), args.stage == 'replay')
