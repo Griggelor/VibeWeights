@@ -1,12 +1,24 @@
 # Cale und VibeWeights · Was lässt sich aus einem Spender herauslösen?
 
+**27. Dezember 2026 · PT11DM bis DT** · [Nachbau](COURSE11DM.md) · [Code 5fabb375](https://github.com/Griggelor/VibeWeights/commit/5fabb3755685d7df20686e4d4de91fd4b607f46b) · [1.728 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52126324722) · [Sieben Messberichte](evidence/pt11/recipient11dm/index.json)
+
+**Entscheidung zu Cale.** [DP](PT11DP_RESULTS.md) bestätigt die numerische Konsistenz der vier nativen R2-Blöcke für zwei vorbereitete Folgen. In [DM und DQ](PT11DM_RESULTS.md) erreichten Fehlfestlegungen des lokalen Lesers den Wortexperten gar nicht. Bei den [24 offenen Fällen aus DR](PT11DR_RESULTS.md) erzielte der eigene Kopf nach zusätzlichem Unterricht 24 Treffer, DJ 20 und DL2 acht. In DS kamen mit diesen beiden aus Gewichten abgelösten Köpfen 352 bzw. 328 richtige Schlüsse zustande, mit eigenem Unterricht 400. Für einen festen Einbau fehlt damit ein Zusatznutzen. Als Vergleichsweg bleiben native, gezielt aktivierte Experten erhalten. Allgemeine Logikübernahme, Originalvergleich und Zielhardwaremessung sind offen.
+
+**Was der Empfänger kann.** Im [Versuch DS](PT11DS_RESULTS.md) ordnet der Host zwei Meldungen demselben Vorgang zu. Ein optionaler Experte verlangt dann, dass beide Meldungen in Akteur, Handlung und Adressat übereinstimmen. Auf 240 Vorgängen mit je vier Fragen blieben 400 von 480 erwünschten Vorschlägen erhalten. Die Zahl der unbelegten Vorschläge sank von 160 auf null. Die unabhängige Herkunft ist simuliert. Der Host gab keine Fakten frei.
+
+**Was ihm noch fehlt.** Bei 20 gezielt erzeugten Gegenproben missverstand derselbe Leser beide Berichte gleich. Eine [einzelne Korrektur DT](PT11DT_RESULTS.md) beseitigte diese 20 Irrtümer und erhielt die regulären DS-Entscheidungen und 23.088 alte Lesarten. Auf neuen Kontrasten löste der Leser 32 von 128 Paaren vollständig, zuvor 16. Der Gewinn hängt an einer einzigen Wendung. Auf dieser Liste kostet vollständige Enthaltung weniger als der neue Leser.
+
+**Nächster Versuch [PT11DU](BACKLOG.md#nächste-arbeitspakete).** Prüfen, ob ein Kopf aus dem Bezug zwischen Handlung, möglichem Beteiligten und konkurrierender Person die richtige Rolle erlernen kann. Bei der Auswahl muss der Gewinn auf anderen Aufgaben erhalten bleiben. Bisherige Vorlagen dienen als Entwicklungsmaterial. Neue Berichte getrennt zurückhalten. Die aktive Population, Studio und der persönliche Weltbildkern bleiben unverändert.
+
+### Vorherige Runde ab PT11DF
+
 **27. Dezember 2026 · PT11DF bis DL2** · [Nachbau](COURSE11DF.md) · [Code 4bb0ce27](https://github.com/Griggelor/VibeWeights/commit/4bb0ce2754b694e0d36156776783174e9b1adda3) · [1.669 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52117876047) · [Elf Messberichte](evidence/pt11/matching11df/index.json)
 
 **Direkte Gewichte sind technisch nutzbar.** Der [vierte Block](PT11DI_RESULTS.md) rechnet auf vorbereiteten Texten einschließlich voller Attention nativ in VibeWeights. Die Rechnung verfehlt das Sprachziel mit 50 von 192. Bei [unvollständigen Wortzuordnungen](PT11DF_RESULTS.md) schneidet die Schreibweise besser ab. In [DH2](PT11DH_RESULTS.md) bringt die R2-Fragewahl 160 richtige Ja/Nein-Antworten, die Auswahl nach Schreibweise 196.
 
 **Der belegte Zusatznutzen hängt von der Aufgabe ab.** Im [isolierten Vergleich von Verb und Nomen](PT11DJ_RESULTS.md) gelingen R2 800 gegenüber 725 richtigen Paaren mit Zeichenfolgen. Die erlernte Projektion wird in einem eigenen kleinen Kopf gespeichert und ohne Ausgangsdatei wiederholt. Beim Wechsel der Wortrolle trifft derselbe Vergleich nur die Hälfte. Der eigene Kontextkopf hat auf diesen kontrollierten Vorlagen Vorrang. Die Messung gilt für den angegebenen R2-Stand und die Ausleseaufgabe. Sie belegt keine allgemeine Trennung von Logik und Wissen. Keine Aktivierung als Standardschicht.
 
-**Nächster Versuch [PT11DM](BACKLOG.md#nächste-arbeitspakete).** Neue Berichte mit unbekannten Satzformen und echter Mehrdeutigkeit vorab trennen. Den Spender nur dort als möglichen Zusatz messen, wo unser eigener Leser eine Lücke hat. Gegen gezielten eigenen Unterricht und Enthaltung vergleichen.
+**Damaliger Versuch [PT11DM](BACKLOG.md#nächste-arbeitspakete).** Neue Berichte mit unbekannten Satzformen und echter Mehrdeutigkeit vorab trennen. Den Spender nur dort als möglichen Zusatz messen, wo unser eigener Leser eine Lücke hat. Gegen gezielten eigenen Unterricht und Enthaltung vergleichen.
 
 ### Vorherige Runde ab PT11CY
 

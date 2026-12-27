@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11DL2](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11DM](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11DT](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11DU](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,6 +48,20 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**27. Dezember 2026 · PT11DM bis DT** · [Nachbau](COURSE11DM.md) · [Code 5fabb375](https://github.com/Griggelor/VibeWeights/commit/5fabb3755685d7df20686e4d4de91fd4b607f46b) · [1.728 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52126324722) · [Sieben Messberichte](evidence/pt11/recipient11dm/index.json)
+
+**Fortsetzung.** Zuerst [Messberichte offline prüfen](COURSE11DM.md) und die [Fehlergruppen](PT11DT_RESULTS.md) lesen. Für die nächste Änderung vom unveränderten DR-Elternstand ausgehen, zusammen mit dessen [optionaler Korrektur](../src/vibeweights/rivals11dt.py) vergleichen. Der Aufruf [remedy11dt.py](../scripts/remedy11dt.py) baut den geprüften lokalen Pfad ohne Download nach. Die tatsächliche Verbindung bildet [EventExpert](../src/vibeweights/event11dh.py). Sein bisheriger Aufruf ohne Zusatzargumente bleibt gültig. `observer` installiert den experimentellen Leser. `gate` verlangt zwei verschiedene, ausdrücklich gebundene Meldungen zum gleichen Vorgang. Ein einzelner Bericht darf in diesem Modus keine Hypothese auslösen.
+
+**Was der Empfänger kann.** Im [Versuch DS](PT11DS_RESULTS.md) ordnet der Host zwei Meldungen demselben Vorgang zu. Ein optionaler Experte verlangt dann, dass beide Meldungen in Akteur, Handlung und Adressat übereinstimmen. Auf 240 Vorgängen mit je vier Fragen blieben 400 von 480 erwünschten Vorschlägen erhalten. Die Zahl der unbelegten Vorschläge sank von 160 auf null. Die unabhängige Herkunft ist simuliert. Der Host gab keine Fakten frei.
+
+**Was ihm noch fehlt.** Bei 20 gezielt erzeugten Gegenproben missverstand derselbe Leser beide Berichte gleich. Eine [einzelne Korrektur DT](PT11DT_RESULTS.md) beseitigte diese 20 Irrtümer und erhielt die regulären DS-Entscheidungen und 23.088 alte Lesarten. Auf neuen Kontrasten löste der Leser 32 von 128 Paaren vollständig, zuvor 16. Der Gewinn hängt an einer einzigen Wendung. Auf dieser Liste kostet vollständige Enthaltung weniger als der neue Leser.
+
+**Entscheidung zu Cale.** [DP](PT11DP_RESULTS.md) bestätigt die numerische Konsistenz der vier nativen R2-Blöcke für zwei vorbereitete Folgen. In [DM und DQ](PT11DM_RESULTS.md) erreichten Fehlfestlegungen des lokalen Lesers den Wortexperten gar nicht. Bei den [24 offenen Fällen aus DR](PT11DR_RESULTS.md) erzielte der eigene Kopf nach zusätzlichem Unterricht 24 Treffer, DJ 20 und DL2 acht. In DS kamen mit diesen beiden aus Gewichten abgelösten Köpfen 352 bzw. 328 richtige Schlüsse zustande, mit eigenem Unterricht 400. Für einen festen Einbau fehlt damit ein Zusatznutzen. Als Vergleichsweg bleiben native, gezielt aktivierte Experten erhalten. Allgemeine Logikübernahme, Originalvergleich und Zielhardwaremessung sind offen.
+
+**Nächster Versuch [PT11DU](BACKLOG.md#nächste-arbeitspakete).** Prüfen, ob ein Kopf aus dem Bezug zwischen Handlung, möglichem Beteiligten und konkurrierender Person die richtige Rolle erlernen kann. Bei der Auswahl muss der Gewinn auf anderen Aufgaben erhalten bleiben. Bisherige Vorlagen dienen als Entwicklungsmaterial. Neue Berichte getrennt zurückhalten. Die aktive Population, Studio und der persönliche Weltbildkern bleiben unverändert.
+
+### Vorherige Runde ab PT11DF
+
 **27. Dezember 2026 · PT11DF bis DL2** · [Nachbau](COURSE11DF.md) · [Code 4bb0ce27](https://github.com/Griggelor/VibeWeights/commit/4bb0ce2754b694e0d36156776783174e9b1adda3) · [1.669 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52117876047) · [Elf Messberichte](evidence/pt11/matching11df/index.json)
 
 **Ergebnis für das Netz.** [DG2](PT11DG_RESULTS.md) wählt zwei von acht Lektionen. Der eigene Leser erkennt anschließend 1.024 von 1.024 Ereignissen auf acht kontrollierten Satzformen, zuvor 640. Mit einer falschen ersten Auskunft allein entstehen 128 Fehler. Der optionale [DH3-Experte](PT11DH_RESULTS.md) verbindet diesen Leser mit früher gelernten Schlussklassen und widerrufbaren Auskünften. Pro Form 454 richtige Vorschläge und 570 Enthaltungen bei richtigen Quellen. Ohne Validator gelangte kein Vorschlag in den Faktenbestand. Das Ergebnis gilt für den geprüften Sprachumfang mit zwei vorgegebenen Namen und strukturierten Regeln.
@@ -56,7 +70,7 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 **Fortsetzung ohne Neuaufbau.** Die Rohgewichte sind nicht eingecheckt. Zuerst [Berichte offline prüfen](COURSE11DF.md) und [Grenzen der Einzelfehlerprüfung](PT11DJ_RESULTS.md) lesen. Für die Kombination mit eigenen Köpfen an [EventExpert](../src/vibeweights/event11dh.py) und [Neighbors](../src/vibeweights/neighbors11dk.py) ansetzen. Die Systeme wurden getrennt geprüft. Der zweite Kopf ist noch nicht im Ereignisexperten aktiviert. Für die bisherige Wortaufgabe keine neuen Testdaten aus DF oder DJ als unbekannt ausgeben.
 
-**Nächster Versuch [PT11DM](BACKLOG.md#nächste-arbeitspakete).** Neue Berichte mit unbekannten Satzformen und echter Mehrdeutigkeit vorab trennen. Den Spender nur dort als möglichen Zusatz messen, wo unser eigener Leser eine Lücke hat. Gegen gezielten eigenen Unterricht und Enthaltung vergleichen.
+**Damaliger Versuch [PT11DM](BACKLOG.md#nächste-arbeitspakete).** Neue Berichte mit unbekannten Satzformen und echter Mehrdeutigkeit vorab trennen. Den Spender nur dort als möglichen Zusatz messen, wo unser eigener Leser eine Lücke hat. Gegen gezielten eigenen Unterricht und Enthaltung vergleichen.
 
 ### Vorherige Runde ab PT11CY
 

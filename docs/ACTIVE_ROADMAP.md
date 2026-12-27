@@ -2,6 +2,18 @@
 
 **27. Dezember 2026 · Gesamtplan ab [PT11BB](PT11BB_RESULTS.md)** · [Backlog](BACKLOG.md) · [Ausgangscommit](https://github.com/Griggelor/VibeWeights/commit/83fc00de0fdecd0c727ca2d71bdee670d0fc3759) · [Messlabor](COURSE11BB.md) · [Arbeitsteilung](#arbeitsteilung-im-projekt) · [Grundlagenforschung](#automatisierte-grundlagenforschung) · [Lokaler Assistent](#persönlicher-lokaler-assistent) · [Versuchsfolge](#nächste-entwicklungsschritte) · [Forschung](#forschung-und-übertragbarkeit) · [Gesamtnachweis](#gesamtnachweis) · [Bisherige Ergebnisse](#was-bereits-funktioniert)
 
+**27. Dezember 2026 · PT11DM bis DT** · [Nachbau](COURSE11DM.md) · [Code 5fabb375](https://github.com/Griggelor/VibeWeights/commit/5fabb3755685d7df20686e4d4de91fd4b607f46b) · [1.728 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52126324722) · [Sieben Messberichte](evidence/pt11/recipient11dm/index.json)
+
+**Was der Empfänger kann.** Im [Versuch DS](PT11DS_RESULTS.md) ordnet der Host zwei Meldungen demselben Vorgang zu. Ein optionaler Experte verlangt dann, dass beide Meldungen in Akteur, Handlung und Adressat übereinstimmen. Auf 240 Vorgängen mit je vier Fragen blieben 400 von 480 erwünschten Vorschlägen erhalten. Die Zahl der unbelegten Vorschläge sank von 160 auf null. Die unabhängige Herkunft ist simuliert. Der Host gab keine Fakten frei.
+
+**Was ihm noch fehlt.** Bei 20 gezielt erzeugten Gegenproben missverstand derselbe Leser beide Berichte gleich. Eine [einzelne Korrektur DT](PT11DT_RESULTS.md) beseitigte diese 20 Irrtümer und erhielt die regulären DS-Entscheidungen und 23.088 alte Lesarten. Auf neuen Kontrasten löste der Leser 32 von 128 Paaren vollständig, zuvor 16. Der Gewinn hängt an einer einzigen Wendung. Auf dieser Liste kostet vollständige Enthaltung weniger als der neue Leser.
+
+**Entscheidung zu Cale.** [DP](PT11DP_RESULTS.md) bestätigt die numerische Konsistenz der vier nativen R2-Blöcke für zwei vorbereitete Folgen. In [DM und DQ](PT11DM_RESULTS.md) erreichten Fehlfestlegungen des lokalen Lesers den Wortexperten gar nicht. Bei den [24 offenen Fällen aus DR](PT11DR_RESULTS.md) erzielte der eigene Kopf nach zusätzlichem Unterricht 24 Treffer, DJ 20 und DL2 acht. In DS kamen mit diesen beiden aus Gewichten abgelösten Köpfen 352 bzw. 328 richtige Schlüsse zustande, mit eigenem Unterricht 400. Für einen festen Einbau fehlt damit ein Zusatznutzen. Als Vergleichsweg bleiben native, gezielt aktivierte Experten erhalten. Allgemeine Logikübernahme, Originalvergleich und Zielhardwaremessung sind offen.
+
+**Nächster Versuch [PT11DU](BACKLOG.md#nächste-arbeitspakete).** Prüfen, ob ein Kopf aus dem Bezug zwischen Handlung, möglichem Beteiligten und konkurrierender Person die richtige Rolle erlernen kann. Bei der Auswahl muss der Gewinn auf anderen Aufgaben erhalten bleiben. Bisherige Vorlagen dienen als Entwicklungsmaterial. Neue Berichte getrennt zurückhalten. Die aktive Population, Studio und der persönliche Weltbildkern bleiben unverändert.
+
+### Vorherige Runde ab PT11DF
+
 **27. Dezember 2026 · PT11DF bis DL2** · [Nachbau](COURSE11DF.md) · [Code 4bb0ce27](https://github.com/Griggelor/VibeWeights/commit/4bb0ce2754b694e0d36156776783174e9b1adda3) · [1.669 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52117876047) · [Elf Messberichte](evidence/pt11/matching11df/index.json)
 
 **Ergebnis für das Netz.** [DG2](PT11DG_RESULTS.md) wählt zwei von acht Lektionen. Der eigene Leser erkennt anschließend 1.024 von 1.024 Ereignissen auf acht kontrollierten Satzformen, zuvor 640. Mit einer falschen ersten Auskunft allein entstehen 128 Fehler. Der optionale [DH3-Experte](PT11DH_RESULTS.md) verbindet diesen Leser mit früher gelernten Schlussklassen und widerrufbaren Auskünften. Pro Form 454 richtige Vorschläge und 570 Enthaltungen bei richtigen Quellen. Ohne Validator gelangte kein Vorschlag in den Faktenbestand. Das Ergebnis gilt für den geprüften Sprachumfang mit zwei vorgegebenen Namen und strukturierten Regeln.
@@ -10,7 +22,7 @@
 
 **Priorität.** [DF](PT11DF_RESULTS.md) und [DH](PT11DH_RESULTS.md) zeigen, dass mehr Antworten auch mehr Schaden erzeugen können. Die Qualitätsprüfung muss zusätzliche Fehler, ausgebliebene Schlüsse, verbrauchte Auskünfte, Ursache der Pfadwahl und das Ergebnis eines Widerrufs gemeinsam ausweisen. Keine weitere Tiefenerhöhung allein wegen verfügbarer Gewichte.
 
-**Nächster Versuch [PT11DM](BACKLOG.md#nächste-arbeitspakete).** Neue Berichte mit unbekannten Satzformen und echter Mehrdeutigkeit vorab trennen. Den Spender nur dort als möglichen Zusatz messen, wo unser eigener Leser eine Lücke hat. Gegen gezielten eigenen Unterricht und Enthaltung vergleichen.
+**Damaliger Versuch [PT11DM](BACKLOG.md#nächste-arbeitspakete).** Neue Berichte mit unbekannten Satzformen und echter Mehrdeutigkeit vorab trennen. Den Spender nur dort als möglichen Zusatz messen, wo unser eigener Leser eine Lücke hat. Gegen gezielten eigenen Unterricht und Enthaltung vergleichen.
 
 ### Vorherige Runde ab PT11CY
 
@@ -120,7 +132,7 @@ Bei den [24 weiteren und zwölf fachfremden Fragen](evidence/pt11/compiler11bb/l
 
 ## Nächste Entwicklungsschritte
 
-Die [Reihenfolge ab DM](BACKLOG.md#nächste-arbeitspakete) gilt vor der älteren Phasentabelle. Ziel ist eine belegte inhaltliche Übernahme in die vorhandene Population. Die [bereits eingeordneten Forschungsfunde](TRANSFER_RESEARCH_11BP.md) bleiben dabei relevant. Den Beitrag eines Kandidaten bei identischer Eingabe mit und ohne ihn messen, die Zuständigkeit als eigene Entscheidung prüfen und den Informationsgehalt der Lehre bei gleichen Kosten kontrollieren. Die [Cale-Befunde](CALE_TRANSFER.md) ergänzen den direkten Zugriff auf die Parameter. Reine Verbesserungen an der Ausführung anderer Engines begründen hier noch keinen Kompetenztransfer.
+Die [Reihenfolge ab DU](BACKLOG.md#nächste-arbeitspakete) gilt vor der älteren Phasentabelle. Ziel ist eine belegte inhaltliche Übernahme in die vorhandene Population. Die [bereits eingeordneten Forschungsfunde](TRANSFER_RESEARCH_11BP.md) bleiben dabei relevant. Den Beitrag eines Kandidaten bei identischer Eingabe mit und ohne ihn messen, die Zuständigkeit als eigene Entscheidung prüfen und den Informationsgehalt der Lehre bei gleichen Kosten kontrollieren. Die [Cale-Befunde](CALE_TRANSFER.md) ergänzen den direkten Zugriff auf die Parameter. Reine Verbesserungen an der Ausführung anderer Engines begründen hier noch keinen Kompetenztransfer.
 
 Die Kürzel ordnen Versuche und Ergebnisse. P0 bezeichnet die erste gemeinsame Versuchsreihe, P1 die darauf aufbauenden Vergleiche und P2 die Erweiterung nach den ersten belastbaren Befunden. Der [aktuelle Bearbeitungsstand](BACKLOG.md) trennt durchgeführte Vergleiche und offene Nachweise. Sie legen dem Netz keine unveränderliche Lernabfolge auf. Ein gescheiterter Kandidat bleibt als Befund erhalten. Unabhängige Versuche laufen vom letzten bestätigten Stand weiter. Weitere Aufgaben zu Sprache, Medien, Transfer und Ressourcen stehen unter [Begleitende Versuche](#begleitende-versuche).
 
