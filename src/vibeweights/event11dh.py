@@ -17,6 +17,7 @@ from .tensor11cn import parse_json
 if TYPE_CHECKING:
     from .assurance11do import Guarded
     from .triad11du import Bound, Duet
+    from .intake11ec import Intake
 
 
 # DG2 supplies positive observations only. These overt operators can invalidate
@@ -49,7 +50,7 @@ class EventExpert:
     reader: RoleReader
     counts: np.ndarray
     book: Book
-    observer: "Guarded | Bound | Duet | None" = None
+    observer: "Guarded | Bound | Duet | Intake | None" = None
     gate: PairGate | None = None
 
     def __post_init__(self):
@@ -64,7 +65,8 @@ class EventExpert:
         if self.observer is not None:
             from .assurance11do import Guarded
             from .triad11du import Bound, Duet
-            if type(self.observer) not in (Guarded, Bound, Duet) or self.observer.reader.roles != self.reader:
+            from .intake11ec import Intake
+            if type(self.observer) not in (Guarded, Bound, Duet, Intake) or self.observer.reader.roles != self.reader:
                 raise ValueError('observer must use the installed role reader')
             if type(self.observer) is Duet and self.gate is None:
                 raise ValueError('two readers require incident binding')
