@@ -1,5 +1,7 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
+[Aktueller Einstieg nach PT11DE](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11DF](BACKLOG.md#nächste-arbeitspakete)
+
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
 [Roadmap](ACTIVE_ROADMAP.md) · [Backlog](BACKLOG.md) · [Populationsarchitektur](POPULATION_FIRST_LEARNING_ARCHITECTURE.md) · [Bisherige Assimilationswege](ASSIMILATION_TARGET_AND_STATUS.md)
@@ -46,13 +48,23 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**27. Dezember 2026 · PT11CY bis DE** · [Nachbau](COURSE11CY.md) · [Code fcdc061b](https://github.com/Griggelor/VibeWeights/commit/fcdc061b09dc47d1e0e992114f82ddaeeac0e121) · [Regression und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52112971034) · [Sieben Messberichte](evidence/pt11/context11cy/index.json)
+
+**Architekturentscheidung für die Forschung.** Eigene Köpfe können sich auf Anforderung einen abgelösten Kontextblock teilen. [DB](PT11DB_RESULTS.md) halbiert bei zwei gleichzeitigen Aufträgen die Zahl der Blockaufrufe und erhält die Entscheidungen nach Neustart ohne Neuunterricht. [CY](PT11CY_RESULTS.md) führt drei aufeinanderfolgende R2-Blöcke einschließlich PLE auf den vorbereiteten Folgen in NumPy aus. Im [Texttest CZ](PT11CZ_RESULTS.md) lösen sie 49 von 192 Fällen mit 104 unbegründeten Ja/Nein-Aussagen. Ein fester Einbau in alle Rechenwege hat damit keine Grundlage. Die aktive Population, Studio und der persönliche Weltbildkern bleiben unverändert.
+
+**Wichtigster Befund.** Bei vorgegebenen Ereignisfeldern liefern die R2-Wortvektoren einen messbaren Beitrag. [DC](PT11DC_RESULTS.md) ordnet 20 von 24 Verbgruppen richtig zu, [DD](PT11DD_RESULTS.md) auf einer getrennten Liste 13 von 16. Der Zeichenvergleich erreicht jeweils zwölf. Die Schlussklassen lernt unser eigener kleiner Kopf aus 128 Beispielen. Das belegt keine allgemeine Übernahme des Denkens. Beide Verdichtungen unter 32 MiB verlieren Entscheidungen. [DE](PT11DE_RESULTS.md) behält die ursprünglichen Parameter für kleingeschriebene Wörter in 55,26 MB mit bedarfsgesteuertem Zugriff. Alle bisherigen Entscheidungen einschließlich der sieben falschen Paarungen bleiben erhalten. [DA](PT11DA_RESULTS.md) verfehlt den Vergleich mit dem bisherigen Nachfrageverfahren.
+
+**Weiter mit PT11DF.** Die Annahme prüfen, dass jedes beobachtete Verb genau einer Regel entspricht. Themenfremde, fehlende und doppeldeutige Ereignisse müssen erkennbar sein. Erst danach die Bedeutung der Rollen aus freieren Texten lernen und Folgeschäden durch falsche Quellen testen. [Prüfkriterien und Reihenfolge](BACKLOG.md#nächste-arbeitspakete).
+
+### Vorherige Runde ab PT11CN
+
 **27. Dezember 2026 · PT11CN bis CX.** [Nachbau und Aufrufe](COURSE11CN.md) · [Code 4fe4b83d](https://github.com/Griggelor/VibeWeights/commit/4fe4b83d046b9b934fdd8f400a3420b13818c06f) · [1.495 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52105955701) · [Abgetrennter Neustart](https://github.com/Griggelor/VibeWeights/actions/runs/52105955747). Der Projektinitiator priorisiert direkte Assimilation ohne zusätzliche Modelllaufzeit. Die Umsetzung bleibt ein freiwilliger Laborpfad. Studio, aktive Population und persönlicher Weltbildkern bleiben unverändert.
 
 **Entscheidung.** Mehrere eigene Köpfe dürfen bei Bedarf dieselben eingefrorenen Gewichte nutzen. Geeignete lineare Anteile in eigene Parameter überführen, ursprüngliche Revision für Rücknahme aufbewahren. Nichtlineare Teile zunächst als getrennt aktivierbare Experten behandeln. Vor dem regelmäßigen Einsatz den Nutzen auf unbekannten Eingaben, die Änderung anderer Leistungen und die zusätzlichen Kosten gemeinsam prüfen.
 
 **Befund.** [CN](PT11CN_RESULTS.md) faltet 20 lineare Eingriffe in Kopfmatrizen. [CR](PT11CR_RESULTS.md) rechnet mit Originalexperten aus U17D und R2 sowie dem vollständigen R2-MLP 0. [CT bis CV](PT11CT_RESULTS.md) lösen vier Bedeutungsrichtungen in 2,68 MB ab. 25 von 32 neuen Wortentscheidungen gelangen, mit der vorher festgelegten Auswahl aus 81 Wegen nur 22. [CW](PT11CW_RESULTS.md) und [CX](PT11CX_RESULTS.md) korrigieren eigene Gewichte und zeigen Nebenwirkungen gemeinsam genutzter Token. Nach Schutz der bisherigen Scores bleiben 112 weitere Entscheidungen stabil. Das entspricht auf diesen Fällen einer einfachen Ausnahmetabelle. Die kleinen geschlossenen Aufgaben belegen weder allgemein übernommene Logik noch selbständiges Sprachverständnis.
 
-**Als Nächstes PT11CY.** Den ersten kontextabhängigen R2-Rechenschritt in VibeWeights nachvollziehen. Das Risiko liegt in der Bedeutung der Eingangszustände. Gleiche Vektorlänge reicht dafür nicht aus. Am veröffentlichten Stand zuerst Abhängigkeiten und Parameter des ersten Blocks einschließlich Normalisierung, Residualströmen, Attention und etwaiger PLE-Zugriffe ermitteln. Erst mit verifizierten Zuständen einen gemeinsamen Experten gegen Einbettung, ausgelassenen Block und gleich teuren lokalen Unterricht prüfen. [Prüfkriterien und Folgeaufgaben](BACKLOG.md).
+**Historischer Auftrag nach CX, inzwischen untersucht.** Den ersten kontextabhängigen R2-Rechenschritt in VibeWeights nachvollziehen. Das Risiko liegt in der Bedeutung der Eingangszustände. Gleiche Vektorlänge reicht dafür nicht aus. Am veröffentlichten Stand zuerst Abhängigkeiten und Parameter des ersten Blocks einschließlich Normalisierung, Residualströmen, Attention und etwaiger PLE-Zugriffe ermitteln. Erst mit verifizierten Zuständen einen gemeinsamen Experten gegen Einbettung, ausgelassenen Block und gleich teuren lokalen Unterricht prüfen. [Prüfkriterien und Folgeaufgaben](BACKLOG.md).
 
 ### Vorherige Runde ab PT11CF
 

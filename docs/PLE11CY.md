@@ -1,5 +1,7 @@
 # PT11CY · Optionale PLE-Zufuhr für R2
 
+**Fortschreibung.** [Der Versuch mit echten Gewichten](PT11CY_RESULTS.md) hat alle drei Quelldateien geprüft und 5.040 Adressen für die bekannten Folgen übernommen. Die unten aufgeführten synthetischen Kontrollen bleiben als unabhängige Beispiele erhalten.
+
 Der erste Block benötigt keine PLE. Im zweiten Block addiert `ple` die PLE-Ausgabe zum Eingang vor der ersten Hyperverbindung. Der Versuch lässt sich separat prüfen. Er ersetzt weder die CY-Abnahme bis zum ersten MLP-Eingang noch den Vergleich mit einer Originalausgabe.
 
 ## Schnittstelle und Grenzen

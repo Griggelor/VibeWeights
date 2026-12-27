@@ -1,25 +1,33 @@
-# VibeWeights · Backlog nach PT11CX
+# VibeWeights · Backlog nach PT11DE
 
-**27. Dezember 2026 · Forschungsstand PT11CX** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
+**27. Dezember 2026 · Forschungsstand PT11DE** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
 
 [Ergebnisse BC bis BK](PT11BC_RESULTS.md) · [Nachbau](COURSE11BC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/807bd4995c402217ec4019968a8cd8d239e1aae2). 13 von 18 Vergleichsaufgaben sind im Pilotmaßstab untersucht. Ein Haken bezeichnet einen abgeschlossenen Versuch einschließlich negativer Befunde. Er ist keine Freigabe für die aktive Population. Alle fünf offenen Pakete haben erste Messergebnisse. Die [zweite Runde BL](PT11BL_RESULTS.md) vertieft vier der offenen Pakete. [Wiederholung](COURSE11BL.md) und [Protokolle](evidence/pt11/continuity11bl/) sind verfügbar. Die Prüfung des Laborzugangs ist als Teil von BK1 bestanden. Keine der fünf Gesamtaufgaben ist vollständig belegt.
 
 Die [Arbeitsteilung](ACTIVE_ROADMAP.md#arbeitsteilung-im-projekt) gilt für alle Aufgaben. In den Versuchsberichten Vorgaben des Projektinitiators, Beiträge von ChatGPT und selbst entstandene Fähigkeiten getrennt belegen.
 
-## Aktiver Einstieg nach PT11CX
+## Nächste Arbeitspakete
+
+- [ ] **PT11DF · Wann ist keine Paarung gerechtfertigt?** Vorab getrennte Aufgaben mit fehlenden, mehrdeutigen, zusätzlichen und themenfremden Ereignissen. Die 40 bisherigen Wortgruppen nur zur Diagnose verwenden. Eigene Zustände für ungeklärte Zuordnung, offene Schlusslage und Widerspruch. Vergleich mit stets erzwungener Paarung, Zeichenähnlichkeit und vollständiger Enthaltung. Unbegründete Aussagen und Auslassungen bei gleicher Abdeckung prüfen. Zeigen, ob ein Vorschlag vom Wortexperten abhängt. Keine Bekanntgabe der Paarbarkeit an den Kopf.
+- [ ] **PT11DG · Eigene Rollen und semantische Verbindung.** Im Unterricht getrennt lernen, wer was mit wem tut und wie das die Anfrage betrifft. Unabhängig formulierte Prüftexte, vertauschte Personen, andere Satzfolge, unvollständige und widersprechende Quellen. Regeln, reine Wortmerkmale, bedarfsweise R2-Einbettungen und geteilten Kontext unter gleichem Unterricht vergleichen. Eingriffe am erkannten Ereignis und am Schluss getrennt messen. Jede frühere Spezialaufgabe erneut prüfen.
+- [ ] **PT11DH · Selbst gewählte Klärung.** Die Wirkung verschiedener Zuordnungen auf den konkreten Schluss als Nachfragegrund nutzen. Mehrere unabhängige und korrelierte Quellen, absichtliche Verwechslung, Widerruf, Entzug und erneutes Laden testen. Budget vorab festlegen. Gegen CW, DA, Zufall und Verzicht prüfen. Risiko und Kosten der Quelle getrennt von der inneren Unsicherheit zählen. Eingriffe nur auf einer Kopie bewerten.
+- [ ] **PT11DI · Tiefe, Kosten und Schutz.** Den ersten Block mit voller Attention erst mit überprüften Positionen und separatem Referenzweg ergänzen. Unabhängige Originalausgabe falls verfügbar. Eine vierte Schicht muss bei gemessener Kompetenzlücke einen eigenen Beitrag zeigen. Auf Strix Halo Latenz, Arbeitsspeicher, Energie, Fehlzugriffe und Parallelbetrieb messen. Kein dauerhafter Einbau ohne Zusatznutzen, Domänentrennung, Rechteprüfung und Rücknahme.
+
+## PT11CY bis DE · Erledigte Versuche
+
+- [x] [CY](PT11CY_RESULTS.md) und [CZ](PT11CZ_RESULTS.md) · Drei echte Kontextblöcke einschließlich PLE für vorbereitete Eingaben. Technische Abnahme bestanden, Sprachkriterium verfehlt.
+- [x] [DA](PT11DA_RESULTS.md) · Acht simulierte Auskünfte nach Folgeschaden. Auf der neuen Liste stärker als Zufall, schwächer als CW.
+- [x] [DB](PT11DB_RESULTS.md) · Aufrufteilung und Entzug eines eigenen gespeicherten Kopfes im Labor. Zielhardware und Langzeitfolgen offen.
+- [x] [DC](PT11DC_RESULTS.md) und [DD](PT11DD_RESULTS.md) · Bei vorgegebenen Rollen und eindeutiger Paarbarkeit helfen die ursprünglichen R2-Worteinbettungen. Zwei Kompressionsziele verfehlt.
+- [x] [DE](PT11DE_RESULTS.md) · Größerer, zeilenweise gelesener Experte bewahrt alle früheren Zuordnungen. Klärungsbedarf unter zwei vorgegebenen Alternativen geprüft.
+
+## Vorheriger Einstieg nach PT11CX
 
 **27. Dezember 2026 · PT11CN bis CX.** [Nachbau und Aufrufe](COURSE11CN.md) · [Code 4fe4b83d](https://github.com/Griggelor/VibeWeights/commit/4fe4b83d046b9b934fdd8f400a3420b13818c06f) · [1.495 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52105955701) · [Abgetrennter Neustart](https://github.com/Griggelor/VibeWeights/actions/runs/52105955747). Der Projektinitiator priorisiert direkte Assimilation ohne zusätzliche Modelllaufzeit. Die Umsetzung bleibt ein freiwilliger Laborpfad. Studio, aktive Population und persönlicher Weltbildkern bleiben unverändert.
 
 **Entscheidung.** Mehrere eigene Köpfe dürfen bei Bedarf dieselben eingefrorenen Gewichte nutzen. Geeignete lineare Anteile in eigene Parameter überführen, ursprüngliche Revision für Rücknahme aufbewahren. Nichtlineare Teile zunächst als getrennt aktivierbare Experten behandeln. Vor dem regelmäßigen Einsatz den Nutzen auf unbekannten Eingaben, die Änderung anderer Leistungen und die zusätzlichen Kosten gemeinsam prüfen.
 
 **Befund.** [CN](PT11CN_RESULTS.md) faltet 20 lineare Eingriffe in Kopfmatrizen. [CR](PT11CR_RESULTS.md) rechnet mit Originalexperten aus U17D und R2 sowie dem vollständigen R2-MLP 0. [CT bis CV](PT11CT_RESULTS.md) lösen vier Bedeutungsrichtungen in 2,68 MB ab. 25 von 32 neuen Wortentscheidungen gelangen, mit der vorher festgelegten Auswahl aus 81 Wegen nur 22. [CW](PT11CW_RESULTS.md) und [CX](PT11CX_RESULTS.md) korrigieren eigene Gewichte und zeigen Nebenwirkungen gemeinsam genutzter Token. Nach Schutz der bisherigen Scores bleiben 112 weitere Entscheidungen stabil. Das entspricht auf diesen Fällen einer einfachen Ausnahmetabelle. Die kleinen geschlossenen Aufgaben belegen weder allgemein übernommene Logik noch selbständiges Sprachverständnis.
-
-## Nächste Arbeitspakete
-
-- [ ] **CY · Erster nativer Kontextpfad.** Für eine vorab festgelegte Zweitokenfolge die notwendigen Tensoren und Zwischenzustände protokollieren. Den vollen Weg bis zum ersten MLP-Eingang mit einer unabhängigen numerischen Rechnung prüfen. Kein Kopieren von Modellcode, keine fremde Laufzeit im Empfänger. Falls eine ursprüngliche Referenzausgabe zugänglich wird, getrennt gegenprüfen. Position, Reihenfolge und Ablenkung variieren. Die zusätzlich benötigten Parameter, PLE-Daten und Laufkosten vollständig zählen. Erst bei verifizierter Basis mehr Schichten übernehmen.
-- [ ] **CZ · Bedeutung in Beziehungen.** Auf vorab getrennten Formulierungen Ursache/Folge, Rollenwechsel, Negation, Widerspruch, unbestimmte Schlusslage und Transfer zwischen Themen testen. Der Empfänger bekommt keine Themenkennung oder vorgezeichnete Lösung. Eingefrorene gemeinsame Schicht, Einbettung allein, passender Einzelzweig, ausgelassener Block, direkte Regel und gleich teurer lokaler Unterricht. Neue Autoren und Themen erst nach der Wahl verwenden. Erfolg erfordert mehr korrekte Folgerungen ohne Anstieg unbegründeter Behauptungen. Entscheidungen vor und nach Entzug und Neustart vergleichen.
-- [ ] **DA · Empfänger entscheidet über die Übernahme.** Nachfragen nach erwartetem Schaden in späteren Schlüssen bewerten. Gleiche Zahl und Kosten unabhängiger Rückmeldungen. Neue Wörter mit geteilten Token zurückhalten. Lokale Gewichtsänderung, Einzelausnahme und Verzicht vergleichen. Quelle, Widerruf, Verwechslung und widersprüchliche Auskunft prüfen. Das Schutzregister in CX kennt nur beobachtete Wörter.
-- [ ] **DB · Skalierung.** Gemeinsame Gewichte einmal vorhalten, getrennte private Ausgaben, Aktivierung und Abstinenz pro Bereich. Ein fest eingefügter Block benötigt belastbaren Zusatznutzen gegenüber bedarfsgesteuertem Zugriff. Tatsächliche Laufzeit, Speicher, Energie und aktive Zeilen auf Strix Halo prüfen. Unveränderte Altleistungen, Datenrechte und Freigabe vor jeder produktiven Nutzung.
 
 ## PT11CN bis PT11CX · Erledigte Versuche
 
