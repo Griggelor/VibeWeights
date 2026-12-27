@@ -1,0 +1,99 @@
+name: PT11EY compare selective and full detached R2 reads
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths: ['.github/workflows/pt11ey-ask.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      PYTHONPATH: src:scripts
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: AVX512F
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install only NumPy
+        run: python -m pip install numpy==2.3.5
+
+      - name: Fit local components without the test inventory
+        run: |
+          mkdir local
+          python -u scripts/curriculum11dg.py --out local fit
+          python -u scripts/context11dk.py --out local fit
+          python -u scripts/compare11dr.py --out local fit
+          python -u scripts/remedy11dt.py --out local fit
+          python -u scripts/study11du.py --out local fit
+      - name: Compile contrasts
+        run: |
+          python -u scripts/refer11dz.py fit --out local
+      - name: Prepare frozen recipient
+        run: |
+          python -u scripts/route11eb.py --out local fit
+      - name: Verify the synthetic positive control before using a donor
+        run: python -u scripts/teach11ef3.py check --out local --front detached
+      - name: Fetch pinned backbone and tokenizer only
+        run: |
+          python -u - <<'PY'
+          from pathlib import Path
+          import subprocess, resource, time, json
+          from vibeweights import native11cr as cr
+          dest = Path('detached')
+          dest.mkdir()
+          def download(folder, name):
+              print('start', name, flush=True)
+              url = f'https://huggingface.co/parkingsoman/Qwen4-35B-A3B-5.9B-Reasoning-Core-MLX/resolve/{cr.R2}/{name}'
+              dst = Path(folder)/name
+              subprocess.run(['curl','-fsSL','--proto','=https','--proto-redir','=https',
+                              '--connect-timeout','20','--max-time','420','--retry','2',
+                              '--max-filesize','6000000000','-o',str(dst),url], check=True)
+              print('downloaded', name, dst.stat().st_size)
+              return dst
+          start = time.perf_counter()
+          for name in (cr.TOKENIZER, cr.BACKBONE):
+              download(dest, name)
+          print("VWINFO timing", json.dumps(dict(stage="download", download_s=time.perf_counter()-start,
+                rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                bytes=sum(p.stat().st_size for p in dest.iterdir()))))
+          PY
+      - name: Extract selected and full inventories without teacher or exam
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/held"
+          python -W error scripts/sparse11ey.py split --out fresh --front detached
+          mv fresh/{exam,teacher}.json scripts/fresh_{sternwarte,tauchgang,weberei}.json "$RUNNER_TEMP/held/"
+          python -W error scripts/sparse11ey.py part --out fresh --front detached
+          python -W error scripts/sparse11ey.py full --out fresh --front detached
+          python -c "import shutil; shutil.rmtree('detached')"
+          python -W error scripts/sparse11ey.py combine --out fresh --front detached
+      - name: Teach after removing donor
+        shell: bash
+        run: |
+          set -euo pipefail
+          mv "$RUNNER_TEMP/held/teacher.json" fresh/
+          python -W error scripts/sparse11ey.py train --out fresh --front detached
+          mv fresh/{pool,teacher,hint}.json "$RUNNER_TEMP/held/"
+      - name: Evaluate the restarted EL recipient and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mv "$RUNNER_TEMP/held/exam.json" fresh/
+          python -W error scripts/sparse11ey.py run --out fresh --front detached --host local
+          PYTHONHASHSEED=122 python -W error scripts/sparse11ey.py replay --out fresh --front detached --host local
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pt11ey-inquiry
+          path: fresh/inquiry.json
+          retention-days: 7
+          if-no-files-found: error

@@ -95,7 +95,7 @@ def teach(seed, offers, reply, policy, budget, start, hints=None):
     return raw, audit
 
 
-def train(root, front, donor, follow):
+def train(root, front, donor, follow, *, extra=()):
     if front.exists() or (root/'exam.json').exists():
         raise ValueError('remove donor and hold out exam before tuition')
     seed, offers = public(root)
@@ -112,6 +112,11 @@ def train(root, front, donor, follow):
             raise ValueError('mismatched priority inventory')
     trace = hints.pop('trace', None)
     arms = BASIC + (FOLLOW if follow else ()) + (('native', 'shuffled') if donor else ())
+    if extra:
+        if (not donor or not follow or any(k in arms for k in extra)
+                or len(set(extra)) != len(extra) or set(hints) != {'native','shuffled',*extra}):
+            raise ValueError('incompatible donor controls')
+        arms += extra
     rows = {}
     for budget in LIMITS:
         rows[budget] = {}
