@@ -47,9 +47,54 @@ jobs:
           PY
       - name: Restart with detached weights only
         run: python -u scripts/consolidate11ct.py --out detached --replay
+      - name: Review uncertain words using the detached weights only
+        run: |
+          PIN=d6bb2d286ad4d27b39ccdf0ab8096e64e6d6f0f799e92a15f33d3450aff458a5
+          python scripts/consolidate11ct.py --out detached --topic temperature --word frosty --digest "$PIN"
+          python -u scripts/review11cw.py --model detached/lexical.vw --digest "$PIN" --out review
+          python -u scripts/review11cw.py --model detached/lexical.vw --digest "$PIN" --out review --replay
       - uses: actions/upload-artifact@v4
         with:
           name: direct-head-report
-          path: detached/report.json
+          path: |
+            detached/report.json
+            review/report.json
           retention-days: 7
           if-no-files-found: error
+  legacy-abi:
+    # Separate from both native imports. Check the pre-existing Torch ABI after lazy loading.
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exercise legacy tensor snapshots and validation in isolation
+        run: |
+          python -m pip install numpy==2.3.5
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+          python - <<'PY'
+          import sys
+          from vibeweights.abi import ContractError, Slot, State
+          assert 'torch' not in sys.modules
+          init = State().change({Slot.X: 7}, (Slot.X,))
+          tensor = init.tensor((Slot.X,))
+          import torch
+          assert tensor.dtype == torch.float32 and tensor.tolist() == [7.]
+          tensor.add_(3)
+          assert init.get(Slot.X) == 7
+          assert init.tensor((Slot.X, Slot.Y), mask=True).tolist() == [1., 0.]
+          assert init.apply((Slot.Y,), tensor).get(Slot.Y) == 10
+          for v in (tensor.long(), tensor + .5, tensor + float('nan'), tensor.view(1,1)):
+              try:
+                  init.apply((Slot.Y,), v)
+              except ContractError:
+                  continue
+              raise AssertionError('contract accepted malformed legacy tensor')
+          print('legacy ABI ok', torch.__version__)
+          PY

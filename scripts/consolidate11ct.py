@@ -2,6 +2,7 @@
 import argparse
 from hashlib import sha256
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -42,7 +43,10 @@ def evaluate(model, reference=None):
         live = Environment([ct.LexicalExpert('ct.read', model, topic)],
                            {goal: lambda snapshot, value: value == (v,)})
         res = live.run([Signal('lab', 'ct.word', tuple(word.encode('ascii')))], goal)
-        if (v and (res['status'] != 'OK' or res['value'] != [v])) or (not v and res['status'] == 'OK'):
+        if (res['faults'] or res['steps'] != 1
+                or (v and (res['status'] != 'OK' or res['value'] != [v]))
+                or (not v and (res['status'] != 'STAGNATION' or res['value'] is not None
+                               or res['hypotheses']))):
             raise ArithmeticError('expert signal mismatch')
         results.append(v)
         hits[split] += int(v == label)
@@ -56,7 +60,7 @@ def layers(store, config, meta, routes):
 
         def apply(x, current=layer):
             value, route = current.forward(x, norm_topk_prob=True)
-            routes.append(int(np.unique(route.indices).size))
+            routes.append(len(route.experts_executed))
             print('routed', current.layer, len(x), routes[-1], flush=True)
             return value
 
@@ -115,16 +119,24 @@ def main():
     args = parser.parse_args()
     target = args.out/'report.json'
     if args.model_dir is not None:
+        if args.out.resolve().is_relative_to(args.model_dir.resolve()):
+            parser.error('output must be outside source')
+        if args.digest is not None or args.topic:
+            parser.error('build only needs source and output')
         data = build(args.model_dir, args.out)
         line = json.dumps(data, separators=(',', ':'), allow_nan=False)
         target.write_text(line+'\n', encoding='utf-8')
         print('VWRESULT report', line)
     elif args.replay:
         report = cr.parse_json(target.read_bytes())
+        if args.digest is not None and args.digest != report['digest']:
+            raise ValueError('unexpected lexical digest')
         model = ct.LexicalHeads.load(args.out/'lexical.vw', report['digest'])
         fresh = evaluate(model)
         if fresh != report['detached']:
             raise ArithmeticError('replay changed')
+        if any(p in sys.modules for p in ('mlx', 'torch', 'transformers', 'mlx_vlm')):
+            raise AssertionError('unexpected model runtime')
         print('VWRESULT replay', fresh['votes'])
     else:
         if not args.topic or not args.digest:

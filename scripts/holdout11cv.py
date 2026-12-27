@@ -79,7 +79,7 @@ def _score(row, reference, prediction):
 
 
 def _exam(labels):
-    for start, middle, target in permutations(FRESH, 3):
+    for start, middle, target in permutations(labels, 3):
         goal = 1 if start < target else -1
         for first, second, reverse, sign in product(labels[start], labels[middle],
                                                      (False, True), (1, -1)):
@@ -87,10 +87,10 @@ def _exam(labels):
             yield (start, first), (middle, second), goal, reverse, sign, truth
 
 
-def run(predict):
+def run(predict, *, inventory=FRESH):
     """Freeze 32 word votes, then evaluate the same worlds in every arm."""
     labels = {topic: {word: pole for pole, words in zip((-1, 1), groups, strict=True)
-                      for word in words} for topic, groups in FRESH.items()}
+                      for word in words} for topic, groups in inventory.items()}
     keys = sorted((topic, word) for topic in labels for word in labels[topic])
     model = {}
     for key in keys:
