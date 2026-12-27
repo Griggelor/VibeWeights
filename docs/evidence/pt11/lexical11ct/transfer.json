@@ -1,0 +1,612 @@
+{
+  "run": 52104498312,
+  "job": 161112941125,
+  "commit": "9189de179045ded93c4aeb7f2916a9e7a6c9d5f6",
+  "report": {
+    "family": "r2",
+    "revision": "5b39047f897f55256877fd3b2c8127516fe4d198",
+    "tensor_bytes": 9882227782,
+    "configured_norm": "absent",
+    "norm_topk_prob": true,
+    "distinct_experts": [
+      166,
+      160,
+      184,
+      181,
+      193,
+      177,
+      197,
+      187,
+      190,
+      188,
+      179,
+      195,
+      181,
+      191,
+      159,
+      189,
+      189,
+      155,
+      173,
+      203,
+      186,
+      164,
+      166,
+      158,
+      187,
+      152,
+      163,
+      149,
+      159,
+      161,
+      157,
+      174,
+      164,
+      166,
+      155,
+      99,
+      132,
+      146,
+      159,
+      152
+    ],
+    "projection": {
+      "tokens": 104165,
+      "source_rows": 248320,
+      "weights": 1666640,
+      "relative_error": 3.082816192826608e-8,
+      "sign_changes": 0,
+      "entries": 416660
+    },
+    "package_bytes": 2676326,
+    "digest": "d6bb2d286ad4d27b39ccdf0ab8096e64e6d6f0f799e92a15f33d3450aff458a5",
+    "outputs": [
+      "6938f86ec14aa3307f0cd98cf37e7ae9796d3270848e3c3776fe4e8d1ea34281"
+    ],
+    "detached": {
+      "hits": {
+        "fit": 32,
+        "known": 18,
+        "fresh": 25
+      },
+      "tested": 88,
+      "votes": "6938f86ec14aa3307f0cd98cf37e7ae9796d3270848e3c3776fe4e8d1ea34281",
+      "logic": {
+        "words": {
+          "tested": 32,
+          "hits": 25,
+          "ties": 0,
+          "topic_hits": {
+            "temperature": 8,
+            "speed": 4,
+            "size": 8,
+            "volume": 5
+          }
+        },
+        "cases": 6144,
+        "forced": 1536,
+        "conflicts_blocked": 16,
+        "paths": {
+          "model": {
+            "ch": {
+              "forward": {
+                "hits": 0,
+                "wrong": 0,
+                "missed": 768,
+                "unsupported": 0,
+                "withheld": 2304
+              },
+              "reverse": {
+                "hits": 432,
+                "wrong": 0,
+                "missed": 336,
+                "unsupported": 288,
+                "withheld": 2016
+              }
+            },
+            "direct": {
+              "forward": {
+                "hits": 432,
+                "wrong": 0,
+                "missed": 336,
+                "unsupported": 288,
+                "withheld": 2016
+              },
+              "reverse": {
+                "hits": 432,
+                "wrong": 0,
+                "missed": 336,
+                "unsupported": 288,
+                "withheld": 2016
+              }
+            },
+            "missing_signal": 0
+          },
+          "ideal": {
+            "ch": {
+              "forward": {
+                "hits": 0,
+                "wrong": 0,
+                "missed": 768,
+                "unsupported": 0,
+                "withheld": 2304
+              },
+              "reverse": {
+                "hits": 768,
+                "wrong": 0,
+                "missed": 0,
+                "unsupported": 0,
+                "withheld": 2304
+              }
+            },
+            "direct": {
+              "forward": {
+                "hits": 768,
+                "wrong": 0,
+                "missed": 0,
+                "unsupported": 0,
+                "withheld": 2304
+              },
+              "reverse": {
+                "hits": 768,
+                "wrong": 0,
+                "missed": 0,
+                "unsupported": 0,
+                "withheld": 2304
+              }
+            },
+            "missing_signal": 0
+          },
+          "off": {
+            "ch": {
+              "forward": {
+                "hits": 0,
+                "wrong": 0,
+                "missed": 768,
+                "unsupported": 0,
+                "withheld": 2304
+              },
+              "reverse": {
+                "hits": 0,
+                "wrong": 0,
+                "missed": 768,
+                "unsupported": 0,
+                "withheld": 2304
+              }
+            },
+            "direct": {
+              "forward": {
+                "hits": 0,
+                "wrong": 0,
+                "missed": 768,
+                "unsupported": 0,
+                "withheld": 2304
+              },
+              "reverse": {
+                "hits": 0,
+                "wrong": 0,
+                "missed": 768,
+                "unsupported": 0,
+                "withheld": 2304
+              }
+            },
+            "missing_signal": 6144
+          }
+        }
+      }
+    },
+    "study": {
+      "topics": [
+        "temperature",
+        "speed",
+        "size",
+        "volume"
+      ],
+      "fit": 32,
+      "candidates": 81,
+      "chosen": [
+        "M12",
+        "M38",
+        "embedding",
+        "M00"
+      ],
+      "cv": {
+        "embedding": [
+          4,
+          7,
+          8,
+          6
+        ],
+        "selected": [
+          7,
+          8,
+          8,
+          8
+        ],
+        "tied_best": [
+          1,
+          1,
+          22,
+          3
+        ]
+      },
+      "known": {
+        "n": 24,
+        "embedding": {
+          "hits": 18,
+          "ties": 0,
+          "points": 18,
+          "topic_hits": [
+            6,
+            4,
+            5,
+            3
+          ],
+          "better": 0,
+          "worse": 0
+        },
+        "selected": {
+          "hits": 14,
+          "ties": 0,
+          "points": 14,
+          "topic_hits": [
+            2,
+            3,
+            5,
+            4
+          ],
+          "better": 2,
+          "worse": 6
+        },
+        "vote": {
+          "hits": 17,
+          "ties": 0,
+          "points": 17,
+          "topic_hits": [
+            5,
+            4,
+            5,
+            3
+          ],
+          "better": 0,
+          "worse": 1
+        },
+        "word": {
+          "hits": 0,
+          "ties": 24,
+          "points": 12,
+          "topic_hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "better": 6,
+          "worse": 18
+        },
+        "chars": {
+          "hits": 14,
+          "ties": 1,
+          "points": 14.5,
+          "topic_hits": [
+            5,
+            2,
+            3,
+            4
+          ],
+          "better": 2,
+          "worse": 6
+        },
+        "points": [
+          18,
+          16,
+          17,
+          11,
+          15,
+          11,
+          17,
+          15,
+          18,
+          14,
+          17,
+          12,
+          16,
+          12,
+          15,
+          11,
+          16,
+          17,
+          14,
+          14,
+          18,
+          14,
+          18,
+          13,
+          14,
+          12,
+          16,
+          15,
+          16,
+          14,
+          17,
+          14,
+          16,
+          15,
+          18,
+          12,
+          17,
+          13,
+          16,
+          11,
+          16,
+          14,
+          18,
+          17,
+          16,
+          13,
+          17,
+          17,
+          18,
+          12,
+          16,
+          12,
+          17,
+          15,
+          18,
+          12,
+          17,
+          13,
+          18,
+          10,
+          16,
+          11,
+          14,
+          12,
+          18,
+          12,
+          16,
+          14,
+          15,
+          11,
+          18,
+          13,
+          17,
+          16,
+          16,
+          14,
+          16,
+          11,
+          17,
+          14,
+          16
+        ]
+      },
+      "fresh": {
+        "n": 32,
+        "embedding": {
+          "hits": 25,
+          "ties": 0,
+          "points": 25,
+          "topic_hits": [
+            8,
+            4,
+            8,
+            5
+          ],
+          "better": 0,
+          "worse": 0
+        },
+        "selected": {
+          "hits": 22,
+          "ties": 0,
+          "points": 22,
+          "topic_hits": [
+            6,
+            5,
+            8,
+            3
+          ],
+          "better": 1,
+          "worse": 4
+        },
+        "vote": {
+          "hits": 25,
+          "ties": 0,
+          "points": 25,
+          "topic_hits": [
+            8,
+            4,
+            8,
+            5
+          ],
+          "better": 0,
+          "worse": 0
+        },
+        "word": {
+          "hits": 0,
+          "ties": 32,
+          "points": 16,
+          "topic_hits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "better": 7,
+          "worse": 25
+        },
+        "chars": {
+          "hits": 20,
+          "ties": 3,
+          "points": 21.5,
+          "topic_hits": [
+            5,
+            4,
+            6,
+            5
+          ],
+          "better": 3,
+          "worse": 8
+        },
+        "points": [
+          25,
+          18,
+          22,
+          15,
+          22,
+          16,
+          22,
+          21,
+          22,
+          17,
+          22,
+          24,
+          24,
+          20,
+          24,
+          19,
+          24,
+          18,
+          23,
+          17,
+          21,
+          22,
+          25,
+          17,
+          24,
+          21,
+          25,
+          13,
+          24,
+          19,
+          25,
+          16,
+          24,
+          17,
+          25,
+          22,
+          23,
+          18,
+          23,
+          18,
+          25,
+          18,
+          25,
+          17,
+          25,
+          20,
+          25,
+          16,
+          20,
+          18,
+          25,
+          16,
+          24,
+          20,
+          23,
+          18,
+          23,
+          19,
+          25,
+          16,
+          24,
+          19,
+          22,
+          16,
+          25,
+          17,
+          25,
+          16,
+          23,
+          16,
+          25,
+          16,
+          22,
+          21,
+          22,
+          17,
+          23,
+          17,
+          22,
+          19,
+          24
+        ]
+      }
+    },
+    "alternative_logic": {
+      "selected": {
+        "ch": {
+          "forward": {
+            "hits": 0,
+            "wrong": 0,
+            "missed": 768,
+            "unsupported": 0,
+            "withheld": 2304
+          },
+          "reverse": {
+            "hits": 356,
+            "wrong": 0,
+            "missed": 412,
+            "unsupported": 412,
+            "withheld": 1892
+          }
+        },
+        "direct": {
+          "forward": {
+            "hits": 356,
+            "wrong": 0,
+            "missed": 412,
+            "unsupported": 412,
+            "withheld": 1892
+          },
+          "reverse": {
+            "hits": 356,
+            "wrong": 0,
+            "missed": 412,
+            "unsupported": 412,
+            "withheld": 1892
+          }
+        },
+        "missing_signal": 0
+      },
+      "vote": {
+        "ch": {
+          "forward": {
+            "hits": 0,
+            "wrong": 0,
+            "missed": 768,
+            "unsupported": 0,
+            "withheld": 2304
+          },
+          "reverse": {
+            "hits": 432,
+            "wrong": 0,
+            "missed": 336,
+            "unsupported": 288,
+            "withheld": 2016
+          }
+        },
+        "direct": {
+          "forward": {
+            "hits": 432,
+            "wrong": 0,
+            "missed": 336,
+            "unsupported": 288,
+            "withheld": 2016
+          },
+          "reverse": {
+            "hits": 432,
+            "wrong": 0,
+            "missed": 336,
+            "unsupported": 288,
+            "withheld": 2016
+          }
+        },
+        "missing_signal": 0
+      }
+    }
+  },
+  "restart": [
+    "6938f86ec14aa3307f0cd98cf37e7ae9796d3270848e3c3776fe4e8d1ea34281"
+  ]
+}
