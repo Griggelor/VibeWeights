@@ -1,0 +1,34 @@
+name: PT11DI pinned fourth block inventory
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths: ['.github/workflows/pt11di-inventory.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read public R2 metadata and fourth block tensor headers
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen, Request
+          import hashlib, json
+          base = 'https://huggingface.co/parkingsoman/Qwen4-35B-A3B-5.9B-Reasoning-Core-MLX/resolve/5b39047f897f55256877fd3b2c8127516fe4d198/'
+          with urlopen(base+'config.json', timeout=30) as f:
+              raw = f.read(200000)
+          assert hashlib.sha256(raw).hexdigest() == '78a0616fd691daafec7af0cf98aeb423c3e439372d9710e835f2cb7d6c36983a'
+          cfg = json.loads(raw)
+          for k,v in cfg['text_config'].items():
+              print('VWCFG',k,ascii(v)[:1100])
+          for name in ['backbone.safetensors']:
+              with urlopen(Request(base+name,headers={'Range':'bytes=0-2097151'}),timeout=30) as f:
+                  n=int.from_bytes(f.read(8),'little')
+                  assert 0 < n < 2097144
+                  h=json.loads(f.read(n))
+              print('VWFILE',name,n,len(h))
+              for key, entry in h.items():
+                  if key!='__metadata__' and ('.layers.3.' in key and '.mlp.' not in key):
+                      print('VWTENSOR',key,entry['shape'],entry['dtype'],entry['data_offsets'],cfg['quantization'].get(key.rsplit('.',1)[0],'-'))
+          PY
