@@ -10,10 +10,15 @@ from unittest.mock import patch
 import numpy as np
 
 from vibeweights.alias11ef import AliasHead, Lexicon
+from vibeweights.assurance11do import Guarded, Veto
 from vibeweights.attribute11ea import Open
+from vibeweights.intake11ec import Intake
+from vibeweights.neighbors11dk import Neighbors
+from vibeweights.reader11dm import Reader
+from vibeweights.roles11dg import RoleReader
 from vibeweights.reference11dz import Extension
 from vibeweights.select11eb import Gate, Selector
-from vibeweights.triad11du import Head, parse
+from vibeweights.triad11du import Bound, Head, parse
 
 
 TERMS = ('cook', 'pilot')
@@ -58,6 +63,11 @@ class LexiconTest(unittest.TestCase):
         lex = Lexicon.from_vectors((*TERMS, 'writer'), CUES, points)
         self.assertEqual(list(lex.row('aviator')), [0, 127, -76])
         self.assertEqual(list(lex.row('chef')), [127, 0, -102])
+
+    def test_non_numeric_or_lossy_vector_conversion_is_rejected(self):
+        for matrix in (np.eye(4, dtype=bool), np.eye(4).astype(str), np.eye(4)*(1+4j)):
+            with self.subTest(dtype=str(matrix.dtype)), self.assertRaises(ValueError):
+                Lexicon.from_vectors(TERMS, CUES, matrix)
 
     def test_inventory_and_data_invariants(self):
         for words in ((), ('pilot', 'cook'), ('cook', 'cook'), ('a',), ('who',),
@@ -122,6 +132,16 @@ class AliasRoutingTest(unittest.TestCase):
                         self.assertEqual(self.model.predict(frame), expected)
                         self.assertIn(cue, frame.tokens)
 
+    def test_intake_filters_other_pairs_and_unregistered_people(self):
+        roles = RoleReader.fit([('Kay sees Tom', 'Kay', 'sees', 'Tom')])
+        guard = Guarded(Reader(roles, Neighbors({'L unused': (1, 0)})), Veto())
+        intake = Intake(Bound(guard, self.model, frozenset(NAMES), frozenset(TERMS)))
+        for pair in permutations(NAMES, 2):
+            expected = (None, 'other') if 'Lara' in pair else (('Omar', 'greets', 'Emil'), 'named')
+            self.assertEqual(intake.route(TEXT, pair), expected)
+        self.assertEqual(intake.route(TEXT.replace('Lara', 'Ivo'), ('Emil', 'Omar')),
+                         (None, 'invalid'))
+
     def test_operator_and_unknowns_cannot_reach_fallback(self):
         with patch.object(Selector, 'infer', side_effect=AssertionError('unexpected fallback')):
             for word in ('never', 'without', 'instead'):
@@ -145,6 +165,21 @@ class AliasRoutingTest(unittest.TestCase):
         silent = replace(expert, parent=replace(expert.parent, extra=neutral))
         model = replace(self.model, parent=replace(self.model.parent, expert=silent))
         self.assertEqual(model.infer(parse(TEXT, NAMES)), (None, 'unresolved'))
+
+    def test_existing_ordinal_reader_keeps_authority_inside_alias_syntax(self):
+        parent = self.model.parent
+        weights = Head((('member 0 former', 1., 0., 0.),
+                        ('member 1 latter', 1., 0., 0.),
+                        ('member single', 0., 1., 0.)), .25, True)
+        ext = replace(parent.expert.parent, extra=weights)
+        prior = replace(parent, expert=replace(parent.expert, parent=ext))
+        model = AliasHead(prior, LEX)
+        for word, actor in (('former', 'Emil'), ('latter', 'Lara')):
+            text = TEXT.replace('Omar greets the chef', f'the {word} greets Omar')
+            frame = parse(text, NAMES)
+            expected = (actor, 'greets', 'Omar'), 'known'
+            self.assertEqual(prior.infer(frame), expected)
+            self.assertEqual(model.infer(frame), expected)
 
     def test_reserved_markers_cannot_be_terms_or_cues(self):
         for terms, cues in ((('former', 'pilot'), CUES), (TERMS, ('chef', 'latter'))):

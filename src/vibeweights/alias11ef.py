@@ -36,7 +36,10 @@ class Lexicon:
     @classmethod
     def from_vectors(cls, terms, cues, vectors):
         words = sorted(terms+cues)
-        x = np.asarray(vectors, dtype=np.float64)
+        x = np.asarray(vectors)
+        if x.dtype.kind not in 'iuf':
+            raise ValueError('real numeric vectors required')
+        x = x.astype(np.float64, copy=False)
         if (x.ndim != 2 or x.shape[0] != len(words) or not x.shape[1]
                 or not np.isfinite(x).all()):
             raise ValueError('one finite vector per word required')
@@ -110,7 +113,8 @@ class AliasHead:
             return None, 'operator'
         words = frame.tokens
         q = slots(words)
-        if q is None or words[q] in (words[4], words[9]):
+        if (q is None or words[q] in (words[4], words[9])
+                or any(w in words for a, b, _ in self.parent.expert.parent.families for w in (a, b))):
             return self.parent.infer(frame)
         resolved = self.lexicon.choose(words[q], words[4], words[9])
         if resolved is None:
