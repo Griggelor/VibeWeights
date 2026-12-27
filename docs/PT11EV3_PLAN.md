@@ -1,0 +1,9 @@
+# PT11EV3 · Wechsel der Verlässlichkeit aus den Bewertungen erschließen
+
+Die zeitliche Abwertung in EV2 half nach einem unangekündigten Lehrertausch. Bei stabiler Qualität kostete sie erheblich. Die neue Hypothese ist, dass eine Mischung unterschiedlich langer Erfahrungszeiträume den mittleren Nutzen über beide Umgebungen verbessert.
+
+Vorab festgelegt sind 16 weitere Starts 200 bis 215. Gleiche Versuchsanordnung wie in EV2 mit stabilen Themen und Anfragen. Zu den drei dortigen Bedingungen kommt ein einseitiger Einbruch. In der zweiten Hälfte sind beide Lehrenden dann unzuverlässig mit jeweils 3/8 Fehlerwahrscheinlichkeit. Dem Lernenden sind alle Wechsel und Fehlerraten unbekannt. Sowohl die Nutzungen als auch die Beurteilungen samt Berichtigungen bleiben von den 320 Prüfungen je Verlauf getrennt.
+
+Die neue Auswahl schätzt nach jeder Runde, wie lange die gegenwärtige Qualität schon bestehen könnte. In jeder Grenze zwischen zwei Runden vorab fünf Prozent Chance für einen neuen Abschnitt, unabhängig von der Versuchslänge zur Laufzeit. Gewichte durch die beobachteten Bestätigungen und Beanstandungen anpassen. Dasselbe anfängliche Quellvertrauen wie in EV. Korrekturen ersetzen die frühere Beobachtung an ihrem ursprünglichen Ort. Gemeinsame Änderungen der Lehrbedingungen als Hauptvariante mit einem eigenen Verlauf je Quelle vergleichen. Keine Information aus ungekauften Antworten. Wie in EV2 nach Wert pro Preis auswählen.
+
+Hauptkriterium ist ein größerer gleich gewichteter Nettowert in den stabilen und getauschten Verhältnissen zusammen als bei bleibendem Vertrauen und pauschaler zeitlicher Abwertung. Für die Ablösung beider Regeln zusätzlich in jeder dieser Bedingungen mindestens die bessere der beiden erreichen. Die voneinander getrennte Einschätzung, die gemeinsame Besserung und den einseitigen Einbruch gesondert ausweisen. Keine aus der Bewertungsstatistik selbst abgeleitete Umschreibung von Fakten. Alle Varianten bleiben Forschungszweige.
