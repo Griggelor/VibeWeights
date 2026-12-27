@@ -69,15 +69,23 @@ class Veto:
 class Guarded:
     reader: Reader
     veto: Veto
+    solo: Veto = Veto()
 
     def __post_init__(self):
-        if type(self.reader) is not Reader or type(self.veto) is not Veto:
+        if type(self.reader) is not Reader or type(self.veto) is not Veto or type(self.solo) is not Veto:
             raise ValueError('incompatible head')
 
     def read(self, text, names):
-        if self.veto.patterns and screen(text, names) is None:
-            if self.veto.patterns & features(self.reader.roles, text, names):
+        if (self.veto.patterns or self.solo.patterns) and screen(text, names) is None:
+            roles = self.reader.roles
+            cues = features(roles, text, names)
+            if self.veto.patterns & cues:
                 return Decision(None, 'learned')
+            if self.solo.patterns & cues:
+                count = sum(w.islower() and w[-1] in roles.endings and w not in roles.background
+                            for w in text.split())
+                if count == 1:
+                    return Decision(None, 'distractor')
         return self.reader.read(text, names)
 
     def discover(self, text, names):
