@@ -47,10 +47,10 @@ def labels(reader, cases):
     return ''.join(by_form.values()), list(routes.values())
 
 
-def measure(models, cases, table, paired):
+def measure(models, cases, table, paired, *, baseline='dz'):
     expanded = list(du.expand(cases))
     queries, target = zip(*du.lab.issues([r for r, _ in expanded]))
-    original = labels(models['dz'].model, cases)[0]
+    original = labels(models[baseline].model, cases)[0]
     arms = {}
     for name, observer in models.items():
         values, paths = labels(observer.model, cases)

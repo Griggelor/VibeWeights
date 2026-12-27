@@ -1,0 +1,7 @@
+# PT11EA2 · Gleiche Form der Beschreibungen
+
+Bei EA verfehlte die Rückgabe an den alten Leser zwei Formenpaare mit vorangestelltem Objekt. In einem weiteren Paar entstanden konkurrierende Bindungen. Eine eigene Gegenprobe mit einem unbeteiligten Namen vor zwei Eigenschaftssätzen wurde ebenfalls als mehrdeutig abgelehnt. Die Ursache ist eine zu starre Annahme über die Verbposition und die Gleichbehandlung von sprachlich unterschiedlichen Kandidaten.
+
+**Revision nach Einsicht in EA.** Stimmen die nichtleeren Wortfolgen zwischen Namen und jeweiliger Eigenschaft überein, diese Paarung bevorzugen und beide Rollen auch auf derselben Verbseite zulassen. Das Verfahren erhält keine neuen Gewichte. Mit der Änderung gelingen alle 24 bekannten EA-Formen. Das ist ein Entwicklungsbefund.
+
+**Neue Prüfung vor Einsicht in die Texte.** Acht getrennt angeforderte Paare mit direkter Person und wiederaufgegriffener Eigenschaft auf derselben Verbseite, acht neue Kontrollsätze mit beiläufiger Wiederholung. Überschneidungen mit den bisherigen maskierten Wortfolgen zum Abbruch bringen. EA2 gegen EA und vertauschte Lehrrollen prüfen. Für einen Vorteil mehr vollständige Paare und weniger Kosten als EA und Enthaltung bei höchstens gleichen Fehlerzahlen verlangen. Keine neue falsche Antwort und kein verlorener Treffer auf den früheren Listen und den neuen Kontrollen. Beide Ausführungen über die reguläre Hostschnittstelle wie in EA. Keine nachträgliche Auswahl unter Varianten.

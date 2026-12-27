@@ -28,7 +28,7 @@ def descriptions(tokens):
     return result
 
 
-def detect(frame):
+def detect(frame, *, parallel=False, strict=False):
     words = frame.tokens
     verb = words.index('*')
     people = [i for i, t in enumerate(words) if t == '#']
@@ -46,25 +46,34 @@ def detect(frame):
                 or len({words[q] for q in mentions}) != len(mentions)):
             continue
         solo, = set(people)-{i, j}
+        # A recurring grammatical introduction is evidence for a pair of
+        # descriptions. It permits fronted objects as well as subject-first text.
+        aligned = words[i+1:x] == words[j+1:y] and bool(words[i+1:x])
+        if strict and not aligned:
+            continue
         if len(mentions) == 1:
             # One argument is the property, the other is a directly named person.
             q, = mentions
-            if (solo < verb) == (q < verb):
+            if (solo < verb) == (q < verb) and not (parallel and aligned):
                 continue
         elif not mentions[0] < verb < mentions[1]:
             continue
-        candidates.append((i, j, solo, x, y, mentions))
+        candidates.append((i, j, solo, x, y, mentions, aligned))
     if not candidates:
         return None
+    if parallel and any(row[-1] for row in candidates):
+        candidates = [row for row in candidates if row[-1]]
     if len(candidates) != 1:
         return ()
-    i, j, solo, x, y, mentions = candidates[0]
+    i, j, solo, x, y, mentions, _ = candidates[0]
     bindings = []
     for q in mentions:
         ref = 'pre' if q < verb else 'post'
         side = 'post' if q < verb else 'pre'
         # For two mentions, ask the two role questions separately using the
         # third slot as a temporary counterpart. It cannot appear in the result.
+        if len(mentions) == 1 and parallel:
+            side = 'pre' if solo < verb else 'post'
         side += ' near' if len(mentions) == 2 or abs(solo-verb) == 1 else ' far'
         marks = {i: str(words[x] == words[q]), j: str(words[y] == words[q])}
         binding = tuple((marks.get(p, 'single'), side, ref) for p in people)
@@ -75,9 +84,13 @@ def detect(frame):
 @dataclass(frozen=True, slots=True)
 class Open:
     parent: Extension
+    parallel: bool = False
+    strict: bool = False
 
     def __post_init__(self):
-        if type(self.parent) is not Extension or self.parent.mode != 'linked':
+        if (type(self.parent) is not Extension or self.parent.mode != 'linked'
+                or type(self.parallel) is not bool or type(self.strict) is not bool
+                or (self.strict and not self.parallel)):
             raise ValueError('expected a linked reader')
 
     def infer(self, frame):
@@ -85,7 +98,7 @@ class Open:
             return None, 'operator'
         if any(t in frame.tokens for a, b, _ in self.parent.families for t in (a, b)):
             return self.parent.predict(frame), 'known'
-        bindings = detect(frame)
+        bindings = detect(frame, parallel=self.parallel, strict=self.strict)
         if bindings is None:
             return self.parent.predict(frame), 'base'
         if not bindings:
