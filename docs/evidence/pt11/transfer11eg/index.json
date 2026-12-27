@@ -1,0 +1,168 @@
+{
+  "schema": "vw-eg-index-1",
+  "files": {
+    "budget.json": {
+      "commit": "ca1b4380a7435de672f624e95aa68208c0e65b81",
+      "run": 52153864615,
+      "job": 161270875078,
+      "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52153864615/job/161270875078",
+      "replay": "5ed28afabfb8d26d19af91f64f1237e37289896a14af6c297e781a5908f9f349",
+      "timing": [
+        {
+          "stage": "import",
+          "download_s": 35.905848312,
+          "export_s": 6.501536384999994,
+          "rss_kib": 527928,
+          "bytes": 6957400567,
+          "detached": 467451311
+        },
+        {
+          "rss_kib": 776124,
+          "seconds": 3.491464,
+          "stage": "people_native",
+          "tokens": 111
+        },
+        {
+          "rss_kib": 776124,
+          "seconds": 0.012372,
+          "stage": "people_plans"
+        },
+        {
+          "rss_kib": 781632,
+          "seconds": 3.347297,
+          "stage": "objects_native",
+          "tokens": 92
+        },
+        {
+          "rss_kib": 781632,
+          "seconds": 0.006998,
+          "stage": "objects_plans"
+        },
+        {
+          "rss_kib": 784984,
+          "seconds": 3.188337,
+          "stage": "places_native",
+          "tokens": 83
+        },
+        {
+          "rss_kib": 784984,
+          "seconds": 0.006981,
+          "stage": "places_plans"
+        },
+        {
+          "rss_kib": 47464,
+          "seconds": 0.006667,
+          "stage": "teach_and_write"
+        },
+        {
+          "rss_kib": 49824,
+          "seconds": 10.707379,
+          "stage": "run"
+        },
+        {
+          "rss_kib": 49844,
+          "seconds": 10.694622,
+          "stage": "replay"
+        }
+      ]
+    },
+    "inputs.json": {
+      "commit": "8a9b3d59e6b575363bb53de3623e4e00301bea77",
+      "run": 52154323182,
+      "job": 161272351749,
+      "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52154323182/job/161272351749",
+      "replay": "8040e3a144e533aefd64c8f3a16ea9128375bf59829d82fb68421a165578353d",
+      "timing": [
+        {
+          "stage": "download",
+          "download_s": 9.611956470999996,
+          "rss_kib": 43112,
+          "bytes": 2588964370
+        },
+        {
+          "rss_kib": 109596,
+          "seconds": 1.604297,
+          "stage": "sparse_native"
+        },
+        {
+          "rss_kib": 109596,
+          "seconds": 0.005609,
+          "stage": "sparse_plans"
+        }
+      ]
+    },
+    "durable.json": {
+      "commit": "95e21bd20af3bb96906f8fc752ba3a6e4409b928",
+      "run": 52153984540,
+      "job": 161271254161,
+      "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52153984540/job/161271254161",
+      "replay": "e44ff6693517d27e5fb06e094ce67b656f18a4722233e908f2c58fe36d0c9522",
+      "timing": []
+    },
+    "worlds.json": {
+      "commit": "0070d664a20f1e935e08c29390532b46ec96b002",
+      "run": 52154953714,
+      "job": 161274373050,
+      "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52154953714/job/161274373050",
+      "replay": "322a9cadbb7cdfc0a2842f44b832b7095e46aacd8c9c865317bec59600521f22",
+      "timing": []
+    },
+    "more.json": {
+      "commit": "886689e74ca3a69e9df57691a62e1ecec5bdb542",
+      "run": 52154998908,
+      "job": 161274517599,
+      "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52154998908/job/161274517599",
+      "replay": "c45ebb03d6c3c93b07b7b461d3905115343eaa2c0891353460a062c2e096fc6d",
+      "timing": []
+    },
+    "axis.json": {
+      "commit": "f0dba8f5a2600de4665423fd6bb5e90d4664c7a5",
+      "run": 52155297289,
+      "job": 161275463853,
+      "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52155297289/job/161275463853",
+      "replay": "ea9bea455e0b83e7f42ad920fc0b1a3adda1cb8fe95f2f6435228a0956676d88",
+      "timing": [
+        {
+          "stage": "download",
+          "download_s": 7.227815403000001,
+          "rss_kib": 43152,
+          "bytes": 2588964370
+        },
+        {
+          "rss_kib": 110000,
+          "seconds": 2.14957,
+          "stage": "native"
+        },
+        {
+          "rss_kib": 110000,
+          "seconds": 0.11498,
+          "stage": "compile"
+        }
+      ]
+    },
+    "joined.json": {
+      "commit": "33712d26612a91a211d1cd4de9388631e160c67d",
+      "run": 52155455405,
+      "job": 161275969237,
+      "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52155455405/job/161275969237",
+      "replay": "4fe0e36cbc402c2948759469545455b84ce2507dbced684162dff9c2fa687905",
+      "timing": []
+    },
+    "places.json": {
+      "commit": "a6f3d9670f513158e8e3b929a3f6fba7fec71093",
+      "run": 52155730083,
+      "job": 161276836518,
+      "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52155730083/job/161276836518",
+      "replay": "5cd88b2b6ef18b11b02f0ec330738a8c15fe24632ca470adbe88ff816fca2087",
+      "timing": []
+    },
+    "repaired.json": {
+      "commit": "eb9e302e3f28e54582cbebb9ea00871b7d45cb7f",
+      "run": 52156115886,
+      "job": 161278089168,
+      "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52156115886/job/161278089168",
+      "replay": "a432a81717b979d7ba5904b39e733ba5eb0187686d5d4ba3b0a39d73662d2a68",
+      "timing": []
+    }
+  }
+}
