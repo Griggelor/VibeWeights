@@ -1,0 +1,13 @@
+# PT11EA · Übertragung auf unbekannte Eigenschaften
+
+[Ausgang](PT11DZ_RESULTS.md) · [Prüfung der Eigenschaftsbindung](../scripts/attributes11ea.py) · [Beiläufige Wiederholungen](../scripts/incidental11ea.py)
+
+**Hypothese.** Der Zusatzkopf aus DZ hat Gewichte für Gleichheit und Verschiedenheit zweier Eigenschaften gelernt. Mit einem zusätzlichen Verfahren zur Suche nach den betreffenden Wörtern könnte er dieselbe Entscheidung auch dann treffen, wenn diese Wörter in keiner seiner drei gelernten Familien stehen.
+
+**Vor dem ersten Lesen der beiden neuen Textlisten festgelegt.** Erneut nur einen bestätigten Vorgang mit drei registrierten Personen prüfen. In dieser Bedingung gibt es keine vierte Person und keine anonymen Stellen. Die automatische Ersetzung von Berufsbezeichnungen für alle Vergleichsleser abschalten. Sonst könnten Berufe als zusätzliche Beteiligte gelten. Die ursprüngliche Fassung DZ separat gegen frühere Aufgaben vergleichen.
+
+- Unter den Begriffen nach zwei Namen nach unterschiedlichen Beschreibungen suchen. Artikel und kurze englische Verbindungswörter bei der Auswahl überspringen. Eine Wiederaufnahme außerhalb der Beschreibung verlangen. Wenn beide Beschreibungen um das Prädikat wiederkehren, beide Rollen einzeln mit einer gedachten direkten Gegenrolle prüfen und bei unvereinbaren Antworten offenlassen. Direkte Benennung der beiden Rollen und die alten Eingangssperren schützen.
+- Nur die Gewichte von DZ benutzen. Kein Lernen mit dem neuen Vokabular. Dieselben Anfragen gegen den bisherigen DZ-Kopf und gegen eine Fassung mit umgekehrten Lehrrollen stellen. Alle drei Paare und die vier bekannten Regelvarianten im Host prüfen.
+- Zwei unabhängig beauftragte Listen. Zwölf neue Kontrastpaare mit Eigenschaften ohne die bekannten Signalwörter. Zwölf Berichte mit beiläufigen Wiederholungen als Negativkontrolle für die Aktivierung. Namensvertauschungen dienen der Konsistenzprüfung. Die 24 bzw. zwölf Texte sind die Bewertungseinheiten. Paare mit identischer maskierter Unterrichtsform ausschließen.
+- Auf den Kontrasten mehr vollständige Paare, geringere Kosten als DZ und Enthaltung sowie höchstens gleich viele Fehler verlangen. Keine neue falsche Antwort und kein verlorener Treffer auf der Kontrollliste und den bisherigen DU-, DW- und DZ-Aufgaben. DY separat als bekannter Entwicklungsfall. Fehlaktivierung, Rückgriff und Enthaltung getrennt zählen. Keine Übernahme in die aktive Population.
+- Die unabhängige Gegenprüfung ergab einen weiteren Fehler in DZ. Ein Wort zwischen Subjekt und Verb umgeht den Schutz für eine beiläufige Ordnungszahl. Diesen Fehler mit alten und erweiterten Beispielen vor der neuen Messung absichern.
