@@ -32,3 +32,9 @@ Die Regeln definieren synthetische Welten. Beispielsweise bedeutet eine Verbindu
 - Für einen Vorteil gegenüber dem reinen Embedding müssen mit denselben Aufgaben mehr erzwungene Antworten richtig sein, ohne mehr falsche oder unbegründete Aussagen zu erzeugen. Die isolierte Worttrefferzahl und beide Rollen getrennt berichten. Auch ein positives Ergebnis belegt weder freie Sprachverarbeitung noch aus den R2-Gewichten gelernte Logik.
 
 Aus dem Repository mit `PYTHONPATH=src:scripts:tests OPENBLAS_NUM_THREADS=1 python -m unittest test_holdout11cv` prüfen. Die Tests brauchen keine Modellgewichte.
+
+## Auswertungsgrenzen und interne Gegenproben
+
+Bei festem Z und fester Richtung bestimmt die Wortdeutung in diesem Aufbau, **ob** ein Schluss gelingt. Sein Vorzeichen folgt aus der vorgegebenen Regel. Ein falsch gedeutetes Wort kann deshalb einen nötigen Schluss verhindern oder eine unbegründete Antwort auslösen. Bei korrekter Ausführung der Logik verursacht es keinen Vorzeichenfehler auf erzwungenen Fragen. Die Spalte `wrong` allein ist kein ausreichender Qualitätsmaßstab. `unsupported` zählt Aussagen, obwohl beide Antworten mit den ursprünglichen Wortpolen vereinbar sind. `missed` zählt fehlende Antworten trotz eindeutiger Lösung. `missing_signal` ist eine separate Anzahl von Fällen mit mindestens einer ausbleibenden Wortentscheidung.
+
+Der interne Kontrolllauf mit idealer Wortdeutung ergab 768 richtige Rückwärtsschlüsse und 768 fehlende Vorwärtsschlüsse für CH. Die direkte Regel erreichte alle 1.536 zwingenden Antworten. Beide hielten alle 4.608 offenen Fragen zurück. Die 16 zusätzlichen Widersprüche wurden blockiert. Das erzwungene Umdrehen allein von „searing“ verursachte rückwärts 72 Auslassungen und 24 unbegründete Aussagen. Bei „frosty“ waren es 24 Auslassungen und 72 unbegründete Aussagen. Das belegt die Empfindlichkeit des Tests. Diese Kontrollzahlen enthalten keine R2-Messung.
