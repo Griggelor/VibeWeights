@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11DT](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11DU](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11EA3](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11EB](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,9 +48,23 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**27. Dezember 2026 · PT11DU bis EA3** · [Nachbau](COURSE11DU.md) · [Code 8347c2e2](https://github.com/Griggelor/VibeWeights/commit/8347c2e226065779e8baf0a126efa55dfb3c7825) · [1.801 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52132039262) · [Neun Messberichte](evidence/pt11/roles11du/index.json)
+
+**Fortsetzung.** Zuerst [Archiv prüfen und den lokalen Pfad aufbauen](COURSE11DU.md). Die wiederverwendbare Basis ist [DU](../src/vibeweights/triad11du.py). Darauf sitzt die separat ladbare [DZ-Erweiterung](../src/vibeweights/reference11dz.py). Die aktuelle Versuchsvariante verwendet [Open](../src/vibeweights/attribute11ea.py) mit `parallel=True, strict=True`. Die Gewichte stammen weiterhin aus DZ. Zur Kontrolle EA und EA2 getrennt laden. Die [letzte Vergleichsrechnung](../scripts/parallel11ea2.py) lädt alle Fassungen mit festem Kopf und ausdrücklich ohne automatische Umdeutung einer Berufsbezeichnung zur anonymen Person. [EventExpert](../src/vibeweights/event11dh.py) nimmt den gebundenen Leser nur über das optionale Argument `observer` entgegen. Frühere Aufrufe bleiben unverändert. Keine Freigabe über das Labor hinaus.
+
+**Rollen und Verweise.** [DU](PT11DU_RESULTS.md) bewertet drei Personen zusammen. Mit einem vollständigen Verzeichnis ohne Rollenangaben gelingen 720 von 864 Berichten vollständig, zuvor 360. Die Berichte beruhen auf zwölf Vorlagen. Der [4.594 Byte große Zusatzkopf](PT11DZ_RESULTS.md) löst elf von zwölf neu formulierten Kontrastpaaren zu Reihenfolge, Rang und Lage. Auf der breiteren Probe DY gelang ihm nur ein vollständiges Paar von neun.
+
+**Übertragung innerhalb des eigenen Netzes.** [EA bis EA3](PT11EA_RESULTS.md) verwendet dieselben gelernten Gewichte mit einer von uns entwickelten Suche nach wiederholten Eigenschaften. Im ersten neuen Versuch löste der Kopf neun von zwölf Paaren. Nach Überarbeitung der Bindung gelangen auf einer weiteren Liste sechs von acht Paaren ohne Fehlzuordnung. Bei beiläufigen Wiederholungen traten zwei falsche Zuschreibungen auf. Die strengere Option korrigierte beide im Nachtest. Eine frische Prüfung dieser Option steht aus. Die aktive Population, Studio und der persönliche Weltbildkern bleiben unverändert.
+
+**Entscheidung zu Cale.** [DX und DX2](PT11DX_RESULTS.md) nutzten den abgelösten ersten R2-Block mit Originalgewichten in NumPy. Der gemeinsame Leser verbesserte die lokale Obergrenze von zehn und zwölf gelösten Formen nicht. Der erste Übertragungsweg ergab zwangsläufig wieder die lokalen Gewichte. Beim zweiten Weg veränderten sich alle 32 Schüler durch Vorhersagen auf je 30 unbeantworteten Lehrangeboten. Nach Entfernen des Spenders stiegen die Kosten im Vergleich mit dem lokalen Kopf von 160 auf 187 und von 63 auf 91. Keine Standardschicht und kein neuer Standardlehrer. Den direkten nativen Zugriff als zuschaltbare Vergleichsmöglichkeit erhalten. Eine Übernahme allgemeiner Logik ist offen.
+
+**Nächster Versuch [PT11EB](BACKLOG.md#nächste-arbeitspakete).** Für dieselben Wörter und dieselben Personen den Unterschied zwischen einer Personenbeschreibung und einer beiläufigen Wiederholung lernen. Die neue Zuständigkeit gegen EA3 und den älteren Leser ohne Verweissuche prüfen. Neue Texte von anderer Hand und Fälle mit unvollständigem Verzeichnis vorher trennen.
+
+### Vorherige Runde ab PT11DM
+
 **27. Dezember 2026 · PT11DM bis DT** · [Nachbau](COURSE11DM.md) · [Code 5fabb375](https://github.com/Griggelor/VibeWeights/commit/5fabb3755685d7df20686e4d4de91fd4b607f46b) · [1.728 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52126324722) · [Sieben Messberichte](evidence/pt11/recipient11dm/index.json)
 
-**Fortsetzung.** Zuerst [Messberichte offline prüfen](COURSE11DM.md) und die [Fehlergruppen](PT11DT_RESULTS.md) lesen. Für die nächste Änderung vom unveränderten DR-Elternstand ausgehen, zusammen mit dessen [optionaler Korrektur](../src/vibeweights/rivals11dt.py) vergleichen. Der Aufruf [remedy11dt.py](../scripts/remedy11dt.py) baut den geprüften lokalen Pfad ohne Download nach. Die tatsächliche Verbindung bildet [EventExpert](../src/vibeweights/event11dh.py). Sein bisheriger Aufruf ohne Zusatzargumente bleibt gültig. `observer` installiert den experimentellen Leser. `gate` verlangt zwei verschiedene, ausdrücklich gebundene Meldungen zum gleichen Vorgang. Ein einzelner Bericht darf in diesem Modus keine Hypothese auslösen.
+**Damalige Fortsetzung.** Zuerst [Messberichte offline prüfen](COURSE11DM.md) und die [Fehlergruppen](PT11DT_RESULTS.md) lesen. Für die nächste Änderung vom unveränderten DR-Elternstand ausgehen, zusammen mit dessen [optionaler Korrektur](../src/vibeweights/rivals11dt.py) vergleichen. Der Aufruf [remedy11dt.py](../scripts/remedy11dt.py) baut den geprüften lokalen Pfad ohne Download nach. Die tatsächliche Verbindung bildet [EventExpert](../src/vibeweights/event11dh.py). Sein bisheriger Aufruf ohne Zusatzargumente bleibt gültig. `observer` installiert den experimentellen Leser. `gate` verlangt zwei verschiedene, ausdrücklich gebundene Meldungen zum gleichen Vorgang. Ein einzelner Bericht darf in diesem Modus keine Hypothese auslösen.
 
 **Was der Empfänger kann.** Im [Versuch DS](PT11DS_RESULTS.md) ordnet der Host zwei Meldungen demselben Vorgang zu. Ein optionaler Experte verlangt dann, dass beide Meldungen in Akteur, Handlung und Adressat übereinstimmen. Auf 240 Vorgängen mit je vier Fragen blieben 400 von 480 erwünschten Vorschlägen erhalten. Die Zahl der unbelegten Vorschläge sank von 160 auf null. Die unabhängige Herkunft ist simuliert. Der Host gab keine Fakten frei.
 
@@ -58,7 +72,7 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 **Entscheidung zu Cale.** [DP](PT11DP_RESULTS.md) bestätigt die numerische Konsistenz der vier nativen R2-Blöcke für zwei vorbereitete Folgen. In [DM und DQ](PT11DM_RESULTS.md) erreichten Fehlfestlegungen des lokalen Lesers den Wortexperten gar nicht. Bei den [24 offenen Fällen aus DR](PT11DR_RESULTS.md) erzielte der eigene Kopf nach zusätzlichem Unterricht 24 Treffer, DJ 20 und DL2 acht. In DS kamen mit diesen beiden aus Gewichten abgelösten Köpfen 352 bzw. 328 richtige Schlüsse zustande, mit eigenem Unterricht 400. Für einen festen Einbau fehlt damit ein Zusatznutzen. Als Vergleichsweg bleiben native, gezielt aktivierte Experten erhalten. Allgemeine Logikübernahme, Originalvergleich und Zielhardwaremessung sind offen.
 
-**Nächster Versuch [PT11DU](BACKLOG.md#nächste-arbeitspakete).** Prüfen, ob ein Kopf aus dem Bezug zwischen Handlung, möglichem Beteiligten und konkurrierender Person die richtige Rolle erlernen kann. Bei der Auswahl muss der Gewinn auf anderen Aufgaben erhalten bleiben. Bisherige Vorlagen dienen als Entwicklungsmaterial. Neue Berichte getrennt zurückhalten. Die aktive Population, Studio und der persönliche Weltbildkern bleiben unverändert.
+**Damaliger Versuch [PT11DU](BACKLOG.md#nächste-arbeitspakete).** Prüfen, ob ein Kopf aus dem Bezug zwischen Handlung, möglichem Beteiligten und konkurrierender Person die richtige Rolle erlernen kann. Bei der Auswahl muss der Gewinn auf anderen Aufgaben erhalten bleiben. Bisherige Vorlagen dienen als Entwicklungsmaterial. Neue Berichte getrennt zurückhalten. Die aktive Population, Studio und der persönliche Weltbildkern bleiben unverändert.
 
 ### Vorherige Runde ab PT11DF
 
