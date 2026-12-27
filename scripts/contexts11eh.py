@@ -98,12 +98,12 @@ def decisions(router, trials, arm):
     return dict(totals, pin=du.lab.digest(answers)), right, wrong
 
 
-def host(root, book, trials, arm):
+def host(root, book, trials, arm, *, axis=None):
     base = ef.recipient(root)
     counts = du.counts(root)
     totals, pins = Counter(), []
     for text, expected in trials:
-        chosen = choose(book.router, text, arm)
+        chosen = axis.route(text)[0] if axis else choose(book.router, text, arm)
         if arm in ('two', 'one'):
             model = book.bind(base.model, SCOPE, text, 1 if arm == 'one' else 2)
         else:
