@@ -6,12 +6,18 @@ import json
 from math import isfinite
 from pathlib import Path
 import re
+from typing import TYPE_CHECKING
 
 import numpy as np
 
 from .assurance11do import Guarded
 from .reader11dm import _HAZARDS
 from .tensor11cn import parse_json
+
+
+if TYPE_CHECKING:
+    from .intake11ec import Intake
+    from .observe11ee import ObservationGate
 
 
 ORDERS = tuple(permutations(range(3)))
@@ -262,23 +268,33 @@ class Bound:
 @dataclass(frozen=True, slots=True)
 class Duet:
     """Readers are bound by the caller to the two positions of the same packet."""
-    left: Bound
-    right: Bound
+    left: "Bound | Intake"
+    right: "Bound | Intake"
     texts: tuple
+    bound_gate: "ObservationGate | None" = None
 
     def __post_init__(self):
-        if (type(self.left) is not Bound or type(self.right) is not Bound
+        from .intake11ec import Intake
+        from .observe11ee import ObservationGate
+        if (type(self.left) not in (Bound, Intake) or type(self.right) is not type(self.left)
                 or self.left.reader.roles != self.right.reader.roles
                 or type(self.texts) is not tuple or len(self.texts) != 2
                 or not all(type(t) is str and t for t in self.texts)
                 or self.texts[0] == self.texts[1]):
             raise ValueError('two reports with compatible readers required')
+        if type(self.left) is Intake:
+            if type(self.bound_gate) is not ObservationGate or not self.bound_gate.accepts(self.texts):
+                raise ValueError('intakes require a current observation for these reports')
+        elif self.bound_gate is not None:
+            raise ValueError('legacy readers cannot bind an intake gate')
 
     @property
     def reader(self):
         return self.left.reader
 
     def discover(self, text, names):
+        if type(text) is not str:
+            return None
         if text == self.texts[0]:
             return self.left.discover(text, names)
         if text == self.texts[1]:

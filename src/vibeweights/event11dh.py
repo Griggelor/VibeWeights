@@ -74,8 +74,11 @@ class EventExpert:
             from .intake11ec import Intake
             if type(self.observer) not in (Guarded, Bound, Duet, Intake) or self.observer.reader.roles != self.reader:
                 raise ValueError('observer must use the installed role reader')
-            if type(self.observer) is Duet and self.gate is None:
-                raise ValueError('two readers require incident binding')
+            if type(self.observer) is Duet:
+                if self.gate is None:
+                    raise ValueError('two readers require incident binding')
+                if self.observer.bound_gate is not None and self.observer.bound_gate is not self.gate:
+                    raise ValueError('intake readers require the original observation gate')
         # A later edit to a training table cannot silently change an installed expert.
         frozen = np.frombuffer(self.counts.tobytes(), '<u4').reshape(32, 4)
         object.__setattr__(self, 'counts', frozen)
