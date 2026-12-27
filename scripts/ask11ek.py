@@ -95,28 +95,31 @@ def teach(seed, offers, reply, policy, budget, start, hints=None):
     return raw, audit
 
 
-def train(root, front, donor, follow, *, extra=()):
+def train(root, front, donor, follow, *, extra=(), validate=None):
     if front.exists() or (root/'exam.json').exists():
         raise ValueError('remove donor and hold out exam before tuition')
     seed, offers = public(root)
+    hints = {}
+    if donor:
+        raw_hints = (root/'hint.json').read_bytes()
+        hints = json.loads(raw_hints)
+        if hints.pop('pool') != sha256(packed([seed, offers])).hexdigest():
+            raise ValueError('mismatched priority inventory')
+    trace = hints.pop('trace', None)
+    arms = BASIC + (FOLLOW if follow else ()) + (('native', 'shuffled') if donor else ())
+    if extra:
+        if (not donor or not follow or not callable(validate) or any(k in arms for k in extra)
+                or len(set(extra)) != len(extra) or set(hints) != {'native','shuffled',*extra}):
+            raise ValueError('incompatible donor controls')
+        # Check the very bytes consumed below before reading teacher answers.
+        validate(root, seed, offers, raw_hints)
+        arms += extra
     teacher = json.loads((root/'teacher.json').read_bytes())
     def reply(q):
         if q.kind == 'scene':
             return teacher['scenes'][q.item]
         label = teacher['words'][q.item]
         return label == q.hypothesis if q.kind == 'counter' else label
-    hints = {}
-    if donor:
-        hints = json.loads((root/'hint.json').read_bytes())
-        if hints.pop('pool') != sha256(packed([seed, offers])).hexdigest():
-            raise ValueError('mismatched priority inventory')
-    trace = hints.pop('trace', None)
-    arms = BASIC + (FOLLOW if follow else ()) + (('native', 'shuffled') if donor else ())
-    if extra:
-        if (not donor or not follow or any(k in arms for k in extra)
-                or len(set(extra)) != len(extra) or set(hints) != {'native','shuffled',*extra}):
-            raise ValueError('incompatible donor controls')
-        arms += extra
     rows = {}
     for budget in LIMITS:
         rows[budget] = {}

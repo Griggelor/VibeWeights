@@ -73,8 +73,9 @@ jobs:
           mkdir "$RUNNER_TEMP/held"
           python -W error scripts/sparse11ey.py split --out fresh --front detached
           mv fresh/{exam,teacher}.json scripts/fresh_{sternwarte,tauchgang,weberei}.json "$RUNNER_TEMP/held/"
-          python -W error scripts/sparse11ey.py part --out fresh --front detached
+          # Reverse the extraction order for the independent repeat.
           python -W error scripts/sparse11ey.py full --out fresh --front detached
+          python -W error scripts/sparse11ey.py part --out fresh --front detached
           python -c "import shutil; shutil.rmtree('detached')"
           python -W error scripts/sparse11ey.py combine --out fresh --front detached
       - name: Teach after removing donor
