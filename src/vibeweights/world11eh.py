@@ -12,6 +12,16 @@ from .reader11dm import _HAZARDS
 from .tensor11cn import parse_json
 
 
+# Only used by the optional inquiry format. This is a conservative input
+# screen for positive fragments, not a general German negation parser.
+INQUIRY_HAZARDS = _HAZARDS | frozenset(
+    'nicht nie niemals weder ohne kein keine keinen keinem keiner keines unklar vielleicht'.split())
+
+
+def denial(words):
+    return sha256(' '.join(sorted(words)).encode('ascii')).hexdigest()
+
+
 def tokens(text):
     if (type(text) is not str or len(text) > 2048
             or not re.fullmatch('[a-z]{1,64}( [a-z]{1,64})*', text)):
@@ -23,12 +33,22 @@ def tokens(text):
 class Router:
     labels: tuple
     weights: tuple
+    # None preserves EH semantics and the original wire format. An explicit
+    # tuple enables EK, including the legitimate all-evidence-withdrawn state.
+    withheld: tuple | None = None
 
     def __post_init__(self):
+        if self.withheld is not None and (type(self.withheld) is not tuple
+                or len(self.withheld) > 65536
+                or any(type(h) is not str or not re.fullmatch('[a-f0-9]{64}', h)
+                       for h in self.withheld)
+                or self.withheld != tuple(sorted(set(self.withheld)))):
+            raise ValueError('invalid withheld inventory')
         if (type(self.labels) is not tuple or not 2 <= len(self.labels) <= 256
                 or not all(_name(w) for w in self.labels)
                 or self.labels != tuple(sorted(set(self.labels)))
-                or type(self.weights) is not tuple or not 1 <= len(self.weights) <= 65536):
+                or type(self.weights) is not tuple or len(self.weights) > 65536
+                or (not self.weights and self.withheld is None)):
             raise ValueError('invalid world router')
         previous = ''
         for row in self.weights:
@@ -63,7 +83,9 @@ class Router:
         if context is None or type(context) is str and not context:
             return None, 'missing'
         words = tokens(context)
-        if words.intersection(_HAZARDS):
+        if self.withheld is not None and denial(words) in self.withheld:
+            return None, 'withheld'
+        if words.intersection(_HAZARDS if self.withheld is None else INQUIRY_HAZARDS):
             return None, 'operator'
         signs = {world: 0 for world in self.labels}
         for word, world, n in self.weights:
@@ -135,7 +157,9 @@ class School:
         return AliasHead(parent, self.matrix(world))
 
     def pack(self):
-        return json.dumps(dict(schema='vw-eh-1', scope=self.scope, labels=self.router.labels,
+        extra = {} if self.router.withheld is None else dict(withheld=self.router.withheld)
+        return json.dumps(dict(schema='vw-eh-1' if not extra else 'vw-ek-1',
+                               scope=self.scope, labels=self.router.labels, **extra,
                                weights=self.router.weights, terms=self.terms, cues=self.cues,
                                sources=self.sources, history=self.history),
                           separators=(',', ':'), sort_keys=True).encode()
@@ -147,15 +171,23 @@ class School:
             raise ValueError('expected regular file')
         with path.open('rb') as f:
             raw = f.read((40 << 20)+1)
-        if len(raw) > (40 << 20) or type(digest) is not str or sha256(raw).hexdigest() != digest:
+        return cls.unpack(raw, digest)
+
+    @classmethod
+    def unpack(cls, raw, digest):
+        if (type(raw) is not bytes or len(raw) > (40 << 20) or type(digest) is not str
+                or sha256(raw).hexdigest() != digest):
             raise ValueError('unverified school')
         data = parse_json(raw)
+        if type(data) is not dict:
+            raise ValueError('invalid school')
         def array(key, nested=False):
             rows = data.get(key)
             if type(rows) is not list or nested and not all(type(r) is list for r in rows):
                 raise ValueError('invalid school array')
             return tuple(map(tuple, rows)) if nested else tuple(rows)
-        router = Router(array('labels'), array('weights', True))
+        router = Router(array('labels'), array('weights', True),
+                        array('withheld') if data.get('schema') == 'vw-ek-1' else None)
         result = cls(data.get('scope'), router, array('terms'), array('cues'),
                      array('sources'), array('history', True))
         if result.pack() != raw:

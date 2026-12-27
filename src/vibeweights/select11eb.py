@@ -103,8 +103,11 @@ class Selector:
     mode: str = 'learned'
     phrases: bool = False
     places: bool = False
+    extended_places: bool = False
 
     def __post_init__(self):
+        if type(self.extended_places) is not bool or (self.extended_places and not self.places):
+            raise ValueError('extended place grammar requires places')
         if (type(self.places) is not bool or type(self.phrases) is not bool or type(self.expert) is not Open or not self.expert.parallel or self.expert.strict
                 or type(self.gate) is not Gate or self.mode not in ('learned', 'always', 'reverse')):
             raise ValueError('invalid selector or expert')
@@ -116,7 +119,7 @@ class Selector:
         known = any(t in frame.tokens for a, b, _ in base.families for t in (a, b))
         if self.places:
             from .place11ei2 import resolve
-            handled, prepared = resolve(frame)
+            handled, prepared = resolve(frame, extended=self.extended_places)
             if handled:
                 if prepared is None or known:
                     return None, 'place_conflict'

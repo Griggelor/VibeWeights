@@ -16,7 +16,7 @@ def normalized(x):
 
 
 def fingerprint(router):
-    if type(router) is not Router or len(router.labels) != 2:
+    if type(router) is not Router or len(router.labels) != 2 or router.withheld is not None:
         raise ValueError('binary router required')
     return sha256(json.dumps((router.labels, router.weights), separators=(',', ':')).encode()).hexdigest()
 

@@ -13,22 +13,30 @@ def _presence(prefix):
                       ('sitting',), ('posted',), ('stationed',), ('resting',))
 
 
-def resolve(frame):
+_ADDITIONAL = frozenset(('behind', 'under', 'beside', 'near', 'above', 'below'))
+
+
+def resolve(frame, *, extended=False):
     """Return (handled, shortened). Never silently relax a conflicting relation."""
     w, p = frame.tokens, frame.tokens.index('*')
-    locations = ('at', 'by')
+    extra = extended and not _ADDITIONAL.isdisjoint(w)
+    locations = {'at', 'by'}
+    reserved = _CONNECTORS | {'*', '#'}
+    if extra:
+        locations.update(_ADDITIONAL)
+        reserved |= _ADDITIONAL
     refs = [i for i in range(len(w)-2)
             if w[i] == 'the' and w[i+1] in ('one', 'person') and w[i+2] in locations]
     mixed = all(t in w for t in locations)
     named_places = [w[i+2] for i in range(len(w)-2)
                     if w[i] in locations and w[i+1] == 'the']
-    if not refs or not (mixed or len(named_places) >= 3):
+    if not refs or not (extra or mixed or len(named_places) >= 3):
         return False, None
     blocked = True, None
     if frame.blocked or len(refs) != 1:
         return blocked
     q, = refs
-    if q+5 > len(w) or w[q+3] != 'the' or w[q+4] in _CONNECTORS | {'*', '#'}:
+    if q+5 > len(w) or w[q+3] != 'the' or w[q+4] in reserved:
         return blocked
     # The named participant, predicate and reference form a contiguous clause.
     relative = False
@@ -60,8 +68,8 @@ def resolve(frame):
     places = []
     for phrase in (left[start+1:], right[1:]):
         if (len(phrase) < 3 or phrase[-3] not in locations or phrase[-2] != 'the'
-                or phrase[-1] in _CONNECTORS | {'*', '#'}
-                or not _presence(phrase[:-3])):
+                or phrase[-1] in reserved
+                or not (_presence(phrase[:-3]) or (extra and phrase[:-2] == ('is', 'up', 'near')))):
             return blocked
         places.append((phrase[-3], phrase[-1]))
     a, b = places
