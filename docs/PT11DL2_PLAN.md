@@ -1,0 +1,7 @@
+# PT11DL2 · Mehr Einzelbeiträge bei gleicher Budgetgrenze
+
+DL erreicht 496 von geforderten 512 Festlegungen bei 1.024 bekannten Wortpaaren. Davon sind 37 stabil und falsch. Der Abstand zur vollständigen Empfindlichkeitsrechnung beträgt 141 Paare. Zwei mögliche Ursachen für zu weite Intervalle lassen sich trennen.
+
+1. Bei gemeinsam genutzten Token kürzen sich gleiche Beiträge in der Differenz weg. Ihre Unsicherheit darf sich nicht verdoppeln. Je Wort mit der Länge des anderen multiplizieren, gleiche Token mit ihrer Vielfachheit streichen und durch das Produkt der Längen teilen. Diese Rechnung allein auch am unveränderten DL-Paket durchführen.
+2. Neun statt sechs einzeln adressierbare Änderungen in 32 Byte je Token. Nummer und Vorzeichen teilen sich ein Byte. Ein weiteres Byte hält den Betrag relativ zum nach oben gerundeten Maximum der Zeile. Rundung konservativ einschließen. Zwei Grenzen für ausgelassene Änderungen und den FP64-Ausgangswert behalten. Nur diese eine Formatwahl. Separat ausweisen, was die neue Zeile ohne Kürzung erreicht.
+3. Primär beides zusammen. Gleiche Lehrdaten, Paare, Größen- und Abdeckungsgrenzen wie DL. Ausgabe nur bei stabiler Richtung. Alle 128 Einzelfehler erneut gegen die vollständige Rechnung prüfen. Kein Verlust der 1.024 Rohentscheidungen, Verluste gegenüber den 496 kenntlich machen. Zusätzliche Fehler offen ausweisen. Keine Optimierung der sachlichen Trefferquote an dieser Liste und kein neuer Generalisierungsnachweis.
