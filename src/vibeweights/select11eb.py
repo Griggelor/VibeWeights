@@ -102,9 +102,10 @@ class Selector:
     gate: Gate
     mode: str = 'learned'
     phrases: bool = False
+    places: bool = False
 
     def __post_init__(self):
-        if (type(self.phrases) is not bool or type(self.expert) is not Open or not self.expert.parallel or self.expert.strict
+        if (type(self.places) is not bool or type(self.phrases) is not bool or type(self.expert) is not Open or not self.expert.parallel or self.expert.strict
                 or type(self.gate) is not Gate or self.mode not in ('learned', 'always', 'reverse')):
             raise ValueError('invalid selector or expert')
 
@@ -114,6 +115,14 @@ class Selector:
         base = self.expert.parent
         if any(t in frame.tokens for a, b, _ in base.families for t in (a, b)):
             return base.predict(frame), 'known'
+        if self.places:
+            from .place11ei2 import resolve
+            handled, prepared = resolve(frame)
+            if handled:
+                if prepared is None:
+                    return None, 'place_conflict'
+                event, path = replace(self.expert, strict=True).infer(prepared)
+                return (event, 'place') if path == 'single' else (None, 'place_unresolved')
         if '=' not in masked(frame):
             return base.predict(frame), 'unique'
         score = (1. if self.mode == 'always' else
