@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from . import certain11dh
+from .concord11ds import PairGate
 from .environment import Signal, identifier
 from .feedback11dh import Book
 from .open11df import Case, _verb
@@ -48,6 +49,7 @@ class EventExpert:
     counts: np.ndarray
     book: Book
     observer: "Guarded | None" = None
+    gate: PairGate | None = None
 
     def __post_init__(self):
         identifier(self.instance)
@@ -56,6 +58,8 @@ class EventExpert:
                 or not isinstance(self.reader, RoleReader) or type(self.counts) is not np.ndarray
                 or self.counts.shape != (32, 4) or self.counts.dtype != np.dtype('<u4')):
             raise ValueError('incompatible role reader, learned head or testimony scope')
+        if self.gate is not None and (type(self.gate) is not PairGate or self.gate.ledger.scope != self.scope):
+            raise ValueError('invalid report gate or mismatched scope')
         if self.observer is not None:
             from .assurance11do import Guarded
             if type(self.observer) is not Guarded or self.observer.reader.roles != self.reader:
@@ -95,12 +99,18 @@ class EventExpert:
         if pending is None:
             return ()
         rules, negative, texts = pending
+        if self.gate is not None and not self.gate.accepts(texts):
+            return ()
         names = tuple(sorted((rules[0][0], rules[0][2])))
         reader = self.reader if self.observer is None else self.observer
         facts = tuple(reader.discover(text, names) for text in texts)
         if (any(f is None or not _verb(f[1]) for f in facts)
                 or any(w.lower() in _OPERATORS for t in texts for w in t.split() if w not in names)):
             return ()
+        if self.gate is not None:
+            if facts[0] != facts[1]:
+                return ()
+            facts = facts[:1]
         case = Case(rules, facts, negative)
         evidence = {}
         for word in sorted({f[1] for f in facts}):

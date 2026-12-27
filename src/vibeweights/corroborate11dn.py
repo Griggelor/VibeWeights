@@ -88,6 +88,16 @@ class Ledger:
         """Fence off older testimony even if it has yet to arrive."""
         return self._append(scope, source, key, revision, None)
 
+    def latest(self, source, key) -> bool | None:
+        """A tombstone and a missing statement both withhold consent."""
+        if _name(source) not in self.origins:
+            raise ValueError('unknown source')
+        _name(key)
+        for who, subject, _, value in reversed(self._history):
+            if source == who and subject == key:
+                return value
+        return None
+
     def resolve(self, key) -> bool | None:
         _name(key)
         latest = {}
