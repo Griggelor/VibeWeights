@@ -1,0 +1,59 @@
+name: PT11DB two stored readers on a shared native R2 block
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths: ['.github/workflows/pt11db-shared.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      PYTHONPATH: src:scripts
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: AVX512F
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install only NumPy
+        run: python -m pip install numpy==2.3.5
+      - name: Check and detach on the published data, then discard source files
+        run: |
+          python -u - <<'PY'
+          import subprocess, sys, tempfile
+          from pathlib import Path
+          from vibeweights import native11cr as cr
+          slug = '5.9B-Reasoning-Core-MLX'
+          rev, names = cr.R2, [cr.CONFIG, cr.META, cr.TOKENIZER, cr.BACKBONE, cr.FIRST]
+          with tempfile.TemporaryDirectory() as work:
+              for name in names:
+                  url = f'https://huggingface.co/parkingsoman/Qwen4-35B-A3B-{slug}/resolve/{rev}/{name}'
+                  dst = Path(work)/name
+                  subprocess.run(['curl','-fsSL','--proto','=https','--proto-redir','=https',
+                                  '--connect-timeout','20','--max-time','420','--retry','2',
+                                  '--max-filesize','6000000000','-o',str(dst),url], check=True)
+                  print('downloaded', name, dst.stat().st_size)
+              subprocess.run([sys.executable,'-u','scripts/first11cy.py',
+                              '--model-dir',work,'--out','detached'],check=True)
+          assert not Path(work).exists()
+          PY
+      - name: Train two separate VibeWeights heads from one pass
+        run: python -u scripts/sharing11db.py --out detached fit
+      - name: Check single-request inference with persisted heads
+        run: python -u scripts/sharing11db.py --out detached run
+      - name: Restart without fitting or access to original data files
+        run: python -u scripts/sharing11db.py --out detached replay
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sharing-report
+          path: detached/sharing.json
+          retention-days: 7
+          if-no-files-found: error
