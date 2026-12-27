@@ -1,5 +1,7 @@
 # PT11CH und CI · Was lässt sich aus einer Cale-Antwort übernehmen?
 
+> Diese Seite beschreibt den damaligen Stand. Der [direkte Gewichtsimport](PT11CR_RESULTS.md) und die [Übernahme in eigene Köpfe](PT11CT_RESULTS.md) laufen inzwischen ohne fremde Modelllaufzeit. Der frühere Aufnehmer für vollständige Antworten bleibt ein optionaler Vergleich.
+
 **Ein beobachteter Rückwärtsschluss ist nutzbar. Er reicht für eine von vier Situationen.** Es gibt hier weder einen importierten Qwen-Gewichtsblock noch einen belegten Lauf des größeren R2-Modells. Für den direkten Transfer eines bereits gelernten Rechenschritts siehe [CG](PT11CG_RESULTS.md). Für den realen Hardwareversuch liegt der [lokale Aufnehmer](CALE11CI.md) bereit.
 
 [Vorabplan](PT11CH_PLAN.md) · [Daten](evidence/pt11/bridge11ci/bridge.json) · [Schlusskopf](../src/vibeweights/implication11ch.py) · [Spurformat](../src/vibeweights/bridge11ci.py) · [Auswertung](../scripts/bridge11ci.py) · [Gegenproben](../tests/test_bridge11ci.py)

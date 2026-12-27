@@ -4,7 +4,11 @@
 
 [Untersuchter Stand a2c0a5f1](https://github.com/ParkingSoman/Cale_Experimentation/tree/a2c0a5f1e4fbc1ad5eaf836d8ae57fe6aa14ee4d) · [Prüfung der beiden Kerne](CALE_CORE_AUDIT.md) · [Eigene Versuchsreihe](COURSE11BX.md) · [Roadmap](ACTIVE_ROADMAP.md)
 
-## Übernahmeversuch am 27. Dezember 2026
+## Direkter Zugriff ohne fremde Modelllaufzeit
+
+Mit [CN](PT11CN_RESULTS.md) lassen sich lineare Eingriffe vollständig in eigene Matrizen übernehmen. [CR](PT11CR_RESULTS.md) prüft Originalgewichte des kleineren BF16-Modells und des größeren R2. Beide liefern abtrennbare Experten. VibeWeights kann den gesamten R2-MLP mit mehreren eigenen Köpfen teilen. [CT bis CV](PT11CT_RESULTS.md) vergleichen den Zusatznutzen aller 40 Blöcke auf vorgegebenen Einzelwörtern. Die stärkste einfache Lösung speichert vier direkt berechnete Gewichtsspalten pro Token und benötigt anschließend keine Qwen-Vektoren oder MLPs mehr. [CW](PT11CW_RESULTS.md) und [CX](PT11CX_RESULTS.md) untersuchen eigene Revisionen und deren Nebenwirkungen. Diese Teilübernahmen sind von einer vollständigen Textgenerierung zu unterscheiden.
+
+## Frühere Übernahme eines einzelnen Verhaltens
 
 [CH](PT11CH_RESULTS.md) verarbeitet den kurzen Schlusssatz einer echten archivierten Messung. Die manuell isolierte Information genügt für Rückwärtsschlüsse und lässt andere Situationen offen. [CI](CALE11CI.md) ermöglicht eine neu aufgezeichnete Stichprobe mit einem vertrauenswürdigen lokalen Export. Die dortige 5,9B-Messung wurde noch nicht ausgeführt. [CG](PT11CG_RESULTS.md) und [CL/CM](PT11CL_RESULTS.md) übernehmen ausschließlich bereits gelernte Gewichte aus VibeWeights. Die folgenden Aussagen zur Erstsichtung beziehen sich auf den vorherigen Archivstand.
 

@@ -1,5 +1,7 @@
 # PT11CQ · Direkter BF16-Teilimport aus Cale U17D
 
+> Den anschließenden Versuch mit **echten veröffentlichten Modellgewichten** dokumentiert [CR](PT11CR_RESULTS.md). Die hier beschriebenen Formattests bleiben eigenständige Kontrollen. [Laboranleitung](COURSE11CN.md).
+
 VibeWeights übernimmt einen lokalen SwiGLU-Experten oder den gemeinsamen
 SwiGLU-Zweig eines Hybridkerns als eigenständige Gewichte. Nach dem Import
 genügen die kompakte Datei, ihr separat festgehaltener SHA-256-Wert und die

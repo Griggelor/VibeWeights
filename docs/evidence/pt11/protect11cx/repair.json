@@ -1,0 +1,79 @@
+{
+  "run": 52105955747,
+  "job": 161117632167,
+  "commit": "4fe4b83d046b9b934fdd8f400a3420b13818c06f",
+  "report": {
+    "parent": "d6bb2d286ad4d27b39ccdf0ab8096e64e6d6f0f799e92a15f33d3450aff458a5",
+    "previous": "5dfe1609379dac5274ef62217e4e8bef253b2f7085234e391a60520ffedc9c02",
+    "collisions": [
+      {
+        "group": "CV",
+        "key": [
+          "size",
+          "undersized"
+        ],
+        "before": -1,
+        "after": 1,
+        "shared_rows": {
+          "oversized": [
+            1028
+          ]
+        }
+      },
+      {
+        "group": "CW",
+        "key": [
+          "speed",
+          "slothful"
+        ],
+        "before": -1,
+        "after": 1,
+        "shared_rows": {
+          "sprinting": [
+            44
+          ]
+        }
+      }
+    ],
+    "preserved": 80,
+    "anchors": 32,
+    "reviewed": 8,
+    "max_abs_retained": 3.725290298461914e-9,
+    "transferred": {
+      "hits": 28,
+      "ties": 0,
+      "reverse": {
+        "hits": 630,
+        "wrong": 0,
+        "missed": 138,
+        "unsupported": 234,
+        "withheld": 2070
+      }
+    },
+    "weights_changed": 11,
+    "digest": "b905599189240cb36150d145cdbbc8416548b6d1c644df595ef54e3b1d9ddf1f",
+    "outputs": [
+      "e869330a8e19d276bd191482ee46932f0c0893409f0b6bff189cf044ad9f4ad5",
+      "58fe3ecf40d4389d255bce225ca82318c08a30b1da1abd1eb2c72db0acf15135"
+    ]
+  },
+  "restart": [
+    "e869330a8e19d276bd191482ee46932f0c0893409f0b6bff189cf044ad9f4ad5 58fe3ecf40d4389d255bce225ca82318c08a30b1da1abd1eb2c72db0acf15135"
+  ],
+  "heads_only": {
+    "tensor_bytes": 2584136912,
+    "bytes": 2676326,
+    "digest": "d6bb2d286ad4d27b39ccdf0ab8096e64e6d6f0f799e92a15f33d3450aff458a5",
+    "restart": [
+      "6938f86ec14aa3307f0cd98cf37e7ae9796d3270848e3c3776fe4e8d1ea34281"
+    ],
+    "matched_fields": [
+      "package_bytes",
+      "digest",
+      "outputs",
+      "detached",
+      "projection"
+    ],
+    "original_run": 52104498312
+  }
+}

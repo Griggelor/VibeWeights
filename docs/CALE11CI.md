@@ -1,5 +1,7 @@
 # PT11CI · Den lokalen 5,9B-Spender befragen
 
+> Diese Seite beschreibt den damaligen Stand. Der [direkte Gewichtsimport](PT11CR_RESULTS.md) und die [Übernahme in eigene Köpfe](PT11CT_RESULTS.md) laufen inzwischen ohne fremde Modelllaufzeit. Der frühere Aufnehmer für vollständige Antworten bleibt ein optionaler Vergleich.
+
 Der Adapter zeichnet 16 Einzelantworten auf. Er trainiert und aktiviert nichts. Die Messung setzt einen **bereits vorliegenden, vertrauenswürdigen** Stand von [Cale 5,9B MLX](https://github.com/ParkingSoman/Cale_Experimentation/blob/a2c0a5f1e4fbc1ad5eaf836d8ae57fe6aa14ee4d/prototypes/qwen4-5.9b-reasoning-core/README.md) auf Apple Silicon voraus. Modell und Laufzeit sind separat bereitzustellen. Der Adapter lädt nichts aus dem Netz nach.
 
 **Vertrauensgrenze.** Der Aufruf führt `run.py` und dessen Importe mit den Rechten des lokalen Benutzers aus. Nur ein geprüftes, während des Laufs unverändertes Exportverzeichnis verwenden. Die Offline-Schalter für Hugging Face und Transformers ersetzen keine Netzsperre. Fingerabdruck und lokale Prüfsummen erkennen Veränderungen, können aber die Herkunft eines fremden Exports nicht beglaubigen.

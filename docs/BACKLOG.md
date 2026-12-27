@@ -1,20 +1,42 @@
-# VibeWeights · Backlog nach PT11CM
+# VibeWeights · Backlog nach PT11CX
 
-**27. Dezember 2026 · Forschungsstand PT11CM** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
+**27. Dezember 2026 · Forschungsstand PT11CX** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
 
 [Ergebnisse BC bis BK](PT11BC_RESULTS.md) · [Nachbau](COURSE11BC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/807bd4995c402217ec4019968a8cd8d239e1aae2). 13 von 18 Vergleichsaufgaben sind im Pilotmaßstab untersucht. Ein Haken bezeichnet einen abgeschlossenen Versuch einschließlich negativer Befunde. Er ist keine Freigabe für die aktive Population. Alle fünf offenen Pakete haben erste Messergebnisse. Die [zweite Runde BL](PT11BL_RESULTS.md) vertieft vier der offenen Pakete. [Wiederholung](COURSE11BL.md) und [Protokolle](evidence/pt11/continuity11bl/) sind verfügbar. Die Prüfung des Laborzugangs ist als Teil von BK1 bestanden. Keine der fünf Gesamtaufgaben ist vollständig belegt.
 
 Die [Arbeitsteilung](ACTIVE_ROADMAP.md#arbeitsteilung-im-projekt) gilt für alle Aufgaben. In den Versuchsberichten Vorgaben des Projektinitiators, Beiträge von ChatGPT und selbst entstandene Fähigkeiten getrennt belegen.
 
-## Aktiver Einstieg nach PT11CM
+## Aktiver Einstieg nach PT11CX
+
+**27. Dezember 2026 · PT11CN bis CX.** [Nachbau und Aufrufe](COURSE11CN.md) · [Code 4fe4b83d](https://github.com/Griggelor/VibeWeights/commit/4fe4b83d046b9b934fdd8f400a3420b13818c06f) · [1.495 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52105955701) · [Abgetrennter Neustart](https://github.com/Griggelor/VibeWeights/actions/runs/52105955747). Der Projektinitiator priorisiert direkte Assimilation ohne zusätzliche Modelllaufzeit. Die Umsetzung bleibt ein freiwilliger Laborpfad. Studio, aktive Population und persönlicher Weltbildkern bleiben unverändert.
+
+**Entscheidung.** Mehrere eigene Köpfe dürfen bei Bedarf dieselben eingefrorenen Gewichte nutzen. Geeignete lineare Anteile in eigene Parameter überführen, ursprüngliche Revision für Rücknahme aufbewahren. Nichtlineare Teile zunächst als getrennt aktivierbare Experten behandeln. Vor dem regelmäßigen Einsatz den Nutzen auf unbekannten Eingaben, die Änderung anderer Leistungen und die zusätzlichen Kosten gemeinsam prüfen.
+
+**Befund.** [CN](PT11CN_RESULTS.md) faltet 20 lineare Eingriffe in Kopfmatrizen. [CR](PT11CR_RESULTS.md) rechnet mit Originalexperten aus U17D und R2 sowie dem vollständigen R2-MLP 0. [CT bis CV](PT11CT_RESULTS.md) lösen vier Bedeutungsrichtungen in 2,68 MB ab. 25 von 32 neuen Wortentscheidungen gelangen, mit der vorher festgelegten Auswahl aus 81 Wegen nur 22. [CW](PT11CW_RESULTS.md) und [CX](PT11CX_RESULTS.md) korrigieren eigene Gewichte und zeigen Nebenwirkungen gemeinsam genutzter Token. Nach Schutz der bisherigen Scores bleiben 112 weitere Entscheidungen stabil. Das entspricht auf diesen Fällen einer einfachen Ausnahmetabelle. Die kleinen geschlossenen Aufgaben belegen weder allgemein übernommene Logik noch selbständiges Sprachverständnis.
+
+## Nächste Arbeitspakete
+
+- [ ] **CY · Erster nativer Kontextpfad.** Für eine vorab festgelegte Zweitokenfolge die notwendigen Tensoren und Zwischenzustände protokollieren. Den vollen Weg bis zum ersten MLP-Eingang mit einer unabhängigen numerischen Rechnung prüfen. Kein Kopieren von Modellcode, keine fremde Laufzeit im Empfänger. Falls eine ursprüngliche Referenzausgabe zugänglich wird, getrennt gegenprüfen. Position, Reihenfolge und Ablenkung variieren. Die zusätzlich benötigten Parameter, PLE-Daten und Laufkosten vollständig zählen. Erst bei verifizierter Basis mehr Schichten übernehmen.
+- [ ] **CZ · Bedeutung in Beziehungen.** Auf vorab getrennten Formulierungen Ursache/Folge, Rollenwechsel, Negation, Widerspruch, unbestimmte Schlusslage und Transfer zwischen Themen testen. Der Empfänger bekommt keine Themenkennung oder vorgezeichnete Lösung. Eingefrorene gemeinsame Schicht, Einbettung allein, passender Einzelzweig, ausgelassener Block, direkte Regel und gleich teurer lokaler Unterricht. Neue Autoren und Themen erst nach der Wahl verwenden. Erfolg erfordert mehr korrekte Folgerungen ohne Anstieg unbegründeter Behauptungen. Entscheidungen vor und nach Entzug und Neustart vergleichen.
+- [ ] **DA · Empfänger entscheidet über die Übernahme.** Nachfragen nach erwartetem Schaden in späteren Schlüssen bewerten. Gleiche Zahl und Kosten unabhängiger Rückmeldungen. Neue Wörter mit geteilten Token zurückhalten. Lokale Gewichtsänderung, Einzelausnahme und Verzicht vergleichen. Quelle, Widerruf, Verwechslung und widersprüchliche Auskunft prüfen. Das Schutzregister in CX kennt nur beobachtete Wörter.
+- [ ] **DB · Skalierung.** Gemeinsame Gewichte einmal vorhalten, getrennte private Ausgaben, Aktivierung und Abstinenz pro Bereich. Ein fest eingefügter Block benötigt belastbaren Zusatznutzen gegenüber bedarfsgesteuertem Zugriff. Tatsächliche Laufzeit, Speicher, Energie und aktive Zeilen auf Strix Halo prüfen. Unveränderte Altleistungen, Datenrechte und Freigabe vor jeder produktiven Nutzung.
+
+## PT11CN bis PT11CX · Erledigte Versuche
+
+- [x] CN bis CQ · Datenvalidierung, lineare Übernahme, ablösbare Experten, gemeinsame eigene Köpfe.
+- [x] CR und CS · Reale BF16- und quantisierte Originalgewichte, numerische Referenz, Neustart und erste Wortprobe.
+- [x] CT bis CV · Vokabularprojektion, 40 einzelne MLPs, 81 Varianten, gesonderter Schlussversuch. Kein Zusatznutzen der vorab gewählten MLPs.
+- [x] CW und CX · Nachfrage nach Unsicherheit, gleiche Kosten im Vergleich, Gewichtsänderung, zwei reproduzierte Kollisionen und gezielter Erhalt. Das primäre CW-Kriterium gegenüber Zufall wurde verfehlt.
+
+## Vorheriger Einstieg nach PT11CM
 
 **27. Dezember 2026 · PT11CF bis CM.** [Einstieg und Nachbau](COURSE11CF.md) · [Code cae07d52](https://github.com/Griggelor/VibeWeights/commit/cae07d521975168b300e68c244d08319a427beba) · [1.399 Regressionstests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52091886742). Aktive Population, Studio und Weltbildkern bleiben unverändert.
 
 Die [letzte Laborrunde](PT11CL_RESULTS.md) erreichte die gesetzten Ziele für Umkodierung und Prüfung eines kleinen Rechenkerns. Die [Aufzeichnung des echten R2](CALE11CI.md), sprachlicher Transfer und Schutz gegen eine gemeinsam falsche Quelle bleiben offen.
 
-## Als Nächstes
+## Weiter offene Vergleichsaufgaben aus der früheren Planung
 
-- [ ] **CN1 · Spendernachweis.** R2-Lauf mit vertrauenswürdigem lokalem Export, Fingerabdruck, Hardwarestand und Einzelantworten. Den auf [CH und CI](PT11CH_RESULTS.md) festgelegten Filter unverändert anwenden. Bei ungeeigneter Antwortqualität den Weg für diese Fähigkeit beenden.
+- [ ] **CN1 · Optionaler Vergleich mit vollständigen Antworten.** R2-Lauf mit vertrauenswürdigem lokalem Export, Fingerabdruck, Hardwarestand und Einzelantworten. Den auf [CH und CI](PT11CH_RESULTS.md) festgelegten Filter unverändert anwenden. Bei ungeeigneter Antwortqualität den Weg für diese Fähigkeit beenden.
 - [ ] **CN2 · Bedeutung statt Kennungen.** Getrennte Autoren und Formulierungen für Annahmen, Schluss, Widerspruch und Enthaltung. Unabhängige Benennung von Ursachen und Folgen aus mindestens zwei Themen. Die Zuordnung darf keine einprogrammierten Antworten enthalten. Ganze Themen zurückhalten, korrekte Begründung und sinnvolle Nachfrage prüfen. Eine gleich teure lokale Belehrung und einen direkten logischen Prüfer als Kontrolle behalten.
 - [ ] **CN3 · Selbstprüfung und Herkunft.** Einen fehlerhaften gemeinsamen Ursprung zweier Messungen erkennen. Abhängige Aussagen zusammenfassen. Gegenprobe aus einem anderen Beobachtungskanal wählen und bei fehlender unabhängiger Evidenz Verzicht messen. Gegen Aufrufkosten und falsch ausgelassene Diagnosen abwägen. Erst nach Schutzprüfung und Neustart weitergeben.
 - [ ] **CF1/2 · Restgrenzen.** Unbekannte, nichtorthogonale Identitäten, echte zeitliche Gültigkeit sowie Abhängigkeiten über mehrere Objekte. In CF sind nur exakte Objektcodes und geordnete Revisionen belegt.

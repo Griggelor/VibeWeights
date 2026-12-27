@@ -1,4 +1,13 @@
 # VibeWeights — Zielbild und Assimilationsstand
+
+**27. Dezember 2026 · PT11CN bis CX.** [Nachbau und Aufrufe](COURSE11CN.md) · [Code 4fe4b83d](https://github.com/Griggelor/VibeWeights/commit/4fe4b83d046b9b934fdd8f400a3420b13818c06f) · [1.495 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52105955701) · [Abgetrennter Neustart](https://github.com/Griggelor/VibeWeights/actions/runs/52105955747). Der Projektinitiator priorisiert direkte Assimilation ohne zusätzliche Modelllaufzeit. Die Umsetzung bleibt ein freiwilliger Laborpfad. Studio, aktive Population und persönlicher Weltbildkern bleiben unverändert.
+
+**Entscheidung.** Mehrere eigene Köpfe dürfen bei Bedarf dieselben eingefrorenen Gewichte nutzen. Geeignete lineare Anteile in eigene Parameter überführen, ursprüngliche Revision für Rücknahme aufbewahren. Nichtlineare Teile zunächst als getrennt aktivierbare Experten behandeln. Vor dem regelmäßigen Einsatz den Nutzen auf unbekannten Eingaben, die Änderung anderer Leistungen und die zusätzlichen Kosten gemeinsam prüfen.
+
+**Befund.** [CN](PT11CN_RESULTS.md) faltet 20 lineare Eingriffe in Kopfmatrizen. [CR](PT11CR_RESULTS.md) rechnet mit Originalexperten aus U17D und R2 sowie dem vollständigen R2-MLP 0. [CT bis CV](PT11CT_RESULTS.md) lösen vier Bedeutungsrichtungen in 2,68 MB ab. 25 von 32 neuen Wortentscheidungen gelangen, mit der vorher festgelegten Auswahl aus 81 Wegen nur 22. [CW](PT11CW_RESULTS.md) und [CX](PT11CX_RESULTS.md) korrigieren eigene Gewichte und zeigen Nebenwirkungen gemeinsam genutzter Token. Nach Schutz der bisherigen Scores bleiben 112 weitere Entscheidungen stabil. Das entspricht auf diesen Fällen einer einfachen Ausnahmetabelle. Die kleinen geschlossenen Aufgaben belegen weder allgemein übernommene Logik noch selbständiges Sprachverständnis.
+
+## Frühere Zwischenstände
+
 13.12.2026 · verbindliche Nutzerpriorität: sprachlich-semantisches Lernen aus Konversation, evolutionäre Expertenpopulation; zusammenfassender Status zu dev475. Bestehende fünf Ziele, Architektur und Abnahmegates unverändert. Kein neuer monolithischer Agent, keine zweite Runtime.
 
 **27. Dezember 2026 · PT11CF bis CM.** [Einstieg und Nachbau](COURSE11CF.md) · [Code cae07d52](https://github.com/Griggelor/VibeWeights/commit/cae07d521975168b300e68c244d08319a427beba) · [1.399 Regressionstests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52091886742). Aktive Population, Studio und Weltbildkern bleiben unverändert.

@@ -1,5 +1,7 @@
 # PT11CP · Ein Gewichtskern unter eigenen Köpfen
 
+> Den anschließenden Versuch mit **echten veröffentlichten Modellgewichten** dokumentiert [CR](PT11CR_RESULTS.md). Die hier beschriebenen Formattests bleiben eigenständige Kontrollen. [Laboranleitung](COURSE11CN.md).
+
 **Entscheidung für das Labor.** Bei überlappenden Anfragen lohnt es sich, die betroffenen Eingaben einmal gemeinsam zu transformieren. Direkt vor affinen Ausgabeköpfen lässt sich die hier geprüfte lineare Transformation auch vollständig in deren Gewichte übernehmen. Die bisherigen Köpfe bleiben für die Rücknahme erhalten. Die Messung belegt den Rechenweg. Ob die übertragenen Gewichte beim Schlussfolgern helfen, bleibt offen.
 
 ## Anschluss und Grenzen
@@ -36,7 +38,7 @@ Für den linearen Restterm vor dem Ausgabekopf gilt mit Zeilenvektoren
 
 ## Nachbau
 
-Aus dem Repository mit Python 3.12.16, NumPy 2.3.5 und einem OpenBLAS-Thread liefen die 12 CP-Tests und 14 bestehende Vergleichstests in 1,144 Sekunden erfolgreich, ohne Überspringen. Darunter sind alle 256 Maskenkombinationen für zwei Köpfe auf vier Zeilen, ungültige Kernantworten, Zuständigkeitsgrenzen, Abbruch beim Schrittlimit und ein neuer isolierter Prozess mit einem synthetischen Operator. Die Torch-Tensormethoden wurden hier nicht ausgeführt.
+Aus dem Repository mit Python 3.12.16, NumPy 2.3.5 und einem OpenBLAS-Thread liefen die 12 CP-Tests und 14 bestehende Vergleichstests in 1,144 Sekunden erfolgreich, ohne Überspringen. Darunter sind alle 256 Maskenkombinationen für zwei Köpfe auf vier Zeilen, ungültige Kernantworten, Zuständigkeitsgrenzen, Abbruch beim Schrittlimit und ein neuer isolierter Prozess mit einem synthetischen Operator. Die Torch-Tensormethoden liefen später erfolgreich in einer [separaten Umgebung](https://github.com/Griggelor/VibeWeights/actions/runs/52105150939/job/161115087417).
 
 ```sh
 PYTHONPATH=src:scripts:tests OPENBLAS_NUM_THREADS=1 python -m unittest test_expert11cp test_core11cg test_relay11br

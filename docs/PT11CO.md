@@ -1,5 +1,7 @@
 # PT11CO · Einzelne Cale-Experten in VibeWeights
 
+> Den anschließenden Versuch mit **echten veröffentlichten Modellgewichten** dokumentiert [CR](PT11CR_RESULTS.md). Die hier beschriebenen Formattests bleiben eigenständige Kontrollen. [Laboranleitung](COURSE11CN.md).
+
 [Implementierung](../src/vibeweights/moe11co.py) · [Prüfungen](../tests/test_moe11co.py) · [Datenleser](../src/vibeweights/tensor11cn.py)
 
 Ein einzelner gerouteter SwiGLU-Experte lässt sich aus einem gepackten Schichtabbild lösen, in einem eigenen Format speichern und nach einem Neustart unmittelbar mit NumPy auswerten. Ein eigener Kopf kann den Ergebnisvektor lesen. Alternativ kann ein eigener Router die erhaltenen Experten einer Schicht gewichten. Der Eingangsvektor muss bereits in einem geeigneten Merkmalsraum liegen. Gleiche Breite allein belegt keine inhaltliche Kompatibilität.
@@ -62,4 +64,4 @@ Das Einzelmodul speichert einen 36-Byte-Kopf mit Kennung `VW11CO01` und sieben L
 PYTHONPATH=src:scripts OPENBLAS_NUM_THREADS=1 python -W error -m unittest discover -s tests -p test_moe11co.py
 ```
 
-15 Tests bestanden unter Python 3.12.16 und NumPy 2.3.5 in 0,362 s. Keine Auslassungen oder Warnungen. Pytest war lokal nicht installiert. Die Referenz rekonstruiert die dichte FP64-Funktion aus den Werten **vor** der Packung und entfernt inaktive Kanäle. Abgedeckt sind unter anderem mutierte Gewichtshalbbytes, tote Routen, vertauschte Slotreihenfolge, Schwellenfälle, defekte Kapseln mit neu berechneter Prüfsumme und ein isolierter Neustart ohne Quelldateien. Ein analytischer Test mit D=2048, E=256, G64, W=64 und Top-8 führt 3.145.728 Matrix-MACs aus. Alle diese Tests verwenden kontrollierte Gewichte. Für den externen Vergleich fehlen hier die originalen R2-Tensoren und ein unabhängig aufgezeichneter Ausgang für denselben Eingangsvektor.
+15 Tests bestanden unter Python 3.12.16 und NumPy 2.3.5 in 0,362 s. Keine Auslassungen oder Warnungen. Pytest war lokal nicht installiert. Die Referenz rekonstruiert die dichte FP64-Funktion aus den Werten **vor** der Packung und entfernt inaktive Kanäle. Abgedeckt sind unter anderem mutierte Gewichtshalbbytes, tote Routen, vertauschte Slotreihenfolge, Schwellenfälle, defekte Kapseln mit neu berechneter Prüfsumme und ein isolierter Neustart ohne Quelldateien. Ein analytischer Test mit D=2048, E=256, G64, W=64 und Top-8 führt 3.145.728 Matrix-MACs aus. Alle diese Tests verwenden kontrollierte Gewichte. Die Originaltensoren sind inzwischen geprüft. Ein unabhängig im Originalsystem aufgezeichneter Ausgang für denselben Eingangsvektor bleibt offen.

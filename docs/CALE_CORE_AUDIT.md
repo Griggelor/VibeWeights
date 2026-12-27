@@ -1,5 +1,7 @@
 # Cale · Wie weit lassen sich Schlussfolgern und Faktenabruf trennen?
 
+> Diese Seite beschreibt den damaligen Stand. Der [direkte Gewichtsimport](PT11CR_RESULTS.md) und die [Übernahme in eigene Köpfe](PT11CT_RESULTS.md) laufen inzwischen ohne fremde Modelllaufzeit. Der frühere Aufnehmer für vollständige Antworten bleibt ein optionaler Vergleich.
+
 **Die Befunde zeigen, dass einzelne Fähigkeiten die Verkleinerung sehr unterschiedlich überstehen. Eine saubere Trennung von Denken und Wissen ist damit offen.** Eine ausbleibende Faktenantwort kann an der Auswahl der nächsten Wörter, an der Aufgabenform oder an der fehlenden Fähigkeit liegen, eine Antwort abzuschließen.
 
 Geprüft wurde der Stand [a2c0a5f1](https://github.com/ParkingSoman/Cale_Experimentation/tree/a2c0a5f1e4fbc1ad5eaf836d8ae57fe6aa14ee4d) anhand von Quelltext, Messdateien und Berichten. Kein fremder Code und keine Modellgewichte wurden ausgeführt.
