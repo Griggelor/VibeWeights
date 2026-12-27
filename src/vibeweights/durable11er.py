@@ -255,10 +255,15 @@ class Course:
             db.execute('INSERT INTO course VALUES(1,?,?)', (_pack([]), self.root))
         return self.read()
 
+    def _work_payload(self, state, events):
+        return _pack(dict(root=self.root, revision=state.revision, tip=state.tip, events=events,
+                          pending=asdict(state.pending) if state.pending else None,
+                          council=json.loads(state.workshop.council.pack())))
+
     def _cache(self, state, events):
-        raw = _pack(dict(root=self.root, revision=state.revision, tip=state.tip, events=events,
-                         pending=asdict(state.pending) if state.pending else None,
-                         council=json.loads(state.workshop.council.pack())))
+        return self._sync_work(self._work_payload(state, events))
+
+    def _sync_work(self, raw):
         with self._directory() as fd:
             prefix = Path() if fd is not None else self.local
             path = prefix/'course11er.json'
@@ -291,7 +296,10 @@ class Course:
                 raise
             return True
 
-    def _run(self, event=None):
+    replay_type = _Replay
+
+    @contextmanager
+    def _authority(self):
         if self.root != self._plan():
             raise ValueError('changed plan')
         with closing(self._open()) as db, db:
@@ -300,13 +308,32 @@ class Course:
             row = db.execute('SELECT raw,tip FROM course WHERE id=1').fetchone()
             if row is None:
                 raise ValueError('missing authority')
-            raw, tip = row
-            events = json.loads(raw)
-            state = _Replay(self)
-            for item in events:
+            yield db, *row
+
+    def _verified(self, raw, tip):
+        if type(raw) is not bytes or type(tip) is not str:
+            raise ValueError('damaged journal row')
+        events = json.loads(raw)
+        if (type(events) is not list or raw != _pack(events)
+                or any(type(e) is not list or not e or type(e[0]) is not str
+                       or not e[0] or e[0] in ('reserve', 'submit', 'redirect', 'replace')
+                       and len(e) != 4 for e in events)):
+            raise ValueError('damaged journal format')
+        state = self.replay_type(self)
+        for item in events:
+            try:
                 state.apply(item)
-            if raw != _pack(events) or state.tip != tip:
-                raise ValueError('changed plan or damaged journal')
+            except (TypeError, AttributeError) as exc:
+                # The event codec belongs to the replay implementation. Preserve
+                # the cause but expose one input error for malformed field types.
+                raise ValueError('damaged journal event') from exc
+        if state.tip != tip:
+            raise ValueError('changed plan or damaged journal')
+        return state, events
+
+    def _run(self, event=None):
+        with self._authority() as (db, raw, tip):
+            state, events = self._verified(raw, tip)
             repaired = self._cache(state, events)
             if event is None:
                 return state.snapshot(repaired)
