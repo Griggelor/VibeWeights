@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11DE](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11DF](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11DL2](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11DM](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,13 +48,25 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**27. Dezember 2026 · PT11DF bis DL2** · [Nachbau](COURSE11DF.md) · [Code 4bb0ce27](https://github.com/Griggelor/VibeWeights/commit/4bb0ce2754b694e0d36156776783174e9b1adda3) · [1.669 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52117876047) · [Elf Messberichte](evidence/pt11/matching11df/index.json)
+
+**Ergebnis für das Netz.** [DG2](PT11DG_RESULTS.md) wählt zwei von acht Lektionen. Der eigene Leser erkennt anschließend 1.024 von 1.024 Ereignissen auf acht kontrollierten Satzformen, zuvor 640. Mit einer falschen ersten Auskunft allein entstehen 128 Fehler. Der optionale [DH3-Experte](PT11DH_RESULTS.md) verbindet diesen Leser mit früher gelernten Schlussklassen und widerrufbaren Auskünften. Pro Form 454 richtige Vorschläge und 570 Enthaltungen bei richtigen Quellen. Ohne Validator gelangte kein Vorschlag in den Faktenbestand. Das Ergebnis gilt für den geprüften Sprachumfang mit zwei vorgegebenen Namen und strukturierten Regeln.
+
+**Entscheidung zur Assimilation.** Der [vierte native R2-Block](PT11DI_RESULTS.md) ist verfügbar. Er erreicht 50 richtige Textschlüsse von 192, der erste 52. Die [abgelöste Wortauswahl](PT11DJ_RESULTS.md) braucht 815.346 Byte und löst 800 von 1.024 isolierten Wortpaaren. Bei wechselnder Bedeutung trifft sie nur die Hälfte. Der eigene Kontextkopf löst die sechs geprüften Formen. Deshalb bleibt R2 ein optionaler Forschungsbaustein. Eine allgemeine Übernahme des Denkens ist offen. Die aktive Population, Studio und der persönliche Weltbildkern bleiben unverändert.
+
+**Fortsetzung ohne Neuaufbau.** Die Rohgewichte sind nicht eingecheckt. Zuerst [Berichte offline prüfen](COURSE11DF.md) und [Grenzen der Einzelfehlerprüfung](PT11DJ_RESULTS.md) lesen. Für die Kombination mit eigenen Köpfen an [EventExpert](../src/vibeweights/event11dh.py) und [Neighbors](../src/vibeweights/neighbors11dk.py) ansetzen. Die Systeme wurden getrennt geprüft. Der zweite Kopf ist noch nicht im Ereignisexperten aktiviert. Für die bisherige Wortaufgabe keine neuen Testdaten aus DF oder DJ als unbekannt ausgeben.
+
+**Nächster Versuch [PT11DM](BACKLOG.md#nächste-arbeitspakete).** Neue Berichte mit unbekannten Satzformen und echter Mehrdeutigkeit vorab trennen. Den Spender nur dort als möglichen Zusatz messen, wo unser eigener Leser eine Lücke hat. Gegen gezielten eigenen Unterricht und Enthaltung vergleichen.
+
+### Vorherige Runde ab PT11CY
+
 **27. Dezember 2026 · PT11CY bis DE** · [Nachbau](COURSE11CY.md) · [Code fcdc061b](https://github.com/Griggelor/VibeWeights/commit/fcdc061b09dc47d1e0e992114f82ddaeeac0e121) · [Regression und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52112971034) · [Sieben Messberichte](evidence/pt11/context11cy/index.json)
 
 **Architekturentscheidung für die Forschung.** Eigene Köpfe können sich auf Anforderung einen abgelösten Kontextblock teilen. [DB](PT11DB_RESULTS.md) halbiert bei zwei gleichzeitigen Aufträgen die Zahl der Blockaufrufe und erhält die Entscheidungen nach Neustart ohne Neuunterricht. [CY](PT11CY_RESULTS.md) führt drei aufeinanderfolgende R2-Blöcke einschließlich PLE auf den vorbereiteten Folgen in NumPy aus. Im [Texttest CZ](PT11CZ_RESULTS.md) lösen sie 49 von 192 Fällen mit 104 unbegründeten Ja/Nein-Aussagen. Ein fester Einbau in alle Rechenwege hat damit keine Grundlage. Die aktive Population, Studio und der persönliche Weltbildkern bleiben unverändert.
 
 **Wichtigster Befund.** Bei vorgegebenen Ereignisfeldern liefern die R2-Wortvektoren einen messbaren Beitrag. [DC](PT11DC_RESULTS.md) ordnet 20 von 24 Verbgruppen richtig zu, [DD](PT11DD_RESULTS.md) auf einer getrennten Liste 13 von 16. Der Zeichenvergleich erreicht jeweils zwölf. Die Schlussklassen lernt unser eigener kleiner Kopf aus 128 Beispielen. Das belegt keine allgemeine Übernahme des Denkens. Beide Verdichtungen unter 32 MiB verlieren Entscheidungen. [DE](PT11DE_RESULTS.md) behält die ursprünglichen Parameter für kleingeschriebene Wörter in 55,26 MB mit bedarfsgesteuertem Zugriff. Alle bisherigen Entscheidungen einschließlich der sieben falschen Paarungen bleiben erhalten. [DA](PT11DA_RESULTS.md) verfehlt den Vergleich mit dem bisherigen Nachfrageverfahren.
 
-**Weiter mit PT11DF.** Die Annahme prüfen, dass jedes beobachtete Verb genau einer Regel entspricht. Themenfremde, fehlende und doppeldeutige Ereignisse müssen erkennbar sein. Erst danach die Bedeutung der Rollen aus freieren Texten lernen und Folgeschäden durch falsche Quellen testen. [Prüfkriterien und Reihenfolge](BACKLOG.md#nächste-arbeitspakete).
+**Damaliger Auftrag für PT11DF.** Die Annahme prüfen, dass jedes beobachtete Verb genau einer Regel entspricht. Themenfremde, fehlende und doppeldeutige Ereignisse müssen erkennbar sein. Erst danach die Bedeutung der Rollen aus freieren Texten lernen und Folgeschäden durch falsche Quellen testen. [Prüfkriterien und Reihenfolge](BACKLOG.md#nächste-arbeitspakete).
 
 ### Vorherige Runde ab PT11CN
 

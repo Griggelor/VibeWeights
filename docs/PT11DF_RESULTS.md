@@ -16,7 +16,7 @@
 | Verschobene Vektoren | 512 | 256 | 16 |
 | Zeichenfolgen | 530 | 238 | 12 |
 
-Der Kopf standardisiert die Ähnlichkeit relativ zu 52 festen Hintergrundwörtern in beiden Richtungen. Die Abbildung auf Massen über mögliche Zuordnungen ist eine unkalibrierte Annahme. Der Klassentisch aus 128 eigenen Lehrbeispielen führt die aktivierten Regeln zusammen. Eine offene Sachlage oder ein Widerspruch sind gelernte Antworten. Eine Enthaltung sagt, dass die Antwort unbestimmt ist. Die leere Option verhindert hier 120 falsche Festlegungen gegenüber Zwang, bleibt aber hinter den Vergleichsverfahren zurück.
+Der Kopf standardisiert die Ähnlichkeit in beiden Richtungen relativ zu 53 festen Hintergrundwörtern. Ist das geprüfte Wort selbst darunter, entfallen seine Selbstähnlichkeit und damit ein Vergleichswert. Die Abbildung auf Massen über mögliche Zuordnungen ist eine unkalibrierte Annahme. Die Klassentabelle aus 128 eigenen Lehrbeispielen führt die aktivierten Regeln zusammen. Eine offene Sachlage oder ein Widerspruch sind gelernte Antworten. Eine Enthaltung sagt, dass die Antwort unbestimmt ist. Die leere Option verhindert hier 120 falsche Festlegungen gegenüber Zwang, bleibt aber hinter den Vergleichsverfahren zurück.
 
 ## Einzelabruf
 

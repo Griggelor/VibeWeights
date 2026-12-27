@@ -1,12 +1,22 @@
 # VibeWeights — Zielbild und Assimilationsstand
 
+**27. Dezember 2026 · PT11DF bis DL2** · [Nachbau](COURSE11DF.md) · [Code 4bb0ce27](https://github.com/Griggelor/VibeWeights/commit/4bb0ce2754b694e0d36156776783174e9b1adda3) · [1.669 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52117876047) · [Elf Messberichte](evidence/pt11/matching11df/index.json)
+
+**Zwei Wege sind technisch getrennt verfügbar.** [DI](PT11DI_RESULTS.md) übernimmt die ersten vier R2-Blöcke einschließlich Attention und der ausgeführten MLPs als aufrufbaren Ausschnitt. Die benötigten PLE-Zeilen setzen bekannte Texte voraus. [DJ bis DL2](PT11DJ_RESULTS.md) rechnen eine erlernte lineare Wortpräferenz direkt in neue Gewichte für alle 25.301 kleingeschriebenen Token ein. Der Neustart benötigt weder den Spender noch den früheren DE-Experten. Der kleinste Kopf beansprucht 815.346 Byte. Der erweiterte Kopf prüft die Empfindlichkeit gegenüber einem geänderten Lehrzeichen in 1.017.755 Byte.
+
+**Bewertung.** Eine unmittelbar nutzbare Übertragung liegt für einen begrenzten Wortvergleich vor. Bei umgekehrten grammatischen Rollen ist der eigene Kontextkopf überlegen. Vier Blöcke reichen auf dem CZ-Ausleseweg nur für 50 von 192. [DG2](PT11DG_RESULTS.md) und [DH3](PT11DH_RESULTS.md) zeigen selbst gewählten Unterricht und einzeln widerrufbare Auskünfte im Empfänger. Ein dauerhaft veränderter Weltbildkern, übernommene allgemeine Logik und eine Freigabe zur Weitergabe von Gewichten gehören nicht zum erreichten Stand.
+
+**Nächster Versuch [PT11DM](BACKLOG.md#nächste-arbeitspakete).** Neue Berichte mit unbekannten Satzformen und echter Mehrdeutigkeit vorab trennen. Den Spender nur dort als möglichen Zusatz messen, wo unser eigener Leser eine Lücke hat. Gegen gezielten eigenen Unterricht und Enthaltung vergleichen.
+
+### Vorherige Runde ab PT11CY
+
 **27. Dezember 2026 · PT11CY bis DE** · [Nachbau](COURSE11CY.md) · [Code fcdc061b](https://github.com/Griggelor/VibeWeights/commit/fcdc061b09dc47d1e0e992114f82ddaeeac0e121) · [Regression und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52112971034) · [Sieben Messberichte](evidence/pt11/context11cy/index.json)
 
 **Architekturentscheidung für die Forschung.** Eigene Köpfe können sich auf Anforderung einen abgelösten Kontextblock teilen. [DB](PT11DB_RESULTS.md) halbiert bei zwei gleichzeitigen Aufträgen die Zahl der Blockaufrufe und erhält die Entscheidungen nach Neustart ohne Neuunterricht. [CY](PT11CY_RESULTS.md) führt drei aufeinanderfolgende R2-Blöcke einschließlich PLE auf den vorbereiteten Folgen in NumPy aus. Im [Texttest CZ](PT11CZ_RESULTS.md) lösen sie 49 von 192 Fällen mit 104 unbegründeten Ja/Nein-Aussagen. Ein fester Einbau in alle Rechenwege hat damit keine Grundlage. Die aktive Population, Studio und der persönliche Weltbildkern bleiben unverändert.
 
 **Wichtigster Befund.** Bei vorgegebenen Ereignisfeldern liefern die R2-Wortvektoren einen messbaren Beitrag. [DC](PT11DC_RESULTS.md) ordnet 20 von 24 Verbgruppen richtig zu, [DD](PT11DD_RESULTS.md) auf einer getrennten Liste 13 von 16. Der Zeichenvergleich erreicht jeweils zwölf. Die Schlussklassen lernt unser eigener kleiner Kopf aus 128 Beispielen. Das belegt keine allgemeine Übernahme des Denkens. Beide Verdichtungen unter 32 MiB verlieren Entscheidungen. [DE](PT11DE_RESULTS.md) behält die ursprünglichen Parameter für kleingeschriebene Wörter in 55,26 MB mit bedarfsgesteuertem Zugriff. Alle bisherigen Entscheidungen einschließlich der sieben falschen Paarungen bleiben erhalten. [DA](PT11DA_RESULTS.md) verfehlt den Vergleich mit dem bisherigen Nachfrageverfahren.
 
-**Weiter mit PT11DF.** Die Annahme prüfen, dass jedes beobachtete Verb genau einer Regel entspricht. Themenfremde, fehlende und doppeldeutige Ereignisse müssen erkennbar sein. Erst danach die Bedeutung der Rollen aus freieren Texten lernen und Folgeschäden durch falsche Quellen testen. [Prüfkriterien und Reihenfolge](BACKLOG.md#nächste-arbeitspakete).
+**Damaliger Auftrag für PT11DF.** Die Annahme prüfen, dass jedes beobachtete Verb genau einer Regel entspricht. Themenfremde, fehlende und doppeldeutige Ereignisse müssen erkennbar sein. Erst danach die Bedeutung der Rollen aus freieren Texten lernen und Folgeschäden durch falsche Quellen testen. [Prüfkriterien und Reihenfolge](BACKLOG.md#nächste-arbeitspakete).
 
 ### Vorherige Runde ab PT11CN
 

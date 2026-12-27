@@ -1,6 +1,6 @@
-# VibeWeights · Backlog nach PT11DE
+# VibeWeights · Backlog nach PT11DL2
 
-**27. Dezember 2026 · Forschungsstand PT11DE** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
+**27. Dezember 2026 · Forschungsstand PT11DL2** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
 
 [Ergebnisse BC bis BK](PT11BC_RESULTS.md) · [Nachbau](COURSE11BC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/807bd4995c402217ec4019968a8cd8d239e1aae2). 13 von 18 Vergleichsaufgaben sind im Pilotmaßstab untersucht. Ein Haken bezeichnet einen abgeschlossenen Versuch einschließlich negativer Befunde. Er ist keine Freigabe für die aktive Population. Alle fünf offenen Pakete haben erste Messergebnisse. Die [zweite Runde BL](PT11BL_RESULTS.md) vertieft vier der offenen Pakete. [Wiederholung](COURSE11BL.md) und [Protokolle](evidence/pt11/continuity11bl/) sind verfügbar. Die Prüfung des Laborzugangs ist als Teil von BK1 bestanden. Keine der fünf Gesamtaufgaben ist vollständig belegt.
 
@@ -8,10 +8,20 @@ Die [Arbeitsteilung](ACTIVE_ROADMAP.md#arbeitsteilung-im-projekt) gilt für alle
 
 ## Nächste Arbeitspakete
 
-- [ ] **PT11DF · Wann ist keine Paarung gerechtfertigt?** Vorab getrennte Aufgaben mit fehlenden, mehrdeutigen, zusätzlichen und themenfremden Ereignissen. Die 40 bisherigen Wortgruppen nur zur Diagnose verwenden. Eigene Zustände für ungeklärte Zuordnung, offene Schlusslage und Widerspruch. Vergleich mit stets erzwungener Paarung, Zeichenähnlichkeit und vollständiger Enthaltung. Unbegründete Aussagen und Auslassungen bei gleicher Abdeckung prüfen. Zeigen, ob ein Vorschlag vom Wortexperten abhängt. Keine Bekanntgabe der Paarbarkeit an den Kopf.
-- [ ] **PT11DG · Eigene Rollen und semantische Verbindung.** Im Unterricht getrennt lernen, wer was mit wem tut und wie das die Anfrage betrifft. Unabhängig formulierte Prüftexte, vertauschte Personen, andere Satzfolge, unvollständige und widersprechende Quellen. Regeln, reine Wortmerkmale, bedarfsweise R2-Einbettungen und geteilten Kontext unter gleichem Unterricht vergleichen. Eingriffe am erkannten Ereignis und am Schluss getrennt messen. Jede frühere Spezialaufgabe erneut prüfen.
-- [ ] **PT11DH · Selbst gewählte Klärung.** Die Wirkung verschiedener Zuordnungen auf den konkreten Schluss als Nachfragegrund nutzen. Mehrere unabhängige und korrelierte Quellen, absichtliche Verwechslung, Widerruf, Entzug und erneutes Laden testen. Budget vorab festlegen. Gegen CW, DA, Zufall und Verzicht prüfen. Risiko und Kosten der Quelle getrennt von der inneren Unsicherheit zählen. Eingriffe nur auf einer Kopie bewerten.
-- [ ] **PT11DI · Tiefe, Kosten und Schutz.** Den ersten Block mit voller Attention erst mit überprüften Positionen und separatem Referenzweg ergänzen. Unabhängige Originalausgabe falls verfügbar. Eine vierte Schicht muss bei gemessener Kompetenzlücke einen eigenen Beitrag zeigen. Auf Strix Halo Latenz, Arbeitsspeicher, Energie, Fehlzugriffe und Parallelbetrieb messen. Kein dauerhafter Einbau ohne Zusatznutzen, Domänentrennung, Rechteprüfung und Rücknahme.
+- [ ] **PT11DM · Wo hilft der Spender dem Empfänger wirklich?** Neue, vorab getrennte Berichte von einer unabhängigen Rolle erstellen lassen. Unbekannte Begleitwörter, Satzklammern, zwei mögliche Prädikate, fehlende Ereignisse, indirekte Rede und Verneinung einbeziehen. Die bisherige DK-Prüfung löst der eigene Kopf vollständig. Sein tatsächlicher Rückgriff auf DJ war null. Zuerst die unbeantworteten und falsch gelesenen Fälle des eingefrorenen Empfängers messen. Ausschließlich aus Eingang und Unsicherheit wählen. Eine getrennte Schlussprüfung vergleichen mit eigenem Kopf, eigener zusätzlicher Lektion, bedarfsweisem Wortexperten und Enthaltung bei gleichem Unterricht. Neue korrekte Ereignisse ohne neue falsche Festlegungen und ohne Verlust alter Fälle verlangen. Messung je unabhängiger Vorlage und Wortgruppe.
+- [ ] **PT11DN · Unzuverlässigen Unterricht erkennen.** Den falschen ersten DG2-Rollentausch und die 112 DH2-Fehler unter übereinstimmenden Falschauskünften reproduzieren. Bestätigung durch getrennte Beobachtungen über denselben Vorgang untersuchen. Gemeinsame Abstammung, falsche Quellenangaben, zeitlichen Widerspruch und Widerruf nach weiteren Lektionen prüfen. Die Stabilität von DL2 ist keine Quellenprüfung. Varianten mit identischem Auskunftsbudget vergleichen.
+- [ ] **PT11DO · Zusammengesetzte Anwendung.** Erst nach der Eingangsprüfung den eigenen Kontextleser und den optionalen Wortvorschlag über die in DH3 geprüfte Schnittstelle auf einer Kopie messen. Echte Aktivierungen, Enthaltungen und Gründe für den Wechsel zählen. Gegen Verzicht, gesonderten kleinen Unterricht und gemeinsamen Kontext messen. Fremde Lernwelten, alte Spezialaufgaben, gezielte Rücknahme und sachliche Fehlerkosten prüfen. Keine Schreibrechte aus einem Vorschlag ableiten.
+- [ ] **PT11DP · Referenz und Zielhardware.** Originalausgabe für die ersten vier Blöcke, weitere FP64-Proben für die ersten drei Blöcke auf längeren Folgen, PLE-Zugriff auf neue Texte und unabhängige Validierung der Interpretation nachholen. Auf Strix Halo Latenz, Spitzenbedarf, Energie, Fehlzugriffe und Parallelbetrieb messen. Vor einer Weitergabe Rechte des konkreten Gewichtsstands klären. Tiefere permanente Schichten erst bei belegtem Zusatznutzen.
+
+## PT11DF bis DL2 · Erledigte Versuche
+
+- [x] [DF](PT11DF_RESULTS.md) · Fehlende und mehrdeutige Entsprechungen. Bei gleicher Reichweite kein ausreichender Vorteil der Gewichte.
+- [x] [DG und DG2](PT11DG_RESULTS.md) · Rollen und eigene Wahl von zwei Unterrichtssätzen. Frühere Lesarten blieben erhalten. Falsche Auskunft in einer Wissenslücke bleibt riskant.
+- [x] [DH bis DH3](PT11DH_RESULTS.md) · Nachfrage, bedingte Schlussgewissheit, Einzelentzug und Hostprüfung. Der berechnete Folgeschaden begründet keine automatische Freigabe.
+- [x] [DI](PT11DI_RESULTS.md) · Vierte Schicht einschließlich kausaler Attention im geprüften Bereich. Technische Abnahme bestanden, fachlicher Vergleich verfehlt.
+- [x] [DJ bis DL2](PT11DJ_RESULTS.md) · Ablösung einer Wortpräferenz, eigener Satzkontext, Robustheit gegen einen Unterrichtsfehler. 513 stabile Entscheidungen, darunter 44 sachliche Fehler. Neue Sprachproben bleiben nötig.
+
+[Nachbau](COURSE11DF.md) · [Protokolle mit Prüfsummen](evidence/pt11/matching11df/index.json) · [Entwicklungsjournal](DEVELOPMENT_LOG.md)
 
 ## PT11CY bis DE · Erledigte Versuche
 
