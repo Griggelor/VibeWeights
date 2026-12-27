@@ -201,7 +201,8 @@ class Bound:
     occupations: frozenset = frozenset()
 
     def __post_init__(self):
-        if (type(self.parent) is not Guarded or type(self.model) is not Head
+        from .reference11dz import Extension
+        if (type(self.parent) is not Guarded or type(self.model) not in (Head, Extension)
                 or type(self.registry) is not frozenset or not all(map(_name, self.registry))
                 or type(self.occupations) is not frozenset
                 or not all(type(w) is str and re.fullmatch('[a-z]{1,64}', w)
