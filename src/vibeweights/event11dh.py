@@ -16,6 +16,7 @@ from .tensor11cn import parse_json
 
 if TYPE_CHECKING:
     from .assurance11do import Guarded
+    from .triad11du import Bound, Duet
 
 
 # DG2 supplies positive observations only. These overt operators can invalidate
@@ -48,7 +49,7 @@ class EventExpert:
     reader: RoleReader
     counts: np.ndarray
     book: Book
-    observer: "Guarded | None" = None
+    observer: "Guarded | Bound | Duet | None" = None
     gate: PairGate | None = None
 
     def __post_init__(self):
@@ -62,8 +63,11 @@ class EventExpert:
             raise ValueError('invalid report gate or mismatched scope')
         if self.observer is not None:
             from .assurance11do import Guarded
-            if type(self.observer) is not Guarded or self.observer.reader.roles != self.reader:
+            from .triad11du import Bound, Duet
+            if type(self.observer) not in (Guarded, Bound, Duet) or self.observer.reader.roles != self.reader:
                 raise ValueError('observer must use the installed role reader')
+            if type(self.observer) is Duet and self.gate is None:
+                raise ValueError('two readers require incident binding')
         # A later edit to a training table cannot silently change an installed expert.
         frozen = np.frombuffer(self.counts.tobytes(), '<u4').reshape(32, 4)
         object.__setattr__(self, 'counts', frozen)
@@ -101,6 +105,10 @@ class EventExpert:
         rules, negative, texts = pending
         if self.gate is not None and not self.gate.accepts(texts):
             return ()
+        if self.observer is not None:
+            from .triad11du import Duet
+            if type(self.observer) is Duet and self.observer.texts != texts:
+                return ()
         names = tuple(sorted((rules[0][0], rules[0][2])))
         reader = self.reader if self.observer is None else self.observer
         facts = tuple(reader.discover(text, names) for text in texts)
