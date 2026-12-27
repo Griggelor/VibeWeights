@@ -2,7 +2,7 @@
 from collections.abc import Mapping
 from hashlib import sha256
 import json
-from math import prod
+from math import isfinite, prod
 from pathlib import Path
 import stat
 from threading import RLock
@@ -24,8 +24,14 @@ def parse_json(raw):
     def invalid_number(_):
         raise ValueError('nonfinite JSON value')
 
+    def finite(token):
+        number = float(token)
+        if not isfinite(number):
+            raise ValueError('nonfinite JSON value')
+        return number
+
     data = json.loads(raw.decode('utf-8'), object_pairs_hook=no_duplicates,
-                      parse_constant=invalid_number)
+                      parse_constant=invalid_number, parse_float=finite)
     if type(data) is not dict:
         raise ValueError('expected JSON object')
     return data
@@ -68,8 +74,9 @@ class SafeTensorSet(Mapping):
         if not paths or len(set(paths)) != len(paths):
             raise ValueError('empty or repeated tensor files')
         if expected is not None:
+            entry_count = len(expected)
             expected = {Path(p): h for p, h in expected.items()}
-            if set(paths) != set(expected):
+            if entry_count != len(expected) or set(paths) != set(expected):
                 raise ValueError('digest coverage mismatch')
         try:
             for path in paths:

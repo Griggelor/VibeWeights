@@ -2,6 +2,8 @@
 import base64
 from hashlib import sha256
 import json
+import os
+import tempfile
 from pathlib import Path
 import re
 
@@ -61,7 +63,12 @@ class Lexicon:
         self.ranks = {}
         for line in checked_data(path).splitlines():
             token, rank = line.split()
-            self.ranks[base64.b64decode(token, validate=True)] = int(rank)
+            raw = base64.b64decode(token, validate=True)
+            if not raw or raw in self.ranks:
+                raise ValueError('invalid token')
+            self.ranks[raw] = int(rank)
+        if set(self.ranks.values()) != set(range(len(self.ranks))):
+            raise ValueError('invalid token ranks')
         self.tensors = tensors
 
     def ids(self, text):
@@ -106,6 +113,12 @@ def _recipe(config, meta, layer):
 class Layer:
     """Original feed-forward weights on recipient-supplied states, no attention or PLE."""
     def __init__(self, tensors, recipe):
+        try:
+            self._initialize(tensors, recipe)
+        except (KeyError, TypeError) as err:
+            raise ValueError('incomplete R2 layer') from err
+
+    def _initialize(self, tensors, recipe):
         if recipe['schema'] != 'vw-r2-layer-1' or recipe['revision'] != R2:
             raise ValueError('unknown transfer origin')
         self.layer = recipe['layer']
@@ -125,7 +138,11 @@ class Layer:
             q = recipe['quant'][name]
             if q['bits'] != 8 or q.get('mode', 'affine') != 'affine':
                 raise ValueError('unsupported shared quantization')
-            self.shared[key] = affine8(tensors, name, q['group_size'])
+            mat = affine8(tensors, name, q['group_size'])
+            expected = {'selector': (1, 2048), 'down': (2048, 512)}.get(key, (512, 2048))
+            if mat.shape != expected:
+                raise ValueError('incompatible shared projection')
+            self.shared[key] = mat
 
     def forward(self, x, *, norm_topk_prob):
         x = np.asarray(x, dtype=np.float32)
@@ -138,6 +155,8 @@ class Layer:
     @classmethod
     def load(cls, path, digest):
         with SafeTensorSet([path], expected={path: digest}) as f:
+            if INFO not in f:
+                raise ValueError('missing transfer spec')
             info = f[INFO]
             if info.dtype != np.uint8 or info.ndim != 1 or info.size > 1 << 20:
                 raise ValueError('invalid transfer spec')
@@ -145,6 +164,17 @@ class Layer:
 
 
 def _write(path, tensors, names, recipe):
+    target = Path(path)
+    if target.exists() or target.is_symlink():
+        raise FileExistsError(target)
+    with tempfile.TemporaryDirectory(dir=target.parent) as temp:
+        stage = Path(temp)/'layer'
+        digest = _stream(stage, tensors, names, recipe)
+        os.link(stage, target)
+    return digest
+
+
+def _stream(path, tensors, names, recipe):
     """Keep packed W4/W8 and exact BF16 bits. Stream one tensor at a time."""
     raw = json.dumps(recipe, separators=(',', ':'), sort_keys=True, allow_nan=False).encode()
     header = {INFO: dict(dtype='U8', shape=[len(raw)], data_offsets=[0, len(raw)])}
@@ -177,7 +207,10 @@ def export_layer(root, layer, out):
     prefix = layer_prefix(layer)
     meta = parse_json(checked_data(root/META))
     config = parse_json(checked_data(root/CONFIG))
-    recipe = _recipe(config, meta, layer)
+    try:
+        recipe = _recipe(config, meta, layer)
+    except (KeyError, TypeError) as err:
+        raise ValueError('missing R2 metadata') from err
     paths = [root/BACKBONE]
     if meta['moe_shards'] != [FIRST, SECOND]:
         raise ValueError('unknown R2 shards')
