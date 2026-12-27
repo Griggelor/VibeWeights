@@ -42,10 +42,27 @@ jobs:
                           if path == 'core_meta.json':
                               print('VWRESULT', ascii(meta['layers']['L00'])[:1400])
                           if path == 'model.safetensors.index.json':
-                              print('VWRESULT', ascii([k for k in meta['weight_map'] if '.layers.0.' in k])[:1800])
+                              print('VWRESULT', ascii([k for k in meta['weight_map'] if '.layers.0.mlp.' in k or 'embed_tokens' in k])[:1800])
                           if path == 'config.json':
                               keys = ('hidden_size','num_experts_per_tok','norm_topk_prob','num_experts')
                               print('VWRESULT', ascii({k:meta['text_config'].get(k) for k in keys}))
+                              q=meta.get('quantization',{})
+                              print('VWRESULT',ascii({k:v for k,v in q.items() if '.' not in k or '.layers.0.mlp.' in k or 'embed_tokens' in k})[:2500])
+                  from urllib.request import Request
+                  for item in info['siblings']:
+                      path=item['rfilename']
+                      if not re.fullmatch(r'[\w.-]+\.safetensors', path, re.ASCII) or path.startswith(('ple-', 'packed_moe-00002')):
+                          continue
+                      with urlopen(Request('https://huggingface.co/' + name + '/resolve/' + rev + '/' + path,
+                                           headers={'Range':'bytes=0-2097151'}),timeout=30) as f:
+                          n=int.from_bytes(f.read(8),'little')
+                          if not 0<n<2097144:
+                              raise ValueError('header size')
+                          tensors=json.loads(f.read(n))
+                          print('VWRESULT',path,n,len(tensors),f.status)
+                          sel=[k for k in tensors if '.layers.0.mlp.' in k or 'embed_tokens' in k or 'L00.' in k or k.startswith('embed')]
+                          print('VWRESULT',ascii({k:[tensors[k]['shape'],tensors[k]['dtype']] for k in sel[:40]})[:3300])
+                          print('VWRESULT',ascii(list(tensors)[:14])[:700])
               except (HTTPError, URLError, TimeoutError, ValueError, KeyError) as err:
                   print('VWRESULT', name, 'unavailable', type(err).__name__, getattr(err,'code',None))
           PY
