@@ -1,0 +1,17 @@
+# PT11DX2, DY und DZ · Tests nach dem ersten Rollenvergleich
+
+**27. Dezember 2026.** Folgeexperimente nach [DU bis DX](PT11DU_PLAN.md). Die beiden früheren Berichtslisten sind zu diesem Zeitpunkt bekannt. Keine erneute Behauptung einer blinden Erstprüfung.
+
+## DX2 · Lehren ohne Zugriff auf weitere Antworten
+
+[DX](PT11DX_RESULTS.md) erreichte bereits mit dem lokalen Lerner die Obergrenze. Die Studentenvorschrift reproduzierte zwingend den lokalen Kopf. Daher die 32 zufälligen Auswahlen von je 18 aus 48 Lehrformen aus DV wiederverwenden. Der gemeinsame lokale und native Lehrer erhält 18 Rollenlösungen. Nur für die übrigen 30 Lehrangebote seine drei kontinuierlichen Rollenwerte pro Person vorhersagen. Diese zusammen mit den 18 echten Lösungen gleich gewichtet in den lokalen Raum lernen. Der native Block sieht keine Prüfform. Abtrennung mit erneutem Laden aller 32 Schüler nach Entfernen des Spenders prüfen.
+
+Gegen den reinen lokalen Kopf, Ablesen der Eingangsvektoren, unabhängige Zufallsmerkmale und vertauschte R2-Zuordnung unter den 18 beschrifteten Beispielen vergleichen. Abstand, Regularisierung und Sperren wie DX. Weniger Kosten bei höchstens gleich vielen Fehlvorschlägen als jede Kontrolle auf jeder der beiden Listen verlangen. Geänderte Gewichte getrennt vom Erfolg zählen. Bei reiner Selbstvorhersage muss die lokale Lösung bis auf Rundung gleich bleiben. Ein erster lokaler Versuch mit künstlichen Merkmalen zeigte Unterschiede bei Bytevergleich nach Rundung. Deshalb den numerischen Unterschied vor Rundung mit absoluter Toleranz 10⁻¹² prüfen und für die Referenz den direkten Kopf verwenden. Der Zufallsvergleich aus DV muss reproduziert werden.
+
+## DY und DZ · Gegenprobe und Erlernen von Verweisen
+
+Auslöser ist das Gegenbeispiel „former“ gegenüber „latter“ aus DU. Die neuen Prüf- und Lehrtexte wurden getrennt beauftragt. Sie sind dem Integrator für die Verfahrenswahl zugänglich. DY enthält zwölf Paare mit identischer Namens- und Prädikatreihenfolge, aber anderer Rollenverteilung. Jedes Paar mit einer exakten Überschneidung zwischen Prüfung und einer der Unterrichtslisten aus der Transferwertung entfernen. Kollisionen der bisherigen Merkmale ausdrücklich zählen. Die erste Messung mit dem unveränderten DU-Kopf bildet die Referenz.
+
+DZ ergänzt 24 kontrastive Lehrpaare zu Reihenfolge, Rang und Lage. Eine zweite, neu formulierte Prüfung derselben drei Verweisarten wurde vom Autor des Kontrastunterrichts geschrieben. Diese Nähe und die kleine Stichprobe begrenzen die Aussage. Getrennt messen, was bloßer zusätzlicher Unterricht, ein um den ganzen Satz erweiterter Leser und ein isolierter Zusatzkopf leisten. Namen und Verben bleiben maskiert. Keine Zuordnung über Vorlagenindex. Im ergänzenden Kopf eine wiederkehrende Eigenschaft mit der betroffenen Person und der Verbseite verbinden. Einfache Ordnungsverweise anhand der gelernten Gewichte unterscheiden. Die Sperren gelten weiterhin.
+
+Ein Paar zählt nur bei zwei korrekten gerichteten Ereignissen. Je Text kostet ein Fehler fünf, vollständige Enthaltung eins. Gegen einfachen Nachunterricht und vollständige Enthaltung auf der zweiten Prüfung gewinnen, ohne mehr Fehler und ohne frühere DU- und DW-Treffer zu verlieren. Die breite DY-Probe separat als Grenze ausweisen. Keine Aktivierung im laufenden Netz. Bei Gegenbeispielen die Fehler vollständig ausweisen und keine Schwellen nach Sichtung der Ergebnisse optimieren.
