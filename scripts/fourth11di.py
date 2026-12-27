@@ -57,6 +57,15 @@ def verify(front, root, record, lookup):
 
 def compare(results):
     arms = results['features']
+    if set(arms) != {'1', '2', '3', '4', 'pre'}:
+        raise ArithmeticError('incomplete depth controls')
+    for row in [*arms.values(), results['ngrams']]:
+        groups = row['by_split']
+        if (set(groups) != set(lab.cz.SPLITS)
+                or any(type(n) is not int or not 0 <= n <= 64 for n in groups.values())
+                or type(row['correct']) is not int or sum(groups.values()) != row['correct']
+                or type(row['unsupported']) is not int or not 0 <= row['unsupported'] <= 192-row['correct']):
+            raise ArithmeticError('inconsistent CZ subgroup or result totals')
     checks = {key: arms[key] for key in '123'}
     checks['ngrams'] = results['ngrams']
     if (results['data_sha256'] != CORPUS

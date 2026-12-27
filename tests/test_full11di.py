@@ -64,14 +64,20 @@ class Full(unittest.TestCase):
 
     def test_gate_requires_improvement_over_every_arm_and_same_predictions(self):
         def row(pin, n):
-            return dict(pred_sha256=pin, correct=n, unsupported=0, by_split=dict(a=n))
+            return dict(pred_sha256=pin, correct=n, unsupported=0, by_split=dict(theme=n, wording=0, reversal=0))
         arms = {k: row(v, 2) for k, v in fourth11di.PREVIOUS.items()}
         data = dict(data_sha256=fourth11di.CORPUS, ngrams=arms.pop('ngrams'), features=arms)
         arms.update({'4': row('new', 4), 'pre': row('partial', 3)})
         self.assertTrue(fourth11di.compare(data))
-        for change in (dict(correct=3), dict(unsupported=1), dict(by_split=dict(a=1))):
+        for change in (row("new", 3), dict(unsupported=1), dict(by_split=dict(theme=1, wording=3, reversal=0))):
             arms['4'] = dict(row('new', 4), **change)
             self.assertFalse(fourth11di.compare(data))
+        for bad in (dict(correct=193), dict(unsupported=-1), dict(by_split={}),
+                    dict(by_split=dict(theme=3, wording=0, reversal=0))):
+            arms['4'] = dict(row('new', 4), **bad)
+            with self.assertRaises(ArithmeticError):
+                fourth11di.compare(data)
+        arms['4'] = row('new', 4)
         arms['3']['pred_sha256'] = 'mismatch'
         with self.assertRaises(ArithmeticError):
             fourth11di.compare(data)
