@@ -1,5 +1,9 @@
 # Cale und VibeWeights · Was lässt sich aus einem Spender herauslösen?
 
+**27. Dezember 2026 · EY** · [Vierte Gruppe mit selektiver Auslese](PT11EY_RESULTS.md) · [Beleg](evidence/pt11/selection11ev/sparse11ey.json) · [Beide Aufträge und Kosten](evidence/pt11/selection11ev/index.json)
+
+Der optionale Experte liest 132.736 statt 489.600 Nutzbytes aus dem R2-Eingang. Die komplette Verifikation umfasst weiterhin 2.588.964.370 Byte. Der Dialog ändert sich, die Zahl der gelösten Aufgaben bleibt bei 13 von 36. Lokale Bestätigungsfragen, vollständiger R2-Eingang, Teilauslese, ihre Permutation und einheitlicher Bonus ergeben diese Zahl bei beiden Budgets. Keine automatische Schicht. Als nächstes nur solche Lücken untersuchen, für die tatsächlich verschiedene Fragen zur Auswahl stehen. Die unbekannte menschliche Prüfgruppe bleibt offen.
+
 **27. Dezember 2026 · EQ2** · [Dritte Gruppe](PT11EQ2_RESULTS.md) · [R2-Auftrag](https://github.com/Griggelor/VibeWeights/actions/runs/52169680436) · [Bericht](evidence/pt11/utility11ep/probe.json)
 
 Im dritten Vergleich lösen lokale und native Prioritäten bei 144 Bit je sechs von 36 Szenen. Vertauschte Prioritäten lösen fünf. Bei zwölf Fragen liegt lokal mit sieben vor sechs nativen Treffern. Bei 144 Bit ergeben die drei Gruppen zusammen 33/108 für beide Varianten. Die frühere 1/24-Messung EH3 prüft eine andere, direkte Projektion. Die native Auslese ist reproduzierbar einsetzbar, der allgemeine Mehrwert bleibt offen. Der nächste Beitrag muss gegenüber dem lokalen Verfahren den eigenen Zusatznutzen unter Berücksichtigung der Auslesekosten zeigen. Der Einsatz bleibt optional.

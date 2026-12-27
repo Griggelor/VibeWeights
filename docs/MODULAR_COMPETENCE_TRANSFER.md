@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11EU](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11EV](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11EZ](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11FA](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,6 +48,22 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**27. Dezember 2026 · PT11EV bis EZ** · [Nachbau](COURSE11EV.md) · [Code baab2b86](https://github.com/Griggelor/VibeWeights/commit/baab2b861412b55baa2513a799ebff19887e81c3) · [2.129 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52178457431) · [Zehn Berichte](evidence/pt11/selection11ev/index.json)
+
+**Welche Frage lohnt sich?** [EV](PT11EV_RESULTS.md) kombiniert Nutzungen, korrigierbare Urteile und Preis. Über drei künstliche Nachfrageverläufe liefert die genaue Optimierung 88,85 Nettopunkte je 320 Anwendungen, die einfache Wahl pro Preis 98,73. Bei gleichem Preisverfahren hilft alternde Erfahrung nach dem Lehrertausch in EV2, schadet aber bei stabilen Quellen. In EV3 schätzt der Lernende mögliche Wechselzeitpunkte aus den Rückmeldungen. Alle vier Verfahren verlieren gegen Enthaltung, wenn beide Lehrenden schlecht werden.
+
+**Wann muss eine erworbene Antwort wieder aussetzen?** [EZ](PT11EZ_RESULTS.md) spielt 64 EV3-Verläufe in weiteren Aufgaben durch. Das Zurückstellen beanstandeter Zeilen nach drei Runden senkt falsche Anwendungen von 46,19 auf 15,66 je 640. Es kostet auch richtige Antworten. Im regulären Versuch schützt eine weitere Runde die 26 zu früh gesperrten korrekten Zuordnungen. Bei dauerhaft falschen Urteilen gehen auch dann 186 korrekte Zuordnungen verloren. Gezielter Zweitunterricht liegt nur 0,11 Punkte vor Zufall.
+
+**Was kann der Sprachpfad?** [EW](PT11EW_RESULTS.md) bindet Ablehnungen an den passenden Vorgang in 40 getrennten Doppelereignissen. [EW2](PT11EW2_RESULTS.md) vermindert bei gekreuzten Vorgängen falsche Zusagen von 136 auf 16 und verliert 48 mögliche Rollen. Bestätigungen erhalten gegenüber reiner Zurückstellung 24 zusätzliche richtige Antworten. Die Prüfung umfasst eng begrenzte konstruierte Formen.
+
+**Welche Beiträge sind widerrufbar?** [EX](PT11EX_RESULTS.md) speichert mehrere Spezialisierungen, Auswahl, Elternrevision und Quellwechsel gemeinsam. Auch wenn ein dritter Kopf zwei Fehler verdeckt, wird das problematische Paar bei Aufnahme erkannt. Der optionale [EX2-Leser](PT11EX2_RESULTS.md) braucht bei 128 zusätzlichen Übergängen für einen unveränderten Stand im ersten korrigierten Lauf 0,98 statt 80,61 ms im Median. Bei geänderten Daten bleibt die vollständige Prüfung erforderlich.
+
+**Wann nützt der Spender?** [EY](PT11EY_RESULTS.md) liest 61 statt 225 W8-Zeilen. Die lokale Wahl, beide Ausleseumfänge und beide Kontrollen auf der Teilmenge lösen je 13 von 36 neuen Szenen. Vollständige Dateiprüfung und Download bleiben nötig. Das Ergebnis aus EH3 von 1/24 bleibt separat bestehen. Kein Standardpfad für Cale.
+
+**Nächster Versuch [PT11FA](BACKLOG.md#nächste-arbeitspakete).** Bei widersprüchlicher Rückmeldung selbst zwischen Weiternutzen, vorläufiger Enthaltung und bezahlter unabhängiger Prüfung wählen. Die Frist aus EZ ist eine Eigenschaft des simulierten Unterrichts. Offene und vorläufige Urteile müssen im Langzeitgedächtnis unterscheidbar bleiben. Neue Aufgaben, bisherige Stärken, unberührte Kopie und Widerruf gemeinsam messen. Aktive Population und Weltbildkern bleiben unverändert.
+
+### Vorherige Runde ab PT11EP
+
 **27. Dezember 2026 · PT11EP bis EU** · [Nachbau](COURSE11EP.md) · [Code e0a9090e](https://github.com/Griggelor/VibeWeights/commit/e0a9090e135209c18ab6df000f94d53b8a188d83) · [2.038 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52170976210) · [Neun Berichte](evidence/pt11/utility11ep/index.json)
 
 **Was soll als Nächstes gelernt werden?** [EP und EP2](PT11EP_RESULTS.md) verwenden bestätigte spätere Erfolge und berichtigte Fehler der eigenen Fragen. Die Mischung zweier Gedächtnisvarianten reagierte nach Themenwechseln zu langsam. [ET](PT11ET_RESULTS.md) zählt auch früher ungelöste Anfragen mit erkennbarem Thema. Bei stabiler und wechselnder Nutzung erreicht das Verfahren zusammen 208,29 von 320 gegenüber 205,02 mit der letzten Runde und 173,21 mit EP. Keine Überlegenheit bei Gleichverteilung. Synthetische Versuche mit gleich teuren, korrekten Auskünften.
@@ -56,7 +72,7 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 **Was ist vertrauenswürdig?** [ER](PT11ER_RESULTS.md) verbindet Fragen, Rollen und Buchungen in einer gemeinsamen lokalen Revision. Nach einem Quellenwechsel genügten je sieben zusätzliche Antworten gegenüber zehn für Neuunterricht. [ES](PT11ES_RESULTS.md) sperrt zwölf gemeinsame Fehler bei offengelegter Abstammung. Verschwiegene Verbindungen erlauben weiterhin zwölf falsche Zusagen. Der [native R2-Hinweis](PT11EQ2_RESULTS.md) ergab auf der dritten Gruppe bei 144 Bit Gleichstand mit sechs Treffern und bei zwölf Fragen einen Treffer weniger. Keine allgemeine Aktivierung.
 
-**Nächster Versuch [PT11EV](BACKLOG.md#nächste-arbeitspakete).** Tatsächlichen Lerngewinn, Nachfrage und Preis pro Frage gemeinsam schätzen. Gegen die letzte informative Runde vergleichen. Unzuverlässige Quellen und abweichende Rollenhäufigkeiten einführen. Den unabhängigen Prüfstrom beibehalten. Danach die Bindung von Ablehnungen an den richtigen Vorgang und den widerrufbaren, dauerhaften Unterricht mehrerer Beiträge vertiefen. Kein automatischer Schreibpfad in den Weltbildkern.
+**Damaliger Plan [PT11EV](BACKLOG.md#nächste-arbeitspakete).** Tatsächlichen Lerngewinn, Nachfrage und Preis pro Frage gemeinsam schätzen. Gegen die letzte informative Runde vergleichen. Unzuverlässige Quellen und abweichende Rollenhäufigkeiten einführen. Den unabhängigen Prüfstrom beibehalten. Danach die Bindung von Ablehnungen an den richtigen Vorgang und den widerrufbaren, dauerhaften Unterricht mehrerer Beiträge vertiefen. Kein automatischer Schreibpfad in den Weltbildkern.
 
 ### Vorherige Runde ab PT11EK
 
