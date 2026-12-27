@@ -1,0 +1,11 @@
+# PT11DB · Ein Kontextblock für getrennte Aufträge
+
+27. Dezember 2026 · [Vorversuch](PT11CZ_PLAN.md)
+
+**Ziel.** Einen einzigen abgelösten R2-Block auf ausdrückliche Anforderung aus der vorhandenen Environment ansprechen. Die Herkunft an die beiden geprüften Dateihashes des ersten CY-Laufs binden. Dieser Block funktioniert ohne das spätere, für bekannte Wortfolgen zugeschnittene PLE-Register. Der Qualitätsbefund aus CZ bleibt bestehen. Für einen festen Einbau gibt es bisher keine Grundlage.
+
+**Unterricht.** Dieselben 128 Lehrtexte wie in CZ. Zwei unabhängige lineare Köpfe mit dem dortigen Verfahren lernen aus denselben 4.096 Merkmalen. Der erste unterscheidet vier Arten der Folgerung. Der zweite erkennt ein explizites „not“ in der Anfrage. Die zweite Aufgabe ist eine leichte grammatische Kontrolle. Einfaches Lesen des Fragesatzes löst sie vollständig. Es geht um die Differenz zwischen lesbarer Wortinformation und korrekter logischer Verknüpfung. Beide Aufgaben und die 192 Prüftexte sind bekannt. Kein neuer unabhängiger Qualitätstest.
+
+**Technik.** Die doppelte Auswertung der Lehrbeispiele durch eine einzige gemeinsame ersetzen. Die Regression algebraisch zu einer Matrix mit Achsen Merkmal und Klasse plus Bias verdichten. Beide Gewichte getrennt speichern. In einem neuen Prozess ohne Spenderdateien und ohne erneutes Training jedes Prüfbeispiel einzeln über das Ereignissystem auswerten. Nur Hypothesen erzeugen. Kein Ergebnis darf unbestätigt als Fakt erscheinen. Bei zwei Aufträgen derselben Welt genau ein Aufruf pro Text. Bei fehlendem Auftrag oder unpassender Welt kein Aufruf. Bei Entzug eines Kopfes nur die andere Ausgabe und keine Veränderung an ihr. Kein globaler Textcache. Identische Eingabe in getrennten Welten getrennt rechnen.
+
+**Erfolg.** Für alle 192 Texte müssen die Entscheidungen aus den gespeicherten Gewichten mit der gebündelten Auswertung übereinstimmen. Der erste Kopf muss zusätzlich exakt den Entscheidungsfingerabdruck aus CZ wiederholen. Die Aufrufe zählen und auf einer festen Teilmenge die getrennten Aufrufe beider Köpfe tatsächlich nachmessen. Zeit, belegten Speicher und Paketgröße protokollieren. Kein Schluss von einer Halbierung der Aufrufzahl auf doppelte Geschwindigkeit. Bei einer Abweichung die Ursache untersuchen und die ursprüngliche Vorgabe erhalten. Kein Übergang in Studio oder in die aktive Population.

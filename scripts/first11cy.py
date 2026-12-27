@@ -18,7 +18,10 @@ from vibeweights.tensor11cn import SafeTensorSet, parse_json
 
 def relative(y, ref):
     diff = np.linalg.norm(np.asarray(y, float)-ref)
-    return float(diff/max(1e-14, np.linalg.norm(ref)))
+    norm = np.linalg.norm(ref)
+    if not np.isfinite(diff) or not np.isfinite(norm):
+        raise ArithmeticError('nonfinite comparison')
+    return float(diff/max(1e-14, norm))
 
 
 def digest(x):

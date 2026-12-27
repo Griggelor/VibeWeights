@@ -31,6 +31,9 @@ def plan(front):
 
 
 def save_rows(path, addresses, files):
+    if not addresses:
+        raise ValueError('empty PLE table')
+    store._plan(addresses, range(128))
     visited, seen, size = set(), {}, 0
     for p in files:
         if p.name in visited:
@@ -38,6 +41,10 @@ def save_rows(path, addresses, files):
         visited.add(p.name)
         size += p.stat().st_size
         batch = store.read_shard(p, addresses)
+        if (not batch.keys() <= addresses or any(
+                not isinstance(v, np.ndarray) or v.shape != (128,) or v.dtype != np.float32
+                or not np.isfinite(v).all() for v in batch.values())):
+            raise ValueError('unexpected address or vector')
         if batch.keys() & seen.keys():
             raise ValueError('overlapping rows')
         seen.update(batch)
@@ -79,6 +86,8 @@ def load_rows(path, expected, addresses):
 
 def reference_ple(x, ids, w, cfg, lookup):
     """FP64 on the check prefix. Address from stored constants, direct delayed taps."""
+    if len(ids) != len(x):
+        raise ValueError('mismatched token count')
     if cfg['eos_token_id'] in ids:
         raise ValueError('reference does not cover internal EOS')
     t, c, d = x.shape
@@ -131,7 +140,7 @@ def verify(front, root, record, lookup):
     downstream = front.block(z[None], 1, augmented=True)[1]
     last = front.block(downstream, 2)[1]
     prefix_error = first.relative(last[0, :len(PRIMARY)], x)
-    if not max(error, prefix_error) < 1e-4 or not effect > 1e-4:
+    if not (error < 1e-4 and prefix_error < 1e-4 and effect > 1e-4):
         raise ArithmeticError(f'invalid PLE path {error}, prefix {prefix_error}, effect {effect}')
     return dict(blocks=blocks, ple_error=error, ple_effect=effect, prefix_error=prefix_error,
                 final=first.digest(front.read(x[None])))
