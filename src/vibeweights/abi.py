@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from enum import IntEnum
-import torch
 
 ABI = '0.1'
 class Slot(IntEnum):
@@ -35,6 +34,7 @@ class State:
         if not self.valid[s]: raise ContractError(f'missing {s.name}')
         return self.values[s]
     def tensor(self,slots,mask=False):
+        import torch
         return torch.tensor([int(self.valid[s]) if mask else self.get(s) for s in slots],dtype=torch.float32)
     def change(self,delta,allowed,clear=()):
         if not set(delta).union(clear)<=set(allowed) or set(delta).intersection(clear): raise ContractError('write permission')
@@ -43,6 +43,7 @@ class State:
         for s in clear: v[s]=0; m[s]=False
         return State(tuple(v),tuple(m))
     def apply(self,slots,tensor):
+        import torch
         if tensor.dtype!=torch.float32 or tuple(tensor.shape)!=(len(slots),) or not torch.isfinite(tensor).all(): raise ContractError('output tensor contract')
         raw=tensor.tolist()
         if any(x!=int(x) for x in raw): raise ContractError('noninteger output')
