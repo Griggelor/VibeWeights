@@ -1,0 +1,66 @@
+{
+  "first.json": {
+    "commit": "c50f5abbea9ec192be7f1faf62760e944f673c41",
+    "run": 52110373226,
+    "job": 161131743268,
+    "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52110373226/job/161131743268",
+    "replay": "b6f199277921e920841195361527c0779ef9c7d5b061d10415307ed0f8dbdbbd 38.703",
+    "metrics": []
+  },
+  "depth.json": {
+    "commit": "fc82d0f1422192ba37815961cdb7eacdc81c5782",
+    "run": 52110998215,
+    "job": 161133744834,
+    "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52110998215/job/161133744834",
+    "replay": "db0f326fa7461ecb318f448c5f67240ddeb84855d63e4f7de765524b6727f4d9",
+    "metrics": [
+      "timing 157.845 peak_rss_kib 1789048",
+      "timing 158.675 peak_rss_kib 1788516"
+    ]
+  },
+  "risk.json": {
+    "commit": "d21f5631237eee3b1ea32c1e4fb2e6dd8000dfe8",
+    "run": 52111146323,
+    "job": 161134214793,
+    "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52111146323/job/161134214793",
+    "replay": "24d01be35a49f64d5122a13bd86e484e6e55315f4eb13e5b9676b942aae41b3c",
+    "metrics": []
+  },
+  "shared.json": {
+    "commit": "93c51396bb122dfbf9a6b1700de063e33b35adc2",
+    "run": 52111521932,
+    "job": 161135414077,
+    "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52111521932/job/161135414077",
+    "replay": "77f7c82473f0dd2cd42d494c8e9fd501e0c2fe66bf10aeae62280f508dc2e5b7",
+    "metrics": [
+      "peak_rss_kib 773360",
+      "seconds all paired separate removed 38.626 3.2164 6.4476 3.2057",
+      "peak_rss_kib 773360",
+      "seconds all paired separate removed 38.6677 3.3116 6.6446 3.3"
+    ]
+  },
+  "binding.json": {
+    "commit": "90cca6ca869274aca433d485cfae3ee8428fbe4d",
+    "run": 52112038311,
+    "job": 161137081342,
+    "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52112038311/job/161137081342",
+    "replay": "434f18de531cba9fbaa831c6e0a02098efa81506796aa2e4844c5421a412c2e9",
+    "metrics": []
+  },
+  "geometry.json": {
+    "commit": "bec565f18f7a121a1d85dcfb546c51824a95f23e",
+    "run": 52112548549,
+    "job": 161138675157,
+    "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52112548549/job/161138675157",
+    "replay": "729a1e3a4dadfa5d8a7d5040d8504a25c0948dd3d59b4d50c93696166cd05ca1",
+    "metrics": []
+  },
+  "demand.json": {
+    "commit": "fcdc061b09dc47d1e0e992114f82ddaeeac0e121",
+    "run": 52112971105,
+    "job": 161140006304,
+    "source": "https://github.com/Griggelor/VibeWeights/actions/runs/52112971105/job/161140006304",
+    "replay": "fb4a5481b448c7edc1acf4aa96f76cd30429b15e0074ec7f54b0257e46ac9a4b",
+    "metrics": []
+  }
+}
