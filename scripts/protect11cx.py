@@ -20,6 +20,25 @@ def _changed(base, other, key):
     return {i for i in ids if base.table[i, j] != other.table[i, j]}
 
 
+def _collisions(base, previous, retained, current, answers):
+    # CW counted flips on its own list and on CS, never on the earlier CV list.
+    known = cw.examples(2)
+    result = []
+    for key in retained:
+        old, new = base.predict(*key), previous.predict(*key)
+        if old == new:
+            continue
+        rows = _changed(base, previous, key)
+        overlap = {w: sorted(rows & _changed(base, previous, (t, w)))
+                   for t, w in answers if t == key[0] and rows & _changed(base, previous, (t, w))}
+        group = 'CW' if key in current else 'CS' if key in known else 'CV'
+        result.append(dict(group=group, key=key, before=old, after=new, shared_rows=overlap))
+    if (sum(x['group'] == 'CW' for x in result) != 1
+            or any(x['group'] == 'CS' or not x['shared_rows'] for x in result)):
+        raise ArithmeticError(f'unexpected unguarded collisions {result}')
+    return result
+
+
 def experiment(base):
     cw.validate()
     current = cw.labels(cw.UNSEEN)
@@ -34,15 +53,8 @@ def experiment(base):
     previous = cw.revise(base, anchors, answers)
     if cw.digest(previous.pack()) != UNGUARDED:
         raise ArithmeticError('CW update not reproduced')
-    changed = [k for k in retained if previous.predict(*k) != original[k]]
-    if len(changed) != 1 or changed[0] not in current:
-        raise ArithmeticError('CW failure not reproduced')
-    bad = changed[0]
-    rows = _changed(base, previous, bad)
-    overlap = {w: sorted(rows & _changed(base, previous, (t, w)))
-               for t, w in answers if t == bad[0] and rows & _changed(base, previous, (t, w))}
-    if not overlap:
-        raise ArithmeticError('no causal row overlap found')
+    collisions = _collisions(base, previous, retained, current, answers)
+    print('unguarded collisions by inventory', collisions, flush=True)
     fixed = cw.revise(base, anchors, answers, preserve=retained)
     expected = original | anchors | answers
     if cw.predict(fixed, expected) != expected or cw.digest(base.pack()) != PARENT:
@@ -52,9 +64,8 @@ def experiment(base):
     measured = cw.examine(cw.predict(fixed, current), cw.UNSEEN)
     if (measured['hits'], measured['reverse']['hits'], measured['reverse']['unsupported']) != (28, 630, 234):
         raise ArithmeticError('does not match exact exceptions')
-    report = dict(parent=PARENT, previous=UNGUARDED, previous_flip=bad,
-                  before=original[bad], after=previous.predict(*bad), restored=fixed.predict(*bad),
-                  shared_rows=overlap, preserved=len(retained), anchors=len(anchors),
+    report = dict(parent=PARENT, previous=UNGUARDED, collisions=collisions,
+                  preserved=len(retained), anchors=len(anchors),
                   reviewed=len(answers), max_abs_retained=error, transferred=measured,
                   weights_changed=int(np.count_nonzero(base.table.view('u4') != fixed.table.view('u4'))),
                   digest=cw.digest(fixed.pack()), outputs=[cw.fingerprint(base), cw.fingerprint(fixed)])

@@ -47,7 +47,7 @@ jobs:
           PY
       - name: Restart with detached weights only
         run: python -u scripts/consolidate11ct.py --out detached --replay
-      - name: Recover from the previous collision and recheck all 120 decisions
+      - name: Check collisions separately in CS, CV and CW and recheck all 120 decisions
         run: |
           python scripts/protect11cx.py --model detached/lexical.vw --out revision
           python scripts/protect11cx.py --model detached/lexical.vw --out revision --replay
