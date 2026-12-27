@@ -101,9 +101,10 @@ class Selector:
     expert: Open
     gate: Gate
     mode: str = 'learned'
+    phrases: bool = False
 
     def __post_init__(self):
-        if (type(self.expert) is not Open or not self.expert.parallel or self.expert.strict
+        if (type(self.phrases) is not bool or type(self.expert) is not Open or not self.expert.parallel or self.expert.strict
                 or type(self.gate) is not Gate or self.mode not in ('learned', 'always', 'reverse')):
             raise ValueError('invalid selector or expert')
 
@@ -124,6 +125,13 @@ class Selector:
         normalized = replace(frame, tokens=words)
         proposal, route = self.expert.infer(normalized)
         if route == 'base':
+            if self.phrases and score > .15:
+                from .phrases11eb2 import refine
+                shorter = refine(frame)
+                if shorter is not None:
+                    retried, path = self.expert.infer(shorter)
+                    if path in ('single', 'double'):
+                        return retried, 'refined_'+path
             return base.predict(frame), 'missing'
         if route == 'ambiguous':
             proposal, alt = replace(self.expert, strict=True).infer(normalized)
