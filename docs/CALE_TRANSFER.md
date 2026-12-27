@@ -1,5 +1,17 @@
 # Cale und VibeWeights · Was lässt sich aus einem Spender herauslösen?
 
+**27. Dezember 2026 · PT11EG bis EJ** · [Nachbau](COURSE11EG.md) · [Code eb9e302e](https://github.com/Griggelor/VibeWeights/commit/eb9e302e3f28e54582cbebb9ea00871b7d45cb7f) · [1.938 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52156115919) · [Neun Messberichte](evidence/pt11/transfer11eg/index.json)
+
+**Direkte Gewichtsübernahme.** Auf drei frischen Listen ergaben 45 Antwortbits mit den [R2-Eingängen allein](PT11EG_RESULTS.md) 22 bestätigte Verbindungen. Beide Auslesestellen ergaben zusammen 18, direkter Unterricht neun. Bei 24 Fragen lieferte direkter Unterricht 24 statt 14. EG3 reproduzierte alle Eingangsvektoren und 10.944 numerischen Antworten ohne den ersten Block. Download 2,59 statt 6,96 GB. Nach dem Import reichen für diesen Versuch 1.471 Byte an bestätigten Einheiten zusätzlich zum eigenen Leser.
+
+**Entscheidung für die nächsten Messungen.** Die native Auslese einzelner W8-Zeilen ist der einfache Vergleich für Vorschläge. Der erste Block bleibt für Untersuchungen mit eigener Gegenhypothese verfügbar. Für einen dauerhaften Einbau als Standardschicht reichen die Befunde nicht. Die 352.512 adressierten Tensorbytes in EG3 ersetzen weder Download noch vollständige Prüfung des Backbones. Ein Zugriff auf beliebige neue Wörter nach Löschen des Spenders ist mit dieser Einheit nicht möglich.
+
+**Überlappende Kompetenzen.** [EH](PT11EH_RESULTS.md) trennt 16 lokale Zuordnungen nach Kontext und hält Korrekturen auseinander. Von 20 eindeutigen Szenen gelangen 14, alle zehn offenen blieben unbeantwortet. Der schwierigere Unterricht in EH2 schlägt die ersten acht Angebote nicht. Eine aus Cale abgeleitete Richtung in EH3 löste nur eine von 24 neuen Szenen und antwortete bei drei von 16 offenen Fällen. Vollständige Enthaltung war günstiger.
+
+Die Arbeit belegt weder einen wissensfreien Denkkern noch eine Übernahme von allgemeiner Logik. Sprecher, Rollen und Wortpaare sind kontrolliert. Unterricht ist simuliert. Strix-Messungen und die Klärung der konkreten Weitergaberechte sind offen. [Nächster Vergleich](BACKLOG.md#nächste-arbeitspakete).
+
+### Vorherige Runde ab PT11EB
+
 **27. Dezember 2026 · PT11EB bis EF4** · [Nachbau](COURSE11EB.md) · [Code eec984ca](https://github.com/Griggelor/VibeWeights/commit/eec984ca020b8a2a00bf0eafc0b422de873d63be) · [1.876 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52145067079) · [Elf Messberichte](evidence/pt11/selection11eb/index.json)
 
 **Cale als Quelle für Rückfragen.** Im [dritten Wortversuch](PT11EF_RESULTS.md) stellten zwei Auslesestellen gemeinsam acht Fragen. Fünf der 24 gesuchten Verbindungen wurden bestätigt. Der Eingang allein fand vier, der erste vollständige Block drei. Bei acht frei beantworteten Fragen ergaben sich über 64 Zufallsauswahlen im Mittel 5,5 richtige Verbindungen. Die simulierten Ja-Nein-Antworten trafen erst nach Entfernen des Spenders ein. Die kombinierte Einheit belegt 685 Byte zusätzlich zum vorhandenen Leser. Das ist ein Befund über die Auswahl von Wortpaaren. Einen isolierten allgemeinen Denkkern, geringeren Gesamtaufwand oder eine automatische Übernahme belegt er nicht.

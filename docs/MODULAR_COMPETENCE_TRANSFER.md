@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11EF4](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11EG](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11EJ](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11EK](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,15 +48,31 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**27. Dezember 2026 · PT11EG bis EJ** · [Nachbau](COURSE11EG.md) · [Code eb9e302e](https://github.com/Griggelor/VibeWeights/commit/eb9e302e3f28e54582cbebb9ea00871b7d45cb7f) · [1.938 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52156115919) · [Neun Messberichte](evidence/pt11/transfer11eg/index.json)
+
+Auf dem [Forschungszweig](https://github.com/Griggelor/VibeWeights/tree/research/pt11bo-inquiry) am neuesten Stand einschließlich der Dokumentation fortfahren. Zuerst [Nachbau und Grenzen](COURSE11EG.md), [Roadmap](ACTIVE_ROADMAP.md) und [Backlog](BACKLOG.md) prüfen. Die archivierten Fehlversuche erhalten. Die erste Ortsfassung ist über ihren eigenen Commit reproduzierbar.
+
+**Direkte Gewichtsübernahme.** Auf drei frischen Listen ergaben 45 Antwortbits mit den [R2-Eingängen allein](PT11EG_RESULTS.md) 22 bestätigte Verbindungen. Beide Auslesestellen ergaben zusammen 18, direkter Unterricht neun. Bei 24 Fragen lieferte direkter Unterricht 24 statt 14. EG3 reproduzierte alle Eingangsvektoren und 10.944 numerischen Antworten ohne den ersten Block. Download 2,59 statt 6,96 GB. Nach dem Import reichen für diesen Versuch 1.471 Byte an bestätigten Einheiten zusätzlich zum eigenen Leser.
+
+**Überlappende Kompetenzen.** [EH](PT11EH_RESULTS.md) trennt 16 lokale Zuordnungen nach Kontext und hält Korrekturen auseinander. Von 20 eindeutigen Szenen gelangen 14, alle zehn offenen blieben unbeantwortet. Der schwierigere Unterricht in EH2 schlägt die ersten acht Angebote nicht. Eine aus Cale abgeleitete Richtung in EH3 löste nur eine von 24 neuen Szenen und antwortete bei drei von 16 offenen Fällen. Vollständige Enthaltung war günstiger.
+
+**Beobachtung und Reparatur.** [EI](PT11EI_RESULTS.md) verbindet Namensprüfung, Rollenleser, zwei Meldungen und eine simulierte Drittbeobachtung. 576 kontrollierte Fälle gelangen. Bei drei übereinstimmenden Falschquellen blieben alle 96 Fehler möglich. Die gesonderte Ortskorrektur EI3 löste den Kai-Fall und bewahrte die alten Treffer. [EJ](PT11EJ_RESULTS.md) erholte sich nach einer verlorenen Lehrerantwort mit acht wirksamen Buchungen bei neun Aufrufen.
+
+**Anschluss im Code.** [Router und School](../src/vibeweights/world11eh.py) trennen Kontextunterricht und Aussagen. [combine](../src/vibeweights/incident11ei.py) bindet den Schulstand an Text, Vorgang und simulierte Beobachtung. [Durable](../src/vibeweights/durable11ej.py) speichert eine offene ED3-Anfrage. Die drei Versuche haben noch keinen gemeinsamen dauerhaften Lehrprozess. Keine direkte Änderung aktiver Fakten oder des Weltbildkerns.
+
+**Nächster Versuch [PT11EK](BACKLOG.md#nächste-arbeitspakete).** Den Lernenden bei unbekannten und widersprüchlichen Szenen selbst eine Rückfrage wählen lassen. Bei gleichem Gesamtaufwand gegen direkten Unterricht messen. Zuerst klären, wie viele spätere, anders formulierte Aufgaben eine Antwort tatsächlich löst. Die negativen EH3-Ergebnisse und alle bisherigen Prüfgruppen als bekannte Entwicklungsmaterialien behandeln.
+
+### Vorherige Runde ab PT11EB
+
 **27. Dezember 2026 · PT11EB bis EF4** · [Nachbau](COURSE11EB.md) · [Code eec984ca](https://github.com/Griggelor/VibeWeights/commit/eec984ca020b8a2a00bf0eafc0b422de873d63be) · [1.876 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52145067079) · [Elf Messberichte](evidence/pt11/selection11eb/index.json)
 
-Auf dem [Forschungszweig](https://github.com/Griggelor/VibeWeights/tree/research/pt11bo-inquiry) mit dem neuesten Stand einschließlich der Dokumentation fortfahren. Für die nächste Messung zuerst [EF3 und EF4](PT11EF_RESULTS.md), [die Reihenfolge](ACTIVE_ROADMAP.md) und [die offenen Pakete](BACKLOG.md#nächste-arbeitspakete) lesen. Die lokale Schnellprüfung steht im [Nachbau](COURSE11EB.md).
+Auf dem [Forschungszweig](https://github.com/Griggelor/VibeWeights/tree/research/pt11bo-inquiry) mit dem neuesten Stand einschließlich der Dokumentation fortfahren. Für die damalige Messung zuerst [EF3 und EF4](PT11EF_RESULTS.md), [die Reihenfolge](ACTIVE_ROADMAP.md) und [die offenen Pakete](BACKLOG.md#nächste-arbeitspakete) lesen. Die lokale Schnellprüfung steht im [Nachbau](COURSE11EB.md).
 
 **Cale als Quelle für Rückfragen.** Im [dritten Wortversuch](PT11EF_RESULTS.md) stellten zwei Auslesestellen gemeinsam acht Fragen. Fünf der 24 gesuchten Verbindungen wurden bestätigt. Der Eingang allein fand vier, der erste vollständige Block drei. Bei acht frei beantworteten Fragen ergaben sich über 64 Zufallsauswahlen im Mittel 5,5 richtige Verbindungen. Die simulierten Ja-Nein-Antworten trafen erst nach Entfernen des Spenders ein. Die kombinierte Einheit belegt 685 Byte zusätzlich zum vorhandenen Leser. Das ist ein Befund über die Auswahl von Wortpaaren. Einen isolierten allgemeinen Denkkern, geringeren Gesamtaufwand oder eine automatische Übernahme belegt er nicht.
 
 Die bestehende Strecke läuft über [Angebote und Revision](../src/vibeweights/inquiry11ef3.py), [getrennte Einheiten](../src/vibeweights/mutual11ef2.py), [die Wortzuordnung](../src/vibeweights/alias11ef.py) und den bestehenden Rollenleser. Als Vergleich unbedingt die Eingangsvektoren allein beibehalten. Die Wahl der Fragen ist programmiert. Die Beziehungen stammen aus echten Gewichten, der simulierte Lehrer bestätigt nur einzelne Vorschläge. Der [gelernte Aufruf](PT11EB_RESULTS.md) betrifft die gesonderte Auswahl für Satzbeschreibungen. Diese Fähigkeiten sind noch nicht gemeinsam im Studio aktiviert.
 
-**Nächster Versuch [PT11EG](BACKLOG.md#nächste-arbeitspakete).** Den Lerngewinn je tatsächlichem Aufwand gegen direkten Unterricht messen. Zuerst außerhalb der drei bekannten Wortlisten und mit einer unabhängigen Lehrperson prüfen. Anschließend auf konkurrierende Bedeutungen, Quellen und späteres Lernen ausweiten. Die erweiterte Kontrolle aus EF4 deckt alle 840 möglichen falschen Einzelverbindungen der dritten Liste ab. Bei einer einzigen festen Ablenkung konnten 792 davon unentdeckt bleiben. [Forschungsabgleich](TRANSFER_RESEARCH_11EF.md).
+**Damaliger Plan [PT11EG](BACKLOG.md#nächste-arbeitspakete).** Den Lerngewinn je tatsächlichem Aufwand gegen direkten Unterricht messen. Zuerst außerhalb der drei bekannten Wortlisten und mit einer unabhängigen Lehrperson prüfen. Anschließend auf konkurrierende Bedeutungen, Quellen und späteres Lernen ausweiten. Die erweiterte Kontrolle aus EF4 deckt alle 840 möglichen falschen Einzelverbindungen der dritten Liste ab. Bei einer einzigen festen Ablenkung konnten 792 davon unentdeckt bleiben. [Forschungsabgleich](TRANSFER_RESEARCH_11EF.md).
 
 ### Vorherige Runde ab PT11DU
 
