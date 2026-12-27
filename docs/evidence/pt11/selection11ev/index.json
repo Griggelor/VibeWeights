@@ -1,0 +1,180 @@
+{
+  "base": "120ec81e15c7cdba40371b3c4e9f09f7f4a1093a",
+  "code": "baab2b861412b55baa2513a799ebff19887e81c3",
+  "first_code": "1b29cda0cecfc3feb3c716577651f782039ad43b",
+  "local": {
+    "ex2_ms_min_median_max": [
+      {
+        "changes": 8,
+        "ms": {
+          "changed": [
+            10.3074,
+            12.3168,
+            17.1402
+          ],
+          "changed_reference": [
+            7.6585,
+            14.9908,
+            16.9703
+          ],
+          "cold": [
+            6.8916,
+            7.002,
+            7.4443
+          ],
+          "reference": [
+            6.5098,
+            6.7052,
+            7.7963
+          ],
+          "warm": [
+            0.6204,
+            0.7212,
+            1.2213
+          ]
+        }
+      },
+      {
+        "changes": 32,
+        "ms": {
+          "changed": [
+            35.0916,
+            37.0769,
+            38.4936
+          ],
+          "changed_reference": [
+            34.4897,
+            36.4007,
+            37.3869
+          ],
+          "cold": [
+            33.0057,
+            33.2717,
+            33.5856
+          ],
+          "reference": [
+            30.7837,
+            32.3504,
+            32.457
+          ],
+          "warm": [
+            1.0117,
+            1.1262,
+            1.1511
+          ]
+        }
+      },
+      {
+        "changes": 128,
+        "ms": {
+          "changed": [
+            123.3138,
+            130.1372,
+            139.597
+          ],
+          "changed_reference": [
+            109.346,
+            127.258,
+            140.3562
+          ],
+          "cold": [
+            73.6506,
+            109.5344,
+            132.1954
+          ],
+          "reference": [
+            81.2833,
+            100.4926,
+            156.1957
+          ],
+          "warm": [
+            0.8979,
+            1.2997,
+            1.3964
+          ]
+        }
+      }
+    ],
+    "numpy": "2.3.5",
+    "processor": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.55.0"
+  },
+  "native": [
+    {
+      "artifact": 18002841312,
+      "download": {
+        "bytes": 2588964370,
+        "download_s": 8.318936779999945,
+        "rss_kib": 43264,
+        "stage": "download"
+      },
+      "expected": "ca895f83dfcdd70a806bb6ef7a7236474110e35b24fc93ffeb10c27ed849dfb5",
+      "jobid": 161342324057,
+      "runid": 52176083422,
+      "time": {
+        "full": 1.9442335779999667,
+        "part": 1.9198229579999406
+      }
+    },
+    {
+      "artifact": 18002107714,
+      "download": {
+        "bytes": 2588964370,
+        "download_s": 6.328068330999997,
+        "rss_kib": 43236,
+        "stage": "download"
+      },
+      "expected": "ca895f83dfcdd70a806bb6ef7a7236474110e35b24fc93ffeb10c27ed849dfb5",
+      "jobid": 161343918713,
+      "runid": 52176576115,
+      "time": {
+        "full": 1.9080225299999825,
+        "part": 1.8686361230000443
+      }
+    }
+  ],
+  "primary_ez": "9dee1793e54d352726b922c05908c6c57b8c780db8ecef0e63810736525b608c",
+  "reports": {
+    "binding11ew": {
+      "bytes": 1559,
+      "sha256": "99eea468b29df4c20bf698a1c1dfbc06d4d9ba4fbc60c52639e41de2ec4fd91a"
+    },
+    "cached11ex2": {
+      "bytes": 929,
+      "sha256": "0d4508ebcfee376d7b0618d70a5f7124d14c1e0e5f0dae6a0c0ed2d0224fb972"
+    },
+    "contrast11ew2": {
+      "bytes": 3486,
+      "sha256": "89674f98e770e3c254cfc5124ad024cb8f0e5fcca938b7fb626f52275defcec9"
+    },
+    "counter11ev": {
+      "bytes": 597,
+      "sha256": "06b5735bb5d9f43dcfd16264214cf137c89f9d07fd41a0a56c256346d1019302"
+    },
+    "registry11ex": {
+      "bytes": 1506,
+      "sha256": "314840311adbfc2bdcb7e0b01dca0be141b7a69c10f5253613935eedfa9653c6"
+    },
+    "restore11ev2": {
+      "bytes": 176605,
+      "sha256": "f5e969cd859286f5274dee5325392cb1e7772b7a89450cef97736b29045c2e8b"
+    },
+    "restore11ev3": {
+      "bytes": 188233,
+      "sha256": "26adab645d2cadd814f2c9eb2710b089ef8f75180e223e8e028a3e8db33e76e6"
+    },
+    "revisit11ez": {
+      "bytes": 319603,
+      "sha256": "8f2f84bf581e61820f568d70cb6ab1dd4961d527d97a09c02023fd14f8dd9244"
+    },
+    "sparse11ey": {
+      "bytes": 283416,
+      "sha256": "ca895f83dfcdd70a806bb6ef7a7236474110e35b24fc93ffeb10c27ed849dfb5"
+    },
+    "value11ev": {
+      "bytes": 437810,
+      "sha256": "b5a1033f6fe24282e926615a62097412ac8030035bd0e5e42dcabc3578bc9ef2"
+    }
+  }
+}
