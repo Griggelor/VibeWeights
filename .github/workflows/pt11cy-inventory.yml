@@ -22,13 +22,19 @@ jobs:
           cfg = json.loads(raw)
           for k,v in cfg['text_config'].items():
               print('VWCFG',k,ascii(v)[:1100])
-          for name in ['backbone.safetensors','ple-00001-of-00003.safetensors']:
+          with urlopen(base+'ple-store.json', timeout=30) as f:
+              manifest = f.read(5000000)
+          print('VWMANIFEST',len(manifest),hashlib.sha256(manifest).hexdigest(),ascii(manifest[:850]))
+          for name in ['backbone.safetensors','ple-00001-of-00003.safetensors','ple-00002-of-00003.safetensors','ple-00003-of-00003.safetensors']:
               with urlopen(Request(base+name,headers={'Range':'bytes=0-2097151'}),timeout=30) as f:
                   n=int.from_bytes(f.read(8),'little')
                   assert 0 < n < 2097144
                   h=json.loads(f.read(n))
               print('VWFILE',name,n,len(h))
+              if name.startswith('ple-'):
+                  print('VWSHARDS',sorted(int(k.split('.')[-2]) for k in h if k.endswith('.weight')))
+                  continue
               for key, entry in h.items():
-                  if key!='__metadata__' and ('.layers.0.' in key or 'hyper_connection_mixer' in key or name.startswith('ple-') or 'embed_tokens' in key):
+                  if key!='__metadata__' and (any('.layers.'+str(i)+'.' in key for i in [1,2]) and '.mlp.' not in key):
                       print('VWTENSOR',key,entry['shape'],entry['dtype'],entry['data_offsets'],cfg['quantization'].get(key.rsplit('.',1)[0],'-'))
           PY
