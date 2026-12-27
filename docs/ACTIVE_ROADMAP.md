@@ -2,6 +2,18 @@
 
 **27. Dezember 2026 · Gesamtplan ab [PT11BB](PT11BB_RESULTS.md)** · [Backlog](BACKLOG.md) · [Ausgangscommit](https://github.com/Griggelor/VibeWeights/commit/83fc00de0fdecd0c727ca2d71bdee670d0fc3759) · [Messlabor](COURSE11BB.md) · [Arbeitsteilung](#arbeitsteilung-im-projekt) · [Grundlagenforschung](#automatisierte-grundlagenforschung) · [Lokaler Assistent](#persönlicher-lokaler-assistent) · [Versuchsfolge](#nächste-entwicklungsschritte) · [Forschung](#forschung-und-übertragbarkeit) · [Gesamtnachweis](#gesamtnachweis) · [Bisherige Ergebnisse](#was-bereits-funktioniert)
 
+**27. Dezember 2026 · PT11EB bis EF4** · [Nachbau](COURSE11EB.md) · [Code eec984ca](https://github.com/Griggelor/VibeWeights/commit/eec984ca020b8a2a00bf0eafc0b422de873d63be) · [1.876 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52145067079) · [Elf Messberichte](evidence/pt11/selection11eb/index.json)
+
+**Cale als Quelle für Rückfragen.** Im [dritten Wortversuch](PT11EF_RESULTS.md) stellten zwei Auslesestellen gemeinsam acht Fragen. Fünf der 24 gesuchten Verbindungen wurden bestätigt. Der Eingang allein fand vier, der erste vollständige Block drei. Bei acht frei beantworteten Fragen ergaben sich über 64 Zufallsauswahlen im Mittel 5,5 richtige Verbindungen. Die simulierten Ja-Nein-Antworten trafen erst nach Entfernen des Spenders ein. Die kombinierte Einheit belegt 685 Byte zusätzlich zum vorhandenen Leser. Das ist ein Befund über die Auswahl von Wortpaaren. Einen isolierten allgemeinen Denkkern, geringeren Gesamtaufwand oder eine automatische Übernahme belegt er nicht.
+
+**Zuständigkeit lernen.** [EB](PT11EB_RESULTS.md) hob die vollständigen Kontrastpaare von sieben auf zwölf von 16. Durch 60 wiederholte Lehrbeispiele blieben vier zuvor verlorene Treffer erhalten. Bei längeren Beschreibungen verbessert EB2 die separate Prüfung nur von sieben auf acht von zwölf. [EC](PT11EC_RESULTS.md) ordnet 120 von 120 gezielten Eingaben wie vorgesehen ein. Bei der unabhängigen [Beobachtung](PT11EE_RESULTS.md) bleiben Herkunft und Wahrheit zu unterscheiden.
+
+**Korrektur während des Lernens.** Die neue [Lehrregel](PT11ED_RESULTS.md) unterliegt der einfachen Auswahl nach Unsicherheit. [ED2 und ED3](PT11ED2_RESULTS.md) rekonstruieren alle 160 Lehrverläufe nach einer falschen siebten Antwort, auch bei Prozesswechsel. Für die 96 antwortabhängigen Verläufe waren 596 neue Auskünfte nötig, 460 konnten aus dem bisherigen Protokoll übernommen werden.
+
+**Nächster Versuch [PT11EG](BACKLOG.md#nächste-arbeitspakete).** Den Lerngewinn je tatsächlichem Aufwand gegen direkten Unterricht messen. Zuerst außerhalb der drei bekannten Wortlisten und mit einer unabhängigen Lehrperson prüfen. Anschließend auf konkurrierende Bedeutungen, Quellen und späteres Lernen ausweiten. Die erweiterte Kontrolle aus EF4 deckt alle 840 möglichen falschen Einzelverbindungen der dritten Liste ab. Bei einer einzigen festen Ablenkung konnten 792 davon unentdeckt bleiben. [Forschungsabgleich](TRANSFER_RESEARCH_11EF.md).
+
+### Vorherige Runde ab PT11DU
+
 **27. Dezember 2026 · PT11DU bis EA3** · [Nachbau](COURSE11DU.md) · [Code 8347c2e2](https://github.com/Griggelor/VibeWeights/commit/8347c2e226065779e8baf0a126efa55dfb3c7825) · [1.801 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52132039262) · [Neun Messberichte](evidence/pt11/roles11du/index.json)
 
 **Rollen und Verweise.** [DU](PT11DU_RESULTS.md) bewertet drei Personen zusammen. Mit einem vollständigen Verzeichnis ohne Rollenangaben gelingen 720 von 864 Berichten vollständig, zuvor 360. Die Berichte beruhen auf zwölf Vorlagen. Der [4.594 Byte große Zusatzkopf](PT11DZ_RESULTS.md) löst elf von zwölf neu formulierten Kontrastpaaren zu Reihenfolge, Rang und Lage. Auf der breiteren Probe DY gelang ihm nur ein vollständiges Paar von neun.
@@ -12,7 +24,7 @@
 
 **Entscheidung zu Cale.** [DX und DX2](PT11DX_RESULTS.md) nutzten den abgelösten ersten R2-Block mit Originalgewichten in NumPy. Der gemeinsame Leser verbesserte die lokale Obergrenze von zehn und zwölf gelösten Formen nicht. Der erste Übertragungsweg ergab zwangsläufig wieder die lokalen Gewichte. Beim zweiten Weg veränderten sich alle 32 Schüler durch Vorhersagen auf je 30 unbeantworteten Lehrangeboten. Nach Entfernen des Spenders stiegen die Kosten im Vergleich mit dem lokalen Kopf von 160 auf 187 und von 63 auf 91. Keine Standardschicht und kein neuer Standardlehrer. Den direkten nativen Zugriff als zuschaltbare Vergleichsmöglichkeit erhalten. Eine Übernahme allgemeiner Logik ist offen.
 
-**Nächster Versuch [PT11EB](BACKLOG.md#nächste-arbeitspakete).** Für dieselben Wörter und dieselben Personen den Unterschied zwischen einer Personenbeschreibung und einer beiläufigen Wiederholung lernen. Die neue Zuständigkeit gegen EA3 und den älteren Leser ohne Verweissuche prüfen. Neue Texte von anderer Hand und Fälle mit unvollständigem Verzeichnis vorher trennen.
+**Damaliger Versuch [PT11EB](BACKLOG.md#nächste-arbeitspakete).** Für dieselben Wörter und dieselben Personen den Unterschied zwischen einer Personenbeschreibung und einer beiläufigen Wiederholung lernen. Die neue Zuständigkeit gegen EA3 und den älteren Leser ohne Verweissuche prüfen. Neue Texte von anderer Hand und Fälle mit unvollständigem Verzeichnis vorher trennen.
 
 ### Vorherige Runde ab PT11DM
 
@@ -146,7 +158,7 @@ Bei den [24 weiteren und zwölf fachfremden Fragen](evidence/pt11/compiler11bb/l
 
 ## Nächste Entwicklungsschritte
 
-Die [Reihenfolge ab EB](BACKLOG.md#nächste-arbeitspakete) gilt vor der älteren Phasentabelle. Ziel ist eine belegte inhaltliche Übernahme in die vorhandene Population. Die [bereits eingeordneten Forschungsfunde](TRANSFER_RESEARCH_11BP.md) bleiben dabei relevant. Den Beitrag eines Kandidaten bei identischer Eingabe mit und ohne ihn messen, die Zuständigkeit als eigene Entscheidung prüfen und den Informationsgehalt der Lehre bei gleichen Kosten kontrollieren. Die [Cale-Befunde](CALE_TRANSFER.md) ergänzen den direkten Zugriff auf die Parameter. Reine Verbesserungen an der Ausführung anderer Engines begründen hier noch keinen Kompetenztransfer.
+Die [Reihenfolge ab EG](BACKLOG.md#nächste-arbeitspakete) gilt vor der älteren Phasentabelle. Ziel ist eine belegte inhaltliche Übernahme in die vorhandene Population. Die [bereits eingeordneten Forschungsfunde](TRANSFER_RESEARCH_11BP.md) bleiben dabei relevant. Den Beitrag eines Kandidaten bei identischer Eingabe mit und ohne ihn messen, die Zuständigkeit als eigene Entscheidung prüfen und den Informationsgehalt der Lehre bei gleichen Kosten kontrollieren. Die [Cale-Befunde](CALE_TRANSFER.md) ergänzen den direkten Zugriff auf die Parameter. Reine Verbesserungen an der Ausführung anderer Engines begründen hier noch keinen Kompetenztransfer.
 
 Die Kürzel ordnen Versuche und Ergebnisse. P0 bezeichnet die erste gemeinsame Versuchsreihe, P1 die darauf aufbauenden Vergleiche und P2 die Erweiterung nach den ersten belastbaren Befunden. Der [aktuelle Bearbeitungsstand](BACKLOG.md) trennt durchgeführte Vergleiche und offene Nachweise. Sie legen dem Netz keine unveränderliche Lernabfolge auf. Ein gescheiterter Kandidat bleibt als Befund erhalten. Unabhängige Versuche laufen vom letzten bestätigten Stand weiter. Weitere Aufgaben zu Sprache, Medien, Transfer und Ressourcen stehen unter [Begleitende Versuche](#begleitende-versuche).
 

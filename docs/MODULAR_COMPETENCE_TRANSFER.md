@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11EA3](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11EB](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11EF4](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11EG](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,6 +48,18 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**27. Dezember 2026 · PT11EB bis EF4** · [Nachbau](COURSE11EB.md) · [Code eec984ca](https://github.com/Griggelor/VibeWeights/commit/eec984ca020b8a2a00bf0eafc0b422de873d63be) · [1.876 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52145067079) · [Elf Messberichte](evidence/pt11/selection11eb/index.json)
+
+Auf dem [Forschungszweig](https://github.com/Griggelor/VibeWeights/tree/research/pt11bo-inquiry) mit dem neuesten Stand einschließlich der Dokumentation fortfahren. Für die nächste Messung zuerst [EF3 und EF4](PT11EF_RESULTS.md), [die Reihenfolge](ACTIVE_ROADMAP.md) und [die offenen Pakete](BACKLOG.md#nächste-arbeitspakete) lesen. Die lokale Schnellprüfung steht im [Nachbau](COURSE11EB.md).
+
+**Cale als Quelle für Rückfragen.** Im [dritten Wortversuch](PT11EF_RESULTS.md) stellten zwei Auslesestellen gemeinsam acht Fragen. Fünf der 24 gesuchten Verbindungen wurden bestätigt. Der Eingang allein fand vier, der erste vollständige Block drei. Bei acht frei beantworteten Fragen ergaben sich über 64 Zufallsauswahlen im Mittel 5,5 richtige Verbindungen. Die simulierten Ja-Nein-Antworten trafen erst nach Entfernen des Spenders ein. Die kombinierte Einheit belegt 685 Byte zusätzlich zum vorhandenen Leser. Das ist ein Befund über die Auswahl von Wortpaaren. Einen isolierten allgemeinen Denkkern, geringeren Gesamtaufwand oder eine automatische Übernahme belegt er nicht.
+
+Die bestehende Strecke läuft über [Angebote und Revision](../src/vibeweights/inquiry11ef3.py), [getrennte Einheiten](../src/vibeweights/mutual11ef2.py), [die Wortzuordnung](../src/vibeweights/alias11ef.py) und den bestehenden Rollenleser. Als Vergleich unbedingt die Eingangsvektoren allein beibehalten. Die Wahl der Fragen ist programmiert. Die Beziehungen stammen aus echten Gewichten, der simulierte Lehrer bestätigt nur einzelne Vorschläge. Der [gelernte Aufruf](PT11EB_RESULTS.md) betrifft die gesonderte Auswahl für Satzbeschreibungen. Diese Fähigkeiten sind noch nicht gemeinsam im Studio aktiviert.
+
+**Nächster Versuch [PT11EG](BACKLOG.md#nächste-arbeitspakete).** Den Lerngewinn je tatsächlichem Aufwand gegen direkten Unterricht messen. Zuerst außerhalb der drei bekannten Wortlisten und mit einer unabhängigen Lehrperson prüfen. Anschließend auf konkurrierende Bedeutungen, Quellen und späteres Lernen ausweiten. Die erweiterte Kontrolle aus EF4 deckt alle 840 möglichen falschen Einzelverbindungen der dritten Liste ab. Bei einer einzigen festen Ablenkung konnten 792 davon unentdeckt bleiben. [Forschungsabgleich](TRANSFER_RESEARCH_11EF.md).
+
+### Vorherige Runde ab PT11DU
+
 **27. Dezember 2026 · PT11DU bis EA3** · [Nachbau](COURSE11DU.md) · [Code 8347c2e2](https://github.com/Griggelor/VibeWeights/commit/8347c2e226065779e8baf0a126efa55dfb3c7825) · [1.801 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52132039262) · [Neun Messberichte](evidence/pt11/roles11du/index.json)
 
 **Fortsetzung.** Zuerst [Archiv prüfen und den lokalen Pfad aufbauen](COURSE11DU.md). Die wiederverwendbare Basis ist [DU](../src/vibeweights/triad11du.py). Darauf sitzt die separat ladbare [DZ-Erweiterung](../src/vibeweights/reference11dz.py). Die aktuelle Versuchsvariante verwendet [Open](../src/vibeweights/attribute11ea.py) mit `parallel=True, strict=True`. Die Gewichte stammen weiterhin aus DZ. Zur Kontrolle EA und EA2 getrennt laden. Die [letzte Vergleichsrechnung](../scripts/parallel11ea2.py) lädt alle Fassungen mit festem Kopf und ausdrücklich ohne automatische Umdeutung einer Berufsbezeichnung zur anonymen Person. [EventExpert](../src/vibeweights/event11dh.py) nimmt den gebundenen Leser nur über das optionale Argument `observer` entgegen. Frühere Aufrufe bleiben unverändert. Keine Freigabe über das Labor hinaus.
@@ -58,7 +70,7 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 **Entscheidung zu Cale.** [DX und DX2](PT11DX_RESULTS.md) nutzten den abgelösten ersten R2-Block mit Originalgewichten in NumPy. Der gemeinsame Leser verbesserte die lokale Obergrenze von zehn und zwölf gelösten Formen nicht. Der erste Übertragungsweg ergab zwangsläufig wieder die lokalen Gewichte. Beim zweiten Weg veränderten sich alle 32 Schüler durch Vorhersagen auf je 30 unbeantworteten Lehrangeboten. Nach Entfernen des Spenders stiegen die Kosten im Vergleich mit dem lokalen Kopf von 160 auf 187 und von 63 auf 91. Keine Standardschicht und kein neuer Standardlehrer. Den direkten nativen Zugriff als zuschaltbare Vergleichsmöglichkeit erhalten. Eine Übernahme allgemeiner Logik ist offen.
 
-**Nächster Versuch [PT11EB](BACKLOG.md#nächste-arbeitspakete).** Für dieselben Wörter und dieselben Personen den Unterschied zwischen einer Personenbeschreibung und einer beiläufigen Wiederholung lernen. Die neue Zuständigkeit gegen EA3 und den älteren Leser ohne Verweissuche prüfen. Neue Texte von anderer Hand und Fälle mit unvollständigem Verzeichnis vorher trennen.
+**Damaliger Versuch [PT11EB](BACKLOG.md#nächste-arbeitspakete).** Für dieselben Wörter und dieselben Personen den Unterschied zwischen einer Personenbeschreibung und einer beiläufigen Wiederholung lernen. Die neue Zuständigkeit gegen EA3 und den älteren Leser ohne Verweissuche prüfen. Neue Texte von anderer Hand und Fälle mit unvollständigem Verzeichnis vorher trennen.
 
 ### Vorherige Runde ab PT11DM
 

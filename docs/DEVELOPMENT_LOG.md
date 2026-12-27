@@ -2,6 +2,49 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## PT11EB bis EF4 · 27. Dezember 2026
+
+[Ausgang 2994ae59](https://github.com/Griggelor/VibeWeights/commit/2994ae5940fff6fc9fcf08626be950aa830b15ad) · [Nachbau](COURSE11EB.md) · [Elf Berichte mit Prüfwerten](evidence/pt11/selection11eb/index.json) · [Roadmap](ACTIVE_ROADMAP.md) · [Backlog](BACKLOG.md) · [Externe Anregungen](TRANSFER_RESEARCH_11EF.md)
+
+**Auftrag und Aufteilung.** Die vom Projektinitiator vorgeschlagene direkte Assimilation als mögliche Standardkomponente oder abnehmbaren Experten untersuchen, ohne eine fremde Laufzeit einzuführen. Die Umsetzung prüfte zuerst den offenen Fehler beim Zugriff auf den lokalen Experten. Getrennte Bearbeiter erstellten Unterricht, neue Prüfgruppen und weitere Gegenprüfungen. Die Integration verantwortete Auswahl, Rollenbindung, Spendervergleich und Auswertungsentscheidung. Die Auswahl der Messaufgaben und die Schutzbedingungen sind vorgegeben. Die Gewichtung gelernter Merkmale und die Zuordnungen aus den originalen Einbettungen sind gemessen. Keine Aktivierung in der Population und keine Änderung des Weltbildkerns.
+
+### Befunde und verworfene Wege
+
+1. [EB und EB2](PT11EB_RESULTS.md). Die erste Fassung des erlernten Aufrufs verlor vier alte Treffer. Vor Auswertung der separaten Probe 60 bekannte Beispiele zusätzlich wiederholt. Dadurch blieben 2.952 frühere Entscheidungen erhalten. 12 statt 7 von 16 neuen Paaren vollständig. Ein erneuter Versuch mit vereinfachter Beschreibung hob die bekannte Prüfung auf 15. Auf zwölf weiteren Paaren gelang der Sprung von sieben auf acht. Das Fehlerbeispiel am Kai bleibt offen.
+2. [EC](PT11EC_RESULTS.md). Die Zuordnung von Berufen in einer Meldung wird abhängig vom geprüften Namensbestand gewählt. 120 von 120 gezielten Entscheidungen statt 72. Die vorgegebene Liste kann die Wirklichkeit nicht bestätigen. [EE](PT11EE_RESULTS.md) sperrte mit einer korrekten simulierten Drittbeobachtung alle zehn gemeinsamen Falschbestätigungen. Mit demselben Fehler der dritten Quelle kehrten sie zurück.
+3. [ED](PT11ED_RESULTS.md). Eine Vorschau auf die Handlungsfolgen war teurer als die einfache Auswahl nach Unsicherheit. Bei einer verspätet korrigierten siebten Lehrantwort verändert sich der weitere Unterricht. [ED2 und ED3](PT11ED2_RESULTS.md) nutzen nur bereits erfragte Antworten. Die zusätzliche Arbeit betrug 191 Antworten vor und 405 nach dem Prozesswechsel. Alle 160 rekonstruierten Folgen und Modellstände stimmten. Nach misslungenen Lehreraufrufen kann ED3 noch keinen erneuten Start absichern.
+4. [EF bis EF2](PT11EF_RESULTS.md). Erstmals in dieser Serie lag der Schwerpunkt auf unterschiedlichen Bezeichnungen für eine Rolle. Das künstliche Positivbeispiel durchlief den Empfänger vor dem teuren Import. Der erste Speicherentwurf schrieb ein Array an einen Objektleser. Der Rundlauftest fand das vor der nativen Messung. Die Gegenprüfung zeigte darüber hinaus einen verdrängten bekannten Ordinalverweis und nichtnumerische Eingaben. Beides korrigiert, den früheren Verweis auch mit echten lokalen Gewichten vor und nach dem Fix geprüft. Übermäßige Verschachtelung in JSON wird einheitlich als ungültige Eingabe abgewiesen. EF2 reproduzierte alle fünf Projektionsprüfsummen. Kein pauschaler Vorteil der ungeprüften Übertragung.
+5. [EF3 und EF4](PT11EF_RESULTS.md). Acht Ja-Nein-Fragen aus den kombinierten R2-Auslesestellen ergaben fünf Bestätigungen gegenüber vier mit den Eingangsvektoren, drei mit Block 0 und null bei drei lokalen Vergleichsverfahren. Die Lehrperson mit freien Antworten erzielte 5,5 im Mittel. Die absichtlich falsche Bestätigung erzeugte 23 unbegründete Wortzuordnungen, während die Satzprobe unverändert blieb. EF4 erweiterte die Gegenproben auf 696 Kandidatenpaarungen und machte alle 840 möglichen falschen Einzelverbindungen sichtbar. Die Daten rechtfertigen nur den weiteren Vergleich als Vorschlagsquelle.
+
+### Tests je Quellstand
+
+Die Spalte PT11 verlinkt auf den vollständigen GitHub-Lauf mit beiden Jobs. Die Studio-Zahlen stehen separat für die zwei gemeldeten Testsuiten. Werte je Commit sind Wiederholungen mit wachsendem Umfang, keine addierbaren Stichproben.
+
+| Stand | Commit | PT11 | Studio |
+|---|---|---:|---:|
+| EB und ED, Planung | [8b10adf8](https://github.com/Griggelor/VibeWeights/commit/8b10adf8c992e00f6899b3028027b77fed56c9fb) | [1807](https://github.com/Griggelor/VibeWeights/actions/runs/52141362082) | 7 + 3 |
+| EC | [94427c30](https://github.com/Griggelor/VibeWeights/commit/94427c30aad5d02f9f82d4e97e84d67859045a7f) | [1812](https://github.com/Griggelor/VibeWeights/actions/runs/52141522401) | 7 + 3 |
+| ED | [772fadf7](https://github.com/Griggelor/VibeWeights/commit/772fadf73036b97dbe8da37655ea0278ae309217) | [1816](https://github.com/Griggelor/VibeWeights/actions/runs/52141786546) | 7 + 3 |
+| EE | [d8a7bd34](https://github.com/Griggelor/VibeWeights/commit/d8a7bd343107e6a3358c124babc9ba5e11c04b53) | [1820](https://github.com/Griggelor/VibeWeights/actions/runs/52141844455) | 7 + 3 |
+| EB | [c2923ca2](https://github.com/Griggelor/VibeWeights/commit/c2923ca2a4658df4e6eebb699ca1e8b2d29ffb71) | [1824](https://github.com/Griggelor/VibeWeights/actions/runs/52142002173) | 7 + 3 |
+| ED2 | [4a5843ae](https://github.com/Griggelor/VibeWeights/commit/4a5843ae8249e7d168c74560ce2b238d21caec50) | [1828](https://github.com/Griggelor/VibeWeights/actions/runs/52142551359) | 7 + 3 |
+| EB2 | [9d0d3ec4](https://github.com/Griggelor/VibeWeights/commit/9d0d3ec43aaf4d34920ecd77191f2ba6581a2701) | [1833](https://github.com/Griggelor/VibeWeights/actions/runs/52142783131) | 7 + 3 |
+| EF Planung | [416c4c53](https://github.com/Griggelor/VibeWeights/commit/416c4c537a2d5504736706b4d7591eaf42033963) | [1837](https://github.com/Griggelor/VibeWeights/actions/runs/52142897159) | 7 + 3 |
+| EF | [f7323245](https://github.com/Griggelor/VibeWeights/commit/f73232452356dd7cd03ba654e4e48a98b1d4e274) | [1846](https://github.com/Griggelor/VibeWeights/actions/runs/52143211023) | 7 + 3 |
+| EF Korrektur | [17f5c8e1](https://github.com/Griggelor/VibeWeights/commit/17f5c8e12c48344428d7a84e69bb72555c5a6956) | [1849](https://github.com/Griggelor/VibeWeights/actions/runs/52143314239) | 7 + 3 |
+| ED3 | [6b99476d](https://github.com/Griggelor/VibeWeights/commit/6b99476d18c6b9cf5e31c2421a27613b8d40bf8e) | [1855](https://github.com/Griggelor/VibeWeights/actions/runs/52143535062) | 7 + 3 |
+| EF2 Planung | [a74ee1c5](https://github.com/Griggelor/VibeWeights/commit/a74ee1c525ffaa19217f4b0d618be20b4935c87f) | [1857](https://github.com/Griggelor/VibeWeights/actions/runs/52143598560) | 7 + 3 |
+| EF2 | [052baa37](https://github.com/Griggelor/VibeWeights/commit/052baa370b8f31fde5fd01ec1526f0b1d35a3707) | [1867](https://github.com/Griggelor/VibeWeights/actions/runs/52143933120) | 7 + 3 |
+| EF3 Planung | [94a379b8](https://github.com/Griggelor/VibeWeights/commit/94a379b8665e512543eab2497955f7e9ab980be3) | [1869](https://github.com/Griggelor/VibeWeights/actions/runs/52144412828) | 7 + 3 |
+| EF3 | [5b92fc30](https://github.com/Griggelor/VibeWeights/commit/5b92fc30b6d9e3810ad37e15eb885bdb0e6685b1) | [1874](https://github.com/Griggelor/VibeWeights/actions/runs/52144609955) | 7 + 3 |
+| EF4 | [eec984ca](https://github.com/Griggelor/VibeWeights/commit/eec984ca020b8a2a00bf0eafc0b422de873d63be) | [1876](https://github.com/Griggelor/VibeWeights/actions/runs/52145067079) | 7 + 3 |
+
+Im lokalen Teilauszug liefen zuletzt 420 PT11-Tests mit Warnungen als Fehler. Alle acht lokalen Berichte einschließlich EF4 stimmten bytegleich mit den GitHub-Daten überein. Drei Versuche verwendeten auf GitHub die festgelegten R2-Originaldateien und prüften die Entfernung der Spenderdateien vor dem erneuten Empfangslauf. Die lokalen Ersatzvektoren für die Entwicklung der Schnittstellen gingen in keine Ergebnistabelle ein. Der Archivprüfer erkennt auch inhaltliche Änderungen an Kennzahlen mehrerer Versuche, wenn deren Dateiprüfsummen im lokalen Fehlerexperiment ebenfalls angepasst werden. Die eigentliche Herkunft belegen die referenzierten Jobs.
+
+Der letzte Lauf meldet einen Wartungshinweis. Die vorhandenen Actions für Checkout, Python-Einrichtung und Artefakte deklarieren Node 20. GitHub führte sie unter Node 24 aus. Beide Jobs liefen erfolgreich, die Aktualisierung der Action-Versionen bleibt getrennte Infrastrukturarbeit.
+
+**Fortsetzung.** [EG](BACKLOG.md#nächste-arbeitspakete) soll feststellen, ob eine bestätigte neue Fähigkeit gemessen an tatsächlichem Unterrichtsaufwand günstiger ist als direktes Lehren. Danach Überschneidungen, widerrufene Evidenz und spätere Änderungen mit Rücknahme prüfen. Zielhardware und unabhängige Lehrer fehlen. Die vorherigen Versuche bleiben als Referenz erhalten.
+
 ## PT11DU bis EA3 · 27. Dezember 2026
 
 [Ausgang d165dff1](https://github.com/Griggelor/VibeWeights/commit/d165dff123c7a57b450a213f982c16241672c6fa) · **27. Dezember 2026 · PT11DU bis EA3** · [Nachbau](COURSE11DU.md) · [Code 8347c2e2](https://github.com/Griggelor/VibeWeights/commit/8347c2e226065779e8baf0a126efa55dfb3c7825) · [1.801 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52132039262) · [Neun Messberichte](evidence/pt11/roles11du/index.json)
@@ -50,7 +93,7 @@ Der letzte Workflow protokolliert Warnungen zur Node-Version der vorhandenen Act
 
 **Abnahme der Anleitung.** Die Shell-Blöcke aus [COURSE11DU](COURSE11DU.md) liefen im lokalen Auszug erneut mit leerem Zielverzeichnis und geprüftem, bereits installiertem NumPy 2.3.5. Weitere 345 Tests in 14,502 Sekunden, vollständiger Aufbau, sechs lokale Berichte jeweils mit erneutem Prozess und bytegleichem Vergleich gegen das GitHub-Archiv. Das kleine Ladebeispiel bestätigte das richtige Paar, wies das unbeteiligte Paar zurück und stellte den Ausgangsleser wieder her. Die drei spenderabhängigen Berichte stammen aus den getrennten GitHub-Läufen. Alle ergänzten internen Dateiverweise wurden gegen den Auszug oder den vollständigen GitHub-Baum geprüft.
 
-**Nächster Versuch [PT11EB](BACKLOG.md#nächste-arbeitspakete).** Für dieselben Wörter und dieselben Personen den Unterschied zwischen einer Personenbeschreibung und einer beiläufigen Wiederholung lernen. Die neue Zuständigkeit gegen EA3 und den älteren Leser ohne Verweissuche prüfen. Neue Texte von anderer Hand und Fälle mit unvollständigem Verzeichnis vorher trennen.
+**Damaliger Versuch [PT11EB](BACKLOG.md#nächste-arbeitspakete).** Für dieselben Wörter und dieselben Personen den Unterschied zwischen einer Personenbeschreibung und einer beiläufigen Wiederholung lernen. Die neue Zuständigkeit gegen EA3 und den älteren Leser ohne Verweissuche prüfen. Neue Texte von anderer Hand und Fälle mit unvollständigem Verzeichnis vorher trennen.
 
 ## PT11DM bis PT11DT · 27. Dezember 2026
 

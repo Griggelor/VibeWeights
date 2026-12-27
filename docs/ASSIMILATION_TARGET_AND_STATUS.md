@@ -1,5 +1,15 @@
 # VibeWeights — Zielbild und Assimilationsstand
 
+**27. Dezember 2026 · PT11EB bis EF4** · [Nachbau](COURSE11EB.md) · [Code eec984ca](https://github.com/Griggelor/VibeWeights/commit/eec984ca020b8a2a00bf0eafc0b422de873d63be) · [1.876 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52145067079) · [Elf Messberichte](evidence/pt11/selection11eb/index.json)
+
+**Cale als Quelle für Rückfragen.** Im [dritten Wortversuch](PT11EF_RESULTS.md) stellten zwei Auslesestellen gemeinsam acht Fragen. Fünf der 24 gesuchten Verbindungen wurden bestätigt. Der Eingang allein fand vier, der erste vollständige Block drei. Bei acht frei beantworteten Fragen ergaben sich über 64 Zufallsauswahlen im Mittel 5,5 richtige Verbindungen. Die simulierten Ja-Nein-Antworten trafen erst nach Entfernen des Spenders ein. Die kombinierte Einheit belegt 685 Byte zusätzlich zum vorhandenen Leser. Das ist ein Befund über die Auswahl von Wortpaaren. Einen isolierten allgemeinen Denkkern, geringeren Gesamtaufwand oder eine automatische Übernahme belegt er nicht.
+
+Für das langfristige Ziel liefert der Versuch zwei getrennte Bausteine. [EB](PT11EB_RESULTS.md) lernt, wann eine andere Lesart hilfreich ist. [EF2](PT11EF_RESULTS.md) ergänzt eine zweite isolierte Einheit, ohne die Antworten der ersten zu ändern. Im EF3-Versuch wird die passende Wortbeziehung in eine kontrollierte Satzvorlage eingesetzt. Die Entscheidung über diese Vorlage stammt aus dem Versuchsaufbau. Es gibt keine automatische Veröffentlichung von Wissen oder Eingriffe in Kernwerte.
+
+**Nächster Versuch [PT11EG](BACKLOG.md#nächste-arbeitspakete).** Den Lerngewinn je tatsächlichem Aufwand gegen direkten Unterricht messen. Zuerst außerhalb der drei bekannten Wortlisten und mit einer unabhängigen Lehrperson prüfen. Anschließend auf konkurrierende Bedeutungen, Quellen und späteres Lernen ausweiten. Die erweiterte Kontrolle aus EF4 deckt alle 840 möglichen falschen Einzelverbindungen der dritten Liste ab. Bei einer einzigen festen Ablenkung konnten 792 davon unentdeckt bleiben. [Forschungsabgleich](TRANSFER_RESEARCH_11EF.md).
+
+### Vorherige Runde ab PT11DU
+
 **27. Dezember 2026 · PT11DU bis EA3** · [Nachbau](COURSE11DU.md) · [Code 8347c2e2](https://github.com/Griggelor/VibeWeights/commit/8347c2e226065779e8baf0a126efa55dfb3c7825) · [1.801 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52132039262) · [Neun Messberichte](evidence/pt11/roles11du/index.json)
 
 **Rollen und Verweise.** [DU](PT11DU_RESULTS.md) bewertet drei Personen zusammen. Mit einem vollständigen Verzeichnis ohne Rollenangaben gelingen 720 von 864 Berichten vollständig, zuvor 360. Die Berichte beruhen auf zwölf Vorlagen. Der [4.594 Byte große Zusatzkopf](PT11DZ_RESULTS.md) löst elf von zwölf neu formulierten Kontrastpaaren zu Reihenfolge, Rang und Lage. Auf der breiteren Probe DY gelang ihm nur ein vollständiges Paar von neun.
@@ -8,7 +18,7 @@
 
 **Entscheidung zu Cale.** [DX und DX2](PT11DX_RESULTS.md) nutzten den abgelösten ersten R2-Block mit Originalgewichten in NumPy. Der gemeinsame Leser verbesserte die lokale Obergrenze von zehn und zwölf gelösten Formen nicht. Der erste Übertragungsweg ergab zwangsläufig wieder die lokalen Gewichte. Beim zweiten Weg veränderten sich alle 32 Schüler durch Vorhersagen auf je 30 unbeantworteten Lehrangeboten. Nach Entfernen des Spenders stiegen die Kosten im Vergleich mit dem lokalen Kopf von 160 auf 187 und von 63 auf 91. Keine Standardschicht und kein neuer Standardlehrer. Den direkten nativen Zugriff als zuschaltbare Vergleichsmöglichkeit erhalten. Eine Übernahme allgemeiner Logik ist offen.
 
-**Nächster Versuch [PT11EB](BACKLOG.md#nächste-arbeitspakete).** Für dieselben Wörter und dieselben Personen den Unterschied zwischen einer Personenbeschreibung und einer beiläufigen Wiederholung lernen. Die neue Zuständigkeit gegen EA3 und den älteren Leser ohne Verweissuche prüfen. Neue Texte von anderer Hand und Fälle mit unvollständigem Verzeichnis vorher trennen.
+**Damaliger Versuch [PT11EB](BACKLOG.md#nächste-arbeitspakete).** Für dieselben Wörter und dieselben Personen den Unterschied zwischen einer Personenbeschreibung und einer beiläufigen Wiederholung lernen. Die neue Zuständigkeit gegen EA3 und den älteren Leser ohne Verweissuche prüfen. Neue Texte von anderer Hand und Fälle mit unvollständigem Verzeichnis vorher trennen.
 
 ### Vorherige Runde ab PT11DM
 
