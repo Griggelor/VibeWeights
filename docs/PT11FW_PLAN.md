@@ -1,0 +1,10 @@
+# PT11FW · Schützt ein höherer Mindestwert vor Fehlzusagen?
+
+Anschluss an [FS](PT11FS_PLAN.md) nach der ersten Messung. FS gewinnt netto gegen jede Konfliktnachfrage, lässt aber über beide Verläufe mehr falsche Antworten durch. Nur synthetische Arbeitskopien. Keine Aktivierung.
+
+**Hypothese.** Bei gleicher Auswahl der Drittstimme kann eine vorsichtigere Auswertung des bezahlten Urteils insbesondere bei geteilter Evidenz und jüngsten Qualitätswechseln falsche Antworten verhindern. Gegenhypothese ist, dass diese Vorsicht nur richtige Treffer verdrängt und die Kostenersparnis aufzehrt.
+
+- Neue Starts 640–671 mit denselben FG-Aufgaben, Preisen, Ausfällen, Profilen, Abhängigkeiten, Grenzen und beiden Identitätsbedingungen wie FS. Eigene Zufallsspuren für Qualitätswechsel und Namen. Alle Arme beginnen ohne Kalibrierung. Keine Lern- oder Schwellenwahl aus diesen Starts.
+- FS unverändert mit allen Kontrollen erneut rechnen. Die zusätzliche Sicherheitsregel verlangt für jede Zusage ein geschätztes Chancenverhältnis von mindestens 6 zu 1 anstelle von 4 zu 1, auch ohne Kauf. Sie verwendet **exakt dieselben** bezahlten Auskünfte und Bewertungen wie FS. Als Ablation die strengere Grenze nur bei Widerspruch anwenden. Alle Bewertungen bleiben richtig minus viermal falsch minus reale Kosten. Der Faktor sechs entspricht einer relativen Erhöhung der angenommenen Fehlerkosten um die Hälfte und ist eine Versuchsvorgabe.
+- Hauptziel in beiden Verläufen strikt weniger falsche Anwendungen als FS, höchstens so viele wie bei Nachfrage zu jedem bezahlbaren Konflikt und höheres Netto als alle ausführbaren FS-Kontrollen einschließlich dieser Konfliktwahl. Zusätzlich Netto mindestens so hoch wie FS. Die eingeschränkte Ablation entscheidet das Hauptziel nicht. Entgangene korrekte Anwendungen, geschützte Fehler, Ausgaben, Vorzeichen je Start und Ergebnis ohne die beiden besten Differenzen separat ausweisen. Feste Einzelpositionen als Diagnose.
+- Abbruch bei abweichenden FS-Käufen, Veränderungen an der Ratskopie, neu zugelassenen Antworten durch Verschärfung oder Budgetverletzung. Nur in FS vorab zugängliche Beobachtungen verwenden. Keine neue Speicherbehauptung.
