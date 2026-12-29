@@ -1,0 +1,85 @@
+{
+  "base": "456d433d3ceb662a7b5bac8d9ccbc225eca2a8e5",
+  "ci": 52484434496,
+  "date": "2026-12-29",
+  "fa2_plan": "9cb3099a4d5c06cfcac8f72aeac1ffa706d8c24e",
+  "files": {
+    "assess11fa": {
+      "bytes": 937973,
+      "sha256": "16732e64ea4277d8ef0c8bd1a6defc79731d30fac7525564b2acef8b91e4554d"
+    },
+    "ceiling11fd": {
+      "bytes": 1917,
+      "sha256": "9ebc961333693bcd9e93404d0f12883a6fc71e0c028834a2a17be62747f02ca2"
+    },
+    "confidence11fa2": {
+      "bytes": 694437,
+      "sha256": "7c2a397015b74297bef4f1968bdcb4ac87199233f7a9bc1a859a9772f26557af"
+    },
+    "head11fa": {
+      "bytes": 511,
+      "sha256": "07e7bcf08131b2f0b5a4a3bb6c29d3268fb5b64413f75aab9d9838641d8eaf88"
+    },
+    "inquiry11fb": {
+      "bytes": 3674,
+      "sha256": "c0e3befe25fdeec62a55c66e1a0aeb76273ab9410a2ee1c70f2dc8b2ece4a876"
+    },
+    "local11fd": {
+      "bytes": 23036,
+      "sha256": "8d413e4ddb169b26dd4fd7a146689f7995121c524328c71cfe6e75194d330cd1"
+    },
+    "pivot11fd": {
+      "bytes": 37726,
+      "sha256": "b1ae71a1a043935864e2be83217700155db01039ab8759fe68f831bc22e9cbb3"
+    },
+    "resume11fc": {
+      "bytes": 2627,
+      "sha256": "f5a760932b978a46e8c1060bc75ee93907d16574053a66d52181fdc3cb45f02d"
+    },
+    "review11fc": {
+      "bytes": 893,
+      "sha256": "a82ee4a787b9b6228c264fc897493f55910bdd5531a757523da6835de36df3b2"
+    }
+  },
+  "native": {
+    "artifact": 18127682959,
+    "download": {
+      "bytes": 2588964370,
+      "download_s": 9.836928324999999,
+      "rss_kib": 43192,
+      "stage": "download"
+    },
+    "expected": "b1ae71a1a043935864e2be83217700155db01039ab8759fe68f831bc22e9cbb3",
+    "jobid": 162360749305,
+    "runid": 52482624494,
+    "time": {
+      "full ek": 1.5092814220000008,
+      "full fresh": 1.511732262999999,
+      "full next": 1.4946215470000013,
+      "full probe": 1.470564214999996,
+      "part ek": 1.4746039710000005,
+      "part fresh": 1.510830967000004,
+      "part next": 1.4867667779999962,
+      "part probe": 1.4844184600000006,
+      "plan ek": 0.004332981999997543,
+      "plan fresh": 0.004293693000001042,
+      "plan next": 0.003923809999999861,
+      "plan probe": 0.004258781000000766,
+      "run ek": 0.2576921859999999,
+      "run fresh": 0.2658117880000006,
+      "run next": 0.24914639900000424,
+      "run probe": 0.2896682159999955,
+      "split ek": 0.0077957830000023876,
+      "split fresh": 0.007820110000000824,
+      "split next": 0.007554483999999917,
+      "split probe": 0.008293968000000262,
+      "train ek": 2.0900370600000002,
+      "train fresh": 2.407754849,
+      "train next": 2.1834639030000034,
+      "train probe": 2.482075255000005
+    }
+  },
+  "native_code": "0b32cee6919a2b00e8330fe9fdf7eee9e97e462b",
+  "plan": "da3238f94eb634d8b1039d0fcbe3632bf7abc4aa",
+  "tested": "8ef4a95a389c7c217fc30ed96ec97950e6dffdec"
+}
