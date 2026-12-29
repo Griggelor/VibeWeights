@@ -1,0 +1,79 @@
+{
+  "baseline": "37556d24da9bc2858c8bc7046377187dab582acd",
+  "branch": "research/pt11bo-inquiry",
+  "files": {
+    "alignment11gt.json": {
+      "bytes": 300207,
+      "sha256": "40bd9d1948eaf53aba1acfea51ec8251535a30309925186022c3c0172df8713e"
+    },
+    "fusion11gp2.json": {
+      "bytes": 252804,
+      "sha256": "cc4ef8ed39f85f700d0e4477b5f1f17333c94a786b885b506392b38357e56b22"
+    },
+    "grants11gy.json": {
+      "bytes": 226768,
+      "sha256": "05ebbe56e58eaabe54209ab07fd3de9be4741c5c8a0bb5b399b719fc28c4770e"
+    },
+    "groups11gv.json": {
+      "bytes": 107638,
+      "sha256": "eccaf388a7d97f4e8544d476d317390db64044d6ebba9454e5c740028733f558"
+    },
+    "inquiry11gs.json": {
+      "bytes": 110219,
+      "sha256": "4d024d084c06e70ea02bdba60c470c3ba9715b6d98f275056e112d92e32df9f8"
+    },
+    "ledger11gx.json": {
+      "bytes": 62743,
+      "sha256": "4d24ebcffa7e0e8602ec155d47401d10d0d4649f5a2a960c14fbd24f6bcf2c44"
+    },
+    "probe11gp.json": {
+      "bytes": 292428,
+      "sha256": "b0e285f5cb6771583e522146264900648d2e6d2515996ae914a12387f51d6d0d"
+    },
+    "regression.txt": {
+      "bytes": 4862,
+      "sha256": "3e9109b5afcb085fea28c35e23298460f46e074babf8ba15fff3fd76410c0c18"
+    },
+    "repeat11gq.json": {
+      "bytes": 108418,
+      "sha256": "c9e6a558500cebfcbc5e4be0072765522c9240adfbf1604bce04d6f48f4c4459"
+    },
+    "roles11gw.json": {
+      "bytes": 299193,
+      "sha256": "075fbe7d040bbb38bc633571ebf21995db55a455c1d5fdfbb5aa8e925afa8c57"
+    },
+    "signals11gr.json": {
+      "bytes": 57321,
+      "sha256": "c4b6639bc3f5efd7097b291524e91dbb7ae72fcf2d34857e730149eea9312edb"
+    },
+    "stress11gp2.json": {
+      "bytes": 54273,
+      "sha256": "7c1bca3486a3c3e55cf4f007c64467212e6c23ca923955def6d24344a3bd592e"
+    },
+    "value11gq.json": {
+      "bytes": 218323,
+      "sha256": "a336264376e3d3b938c236c29f15040e325ff94c06be310135af7bb926aa00f8"
+    },
+    "visibility11gu.json": {
+      "bytes": 281146,
+      "sha256": "3cfac2a4ac7243d0a503ee4ad92e2271502fdfa48f3cc96993fd4227e4def938"
+    }
+  },
+  "github_run": 52629438942,
+  "numpy": "2.3.5",
+  "plans": {
+    "GP GQ GR GS": "5ecb9a9b4d58495553a3a3a81be9a964c88a56eb",
+    "GP2": "7f0688012d2e071c25f8f34b682dce00e2783e15",
+    "GP2_STRESS": "0fcbd0f0da9872c8aca6fa32a5a143ab083cbd16",
+    "GQ_REPEAT": "dedcf274bef5e6e2caf7ccfadfac47461f939e9e",
+    "GT": "e47f369332c5e639168115f34b85cbd6095990fa",
+    "GU": "fba39d86291b7899d4af659ee49fb1d9b4d68983",
+    "GV GY": "1fa25d6d11090cdcda6672e8059798422ed4f839",
+    "GW": "597863fb4ad8f968727387d34c7f632a8bc2ba12",
+    "GX": "41a41391b5e1f35e35ef5f8e66ec9110c338c213"
+  },
+  "published": 0,
+  "python": "3.12",
+  "schema": "selection11gp-1",
+  "tested_code": "253382cf0f0d6f7710f579ad65622278ced4b4b1"
+}
