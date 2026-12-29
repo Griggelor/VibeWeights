@@ -54,22 +54,28 @@ class InitiativeTests(unittest.TestCase):
         excluded = {c.key for c in expected}
         with patch.object(study.fa,'exam',side_effect=AssertionError('early exam')), \
                 patch.object(study.fa,'request',return_value=None) as request:
-            arms,opts,left = study.freeze(seed,'stable','routine',parent,state,old,head)
+            arms,opts,left,record = study.freeze(seed,'stable','routine',parent,state,old,head)
         self.assertEqual(left, 6)
         self.assertTrue(excluded)
         self.assertFalse(excluded.intersection(o.case.key for o in opts))
         self.assertEqual(request.call_count,4*left)
         for call in request.call_args_list:
             self.assertNotIn(call.args[-2].key,excluded)
-        scores = study.score(seed,'routine',arms,opts,left)
+        scores = study.score(seed,'stable','routine',arms,opts,left,record)
         for name,row in scores.items():
             self.assertEqual(row['missing'],0 if name=='stop' else left)
             self.assertEqual(row['net']-scores['stop']['net'],4*row['caught']-row['lost'])
         self.assertEqual(parent.pack(), original)
         # A retained model paired with the wrong questions must not pass.
         arms['initiative'] = (*arms['stop'][:2],*arms['initiative'][2:])
+        changed = study.record(seed,'stable','routine',arms,opts,left)
         with self.assertRaises(ArithmeticError):
-            study.score(seed,'routine',arms,opts,left)
+            study.score(seed,'stable','routine',arms,opts,left,changed)
+        # Replacing a paid negative verdict by a positive one and returning
+        # the unchanged model looks self-consistent unless the host pinned it.
+        arms['initiative'] = (*arms['stop'][:2], (opts[0].case.key,), (True,))
+        with self.assertRaisesRegex(ValueError, 'different frozen trial'):
+            study.score(seed,'stable','routine',arms,opts,left,record)
 
     def test_spent_all_or_already_disputed(self):
         o = option('a')

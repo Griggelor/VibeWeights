@@ -1,5 +1,6 @@
-"""Use FA2 change left over to inspect answered questions without complaints."""
+"""Use the unspent FA2 budget to inspect answered questions without complaints."""
 from collections import Counter
+from dataclasses import astuple
 import json
 
 from vibeweights.assess11fa import Case, PRICE, encode, pin
@@ -103,10 +104,21 @@ def freeze(seed, group, p, parent, state, old, head):
         arms[name] = (raw,pin(raw),tuple(o.case.key for o in selected),replies)
     if base.pack()!=arms['stop'][0]:
         raise ArithmeticError('changed original')
-    return arms, options, left
+    return arms, options, left, record(seed, group, p, arms, options, left)
 
 
-def score(seed, profile, arms, options, left):
+def record(seed, group, profile, arms, options, left):
+    # The host retains this digest from freeze(), independently of the
+    # mutable score inputs. Council.unpack checks the actual model bytes.
+    return pin(encode(['vw-fe-trial-1', seed, group, profile, left,
+                       [astuple(o) for o in options],
+                       {name:trial[1:] for name,trial in arms.items()}]))
+
+
+def score(seed, group, profile, arms, options, left, expected_record):
+    if (set(arms)!=set(ARMS)
+            or record(seed,group,profile,arms,options,left)!=expected_record):
+        raise ValueError('different frozen trial')
     ep = fa.ep
     counts = fa.exam(seed, profile)
     base = Council.unpack(*arms['stop'][:2])
@@ -154,8 +166,8 @@ def run():
         for g in fa.TEACHING:
             parent,state,binding = fa.history(g,seed)
             frozen = {p:freeze(seed,g,p,parent,state,old,head) for p in fa.PROFILES}
-            for p,(arms,options,left) in frozen.items():
-                values = score(seed,p,arms,options,left)
+            for p,(arms,options,left,expected) in frozen.items():
+                values = score(seed,g,p,arms,options,left,expected)
                 rows.append(dict(seed=seed,group=g,profile=p,binding=binding,
                                  available=len(options),prior=fa.LIMIT-left,arms=values))
     means = {a:sum(r['arms'][a]['net'] for r in rows)/len(rows) for a in ARMS}
