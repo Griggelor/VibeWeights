@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-29",
+  "base": "afaae656f7ce77d74850daf2b653a8023884f64f",
+  "plan": "f471b60d36e7ed721bb6990415a307522f6eb977",
+  "poolplan": "194c3461992c9909338e93c7288851103b23065f",
+  "bridgeplan": "1d2dc9d31d8997a28c0735aa98c43a72e4fc0327",
+  "gc": "ef7b7943909a7f933ac05f01d9cefd3737e2e892",
+  "gd": "c533f6f52ab7a8cd24bd98f48f87df26881e6085",
+  "ge": "e1c84cff34805c91ee329d718fdf1fad02a9c4ef",
+  "ci": {
+    "gc": 52618487989,
+    "gd": 52618638113,
+    "ge": 52619049590
+  },
+  "files": {
+    "bridge11ge.json": {
+      "bytes": 508487,
+      "sha256": "012cd0ec415b8a04a728bb8a6fe35fd3852cb0795f72e65b53918cc2b4731ccf"
+    },
+    "choice11gc.json": {
+      "bytes": 313116,
+      "sha256": "bf956632c03b5becc9aa6360b938976e6b3d67afd7582e35ac69a0bbb771ae25"
+    },
+    "local11gd.json": {
+      "bytes": 105057,
+      "sha256": "7c19943664d0bc19000d203613b0b1ef9519e3ca2e082cf43857b9c057ef390c"
+    },
+    "model11gc.json": {
+      "bytes": 1659,
+      "sha256": "4c03e69b8751fd90ca34632e99904421c21b6d0c840f6372e0dde75b0d0e4ea9"
+    },
+    "model11gd.json": {
+      "bytes": 410,
+      "sha256": "afa31d22a0dc5689294404f7dd00598d4be3cc5f3a424b007f00c42e6243cee1"
+    },
+    "pool11gc.json": {
+      "bytes": 203717,
+      "sha256": "5f3e86438ba37bfca7753c80e3a4db73fad6fe870feeebe823e130a84d35df59"
+    },
+    "trace11gc.json": {
+      "bytes": 45240,
+      "sha256": "0003d5a543da267a3359ee0bc41484a6610260a44903e291c8e0c86aa7eb4dd8"
+    },
+    "training11gc.json": {
+      "bytes": 32366,
+      "sha256": "b71bea750cc8c123e2e262f922147bcbd9fabaeb45547799d31ef0df43c33048"
+    },
+    "transfer11ge.json": {
+      "bytes": 113375,
+      "sha256": "ff62270fab37b2cbf203d4a84c2b75fe9e5b2ef996524b8fa7334b3700c9e73a"
+    },
+    "regression.txt": {
+      "bytes": 4343,
+      "sha256": "3e092948a3f53c3e86ed5232cbddf8024df2bb9ed47c1d58c4b0dffe0104c4a5"
+    }
+  }
+}
