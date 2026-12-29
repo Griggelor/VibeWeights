@@ -15,6 +15,9 @@ else:
 
 fa, fe = ff.fa,ff.fe
 REFERENCE = '3ec1f311f5e813ac24aa304e5fd5ca6656bae72c0a8dd407ebafb1edda2b642c'
+# Bind the actual pre-contact examples to the reviewed execution of FF.
+# Equal costs do not imply equal purchases.
+EXAMPLES = '62405fc145e8e73496f017d4ff1accb5747e9f439710118873c1a207312817d7'
 SEEDS = range(320,368)
 ARMS = ('fe','split','joint','matched')
 COSTS = (2,4,8)
@@ -28,12 +31,17 @@ def prepare(old,head,cases,options,seed):
     return {k:plans[k] for k in ARMS},features
 
 
+def check_inputs(inputs, expected=EXAMPLES):
+    if pin(encode(inputs)) != expected:
+        raise ValueError('different calibration inputs or decisions')
+
+
 def fit(old, head):
     raw = (Path(__file__).resolve().parents[1]/'docs/evidence/pt11/allocation11ff/shared11ff.json').read_bytes()
     if pin(raw)!=REFERENCE:
         raise ValueError('wrong calibration report')
     rows = iter(json.loads(raw)['rows'])
-    examples,cost = [],0
+    examples,inputs,cost = [],[],0
     for seed in ff.SEEDS:
         for group in fa.TEACHING:
             parent,state,binding = fa.history(group,seed)
@@ -44,6 +52,8 @@ def fit(old, head):
                 cases = fa.notices(seed,p,parent,state)
                 options = fe.pool(state,frozenset(c.key for c in cases))
                 plans,features = prepare(old,head,cases,options,seed)
+                inputs.append([list(map(astuple,cases)),list(map(astuple,options)),
+                               plans['joint'],plans['split'],features])
                 a,b = (row['arms'][k] for k in ('joint','split'))
                 for k,score in (('joint',a),('split',b)):
                     if sum(PRICE[x] for x in plans[k])!=score['paid']:
@@ -52,6 +62,7 @@ def fit(old, head):
                 examples.append((features,tuple(a['regular'][i]-b['regular'][i] for i in (0,1))))
     if next(rows,None) is not None:
         raise ValueError('extra examples')
+    check_inputs(inputs)
     return Strategy.fit(examples),cost
 
 

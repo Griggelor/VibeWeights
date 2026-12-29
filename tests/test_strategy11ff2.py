@@ -42,6 +42,13 @@ class StrategyTests(TestCase):
         with self.assertRaises(ValueError):
             Strategy.fit([])
 
+    def test_equal_cost_can_hide_an_exchanged_question(self):
+        actions = [('check','keep'), ('keep','check')]
+        expected = lab.pin(lab.encode(actions))
+        lab.check_inputs(actions,expected)
+        with self.assertRaises(ValueError):
+            lab.check_inputs(actions[::-1],expected)
+
     def test_subset_cost_and_earliest_decision(self):
         old = Head(((0.,)*12,)*3,(1,1,1))
         own = Initiative((1.,)+(0.,)*9)
