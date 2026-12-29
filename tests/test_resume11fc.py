@@ -36,6 +36,22 @@ class ResumeTests(unittest.TestCase):
     def bind(self):
         return self.r.bind(self.v, self.pin, b'hold')
 
+    def test_ignored_fc_write_rolls_back_ex_withdrawal(self):
+        before = self.bind()
+        with self.c._authority() as (db, _, _):
+            db.execute("CREATE TRIGGER skip BEFORE INSERT ON assessment11fc BEGIN SELECT RAISE(IGNORE); END")
+        with self.assertRaises(ValueError):
+            self.r.withdraw(before)
+        self.assertEqual(self.r.read(), before)
+
+    def test_ignored_ex_write_cannot_clear_review(self):
+        before = self.bind()
+        with self.c._authority() as (db, _, _):
+            db.execute("CREATE TRIGGER skip BEFORE UPDATE ON course BEGIN SELECT RAISE(IGNORE); END")
+        with self.assertRaises(ValueError):
+            self.r.withdraw(before)
+        self.assertEqual(self.r.read(), before)
+
     def test_detach_aba_and_revision(self):
         known = Reader(self.c)
         self.assertEqual(known.observe(), (self.v.portfolio, 'verified'))
@@ -142,11 +158,31 @@ class ResumeTests(unittest.TestCase):
 
     def test_error_after_ex_update_rolls_back_both(self):
         bound = self.bind()
+        cache = self.c.local/'course11er.json'
+        old = cache.read_bytes()
         with sqlite3.connect(self.c.path) as db:
             db.execute("""CREATE TRIGGER stop BEFORE INSERT ON assessment11fc
                           BEGIN SELECT RAISE(ABORT,'fault'); END""")
         with self.assertRaisesRegex(sqlite3.IntegrityError, 'fault'):
             self.r.withdraw(bound)
+        # FC is now checked before the tentative cache write.
+        self.assertEqual(cache.read_bytes(), old)
+        recovered = Resume(lab.registry(self.root), verify).read()
+        self.assertFalse(recovered.portfolio.repaired)
+        self.assertEqual(recovered, bound)
+
+    def test_error_after_cache_publication_still_repairs_on_restart(self):
+        from unittest.mock import patch
+        bound = self.bind()
+        publish = self.c._cache
+
+        def fail_after_write(state, events):
+            if publish(state, events):
+                raise OSError('injected after cache')
+
+        with patch.object(self.c, '_cache', side_effect=fail_after_write):
+            with self.assertRaisesRegex(OSError, 'injected after cache'):
+                self.r.withdraw(bound)
         recovered = Resume(lab.registry(self.root), verify).read()
         self.assertTrue(recovered.portfolio.repaired)
         self.assertEqual(self.r.read(), bound)

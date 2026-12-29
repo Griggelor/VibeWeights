@@ -331,6 +331,14 @@ class Course:
             raise ValueError('changed plan or damaged journal')
         return state, events
 
+    @staticmethod
+    def _store(db, raw, tip):
+        # SQLite RAISE(IGNORE) may silently skip a write. Check its effect
+        # while rollback is still possible and before publishing a cache.
+        db.execute('UPDATE course SET raw=?,tip=? WHERE id=1', (raw, tip))
+        if db.execute('SELECT raw,tip FROM course WHERE id=1').fetchone() != (raw, tip):
+            raise ValueError('course journal did not advance')
+
     def _run(self, event=None):
         with self._authority() as (db, raw, tip):
             state, events = self._verified(raw, tip)
@@ -342,7 +350,7 @@ class Course:
             state.apply(event)
             events.append(event)
             raw = _pack(events)
-            db.execute('UPDATE course SET raw=?,tip=? WHERE id=1', (raw, state.tip))
+            self._store(db, raw, state.tip)
             self._cache(state, events)
             db.commit()
             return True if event[0] == 'submit' else state.snapshot(repaired)

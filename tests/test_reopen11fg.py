@@ -30,6 +30,24 @@ class ReopenTests(unittest.TestCase):
         self.v = Vault(root/'host',root/'work',self.basis,self.policy)
         self.v.create()
 
+    def test_unwritten_observation_not_reported_as_held(self):
+        from contextlib import closing
+        with closing(self.v._connect()) as db, db:
+            db.execute("CREATE TRIGGER skip BEFORE UPDATE ON heads BEGIN SELECT RAISE(IGNORE); END")
+        with self.assertRaises(ValueError):
+            self.v.append(self.basis,FIRST)
+        self.assertEqual(self.v.read(),self.basis)
+
+    def test_unwritten_closure_cannot_start(self):
+        from contextlib import closing
+        with closing(self.v._connect()) as db, db:
+            db.execute("CREATE TRIGGER skip BEFORE INSERT ON heads BEGIN SELECT RAISE(IGNORE); END")
+        v = Vault(self.v.host,self.v.work,replace(self.basis,closed=9),self.policy)
+        with self.assertRaises(ValueError):
+            v.create()
+        with self.assertRaises(ValueError):
+            v.read()
+
     def test_only_a_new_independent_observation_can_reopen(self):
         self.assertFalse(self.policy.hold(self.basis))
         for event in (replace(FIRST,evidence='original'),replace(FIRST,observed=10),

@@ -36,6 +36,14 @@ class Recovery(unittest.TestCase):
     def reply(q, y):
         return q, y, sign(lab.KEYS[q.teacher], q, y)
 
+    def test_silently_discarded_reservation(self):
+        with self.c._authority() as (db, _, _):
+            db.execute("CREATE TRIGGER skip BEFORE UPDATE ON course BEGIN SELECT RAISE(IGNORE); END")
+        with self.assertRaises(ValueError):
+            self.c.reserve(0, 'anna', 'eo')
+        again = self.open().read()
+        self.assertEqual((again.revision, again.pending, again.repaired), (0, None, False))
+
     def test_pending_revoke_regain_and_cost(self):
         q = self.c.reserve(0, 'anna', 'eo')
         old = (self.c.local/'course11er.json').read_bytes()

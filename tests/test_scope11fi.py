@@ -22,6 +22,14 @@ class ScopeTests(unittest.TestCase):
         self.scope = Scope(self.group)
         self.start = self.scope.read(self.reg)
 
+    def test_ignored_release_cannot_claim_success(self):
+        before = self.scope.bind(self.reg, self.start)
+        with self.reg._authority() as (db, _, _):
+            db.execute("CREATE TRIGGER skip BEFORE INSERT ON scope11fi BEGIN SELECT RAISE(IGNORE); END")
+        with self.assertRaises(ValueError):
+            self.scope.detach(self.reg, before)
+        self.assertEqual(self.scope.read(self.reg), before)
+
     def test_group_reversed_targeted_keep_release_and_detach(self):
         before = self.reg.read()
         both = self.scope.bind(self.reg, self.start)

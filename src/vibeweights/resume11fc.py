@@ -47,8 +47,11 @@ def _save(db, portfolio, version, member=None, payload=b''):
         revision INTEGER NOT NULL, tip TEXT NOT NULL, member TEXT,
         payload BLOB NOT NULL, stamp TEXT NOT NULL)''')
     fields = (version, portfolio.revision, portfolio.tip, member, payload)
-    db.execute('INSERT OR REPLACE INTO assessment11fc VALUES(1,?,?,?,?,?,?)',
-               (*fields, _stamp(*fields)))
+    record = (*fields, _stamp(*fields))
+    db.execute('INSERT OR REPLACE INTO assessment11fc VALUES(1,?,?,?,?,?,?)', record)
+    actual = db.execute('SELECT version,revision,tip,member,payload,stamp FROM assessment11fc WHERE id=1')
+    if actual.fetchone() != record:
+        raise ValueError('assessment did not advance')
     return View(portfolio, version, member, payload, 'verified') if member else View(portfolio, version)
 
 
@@ -153,6 +156,7 @@ class Resume:
                     raise ValueError('reused evidence')
             else:
                 raise ValueError('unknown assessment operation')
-            db.execute('UPDATE course SET raw=?,tip=? WHERE id=1', (_pack(events), state.tip))
+            course._store(db, _pack(events), state.tip)
+            view = _save(db, state.snapshot(s.repaired), version)
             course._cache(state, events)
-            return _save(db, state.snapshot(s.repaired), version)
+            return view

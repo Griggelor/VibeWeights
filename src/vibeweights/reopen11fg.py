@@ -216,8 +216,10 @@ class Vault:
         with closing(self._connect()) as db, db:
             db.execute('CREATE TABLE IF NOT EXISTS heads (key TEXT PRIMARY KEY, rev INTEGER, tip TEXT, policy TEXT)')
             self._write(self.basis)
-            db.execute('INSERT INTO heads VALUES(?,0,?,?)',
-                       (self.key,self.key,pin(encode(astuple(self.policy)))))
+            inserted = db.execute('INSERT INTO heads VALUES(?,0,?,?)',
+                                  (self.key,self.key,pin(encode(astuple(self.policy)))))
+            if inserted.rowcount != 1 or self._read(db) != self.basis:
+                raise ValueError('closure not recorded')
         return self.basis
 
     def _write(self, timeline):
@@ -277,4 +279,6 @@ class Vault:
             self.policy.hold(child)  # Reject uncalibrated voices before publication.
             tip = self._write(child)
             db.execute('UPDATE heads SET rev=?,tip=? WHERE key=?',(child.revision,tip,self.key))
+            if self._read(db) != child:
+                raise ValueError('observation not recorded')
         return child

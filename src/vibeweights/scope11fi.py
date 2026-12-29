@@ -131,8 +131,10 @@ class Scope:
                 db.execute('''CREATE TABLE IF NOT EXISTS scope11fi(
                     id INTEGER PRIMARY KEY CHECK(id=1), version INTEGER NOT NULL,
                     tip TEXT NOT NULL, payload BLOB NOT NULL, stamp TEXT NOT NULL)''')
-                db.execute('INSERT OR REPLACE INTO scope11fi VALUES(1,?,?,?,?)',
-                           (view.version, tip, body, view.stamp))
+                record = (view.version, tip, body, view.stamp)
+                db.execute('INSERT OR REPLACE INTO scope11fi VALUES(1,?,?,?,?)', record)
+                if _load(db) != record:
+                    raise ValueError('scope did not advance')
                 return view
             if occupied:
                 return Snapshot(s, version, fc_version, 'rejected', stamp)
