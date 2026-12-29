@@ -150,7 +150,7 @@ def perform(seed, group, profile, parent, cases, decisions):
     return result,replies
 
 
-def fit():
+def fit(*, capture=None):
     records = []
     cost = missing = 0
     for seed in CALIBRATION:
@@ -168,6 +168,8 @@ def fit():
                 out = child.ask(ep.SCOPE,ep.ROOTS[c.world],c.cue,*ep.TERMS).answer
                 reward = 0 if out is None else 1 if out==current(seed,p,turn_of(c.cue),c.key) else -4
                 records.append((c,a,reward))
+                if capture is not None:
+                    capture(seed, records[-1])
     head = Head.fit(records)
     return head,dict(episodes=len(CALIBRATION)*len(TEACHING),counts=head.samples,
                      spent=cost,missing=missing,pin=pin(head.pack()))
@@ -213,7 +215,7 @@ def exam(seed,p):
     return [Counter(ev.visits(seed,t,'stable',97)) for t in range(ep.TURNS)]
 
 
-def assess(parent,model,seed,p,sheet,arm,rows,reader):
+def assess(parent,model,seed,p,sheet,arm,rows,reader,*,first=SEEDS.start):
     cases = tuple(Case(*c) for c in sheet['cases'])
     actions,replies = arm['actions'],arm['replies']
     by_key = {c.key:(c,a,r) for c,a,r in zip(cases,actions,replies,strict=True)}
@@ -271,7 +273,7 @@ def assess(parent,model,seed,p,sheet,arm,rows,reader):
                     m['stopped' if after is None else 'repaired'] += 1
             k = 'open' if after is None else 'right' if after==truth else 'wrong'
             m[k] += counts[w,q]
-            if seed==SEEDS.start:
+            if seed==first:
                 for i in (0,1):
                     result = ep.event(reader,model,w,q,truth,i)
                     if result!={'right':'hit','open':'absent','wrong':'wrong'}[k]:
