@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11GB](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11GC](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11GE](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11GF](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -47,6 +47,15 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 6. **Skalierung messen.** Übertragene Bytes, aktiven und ausgelagerten Speicher, Reserve, Lern- und Prüfzeit, Energie, Latenz, Auskünfte und Zahl der tatsächlich berechneten Köpfe getrennt erfassen. Bei wachsender Population auch selektives Laden und den Preis der Suche nach dem passenden Kopf prüfen.
 
 ## Einstieg für den nächsten Chat
+
+**29. Dezember 2026 · PT11GC, GD und GE** · [Nachbau und Ergebnisse](COURSE11GC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/e1c84cff34805c91ee329d718fdf1fad02a9c4ef) · [2.404 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52619049590) · [Archiv](evidence/pt11/choice11gc/index.json)
+
+1. Für den Bedarfsversuch die [GC-Köpfe](evidence/pt11/choice11gc/model11gc.json) und für die Nachfrageprognose die unveränderten FY-Gewichte verwenden. [GC](PT11GC_RESULTS.md) bewertet zusätzliche bezahlte Fragen gegenüber dem bestehenden freien Zustand. Alle früheren Erstkäufe blieben fest. Der Versuch mit zwei gleichzeitig offenen Aufgaben prüft eine echte Konkurrenz um dieselben Mittel. Unbenutzte Starts in dieser Reihe ab 816.
+2. [GD](PT11GD_RESULTS.md) behält für die Anwendung lokale Bewertungen ohne Unterrichtsverlauf. Die direkte Auswertung der beobachteten Erträge ist in dieser Grammatik sehr stark. Die gelernte Wahrscheinlichkeitsaussage gilt bedingt auf aussagekräftige Rückmeldungen. Bei der Übertragung mit dem besten lokalen Stand nach eigenem Weiterlernen vergleichen.
+3. [GE](PT11GE_RESULTS.md) übernimmt vorzeichenbehaftete Ertragssummen mit zwei Nutzbytes pro Tätigkeit und Quelle. Die Empfängerkennung ist unabhängig von der Versuchswelt. Externe Belege binden Lieferung und Rückmeldungen an den passenden Empfängerstand. 419 Beiträge waren nach weiterem Lernen bereits entzogen. Weitere 349 wurden einzeln entfernt, 188 bei einer noch wirksamen zweiten Quelle derselben Tätigkeit. Alle 768 Vergleiche mit dem Verlauf ohne diesen Beitrag stimmen. Der Host muss Herkunft und Revisionen weiterhin verlässlich bestätigen.
+4. Die Zusatzprüfung bis Start 14544 behandelt eine Tätigkeit ohne eigene Beobachtungen. Import gewinnt bei übertragbarer Quellengüte 133 Treffer, einfache Quellenwahl 169. Gezielte eigene Erkundung gewinnt insgesamt 891. Für [GF](BACKLOG.md#nächste-arbeitspakete) auch unzugänglichen eigenen Unterricht testen und die verlorenen bekannten Anwendungen gegen den Zusatznutzen halten. Die sieben deutschen Gruppen bleiben Entwicklungsdaten. Die [frühere native Prüfung](PT11FN2_RESULTS.md) bleibt separat. Keine Freigabe der aktiven Population, des Weltbildkerns oder eines Cale-Imports.
+
+### Vorherige Übergabe ab PT11FR
 
 **29. Dezember 2026 · PT11FR bis GB** · [Nachbau und Ergebnisse](COURSE11FR.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/1cbc6d7bef89a0d804f95a8377e243fb0f2a1fae) · [2.356 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52610594652) · [Elf Berichte und drei Lernprodukte](evidence/pt11/demand11fr/index.json)
 
