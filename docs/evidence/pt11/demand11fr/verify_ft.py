@@ -94,3 +94,21 @@ def verify(report):
 if __name__ == '__main__':
     data = json.loads(Path(__file__).with_name('meaning11ft.json').read_bytes())
     print(verify(data))
+    paths = [('replay',),('goal',),('delta',0),('trials',0,'reverse'),
+             ('trials',0,'lessons'), ('trials',0,'weights','heute'),
+             ('trials',1,'cases',0,5),('trials',2,'cases',1,4,0),
+             ('trials',15,'totals','learned','right')]
+    for path in paths:
+        damaged = json.loads(json.dumps(data))
+        target = damaged
+        for key in path[:-1]:
+            target = target[key]
+        old = target[path[-1]]
+        target[path[-1]] = (not old if type(old) is bool else
+                            old + 1 if type(old) is int else old + 'x')
+        try:
+            verify(damaged)
+        except ValueError:
+            continue
+        raise RuntimeError(f'accepted damaged FT report at {path}')
+    print('mutations', len(paths))

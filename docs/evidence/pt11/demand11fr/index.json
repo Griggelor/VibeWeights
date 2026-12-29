@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-29",
+  "base": "7fa474bb454db70641df95e12184a213160308d3",
+  "plans": {
+    "FR-FU": "134b481ba1075b65b49bf7e97c2d5b169d6ff862",
+    "FV": "9b27bd9ab745682083ad5990a4bed6a7e8360449",
+    "FV-cost": "6fa952d3936b6fc466cfc242f15522a375e0f998",
+    "FW": "fad33ccac8f5027f7775a64d5b12a6145283f1c0",
+    "FX": "7e59fe7cd39237b3d8c82f538cfc8f9265ad94ed",
+    "FY": "9ab68c236ca5f350b7c7be5e24b751d25a60bd1d",
+    "FZ": "5f1a78bfde3f3282da5be6f739c0d945f10b44e4",
+    "GA": "fb2d731764743d7ef2774d03696abc2334f893b8",
+    "GB": "b88396c334391861a6ae2fdbaebdfd1bc11d4eb5"
+  },
+  "maintenance": "fba56b68812462731f2062712a29de9fed69811b",
+  "ci_maintenance": 52608851520,
+  "stage": "c489db70bf383e0366ec2ebe1b53f64d5caf0ed6",
+  "ci_stage": 52609904545,
+  "tested": "1cbc6d7bef89a0d804f95a8377e243fb0f2a1fae",
+  "ci": 52610594652,
+  "files": {
+    "caution11fw.json": {
+      "bytes": 27508,
+      "sha256": "165e537244867107f33e04dee73bf360e16b3d4d1a8da66c7dd4dd09f434c9e8"
+    },
+    "demand11fr.json": {
+      "bytes": 31762,
+      "sha256": "01084d96d94925276adae10b5ae7abfe63f95c483dc4dafde75195aae084e02d"
+    },
+    "filter11ga.json": {
+      "bytes": 13371,
+      "sha256": "ae4bf1f083f99cda072d0e2623d92bd56c64c541bcea07920f4ceca16d415942"
+    },
+    "forecast.json": {
+      "bytes": 253,
+      "sha256": "97e12ba5cb7ddeb13340ce3c0a55726294e75f6d0b4de1e0b51550a695790c6b"
+    },
+    "meaning11ft.json": {
+      "bytes": 35170,
+      "sha256": "8333d202d6cef817b69bf80b37618558303c3961b8b584c91e65f7c54060949a"
+    },
+    "models.json": {
+      "bytes": 2439,
+      "sha256": "2bd47061e621fb55082cf1ea6c072a55ad23fd73776c5f52c25282dd08c4c685"
+    },
+    "partial11fz.json": {
+      "bytes": 11956,
+      "sha256": "0d4cda1c2a60b76d8a9c3d8c1d84c238ee10b4936444985616cb76faead03276"
+    },
+    "reallocate11fy.json": {
+      "bytes": 31743,
+      "sha256": "435f013323f971b90fff7e7b43995a5388c798e5960a20d5e7e46bd4bb52038d"
+    },
+    "reserve11fx.json": {
+      "bytes": 43019,
+      "sha256": "402e3612ce56273199cd9c5eccd5fbf05fe212c86fd4589392a9b95e590c3782"
+    },
+    "retarget11gb.json": {
+      "bytes": 23538,
+      "sha256": "6122abc0c9db63731f4801df5887124d012d61dba77f8bf00a972a4e19a9921b"
+    },
+    "sources11fs.json": {
+      "bytes": 24146,
+      "sha256": "8ae30b07ef2e7122e2bfbb7224f24c7a938f98663fe6a7b2d138b1b2652c3327"
+    },
+    "transfer11fu.json": {
+      "bytes": 45058,
+      "sha256": "7acc5237afc3bb14d69cdc584ff1dc0d8ad470fa15a199a3c265fa7c542b66e1"
+    },
+    "transfer11fv.json": {
+      "bytes": 61585,
+      "sha256": "c431286d9cfc53cbd0299726cbfdb7acb2351b38a5c4c8cfdce4f27a3656100a"
+    },
+    "weights.json": {
+      "bytes": 485,
+      "sha256": "0a286e55434969f32c3b8efcfa58db32509d966921ddcb24f147f3ce2e95f1bd"
+    }
+  },
+  "regression": {
+    "sha256": "5ceeea5cf8190b240ab4043fccfdf9add0db48215ae04f0eb95f3a93864da02f",
+    "modules": 250
+  }
+}
