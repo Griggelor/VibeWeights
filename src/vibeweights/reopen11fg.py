@@ -7,7 +7,6 @@ or discarded without rolling back that head. All answers remain in the council.
 from collections import Counter
 from contextlib import closing
 from dataclasses import astuple, dataclass, replace
-from math import fsum, log
 from pathlib import Path
 import os
 import sqlite3
@@ -179,16 +178,16 @@ class Reliability:
             return False
         sources = dict(self.sources)
         wrong,right = self.prior
-        odds = [log((right+1)/(wrong+1))]
+        numerator, denominator = right+1, wrong+1
         for event in live:
             if event.source not in sources:
                 raise ValueError('uncalibrated witness')
             row = sources[event.source]
             a = int(event.agrees)
-            odds.append(log((row[2+a]+1)/(sum(row[2:])+2)))
-            odds.append(-log((row[a]+1)/(sum(row[:2])+2)))
-        # Utility of keeping = P(right) - 4*P(wrong).
-        return fsum(odds)<log(4.)
+            numerator *= (row[2+a]+1)*(sum(row[:2])+2)
+            denominator *= (row[a]+1)*(sum(row[2:])+2)
+        # Keep at zero utility. Integer products preserve exact 4:1 ties.
+        return numerator < 4*denominator
 
 
 class Vault:

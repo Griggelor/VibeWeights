@@ -73,3 +73,25 @@ class NativeSelection(unittest.TestCase):
                 self.assertEqual(row['chosen'],sum(result['panels'][p]['budgets'][budget]
                     ['arms'][key]['right'] for p,key in zip(experiment.PANELS,picked,strict=True)))
                 self.assertLessEqual(row['chosen'],row['oracle'])
+
+    def test_historical_fd_anchor_counterexample(self):
+        """Freeze only the old FD reference. Future challengers may revise these anchors."""
+        fd,ek = experiment.fd,experiment.ek
+        for panel,word,target in (('atelier','das','fotografie'),('hafen','am','logistik')):
+            pool,teacher,exam = fd.ey.lesson11ek.split(Path(experiment.__file__).parent,panel)
+            prefix = fd.prefix(pool,lambda i,q:fd.reply(teacher,q))
+            self.assertIn((word,target,2),prefix.initial.weights)
+            self.assertEqual(teacher['words'][word],'ambiguous')
+            public = dict(pool=pool,paid=[r.answer for r in prefix.log])
+            raw,row = experiment.fj.continuation(public,'none',{},'bits',lambda q:fd.reply(teacher,q))
+            recipient = ek.Council.unpack(raw,row['model'])
+
+            def answer(text):
+                return recipient.ask('inquiry',text,ek.CUES[0],ek.TERMS[0],ek.TERMS[1]).expert
+
+            errors = [(s,y) for s,y,_ in exam['reserve'] if answer(s) and answer(s)!=y]
+            self.assertEqual(len(errors),4)
+            self.assertEqual(sum(y is None for _,y in errors),2)
+            for s,_ in errors:
+                self.assertEqual(answer(s),target)
+                self.assertIsNone(answer(' '.join(t for t in s.split() if t!=word)))

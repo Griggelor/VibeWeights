@@ -156,6 +156,23 @@ class ReopenTests(unittest.TestCase):
         self.assertIsNone(results[1][2])
         self.assertEqual(results[3][2:],results[-1][2:])
 
+    def test_exact_cost_boundary_keeps_the_answer(self):
+        # Four errors, four successes. For each witness the probability
+        # of yes is 2/6 given success and 1/6 given error. Odds = 1*2*2.
+        outcomes = [(False,False)]*4 + [(True,False)]*3 + [(True,True)]
+        examples = [(a,(('first',v),('second',v))) for a,v in outcomes]
+        one = self.basis.advance(0,Event('first','one',11,True))
+        both = one.advance(1,Event('second','two',12,True))
+        args = study.ep.SCOPE,study.ep.ROOTS[self.case.world],self.case.cue
+        expected = self.p.ask(*args,*study.ep.TERMS)
+        self.assertIsNotNone(expected.answer)
+        # Additional resolved cases without votes change only the prior.
+        for extra,hold in [([(False,())],True),([],False),([(True,())],False)]:
+            with self.subTest(extra=extra):
+                policy = Reliability.fit(examples+extra)
+                actual = both.ask(self.p,policy,*args)
+                self.assertEqual(actual.answer,None if hold else expected.answer)
+
     def test_likelihoods_use_direction_not_only_accuracy(self):
         poor = Reliability.fit([(False,(('first',True),))]*10+
                                [(True,(('first',False),))]*10)
