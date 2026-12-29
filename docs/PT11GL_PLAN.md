@@ -1,0 +1,7 @@
+# PT11GL · Während der Nutzung umlernen
+
+Ausgang `bf238f93` und der vorab festgelegte [GF-Versuch](PT11GF_PLAN.md). Die künftige Brauchbarkeit einer zusätzlichen Stimme kann sich ändern. Eine laufende Schätzung soll nach einem verdeckten Wechsel schnell reagieren und bei stabiler Qualität bisher richtige Antworten erhalten.
+
+- 32 frische startspezifische Verläufe von 1200 bis 1231 mit jeweils 32 Abschnitten und 24 Fällen. Gepaart stabile und wiederholt verdeckt wechselnde Zuverlässigkeit. Eigene simulierte Fälle mit GF-Angeboten. Die aus GF gelernte Schätzung bleibt Referenz. Nur die tatsächlichen späteren Urteile der selbst gewählten Wege werden nach zwei Abschnitten freigegeben. Keine Welt-, Uhr- oder Wechselkennung an den Kopf.
+- Für jeden Arm ein eigener Verlauf. Der Kandidat kombiniert den früheren Lernstand mit vergessender Nachschätzung. Gegenproben mit eingefrorenem Kopf, kumulierter Anpassung, kurzem festem Fenster, direkter einfacher Wahl nach jüngster gemessener Zuverlässigkeit und Verzicht. Gleiche Obergrenze und Preise wie in GF. Ausfälle bleiben bezahlt.
+- Hauptziel im Wechselverlauf ist ein positiver Nettoabstand bei vier Punkten je Fehler und nach Ausgaben, mehr gewonnene als verlorene Starts und positiver Abstand ohne die beiden größten Vorteile gegen jede Kontrolle. Dieselben Kriterien im stabilen Fall für eine allgemeine Empfehlung. Zeit nach dem Wechsel, alte Treffer, Fehler und Preis getrennt ausweisen. Keine Änderung der Population oder des Weltbildkerns.

@@ -1,0 +1,7 @@
+# PT11GI · Zuständigkeit nach einem Abbruch
+
+Ausgang `bf238f93` nach [FS](PT11FS_RESULTS.md). Bei neuer Zuständigkeit sollen frühere Antworten ihre Freigabe verlieren. Ein verspäteter Beleg darf sie nicht wieder einsetzen. Gegenprobe ist ein erneuter Wechsel zurück zum ursprünglichen Namen.
+
+- Auf frischen FG-Räten ab Start 1100 mehrere echte aufgehobene Beanstandungen gemeinsam verwalten. Zwei unabhängig aus abgeschlossenen Beobachtungen gelernte Bewertungen und die tatsächlichen Antworten jeder Fallrevision prüfen. FG entscheidet über die Wirkung eines Belegs, das neue Journal über Gültigkeit der Zuständigkeit und verbindliche Reihenfolge.
+- Wechsel, ausstehende Bestätigung, frischer Beleg, alter oder vertauschter Beleg, Entzug, Neubindung und unabhängige Weiterentwicklung anderer Fälle. Ein entzogenes Recht bleibt bis zur frischen Bestätigung offen. Pro Transaktion genau eine verbindliche Revision. Die übrigen Fälle dürfen sich durch einen lokalen Wechsel nicht ändern.
+- Einen echten Schreibprozess zwischen Ereignis und Veröffentlichung hart beenden. Im frischen Prozess letzte vollständige Fassung laden, dieselbe Änderung gültig fortsetzen und nach Entzug erneut öffnen. Gegen fortlaufende Ausführung, gespeicherte Revision und tatsächlich beantwortete Fragen prüfen. Ziel sind null unbestätigte Freigaben, null abweichende Revisionen und unveränderter Rat. Nur temporäre Arbeitskopien. Kein Nachweis gegen Stromausfall oder gemeinsames Zurücksetzen des Hostspeichers.
