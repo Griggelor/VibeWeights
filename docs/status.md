@@ -1,4 +1,6 @@
-# Development status · PT11FE
+# Development status · PT11FJ
+
+> **29 December 2026 · PT11FF–FJ.** [Reproduce six studies](COURSE11FF.md) · [Regression and Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52569339595) · [Next experiments](BACKLOG.md#nächste-arbeitspakete). The learned allocation averaged 215.89 points versus 214.56 for joint planning, but lost more starts than it won against that baseline. A new review can suspend a single answer after a withdrawal. The optional native Cale hints changed learned outcomes and scored 44/144 versus 46/144 locally. The active population and protected core remain unchanged.
 
 > **29 December 2026 · PT11FA–FE.** [Reproduce the studies](COURSE11FA.md) · [Regression and Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52485542238) · [Handoff](MODULAR_COMPETENCE_TRANSFER.md). The [learner](PT11FE_RESULTS.md) spent 125 spare checks on answers nobody had disputed. It withheld 281 incorrect and 27 correct uses. Its score of 202.84 per 640 uses barely exceeded a simple history-based policy at 202.74. [Review decisions](PT11FC_RESULTS.md) can be detached after restart. [Native R2](PT11FD_RESULTS.md) changed the next question in all 128 comparisons and produced identical final models. Research only. [Next](BACKLOG.md#nächste-arbeitspakete) is joint allocation across reported and self-detected gaps.
 

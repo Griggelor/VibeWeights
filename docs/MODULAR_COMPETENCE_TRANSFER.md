@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11FE](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11FF](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11FJ](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11FK](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,6 +48,15 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**29. Dezember 2026 · PT11FF bis FJ** · [Nachbau](COURSE11FF.md) · [Geprüfter Code](https://github.com/Griggelor/VibeWeights/commit/75738a398fb0a44440cfc802f42df3e1350fa233) · [Regression und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52569339595) · [Archiv](evidence/pt11/allocation11ff/index.json)
+
+1. Die früheren Köpfe FA und FE schätzen lokale Handlungswerte. [FF](PT11FF_RESULTS.md) optimiert gemeinsam. [FF2](PT11FF2_RESULTS.md) lernt zusätzlich, wann sich das lohnt. Die Gewichte stammen aus bezahlten Vergleichen beider Wege. Für [FK](BACKLOG.md#nächste-arbeitspakete) den Zugriff auf Ergebnisse nicht ausgeführter Wege vor dem Lerner trennen. Preise, spätere Nutzung und Wahlwahrscheinlichkeit im Bericht auseinanderhalten.
+2. Aktuelle Antworten nach einer Rücknahme über [FG](PT11FG_RESULTS.md) und den vertrauenswürdigen Host abrufen. Eine historische Momentaufnahme bleibt historisch. Bei mehreren EX-Bewertungen [FI](PT11FI_RESULTS.md) statt des FC-Einzelplatzes verwenden. Jede Änderung des EX-Stands verlangt erneute Bindung im Versuch. Erkannte Schreibausfälle geben keinen Erfolg zurück.
+3. [FH](PT11FH_RESULTS.md) legt die Kosten einer vorgegebenen Mischung bekannter und unbekannter Paare offen. Neue Formulierungen und wirklich unbekannte Beziehungen getrennt prüfen. Zurückstellung ist keine neu erworbene Rolle.
+4. [FJ](PT11FJ_RESULTS.md) prüfte die veränderte Kompetenz nach Neustart ohne Spender. Selektive Gewichte bleiben ein ausgeschalteter, abnehmbarer Hinweisgeber. 44/144 bei 144 Bit reichen gegenüber 46/144 lokal nicht aus. Die vier vorhandenen Gruppen sind Entwicklungsdaten. Eigenständige menschliche Aufgaben und Strix-Messungen bleiben offen.
+
+### Vorherige Übergabe ab PT11FA
+
 **29. Dezember 2026 · PT11FA bis FE** · [Nachbau](COURSE11FA.md) · [Code 913a3bcd](https://github.com/Griggelor/VibeWeights/commit/913a3bcd1cacc284510aaff7f8f617dc8e91af73) · [Regression und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52485542238) · [Elf Dateien mit Prüfsummen](evidence/pt11/assessment11fa/index.json)
 
 **Was bemerkt das Netz von selbst?** [FE](PT11FE_RESULTS.md) bewertet bereits gelernte Antworten, obwohl niemand sie beanstandet hat. Für 125 Prüfungen aus dem verbleibenden Budget vermeidet es 281 falsche Anwendungen und verliert 27 richtige. Auf 16 neuen Starts erreicht es im Mittel 202,84 Punkte je 640 Nutzungen. Die einfache Wahl nach früherem Fehlurteil und dann Häufigkeit erreicht 202,74. Diese Kontrolle lässt weniger Fehler durch. Der Unterschied reicht für keine allgemeine Freigabe. 1.567 falsche Anwendungen ohne vorangegangene Meldung bleiben bestehen.
@@ -60,7 +69,7 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 **Wozu dient der Gewichtsabruf?** [FD](PT11FD_RESULTS.md) liest 150 von 903 W8-Zeilen. Die andere fünfte Frage erzeugte in 128 Vergleichen kein anderes Endmodell. Auf drei der vier Gruppen konnte hier selbst die nachträglich beste einzelne Änderung keinen zusätzlichen Treffer bringen. R2 bleibt abnehmbar und standardmäßig aus. Der ältere allgemeine Transfer von 1/24 bleibt separat.
 
-**Weiter mit [PT11FF](BACKLOG.md#nächste-arbeitspakete).** Die selbst entdeckte Lücke und die gemeldete Beanstandung sollen um dasselbe Budget konkurrieren. Nur in 59 von 256 Fällen blieb für FE überhaupt Gelegenheit zur eigenen Nachfrage. Die beiden Schätzungen müssen dafür denselben Bezugspunkt und Zeithorizont erhalten. Dynamische Spezialisierungen, Sprache und unabhängige Gewichtsversuche bleiben eigene überprüfbare Pfade. Kein Schreiben in den Weltbildkern oder die aktive Population.
+Die damals vorgesehenen Arbeiten ab FF sind in der [Folgerunde](COURSE11FF.md) dokumentiert.
 
 ### Vorherige Runde ab PT11EV
 

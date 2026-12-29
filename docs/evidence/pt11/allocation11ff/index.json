@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-29",
+  "base": "ac5375ba5d9153da653a6e2f88874e4e27463555",
+  "plan": "d3d8f7fb13192ead27b510386529b890e88c5a60",
+  "local_fj": "4fbe2dc9c169a89bcdf53047fdbba51ccba29b93",
+  "native_code": "048c0cd2f7fb05493b705e2b6784b30455b65784",
+  "native_run": 52565573647,
+  "native_job": 162643792137,
+  "artifact": 18164415249,
+  "ff2_plan": "5217f1db9a60785c5fc81edf3e79ac9a514f86d7",
+  "tested": "75738a398fb0a44440cfc802f42df3e1350fa233",
+  "ci": 52569339595,
+  "files": {
+    "context11fh.json": {
+      "sha256": "667e1ff27d39f06c28a73f8f5819f6f3064e67ffafb32a1441c4671311c0165a",
+      "bytes": 8092
+    },
+    "native11fj.json": {
+      "sha256": "6838e889d7f06d4b7063be965378b4e52f514914ff70a03faeeb9b077d77871c",
+      "bytes": 94497
+    },
+    "paths11fj.json": {
+      "sha256": "641789283a641b7277879805d18482ca3443262d74a246aff97541b5a9094d64",
+      "bytes": 74223
+    },
+    "reopen11fg.json": {
+      "sha256": "13d5c703329c6cdd31adf2687fe647a2f2696d1eaedcc8cdc71b670a50aa8ab7",
+      "bytes": 111505
+    },
+    "scope11fi.json": {
+      "sha256": "6089cb6083dc1c6cc6893a334369df26754b1532658eebb21f53d6e54eed2588",
+      "bytes": 3122
+    },
+    "shared11ff.json": {
+      "sha256": "3ec1f311f5e813ac24aa304e5fd5ca6656bae72c0a8dd407ebafb1edda2b642c",
+      "bytes": 509371
+    },
+    "strategy11ff2.json": {
+      "sha256": "c8688173ba5f975666f1ab452158f54a5d85b4fe4248dc90793573788c397d81",
+      "bytes": 279100
+    }
+  },
+  "artifact_digest": "sha256:fd0ae99d52b7abdd6d346dad672051c9e83c8d6b9fedf2a1eb33dc0a2453439d"
+}

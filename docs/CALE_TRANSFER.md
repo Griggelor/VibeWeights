@@ -1,5 +1,9 @@
 # Cale und VibeWeights · Was lässt sich aus einem Spender herauslösen?
 
+**29. Dezember 2026 · FJ** · [Ergebnisse](PT11FJ_RESULTS.md) · [Lokaler Vergleich](evidence/pt11/allocation11ff/paths11fj.json) · [Native Auslese](evidence/pt11/allocation11ff/native11fj.json) · [GitHub-Lauf](https://github.com/Griggelor/VibeWeights/actions/runs/52565573647)
+
+Wiederholte Hinweise veränderten das Endmodell auf drei der vier Entwicklungsgruppen. Nach Entfernen des Spenders blieben bei 144 Bit drei zusätzliche Treffer erhalten und fünf frühere fielen weg. Selektiv 44/144, vollständig 45/144, lokal 46/144. Bei zwölf Kontakten selektiv 44 gegenüber lokal 47. Die selektive Auslese brauchte 326.400 von 1.964.928 Nutzbytes. Der Download und die vollständige Prüfung des Gewichtspakets blieben notwendig. Die Werte sind getrennt von der früheren unbekannten Gruppe mit 1/24. R2 bleibt optional und ausgeschaltet. Vor weiterer Auslese die Auswahl der Lernwege gegenüber dem lokalen Weg verbessern.
+
 **29. Dezember 2026 · FD** · [Native Messung](PT11FD_RESULTS.md) · [Selektive Auslese](evidence/pt11/assessment11fa/pivot11fd.json) · [Nachträglicher Spielraum](evidence/pt11/assessment11fa/ceiling11fd.json)
 
 Nach vier Fragen änderte R2 in 128 von 128 Vergleichen die fünfte Wahl. Keine der Änderungen führte zu einem anderen Endmodell. Die lokale Wahl und der selektive Abruf erreichen bei 144 Bit je 46 von 144 Szenen. Bei zwölf Kontakten sind es je 47. Bei der Bitgrenze konnte nur eine von 63 möglichen Abweichungen die Trefferzahl verbessern. Der Abruf benötigt 326.400 statt 1.964.928 W8-Nutzbytes. Die vollständige Datei bleibt zu prüfen. Solange die Folgefragen zum selben Modell führen, rechtfertigt die Abweichung keine Aktivierung. [FJ](BACKLOG.md#nächste-arbeitspakete) prüft zuerst den erreichbaren Unterschied mehrstufiger Lernwege. Der ältere EH3-Befund bleibt bei 1/24.

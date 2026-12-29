@@ -2,6 +2,16 @@
 
 **29. Dezember 2026 · Gesamtplan ab [PT11BB](PT11BB_RESULTS.md)** · [Backlog](BACKLOG.md) · [Ausgangscommit](https://github.com/Griggelor/VibeWeights/commit/83fc00de0fdecd0c727ca2d71bdee670d0fc3759) · [Messlabor](COURSE11BB.md) · [Arbeitsteilung](#arbeitsteilung-im-projekt) · [Grundlagenforschung](#automatisierte-grundlagenforschung) · [Lokaler Assistent](#persönlicher-lokaler-assistent) · [Versuchsfolge](#nächste-entwicklungsschritte) · [Forschung](#forschung-und-übertragbarkeit) · [Gesamtnachweis](#gesamtnachweis) · [Bisherige Ergebnisse](#was-bereits-funktioniert)
 
+**29. Dezember 2026 · PT11FF bis FJ** · [Nachbau](COURSE11FF.md) · [Geprüfter Code](https://github.com/Griggelor/VibeWeights/commit/75738a398fb0a44440cfc802f42df3e1350fa233) · [Regression und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52569339595) · [Archiv](evidence/pt11/allocation11ff/index.json)
+
+**Eigene Fragen konkurrieren jetzt mit Beanstandungen.** [FF](PT11FF_RESULTS.md) gibt dem Netz mehr Gelegenheiten, ungemeldete Zweifel zu prüfen. [FF2](PT11FF2_RESULTS.md) zeigt auf 48 weiteren Starts nur 35 Punkte Vorsprung bei 174 Mehrausgaben. Bei genau gleichem Verbrauch bleibt ein Rückstand von 53 Punkten. Die vorab gelernte Wahl gewinnt im Mittel, verliert aber zu viele direkte Vergleiche. Weiter mit [FK](BACKLOG.md#nächste-arbeitspakete) und Rückmeldungen zum tatsächlich ausgeführten Lernweg.
+
+**Wissen korrigieren und Zuständigkeit klären.** [FG](PT11FG_RESULTS.md) hält nach Rücknahmen 912 zusätzliche korrekte Anwendungen gegenüber der einfachen Sperre aufrecht. Es entstehen zehn zusätzliche Fehler. Bei zwei Zeugen entscheidet hier immer derselbe. [FH](PT11FH_RESULTS.md) gewinnt 131 neue Treffer und verliert 147 bekannte. [FI](PT11FI_RESULTS.md) zeigt, dass das Verschwinden eines Experten keine Auskunft über die weitere Bedeutung seines Ankers gibt. FL und FM sollen die Qualität der Quellen und den Wert einer gezielten Rückfrage aus den Folgen lernen.
+
+**Spender als Option.** [FJ](PT11FJ_RESULTS.md) ändert durch mehrstufigen Unterricht bei 66 von 76 lokalen Alternativen die spätere Antwortfolge. Die echte selektive Cale-Auslese löst 44 von 144 Entwicklungsszenen, der lokale Unterricht 46. Für FN zählt der vorhergesagte zusätzliche Lernerfolg gegenüber lokalem Unterricht. Die ursprüngliche unbekannte Gruppe mit 1/24 bleibt separat. Keine automatische Übernahme in die Population oder den Weltbildkern.
+
+### Vorherige Runde ab PT11FA
+
 **29. Dezember 2026 · PT11FA bis FE** · [Nachbau](COURSE11FA.md) · [Code 913a3bcd](https://github.com/Griggelor/VibeWeights/commit/913a3bcd1cacc284510aaff7f8f617dc8e91af73) · [Regression und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52485542238) · [Elf Dateien mit Prüfsummen](evidence/pt11/assessment11fa/index.json)
 
 **Was bemerkt das Netz von selbst?** [FE](PT11FE_RESULTS.md) bewertet bereits gelernte Antworten, obwohl niemand sie beanstandet hat. Für 125 Prüfungen aus dem verbleibenden Budget vermeidet es 281 falsche Anwendungen und verliert 27 richtige. Auf 16 neuen Starts erreicht es im Mittel 202,84 Punkte je 640 Nutzungen. Die einfache Wahl nach früherem Fehlurteil und dann Häufigkeit erreicht 202,74. Diese Kontrolle lässt weniger Fehler durch. Der Unterschied reicht für keine allgemeine Freigabe. 1.567 falsche Anwendungen ohne vorangegangene Meldung bleiben bestehen.
@@ -14,7 +24,7 @@
 
 **Wozu dient der Gewichtsabruf?** [FD](PT11FD_RESULTS.md) liest 150 von 903 W8-Zeilen. Die andere fünfte Frage erzeugte in 128 Vergleichen kein anderes Endmodell. Auf drei der vier Gruppen konnte hier selbst die nachträglich beste einzelne Änderung keinen zusätzlichen Treffer bringen. R2 bleibt abnehmbar und standardmäßig aus. Der ältere allgemeine Transfer von 1/24 bleibt separat.
 
-**Weiter mit [PT11FF](BACKLOG.md#nächste-arbeitspakete).** Die selbst entdeckte Lücke und die gemeldete Beanstandung sollen um dasselbe Budget konkurrieren. Nur in 59 von 256 Fällen blieb für FE überhaupt Gelegenheit zur eigenen Nachfrage. Die beiden Schätzungen müssen dafür denselben Bezugspunkt und Zeithorizont erhalten. Dynamische Spezialisierungen, Sprache und unabhängige Gewichtsversuche bleiben eigene überprüfbare Pfade. Kein Schreiben in den Weltbildkern oder die aktive Population.
+Die damals vorgesehenen Arbeiten ab FF sind in der [Folgerunde](COURSE11FF.md) dokumentiert.
 
 ### Vorherige Runde ab PT11EV
 
@@ -224,7 +234,7 @@ Bei den [24 weiteren und zwölf fachfremden Fragen](evidence/pt11/compiler11bb/l
 
 ## Nächste Entwicklungsschritte
 
-Die [Reihenfolge ab FA](BACKLOG.md#nächste-arbeitspakete) gilt vor der älteren Phasentabelle. Ziel ist eine belegte inhaltliche Übernahme in die vorhandene Population. Die [bereits eingeordneten Forschungsfunde](TRANSFER_RESEARCH_11BP.md) bleiben dabei relevant. Den Beitrag eines Kandidaten bei identischer Eingabe mit und ohne ihn messen, die Zuständigkeit als eigene Entscheidung prüfen und den Informationsgehalt der Lehre bei gleichen Kosten kontrollieren. Die [Cale-Befunde](CALE_TRANSFER.md) ergänzen den direkten Zugriff auf die Parameter. Reine Verbesserungen an der Ausführung anderer Engines begründen hier noch keinen Kompetenztransfer.
+Die [Reihenfolge ab FK](BACKLOG.md#nächste-arbeitspakete) gilt vor der älteren Phasentabelle. Ziel ist eine belegte inhaltliche Übernahme in die vorhandene Population. Die [bereits eingeordneten Forschungsfunde](TRANSFER_RESEARCH_11BP.md) bleiben dabei relevant. Den Beitrag eines Kandidaten bei identischer Eingabe mit und ohne ihn messen, die Zuständigkeit als eigene Entscheidung prüfen und den Informationsgehalt der Lehre bei gleichen Kosten kontrollieren. Die [Cale-Befunde](CALE_TRANSFER.md) ergänzen den direkten Zugriff auf die Parameter. Reine Verbesserungen an der Ausführung anderer Engines begründen hier noch keinen Kompetenztransfer.
 
 Die Kürzel ordnen Versuche und Ergebnisse. P0 bezeichnet die erste gemeinsame Versuchsreihe, P1 die darauf aufbauenden Vergleiche und P2 die Erweiterung nach den ersten belastbaren Befunden. Der [aktuelle Bearbeitungsstand](BACKLOG.md) trennt durchgeführte Vergleiche und offene Nachweise. Sie legen dem Netz keine unveränderliche Lernabfolge auf. Ein gescheiterter Kandidat bleibt als Befund erhalten. Unabhängige Versuche laufen vom letzten bestätigten Stand weiter. Weitere Aufgaben zu Sprache, Medien, Transfer und Ressourcen stehen unter [Begleitende Versuche](#begleitende-versuche).
 
