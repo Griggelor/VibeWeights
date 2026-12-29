@@ -53,6 +53,7 @@ class Desk:
         self.options = tuple(now)
         self.old = rate(self.owner,old)
         self.current = rate(self.owner,now)
+        self._issued = self.old,self.current
         self.cache = {}
 
     def restricted(self,kinds):
@@ -62,7 +63,7 @@ class Desk:
         if (self.state!=self.host.state or self._identity()!=self._binding
                 or (self.skip,*self.options)!=gs.quotes(self.state,self.model)):
             raise ValueError('changed local terms')
-        slot = budget.redeem(self.owner,ticket)
+        slot = budget.redeem(self.owner,ticket,accepted=self._issued)
         p = self.skip if slot==-1 else self.options[slot]
         if ticket.price!=p.cost:
             raise ArithmeticError('price changed')

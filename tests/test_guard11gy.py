@@ -27,6 +27,21 @@ class GrantGuard(unittest.TestCase):
         desk.settle(bill,token)
         self.assertEqual(bill.close(),1)
 
+    def test_reordered_public_values_cannot_authorize_another_question(self):
+        desk = self.desks[0]
+        fake = gy.Rates(desk.owner,tuple(reversed(desk.current.bids)))
+        slot = 6
+        self.assertEqual(desk.current.bids[slot][0],fake.bids[slot][0])
+        self.assertLess(desk.current.bids[slot][1],0)
+        self.assertGreater(fake.bids[slot][1],0)
+        for initial in (False,True):
+            bill = gy.Budget((fake if initial else desk.old,),2,(slot,))
+            if not initial:
+                bill.revise(bill.grants,(fake,),(slot,))
+            with self.assertRaises(ValueError):
+                desk.settle(bill,bill.grants[0])
+            self.assertEqual(bill.spent,0)
+
     def test_optimum_and_scope_against_independent_enumeration(self):
         for limit in (4,6):
             _,_,_,arms = gy.selections(self.desks,limit)

@@ -89,14 +89,18 @@ class Budget:
                                for k,r in zip(slots,rates,strict=True))
             if sum(t.price for t in next_batch)>self._cap:
                 raise ValueError('insufficient budget')
+            self._rates = {r.owner:r for r in rates}
             self._batch = next_batch
             return next_batch
 
-    def redeem(self,owner,ticket):
+    def redeem(self,owner,ticket,*,accepted=None):
         with self._lock:
             if (type(ticket) is not Grant or type(owner) is not str or owner!=ticket.owner
                     or ticket not in self._batch or owner in self._paid):
                 raise ValueError('unissued, stale, foreign or already charged grant')
+            if accepted is not None and (type(accepted) is not tuple
+                    or not any(self._rates[owner] is r for r in accepted)):
+                raise ValueError('unrecognized public catalog')
             self._paid[owner] = ticket.price
             return ticket.slot
 

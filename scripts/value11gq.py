@@ -35,9 +35,11 @@ class Session(gg.Work):
             self.outcomes = actual.copy()
             self._readback = frozenset(actual.items())
         super().__init__(models,learner,item,received())
+        self._case = (self.seed,self.profile,self.date,tuple(self.pool))
 
     def reward(self,position):
         if (type(position) is not int or not 0<=position<len(self.pool)
+                or self._case!=(self.seed,self.profile,self.date,self.pool)
                 or self.phase!=2 or len(self.orders)!=1 or type(self.outcomes) is not Counter
                 or any(type(n) is not int or n<1 for n in self.outcomes.values())
                 or self._readback!=frozenset(self.outcomes.items())

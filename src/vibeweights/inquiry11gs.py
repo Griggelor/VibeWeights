@@ -77,7 +77,10 @@ def controls(s, i, visible):
 
 def fit(rows, width):
     """Signed score difference targets from randomized paid actions."""
-    if not rows or any(len(x) != width or type(y) is not int for x, y in rows):
+    if (type(width) is not int or width < 1 or type(rows) not in (tuple, list) or not rows
+            or any(type(row) is not tuple or len(row) != 2 or type(row[0]) is not tuple
+                   or len(row[0]) != width or any(type(v) is not int for v in row[0])
+                   or type(row[1]) is not int for row in rows)):
         raise ValueError('invalid calibration')
     x = np.asarray([a for a, _ in rows], dtype=np.float64)/100
     y = np.asarray([b for _, b in rows])

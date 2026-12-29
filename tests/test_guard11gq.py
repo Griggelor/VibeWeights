@@ -27,6 +27,17 @@ class Guard(TestCase):
             with self.subTest(position=bad), self.assertRaises(ValueError):
                 work.reward(bad)
 
+    def test_positions_stay_bound_to_case_and_world(self):
+        work = trial()
+        original = (work.pool, work.seed, work.profile)
+        for name, value in (('pool', tuple(reversed(work.pool))), ('seed', work.seed+1),
+                            ('profile', 'other')):
+            with self.subTest(field=name):
+                work.pool, work.seed, work.profile = original
+                setattr(work, name, value)
+                with self.assertRaises(ValueError):
+                    work.reward(0)
+
     def test_same_size_foreign_suffix(self):
         work = trial()
         i = next(i for i in range(len(work.pool)) if work.reward(i))
