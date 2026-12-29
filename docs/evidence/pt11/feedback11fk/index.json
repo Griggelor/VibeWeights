@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-29",
+  "base": "cb32204d7876f3382df1e8b429bb0a602573612c",
+  "plan": "c0faf7a377f7d02b8073d04c4e7deb87530f42de",
+  "plan2": "31a13149bbbdadf298d4e2175bf887503039ce39",
+  "panels": "fe3bf8e900b1093015ecf453579cb2e5ab89350f",
+  "panels2": "6231bafec95e8a65a4bf3f2906f51fb0806c44db",
+  "fn": "07dba453d375bdfaa97dcfe3ef2ae6cb51bed943",
+  "native_code": "112d621e586d7d4bbf6543a4381961e596fa6e96",
+  "native_run": 52591647986,
+  "native_job": 162734447807,
+  "artifact": 18174392420,
+  "artifact_digest": "sha256:8b60feac9542f23122846ac15340207504b288b69e7aabd46af00e78ad4251ea",
+  "plan_fo": "35b1ccdc26e2beee0b46a2ed98eb29c0f8417169",
+  "cost_plan": "9422b63e5a98639aea46eb87497b3dff3d4ce018",
+  "plan_fp": "313c60f774cfd28d456fe62fe5e79ec84f704e41",
+  "tested": "0dc6d27d1888b814e568fd9e3e2dd4a5dbca517f",
+  "ci": 52593992562,
+  "plan_fq": "9528430013a83b67f81a7b9375ea8fafa9f83b14",
+  "first_code": "eb202e2d6f4d3007aa5ddd12e9df8653f0357630",
+  "first_ci": 52593203227,
+  "files": {
+    "adapt11fl.json": {
+      "bytes": 157369,
+      "sha256": "3c52ca2459dc8649789af1db5f8bfb57f7be850bbf6866dd5460e5aa729176db"
+    },
+    "anchor11fo.json": {
+      "bytes": 91026,
+      "sha256": "288585ef2598a355ed8afe2f759547d6282855e284dacfd48a46a9cd5187d28c"
+    },
+    "clarify11fm.json": {
+      "bytes": 35553,
+      "sha256": "a209a6c67a7e0a888cdbb91123ed75df3e53bd921813d9bfa72e339b8d6d97df"
+    },
+    "combine.json": {
+      "bytes": 8889,
+      "sha256": "12a33c32edc898bfb2d7f88dbc2355c6e851263864c22f78f538bafdd37e569f"
+    },
+    "credit11fq.json": {
+      "bytes": 127468,
+      "sha256": "8739d5a1504c1a0c3509fcc7ef5dad5f409080d105ed5ca6c97f3ffab1cccf28"
+    },
+    "local11fn2.json": {
+      "bytes": 59225,
+      "sha256": "d1ef444a471454a775daf13c438e95660847eabeb2c7cf540351a1c1f4a13623"
+    },
+    "native11fn2.json": {
+      "bytes": 74663,
+      "sha256": "aab700464f106f3d7fdf209be57ae994cce22a70927d1f4c5d183845d3451247"
+    },
+    "outcome11fk.json": {
+      "bytes": 384338,
+      "sha256": "0f29884efc73c0e2e255e9920d39a87bcf38928dbf5b902bf18284a03fc91c3e"
+    },
+    "value11fn.json": {
+      "bytes": 215808,
+      "sha256": "72f90ddce9bf1f6f9f7e92e7ef9c1be127b042205e58de0195e1359b4d9cb87d"
+    }
+  }
+}
