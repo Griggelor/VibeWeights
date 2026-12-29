@@ -1,0 +1,32 @@
+{
+  "seed": ["am frachtterminal ist schichtwechsel", "wer arbeitet heute am frachtterminal", "das neue frachtterminal liegt weiter draussen"],
+  "lessons": [
+    "der kran hebt zwei container",
+    "am kai wartet ein frachter",
+    "die palette passt nicht durch das tor",
+    "die ladung steht noch im zolllager",
+    "ein container fehlt auf der liste",
+    "wer bedient den kran",
+    "der frachter liefert eine schwere ladung",
+    "mit dem stapler kommt die palette zum kai",
+    "das zolllager ist heute gesperrt",
+    "der stapler hat neue reifen"
+  ],
+  "transfer": [
+    "am morgen verladen wir die letzte palette",
+    "der zoll sucht einen roten container",
+    "unter der bruecke dreht ein frachter",
+    "bei nebel ruht der kran",
+    "neben dem zolllager entsteht ein parkhaus",
+    "die ladung muss vor der ausfahrt gewogen werden",
+    "das schiefe vorderrad am stapler faellt sofort auf",
+    "zwei container stehen offen am kai",
+    "unsere ladung erreicht den frachter doch rechtzeitig",
+    "dieser kran schafft fast hundert tonnen",
+    "der gueterzug faehrt zum verteilerzentrum",
+    "das versandsiegel ist gebrochen"
+  ],
+  "shared": ["das tor bleibt zu", "das licht brennt noch", "die liste ist verschwunden"],
+  "unknown": ["in dieser nacht leuchtet der komet", "die geige ist verstimmt"],
+  "anchors": ["frachtterminal","kran","container","kai","frachter","palette","ladung","zolllager","stapler"]
+}
