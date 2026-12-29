@@ -1,0 +1,46 @@
+{
+  "baseline": "538796a10f10a0aa04d81f2c3d6c1f847853f898",
+  "branch": "research/pt11bo-inquiry",
+  "files": {
+    "calibration11he.json": {
+      "bytes": 41827,
+      "sha256": "ca901e14126cddfd165caf74c307613cad3ec7366595f640145223fcdf7ce5ad"
+    },
+    "classroom11hb.json": {
+      "bytes": 499737,
+      "sha256": "999b846da6bb84fdd132c962fe3418a032e56f0ba15d0fac4e90752d2a4e2f20"
+    },
+    "continuity11hc.json": {
+      "bytes": 176264,
+      "sha256": "98c9c85f51c6e0108e455a20f62ab87ba3469f656719be743c429678a330a45b"
+    },
+    "frames11ha.json": {
+      "bytes": 351773,
+      "sha256": "9f17219dc633f0b0b69330d0e018a882001718fc894cce458d7df228556d2f14"
+    },
+    "regression.txt": {
+      "bytes": 5031,
+      "sha256": "f043427ea30902827287e2be67e9cd7b1672133c81babaa60988ade79e2a2791"
+    },
+    "shift11hl.json": {
+      "bytes": 145999,
+      "sha256": "50af77015454e5109565fe82970a7a3ed1101af1a48bbb2382419b14a6c46221"
+    },
+    "transfer11gz.json": {
+      "bytes": 383863,
+      "sha256": "25fb65f6bd0d19a7de11a53f6dcbb8ba37328dcc1bd51184498c9a87f14a9fa8"
+    }
+  },
+  "github_run": 52633507106,
+  "numpy": "2.3.5",
+  "plans": {
+    "GZ HB HC": "85d5ba681d6cded2c1dc2240ccce65d59da1e928",
+    "GZ_REPEAT": "310eeda6c139f04f221501ac61726ff09b34ef81",
+    "HA": "59773bd967e9a5fa36d604b1332869a0a164071f",
+    "HE": "35c1c6a86f778d96c8719a63affcbb2f06437145"
+  },
+  "published": 0,
+  "python": "3.12",
+  "schema": "transfer11gz-1",
+  "tested_code": "e4e22f75ca66d5fa82ca8e295d3d3f233f2195c9"
+}
