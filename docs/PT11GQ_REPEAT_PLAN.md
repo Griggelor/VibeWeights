@@ -1,0 +1,7 @@
+# PT11GQ · Reicht es, einfach weniger auszugeben?
+
+Nach [der Hauptmessung](PT11GQ_PLAN.md) mit SHA-256 `a336264376e3d3b938c236c29f15040e325ff94c06be310135af7bb926aa00f8`. Der Lernkopf gewinnt gegen alle acht Kontrollen, aber gegen den unveränderten gemeinsamen Plan nur 76 Punkte bei 407 gesparten Einheiten und 395 weniger richtigen Anwendungen. Der Spareffekt könnte auch ohne den Lernkopf erreichbar sein.
+
+- Vierzig neue Starts 960–999. Ohne Nachlernen die zwölf Gewichte aus dem ersten Lauf anwenden. Alle neun Wege und dieselben Größen und Preise. Hauptziel wie zuvor gegenüber jeder früheren Kontrolle. Getrennt je Start gepaart, mindestens ein Punkt Vorsprung, mehr Startsiege als Niederlagen und positiver Abstand nach Weglassen der zwei größten Vorteile.
+- Nach der Festlegung der bezahlten Aktionen der gelernten Variante zwei weitere Kontrollpläne mit genau ihrem zweiten Gruppenbetrag lösen. Unveränderter Erstkauf und additiver GG-Optimierer mit ursprünglicher bzw. aktualisierter Nachfrage. Die Höhe der Ausgabe ist für diese Kontrollen gegeben, die ausgewählten Fragen und deren Belege bleiben verborgen. Ein eigener Vorteil der Auswahl der Fragen erfordert dieselben drei Kriterien gegen beide. Keine Änderung der Bewertung nach der Prüfung.
+- Nettogewinn, reine Anwendungsergebnisse, bisher richtige und seltene Anwendungen, Vorteil nach Gruppengröße sowie Preise zwei und acht getrennt berichten. Nur Arbeitskopien. Die erste Messung und deren Ergebnis bleiben unverändert.
