@@ -1,4 +1,6 @@
-# Development status · PT11FJ
+# Development status · PT11FQ
+
+> **29 December 2026 · PT11FK–FQ.** [Reproduce the studies](COURSE11FK.md) · [2,282 PT11 tests and Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52593992562) · [Next experiments](BACKLOG.md#nächste-arbeitspakete). A [new head](PT11FK_RESULTS.md) learns from delayed audits of the chosen plan. On [32 further starts](PT11FQ_RESULTS.md) it trailed equal-cost joint planning by 681 points under regular demand and led by 773 when demand shifted. Selective [native Cale guidance](PT11FN2_RESULTS.md) improved the count from 36 to 38 of 108 German scenes at 144 bits per group. Eight erroneous decisions remain. The [combined result](PT11FP_RESULTS.md) is retrospective. No changes to the active population or protected core.
 
 > **29 December 2026 · PT11FF–FJ.** [Reproduce six studies](COURSE11FF.md) · [Regression and Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52569339595) · [Next experiments](BACKLOG.md#nächste-arbeitspakete). The learned allocation averaged 215.89 points versus 214.56 for joint planning, but lost more starts than it won against that baseline. A new review can suspend a single answer after a withdrawal. The optional native Cale hints changed learned outcomes and scored 44/144 versus 46/144 locally. The active population and protected core remain unchanged.
 

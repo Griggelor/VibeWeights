@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11FJ](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11FK](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11FQ](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11FR](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -47,6 +47,15 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 6. **Skalierung messen.** Übertragene Bytes, aktiven und ausgelagerten Speicher, Reserve, Lern- und Prüfzeit, Energie, Latenz, Auskünfte und Zahl der tatsächlich berechneten Köpfe getrennt erfassen. Bei wachsender Population auch selektives Laden und den Preis der Suche nach dem passenden Kopf prüfen.
 
 ## Einstieg für den nächsten Chat
+
+**29. Dezember 2026 · PT11FK bis FQ** · [Nachbau](COURSE11FK.md) · [Geprüfter Code](https://github.com/Griggelor/VibeWeights/commit/0dc6d27d1888b814e568fd9e3e2dd4a5dbca517f) · [2.282 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52593992562) · [Neun Berichte](evidence/pt11/feedback11fk/index.json)
+
+1. [FK](PT11FK_RESULTS.md) bildet einen neuen abnehmbaren Bewertungskopf aus 768 Entscheidungen mit unvollständiger Rückmeldung. Für die Wiederaufnahme den gesamten Lernzustand, die ausstehenden Belege und den maßgeblichen Stand beim Host sichern. Der kleine Anwendungskopf allein reicht nur zum Entscheiden. [FQ](PT11FQ_RESULTS.md) trennt Rückmeldung, Gewichte und Wahl. Unbenutzte Starts ab 496.
+2. [FL](PT11FL_RESULTS.md) bestätigt den Wiederaufbau aus einer exakten Kopie zur aktuellen Hostrevision. Alte Stände nicht reaktivieren. [FM](PT11FM_RESULTS.md) verlangt Übereinstimmung der beantworteten Frage mit ihrem Geltungsbereich. Nach Rücknahme oder Neubesetzung eine frühere Antwort nicht als aktuelle Zuständigkeit verwenden.
+3. [FN](PT11FN_RESULTS.md) und [FN2](PT11FN2_RESULTS.md) wählen vor der Zeilenauslese zwischen lokaler Fortsetzung und Hinweisen. [FO](PT11FO_RESULTS.md) betrifft die anfänglichen Zuordnungen. [FP](PT11FP_RESULTS.md) kombiniert getrennt gemessene Ergebnisse. Ein gemeinsamer Blindlauf einschließlich eines Verzichts auf den Spender steht aus. Keine Freigabe zur Übernahme. Menschlich erstellte Gruppen und Windows-Messungen fehlen.
+4. [FR](BACKLOG.md#nächste-arbeitspakete) prüft eine spätere Wahl mit neuen Nutzungsbeobachtungen. Zuerst gegen einfache Schätzungen und den unveränderten Kopf messen. Der Weltbildkern, die aktive Population und die Standards für Unterricht und Anwendung bleiben unverändert.
+
+### Vorherige Übergabe ab PT11FF
 
 **29. Dezember 2026 · PT11FF bis FJ** · [Nachbau](COURSE11FF.md) · [Geprüfter Code](https://github.com/Griggelor/VibeWeights/commit/75738a398fb0a44440cfc802f42df3e1350fa233) · [Regression und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52569339595) · [Archiv](evidence/pt11/allocation11ff/index.json)
 

@@ -1,5 +1,11 @@
 # Cale und VibeWeights · Was lässt sich aus einem Spender herauslösen?
 
+**29. Dezember 2026 · FN bis FP** · [Schätzung](PT11FN_RESULTS.md) · [Nativer Vergleich](PT11FN2_RESULTS.md) · [Bezahlte Ankerprüfung](PT11FO_RESULTS.md) · [Nachrechnung](PT11FP_RESULTS.md) · [Auftrag](https://github.com/Griggelor/VibeWeights/actions/runs/52591647986)
+
+Die vor der Auslese festgelegte Wahl fordert nur für markt selektive Hinweise an. Auf drei neuen deutschen Entwicklungsgruppen bei 144 Bit je Gruppe 38/108 Treffer gegenüber 36/108 lokal und 40/108 bei vollständiger Auslese. Vier Themenfehler und vier falsche Zusagen verhindern eine Freigabe. Unter zwölf Kontakten 39 statt 38 lokal. Die Richtungsprognose stimmt in diesen drei Gruppen. Die Größe des erwarteten Vorteils war schon im synthetischen Vergleich unzuverlässig.
+
+Die nachträgliche Kombination mit zwei bezahlten Rückfragen in den lokalen Gruppen atelier und hafen lässt alle acht Fehler offen und kostet gegenüber der FN-Wahl einen Treffer je Grenze. Die übrigen 27 alten Beispiele bleiben richtig. Die reale Messung enthält alle Vergleichsauslesen und den ganzen Download. Nur 52 Zeilen mit 113.152 Nutzbytes wären für den gewählten Weg erforderlich gewesen. Noch kein Nachweis einer Laufzeitersparnis oder einer Übernahme des Denkkerns. Die frühere unabhängige Prüfung mit 1/24 bleibt unverändert. Cale bleibt abnehmbar und standardmäßig aus.
+
 **29. Dezember 2026 · FJ** · [Ergebnisse](PT11FJ_RESULTS.md) · [Lokaler Vergleich](evidence/pt11/allocation11ff/paths11fj.json) · [Native Auslese](evidence/pt11/allocation11ff/native11fj.json) · [GitHub-Lauf](https://github.com/Griggelor/VibeWeights/actions/runs/52565573647)
 
 Wiederholte Hinweise veränderten das Endmodell auf drei der vier Entwicklungsgruppen. Nach Entfernen des Spenders blieben bei 144 Bit drei zusätzliche Treffer erhalten und fünf frühere fielen weg. Selektiv 44/144, vollständig 45/144, lokal 46/144. Bei zwölf Kontakten selektiv 44 gegenüber lokal 47. Die selektive Auslese brauchte 326.400 von 1.964.928 Nutzbytes. Der Download und die vollständige Prüfung des Gewichtspakets blieben notwendig. Die Werte sind getrennt von der früheren unbekannten Gruppe mit 1/24. R2 bleibt optional und ausgeschaltet. Vor weiterer Auslese die Auswahl der Lernwege gegenüber dem lokalen Weg verbessern.
