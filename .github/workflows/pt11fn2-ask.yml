@@ -1,0 +1,113 @@
+name: PT11FN2 frozen choices with separate native controls
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths: ['.github/workflows/pt11fn2-ask.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    if: github.ref == 'refs/heads/research/pt11bo-inquiry'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      PYTHONPATH: src:scripts
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: AVX512F
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install only NumPy
+        run: python -m pip install numpy==2.3.5
+
+      - name: Verify FN and freeze choices before download
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B -W error scripts/value11fn.py > history.json
+          cmp history.json docs/evidence/pt11/feedback11fk/value11fn.json
+          python -B -W error scripts/native11fn2.py split
+          mkdir "$RUNNER_TEMP/held"
+          mv scripts/{markt,atelier,hafen}_*.json "$RUNNER_TEMP/held/"
+          for panel in markt atelier hafen; do
+            mkdir "$RUNNER_TEMP/held/$panel"
+            mv "fn/$panel"/{exam,teacher}.json "$RUNNER_TEMP/held/$panel/"
+          done
+          python -B -W error scripts/native11fn2.py plan > choices.json
+          cmp choices.json fn/choices.json
+          python -B -W error scripts/native11fn2.py verify
+          echo 'ELIGIBLE=yes' >> "$GITHUB_ENV"
+      - name: Fetch pinned backbone and tokenizer only
+        if: env.ELIGIBLE == 'yes'
+        run: |
+          python -u - >&2 <<'PY'
+          from pathlib import Path
+          import subprocess, resource, time, json
+          from vibeweights import native11cr as cr
+          dest = Path('detached')
+          dest.mkdir()
+          def download(folder, name):
+              print('start', name, flush=True)
+              url = f'https://huggingface.co/parkingsoman/Qwen4-35B-A3B-5.9B-Reasoning-Core-MLX/resolve/{cr.R2}/{name}'
+              dst = Path(folder)/name
+              subprocess.run(['curl','-fsSL','--proto','=https','--proto-redir','=https',
+                              '--connect-timeout','20','--max-time','420','--retry','2',
+                              '--max-filesize','6000000000','-o',str(dst),url], check=True)
+              print('downloaded', name, dst.stat().st_size)
+              return dst
+          start = time.perf_counter()
+          for name in (cr.TOKENIZER, cr.BACKBONE):
+              download(dest, name)
+          print("VWINFO timing", json.dumps(dict(stage="download", download_s=time.perf_counter()-start,
+                rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                bytes=sum(p.stat().st_size for p in dest.iterdir()))))
+          PY
+      - name: Read in separate processes and detach before continuing
+        if: env.ELIGIBLE == 'yes'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B -W error scripts/native11fn2.py part --out fn --front detached --native
+          python -B -W error scripts/native11fn2.py full --out fn --front detached --native
+          python -c "import shutil; shutil.rmtree('detached')"
+      - name: Complete tuition without weights or exam
+        shell: bash
+        run: |
+          set -euo pipefail
+          for panel in markt atelier hafen; do
+            mv "$RUNNER_TEMP/held/$panel/teacher.json" "fn/$panel/"
+          done
+          python -B -W error scripts/native11fn2.py train --out fn --front detached --native
+          for panel in markt atelier hafen; do
+            for input in public plan forecast teacher part full; do
+              if test -f "fn/$panel/$input.json"; then
+                mv "fn/$panel/$input.json" "$RUNNER_TEMP/held/$panel/"
+              fi
+            done
+          done
+      - name: Restart EL recipients twice without any teaching inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          for panel in markt atelier hafen; do
+            mv "$RUNNER_TEMP/held/$panel/exam.json" "fn/$panel/"
+          done
+          python -B -W error scripts/native11fn2.py run --native --out fn --front detached > inquiry.json
+          PYTHONHASHSEED=122 python -B -W error scripts/native11fn2.py run --native --out fn --front detached > replay.json
+          cmp inquiry.json replay.json
+          sha256sum inquiry.json choices.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pt11fn2-inquiry
+          path: |
+            inquiry.json
+            choices.json
+          retention-days: 7
+          if-no-files-found: error
