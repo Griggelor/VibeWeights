@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11FQ](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11FR](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11GB](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11GC](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,9 +48,18 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**29. Dezember 2026 · PT11FR bis GB** · [Nachbau und Ergebnisse](COURSE11FR.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/1cbc6d7bef89a0d804f95a8377e243fb0f2a1fae) · [2.356 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52610594652) · [Elf Berichte und drei Lernprodukte](evidence/pt11/demand11fr/index.json)
+
+1. Für den Bedarfsversuch die [FR-Köpfe](evidence/pt11/demand11fr/models.json) und für die Nachfrageprognose die [FY-Gewichte](evidence/pt11/demand11fr/weights.json) verwenden. Die 32 Prüfstarts 672–703 aus [GB](PT11GB_RESULTS.md) wurden schon in zwei gepaarten Varianten genutzt. Für [GC](BACKLOG.md#nächste-arbeitspakete) ab 704 trennen, ob die Nachfrage wechselt und ob sich ein anderer Kauf lohnt. [FX](PT11FX_RESULTS.md) zeigt den Schaden erzwungener Ausgaben. Die gemeinsame Obergrenze darf den Verzicht erlauben.
+2. [FZ](PT11FZ_RESULTS.md) importiert zwei vorzeichenbehaftete Ertragssummen eines kompatiblen [FT](PT11FT_RESULTS.md)-Kopfes. Der Empfänger verwendet sie nach Neustart ohne Spender auf unbekannten Kombinationen. Ein externer Beleg bindet Quellrevision und vollständigen Empfänger. Eine weitere überlappende Quelle bleibt nach Entzug in 48 von 48 Fällen exakt erhalten. Die Übernahme ist additiv und nachvollziehbar. Ein neuartiger Denkkern oder eine freie Übertragung zwischen fremden Architekturen ist damit nicht belegt.
+3. [GA](PT11GA_RESULTS.md) bestätigt nach eigener Weiterentwicklung 72 von 72 exakten Entnahmen. Bei völlig gegensätzlichem Bedarf 658 richtige Zusagen mit Filter und lokal, 619 ungefiltert und 727 mit der lokalen Tabelle. Der Import braucht eine belastbare Schätzung des zusätzlichen Werts für den Empfänger. Vor der nächsten Aufnahme die lokal beste Mischung bei knapper und reichlicher Erfahrung bestimmen.
+4. [FU](PT11FU_RESULTS.md) und [FV](PT11FV_RESULTS.md) verwenden konstruierte Vektoren. Die günstigste Geometrie verschleiert einen systematischen Fehler bei gestörter Ausrichtung. Kein neuer nativer Abruf, keine Freigabe. Die [frühere native Prüfung](PT11FN2_RESULTS.md) und die ursprünglichen 1/24 bleiben eigene Untersuchungen. Cale ist optional und ausgeschaltet. Alle neuen Fähigkeiten bleiben außerhalb des Weltbildkerns und der aktiven Population.
+
+### Vorherige Übergabe ab PT11FK
+
 **29. Dezember 2026 · PT11FK bis FQ** · [Nachbau](COURSE11FK.md) · [Geprüfter Code](https://github.com/Griggelor/VibeWeights/commit/0dc6d27d1888b814e568fd9e3e2dd4a5dbca517f) · [2.282 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52593992562) · [Neun Berichte](evidence/pt11/feedback11fk/index.json)
 
-1. [FK](PT11FK_RESULTS.md) bildet einen neuen abnehmbaren Bewertungskopf aus 768 Entscheidungen mit unvollständiger Rückmeldung. Für die Wiederaufnahme den gesamten Lernzustand, die ausstehenden Belege und den maßgeblichen Stand beim Host sichern. Der kleine Anwendungskopf allein reicht nur zum Entscheiden. [FQ](PT11FQ_RESULTS.md) trennt Rückmeldung, Gewichte und Wahl. Unbenutzte Starts ab 496.
+1. [FK](PT11FK_RESULTS.md) bildet einen neuen abnehmbaren Bewertungskopf aus 768 Entscheidungen mit unvollständiger Rückmeldung. Für die Wiederaufnahme den gesamten Lernzustand, die ausstehenden Belege und den maßgeblichen Stand beim Host sichern. Der kleine Anwendungskopf allein reicht nur zum Entscheiden. [FQ](PT11FQ_RESULTS.md) trennt Rückmeldung, Gewichte und Wahl. Damals unbenutzte Starts ab 496.
 2. [FL](PT11FL_RESULTS.md) bestätigt den Wiederaufbau aus einer exakten Kopie zur aktuellen Hostrevision. Alte Stände nicht reaktivieren. [FM](PT11FM_RESULTS.md) verlangt Übereinstimmung der beantworteten Frage mit ihrem Geltungsbereich. Nach Rücknahme oder Neubesetzung eine frühere Antwort nicht als aktuelle Zuständigkeit verwenden.
 3. [FN](PT11FN_RESULTS.md) und [FN2](PT11FN2_RESULTS.md) wählen vor der Zeilenauslese zwischen lokaler Fortsetzung und Hinweisen. [FO](PT11FO_RESULTS.md) betrifft die anfänglichen Zuordnungen. [FP](PT11FP_RESULTS.md) kombiniert getrennt gemessene Ergebnisse. Ein gemeinsamer Blindlauf einschließlich eines Verzichts auf den Spender steht aus. Keine Freigabe zur Übernahme. Menschlich erstellte Gruppen und Windows-Messungen fehlen.
 4. [FR](BACKLOG.md#nächste-arbeitspakete) prüft eine spätere Wahl mit neuen Nutzungsbeobachtungen. Zuerst gegen einfache Schätzungen und den unveränderten Kopf messen. Der Weltbildkern, die aktive Population und die Standards für Unterricht und Anwendung bleiben unverändert.

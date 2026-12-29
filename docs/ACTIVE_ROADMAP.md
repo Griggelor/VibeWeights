@@ -2,6 +2,20 @@
 
 **29. Dezember 2026 · Gesamtplan ab [PT11BB](PT11BB_RESULTS.md)** · [Backlog](BACKLOG.md) · [Ausgangscommit](https://github.com/Griggelor/VibeWeights/commit/83fc00de0fdecd0c727ca2d71bdee670d0fc3759) · [Messlabor](COURSE11BB.md) · [Arbeitsteilung](#arbeitsteilung-im-projekt) · [Grundlagenforschung](#automatisierte-grundlagenforschung) · [Lokaler Assistent](#persönlicher-lokaler-assistent) · [Versuchsfolge](#nächste-entwicklungsschritte) · [Forschung](#forschung-und-übertragbarkeit) · [Gesamtnachweis](#gesamtnachweis) · [Bisherige Ergebnisse](#was-bereits-funktioniert)
 
+**29. Dezember 2026 · PT11FR bis GB** · [Nachbau und Ergebnisse](COURSE11FR.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/1cbc6d7bef89a0d804f95a8377e243fb0f2a1fae) · [2.356 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52610594652) · [Elf Berichte und drei Lernprodukte](evidence/pt11/demand11fr/index.json)
+
+**Wann lernen?** [FR](PT11FR_RESULTS.md) erkennt 365 von 384 großen verdeckten Änderungen rechtzeitig. Die feste Reserve verliert gegen sofortiges FK 2.348 Punkte. [FX](PT11FX_RESULTS.md) findet für die gelernten Nutzungsgewichte eine Obergrenze von 0,92256 für den relativen späteren Nutzen bei nichtnegativen Zusatzwerten. Nur bei zwei erzwungenen ungünstigen Käufen bleibt eine Reserve. Die stärkste erste Kontrolle ist der unveränderte sofortige FK-Kauf.
+
+**Wie neu verteilen?** [FY](PT11FY_RESULTS.md) lernt aus früherer Nachfrage und verbessert bei später eintreffenden Mitteln die alte Liste um 376 Punkte. Gegen einfache Perioden bleiben 61 und ohne die zwei besten Vorteile −112. [GB](PT11GB_RESULTS.md) öffnet die Liste nur bei aktuell sichtbarem Wechsel. In zwei Verteilungen gewinnt das Verfahren 635 und 185 gegen die Liste, verliert aber 2 und 36 gegen die gleich bedingte einfache Alternative. Eine verbesserte Bedarfsschätzung allein trägt die Ausgabeentscheidung noch nicht.
+
+**Wem vertrauen und was fragen?** [FS](PT11FS_RESULTS.md) lernt aus tatsächlich gekauften Auskünften und stellt die bestätigte Geschichte nach Prozessabbruch wieder her. Der erste Kostenvorteil wiederholt sich in [FW](PT11FW_RESULTS.md) nicht zuverlässig. [FT](PT11FT_RESULTS.md) trennt Fragen mit gleichem Ausführungspfad. Das Wortmodell erzielt 458 richtige spätere Zusagen gegenüber 476 mit einer lokalen Tabelle. Die Paraphrasen stammen bisher aus einem vorgegebenen Lexikon.
+
+**Was soll bleiben?** [FU](PT11FU_RESULTS.md) und [FV](PT11FV_RESULTS.md) zeigen die Wirkung verdrängter Fragen und falsch ausgerichteter Wortvektoren. Kein neuer nativer Lauf daraus abgeleitet. [FZ](PT11FZ_RESULTS.md) übernimmt gelernte Einzelgewichte, entfernt den Spender und trennt später Beiträge überlappender Quellen. Passender Bedarf bringt 66 zusätzliche Treffer. Bei halbem und ganzem Konflikt gehen 10 und 12 verloren. [GA](PT11GA_RESULTS.md) prüft den Import anhand eigener Folgen. Die einfache Tabelle bleibt überlegen. Die neuen Gewichte bleiben abnehmbar und außerhalb von Weltbildkern und aktiver Population.
+
+**Weiter mit [GC](BACKLOG.md#nächste-arbeitspakete).** Die Alternative des Nichtkaufs, den Wert einer tatsächlichen Planänderung und die Zuverlässigkeit fremder Beiträge getrennt schätzen. Wechselerkennung ist ein Eingang für diese Entscheidungen. Dauerhafte Übernahme setzt zusätzlichen Nutzen über den besten lokalen Lernweg hinaus voraus.
+
+### Vorherige Runde ab PT11FK
+
 **29. Dezember 2026 · PT11FK bis FQ** · [Nachbau](COURSE11FK.md) · [Geprüfter Code](https://github.com/Griggelor/VibeWeights/commit/0dc6d27d1888b814e568fd9e3e2dd4a5dbca517f) · [2.282 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52593992562) · [Neun Berichte](evidence/pt11/feedback11fk/index.json)
 
 **Lernen aus beobachteten Folgen.** [FK](PT11FK_RESULTS.md) kauft genau einen Lernweg und verarbeitet verspätete Einzelbeobachtungen. Er behält 48 Gewichte für die Anwendung. [FQ](PT11FQ_RESULTS.md) rekonstruiert den Kopf aus denselben Vorgängen. Gegen gleich teure gemeinsame Planung liegt FK bei üblicher Nachfrage in den beiden Prüfserien um 314 Punkte vorn und 681 zurück. Bei wechselnder Nachfrage gewinnt er 917 bzw. 773 Punkte. Beide Male hält er mehr richtige und mehr falsche Antworten zurück. Der Zeitpunkt der Entscheidung ist der nächste Ansatzpunkt.
@@ -10,7 +24,7 @@
 
 **Selektive Assimilation.** [FN](PT11FN_RESULTS.md) erzielt auf synthetischen Gruppen 19 zusätzliche Treffer. [FN2](PT11FN2_RESULTS.md) wählt selektive R2-Hinweise für eine von drei deutschen Gruppen. [FO](PT11FO_RESULTS.md) korrigiert scheinbar eindeutige Startwörter mit bezahlten Fragen. In der [gemeinsamen Nachrechnung](PT11FP_RESULTS.md) bleibt bei 144 Bit ein Treffer Vorsprung gegenüber lokalem Unterricht und bei zwölf Kontakten Gleichstand. Keine Aktivierung. Die ursprünglichen 1/24 bleiben eine eigene Prüfung.
 
-**Weiter mit [FR](BACKLOG.md#nächste-arbeitspakete).** Im Verlauf beobachtbaren Bedarf von der Zuverlässigkeit einer Antwort trennen. Die Kombination muss bei gemischten Verläufen ohne Vorabkenntnis des Wechsels besser entscheiden. Dazu zeitliche Reihenfolge und gleiches Budget erhalten. Erst der gemessene Zusatznutzen rechtfertigt weitere Köpfe. Die Vergleichsregeln bleiben austauschbar.
+**Damaliger Plan [FR](BACKLOG.md#nächste-arbeitspakete).** Im Verlauf beobachtbaren Bedarf von der Zuverlässigkeit einer Antwort trennen. Die Kombination muss bei gemischten Verläufen ohne Vorabkenntnis des Wechsels besser entscheiden. Dazu zeitliche Reihenfolge und gleiches Budget erhalten. Erst der gemessene Zusatznutzen rechtfertigt weitere Köpfe. Die Vergleichsregeln bleiben austauschbar.
 
 ### Vorherige Runde ab PT11FF
 
@@ -246,7 +260,7 @@ Bei den [24 weiteren und zwölf fachfremden Fragen](evidence/pt11/compiler11bb/l
 
 ## Nächste Entwicklungsschritte
 
-Die [Reihenfolge ab FR](BACKLOG.md#nächste-arbeitspakete) gilt vor der älteren Phasentabelle. Ziel ist eine belegte inhaltliche Übernahme in die vorhandene Population. Die [bereits eingeordneten Forschungsfunde](TRANSFER_RESEARCH_11BP.md) bleiben dabei relevant. Den Beitrag eines Kandidaten bei identischer Eingabe mit und ohne ihn messen, die Zuständigkeit als eigene Entscheidung prüfen und den Informationsgehalt der Lehre bei gleichen Kosten kontrollieren. Die [Cale-Befunde](CALE_TRANSFER.md) ergänzen den direkten Zugriff auf die Parameter. Reine Verbesserungen an der Ausführung anderer Engines begründen hier noch keinen Kompetenztransfer.
+Die [Reihenfolge ab GC](BACKLOG.md#nächste-arbeitspakete) gilt vor der älteren Phasentabelle. Ziel ist eine belegte inhaltliche Übernahme in die vorhandene Population. Die [bereits eingeordneten Forschungsfunde](TRANSFER_RESEARCH_11BP.md) bleiben dabei relevant. Den Beitrag eines Kandidaten bei identischer Eingabe mit und ohne ihn messen, die Zuständigkeit als eigene Entscheidung prüfen und den Informationsgehalt der Lehre bei gleichen Kosten kontrollieren. Die [Cale-Befunde](CALE_TRANSFER.md) ergänzen den direkten Zugriff auf die Parameter. Reine Verbesserungen an der Ausführung anderer Engines begründen hier noch keinen Kompetenztransfer.
 
 Die Kürzel ordnen Versuche und Ergebnisse. P0 bezeichnet die erste gemeinsame Versuchsreihe, P1 die darauf aufbauenden Vergleiche und P2 die Erweiterung nach den ersten belastbaren Befunden. Der [aktuelle Bearbeitungsstand](BACKLOG.md) trennt durchgeführte Vergleiche und offene Nachweise. Sie legen dem Netz keine unveränderliche Lernabfolge auf. Ein gescheiterter Kandidat bleibt als Befund erhalten. Unabhängige Versuche laufen vom letzten bestätigten Stand weiter. Weitere Aufgaben zu Sprache, Medien, Transfer und Ressourcen stehen unter [Begleitende Versuche](#begleitende-versuche).
 
