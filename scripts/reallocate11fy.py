@@ -33,7 +33,18 @@ def prices(pool, plan):
     return {c.key:a for c,a in zip(pool,plan,strict=True) if PRICE[a]}
 
 
-def episode(models, predictors, seed, group, profile, parent, state, blocks, arrival, *, trace=None):
+def allocate(predictors,window,offers,topics,first,left,plan):
+    p,q = predictors
+    estimates = dict(predict=p.estimate(window),rotate=q.estimate(window),
+                     periods=window.monitor.estimate(),latest=window.latest,
+                     total=window.monitor.estimate(count=True),prior=window.before)
+    decisions = {a:finish(offers,topics,shares,first,left) for a,shares in estimates.items()}
+    decisions['list'] = plan
+    return decisions
+
+
+def episode(models, predictors, seed, group, profile, parent, state, blocks, arrival, *, trace=None,
+            selector=None, names=ARMS):
     if type(arrival) is not int or not 1<=arrival<20:
         raise ValueError('invalid replenishment')
     old,extra,head,_ = models
@@ -53,28 +64,26 @@ def episode(models, predictors, seed, group, profile, parent, state, blocks, arr
         if seen.setdefault((c.key,a),r)!=r:
             raise ArithmeticError('unequal teacher')
         return r
-    branches = {a:fr.Branch(parent,pool,budget,contact) for a in ARMS}
+    branches = {a:fr.Branch(parent,pool,budget,contact) for a in names}
     for a,b in branches.items():
         b.buy(plan if a=='advance' else first)
         if a!='advance' and prices(pool,b.actions)!=prices(pool,first):
             raise ArithmeticError('unequal initial purchase')
     if trace is not None:
         trace.append((0,first))
-    totals,original,truth,outputs = fr.Counter(),{},{},{a:fr.Counter() for a in ARMS}
+    totals,original,truth,outputs = fr.Counter(),{},{},{a:fr.Counter() for a in names}
     stream, end = iter(blocks),object()
     for t in range(20):
         if t==arrival:
-            p,q = predictors
-            estimates = dict(predict=p.estimate(window),rotate=q.estimate(window),
-                             periods=window.monitor.estimate(),latest=window.latest,
-                             total=window.monitor.estimate(count=True),prior=window.before)
-            decisions = {a:finish(offers,topics,shares,first,left) for a,shares in estimates.items()}
-            decisions['list'] = plan
+            choices = allocate if selector is None else selector
+            decisions = choices(predictors,window,offers,topics,first,left,plan)
+            if set(decisions)!=set(names)-{'advance'} or decisions.get('list')!=plan:
+                raise ValueError('incomplete or altered reference')
             if trace is not None:
                 trace.append((t,dict(decisions)))
             for a,actions in decisions.items():
                 branches[a].buy(actions)
-            if branches['list'].model.pack()!=branches['advance'].model.pack():
+            if 'advance' in branches and branches['list'].model.pack()!=branches['advance'].model.pack():
                 raise ArithmeticError('different final FK')
         block = fr.read_block(stream,end)
         counts = fr.Counter(block)

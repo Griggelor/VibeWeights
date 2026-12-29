@@ -37,7 +37,7 @@ def prior(state):
     return tuple(counts[k] for k in TOPICS)
 
 
-def stream(seed, index, kind):
+def stream(seed, index, kind, *, reverse_role=True):
     """Only the simulator sees these draws. Select an old cue independently of its label."""
     rng = Random(f'FR-world-{seed}-{index}')
     onset = rng.randint(4,10)
@@ -55,7 +55,7 @@ def stream(seed, index, kind):
             for _ in range(32):
                 flip = rng.random() < changed
                 w = rng.choices(order,[1,2,5,10] if flip else [10,5,2,1])[0]
-                channel = preferred[w] ^ flip ^ (rng.random() >= .8)
+                channel = preferred[w] ^ (flip and reverse_role) ^ (rng.random() >= .8)
                 events.append((w, ep.cues(rng.randrange(ep.TURNS))[channel]))
             yield tuple(events)
     return (None if kind=='stable' else onset), blocks()
