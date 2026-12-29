@@ -1,0 +1,27 @@
+# PT11GP bis GY · Nachweise und Grenzen
+
+[Übersicht und Ausführung](COURSE11GP.md) · [Testbestand](evidence/pt11/selection11gp/regression.txt) · [Prüfsummen und Vorabstände](evidence/pt11/selection11gp/index.json)
+
+Drei parallel arbeitende Agenten bearbeiteten Zahlenversuche, Unterricht und Quellenverläufe. Sie prüften jeweils auch einen fremden Pfad. Der Hauptagent integrierte die Beiträge, implementierte die gelernte Mischung, den Wert späterer Änderungen und die gruppenweite Zuteilung. Er wiederholte die Messungen und prüfte den veröffentlichten Stand gegen die lokalen Dateien.
+
+## Gegenproben
+
+| Pfad | Eingriff oder unabhängiger Sollwert | Beobachtung |
+|---|---|---|
+| [GP](../tests/test_guard11gp.py) | Paketinhalt durch seinen Hextext ersetzen, Entscheidung ohne Zugriff auf Wahrheit und fremde Vorhersage verlangen | Falscher Datentyp verworfen. Vor der Bezahlung gelangt keine fremde Gewichtszeile zur Auswahl. |
+| [GP2](../tests/test_fusion11gp2.py) | Fehlerhafte Lehrzeile als bereits konsumierbaren Iterator liefern. Quellen und Koordinaten umordnen. Alle Beiträge entfernen | Eine zweite Schleife über einen erschöpften Iterator konnte die Prüfung umgehen. Der Lernkopf übernimmt jetzt einen festen Satz und prüft diesen. Ohne Fremdbeitrag bleiben die lokalen Koeffizienten erhalten. |
+| [GQ](../tests/test_guard11gq.py) | Index −1 oder Wahrheitswert statt Position, andere Nutzungen mit gleicher Gesamtzahl, geänderte Fallfolge, Start oder Bedingung | Vor Korrektur konnte eine geänderte Belegung einen Ertrag von 10 auf 9 verschieben. Auch die Umordnung beeinflusste Werte. Die vollständigen Belegungen und die Aufgabe werden nun vor der Bewertung verglichen. |
+| [GR](../tests/test_signals11gr.py) und [GV](../tests/test_groups11gv.py) | Spuren verändern, Erkundung und Ausgaben aus den Starts erneut berechnen | Auch bei angepasster Dateiprüfsumme verwerfen die getrennten Berechnungen die veränderten Belege. |
+| [GS](../tests/test_guard11gs.py) | Zwischenspeicher einer anderen Werkstatt verwenden. Gegenprobe ohne Übernahme buchen. Unvollständige, veränderliche und boolesche Eingaben für die Kalibrierung | Bezahlte Beobachtungen sind an ihre Werkstatt gebunden. Die abgelehnte Kontrolle verbraucht zwei Einheiten, die lokale Lektion bleibt. Die Kalibrierung weist unzulässige Eingaben ab. |
+| [GT](../tests/test_alignment11gt.py) | Ein Messwert an jeweils einer Position defekt, doppelte Achsen oder uneindeutige Zuordnung | Ein fehlerhafter Wert führt zum lokalen Ersatz. Die sechs bereits bezahlten Messungen bleiben abgerechnet. Mehrfachfehler sind damit nicht allgemein erkennbar. |
+| [GU](../tests/test_visibility11gu.py) | Bei gleicher sichtbarer Trefferfolge Qualitätsverlust und Sichtverlust paaren | Der Rohverlauf trennt beide nicht. Der gesonderte Eingang der Urteile liefert unterscheidbare Beobachtungen. Die geschätzte Qualität bleibt bei echtem Abfall zu hoch. |
+| [GW](../tests/test_roles11gw.py) | Beste einzelne und beste gemeinsame Zuordnung absichtlich verschieden machen, Kosten und periodisch disjunkte Daten prüfen | Die gemeinsame Regel trifft die bessere Zuordnung im konstruierten Fall. Ein Zwang zu genau einer Rolle je Linie verliert bei Mehrfachbegabung. |
+| [GX](../tests/test_ledger11gx.py) | Zwei Schreiber, veränderter Saldo, wiederkehrender Inhaber und Abbruch vor dem SQL-Abschluss | Nur die aktuelle Berechtigung gilt. Vier Abbrüche wurden nachgerechnet. Eine absichtlich geänderte Gebühr wurde auch bei angepasster Archivprüfsumme erkannt. |
+| [GY](../tests/test_guard11gy.py) und [Zahlungsregeln](../tests/test_grants11gy.py) | Anderer Empfänger mit gleichem Start, Preis und Angebotsindex. Umgekehrte Gebotstabelle. Konkurrierende Einlösung | Die ersten beiden Fälle konnten zunächst eine andere Leistung auslösen. Jetzt prüft die Werkstatt vor Abbuchung die eigene Zuweisung und die ausgestellte Tabelle. Die Zahlung kann nur einmal erfolgen. |
+
+## Welche Aussage die Prüfungen tragen
+
+- Der [Archivprüfer](evidence/pt11/selection11gp/verify.py) kontrolliert Vollständigkeit, Dateilängen, Prüfsummen und 289 Modulnamen. In einer temporären Kopie wurden die 13 Messdateien und die Testliste einzeln verändert. Alle 14 Manipulationen sowie eine fehlende und eine zusätzliche Messdatei wurden erkannt. Der Git-Stand verankert den Index.
+- Zwölf getrennte Prüfprogramme werten die 13 Messungen mit der Python-Standardbibliothek aus. Bei GQ rekonstruieren sie die Wertschätzung und die Vergleiche aus protokollierten Lernzeilen und Ergebnissen. Die Ermittlung der Zeilen selbst prüft der [Nachbau](evidence/pt11/selection11gp/reproduce.py) aus den ursprünglichen Anwendungen. Alle 13 Messungen ließen sich bytegleich wiederholen. Die Prüfer können gemeinsame Fehlannahmen der Aufgabenstellung nicht ausschließen.
+- Kosten sind innerhalb eines Versuchs vergleichbar. Die Vorbereitung eines Gebers fällt gesondert an. Ein GM-Import, eine Sensorfrage und eine FT-Auskunft sind keine gleich teuren realen Rechenoperationen. Bei GY liegt die Entscheidung zur Zuteilung im vertrauenswürdigen Prozess. GX behandelt lokal abgeschlossene Buchungen. Externe Dienste, Netzwerkausfälle und ein Stromausfall wurden nicht nachgebildet.
+- Das Entfernen fremder Zeilen verwendet die gespeicherte lokale Erfahrung. Frühere Folgen der Entscheidungen im jeweiligen Umfeld werden dadurch nicht rückwirkend beseitigt. Die Arbeitskopien haben keine Schreibbefugnis für den Weltbildkern oder die aktive Population erhalten. Die reale Assimilation eines allgemeinen Sprachmodells bleibt offen.

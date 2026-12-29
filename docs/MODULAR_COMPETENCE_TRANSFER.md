@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11GO](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11GP](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11GY](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11GZ](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -47,6 +47,15 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 6. **Skalierung messen.** Übertragene Bytes, aktiven und ausgelagerten Speicher, Reserve, Lern- und Prüfzeit, Energie, Latenz, Auskünfte und Zahl der tatsächlich berechneten Köpfe getrennt erfassen. Bei wachsender Population auch selektives Laden und den Preis der Suche nach dem passenden Kopf prüfen.
 
 ## Einstieg für den nächsten Chat
+
+**29. Dezember 2026 · PT11GP bis GY** · [Zehn Stufen und Nachbau](COURSE11GP.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/253382cf0f0d6f7710f579ad65622278ced4b4b1) · [2.549 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52629438942) · [13 Messdateien](evidence/pt11/selection11gp/index.json)
+
+1. Für weitere Assimilation zuerst [GP](PT11GP_RESULTS.md), [GP2 samt Belastungstest](PT11GP2_RESULTS.md) und [GT](PT11GT_RESULTS.md) lesen. Das bisher stärkste Verfahren auf den vier numerischen Unterrichtslagen kauft alle erreichbaren Beiträge und lernt aus 12.288 ausgeführten binären Entscheidungen, wie die übernommenen Zeilen und die eigene Erfahrung zusammenwirken. Bei einem gemeinsamen Geberfehler 3.672 von 6.144 vollständige Dreieraufträge, zuvor GH 3.441. Es entsteht ein lokaler GM-Kopf. Getrennter Verwaltungsstand und lokale Lektionen erlauben den Wiederaufbau ohne einen entzogenen Geber. 6.912 Einzelentzüge in GP2 nachgerechnet.
+2. **Eignung und Darstellung getrennt behandeln.** Nach sechs Sensorfragen ordnet GT die neun gemeinsamen Merkmale auch bei unbekannter Permutation und Richtungswechsel zu. Das erfordert eine passende Schnittstelle. Bei völlig sachfremden Regeln schadet eine Mischung selbst bei korrekten Koordinaten. Unter unverändertem Gesamtbudget 917 gegen 1.244 vollständige Aufträge bei rein lokaler Lehre. Kauf, Gewichtung, spätere Nutzung und Widerruf brauchen jeweils eigene Vergleiche.
+3. [GS](PT11GS_RESULTS.md) bewertet den Import auf dem kleinen FT-Sprachpfad. Die gelernte Prüfung kostet gegenüber der Wahl ohne diese Option 26 Treffer. [GY](PT11GY_RESULTS.md) verteilt Lernmittel zwischen vier Empfängern. Die geschätzten Werte führen nicht zuverlässig zu einem Vorteil gegenüber gleicher Verteilung. [GW](PT11GW_RESULTS.md) zeigt den Nachteil einer starren Zuordnung bei Mehrfachbegabung. Die Zahl der Geber und Tätigkeiten sind Versuchsgrößen.
+4. [PT11GZ](BACKLOG.md#nächste-arbeitspakete) soll zuerst die ungeeignete Übernahme aus den verfügbaren Folgen erkennen. Danach Ausrichtung je Quelle, flexible Zuständigkeit und Einsatz im FT-Pfad prüfen. Die sieben deutschen Gruppen sind Entwicklungsdaten. Die [frühere native Prüfung](PT11FN2_RESULTS.md) bleibt separat. Keine Änderung der Population oder des Weltbildkerns. Cale optional.
+
+### Vorherige Übergabe ab PT11GF
 
 **29. Dezember 2026 · PT11GF bis GO** · [Zehn Stufen und Nachbau](COURSE11GF.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/38a009d23e25de31ebb3851f8b5ec3bfbf8b9d95) · [2.480 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52623793471) · [14 Messdateien](evidence/pt11/social11gf/index.json)
 
