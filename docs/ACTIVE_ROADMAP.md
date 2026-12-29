@@ -1,6 +1,22 @@
 # VibeWeights · Entwicklungsroadmap
 
-**27. Dezember 2026 · Gesamtplan ab [PT11BB](PT11BB_RESULTS.md)** · [Backlog](BACKLOG.md) · [Ausgangscommit](https://github.com/Griggelor/VibeWeights/commit/83fc00de0fdecd0c727ca2d71bdee670d0fc3759) · [Messlabor](COURSE11BB.md) · [Arbeitsteilung](#arbeitsteilung-im-projekt) · [Grundlagenforschung](#automatisierte-grundlagenforschung) · [Lokaler Assistent](#persönlicher-lokaler-assistent) · [Versuchsfolge](#nächste-entwicklungsschritte) · [Forschung](#forschung-und-übertragbarkeit) · [Gesamtnachweis](#gesamtnachweis) · [Bisherige Ergebnisse](#was-bereits-funktioniert)
+**29. Dezember 2026 · Gesamtplan ab [PT11BB](PT11BB_RESULTS.md)** · [Backlog](BACKLOG.md) · [Ausgangscommit](https://github.com/Griggelor/VibeWeights/commit/83fc00de0fdecd0c727ca2d71bdee670d0fc3759) · [Messlabor](COURSE11BB.md) · [Arbeitsteilung](#arbeitsteilung-im-projekt) · [Grundlagenforschung](#automatisierte-grundlagenforschung) · [Lokaler Assistent](#persönlicher-lokaler-assistent) · [Versuchsfolge](#nächste-entwicklungsschritte) · [Forschung](#forschung-und-übertragbarkeit) · [Gesamtnachweis](#gesamtnachweis) · [Bisherige Ergebnisse](#was-bereits-funktioniert)
+
+**29. Dezember 2026 · PT11FA bis FE** · [Nachbau](COURSE11FA.md) · [Code 913a3bcd](https://github.com/Griggelor/VibeWeights/commit/913a3bcd1cacc284510aaff7f8f617dc8e91af73) · [Regression und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52485542238) · [Elf Dateien mit Prüfsummen](evidence/pt11/assessment11fa/index.json)
+
+**Was bemerkt das Netz von selbst?** [FE](PT11FE_RESULTS.md) bewertet bereits gelernte Antworten, obwohl niemand sie beanstandet hat. Für 125 Prüfungen aus dem verbleibenden Budget vermeidet es 281 falsche Anwendungen und verliert 27 richtige. Auf 16 neuen Starts erreicht es im Mittel 202,84 Punkte je 640 Nutzungen. Die einfache Wahl nach früherem Fehlurteil und dann Häufigkeit erreicht 202,74. Diese Kontrolle lässt weniger Fehler durch. Der Unterschied reicht für keine allgemeine Freigabe. 1.567 falsche Anwendungen ohne vorangegangene Meldung bleiben bestehen.
+
+**Welchen Preis hat die Korrektur?** [FA und FA2](PT11FA_RESULTS.md) lernen, ob eine beanstandete Auskunft weiterverwendet, ausgesetzt, geprüft oder erneut unterrichtet werden soll. Bei 256 späteren Vergleichsfällen ließen sich 133 nutzlose Kontakte ohne eine Modelländerung einsparen. Das pauschale Neuverteilen verschlechterte den Mittelwert. Bei gleichzeitiger Schwäche beider Lehrer bleibt die einfache unabhängige Prüfung überlegen.
+
+**Welche Rolle hat Sprache?** [FB](PT11FB_RESULTS.md) sammelt offene Beziehungen und wählt Gegenfragen. Bei 768 Lehrantworten gelangen im regulären Versuch 229 statt 155 oder 156 von 640 möglichen Rollen. Bei vollständig fremden Begriffen machte jedes Verfahren 64 falsche Zusagen auf 256 Prüfungen. Die adaptive Wahl hat keine zuvor unbeobachtete Kombination genutzt. Der Vorteil der Kombination selbst bleibt offen.
+
+**Was bleibt bei Änderungen erhalten?** [FC](PT11FC_RESULTS.md) bindet eine einzelne Bewertung an eine EX-Revision. Der FA-Kopf kann auf einer Arbeitskopie die beanstandete Antwort vorläufig zurückstellen. Bei einer abgelegten, ungültigen oder veralteten Bewertung antwortet EX. Der Status ist über `Review.observe` sichtbar. Die vorläufige Zurückstellung erhält den Anker für gemischte Aufgaben. Nach vollständigem Entzug kann der verbleibende Experte die Mischfrage allein beantworten.
+
+**Wozu dient der Gewichtsabruf?** [FD](PT11FD_RESULTS.md) liest 150 von 903 W8-Zeilen. Die andere fünfte Frage erzeugte in 128 Vergleichen kein anderes Endmodell. Auf drei der vier Gruppen konnte hier selbst die nachträglich beste einzelne Änderung keinen zusätzlichen Treffer bringen. R2 bleibt abnehmbar und standardmäßig aus. Der ältere allgemeine Transfer von 1/24 bleibt separat.
+
+**Weiter mit [PT11FF](BACKLOG.md#nächste-arbeitspakete).** Die selbst entdeckte Lücke und die gemeldete Beanstandung sollen um dasselbe Budget konkurrieren. Nur in 59 von 256 Fällen blieb für FE überhaupt Gelegenheit zur eigenen Nachfrage. Die beiden Schätzungen müssen dafür denselben Bezugspunkt und Zeithorizont erhalten. Dynamische Spezialisierungen, Sprache und unabhängige Gewichtsversuche bleiben eigene überprüfbare Pfade. Kein Schreiben in den Weltbildkern oder die aktive Population.
+
+### Vorherige Runde ab PT11EV
 
 **27. Dezember 2026 · PT11EV bis EZ** · [Nachbau](COURSE11EV.md) · [Code baab2b86](https://github.com/Griggelor/VibeWeights/commit/baab2b861412b55baa2513a799ebff19887e81c3) · [2.129 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52178457431) · [Zehn Berichte](evidence/pt11/selection11ev/index.json)
 
@@ -14,7 +30,7 @@
 
 **Wann nützt der Spender?** [EY](PT11EY_RESULTS.md) liest 61 statt 225 W8-Zeilen. Die lokale Wahl, beide Ausleseumfänge und beide Kontrollen auf der Teilmenge lösen je 13 von 36 neuen Szenen. Vollständige Dateiprüfung und Download bleiben nötig. Das Ergebnis aus EH3 von 1/24 bleibt separat bestehen. Kein Standardpfad für Cale.
 
-**Nächster Versuch [PT11FA](BACKLOG.md#nächste-arbeitspakete).** Bei widersprüchlicher Rückmeldung selbst zwischen Weiternutzen, vorläufiger Enthaltung und bezahlter unabhängiger Prüfung wählen. Die Frist aus EZ ist eine Eigenschaft des simulierten Unterrichts. Offene und vorläufige Urteile müssen im Langzeitgedächtnis unterscheidbar bleiben. Neue Aufgaben, bisherige Stärken, unberührte Kopie und Widerruf gemeinsam messen. Aktive Population und Weltbildkern bleiben unverändert.
+**Damals geplant und inzwischen geprüft in [PT11FA](PT11FA_RESULTS.md).** Bei widersprüchlicher Rückmeldung selbst zwischen Weiternutzen, vorläufiger Enthaltung und bezahlter unabhängiger Prüfung wählen. Die Frist aus EZ ist eine Eigenschaft des simulierten Unterrichts. Offene und vorläufige Urteile müssen im Langzeitgedächtnis unterscheidbar bleiben. Neue Aufgaben, bisherige Stärken, unberührte Kopie und Widerruf gemeinsam messen. Aktive Population und Weltbildkern bleiben unverändert.
 
 ### Vorherige Runde ab PT11EP
 

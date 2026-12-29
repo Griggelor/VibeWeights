@@ -1,8 +1,12 @@
 # Cale und VibeWeights · Was lässt sich aus einem Spender herauslösen?
 
+**29. Dezember 2026 · FD** · [Native Messung](PT11FD_RESULTS.md) · [Selektive Auslese](evidence/pt11/assessment11fa/pivot11fd.json) · [Nachträglicher Spielraum](evidence/pt11/assessment11fa/ceiling11fd.json)
+
+Nach vier Fragen änderte R2 in 128 von 128 Vergleichen die fünfte Wahl. Keine der Änderungen führte zu einem anderen Endmodell. Die lokale Wahl und der selektive Abruf erreichen bei 144 Bit je 46 von 144 Szenen. Bei zwölf Kontakten sind es je 47. Bei der Bitgrenze konnte nur eine von 63 möglichen Abweichungen die Trefferzahl verbessern. Der Abruf benötigt 326.400 statt 1.964.928 W8-Nutzbytes. Die vollständige Datei bleibt zu prüfen. Solange die Folgefragen zum selben Modell führen, rechtfertigt die Abweichung keine Aktivierung. [FJ](BACKLOG.md#nächste-arbeitspakete) prüft zuerst den erreichbaren Unterschied mehrstufiger Lernwege. Der ältere EH3-Befund bleibt bei 1/24.
+
 **27. Dezember 2026 · EY** · [Vierte Gruppe mit selektiver Auslese](PT11EY_RESULTS.md) · [Beleg](evidence/pt11/selection11ev/sparse11ey.json) · [Beide Aufträge und Kosten](evidence/pt11/selection11ev/index.json)
 
-Der optionale Experte liest 132.736 statt 489.600 Nutzbytes aus dem R2-Eingang. Die komplette Verifikation umfasst weiterhin 2.588.964.370 Byte. Der Dialog ändert sich, die Zahl der gelösten Aufgaben bleibt bei 13 von 36. Lokale Bestätigungsfragen, vollständiger R2-Eingang, Teilauslese, ihre Permutation und einheitlicher Bonus ergeben diese Zahl bei beiden Budgets. Keine automatische Schicht. Als nächstes nur solche Lücken untersuchen, für die tatsächlich verschiedene Fragen zur Auswahl stehen. Die unbekannte menschliche Prüfgruppe bleibt offen.
+Der optionale Experte liest 132.736 statt 489.600 Nutzbytes aus dem R2-Eingang. Die komplette Verifikation umfasst weiterhin 2.588.964.370 Byte. Der Dialog ändert sich, die Zahl der gelösten Aufgaben bleibt bei 13 von 36. Lokale Bestätigungsfragen, vollständiger R2-Eingang, Teilauslese, ihre Permutation und einheitlicher Bonus ergeben diese Zahl bei beiden Budgets. Keine automatische Schicht. Damals vorgesehen waren solche Lücken, für die tatsächlich verschiedene Fragen zur Auswahl stehen. Die unbekannte menschliche Prüfgruppe bleibt offen.
 
 **27. Dezember 2026 · EQ2** · [Dritte Gruppe](PT11EQ2_RESULTS.md) · [R2-Auftrag](https://github.com/Griggelor/VibeWeights/actions/runs/52169680436) · [Bericht](evidence/pt11/utility11ep/probe.json)
 

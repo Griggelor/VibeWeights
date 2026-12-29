@@ -13,7 +13,7 @@ TEACHING = ('stable','swap','recover','collapse')
 ARM1 = ('parent','delay','hold','free','random','frequent','learned')
 ARM2 = ('frequent','independent','learned','projected','cautious','conserve')
 FILES = {'head11fa','assess11fa','confidence11fa2','inquiry11fb','resume11fc','review11fc',
-         'pivot11fd','local11fd','ceiling11fd'}
+         'pivot11fd','local11fd','ceiling11fd','errors11fa','initiative11fe'}
 
 
 def check(condition, name):
@@ -108,6 +108,38 @@ def fc(reports):
               and r['action']=='hold' and r['restored']=='keep', 'FC review scope')
 
 
+def fe(reports):
+    a, e = reports['assess11fa'], reports['initiative11fe']
+    check(e['base']==a['calibration'] and e['published']==0 and e['calibration']['spent']==576
+          and sum(e['calibration']['gains'].values())==576, 'FE calibration')
+    groups = reports['errors11fa']
+    check(set(groups)==set(PROFILES), 'FA audit profiles')
+    for p, paths in groups.items():
+        check(set(paths)=={'frequent','learned','hold'}, 'FA audit arms')
+        for k,r in paths.items():
+            check(sum(r.values())==sum(x['wrong'] for x in a['groups'][p][k]), 'FA errors')
+    expected = {(seed,g,p) for seed in range(272,288) for g in TEACHING for p in PROFILES}
+    arms = {'initiative','previous','demand','random','stop'}
+    history = {}
+    for trial in e['rows']:
+        key = trial['seed'],trial['group'],trial['profile']
+        check(key in expected and set(trial['arms'])==arms
+              and trial['binding']==history.setdefault(key[:2],trial['binding']), 'FE starts')
+        expected.remove(key)
+        base = trial['arms']['stop']
+        check(base['paid']==0 and base['caught']==base['lost']==0, 'FE baseline')
+        for name, row in trial['arms'].items():
+            check(0<=row['missing']<=row['paid']<=trial['available']
+                  and 0<=trial['prior']<=6-row['paid'], 'FE budget')
+            check(row['right']+row['open']+row['wrong']==640 and row['old']==4
+                  and row['net']==row['right']-4*row['wrong'], 'FE net')
+            check(row['missed']+row['caught']==base['missed']
+                  and row['wrong']+row['caught']==base['wrong']
+                  and row['right']+row['lost']==base['right'], 'FE changes')
+    check(not expected and e['means']=={k:mean(r['arms'][k]['net'] for r in e['rows']) for k in arms}
+          and e['passed'] is True and e['means']['initiative']==202.83984375, 'FE result')
+
+
 def main():
     index = json.loads((HERE/'index.json').read_bytes())
     check(set(index['files'])==FILES, 'unexpected inventory')
@@ -118,10 +150,13 @@ def main():
         reports[name] = json.loads(raw)
     check(reports['assess11fa']['calibration']['pin']==index['files']['head11fa']['sha256']
           and index['native']['expected']==index['files']['pivot11fd']['sha256'], 'head or artifact')
-    for fn in (fa,fb,fc):
+    for fn in (fa,fb,fc,fe):
         fn(reports)
     fd_faults(*(reports[k] for k in ('local11fd','ceiling11fd','pivot11fd')))
     for fn,path,value in (
+        (fe,('initiative11fe','rows',0,'prior'),7),
+        (fe,('initiative11fe','rows',1,'arms','initiative','caught'),999),
+        (fe,('errors11fa','routine','learned','check'),0),
         (fa,('assess11fa','groups','kin','learned',0,'spent'),7),
         (fa,('assess11fa','groups','shift','free',0,'regained'),999),
         (fa,('confidence11fa2','rows',0,'arms','conserve','model'),'bad'),
@@ -140,7 +175,7 @@ def main():
         except ValueError:
             continue
         raise ArithmeticError('undetected change '+str(path))
-    print('Nine files verified, including 3328 FA/FA2 branches. Sixteen mutations rejected.')
+    print('Eleven files verified, including 4608 FA/FA2/FE branches. Nineteen mutations rejected.')
 
 
 if __name__ == '__main__':
