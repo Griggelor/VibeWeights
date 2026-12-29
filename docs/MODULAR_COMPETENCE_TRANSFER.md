@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11GY](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11GZ](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11HS](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11HT](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -47,6 +47,15 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 6. **Skalierung messen.** Übertragene Bytes, aktiven und ausgelagerten Speicher, Reserve, Lern- und Prüfzeit, Energie, Latenz, Auskünfte und Zahl der tatsächlich berechneten Köpfe getrennt erfassen. Bei wachsender Population auch selektives Laden und den Preis der Suche nach dem passenden Kopf prüfen.
 
 ## Einstieg für den nächsten Chat
+
+**29./30. Dezember 2026 · PT11GZ bis HS** · [20 Schritte und Nachbau](COURSE11GZ.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/e4e22f75ca66d5fa82ca8e295d3d3f233f2195c9) · [2.610 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52633507106) · [Sechs Messdateien](evidence/pt11/transfer11gz/index.json)
+
+1. Für weitere Assimilation zuerst [GZ, HH und HL](PT11GZ_RESULTS.md) einschließlich der Nachprüfung mit ungleichen Beträgen lesen. Bei bekannten gleich starken Achsen 2.187 von 2.304 vollständige Aufträge für GZ gegenüber 1.680 mit GP2. Bei unbekannten Beträgen 1.550 von 3.072 gegenüber 2.163 mit GP2. Eine neue Darstellung mit drei aktiven Achsen hilft bei entsprechend aufgebauten Aufgaben. Die Wahl der Darstellungen ist bisher programmiert. Eine unpassende Darstellung kann einen falschen Wechselalarm auslösen.
+2. [HA bis HQ](PT11HA_RESULTS.md) verarbeitet getrennte Achsenordnungen je Quelle. Auch bei eindeutig zugeordneten Merkmalen kann die Bedeutung unpassend sein. Die Zusatzprüfung nach Abdeckung verbessert das Ergebnis bei passenden Gebern. Bei einem Geber mit drei falschen Achsen bleibt Eigenlehre stärker. Diese Grenzen als eigene Kontrollen beibehalten.
+3. [HP](PT11GZ_RESULTS.md) erlaubt gezielten Wiederaufbau über abhängige Empfänger. Alle 1.152 Entzüge entsprechen einem getrennten Aufbau ohne die entzogene Linie. Ein ganzer Beitrag mit teilweise gleicher Herkunft wurde im Versuch ausgelassen. Bei passenden Gebern kostet das gegenüber ungefilterter Doppelbeteiligung 222 vollständige Aufträge. Der Verwaltungsstand enthält die Herkunft weiterhin. Keine physische Löschung behaupten.
+4. [HB und die Folgeversuche](PT11HB_RESULTS.md) bestätigen Vorteile der einfachen flexiblen Unterrichtswahl gegenüber Eigenlehre. Die Zusatzkorrektur verpasst hilfreiche Übernahmen. [HS](PT11HC_RESULTS.md) prüft 1.152 abgeschlossene Beschlüsse und führt 48 davon über die lokale Buchführung mit Prozessabbruch. [HT bis HV](BACKLOG.md#nächste-arbeitspakete) sollen die Auswahl der Darstellungen, geteilte Herkunft und Einzelkäufe weiterentwickeln. Die sieben deutschen Gruppen bleiben Entwicklungsdaten, [frühere native Prüfung](PT11FN2_RESULTS.md) separat. Kern und aktive Population unverändert. Cale optional.
+
+### Vorherige Übergabe ab PT11GP
 
 **29. Dezember 2026 · PT11GP bis GY** · [Zehn Stufen und Nachbau](COURSE11GP.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/253382cf0f0d6f7710f579ad65622278ced4b4b1) · [2.549 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52629438942) · [13 Messdateien](evidence/pt11/selection11gp/index.json)
 
