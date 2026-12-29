@@ -1,0 +1,117 @@
+name: PT11FJ test repeated hints after a local path comparison
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths: ['.github/workflows/pt11fj-ask.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      PYTHONPATH: src:scripts
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_CORETYPE: Haswell
+      NPY_DISABLE_CPU_FEATURES: AVX512F
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install only NumPy
+        run: python -m pip install numpy==2.3.5
+
+      - name: Verify the decision boundary without donor files
+        run: python -W error -m unittest discover -s tests -p 'test_*11fj.py'
+      - name: Freeze paid prefix and actionable candidates before download
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -W error scripts/paths11fj.py local > local.json
+          cmp local.json docs/evidence/pt11/allocation11ff/paths11fj.json
+          python -W error scripts/paths11fj.py verify --evidence local.json
+          python -W error scripts/paths11fj.py split --out fj --front detached
+          mkdir "$RUNNER_TEMP/held"
+          mv scripts/{ek,next,probe,fresh}_*.json "$RUNNER_TEMP/held/"
+          for panel in ek next probe fresh; do
+            mkdir "$RUNNER_TEMP/held/$panel"
+            mv "fj/$panel"/{exam,teacher}.json "$RUNNER_TEMP/held/$panel/"
+          done
+          python -W error scripts/paths11fj.py plan --evidence local.json --out fj --front detached
+          test -s fj/eligible
+          echo 'ELIGIBLE=yes' >> "$GITHUB_ENV"
+          mv local.json "$RUNNER_TEMP/held/"
+          mv docs/evidence/pt11/allocation11ff/paths11fj.json "$RUNNER_TEMP/held/original.json"
+      - name: Fetch pinned backbone and tokenizer only
+        if: env.ELIGIBLE == 'yes'
+        run: |
+          python -u - >&2 <<'PY'
+          from pathlib import Path
+          import subprocess, resource, time, json
+          from vibeweights import native11cr as cr
+          dest = Path('detached')
+          dest.mkdir()
+          def download(folder, name):
+              print('start', name, flush=True)
+              url = f'https://huggingface.co/parkingsoman/Qwen4-35B-A3B-5.9B-Reasoning-Core-MLX/resolve/{cr.R2}/{name}'
+              dst = Path(folder)/name
+              subprocess.run(['curl','-fsSL','--proto','=https','--proto-redir','=https',
+                              '--connect-timeout','20','--max-time','420','--retry','2',
+                              '--max-filesize','6000000000','-o',str(dst),url], check=True)
+              print('downloaded', name, dst.stat().st_size)
+              return dst
+          start = time.perf_counter()
+          for name in (cr.TOKENIZER, cr.BACKBONE):
+              download(dest, name)
+          print("VWINFO timing", json.dumps(dict(stage="download", download_s=time.perf_counter()-start,
+                rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+                bytes=sum(p.stat().st_size for p in dest.iterdir()))))
+          PY
+      - name: Read in separate processes and detach before continuing
+        if: env.ELIGIBLE == 'yes'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -W error scripts/paths11fj.py part --out fj --front detached --native
+          python -W error scripts/paths11fj.py full --out fj --front detached --native
+          python -c "import shutil; shutil.rmtree('detached')"
+      - name: Complete tuition without weights or exam
+        shell: bash
+        run: |
+          set -euo pipefail
+          for panel in ek next probe fresh; do
+            mv "$RUNNER_TEMP/held/$panel/teacher.json" "fj/$panel/"
+          done
+          python -W error scripts/paths11fj.py train --out fj --front detached --native
+          for panel in ek next probe fresh; do
+            for input in public plan forecast teacher part full; do
+              if test -f "fj/$panel/$input.json"; then
+                mv "fj/$panel/$input.json" "$RUNNER_TEMP/held/$panel/"
+              fi
+            done
+          done
+      - name: Restart EL recipients twice without any teaching inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          for panel in ek next probe fresh; do
+            mv "$RUNNER_TEMP/held/$panel/exam.json" "fj/$panel/"
+          done
+          python -W error scripts/paths11fj.py run --out fj --front detached > inquiry.json
+          PYTHONHASHSEED=122 python -W error scripts/paths11fj.py run --out fj --front detached > replay.json
+          cmp inquiry.json replay.json
+          mv "$RUNNER_TEMP/held/local.json" .
+          sha256sum inquiry.json local.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pt11fj-inquiry
+          path: |
+            inquiry.json
+            local.json
+          retention-days: 7
+          if-no-files-found: error
