@@ -1,0 +1,81 @@
+{
+  "baseline": "bf238f93fbdd8e9576a1f7e5ae466bb12690264f",
+  "branch": "research/pt11bo-inquiry",
+  "files": {
+    "adapt11gl.json": {
+      "bytes": 30343,
+      "sha256": "cca9cd181b13138dec824b482970044e2b399a1f953c0fab1e67934051310f57"
+    },
+    "adapt11gn.json": {
+      "bytes": 215372,
+      "sha256": "acdee18006aaf82dd032a0a2bdcbc50a22a17ca401b826654eb3091a37b7deb1"
+    },
+    "advice11gf.json": {
+      "bytes": 78451,
+      "sha256": "61478c23a1708bbdc1332fe5d44f3d2e0caf494a98ab890425f71348454e6584"
+    },
+    "branches11gj.json": {
+      "bytes": 152647,
+      "sha256": "e663f76565a5fa18dac68786eb59a19903fd0fd6b068658ba1fc9744642e45af"
+    },
+    "cross11go.json": {
+      "bytes": 57228,
+      "sha256": "d31d8246ae08921d18ddb51d0e243be8ed31cf969f878aef010957161a32323d"
+    },
+    "fused11gm.json": {
+      "bytes": 83584,
+      "sha256": "d05620ca48f82040db721d1c643cdc123595843133ee1b139b493d5df63b0c2b"
+    },
+    "horizon11gg.json": {
+      "bytes": 163587,
+      "sha256": "6759d487c58222b5813271db4efbe355c9ead7cd63eaa42ffccd34b8dd04672a"
+    },
+    "journal11gi.json": {
+      "bytes": 7976,
+      "sha256": "e9767c655587e882ff2dcd52ec999ed500cfc9c2164f6a39147a97892b3be25e"
+    },
+    "partial11gg2.json": {
+      "bytes": 140604,
+      "sha256": "a89b5a45d810cd6e535cd69bd43512b56d597ad1357df95f437f870b8874b4be"
+    },
+    "regression.txt": {
+      "bytes": 4619,
+      "sha256": "24ea43a33519aa9d74c110d1373e6ff3e44ad58f519b4d4ac296a0158335187d"
+    },
+    "repeat11gg.json": {
+      "bytes": 164327,
+      "sha256": "5a9c1d69bd89bcd69e55c81f796f6120aeefd26314162d473a5b5cc963933a1c"
+    },
+    "repeat11gm.json": {
+      "bytes": 166158,
+      "sha256": "7adf31d2c4e869f9c1b700f888336ff980fe66f7f42b64fcc6175af48abb6ce2"
+    },
+    "repeat11go.json": {
+      "bytes": 113725,
+      "sha256": "7553f255f84c887c11fe58b4e49d96ddda37fd3bb4fa8640ee6d550114671913"
+    },
+    "specialists11gh.json": {
+      "bytes": 71739,
+      "sha256": "6fdd2ce620496b66d8dc07e36ba680b93e1235458529cfeab5729f125483a1bb"
+    },
+    "syllabus11gk.json": {
+      "bytes": 166268,
+      "sha256": "ee6770b08532c6ebaca6beb96643f643dc8412e66446b1e45e167d10dce3d1ed"
+    }
+  },
+  "github_run": 52623793471,
+  "numpy": "2.3.5",
+  "plans": {
+    "GF GG GG2 GH GI GL": "64aaef3c2d4e3aadcae8a937a3a30eb7a8b93d9f",
+    "GG GO repeat": "3b1eb142ff3386c8f32f6273578916f175618798",
+    "GJ GO": "fc16b1be70871f44aec5b61dffd8ddd4b3b6cc0e",
+    "GK": "15d54f6bef3226d6511b7e29adc0f5e59696d62e",
+    "GM": "666018fc8a9ae2d6271b21df2c33b19d2c7d3bcd",
+    "GM repeat": "93be5c803b89a1090c0dc29ede0f97913090cab5",
+    "GN": "de7f5199f54ae7bfe3f1ab71c8e7ab8bc66da73f"
+  },
+  "published": 0,
+  "python": "3.12",
+  "schema": "social11gf-1",
+  "tested_code": "38a009d23e25de31ebb3851f8b5ec3bfbf8b9d95"
+}
