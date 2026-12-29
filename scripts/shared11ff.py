@@ -37,17 +37,17 @@ def choices(old, head, cases, options, seed):
                 masked=shared(old,head,cases,options,BUDGET,masked=True))
 
 
-def freeze(seed, group, profile, parent, state, old, head):
+def freeze(seed, group, profile, parent, state, old, head, *, planner=choices, names=ARMS):
     notices = fa.notices(seed,profile,parent,state)
     options = fe.pool(state,frozenset(c.key for c in notices))
     n = len(notices)
     cases = notices+tuple(o.case for o in options)
-    plans = choices(old,head,notices,options,seed)
-    if set(plans)!=set(ARMS):
+    plans = planner(old,head,notices,options,seed)
+    if set(plans)!=set(names):
         raise ArithmeticError('incomplete controls')
     models = {}
     basis = pin(parent.pack())
-    for name in ARMS:
+    for name in names:
         decisions = plans[name]
         if (any(a not in ('keep','check') for a in decisions[n:])
                 or any(c.same_origin and a=='check' for c,a in zip(cases,decisions,strict=True))):
@@ -57,13 +57,13 @@ def freeze(seed, group, profile, parent, state, old, head):
         key = pin(raw)
         proof = receipt(basis,cases,decisions,replies,BUDGET,key)
         models[name] = raw,key,decisions,replies,proof
-    return cases,n,models,pin(encode([seed,group,profile,n,[models[k][-1] for k in ARMS]]))
+    return cases,n,models,pin(encode([seed,group,profile,n,[models[k][-1] for k in names]]))
 
 
-def evaluate(seed,group,profile,parent,sheet):
+def evaluate(seed,group,profile,parent,sheet,*,names=ARMS):
     cases,n,models,stamp = sheet
-    if (set(models)!=set(ARMS) or type(n) is not int or not 0<=n<=len(cases)
-            or stamp!=pin(encode([seed,group,profile,n,[models[k][-1] for k in ARMS]]))):
+    if (set(models)!=set(names) or type(n) is not int or not 0<=n<=len(cases)
+            or stamp!=pin(encode([seed,group,profile,n,[models[k][-1] for k in names]]))):
         raise ValueError('different allocation')
     tests = [fa.exam(seed,profile),[Counter(fa.ev.visits(seed,t,'both',97)) for t in range(ep.TURNS)]]
     samples = []
@@ -76,7 +76,7 @@ def evaluate(seed,group,profile,parent,sheet):
     scores = {}
     basis = pin(parent.pack())
     seen = {}
-    for name in ARMS:
+    for name in names:
         raw,key,actions,replies,proof = models[name]
         if receipt(basis,cases,actions,replies,BUDGET,key)!=proof:
             raise ValueError('changed action or reply')
