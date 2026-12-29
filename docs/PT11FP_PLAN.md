@@ -1,0 +1,7 @@
+# PT11FP · Gemeinsame Nachrechnung von FN2 und FO
+
+Nachträgliche Entwicklungsdiagnose auf bereits ausgewerteten Gruppen. Keine neue Modellmessung, keine unabhängigen Fälle, keine erneute Auswahl. Vergleich gegen FN2 ohne Bonus und gegen die unveränderte FN2-Wahl. Für beide Grenzen dieselbe vor der R2-Auslese festgelegte Wahl übernehmen. Nur anstelle lokaler Fortsetzung den gezielten FO-Arm `target` einsetzen. Damit bleibt markt beim real gemessenen selektiven FN2-Arm, atelier und hafen werden aus FO übernommen. Keine Ankerprüfung auf dem nativen Arm unterstellen.
+
+Vor der Addition für jede Gruppe und Grenze Prüfkennung, öffentliche Eingaben einschließlich vier bezahlter Antworten, lokale Fragefolge, Modellkennung, Ausgabekennung, Treffer und Preise einschließlich Senden und Empfangen abgleichen. Auch beim FO-Ersatz gleiche erste Fragen und gleiche Kosten fordern. Bei jeder Abweichung abbrechen. Vertauschte Gruppen, geänderte Kennungen, Kosten, Auswahl und Ergebnisse in isolierten Kopien provozieren.
+
+Der FN2-Gewinn bleibt vollständig erhalten, wenn die Kombination je Grenze mindestens so viele neue Treffer wie die ursprüngliche FN2-Wahl und mehr als Unterricht ohne Bonus erzielt. Zusätzlich keine Themenfehler, Fehlzusagen oder alten Verluste fordern. Bei Fehlschlag getrennt ausweisen, wie viel vom Vorteil verbleibt. Bruttogewinne und -verluste, offene Fälle, EK-Fehlerkosten, Kontakte, Bit und zurechenbare Nutzbytes berichten. Keine Behauptung über gemeinsames Training beider Eingriffe innerhalb einer Gruppe, Laufzeit oder allgemeine Übertragbarkeit.
