@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11GE](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11GF](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11GO](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11GP](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -47,6 +47,15 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 6. **Skalierung messen.** Übertragene Bytes, aktiven und ausgelagerten Speicher, Reserve, Lern- und Prüfzeit, Energie, Latenz, Auskünfte und Zahl der tatsächlich berechneten Köpfe getrennt erfassen. Bei wachsender Population auch selektives Laden und den Preis der Suche nach dem passenden Kopf prüfen.
 
 ## Einstieg für den nächsten Chat
+
+**29. Dezember 2026 · PT11GF bis GO** · [Zehn Stufen und Nachbau](COURSE11GF.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/38a009d23e25de31ebb3851f8b5ec3bfbf8b9d95) · [2.480 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52623793471) · [14 Messdateien](evidence/pt11/social11gf/index.json)
+
+1. Für den nächsten Transfer die [numerische Nachprüfung](PT11GM_RESULTS.md) und die [selektive FT-Nachprüfung](PT11GO_RESULTS.md) zusammen lesen. GH lernt die Ausrichtung anhand eigener bezahlter Beobachtungen. GM führt passende Zeilen mehrerer Quellen zu einem unabhängigen Anwendungskopf zusammen. Der separate Verwaltungsstand ermöglicht späteren Entzug und neues Zusammenführen. Kein Gastmodell im Anwendungsprozess. Die gemeinsame Belegung und Bedeutung der Koordinaten setzt der Versuch voraus.
+2. Die eigene Erfahrung ist entscheidend. Beim numerischen Vergleich mit passenden Gebern liegt die Gewichtung nach sechs eigenen Beispielen pro Tätigkeit in der Nachprüfung 318 Dreieraufträge hinter einfachem Mitteln, nach zwölf 41 davor. Das 95-Prozent-Intervall der zweiten Differenz enthält null. Bei einer abweichenden Kompetenz je Geber liegt der Kopf erst 865 und später 1.307 vorn. Gleiche Aussage für die allgemeine Sprache oder andere Gewichtsformate offen.
+3. Im FT-Versuch ist ein auf eine einzelne Zahl beschränkter lokaler Vergleich prinzipiell unfähig, Widerspruch zu nutzen. Der gemeinsame Vektor über vier Tätigkeiten lässt Korrektur zu und kann zugleich einen gemeinsamen Fehler weiterreichen. Die in GO gelernte Auswahl trifft mit unabhängigem Wissen weniger häufig als der eigene Kopf. Automatische Übernahme allein aufgrund von Übereinstimmung auf anderen Gebieten bleibt unbegründet.
+4. [PT11GP](BACKLOG.md#nächste-arbeitspakete) soll bei knappen Mitteln lernen, welche konkrete fremde Teilkompetenz eine eigene Prüfung verdient. [GQ und GR](BACKLOG.md#nächste-arbeitspakete) schließen an die gemeinsame Ausgabenplanung und die wechselnde Verlässlichkeit von Quellen an. Die sieben deutschen Gruppen bleiben Entwicklungsdaten, die [frühere native Prüfung](PT11FN2_RESULTS.md) bleibt separat. Cale optional, keine Änderung der Population oder des Weltbildkerns.
+
+### Vorherige Übergabe ab PT11GC
 
 **29. Dezember 2026 · PT11GC, GD und GE** · [Nachbau und Ergebnisse](COURSE11GC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/e1c84cff34805c91ee329d718fdf1fad02a9c4ef) · [2.404 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52619049590) · [Archiv](evidence/pt11/choice11gc/index.json)
 
