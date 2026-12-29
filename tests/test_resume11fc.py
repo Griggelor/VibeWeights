@@ -36,6 +36,17 @@ class ResumeTests(unittest.TestCase):
     def bind(self):
         return self.r.bind(self.v, self.pin, b'hold')
 
+    def test_assessment_cannot_revert_an_already_verified_ex_change(self):
+        before = self.bind()
+        with self.c._authority() as (db, _, _):
+            db.execute("CREATE TABLE old AS SELECT raw,tip FROM course")
+            db.execute("""CREATE TRIGGER undo AFTER INSERT ON assessment11fc BEGIN
+                       UPDATE course SET raw=(SELECT raw FROM old),tip=(SELECT tip FROM old);
+                       END""")
+        with self.assertRaises(ValueError):
+            self.r.withdraw(before)
+        self.assertEqual(self.r.read(), before)
+
     def test_ignored_fc_write_rolls_back_ex_withdrawal(self):
         before = self.bind()
         with self.c._authority() as (db, _, _):

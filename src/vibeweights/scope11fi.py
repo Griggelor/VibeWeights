@@ -133,7 +133,8 @@ class Scope:
                     tip TEXT NOT NULL, payload BLOB NOT NULL, stamp TEXT NOT NULL)''')
                 record = (view.version, tip, body, view.stamp)
                 db.execute('INSERT OR REPLACE INTO scope11fi VALUES(1,?,?,?,?)', record)
-                if _load(db) != record:
+                registry._check_record(db, raw, tip)
+                if _load(db) != record or _single(db, tip) != (fc_version, occupied):
                     raise ValueError('scope did not advance')
                 return view
             if occupied:

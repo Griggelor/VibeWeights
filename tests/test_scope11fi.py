@@ -22,6 +22,16 @@ class ScopeTests(unittest.TestCase):
         self.scope = Scope(self.group)
         self.start = self.scope.read(self.reg)
 
+    def test_scope_and_course_must_commit_together(self):
+        before = self.scope.bind(self.reg, self.start)
+        with self.reg._authority() as (db, _, _):
+            db.execute("""CREATE TRIGGER affect_course AFTER INSERT ON scope11fi BEGIN
+                       UPDATE course SET raw=X'5B5D';
+                       END""")
+        with self.assertRaises(ValueError):
+            self.scope.detach(self.reg, before)
+        self.assertEqual(self.scope.read(self.reg), before)
+
     def test_ignored_release_cannot_claim_success(self):
         before = self.scope.bind(self.reg, self.start)
         with self.reg._authority() as (db, _, _):

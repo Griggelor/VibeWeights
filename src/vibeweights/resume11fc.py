@@ -41,7 +41,7 @@ def _stamp(version, revision, tip, member, payload):
     return _hash(['vw-fc-1', version, revision, tip, member, sha256(payload).hexdigest()])
 
 
-def _save(db, portfolio, version, member=None, payload=b''):
+def _save(db, raw, portfolio, version, member=None, payload=b''):
     db.execute('''CREATE TABLE IF NOT EXISTS assessment11fc(
         id INTEGER PRIMARY KEY CHECK(id=1), version INTEGER NOT NULL,
         revision INTEGER NOT NULL, tip TEXT NOT NULL, member TEXT,
@@ -52,6 +52,7 @@ def _save(db, portfolio, version, member=None, payload=b''):
     actual = db.execute('SELECT version,revision,tip,member,payload,stamp FROM assessment11fc WHERE id=1')
     if actual.fetchone() != record:
         raise ValueError('assessment did not advance')
+    Registry._check_record(db, raw, portfolio.tip)
     return View(portfolio, version, member, payload, 'verified') if member else View(portfolio, version)
 
 
@@ -129,9 +130,9 @@ class Resume:
             if op == 'bind':
                 if not self._valid(s, *args):
                     raise ValueError('invalid assessment')
-                return _save(db, s, version, *args)
+                return _save(db, raw, s, version, *args)
             if op == 'detach':
-                return _save(db, s, version)
+                return _save(db, raw, s, version)
 
             def apply(event):
                 state.apply(event)
@@ -156,7 +157,8 @@ class Resume:
                     raise ValueError('reused evidence')
             else:
                 raise ValueError('unknown assessment operation')
-            course._store(db, _pack(events), state.tip)
-            view = _save(db, state.snapshot(s.repaired), version)
+            updated = _pack(events)
+            db.execute('UPDATE course SET raw=?,tip=? WHERE id=1', (updated, state.tip))
+            view = _save(db, updated, state.snapshot(s.repaired), version)
             course._cache(state, events)
             return view
