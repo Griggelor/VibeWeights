@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11HS](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11HT](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11HX](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11HY](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -47,6 +47,16 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 6. **Skalierung messen.** Übertragene Bytes, aktiven und ausgelagerten Speicher, Reserve, Lern- und Prüfzeit, Energie, Latenz, Auskünfte und Zahl der tatsächlich berechneten Köpfe getrennt erfassen. Bei wachsender Population auch selektives Laden und den Preis der Suche nach dem passenden Kopf prüfen.
 
 ## Einstieg für den nächsten Chat
+
+**30. Dezember 2026 · PT11HT bis HX** · [Fünf Schritte und Nachbau](COURSE11HT.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/8aac789057e4981bdddc9bc095abc88d1b149f39) · [2.647 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52701644901) · [Fünf Messdateien](evidence/pt11/choice11ht/index.json)
+
+**Nächster Versuch [PT11HY](BACKLOG.md#nächste-arbeitspakete).** Kann der Empfänger aus eigenen Fehlern entscheiden, wann die günstige Gewichtskorrektur reicht und wann zusätzliche Erklärungen ihre Rechenzeit wert sind? Die neuen Verfahren bleiben im Labor. Weltbildkern und aktive Population unverändert. Cale optional.
+
+1. [HT](PT11HT_RESULTS.md) bewertet neun Vorhersagen je Tätigkeit aus der tatsächlich gewählten binären Handlung und ihrer Folge. [HX](PT11HX_RESULTS.md) lernt aus 23.040 solchen Kontakten, welche Erklärung beim nächsten Kontakt verlässlich ist. In zwei Umkehrversuchen liegt HX um 106 und 149 Dreieraufträge vor der stärksten Kontrolle. Bei frei gezogenen abrupten Änderungen liegt es 25 und 52 dahinter. Projektion, HL und HT als Kontrollen behalten.
+2. [HU](PT11HU_RESULTS.md) entfernt doppelte Ursprünge und berechnet die übrigen Beiträge vor der Anwendung neu. Alle 2.304 Entzüge stimmen mit dem Neuaufbau überein. Nach Wechsel ist die direkte Nutzung aller sechs Einzelbeiträge stärker.
+3. [HV](PT11HV_RESULTS.md) verliert gegen die flexible GS-Wahl 99 und 88 Teilantworten. [HW](PT11HW_RESULTS.md) setzt genau diesen früheren flexiblen Unterricht nach acht lokalen Prozessabbrüchen fort. 96 Entscheidungen stimmen mit der Referenz überein. Für HV selbst, freie menschliche Sprache oder externe Dienste ist dies kein Nachweis.
+
+### Vorherige Übergabe ab PT11GZ
 
 **29./30. Dezember 2026 · PT11GZ bis HS** · [20 Schritte und Nachbau](COURSE11GZ.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/e4e22f75ca66d5fa82ca8e295d3d3f233f2195c9) · [2.610 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52633507106) · [Sechs Messdateien](evidence/pt11/transfer11gz/index.json)
 
