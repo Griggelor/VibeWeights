@@ -62,23 +62,37 @@ class Student:
     arm: str | None = None
     history: tuple = ()
     overlay: tuple = (None,None)
+    series: int | None = None
 
 
-def start(copies,n):
-    root = seed_of(n)
+def _root(n,root):
+    if (type(n) is not int or n<0 or root is not None
+            and (type(root) is not int or root<1)):
+        raise ValueError('invalid series or FT start')
+    return seed_of(n) if root is None else root
+
+
+def start(copies,n,*,root=None):
+    root = _root(n,root)
     school = ft.bind(copies[root%2],['hb-intro',root])
     words = go.gk.schedule(root,True)[1]
-    return Student(root,tuple(gg.paid(school,root,'both',w,i//3,i) for i,w in enumerate(words)))
+    return Student(root,tuple(gg.paid(school,root,'both',w,i//3,i) for i,w in enumerate(words)),series=n)
 
 
 class Room:
     """One immutable simulator episode, with local caches of identical paid FT actions."""
-    def __init__(self,copies,n,t,head,model):
-        root = seed_of(n)
+    def __init__(self,copies,n,t,head,model,*,root=None,situation=None):
+        root = _root(n,root)
+        self.series = n
         self.root = root
         self.seed = seed = root+t
         self.t, self.head, self.model = t, tuple(head), model
-        self.world,self.demand,receipt,self.validity = scenario(n,t)
+        default = scenario(n,t)
+        self.world,self.demand,receipt,self.validity = default if situation is None else situation
+        if (self.world not in lab.WORLDS or type(self.demand) is not tuple
+                or any(type(c) is not int for c in self.demand) or sorted(self.demand)!=[1,1,2,4]
+                or any(type(c) is not int or not 0<=c<=5 for c in (receipt,self.validity))):
+            raise ValueError('invalid classroom situation')
         self.school = ft.bind(copies[seed%2],['hb-session',seed])
         self.teacher = ft.bind(copies[root%2],['hb-lessons',seed])
         self.offers = ()
@@ -106,6 +120,7 @@ class Room:
 
     def _check(self,student,arm):
         if (type(student) is not Student or type(student.root) is not int or student.root!=self.root
+                or type(student.series) is not int or student.series!=self.series
                 or type(arm) is not str or arm not in ARMS[:-2]
                 or student.arm!=(arm if self.t else None)
                 or type(student.history) is not tuple or len(student.history)!=self.t
@@ -137,12 +152,12 @@ class Room:
                            student.lessons,student.overlay,arm,
                            [(r.report.seen,r.report.counts,r.agrees) for r in student.history]]))
 
-    def buy(self,menu,ledger,ticket,student,arm):
+    def buy(self,menu,ledger,ticket,student,arm,*,all_options=False):
         self._check(student,arm)
         with self._lock:
             if type(menu) is not hb.Menu or self.issued.get((self.owner,arm)) is not menu:
                 raise ValueError('unissued or stale classroom')
-            p = menu.purchase(ledger,ticket,self.model,self.revision(student,arm))
+            p = menu.purchase(ledger,ticket,self.model,self.revision(student,arm),all_options=all_options)
             del self.issued[self.owner,arm]
             self.closed.add(arm)
         host = lab.Host(self.teacher,self.root,self.head,student.lessons,menu.state)

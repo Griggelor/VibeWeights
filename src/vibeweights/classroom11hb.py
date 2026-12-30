@@ -142,8 +142,10 @@ class Menu:
                 or tuple(p.cost for p in self.options)!=tuple(c for c,_ in self.quote.bids)):
             raise ValueError('unbound quote')
 
-    def purchase(self, ledger, ticket, policy, revision):
-        options = shortlist(self.state,policy)
+    def purchase(self, ledger, ticket, policy, revision, *, all_options=False):
+        if type(all_options) is not bool:
+            raise ValueError('invalid catalog mode')
+        options = gs.quotes(self.state,policy)[1:] if all_options else shortlist(self.state,policy)
         if self.revision!=revision or self.options!=options:
             raise ValueError('changed workshop or lesson')
         slot = ledger.redeem(self.quote.owner,ticket,accepted=(self.quote,))
