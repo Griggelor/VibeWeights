@@ -26,3 +26,10 @@ HB-Quellenfolge 3300+g, HB-Budgetfolge 3100+g bestimmt den Beginn, zwei Quellenw
 Für IW.3–5 und IW.7 je Arm und Serie gegen jede seiner fünf Kontrollen mehr richtige Teile, mehr Gruppen gewonnen als verloren und mindestens gleich viele seltene Treffer. Gegen GS zusätzlich positiver Vorsprung ohne die zwei besten Gruppen und keine höheren Ausgaben. Für IW.8 keine Gütezusage, verhaltenswirksames Nachlernen erfordert eine veränderte Wahl gegenüber dem ersten Preis. Kein Nachweis aus einer bloßen Koeffizientenänderung.
 
 Eine Einheit je Frage oder Übernahme, zwei je Doppelfrage oder Prüfung mit Kaufoption. Sechs Anfangsfragen pro Schüler, Anwendungen, Gebertraining, technische Wiederholungen und Kontrollrechnungen außerhalb des Etats. Überziehung, abweichende Kontrollzahlung, veränderter Ausgangsstand oder nicht reproduzierbare Entscheidungen sperren den Nachweis. Negative Resultate bleiben sichtbar. Keine freie menschliche Sprache, keine Aktivierung in Kern oder Population.
+
+## Ergänzung nach den ersten 192 Unterrichtspaaren
+
+Da sich in allen 192 Paaren die frühe Zuteilung änderte, konnten die beiden Fits den Effekt des Filterns nicht trennen. Die ersten Vergleichsgruppen gelten für diese beiden Nachprüfungen als Entwicklung. Zwölf neue Gruppen g=124–135, FT 64976–65263, Quellen 3424–3435, Budgets 3224–3235, zwei oder drei Einheiten im Wechsel.
+
+- **IW.11** Zwei eingefrorene IA-Modelle aus 180 IA-Lernpaaren und 192 IW-Lernpaaren, einmal alle, einmal nur echte Verdrängung. Auf tatsächlich verdrängenden Paaren des Onlineverlaufs prüfen. Die gefilterte Schätzung muss einen kleineren mittleren quadratischen Fehler erreichen als die breite, null und das konstante Mittel der Verdrängungen.
+- **IW.12** Auf denselben Gruppen die fortlaufende Wahl aus IW.8 gegen GS und GS mit doppeltem Etat 4/6 prüfen. Mehr richtige Teilantworten, mehr Gruppen gewinnen als verlieren und positiver Rest nach Abzug der zwei besten gegen beide. Gegen doppeltes GS zudem keine höheren Ausgaben einschließlich Probe. Sechs Vorfragen wie bisher. Keine Neustartprobe dieser zusätzlichen Gruppen.
