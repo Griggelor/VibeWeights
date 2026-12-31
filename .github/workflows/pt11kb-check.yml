@@ -1,4 +1,4 @@
-name: PT11KB specialist decisions
+name: PT11KB and KE specialist decisions
 on:
   push:
     branches: [research/pt11bo-inquiry]
@@ -6,6 +6,10 @@ on:
       - '.github/workflows/pt11kb-check.yml'
       - 'scripts/panels11ji.py'
       - 'scripts/duels11kb.py'
+      - 'scripts/consent11ke.py'
+      - 'src/vibeweights/consent11ke.py'
+      - 'docs/evidence/pt11/utility11jy/verify_ke.py'
+      - 'docs/evidence/pt11/utility11jy/ke_*.json'
       - 'src/vibeweights/duels11kb.py'
       - 'docs/evidence/pt11/utility11jy/verify_kb.py'
       - 'docs/evidence/pt11/utility11jy/kb_*.json'
@@ -26,10 +30,12 @@ jobs:
       fail-fast: false
       matrix:
         dataset: [fashion, kmnist]
-        code: [kb]
+        code: [kb, ke]
         include:
           - code: kb
             script: duels11kb
+          - code: ke
+            script: consent11ke
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
