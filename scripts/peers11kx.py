@@ -34,6 +34,9 @@ def prepare(state, bank, frozen, advice, wrong):
 
 
 def evaluate(state, bank, model, batch, picks):
+    # In a tied complete assignment, tie order must follow the JV identity.
+    bank = bank[sorted(range(len(bank)),key=lambda i:bank[i].astype('<i4').tobytes())]
+
     def execute(i):
         head = kr.compile_one(kr.METHODS[i], state.lessons, state, bank, model)
         return kl.jo.stamp(head), predict(batch, head)[0]
@@ -66,6 +69,10 @@ def family(f, banks, streams, frozen, model):
     if (len(banks) != len(MODES) or streams.shape != (4,8,10,2048)
             or len(set(map(identity, banks))) != len(banks)):
         raise ValueError('unexpected family structure')
+    # Validate partition membership outside the decision path. Neither identity
+    # nor features of later questions are passed to the learner.
+    if len({x.astype('<i2').tobytes() for x in streams.reshape(-1,2048)}) != 320:
+        raise ValueError('repeated local case')
     panel = Panel(lessons=4, questions=16)
     rows, counts = [], []
     for s, stream in enumerate(streams):

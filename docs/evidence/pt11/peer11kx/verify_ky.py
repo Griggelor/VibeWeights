@@ -66,6 +66,9 @@ def identity(bank):
 
 
 def observe(model, local, bank, test):
+    # Apply the same content ordering independently, including ambiguous matches.
+    bank = np.stack([np.frombuffer(raw, '<i4') for raw in
+                     sorted(row.tobytes() for row in bank.astype('<i4'))]).astype(np.int64)
     samples, own, _ = local
     heads = {'own': own}
     for name, head, slots, _ in KR['KL']['variants'](model, local, bank):

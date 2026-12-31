@@ -123,3 +123,22 @@ class Laboratory(TestCase):
         own = np.array([False,False,True,True])
         self.assertEqual(p.overlap([one,one,one],own)[0],[0,0,1,0,0,1])
         self.assertEqual(p.overlap([one,one,~one],own)[0],[1,1,0,1,1,0])
+
+    def test_exact_ties_cannot_diverge_between_recipient_schools(self):
+        x = np.zeros_like(self.stream)
+        for s,j,t in np.ndindex(4,8,10):
+            x[s,j,t,100+80*s+j*10+t] = 1024 if t<2 else 200
+            if t>=2:
+                x[s,j,t,j] = 1004
+        bank = 32768*np.eye(8,2048,dtype='i8')
+        def run(rows):
+            return p.family(0,[rows,*self.banks[1:]],x,self.frozen,self.model)
+        a,b = run(bank),run(bank[::-1])
+        self.assertEqual(a[0][12]['picks'],b[0][12]['picks'])
+        self.assertEqual(a,b)
+
+    def test_repeated_future_question_is_blocked_before_fitting(self):
+        x = self.stream.copy()
+        x[1,:,2:] = x[0,:,2:]
+        with self.assertRaisesRegex(ValueError,'repeated local case'):
+            p.family(0,self.banks,x,self.frozen,self.model)

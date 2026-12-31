@@ -60,11 +60,14 @@ jobs:
           d=docs/evidence/pt11/peer11kx
           time python -B -W error "$d/trial.py" ky "$RUNNER_TEMP/requests" "$RUNNER_TEMP/new/ky.json"
           time python -I -B -W error "$d/verify_ky.py" "$RUNNER_TEMP/requests" "$RUNNER_TEMP/new/ky.json"
-          cmp "$d/kx.json" "$RUNNER_TEMP/new/kx.json"
-          cmp "$d/ky.json" "$RUNNER_TEMP/new/ky.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: PT11KX-KY
           path: ${{ runner.temp }}/new/*.json
           retention-days: 10
           if-no-files-found: error
+      - name: Require exact archived results
+        run: |
+          d=docs/evidence/pt11/peer11kx
+          cmp "$d/kx.json" "$RUNNER_TEMP/new/kx.json"
+          cmp "$d/ky.json" "$RUNNER_TEMP/new/ky.json"

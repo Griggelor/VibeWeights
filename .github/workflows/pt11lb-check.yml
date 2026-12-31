@@ -50,6 +50,7 @@ jobs:
           python -B -W error scripts/schools11kk.py "$RUNNER_TEMP/requests" "$RUNNER_TEMP/kk"
           time python -B -W error docs/evidence/pt11/peer11kx/scale_lb.py "$RUNNER_TEMP/kk" > "$RUNNER_TEMP/lb.json"
           sha256sum "$RUNNER_TEMP/lb.json"
+          cmp docs/evidence/pt11/peer11kx/lb.json "$RUNNER_TEMP/lb.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: result-lb

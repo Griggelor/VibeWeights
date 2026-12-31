@@ -14,11 +14,30 @@ from vibeweights import deploy11jv as io
 from vibeweights import transfer11jv as jv
 
 
+def context(state, bank):
+    """Keep the original KR design. Bound integer aggregates by actual norm products."""
+    from scripts import strategy11kr as kr
+    n, m, d = state.lessons.shape
+    if d*32768**2*n*n < 2**53:
+        return kr.prepare(state.lessons, state, bank)
+    jy = kr.kl.jy
+    # Each dot product is exact under the JU bound. Sums are Python integers
+    # here, so only the final conversion into the KR design needs a guard.
+    ids = jy.assigned(state.own, bank, state.cutoff)
+    scores = jy.ju.products(state.own, bank)
+    ordered = np.sort(scores,axis=1)
+    first, second = ordered[:,-1], ordered[:,-2]
+    tied = scores == scores.max(axis=0)
+    mutual = tied & (tied.sum(axis=0)==1) & (scores==first[:,None]) & (first>second)[:,None]
+    return [m, int(mutual.sum()), sum(map(int,first)), int(first.max()),
+            sum(map(int,first-second)), sum(map(int,scores.flat)), int((ids>=0).sum())]
+
+
 def balanced(examples, bank, policy, price, model=None):
     """Keep KR coefficients and standardization, recompute ratios at target size."""
     from scripts import strategy11kr as kr
     state = kr.kl.jy.Local.fit(examples)
-    x = kr.prepare(examples, state, bank)
+    x = context(state, bank)
     choice = replace(policy, classes=len(state.own)).choose([x], price)[0]
     method = kr.METHODS[choice]
     if method == 'kd' and model is None:
@@ -61,7 +80,9 @@ def _select(path, packet, price):
         raise ValueError('copy of local model')
     keys = {x.astype('<i4').tobytes() for x in bank}
     isolated = len(keys) == len(bank) and keys.isdisjoint(x.astype('<i4').tobytes() for x in original)
-    if low == high and not low % 2 and len(bank) == len(names) and isolated:
+    # Cauchy bound from the JV norm contract, including its rounding allowance.
+    exact = (32768 + np.ceil(np.sqrt(bank.shape[1])/2))**2 * len(names)**2 < 2**53
+    if low == high and not low % 2 and len(bank) == len(names) and isolated and exact:
         from scripts import holdout11ks as ks, select11ku as ku
         policy = ks.policies(ku.HISTORY.read_bytes())['learned']
         examples = ko._sort(ko._group(records,names))

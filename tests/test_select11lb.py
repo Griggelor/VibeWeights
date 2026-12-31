@@ -115,3 +115,10 @@ class Flexible(TestCase):
         self.assertEqual(json.loads(run().stdout)['route'],'local')
         self.assertEqual((self.out/'head.jo').read_bytes(),lb.io.JO['pack'](lb.jv.train(self.path)[1]))
         self.assertNotEqual(run().returncode,0)
+
+    def test_conservative_product_bound_is_not_a_class_limit(self):
+        for count in (63,64,65):
+            self.inputs([2]*count,count)
+            row = self.select(str(count))
+            self.assertEqual((row['classes'],row['route']),(count,'kr'))
+            self.assertEqual(lb.io.load(self.work/str(count))[0].shape,(count,2048))
