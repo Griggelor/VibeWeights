@@ -1,0 +1,7 @@
+# IJ und IN · Gegenprobe nach dem unabhängigen Review
+
+Nach der ersten Auswertung von HY bis IJ fiel auf, dass die acht anschließenden Unterrichtsfragen aus der sortierten Liste aller noch freien Muster gezogen wurden. Von 4.096 Fragen hat keine ein positives neuntes Merkmal. Die bisherige Messung bleibt als Erstlauf erhalten. Der Fehler beeinflusst die Lernverteilung. Er erschließt keine Prüfantworten. Die ursprüngliche Zuteilung bei der CPU-Messung IN rotiert mit dem Startwert, dessen Parität dort gleichzeitig die Regelfamilie bestimmt. Die ersten Laufzeiten bleiben gesondert erhalten.
+
+**Vor der neuen Prüfung.** Dieselben 128 Lernstarts erneut unterrichten. Nur die Restmuster je Tätigkeit vor der Auswahl der acht Fragen deterministisch mischen. Die bisherige Wahl, die korrigierte Wahl und die übrigen Kontrollen unverändert auf 32 neuen Starts 25964–25995 mit beiden Familien und acht Verläufen prüfen. Das bisherige Kriterium bleibt bestehen. Zusätzlich beide Zuteilungen direkt gepaart vergleichen. Auch bei Rückgang berichten.
+
+**Zeitvergleich.** Auf 25996–26007 die Rotation innerhalb jeder Familie ausgleichen. Erneut 100 ms CPU-Zeit nach gemeinsamer Vorbereitung. Feste HT- und HX-Wege separat ohne die zusätzliche günstige Mischung ausführen. Nach jedem abgeschlossenen Lernkontakt und vor der abschließenden Auswahl die Frist prüfen. Keine verspätete Zeile verwenden. Hardwareabhängige Messungen von den deterministischen Ausgaben trennen.
