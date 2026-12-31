@@ -1,0 +1,26 @@
+# PT11LE · Was bleibt bei kumulativer Lehre?
+
+[LA](PT11LA_PLAN.md) setzt nach dem Wegfall des Lehrers nur den gerundeten Schülerkopf fort. Die vollständige JO-Neuregression hat dabei einen deutlichen Vorsprung. Wir prüfen, wie viel davon ausreichende Statistiken über den bisherigen Unterricht erklären und ob bei gleicher kumulativer Lehre ein früher fremder Lehrer noch hilft.
+
+1. Nur die beiden bereits verwendeten Entwicklungsgruppen KK und KS mit identischem Unterricht, identischer Zuordnung und denselben Prüfzeitpunkten wie LA. Je Empfänger acht Schüler. Harte Ziele, ein Eigenlehrer und je drei Angebote für sparse und mutual. Die Lehrer entstehen aus den ersten zwei eigenen Beispielen je Klasse und gegebenenfalls den anonymen Gebergewichten. Ausschließlich für die folgenden vier eigenen Beispiele wie in LA je zur Hälfte die richtige Klasse und die auf Summe eins geteilten positiven Lehrerscores verwenden. Ohne positive Masse gilt die richtige Klasse. Alle anderen Beispiele haben harte Ziele.
+2. In allen acht Fällen die ursprünglichen JO-Eingaben X und die JO-Strafe λ = Summe der quadrierten Eingabeelemente geteilt durch die aktuelle Zahl der Beispiele verwenden. Der Stand enthält einen gemeinsamen Faktor F mit FᵀF = XᵀX, Anzahl, Quadratsumme und je Schüler B = XᵀY. Für jede neue Lektion ihre Eingaben unter den bisherigen Faktor setzen und in die Eigenrichtungen der kleinen Zeilengrammatrix drehen. Alle Richtungen behalten. Bei mehr Zeilen als Spalten vorher durch QR auf die Spaltenzahl reduzieren. B erhält für neue harte Ziele nur die klassenspezifischen Merkmalssummen.
+3. Das Ergebnis ist (B − Fᵀ(FFᵀ + λI)⁻¹FB) / λ. Das Gleichungssystem lösen und beide JO-Rundungen übernehmen. Ein isolierter Prozess bekommt nach sechs Beispielen je Klasse nur die serialisierten Statistiken und die zehn nachfolgenden Lektionen. Die Fortsetzung verwendet jeweils eine zusätzliche Lektion. Frühere Einzelfragen, Lehrerköpfe und Antwortlisten werden nicht übergeben. Weder der isolierte Prozess noch die Folgeupdates benötigen die ursprüngliche Geberbank.
+4. Eine getrennte Kontrollrechnung behält alle Beispiele. An allen elf Ständen einschließlich des Endstands müssen die harten Köpfe als JO-Paket bytegleich mit vollständiger Neulehre sein. Alle sieben weichen Köpfe müssen mit der Neuberechnung aus den vollständigen Eingaben und ursprünglichen LA-Zielen übereinstimmen. Erste Abweichung bricht den Versuch ab. Die reale LA-Fortsetzung aus dem letzten Kopf läuft daneben mit denselben Lehrern und Lektionen. Gegen LA ändern sich auch die JO-Skalierung und die Rundung. Der direkte Unterschied der Schülerverfahren isoliert daher allein noch keinen kausalen Gedächtniseffekt.
+5. Je Lage und Kohorte 2.560 Vorhersagen auf der jeweils nächsten Lektion, vor deren Unterricht. In KK zusätzlich dieselben 1.280 lehrfreien Fragen vor und nach den zehn Folgeschritten. Pro Quelle und Preis gegenüber kumulativem Eigenlehrer Reparaturen, Schäden und Saldo ausweisen. Die vierfache Schadensgewichtung ist eine Nachbewertung. Für einen Vorteil von sparse bei voller Passung in beiden Gruppen mehr Treffer als kumulativ self, hard und mutual, mehr gewonnene als verlorene Schulen und positiver Rest nach Weglassen der zwei besten Schuldifferenzen verlangen. Zusätzlich auf den letzten festen KK-Fragen gegen alle drei vorne und bei fremdem Angebot auf den laufenden Fragen mindestens gleichauf mit self. Keine nachträgliche Auswahl. Die zwei Seiten einer KK-Schule gemeinsam werten.
+6. Speicher pro Stand als unkomprimierte NumPy-Datei mit einem Schüler und mit acht gemeinsam unterrichteten Schülern messen. Faktor und Zielmomente in Byte zusätzlich ausweisen. Die zweibytebreiten historischen JO-Eingaben und ein tragbarer Vorhersagekopf sind Größenvergleiche. Keine Aussage zu Spitzenverbrauch oder Zeitgewinn. Der Zustand ist sensibel. Er bewahrt Merkmalskorrelationen und Klassensummen. Bei seltenen Merkmalen, bekannten übrigen Beispielen oder zwei aufeinanderfolgenden Ständen können Teile des Unterrichts wiederherstellbar sein. Keine Löschgarantie, keine Veröffentlichung solcher Zustände. Für einen vollständig geberfreien Kopf bleibt die hier separat mitgeführte harte Spur erforderlich.
+7. Nur aggregierte Zahlen, keine Fragen oder Gewichte ausgeben. Die Schlüssel in `scores` beziehen sich auf self. `schools` enthält die Schuldifferenz von sparse zum genannten Verfahren. `la_*` bezeichnet die erneut berechneten LA-Kontrollen. Die Kosten der separaten Gegenprüfung zählen getrennt. Entwicklung ohne neue Bestätigung, ohne Änderung an der aktiven Population.
+
+## Nachbau
+
+[Zustand](../src/vibeweights/cumulative11le.py) · [Vergleich](../scripts/cumulative11le.py) · [Tests](../tests/test_cumulative11le.py)
+
+Eingaben wie LA. Das KK-Verzeichnis enthält kk.json, pools.npz und die gebundene kl.json. Der optionale Schalter für KS verwendet die neun ursprünglichen Dateien. Eine neue Ergebnisdatei wählen.
+
+```bash
+export PYTHONPATH=src:scripts:tests OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export OPENBLAS_CORETYPE=Haswell NPY_DISABLE_CPU_FEATURES=AVX512F
+python -B -W error -m unittest -q test_cumulative11le
+python -O -B -W error -m unittest -q test_cumulative11le
+python -B -W error scripts/cumulative11le.py "$RUNNER_TEMP/kk" \
+  --originals "$RUNNER_TEMP/requests" --output "$RUNNER_TEMP/le.json"
+```
