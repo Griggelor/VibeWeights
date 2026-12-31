@@ -1,0 +1,44 @@
+# PT11LA · Welche Beiträge bleiben nach dem Weiterlernen erhalten?
+
+Ausgang ist [KQ](PT11KQ_RESULTS.md) auf dem Stand d3b2fce. Die breite Projektion verlor bei vollständig passenden Quellen 25 Treffer gegenüber lokal. In 1.383 von 1.384 aktiven Fällen wirkte eine Zeile auf alle acht Klassen. Wir prüfen, ob eine Konkurrenz um wenige Ziele diese Streuung begrenzt und ob ein anderer Kopf aus den Antworten des frühen Lehrers auch nach dessen Wegfall Nutzen zieht.
+
+**Geltungsbereich.** Ausschließlich Entwicklung auf den bereits verwendeten Gruppen [KK](PT11KK_PLAN.md) und [KS](PT11KS_PLAN.md). Keine Nutzung neu gesperrter Fragen. Keine automatische Teilnahme oder Veröffentlichung von Gewichten. Die Versuchsanordnung ist vorgegeben. Der Empfänger bestimmt aus der lokalen Lehre und anonymen Gewichten selbst die Zuordnung. Er erhält weder die Passung noch Geberbeispiele, Namen oder künftige Urteile.
+
+## 1. Direkte Kombination und Entzug
+
+1. Zwölf Vorhersagestände je Empfänger wie in KQ. Anfangs zwei eigene Beispiele je Klasse, anschließend zwölf Lektionen zu je zwei Beispielen. Jedes Mal erst die nächste Lektion vorhersagen. Die drei Quellenlagen vollständig passend, halb passend und fremd nutzen dieselben Fragen. Je Lage und Kohorte 3.072 Antworten. In KK beide Empfänger einer Schule gemeinsam auswerten. In KS hat jede der 16 Schulen einen Empfänger.
+2. Die gerundeten, streuungskorrigierten KQ-Koeffizienten übernehmen. Kopien, exakte Eigenzeilen und leere Richtungen wie in KQ entfernen. Je kanonischer Geberrichtung dürfen das eindeutige positive Maximum und das eindeutige negative Minimum ein Ziel vorschlagen. Bei Gleichstand auf das betreffende Vorzeichen verzichten. Dann je Ziel und Vorzeichen nur den betragsstärksten eindeutigen Vorschlag zulassen. Höchstens zwei Ziele je Geberrichtung und zwei Richtungen je Ziel. Die Stärke überlebender Beiträge bleibt gleich. Immer vom unveränderten Eigenkopf aus neu kompilieren und nach derselben KQ-Regel normieren.
+3. Gegen Eigenkopf (`own`), gegenseitig eindeutige halbe Zuordnung (`mutual`), breite Projektion (`project`), positives KQ-Einzelziel (`single`), beide Vorschläge vor der Zielkonkurrenz (`proposed`) sowie ausschließlich die positiven Sieger (`positive`) prüfen. Die Hauptvariante heißt `sparse`. Ohne Bank muss die Neukompilierung bytegleich mit der lokalen Regression sein.
+4. Je Richtung auf denselben Fragen drei zusätzliche Köpfe prüfen. Erst nur diese Richtung, dann alle gemeinsamen Sieger außer dieser Richtung bei gesperrter Nachbesetzung, schließlich die vollständige Neuwahl ohne diese Richtung. Bei einer offenen Stelle rückt der stärkste verbliebene eindeutige Bewerber nach. Sogar eine zuvor ungenutzte Richtung kann durch ihr Ausscheiden einen Gleichstand aufheben. Das bloße Subtrahieren von fertig normierten Gewichten wäre keine gültige Rücknahme.
+5. `joint_new_winner` zählt geänderte Gewinner, die keine Einzelzugabe ergab. Im Teilfall `joint_only_change` beließen sämtliche Einzelzugaben die lokale Antwort. `contested_slots` zählt konkurrierende Vorschläge auf dasselbe Ziel und Vorzeichen. `new_edges` zählt nachbesetzte Beiträge, `reallocation_changes` den Antwortwechsel zwischen gesperrter und offener Nachwahl. `wins_by_untouched` zählt nach Wegnahme neu siegende Klassen mit unveränderter Beitragszeile. Ihr Rang kann steigen, weil ein anderer Klassenscore sinkt. `drop_repairs` und `drop_harms` vergleichen offene Nachwahl mit dem gemeinsamen Kopf. Die Entzugszahlen sind wiederholte Eingriffe auf denselben Fragen.
+
+## 2. Neuer Schüler und eigenständiger Folgeunterricht
+
+1. Den Lehrer nach den ersten zwei Beispielen je Klasse einfrieren. Für die folgenden vier eigenen Beispiele je Klasse nur die positiven Teile seiner acht Skalarprodukte verwenden und auf Summe eins teilen. Ziel ist das Mittel aus dieser Verteilung und der inzwischen bekannten richtigen Einheitsantwort. Fehlt positive Masse, gilt allein die richtige Antwort. Die ersten zwei Beispiele behalten ihre harten Ziele. Keine zusätzliche beschriftete Aufgabe. Weder Prüfbeispiele noch die nächsten zehn Lektionen gehen in diese Rechnung ein.
+2. Einen neuen Schüler aus allen sechs eigenen Beispielen je Klasse bilden. Er startet bei null. Seine Gewichte liegen vor der Rundung im Spann der eigenen Eingaben. Rein fremde Merkmale ohne lokale Belegung bleiben null. Bei zeilenweise normierten Eingaben X, Zielen Y und bisherigem Kopf W auf Einheitsskala lautet der Schritt
+   `W + (Xᵀ (X Xᵀ + I)⁻¹ (Y − X Wᵀ))ᵀ`.
+   Das Gleichungssystem direkt lösen und Ergebniszeilen auf 32.768 normieren und runden.
+3. Gleicher Weg für den lokalen Lehrer (`self`), ausschließlich harte lokale Ziele (`hard`), sparse, project und mutual. Zusätzlich die gewöhnliche JO-Regression aus allen bisher verfügbaren eigenen Beispielen (`own`). Diese benutzt dieselben beschrifteten Beispiele, braucht aber die bisherige Lehre erneut. Nur die Lehrerausgaben unterscheiden sparse von self. Der Vergleich zu hard kontrolliert die Wirkung weicher Ziele an sich.
+4. Ein neuer isolierter Python-Prozess erhält nur die Schülerköpfe und die zehn nachfolgenden lokalen Lektionen. Kein Lehrerkopf, keine Geberbank, früheren Beispiele oder Antwortspeicher. Der Prozess aktualisiert streng in Reihenfolge, je Schritt nur die nächste Lektion mit harten Zielen und den letzten eigenen Kopf. Die erste Beurteilung nutzt den Schüler vor jeder weiteren Lektion. Bei jedem Folgeschritt wird der vorherige Stand auf den nächsten Fragen beurteilt. Die tragbaren Schülerpakete werden nochmals getrennt von allen direkten Köpfen in JO geprüft.
+5. `later` umfasst 2.560 neue Vorhersagen je Lage und Kohorte. `later2` und `later11` sind die erste und letzte Teilmenge zu je 256 Antworten. Nur in KK gibt es zusätzlich 1.280 feste, durchgehend lehrfreie Fragen für `fixed2` und `fixed12`. Bei anfänglichen Reparaturen gegenüber self getrennt zählen, wie viele nach zehn Lektionen noch richtig sind und wie viele davon self weiterhin verfehlt. KS hat nach der letzten Lektion keinen weiteren unbenutzten Prüfblock. Die dortige technische JO-Prüfung mit der letzten Lektion liefert keinen zusätzlichen Wirksamkeitsnachweis.
+6. Wegfall des Zugriffs und vollständiger Widerruf sind getrennte Vorgänge. Ein weiterlernender Schüler kann Spuren früherer Antworten bewahren. Für einen Stand ohne jeden früheren Beitrag bleibt der vollständige lokale Neubau aus aufbewahrter Eigenlehre erforderlich. Ein bestehender Export wird dadurch nicht gelöscht.
+
+## 3. Entscheidung und Kosten
+
+Direkter Nutzen erfordert in beiden Gruppen bei voller Passung mehr Treffer als jede Kontrolle, jeweils mehr Schulgewinne als Verluste und einen positiven Rest nach Abzug der beiden größten Schuldifferenzen. Bei fremdem Angebot mindestens Gleichstand mit lokal. Für dauerhaften Nutzen muss sparse in `later` bei voller Passung dieselben Schulkriterien gegen self, hard und own erfüllen und in KK auf `fixed12` gegen alle drei vorne liegen. Bei fremdem Angebot darf sparse in `later` self nicht unterbieten. Gegen project und mutual separat ausweisen. Keine Auswahl nach den Ergebnissen. Bei Misserfolg keine Einführung. Auch bei Erfolg bleibt eine neue Bestätigung erforderlich.
+
+`scores` enthält Treffer und Wechsel, Reparaturen, Schäden, Differenz und Saldo bei vierfachem Schadenpreis. Bezug ist direkt own, bei Schülern self. In `schools` steht die Differenz der Hauptvariante zur jeweiligen Vergleichsregel. `competition` bucht je Lage die tatsächlich verarbeiteten Projektionsskalarprodukte, die Vorhersagen aller direkten Verfahren und den zusätzlichen Entzugsversuch. `cost` zählt Schüler, Lehrerausgaben, Folgeschritte, Neustarts und Prüfvorhersagen. `student_bytes` summiert die Größe je eines Schülerpakets pro Empfänger. Durch `receivers` geteilt ergibt das 65.548 Byte pro Kopf. Die Kosten der übergreifenden Vergleichsrechnung sind keine gemessene Zeitersparnis. Dünnere Beiträge verkleinern den fertigen JO-Kopf nicht.
+
+## Nachbau
+
+Python 3.12 und NumPy 2.3.5. Eingaben aus dem [KK-Workflow](../.github/workflows/pt11kk-check.yml) bis einschließlich KL. Das KK-Verzeichnis enthält kk.json, pools.npz und die fest gebundene kl.json. Mit `--originals` die neun ursprünglichen Dateien für den zusätzlichen KS-Neuaufbau angeben. Ohne diese Option nur KK. Der Ausgabepfad muss frei sein. Die Datei enthält ausschließlich aggregierte Kennzahlen und die Referenzkennung.
+
+```bash
+export PYTHONPATH=src:scripts:tests OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export OPENBLAS_CORETYPE=Haswell NPY_DISABLE_CPU_FEATURES=AVX512F
+python -OB -W error -m unittest -v test_sparse11la test_projection11kq
+time python -B -W error scripts/sparse11la.py "$RUNNER_TEMP/kk" \
+  --originals "$RUNNER_TEMP/requests" --output "$RUNNER_TEMP/la.json"
+```
+
+[Implementierung](../src/vibeweights/sparse11la.py) · [Versuchsablauf](../scripts/sparse11la.py) · [Gegenproben](../tests/test_sparse11la.py)
