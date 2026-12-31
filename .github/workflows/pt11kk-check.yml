@@ -4,11 +4,11 @@ on:
     branches: [research/pt11bo-inquiry]
     paths:
       - '.github/workflows/pt11kk-check.yml'
-      - 'scripts/*11k[klmnq].py'
-      - 'src/vibeweights/*11k[mnq].py'
+      - 'scripts/*11k[klmnqr].py'
+      - 'src/vibeweights/*11k[mnqr].py'
       - 'docs/evidence/pt11/lease11kk/banking11kn.json'
-      - 'docs/evidence/pt11/lease11kk/verify_k[klmnq].py'
-      - 'docs/evidence/pt11/lease11kk/k[klmnq].json'
+      - 'docs/evidence/pt11/lease11kk/verify_k[klmnqr].py'
+      - 'docs/evidence/pt11/lease11kk/k[klmnqr].json'
       - 'docs/evidence/pt11/lease11kk/survey_kk.py'
   workflow_dispatch:
 permissions:
@@ -77,9 +77,18 @@ jobs:
           time python -I -B -W error "$d/verify_kq.py" "$work/kq.json" "$work"
           sha256sum "$work/kq.json"
           if test -f "$d/kq.json"; then cmp "$d/kq.json" "$work/kq.json"; fi
+      - name: Choose one transfer method from earlier schools and independently reconstruct all choices
+        run: |
+          d=docs/evidence/pt11/lease11kk
+          work="$RUNNER_TEMP/kk"
+          time python -B -W error scripts/strategy11kr.py "$work" > "$work/kr.json"
+          time python -I -B -W error "$d/verify_kr.py" "$work/kr.json" "$work"
+          sha256sum "$work/kr.json"
+          if test -f "$d/kr.json"; then cmp "$d/kr.json" "$work/kr.json"; fi
+          python -I -S -B -W error "$d/report_kr.py" "$work" > "$RUNNER_TEMP/summary.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: PT11KQ
-          path: ${{ runner.temp }}/kk/kq.json
+          name: PT11KR
+          path: ${{ runner.temp }}/kk/kr.json
           retention-days: 10
           if-no-files-found: error
