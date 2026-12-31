@@ -9,6 +9,7 @@ on:
       - 'src/vibeweights/assignment11js.py'
       - 'src/vibeweights/*11jo.py'
       - 'tests/test_transfer11jv.py'
+      - 'docs/evidence/pt11/transfer11ji/package_jv.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,3 +31,11 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5
       - run: python -B -W error -m unittest -v test_transfer11jv test_assignment11js test_intent11jo
+      - name: Build kit and run the extracted CLI, tests and demo
+        run: python -I -B -W error docs/evidence/pt11/transfer11ji/package_jv.py VibeWeights-PT11JV.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: VibeWeights-PT11JV
+          path: VibeWeights-PT11JV.zip
+          retention-days: 30
+          if-no-files-found: error
