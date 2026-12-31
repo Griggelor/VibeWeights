@@ -17,3 +17,16 @@ Vorabplan ab `815b188` nach [IC und IK](PT11HZ_RESULTS.md). Labor ohne Aktivieru
 | IV.10 | 30192–30319 frische Replikation der Hauptprüfung mit derselben eingefrorenen Regel. 30320–30575 für einen vor Ausführung separat festzulegenden Folgeversuch reserviert. |
 
 Je Prüfstart 24 einzelne und 24 vollständige neue Dreier, seltenste Tätigkeit und nach Wechsel unveränderte Tätigkeiten separat. Vorteil nur bei mehr vollständigen Aufträgen und mehr Startsiegen als Niederlagen gegen **jede** budgetierte Kontrolle in Hauptprüfung und Replikation. Für andere Grenzen und Wechsel getrennt dasselbe Kriterium. Gleichstand genügt nicht. Isolierter GM-Neustart und unabhängige Nachrechnung. Abbruch bei Budgetbruch, unerlaubter doppelter Herkunft, abweichendem Wiederaufbau oder Antwortunterschieden. Keine Änderung an Weltbildkern oder aktiver Population.
+
+## Folgeplan IV.11–14 nach der ersten Messung
+
+Die Hauptprüfung und die Replikation wählten bei 450 Byte genau dieselben Käufe wie das neu trainierte IC. Nach dem Wechsel fehlten gegenüber der unveränderten Auswahl 67 Dreier. Dann liegen alle Erfahrungszahlen (14, 16, 18, 22) oberhalb der bisherigen Trennlinie acht. Zwei getrennte frische Wiederholungen mit je 128 Starts, 30320–30447 und 30448–30575, prüfen diese mögliche Ursache. Aufbau, Kosten und erster IV-Kauf wie IV.8. Keine Trainingsänderung.
+
+| Schritt | Vorab festgelegter Versuch |
+|---|---|
+| IV.11 | Nur für die Kaufregel die acht in der Zwischenzeit bei jeder Tätigkeit hinzugekommenen Beobachtungen abziehen. Persönliche Gewichtung und Mehrheitsprüfung behalten die echten Zähler. Die eingefrorene Regel muss damit die erste Wahl exakt wiederherstellen. |
+| IV.12 | Primärer Kandidat ist diese korrigierte Erfahrungsgruppe mit der bisherigen IV-Rückmeldung. Gegen das bisherige IV, die identische Wahl ohne Aktualisierung, IK und die weiteren Kontrollen von IV.8. |
+| IV.13 | Bei derselben korrigierten Gruppe nur negative Rückmeldungen berücksichtigen. Gegenhypothese ist, dass positive alte Erfahrungen nach einem Wechsel den früheren Kauf zu stark bevorzugen. |
+| IV.14 | Kostenkontrolle. Mit korrigierter Erfahrung und allen Folgen aus den Permutationen des ersten Kaufs sowie umgedrehten Paaren wählen. Gleiche Zahl Einzelwege und Paare, gleiche Zahlung. Alle vier Varianten auch in der zweiten Gruppe prüfen. |
+
+Je Gruppe eigenes Urteil nach den Kriterien oben. IV.12 muss beide Male gegenüber jeder budgetierten Kontrolle gewinnen, einschließlich IV.13 und IV.14. Gleiche Käufe sind ein Nullbefund. Für die isolierte Wechselprüfung keine weiteren Entzüge. Keine Auswahl des jeweils stärksten Verfahrens.
