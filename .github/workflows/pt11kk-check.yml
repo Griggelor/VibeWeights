@@ -4,11 +4,11 @@ on:
     branches: [research/pt11bo-inquiry]
     paths:
       - '.github/workflows/pt11kk-check.yml'
-      - 'scripts/*11k[klmnqr].py'
+      - 'scripts/*11k[klmnqrs].py'
       - 'src/vibeweights/*11k[mnqr].py'
       - 'docs/evidence/pt11/lease11kk/banking11kn.json'
-      - 'docs/evidence/pt11/lease11kk/verify_k[klmnqr].py'
-      - 'docs/evidence/pt11/lease11kk/k[klmnqr].json'
+      - 'docs/evidence/pt11/lease11kk/verify_k[klmnqrs].py'
+      - 'docs/evidence/pt11/lease11kk/k[klmnqrs].json'
       - 'docs/evidence/pt11/lease11kk/survey_kk.py'
   workflow_dispatch:
 permissions:
@@ -86,9 +86,17 @@ jobs:
           sha256sum "$work/kr.json"
           if test -f "$d/kr.json"; then cmp "$d/kr.json" "$work/kr.json"; fi
           python -I -S -B -W error "$d/report_kr.py" "$work" > "$RUNNER_TEMP/summary.txt"
+      - name: Confirm frozen KR policy on new authors, threads and classes in combination
+        run: |
+          d=docs/evidence/pt11/lease11kk
+          work="$RUNNER_TEMP/kk"
+          time python -B -W error scripts/holdout11ks.py "$RUNNER_TEMP/requests" "$work/kr.json" > "$work/ks.json"
+          time python -I -B -W error "$d/verify_ks.py" "$work/ks.json" "$RUNNER_TEMP/requests" "$work/kr.json"
+          sha256sum "$work/ks.json"
+          if test -f "$d/ks.json"; then cmp "$d/ks.json" "$work/ks.json"; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: PT11KR
-          path: ${{ runner.temp }}/kk/kr.json
+          name: PT11KS
+          path: ${{ runner.temp }}/kk/ks.json
           retention-days: 10
           if-no-files-found: error
