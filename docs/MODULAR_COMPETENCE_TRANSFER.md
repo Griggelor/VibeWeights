@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11HX](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11HY](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11IR](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11IS](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,9 +48,19 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**31. Dezember 2026 · PT11HY bis IR** · [20 Schritte und Nachbau](COURSE11HY.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/9973a8d165c6c9b03377399aef3f18d6638f2b51) · [2.704 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52970098496) · [Messdaten](evidence/pt11/effort11hy/index.json)
+
+**Weiter mit [PT11IS](BACKLOG.md#nächste-arbeitspakete).** Kann der Empfänger aus wenigen eigenen Anwendungen je Tätigkeit entscheiden, welchen fremden Beitrag er behalten, abschwächen oder entfernen sollte? Die Identität eines ungeeigneten Gebers wurde bislang vorgegeben. Die neuen Verfahren bleiben im Labor. Weltbildkern und aktive Population unverändert. Cale optional.
+
+1. [IO bis IR](PT11IO_RESULTS.md) lernen aus 10.240 Handlungsfolgen, wie Gewichte aus mehreren Richtungen entstehen. IP löst mit neun Eingängen 34 und 38 vollständige Aufträge mehr als IF. Bei 23 Eingängen fehlen 36 und 22. Der Entzug eines teils fremden Beitrags gewinnt 107 und 77, der einer passenden Quelle kostet 81 und 154. Alle 512 Ersatzköpfe entsprechen dem Neuaufbau.
+2. [HY, IF und IJ](PT11HY_RESULTS.md) trennen günstiges Lernen von gezielter Zusatzrechnung. Die korrigierte Wahl löst gegenüber der alten 48 weitere Dreier bei 41,9 % weniger Zusatzarbeit. Gegen IF fehlen 98. [IN](PT11IN_RESULTS.md) verwendet unter 100 ms CPU-Budget nur sechs von 56 begonnenen Zusatzrechnungen rechtzeitig.
+3. [HZ bis IK](PT11HZ_RESULTS.md) bestätigen 288 aufeinanderfolgende Entzüge. Umkehr der gelernten Reihenfolge ist bei gleichem Preis teils besser. [IA bis IL](PT11IA_RESULTS.md) liefern keinen stabilen Vorteil gegenüber einfacher Mittelvergabe. [IB bis IM](PT11IB_RESULTS.md) setzen nach acht lokalen Prozessabbrüchen alle 128 Entscheidungen wie im durchgehenden Lauf fort.
+
+### Vorherige Übergabe ab PT11HT
+
 **30. Dezember 2026 · PT11HT bis HX** · [Fünf Schritte und Nachbau](COURSE11HT.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/8aac789057e4981bdddc9bc095abc88d1b149f39) · [2.647 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52701644901) · [Fünf Messdateien](evidence/pt11/choice11ht/index.json)
 
-**Nächster Versuch [PT11HY](BACKLOG.md#nächste-arbeitspakete).** Kann der Empfänger aus eigenen Fehlern entscheiden, wann die günstige Gewichtskorrektur reicht und wann zusätzliche Erklärungen ihre Rechenzeit wert sind? Die neuen Verfahren bleiben im Labor. Weltbildkern und aktive Population unverändert. Cale optional.
+**Damaliger Plan [PT11HY](BACKLOG.md#nächste-arbeitspakete).** Kann der Empfänger aus eigenen Fehlern entscheiden, wann die günstige Gewichtskorrektur reicht und wann zusätzliche Erklärungen ihre Rechenzeit wert sind? Die neuen Verfahren bleiben im Labor. Weltbildkern und aktive Population unverändert. Cale optional.
 
 1. [HT](PT11HT_RESULTS.md) bewertet neun Vorhersagen je Tätigkeit aus der tatsächlich gewählten binären Handlung und ihrer Folge. [HX](PT11HX_RESULTS.md) lernt aus 23.040 solchen Kontakten, welche Erklärung beim nächsten Kontakt verlässlich ist. In zwei Umkehrversuchen liegt HX um 106 und 149 Dreieraufträge vor der stärksten Kontrolle. Bei frei gezogenen abrupten Änderungen liegt es 25 und 52 dahinter. Projektion, HL und HT als Kontrollen behalten.
 2. [HU](PT11HU_RESULTS.md) entfernt doppelte Ursprünge und berechnet die übrigen Beiträge vor der Anwendung neu. Alle 2.304 Entzüge stimmen mit dem Neuaufbau überein. Nach Wechsel ist die direkte Nutzung aller sechs Einzelbeiträge stärker.
