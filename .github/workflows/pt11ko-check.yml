@@ -1,16 +1,75 @@
-name: PT11KO offline Windows lifecycle
+name: PT11KU offline Windows lifecycle
 on:
   push:
     branches: [research/pt11bo-inquiry]
     paths:
       - '.github/workflows/pt11ko-check.yml'
-      - 'scripts/*11k[mnoq].py'
-      - 'src/vibeweights/*11k[mnoq].py'
-      - 'tests/*11k[mnoq].py'
+      - 'docs/evidence/pt11/lease11kk/package_ku.py'
+      - 'docs/evidence/pt11/lease11kk/package_ko.py'
+      - 'docs/evidence/pt11/utility11jy/package_kc.py'
+      - 'docs/evidence/pt11/utility11jy/package_kh.py'
       - 'docs/PT11KO_RESULTS.md'
       - 'docs/PT11KQ_PLAN.md'
       - 'docs/evidence/pt11/lease11kk/demo_ko.py'
-      - 'docs/evidence/pt11/lease11kk/package_ko.py'
+      - 'docs/evidence/pt11/lease11kk/demo_ku.py'
+      - 'docs/evidence/pt11/lease11kk/kr.json'
+      - 'docs/evidence/pt11/utility11jy/demo_kh.py'
+      - 'docs/evidence/pt11/utility11jy/kd_fit.json'
+      - 'scripts/assess11kd.py'
+      - 'scripts/banking11js.py'
+      - 'scripts/feedback11kh.py'
+      - 'scripts/holdout11ks.py'
+      - 'scripts/home11jz.py'
+      - 'scripts/intent11jo.py'
+      - 'scripts/live11ko.py'
+      - 'scripts/partial11ju.py'
+      - 'scripts/pools11ks.py'
+      - 'scripts/project11kq.py'
+      - 'scripts/revision11kc.py'
+      - 'scripts/schools11kk.py'
+      - 'scripts/select11ku.py'
+      - 'scripts/strategy11kr.py'
+      - 'scripts/teach11kd.py'
+      - 'scripts/transfer11jv.py'
+      - 'scripts/transfer11kn.py'
+      - 'scripts/unequal11kf.py'
+      - 'scripts/utility11jy.py'
+      - 'scripts/window11kl.py'
+      - 'src/vibeweights/__init__.py'
+      - 'src/vibeweights/assignment11js.py'
+      - 'src/vibeweights/confirm11jx.py'
+      - 'src/vibeweights/deploy11jv.py'
+      - 'src/vibeweights/intent11jo.py'
+      - 'src/vibeweights/outcome11kd.py'
+      - 'src/vibeweights/pair11kg.py'
+      - 'src/vibeweights/partial11ju.py'
+      - 'src/vibeweights/portable11jo.py'
+      - 'src/vibeweights/projection11kq.py'
+      - 'src/vibeweights/retire11km.py'
+      - 'src/vibeweights/revision11kc.py'
+      - 'src/vibeweights/strategy11kr.py'
+      - 'src/vibeweights/transfer11jv.py'
+      - 'src/vibeweights/transfer11kn.py'
+      - 'src/vibeweights/unequal11kf.py'
+      - 'src/vibeweights/utility11jy.py'
+      - 'tests/test_assess11kd.py'
+      - 'tests/test_assignment11js.py'
+      - 'tests/test_feedback11kh.py'
+      - 'tests/test_guard11ko.py'
+      - 'tests/test_holdout11ks.py'
+      - 'tests/test_intent11jo.py'
+      - 'tests/test_live11ko.py'
+      - 'tests/test_outcome11kd.py'
+      - 'tests/test_pair11kg.py'
+      - 'tests/test_projection11kq.py'
+      - 'tests/test_retire11km.py'
+      - 'tests/test_revision11kc.py'
+      - 'tests/test_select11ku.py'
+      - 'tests/test_strategy11kr.py'
+      - 'tests/test_transfer11jv.py'
+      - 'tests/test_transfer11kn.py'
+      - 'tests/test_unequal11kf.py'
+      - 'tests/test_utility11jy.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,10 +91,10 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5
       - name: Build kit and run the extracted CLI, tests and demo
-        run: python -I -B -W error docs/evidence/pt11/lease11kk/package_ko.py VibeWeights-PT11KO.zip
+        run: python -I -B -W error docs/evidence/pt11/lease11kk/package_ko.py VibeWeights-PT11KU.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: VibeWeights-PT11KO
-          path: VibeWeights-PT11KO.zip
+          name: VibeWeights-PT11KU
+          path: VibeWeights-PT11KU.zip
           retention-days: 30
           if-no-files-found: error
