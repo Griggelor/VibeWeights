@@ -31,11 +31,17 @@ def pair(task):
     return tuple(sorted((anchor, mask.bit_length()-1)))
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True, init=False)
 class Trial:
     """Freeze a real pre-feedback route together with its deployment."""
     packet: bytes
     trace: bytes
+
+    def __init__(self, packet, images):
+        # A caller cannot supply a decision or a route on behalf of this packet.
+        trace = wire.apply(packet, images).tobytes()
+        object.__setattr__(self, 'packet', packet)
+        object.__setattr__(self, 'trace', trace)
 
     @classmethod
     def predict(cls, receiver, before, images):
@@ -43,7 +49,7 @@ class Trial:
             packet = wire.encode(b'JG1D', before.shape[1]-1, (), before)
         else:
             packet = receiver.fuse(before)[0]
-        return cls(packet, wire.apply(packet, images).tobytes())
+        return cls(packet, images)
 
     def revise(self, after, targets, policy='all'):
         """Only deployment is pruned. Original offers remain chargeable."""

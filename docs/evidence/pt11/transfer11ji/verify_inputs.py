@@ -21,7 +21,7 @@ KEYS = {
         "e38f9ebcd0f3ebcdec7fc8eabdcdaef93bb0df8ea12bee65224341c8183d8e17"
     ]
 }
-CUTS = dict(ji=(0,200), jj=(200,400), jm=(400,550), jn=(550,700))
+CUTS = dict(ji=(0,200), jj=(200,400), jm=(400,550), jn=(550,700), jr=(700,800))
 
 
 def read(folder):

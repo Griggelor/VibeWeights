@@ -54,7 +54,7 @@ BASE = {
     'kmnist': ('https://codh.rois.ac.jp/kmnist/dataset/kmnist/',
                'http://codh.rois.ac.jp/kmnist/dataset/kmnist/'),
 }
-WINDOW = {'ji': (0, 200), 'jj': (200, 400), 'jm': (400, 550), 'jn': (550, 700)}
+WINDOW = {'ji': (0, 200), 'jj': (200, 400), 'jm': (400, 550), 'jn': (550, 700), 'jr': (700,800)}
 
 
 def acquire(name, folder):

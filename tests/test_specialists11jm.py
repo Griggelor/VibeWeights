@@ -96,11 +96,17 @@ class Select(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.kept(Trial(trial.packet, broken), [0, 1])
 
+    def test_reject_foreign_route_before_revision(self):
+        packet = wire.encode(b'JG1D', 1, ((0, 2),), np.zeros((11, 2), int))
+        for forged in (bytes([2, 3, 1, 1, 3]), bytes([0, 1, 1, 1, 1])):
+            with self.assertRaises(ValueError):
+                Trial(packet, forged)
+
     def test_no_triplet_pruning(self):
         packet = wire.encode(b'JG1D', 1, ((0, 6),), np.zeros((11, 2), int))
-        trace = wire.apply(packet, np.zeros((2, 1), int)).tobytes()
-        with self.assertRaises(ValueError):
-            self.kept(Trial(packet, trace), [0, 1])
+        trial = Trial(packet, np.zeros((2, 1), int))
+        with self.assertRaisesRegex(ValueError, 'binary duties'):
+            self.kept(trial, [0, 1])
 
 
 class Integration(unittest.TestCase):
