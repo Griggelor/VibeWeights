@@ -52,7 +52,7 @@ class Local(TestCase):
         self.cli('add', 'a', 'packet', 'missing', fail=True)
         self.assertFalse((self.root/'missing').exists())
         self.cli('add', 'a', 'packet', 'c', '--same-classes')
-        self.assertEqual(self.cli('list', 'c'), (key+'\n').encode())
+        self.assertEqual(self.cli('list', 'c').splitlines(), [key.encode('ascii')])
         self.cli('compile', 'c', 'run')
         self.assertEqual(set(p.name for p in (self.root/'run').iterdir()), {'head.jo', 'labels.json'})
         expected = b'{"label":"Rot"}\n{"label":"Blau"}\n'
@@ -78,6 +78,15 @@ class Local(TestCase):
             self.assertEqual(subprocess.check_output([sys.executable, '-B', '-I', '-W', 'error',
                                                       'deploy11jv.py', 'deploy', 'input'],
                                                      cwd=folder, timeout=30), expected)
+
+    def test_unicode_paths_and_class_table(self):
+        path = self.write('Anfragen für Test 1', [('red ruby','Rötlich'),('blue sky','Türkis')])
+        self.cli('train',path.name,'eigener Stand')
+        self.cli('compile','eigener Stand','Ordner für Köpfe')
+        self.write('Prüfung', [('red ruby',None), ('blue sky',None)])
+        out = self.cli('predict','Ordner für Köpfe','Prüfung')
+        self.assertEqual([json.loads(r) for r in out.splitlines()],
+                         [{'label':'Rötlich'},{'label':'Türkis'}])
 
     def test_encoding_matches_jo(self):
         for text in ('Änderung 321?', 'blue SKY blue', 'turn ON 123', "can't see it"):
