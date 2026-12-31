@@ -1,0 +1,73 @@
+name: PT11IY frozen handwriting transfer
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt11iy-check.yml'
+      - 'scripts/ink11iy.py'
+      - 'scripts/orient11ja.py'
+      - 'src/vibeweights/orient11ja.py'
+      - 'docs/evidence/pt11/source11is/verify_ja.py'
+      - 'docs/evidence/pt11/source11is/ja.json'
+      - 'scripts/sources11av.py'
+      - 'src/vibeweights/ink11iy.py'
+      - 'src/vibeweights/source11is.py'
+      - 'docs/evidence/pt11/source11is/is.json'
+      - 'docs/evidence/pt11/source11is/verify_iy.py'
+      - 'docs/evidence/pt11/source11is/verify_is.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  handwriting:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - code: iy
+            script: ink11iy
+          - code: ja
+            script: orient11ja
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Recover the four AV inputs and check the original digest
+        run: |
+          python -B - <<'PY'
+          from sources11av import handwriting
+          from pathlib import Path
+          import json
+          if handwriting()!=json.loads(Path('docs/evidence/pt11/ground11av/aligned.json').read_bytes())['digits']:
+              raise ValueError('unexpected digit archive')
+          PY
+      - name: Apply the frozen transfer rules and controls
+        run: |
+          time python -B -W error scripts/${{ matrix.script }}.py digits.npz > "$RUNNER_TEMP/${{ matrix.code }}_mnist.json"
+          sha256sum "$RUNNER_TEMP/${{ matrix.code }}_mnist.json"
+      - name: Independently recompute from images and check the record
+        run: |
+          dir=docs/evidence/pt11/source11is
+          time python -B -I -W error "$dir/verify_${{ matrix.code }}.py" digits.npz "$RUNNER_TEMP/${{ matrix.code }}_mnist.json"
+          if test -f "$dir/${{ matrix.code }}_mnist.json"; then
+            cmp "$dir/${{ matrix.code }}_mnist.json" "$RUNNER_TEMP/${{ matrix.code }}_mnist.json"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.code }}-mnist
+          path: ${{ runner.temp }}/${{ matrix.code }}_mnist.json
+          if-no-files-found: error
+          retention-days: 7
