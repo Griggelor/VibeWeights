@@ -1,0 +1,10 @@
+# PT11IB, IE, II und IM · Wiederaufnahme der lernenden FT-Wahl
+
+[HW](PT11HW_RESULTS.md) setzte die flexible GS-Wahl fort. Hier soll auch ein aus bezahltem Unterricht gelernter Preis nach dem Neustart die nächsten Käufe steuern. Die vier Gruppen verwenden FT-Starts 46500–46595, Quellenfolgen 2040–2043 und Budgetfolgen 1740–1743. Entwicklung getrennt ab 46860, 2055 und 1755. Keine Auswahl nach Treffern.
+
+- **IB** führt die ersten zwei Perioden ab gleicher Einführung zweimal aus. Die zweite Gruppe von Käufen hält anfangs eine Einheit zurück. Die Lernregel aus IA erhält ausschließlich Gebote und sichtbare Ergebnisse der beiden tatsächlich bezahlten Wege. Ab Periode drei den Unterricht des ersten Weges mit dem daraus gelernten Preis fortsetzen. Die zusätzliche Rechnung getrennt ausweisen. Gegen durchgehende Lehre und die flexible Wahl bei identischer Vorgeschichte prüfen. Abweichende Preise und tatsächlich veränderte Käufe separat zählen.
+- **IE** variiert die Ankunft der vier Empfänger. Sämtliche Belege einschließlich Zuordnung, Rechenstand, Mittel, Gewichte, Entzüge und Antworten müssen nach Rückordnung mit der Referenz übereinstimmen. Doppelte oder fehlende Teilnehmer vor Zahlung abweisen.
+- **II** beendet pro Gruppe einen Prozess direkt vor und einen nach der SQLite-Bestätigung, verteilt über die Perioden zwei bis fünf. Ein frischer Prozess muss ohne erneutes Unterrichten bestätigter Perioden weiterlernen. Auch bei zwei Bewerbern für dieselbe Periode darf nur einer neue Arbeit ausführen. Jede Abweichung vom durchgehenden Lauf sperrt den Nachweis.
+- **IM** entzieht im letzten Fenster probeweise die Gültigkeit der Preisbeobachtung. Frühere Zahlungen bleiben bestehen. Die Fortsetzung muss dann der flexiblen Wahl ab gleichem Stand entsprechen. Veränderte Belege, Preisstände und ein stiller Wechsel des Kursvertrags müssen vor der Folgearbeit scheitern. Ein eigenständiges Programm rechnet die archivierten Entscheidungen aus den Starts nach.
+
+Der Nachweis gilt lokal für die FT-Werkstatt. Er verlangt keine Überlegenheit des Preises. Kein externer Dienst, keine Aktivierung und keine Aussage zu freier menschlicher Sprache.
