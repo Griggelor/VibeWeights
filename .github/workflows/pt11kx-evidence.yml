@@ -1,0 +1,37 @@
+name: PT11KX through LL archived results
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt11kx-evidence.yml'
+      - 'docs/evidence/pt11/peer11kx/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONUTF8: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Recompute archive contrasts in isolated Python
+        run: |
+          d=docs/evidence/pt11/peer11kx
+          python -I -S -B -W error "$d/verify.py"
+          python -I -S -B -W error "$d/test_lk.py"
+      - run: python -m pip install numpy==2.3.5
+      - name: Exercise independent reconstruction tests
+        run: |
+          d=docs/evidence/pt11/peer11kx
+          python -I -B -W error "$d/test_verify_ky.py"
+          python -I -B -W error "$d/test_lj.py"
+          python -I -O -S -B -W error "$d/verify.py"

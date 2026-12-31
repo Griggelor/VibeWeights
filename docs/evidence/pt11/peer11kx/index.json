@@ -1,0 +1,508 @@
+{
+  "schema": "vw-inventory-kx-1",
+  "published": 0,
+  "base": "d3b2fceb6378d056f961284d59828f491fd762ce",
+  "history": [
+    [
+      "32fa5116d92551dd272735fd958a423658ab5333",
+      "PT11KY · Reconstruct both exclusion histories and count only unused inputs"
+    ],
+    [
+      "c99cffe4ac108d0f07dc53d01b2fed0b1f7b502b",
+      "PT11KX–KY · Fix social controls, loss criterion and third partition before evaluation"
+    ],
+    [
+      "88bf74b0a8d9fe84576d162b17ab8ee45daea799",
+      "PT11KX–KY · Learn across independent schools by donor revision and replay all 3,456 heads"
+    ],
+    [
+      "80919cf52de58805fc3b6920d39089d2acf0ba6b",
+      "PT11KZ–LA · Price delayed paired answers and test sparse transfer in detached students"
+    ],
+    [
+      "7f55ccffd5d63f764e9444589511f98ac670fdeb",
+      "PT11LB–LD · Vary class counts, short-circuit image votes and exercise the offline kit on two platforms"
+    ],
+    [
+      "4458fe1b4a152903862b69f9912367cacaf5360a",
+      "PT11LE · Preserve accumulated learning across restarts and compare with full refits"
+    ],
+    [
+      "b88a39a4693ae4a62500eb43d5dffbec08e49265",
+      "PT11KX/LB · Resolve tied assignments by content, reject repeated exams and lift the 64-class guard"
+    ],
+    [
+      "5cbbe1e70a254854ce735893eb3f0b841b7fb750",
+      "PT11LF · Time exact conditional image votes and register the directional student experiment"
+    ],
+    [
+      "42d51841e5beaa6b43dad00e8aff32d2ffd2e61c",
+      "PT11LG–LH · Assimilate selected directions into a continuing learner and compact cumulative states"
+    ],
+    [
+      "f673d9d3f4d508f2034afba6fa42c4e045a82479",
+      "PT11LI · Bind local and assimilated tracks on reload and test reversible offline learning on Windows and Linux"
+    ],
+    [
+      "1739390a722e483e16c33f6c65ae478d40922351",
+      "PT11LJ · Lock fourth split and retention criteria after exploratory direct weight transfer"
+    ],
+    [
+      "0cb5d90093e4bf508c691119de2af53b28af4ac9",
+      "PT11LJ · Measure retention on six unseen schools and independently reconstruct all seven methods"
+    ],
+    [
+      "5b0de9e644ecfa12bb00aa5a6a418501f7566533",
+      "PT11LJ · Correct the exhausted class before deployment and preserve all exclusion rules"
+    ],
+    [
+      "9a69fc3b6203c91fad36b9b2cafdbb5c1a7bb0de",
+      "PT11LJ · Bind independently rebuilt fourth partition for byte-for-byte replay"
+    ],
+    [
+      "cd53f9feb3188ed749d87f3ba776dfbf8d1543b4",
+      "PT11LJ–LK · Record failed retention criterion and specify feedback-only return to local learning"
+    ],
+    [
+      "8b7cf2bac0d2679857bcc6f52303cebd2f7f78ac",
+      "PT11LK–LL · Replay delayed switching, isolate unseen coordinates and trace individual repairs"
+    ],
+    [
+      "eb6f4bea72b8912727d8cf56f82987f1094c28d9",
+      "PT11LL · Bind fourth-panel transitions, correct foreign assignment count to 22 and verify delayed choices"
+    ]
+  ],
+  "kit": {
+    "name": "VibeWeights-PT11LI.zip",
+    "sha256": "d7b1b8c3309347a389965a4f2116fc9bb704a4ac37f4651a5bb2899293a49517",
+    "bytes": 1144339,
+    "files": 97,
+    "tests": 255
+  },
+  "files": {
+    ".github/workflows/pt11kx-check.yml": [
+      3225,
+      "c5cabf4488cbe4795d527b02512b3532bd8f70aedfb51fda05168688ac388e4a"
+    ],
+    ".github/workflows/pt11kx-evidence.yml": [
+      1174,
+      "1ad56430c834802a870792d55ff54f89a5cd8d56df073db884c0eb1c524b76f6"
+    ],
+    ".github/workflows/pt11kz-check.yml": [
+      2949,
+      "081d7cffb567bfe4d3abd862918a9800526491bf86c033e30b99e94302a7eab3"
+    ],
+    ".github/workflows/pt11lb-check.yml": [
+      2575,
+      "9d281079c279658b3b672e2d58902e8768673d9551c531586caa06649903f710"
+    ],
+    ".github/workflows/pt11lc-check.yml": [
+      2724,
+      "f1e6c288f23834bcd1a7cb1b7614e9bdad1657d0f5b60674c48b58492af62004"
+    ],
+    ".github/workflows/pt11ld-check.yml": [
+      5620,
+      "fe4da297d3aa2c6b82e6538e1321b5605eb7b009b411a4932313fc2bfd34f43e"
+    ],
+    ".github/workflows/pt11le-check.yml": [
+      2688,
+      "92360256665ff83aaf870a216a628d2f06e4b449c9e1a161b9956380004c76bd"
+    ],
+    ".github/workflows/pt11lf-check.yml": [
+      2380,
+      "e918a4906cb6f8258510da41284f6f06e1a93c0cd6093726f05c7b3028202a5e"
+    ],
+    ".github/workflows/pt11lg-check.yml": [
+      3053,
+      "fa05d4bc47c07b21b317f2fb32603b010444d54ff9deb703b51ecb9a23370949"
+    ],
+    ".github/workflows/pt11li-check.yml": [
+      6054,
+      "4f2b1875058752a6f822b08e8d32202658152aab13ba9328bbf889332e93aa75"
+    ],
+    ".github/workflows/pt11lj-check.yml": [
+      2662,
+      "ece82f8b436c0c92ee6d91b3a70d95dba3df2031abe2f5249a92c94822a97770"
+    ],
+    ".github/workflows/pt11ll-check.yml": [
+      2720,
+      "69b563545f2cb4e1c4f2ecf804a136d4f705dc7d6b7b492448a61e0e560d946d"
+    ],
+    "docs/COURSE11KX.md": [
+      13608,
+      "f89fde35880e46697a0ee7d37821f21c5e2f0bf2c48cb48aa9eb6f1a4e0c5d23"
+    ],
+    "docs/PT11KX_PLAN.md": [
+      3308,
+      "27a5897a5e514c86a5d14dd3f0b4ddc3742ce058c4c449763cb4cec3eeb6a813"
+    ],
+    "docs/PT11KX_RESULTS.md": [
+      3353,
+      "b42ef87ec3299c79abfc099599e55c6464ed98c553c32c4567cf3f35a44ab921"
+    ],
+    "docs/PT11KY_PLAN.md": [
+      3400,
+      "e93a8dd89fc6cbb614c29fecbbc47237607be58a31ccbc1dd18a0335650e3406"
+    ],
+    "docs/PT11KY_RESULTS.md": [
+      4033,
+      "113cec05b0a12598d4b56543dfa28ed6c3c5c88a43c85bdf725725b9f164122b"
+    ],
+    "docs/PT11KZ_PLAN.md": [
+      6352,
+      "42abbcda2b82d84fe7410df257fb615a3a3964e0db8c046bf73bd8b95fee19db"
+    ],
+    "docs/PT11KZ_RESULTS.md": [
+      2327,
+      "ef042f04550ed163e196c873276ad2a4c6341f5710667537ad3a696ab0f41ff9"
+    ],
+    "docs/PT11LA_PLAN.md": [
+      9026,
+      "660ba201a7be6f29c74bc53949dbf4fdf9335e49eb1bda7344b92826367947e6"
+    ],
+    "docs/PT11LA_RESULTS.md": [
+      2257,
+      "e9efd2f8632abd240ce6e45938706ac898b405a208fb6006fde455d60bb47c46"
+    ],
+    "docs/PT11LB_PLAN.md": [
+      2850,
+      "053a0a78c359f0493867c0a6b06665a13c2d539d389e909a8ee516d42651febf"
+    ],
+    "docs/PT11LB_RESULTS.md": [
+      2642,
+      "e0d20cf213d630d12bc11d7ea270c18ad34a0314c4e29b5c759dd229e1011dae"
+    ],
+    "docs/PT11LC_PLAN.md": [
+      4402,
+      "ff2ce908de7bf682cfd4cbd82b6791f6fe452fe62f51d5d9e831caaad9a8b8b8"
+    ],
+    "docs/PT11LC_RESULTS.md": [
+      1856,
+      "28f1a60f093228b35ea5c5c18e332aece2d5effb55a51b8958627ccfd42e58f1"
+    ],
+    "docs/PT11LD_PLAN.md": [
+      4275,
+      "73db524944a272a84a5475f1d45b0cff5acf0423df4205aac516c998b10bdcaf"
+    ],
+    "docs/PT11LD_RESULTS.md": [
+      862,
+      "1aef3cafd4260eda3a9a222419d6a386442fb9a9c91abd5cd70915450a822084"
+    ],
+    "docs/PT11LE_PLAN.md": [
+      5421,
+      "5c1f725cda3b8c6654fb5b4f9b9f1f7129606263e28f8ac5325cc3d7a3328f16"
+    ],
+    "docs/PT11LE_RESULTS.md": [
+      2183,
+      "9c93e9ac1b036b8f4afc8ab24eb5e46188a1c0081019346c34b37af597b8299f"
+    ],
+    "docs/PT11LF_PLAN.md": [
+      3279,
+      "b0f1054bd52606cd4721efba50114e92e086db01c9efe822ee5fdcf353b2aa78"
+    ],
+    "docs/PT11LF_RESULTS.md": [
+      1872,
+      "a8ce249d00be0095f604df9ded07eac87a926283ca0fe96a4d334062b4318879"
+    ],
+    "docs/PT11LG_PLAN.md": [
+      2943,
+      "3d4220c5217d7ba280a03c1521ea56fe0e4a4261ddef47735c9e1a072e90fc48"
+    ],
+    "docs/PT11LG_RESULTS.md": [
+      2514,
+      "46707cfbde6a23b7871c76fa76a3a4b0b9baded7d7b436c59c10570283655466"
+    ],
+    "docs/PT11LH_PLAN.md": [
+      4947,
+      "65fef969b06ab878688f194b31b24d3f2e3c7b0564c84e36e3a03ed282749a03"
+    ],
+    "docs/PT11LH_RESULTS.md": [
+      1890,
+      "71da601ea3a97e42c198b17acc7e6c263e7057391e3f361565ce60294729bb67"
+    ],
+    "docs/PT11LI_PLAN.md": [
+      5202,
+      "c25e8a09bcd3912d0c369e52a1d11e7ae0d38412f400bdf311b72a9fe6a5afd1"
+    ],
+    "docs/PT11LI_RESULTS.md": [
+      2856,
+      "36f05072c56626355165ed4d6e7e2ab43a2ec9c62c88237d72eba448c70faa53"
+    ],
+    "docs/PT11LJ_PLAN.md": [
+      4773,
+      "7bb4731f3dca568018208c0ffe4d36639da9491d060e1fe73ffdf8e87d059c32"
+    ],
+    "docs/PT11LJ_RESULTS.md": [
+      4709,
+      "cb82ea00bcc7af7a7e328afd8bcb2d1dd711715e86c12497e189210f878f9abb"
+    ],
+    "docs/PT11LK_PLAN.md": [
+      2709,
+      "c084fba23cbf8bb2f5354093996203257040aa19874f1e54fb6c8aa7f98e2ea5"
+    ],
+    "docs/PT11LK_RESULTS.md": [
+      3692,
+      "787ea39fba1a7c29ca4b2d76f52be8c9f88e2c3f663e0b8059d7c5e268890285"
+    ],
+    "docs/PT11LL_PLAN.md": [
+      2012,
+      "8cb749e26ea2dd41dc99c59a8f84508dd08e8cd38e1b962a66a6a1180bb94284"
+    ],
+    "docs/PT11LL_RESULTS.md": [
+      4419,
+      "7cbd21f760ca666d6933221c15f2c0f35bf4092c446c303dd93709a87580c7bb"
+    ],
+    "docs/evidence/pt11/peer11kx/check_kz.py": [
+      7759,
+      "f68dd08cd961485f47fe1c3cc25a38c836d135c413f3c2ea9bcd4215f9f5bce7"
+    ],
+    "docs/evidence/pt11/peer11kx/check_lc.py": [
+      5356,
+      "8f72e780431adbe53f24dbd8c7b4d378ff0992b1f85e3f97db21a24f3c158332"
+    ],
+    "docs/evidence/pt11/peer11kx/check_ld.py": [
+      3220,
+      "8c80453a59896cab373073e2b4dc23b28bb8986852983b9edb1eb01e84b2cf0a"
+    ],
+    "docs/evidence/pt11/peer11kx/check_li.py": [
+      3503,
+      "1e679dc11e090d4fa23506f83b8f46ffab3f58e3d7e127c6fa2e0d51f0b27fa0"
+    ],
+    "docs/evidence/pt11/peer11kx/check_lj.py": [
+      8687,
+      "b6d235a6c5fe508ff22c67ab87afa7899b7aa32cda596554924fb3b3455605b1"
+    ],
+    "docs/evidence/pt11/peer11kx/check_ll.py": [
+      4403,
+      "c2f84ac501b931557003a4c41f4cc4fe370e423d6e5aa10d4bb365c7022373b3"
+    ],
+    "docs/evidence/pt11/peer11kx/demo_li.py": [
+      3669,
+      "0b918b0edb0e676868da116a05b5eefaf72f233fed97aa50c490b544805b3c5f"
+    ],
+    "docs/evidence/pt11/peer11kx/inventory.py": [
+      2455,
+      "a30ef223952faf8c0332d63048f942a50c7b52618a97b9310ecb529899168350"
+    ],
+    "docs/evidence/pt11/peer11kx/kx.json": [
+      180495,
+      "e200ce215e10e6e2741df20ab8670db5dde7df9f09443faf8f0fdec64bfe5756"
+    ],
+    "docs/evidence/pt11/peer11kx/ky.json": [
+      405534,
+      "6da4daf7df2a153790b96b9ee65b7dc1a4eaf59b1679de1077c5c3a226934530"
+    ],
+    "docs/evidence/pt11/peer11kx/kz.json": [
+      13076,
+      "18c3ca0b1f16a18627608735678bd1303ec5bbbba054327d0d5cd4f537777763"
+    ],
+    "docs/evidence/pt11/peer11kx/la.json": [
+      35414,
+      "7f8fab1a2620f1c848b342fd4205e4dd9838ea4da87840e1c350f385965b25d5"
+    ],
+    "docs/evidence/pt11/peer11kx/lb.json": [
+      34154,
+      "e7162835717885b11223d1915f99a9a8e5e8d4b3879d3691ba3ec537da170fc5"
+    ],
+    "docs/evidence/pt11/peer11kx/lc_fashion.json": [
+      13549,
+      "bb4f5b190457acac2af357ab1935288a7a09d7549a58f82660339779d9783b43"
+    ],
+    "docs/evidence/pt11/peer11kx/lc_kmnist.json": [
+      13556,
+      "dadc2ed919555099ef64f5f3b0716c3de5cdc8784d1ff85c3df42fde1792cb29"
+    ],
+    "docs/evidence/pt11/peer11kx/le.json": [
+      36884,
+      "b75f0a0fc288b6f043ca24e88d7aeeec87ab7a27188533c0c9a504ba67df4d67"
+    ],
+    "docs/evidence/pt11/peer11kx/lf_fashion.json": [
+      2749,
+      "d97a16a77324b839c2d841672e75b0457948eaf6462f23999d87f67bd1fe7d12"
+    ],
+    "docs/evidence/pt11/peer11kx/lf_kmnist.json": [
+      2755,
+      "31f212311e7539efcd180e6f29d69a16f31d04ae7a2bbd1e23bba0806a388ae3"
+    ],
+    "docs/evidence/pt11/peer11kx/lg.json": [
+      29416,
+      "2ae1e8cd7a25c87dc1b5d8d7cea56e97124e8399a2eab30203970d3903ad62c8"
+    ],
+    "docs/evidence/pt11/peer11kx/lh.json": [
+      2887,
+      "74b4cb5820e63d7336fa44f77e0b539b90e02422c17fd5283678eb2ba6957776"
+    ],
+    "docs/evidence/pt11/peer11kx/lj.json": [
+      173053,
+      "abb125fcaa6cb206e87eddc8be6b504bc9afd548f456b41f43bf81e54e28366b"
+    ],
+    "docs/evidence/pt11/peer11kx/lk.json": [
+      63685,
+      "d21856e0b629a47ed52c8912e2805f7c3db74e9e7790928cc37299006b2afa35"
+    ],
+    "docs/evidence/pt11/peer11kx/ll.json": [
+      139224,
+      "ded0290dfca127dd0b3929219c7ddffce10b2067b3f1e175549c3523d92933ce"
+    ],
+    "docs/evidence/pt11/peer11kx/package_ld.py": [
+      5472,
+      "5d3e4b84e27acca7ceb05e408295c9454e9b4582a925b9d3e5a0d8afe83ad99b"
+    ],
+    "docs/evidence/pt11/peer11kx/package_li.py": [
+      3917,
+      "eed8a125a309801748e59e9c3739147b5ec1daea2f50ead7d1d8f78ab85c8512"
+    ],
+    "docs/evidence/pt11/peer11kx/parts_ll.py": [
+      3294,
+      "b33ae8e5bef93f7a40f94fc70639bf088a7179e1a25c0526030a8d99d1f43720"
+    ],
+    "docs/evidence/pt11/peer11kx/report.py": [
+      3426,
+      "0accff56b15d22abbbbf3429d65675976a097885f6279acaab8c603aae409bc7"
+    ],
+    "docs/evidence/pt11/peer11kx/retention.py": [
+      6738,
+      "d06bcaca96409badc42c0c278ef78d836fd4fcf8112340a1fe346f48ce46a06b"
+    ],
+    "docs/evidence/pt11/peer11kx/scale_lb.py": [
+      5541,
+      "6b1fb3dc466cf291c5989f76f882a4032ddd8804ad77232660f16fe09f82dc03"
+    ],
+    "docs/evidence/pt11/peer11kx/switch_lk.py": [
+      5789,
+      "3e63d8b0c2b76b3cd90bc0c6146f51cb2beaf217e2a4686be19122a3d2f2bf6b"
+    ],
+    "docs/evidence/pt11/peer11kx/test_lj.py": [
+      3933,
+      "c97f857dfdf9b91950132774bf0d7b05bf9785acfa2bcc92dd14dab3d630865f"
+    ],
+    "docs/evidence/pt11/peer11kx/test_lk.py": [
+      4843,
+      "68ab76992f3a539bb9bf92462ddb2f395f5b573844426ce8bc1fb2d761072729"
+    ],
+    "docs/evidence/pt11/peer11kx/test_verify_ky.py": [
+      4092,
+      "2ce461398af07827c18099d737881203aa218dc21c1e6c1bf3a8b93d1ed0c8c2"
+    ],
+    "docs/evidence/pt11/peer11kx/transfer_lj.py": [
+      4868,
+      "401379f01e6264f2bb90be0c6689b7949c43def383eb9a10d6ee5d0e249e3b25"
+    ],
+    "docs/evidence/pt11/peer11kx/transitions.py": [
+      3039,
+      "b370a997b4efcc071ac8cdc725d65e224d031c14c706ec3e6858ca3f76438b9f"
+    ],
+    "docs/evidence/pt11/peer11kx/trial.py": [
+      1727,
+      "c38834161cfa25c7184cf2d1124348cf57d35fe4cff88b375e823b82173bd985"
+    ],
+    "docs/evidence/pt11/peer11kx/verify.py": [
+      5227,
+      "8e4c03204319c02d199f0dca3ff5dd9e0632b5d76ade13b145d9e7169e0c02cb"
+    ],
+    "docs/evidence/pt11/peer11kx/verify_ky.py": [
+      8095,
+      "613b7435ca34a2b5a9a162c1478958449c3c0aa68ac8117cdecd631840bd7fc7"
+    ],
+    "docs/evidence/pt11/peer11kx/verify_learning.py": [
+      10799,
+      "78389479e9e2e8aff2fb45fb1f56f8868b3a2df7a863d0e654bba4962d3c0e27"
+    ],
+    "scripts/compact11lh.py": [
+      5558,
+      "75496dc4d02e6ccc6cc763da37f905a7b61eef6de5be7a10bf3e76f5b51d6cc2"
+    ],
+    "scripts/cumulative11le.py": [
+      8761,
+      "a634c036d1707c0f07141deba15f88903618c1b7e9a985e88b2310eb96af8c3f"
+    ],
+    "scripts/images11lc.py": [
+      6084,
+      "0ffcb602fee3d0cf699698caaf6016b96d5385709fd52f990989529f71c5f8c3"
+    ],
+    "scripts/peers11kx.py": [
+      6862,
+      "be575d0cc7c332f5aa4416b8eaa716b91f722189bef5a1ed87bc7e7a5a71b9b5"
+    ],
+    "scripts/prior11lg.py": [
+      4302,
+      "e4c85bdf0e412b4dece56c364ca363a0e0ca155d8a6f82f78d29d9c871252846"
+    ],
+    "scripts/query11kz.py": [
+      12930,
+      "f6a29ce2276a8eb34e49b50033aecd53c302fc21a70029591f65c0b86b6a89d7"
+    ],
+    "scripts/select11lb.py": [
+      7117,
+      "b54caa5a7239f3ca3d594875d9fbe63db6019b4d70d7b934f2b87d5e99bdad32"
+    ],
+    "scripts/sparse11la.py": [
+      11786,
+      "7b1d7ea34665e31d74a072c54139e1912f99f7312dfb550a3c0e9a2be9d16731"
+    ],
+    "scripts/timing11lf.py": [
+      7820,
+      "f90aec220a964ad7943e4e2d59bc9db82672337e3c42e78b52b5f4e1ba5b883b"
+    ],
+    "src/vibeweights/compact11lh.py": [
+      5745,
+      "25be817f5c56e797a6555ae104342b1d3273fbc40fcbd390ce5ace0222b19050"
+    ],
+    "src/vibeweights/cumulative11le.py": [
+      7232,
+      "c509488ec3ba11bfd3949d3a4cc9a7f3ae9d15d6baedf088224e17b8b344b92c"
+    ],
+    "src/vibeweights/peers11kx.py": [
+      4666,
+      "d4529e043ee3d002398ca2132ce3edbaebf5663a338316289ac3328f2f5737a5"
+    ],
+    "src/vibeweights/prior11lg.py": [
+      6477,
+      "06bd244f561993cdd71f4ce4ecc4827e1cfc4a50214d64b60f64df9520863a7e"
+    ],
+    "src/vibeweights/query11kz.py": [
+      6586,
+      "32ba800ae95cff53e134f5cc1d067e074811d3471d24b6333dc4b28ab90b07c0"
+    ],
+    "src/vibeweights/sparse11la.py": [
+      5235,
+      "1963e77bb6d76f1882df6ea03667534ea5b1bb835788ca95fa2a99e9e3522680"
+    ],
+    "tests/test_compact11lh.py": [
+      6125,
+      "7989d89357eca1b598627983851e5f38754a6eab844e1eabcbfddc816ba7da5d"
+    ],
+    "tests/test_cumulative11le.py": [
+      7264,
+      "44de73540bd7fb2b89892f874df82da1006bd4bc563bda286e4a8d82b4ddf921"
+    ],
+    "tests/test_images11lc.py": [
+      4227,
+      "a816d0bf6a2fa897c1146648922ea924f1aa5295363416b93300966fac9c9287"
+    ],
+    "tests/test_peers11kx.py": [
+      6323,
+      "65174b42322b3faf9dff35d239a3606095f4fc147ebf4ccdd734e13bd9cf9a8d"
+    ],
+    "tests/test_prior11lg.py": [
+      4991,
+      "cad7d539792f4dba26dbac3751338bca9e8aa2e0e19cdf255df195a97b22597e"
+    ],
+    "tests/test_query11kz.py": [
+      10224,
+      "fa206faae787be59ef28a3d99ee39f54617fccbbd962d88f10e561eee38156db"
+    ],
+    "tests/test_select11lb.py": [
+      5873,
+      "c3245af5bc2a2f152a5bf4d7d9993e3f4e51e9ec85bd06fdd8edb6e7c8ae0a77"
+    ],
+    "tests/test_sparse11la.py": [
+      8479,
+      "6e5128df913525672bb1c16c6c6d066da1e5ae22492fe0252f1a8d11bcbf17f4"
+    ],
+    "tests/test_timing11lf.py": [
+      4015,
+      "0aa7c4074b71960bbde5708a1cd1f7f12645a08e69c3e668fd999616205cbf51"
+    ]
+  }
+}
