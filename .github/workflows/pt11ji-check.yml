@@ -27,10 +27,16 @@ jobs:
       fail-fast: false
       matrix:
         dataset: [fashion, kmnist]
-        code: [jm]
+        code: [ji, jj, jm, jn]
         include:
+          - code: ji
+            script: domain11ji
+          - code: jj
+            script: retain11jj
           - code: jm
             script: specialists11jm
+          - code: jn
+            script: compact11jn
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
