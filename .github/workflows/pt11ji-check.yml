@@ -1,0 +1,74 @@
+name: PT11JI domain transfer
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt11ji-check.yml'
+      - 'scripts/panels11ji.py'
+      - 'scripts/*11j[ijmn].py'
+      - 'src/vibeweights/*11j[ijmn].py'
+      - 'docs/evidence/pt11/transfer11ji/verify_*.py'
+      - 'docs/evidence/pt11/judge11jc/jd.json'
+      - 'docs/evidence/pt11/source11is/ja.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  transfer:
+    name: ${{ matrix.code }}-${{ matrix.dataset }}
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [fashion, kmnist]
+        code: [jm]
+        include:
+          - code: jm
+            script: specialists11jm
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Rebuild and compare disjoint panels
+        run: |
+          d=docs/evidence/pt11/transfer11ji
+          dir="$RUNNER_TEMP/images"
+          file="$RUNNER_TEMP/inputs_${{ matrix.dataset }}.json"
+          python -B -W error scripts/panels11ji.py ${{ matrix.dataset }} "$dir" > "$file"
+          python -B -I -W error "$d/verify_inputs.py" "$dir" "$file"
+          cat "$file"
+          sha256sum "$file"
+          if test -f "$d/inputs_${{ matrix.dataset }}.json"; then
+            cmp "$d/inputs_${{ matrix.dataset }}.json" "$file"
+          fi
+      - name: Apply predeclared arms to unlabelled exams
+        run: |
+          file="$RUNNER_TEMP/${{ matrix.code }}_${{ matrix.dataset }}.json"
+          time python -B -W error scripts/${{ matrix.script }}.py "$RUNNER_TEMP/images" > "$file"
+          sha256sum "$file"
+      - name: Independent reconstruction from inputs
+        run: |
+          d=docs/evidence/pt11/transfer11ji
+          file="$RUNNER_TEMP/${{ matrix.code }}_${{ matrix.dataset }}.json"
+          time python -B -I -W error "$d/verify_${{ matrix.code }}.py" "$file" "$RUNNER_TEMP/images"
+          if test -f "$d/${{ matrix.code }}_${{ matrix.dataset }}.json"; then
+            cmp "$d/${{ matrix.code }}_${{ matrix.dataset }}.json" "$file"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.code }}-${{ matrix.dataset }}
+          path: ${{ runner.temp }}/${{ matrix.code }}_${{ matrix.dataset }}.json
+          if-no-files-found: error
+          retention-days: 7
