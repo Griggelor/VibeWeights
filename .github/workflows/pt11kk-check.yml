@@ -4,10 +4,11 @@ on:
     branches: [research/pt11bo-inquiry]
     paths:
       - '.github/workflows/pt11kk-check.yml'
-      - 'scripts/*11k[klm].py'
-      - 'src/vibeweights/retire11km.py'
-      - 'docs/evidence/pt11/lease11kk/verify_k[klm].py'
-      - 'docs/evidence/pt11/lease11kk/k[klm].json'
+      - 'scripts/*11k[klmnq].py'
+      - 'src/vibeweights/*11k[mnq].py'
+      - 'docs/evidence/pt11/lease11kk/banking11kn.json'
+      - 'docs/evidence/pt11/lease11kk/verify_k[klmnq].py'
+      - 'docs/evidence/pt11/lease11kk/k[klmnq].json'
       - 'docs/evidence/pt11/lease11kk/survey_kk.py'
   workflow_dispatch:
 permissions:
@@ -62,11 +63,23 @@ jobs:
             sha256sum "$work/$f.json"
             if test -f "$d/$f.json"; then cmp "$d/$f.json" "$work/$f.json"; fi
           done
+      - name: Rebuild KN from pinned Banking data
+        run: |
+          d=docs/evidence/pt11/lease11kk
+          time python -I -B -W error scripts/banking11kn.py "$RUNNER_TEMP/requests" > "$RUNNER_TEMP/kn.json"
+          cmp "$d/banking11kn.json" "$RUNNER_TEMP/kn.json"
+          python -I -B -W error scripts/check11kn.py "$RUNNER_TEMP/requests" "$RUNNER_TEMP/kn.json"
+      - name: Train many-to-many weight projections and reconstruct them independently
+        run: |
+          d=docs/evidence/pt11/lease11kk
+          work="$RUNNER_TEMP/kk"
+          time python -B -W error scripts/project11kq.py "$work" > "$work/kq.json"
+          time python -I -B -W error "$d/verify_kq.py" "$work/kq.json" "$work"
+          sha256sum "$work/kq.json"
+          if test -f "$d/kq.json"; then cmp "$d/kq.json" "$work/kq.json"; fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: PT11KL-KM
-          path: |
-            ${{ runner.temp }}/kk/kl.json
-            ${{ runner.temp }}/kk/km.json
+          name: PT11KQ
+          path: ${{ runner.temp }}/kk/kq.json
           retention-days: 10
           if-no-files-found: error
