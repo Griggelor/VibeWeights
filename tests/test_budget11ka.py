@@ -17,7 +17,7 @@ class Budget(TestCase):
     def setUp(self):
         self.base = 1024 * np.eye(7, dtype=np.int64)
         self.rows = np.zeros_like(self.base)
-        self.y = np.arange(7)
+        self.y = np.arange(7, dtype=np.int64)
         self.visits = 0
 
     def inspect(self):
@@ -71,7 +71,7 @@ class Budget(TestCase):
         rng = np.random.default_rng(412)
         sums = rng.integers(1, 6, size=(7, 9))
         x = rng.integers(0, 3, size=(21, 9)) + 1
-        y = np.arange(21) % 7
+        y = np.arange(21, dtype=np.int64) % 7
         accepted = np.zeros_like(sums)
         accepted[:2] = 1024 * np.eye(2, 9, dtype=np.int64)
 
@@ -174,6 +174,22 @@ class Schedule(TestCase):
                                'mixed', 0, 0, 1, 'value', sha256())
             return events
         self.assertEqual(actions(exam), actions(exam[::-1]))
+
+    def test_legacy_numpy_default_integer_width(self):
+        arange = np.arange
+
+        def narrow(*args, **kwargs):
+            kwargs.setdefault('dtype', np.int32)
+            return arange(*args, **kwargs)
+
+        def trial():
+            stamp = sha256()
+            values = runner.episode(self.groups[0], 'mixed', 0, 0, 1, 'value', stamp)
+            return values, stamp.digest()
+
+        expected = trial()
+        with patch.object(np, 'arange', narrow):
+            self.assertEqual(trial(), expected)
 
     def test_unbilled_inspection_aborts(self):
         def fake(*args):

@@ -1,0 +1,93 @@
+name: PT11JY selective transfer
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt11jy-check.yml'
+      - 'scripts/*11j[osuvxyz].py'
+      - 'scripts/*11k[acdf].py'
+      - 'src/vibeweights/*11j[osuvxyz].py'
+      - 'src/vibeweights/*11k[acdf].py'
+      - 'docs/evidence/pt11/utility11jy/verify_j[yz].py'
+      - 'docs/evidence/pt11/utility11jy/verify_k[acdf].py'
+      - 'docs/evidence/pt11/utility11jy/j[yz].json'
+      - 'docs/evidence/pt11/utility11jy/k[acdf]*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  transfer:
+    name: ${{ matrix.code }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - code: jz
+            script: home11jz
+          - code: jy
+            script: utility11jy
+          - code: ka
+            script: price11ka
+          - code: kc
+            script: banking11kc
+          - code: kd
+            script: assess11kd
+          - code: kf
+            script: banking11kf
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Recover pinned original inputs
+        run: |
+          dir="$RUNNER_TEMP/requests"
+          mkdir "$dir"
+          case "${{ matrix.code }}" in
+            jy|jz|kd)
+              for f in data_full.json domains.json; do
+                curl --retry 3 -fsSL "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/$f" -o "$dir/$f"
+              done ;;
+          esac
+          case "${{ matrix.code }}" in
+            jy|jz|ka|kc|kd|kf)
+              for f in train.csv test.csv categories.json; do
+                curl --retry 3 -fsSL "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/$f" -o "$dir/$f"
+              done ;;
+          esac
+          case "${{ matrix.code }}" in
+            jy|jz|kd)
+              curl --retry 3 -fsSL "https://raw.githubusercontent.com/xliuhw/NLU-Evaluation-Data/f6071b496b17d71e6eb43f543af0707f4ff30557/AnnotatedData/NLU-Data-Home-Domain-Annotated-All.csv" -o "$dir/home.csv" ;;
+          esac
+          sha256sum "$dir"/*
+      - name: Recompute every intervention and verify the archived bytes
+        run: |
+          d=docs/evidence/pt11/utility11jy
+          dir="$RUNNER_TEMP/requests"
+          s="${{ matrix.code }}"
+          file="$RUNNER_TEMP/$s.json"
+          fit="$RUNNER_TEMP/fit.json"
+          if [[ "$s" = kd ]]; then
+            time python -B -W error scripts/teach11kd.py "$dir" > "$fit"
+            cmp "$d/kd_fit.json" "$fit"
+          fi
+          time python -B -W error scripts/${{ matrix.script }}.py "$dir" > "$file"
+          sha256sum "$file"
+          cmp "$d/$s.json" "$file"
+          case "$s" in
+            kd) time python -I -B -W error "$d/verify_kd.py" "$fit" "$dir" "$file" ;;
+            kc|kf) time python -I -B -W error "$d/verify_$s.py" "$dir" "$file" ;;
+            *) time python -I -B -W error "$d/verify_$s.py" "$file" "$dir" ;;
+          esac

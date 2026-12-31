@@ -76,7 +76,7 @@ def episode(group, fit, delay, lag, price, arm, stamp):
 
         blocks = max(0, t - delay)
         move = ka.decide(arm, price, t, lag, sums, received, control[:7*blocks],
-                         np.tile(np.arange(7), blocks), inspect)
+                         np.tile(np.arange(7, dtype=np.int64), blocks), inspect)
         if visits != int(move.checked) or move.action not in ('lesson', 'none', 'row'):
             raise ArithmeticError('unbilled KA action')
         if move.action == 'lesson':
