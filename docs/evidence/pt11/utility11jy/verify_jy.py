@@ -54,9 +54,17 @@ def prepare(examples):
     return local(examples), stages
 
 
+def assign(own, offer, cutoff):
+    # The optimization sees a canonical row order. Return original wire slots.
+    keys = [row.tobytes() for row in offer.astype('<i4')]
+    order = sorted(range(len(keys)), key=keys.__getitem__)
+    slots = JX['jw']['assign'](own, offer[order], cutoff)
+    return [order[slot] if slot >= 0 else -1 for slot in slots]
+
+
 def match(local, offer):
     samples, own, limit = local
-    ids = JX['jw']['assign'](own, offer, limit)
+    ids = assign(own, offer, limit)
     votes = JX['votes'](samples, offer, ids)
     return np.array(ids), np.array(votes['split']) >= 0, np.array(votes['mutual']) >= 0
 
@@ -123,7 +131,7 @@ def estimate(prepared, offer):
         rules[name] = ids, strength*(ids >= 0)
     rules['split'] = ids, 4*split
     rules['mutual'] = ids, 4*mutual
-    other = np.array(JX['jw']['assign'](full[1], offer, 214748364))
+    other = np.array(assign(full[1], offer, 214748364))
     rules['fifth'] = other, 4*(other >= 0)
     for name in ['single', 'group', 'jy', 'jy2', 'jy4']:
         rules[name] = ids, choose({'jy2': 2, 'jy4': 4}.get(name, 1), name)

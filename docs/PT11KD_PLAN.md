@@ -15,3 +15,7 @@
 11. **KD.11** Schutz separat in beiden vollständig fremden Lagen je Schule ohne Nettoverlust gegen lokal verlangen. Die Prüfung umfasst auch seltene passende Beiträge und die einzige allein angebotene Zeile. Auswirkungen höherer Preise auf zuvor korrekte Antworten und Verluste ausweisen. Keine externe Aktivierung.
 12. **KD.12** Für den Einsatz nur den neuen Kopf und seine vorgeschaltete Eingabekodierung benötigen. Individuellen Entzug beider Quellen gegen unabhängige Neubildung prüfen und nach Gesamtentzug den lokalen Stand exakt wiederherstellen. Aufwand der übertragbaren Schätzung, Ausführung ohne früheren Unterricht, Einsatzbytes und mehrere Quellen dokumentieren.
 13. **KD.13** Separater Nachrechner für Lern- und Einsatzdaten, Vergleich mit dem abgetrennten Einsatz, Fehlereinspeisung, Wiederholung und Tests auf fehlende bzw. veränderte Gewichte. Bewertungsmodell vor der ersten Anwendung auf Gruppe 8 im Repository festhalten. Bei Abweichung die abhängige Aussage aussetzen.
+
+## Bindung vor der ersten Auswertung von Gruppe 8
+
+Die Zahlen im ersten Absatz betreffen den ursprünglichen JY-Diagnoselauf. Für KD gelten die offengelegten Korrekturen von JZ und JY. Alle Parameter und Kriterien oben bleiben erhalten. Die neue JZ-Datei hat SHA-256 2c65a50bf5d7efd4bad7b20d0d91f5027789e93f774e4620fc4cf2e0977b768b. Der [Lernkopf](evidence/pt11/utility11jy/kd_fit.json) mit SHA-256 c7923c29760ab23abc3470cf4a5d1caddf191fbb45cf3cbd036c2280c6302b90 blieb bei der geänderten Sortierung bytegleich. Die unabhängige Rechnung aus den alten Lernbeständen stimmt ebenfalls.

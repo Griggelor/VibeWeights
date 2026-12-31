@@ -24,7 +24,13 @@ def fingerprint(row):
     return sha256(row.astype('<i2').tobytes()).digest()
 
 
+def valid_author(author):
+    return type(author) is str and author.isascii() and author.isdecimal() and author[0] != '0'
+
+
 def bucket(author):
+    if not valid_author(author):
+        raise ValueError('invalid author id')
     return int.from_bytes(sha256(('jz/'+author).encode()).digest()[:8], 'big') % 10
 
 
@@ -46,7 +52,8 @@ def schools(folder):
     count, current = Counter(), set()
     for entry in csv.DictReader(StringIO(raw.decode('utf-8'), newline=''), delimiter=';'):
         author = entry['userid']
-        if not author or not entry['answer'] or entry['status'].startswith('IRR'):
+        if (not valid_author(author) or not entry['answer']
+                or entry['answer'].strip().lower() == 'null' or entry['status'].startswith('IRR')):
             count['ignored'] += 1
             continue
         words = jo.tokens(entry['answer'])
@@ -70,7 +77,7 @@ def schools(folder):
             result.append(tuple(np.stack(block) for block in (train, *groups[6:])))
     sizes = [len(g) for g in authors]
     if (len(result) != 40 or len(set.union(*authors)) != sum(sizes)
-            or old != 36373 or len(current) != 19739):
+            or old != 36373 or len(current) != 19738):
         raise ValueError('unexpected home classes, feature space or author overlap')
     record = dict(files=FILES, previous=old, excluded=dict(count), usable=len(current),
                   classes=len(data), authors=sizes, count=len(result),

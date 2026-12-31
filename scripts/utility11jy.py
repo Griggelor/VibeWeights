@@ -41,7 +41,7 @@ def offer(seed, side, index, mode, native, other, far, prefix='jy'):
 
 def arms(prepared, record, oracle):
     own = prepared[0].own
-    fixed = lab.ju.links(own, record.bank, 214748364)['learned']
+    fixed = lab.assigned(own, record.bank, 214748364)
     ids = record.ids
     def choice(scale, slots=ids):
         return record.bank, slots, np.where(slots >= 0, scale, 0).astype(np.int64)

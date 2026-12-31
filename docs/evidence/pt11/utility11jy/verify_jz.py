@@ -54,7 +54,8 @@ def build(folder):
     slots = [header.index(key) for key in ['userid', 'answer', 'status', 'scenario', 'intent']]
     for entry in source:
         userid, text, status, domain, intent = [entry[i] for i in slots]
-        if not (userid and text) or status[:3] == 'IRR':
+        if (not re.fullmatch('[1-9][0-9]*', userid)
+                or not text or text.strip().lower() == 'null' or status[:3] == 'IRR'):
             excluded['ignored'] += 1
             continue
         terms = re.findall('[a-z0-9]+', text.lower())
@@ -77,7 +78,7 @@ def build(folder):
         pools = [sum(by_group[:6], [])] + by_group[6:]
         if all(len(x) >= need for x, need in zip(pools, (32, 10, 10, 10, 10), strict=True)):
             selected.append(tuple(np.asarray(x) for x in pools))
-    if len(selected) != 40 or len(forbidden) != 36373 or len(seen) != 19739:
+    if len(selected) != 40 or len(forbidden) != 36373 or len(seen) != 19738:
         raise ValueError('JZ universe mismatch')
     panels = []
     for blocks in zip(*selected, strict=True):
@@ -103,4 +104,4 @@ if __name__ == '__main__':
     if len(sys.argv) != 3:
         raise SystemExit('usage: verify_jz.py RECORD INPUT_DIRECTORY')
     verify(*sys.argv[1:])
-    print('PT11JZ OK: 6 sources, 40 classes, 5 panels, 19739 distinct vectors')
+    print('PT11JZ OK: 6 sources, 40 classes, 5 panels, 19738 distinct vectors')

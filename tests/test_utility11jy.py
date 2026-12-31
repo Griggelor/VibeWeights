@@ -172,7 +172,10 @@ class Material(unittest.TestCase):
                 data.schools(d)
 
     def test_author_and_panel_boundaries(self):
-        for who in ('a', 'Ab', '005', '5', 'ä'):
+        for who in ('null', '', ' 1', '0', '-1', '３', '005', 1, None):
+            with self.assertRaises(ValueError):
+                data.bucket(who)
+        for who in ('106', '22', '5'):
             expected = int(sha256(('jz/'+who).encode()).hexdigest()[:16], 16) % 10
             self.assertEqual(data.bucket(who), expected)
         blocks = [(np.zeros((33, 2)), *[np.full((12, 2), i) for i in range(6, 10)])]
@@ -190,3 +193,36 @@ class Material(unittest.TestCase):
         np.testing.assert_array_equal(a[0], b[0])
         self.assertFalse(b[1:].any())
         self.assertEqual((u >= 0).sum(), 1)
+
+
+class AnonymousRows(unittest.TestCase):
+    def test_partial_agrees_with_sorted_ju(self):
+        rng = np.random.default_rng(907)
+        for n in (2, 4, 9):
+            local = rng.integers(-4, 5, (n, 8))
+            bank = rng.integers(-4, 5, (n, 8))
+            bank[-1] = 0
+            order = np.asarray(sorted(range(n), key=lambda j: bank[j].astype('<i4').tobytes()))
+            for t in (0, -20, 1, 20, 2**48):
+                ids = lab.ju.links(local, bank[order], t)['learned']
+                np.testing.assert_array_equal(lab.assigned(local, bank, t),
+                                              np.where(ids >= 0, order[ids], -1))
+        for t in (True, .1, 2**48+1):
+            with self.assertRaises(ValueError):
+                lab.assigned(local, bank, t)
+
+    def test_equal_similarity_distinct_contents(self):
+        random = np.random.default_rng(42)
+        xy = random.integers(10, 100, (2, 12, 2))
+        xy[0, :, 0] += 22
+        xy[1, :, 1] += 22
+        x = np.zeros((2, 12, 4), dtype=int)
+        x[:, :, :2] = np.rint(xy*1024 / np.linalg.norm(xy, axis=2, keepdims=True))
+        prep = lab.prepare(x)
+        bank = lab.ju.unit(np.array([[1, 1, 1, 0], [1, 1, 0, 1]]))
+        heads = []
+        for rows in (bank, bank[::-1]):
+            decision = lab.estimate(prep, rows)
+            self.assertTrue(decision.choose().any())
+            heads.append(lab.compile_head(prep[0].own, [(rows, decision.ids, decision.choose())]))
+        np.testing.assert_array_equal(*heads)

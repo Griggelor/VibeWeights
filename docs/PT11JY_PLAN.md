@@ -17,3 +17,7 @@
 13. **JY.13** Kleine direkt ausgerechnete Köpfe gegen effiziente Änderung einer einzigen Ausgangszeile, Grenzwerte bei Gleichstand und Rücknahme, unzulässige Zuordnung, veränderte Preise, Permutation und ankommende spätere Daten testen. Mehrfache identische Geber nicht doppelt zählen. Prüfen, dass unabhängige Quellen bei umgekehrter Reihenfolge denselben Kopf ergeben.
 14. **JY.14** Ab Rohdaten separat alle Phasen mit anderer Lösung und unabhängiger Nachbildung der Stimmänderungen rekonstruieren. Jede falsche Route, unvollständige Prüfung, unzulässige Information, abweichende Vorhersage oder nicht rücknehmbare Änderung sperrt den Nachweis. Getrennte Prozesse, geänderter Hashstart und Optimierung sowie Manipulation von Archivfeldern prüfen.
 15. **JY.15** Laborergebnis, Gegenbefunde und Übertragungsgrenzen dokumentieren. Die Vorschrift zur Gewichtswahl und das Kostenverhältnis sind Versuchsentscheidungen. Die aktuellen Zuordnungen, Wirkungen und Stärken entstehen beim Empfänger. Kein direkter Zugriff auf Cale, Weltbildkern oder aktive Population.
+
+## Korrektur nach der ersten Rechnung
+
+Neben der [JZ-Korrektur](PT11JZ_PLAN.md) bei gleichen Zuordnungswerten wie in JV die Zeilen zuerst nach ihren Bytes als Little-Endian-Int32 sortieren und die gewählten Plätze anschließend zurückübersetzen. Gilt auch für die Schwelle 0,2. Bei gleichen Zeilen ist der Inhalt maßgeblich. Alle Stärken, Schulen und Zielkriterien bleiben erhalten. Die erste Fassung bleibt unter a4e487f6 nachprüfbar.

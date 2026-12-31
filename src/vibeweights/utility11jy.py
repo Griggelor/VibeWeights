@@ -105,8 +105,22 @@ def prepare(samples):
     return Local.fit(samples), tuple(folds)
 
 
+def assigned(own, received, cutoff):
+    """JU partial matching, with ties broken by contents instead of delivery order."""
+    if type(cutoff) is not int or abs(cutoff) > 2**48:
+        raise ValueError('unbound cutoff')
+    _bank(received, own.shape)
+    order = np.asarray(sorted(range(len(received)),
+                              key=lambda j: received[j].astype('<i4').tobytes()))
+    bank = received[order]
+    gain = np.maximum(0, ju.products(own, bank)-cutoff)
+    gain[:, ~bank.any(axis=1)] = 0
+    ids = ju.optimal(np.eye(len(gain), dtype=np.int64), gain.T)
+    return np.where(gain[np.arange(len(gain)), ids] > 0, order[ids], -1)
+
+
 def proposal(local, received):
-    ids = ju.links(local.own, received, local.cutoff)['learned']
+    ids = assigned(local.own, received, local.cutoff)
     tests = confirm(local.lessons, received, ids)
     return ids, tests['split'] >= 0, tests['mutual'] >= 0
 
