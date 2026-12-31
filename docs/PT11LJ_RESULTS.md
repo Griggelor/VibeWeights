@@ -37,6 +37,6 @@ Die Spalten zu Gruppen nennen die Differenzen in Reihenfolge der Schulen 0 bis 5
 | Fremd | Laufend | 354 | 18 / 14 | −38 | −2, 0, +1, +1, +3, +1 | 0 |
 | Fremd | Fest am Ende | 156 | 2 / 4 | −14 | 0, −1, −2, 0, +1, 0 | −3 |
 
-Gegenseitige Wahl akzeptiert 29 von 36 Richtungen bei passender, 20 bei halb passender und 23 bei fremder Quelle. Sie unterscheidet die Angebote unzureichend. Die feste Prüfung zu Beginn bringt 135, 132 und 126 Treffer gegenüber 124. Die zugehörigen Reparaturen und Schäden betragen 19/8, 13/5 und 9/7. Die Endprüfung prüft dieselben Fragen. Aus den Summen allein ist nicht ersichtlich, welche einzelnen Reparaturen bestehen blieben.
+Gegenseitige Wahl akzeptiert 29 von 36 Richtungen bei passender, 20 bei halb passender und 22 bei fremder Quelle. Sie unterscheidet die Angebote unzureichend. Die feste Prüfung zu Beginn bringt 135, 132 und 126 Treffer gegenüber 124. Die zugehörigen Reparaturen und Schäden betragen 19/8, 13/5 und 9/7. Die Endprüfung prüft dieselben Fragen. Aus den Summen allein ist nicht ersichtlich, welche einzelnen Reparaturen bestehen blieben.
 
 [LK](PT11LK_PLAN.md) prüft nun rückblickend, ob die Folgen im laufenden Unterricht ein rechtzeitiges Zurückschalten erlauben. Die vierte Aufteilung ist ab jetzt Entwicklungsmaterial. Keine Freigabe zur selbsttätigen Aufnahme in die aktive Population.
