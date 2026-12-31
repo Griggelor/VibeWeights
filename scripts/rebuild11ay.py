@@ -45,7 +45,7 @@ def build(sounds,destination):
         with chdir(inputs):
             if handwriting()!=load(HERE.parent/'ground11av/aligned.json')['digits']:
                 raise ValueError('different MNIST source')
-        cli('study11ax.py',inputs,tmp/'out','0','free')
+        cli('study11ax.py',inputs,'0',tmp/'out','free')
         file = '16521-free-16384.json'
         old,new = load(HERE/file),load(tmp/'out'/file)
         del old['seconds'],new['seconds']
