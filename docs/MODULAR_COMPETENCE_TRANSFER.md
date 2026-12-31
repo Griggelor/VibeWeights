@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11JB](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11JC](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11JH](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11JI](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,9 +48,19 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**31. Dezember 2026 · PT11JC bis JH** · [100 Teilschritte in sechs Stufen](COURSE11JC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/c50194ea252e180a12457c4790851aa5bf21c4d0) · [2.863 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52980032696) · [Vier MNIST-Versuche](https://github.com/Griggelor/VibeWeights/actions/runs/52980032751) · [Messarchiv](evidence/pt11/judge11jc/index.json)
+
+**Weiter mit [PT11JI](BACKLOG.md#nächste-arbeitspakete).** Die selbst gelernte Beteiligung des Empfängers auf neuen Aufgaben gegen einfache bedingte Regeln prüfen. Dabei den Erhalt seltener Fähigkeiten und den Gewinn aus gezielten Geberbeiträgen getrennt messen. Die bisherigen Versuche bleiben im Labor. Weltbildkern, aktive Population und optionaler Cale bleiben unverändert.
+
+1. [JC](PT11JC_RESULTS.md) isoliert den Effekt der eigenen Gewichtszeile. Bei passenden Gebern genügt häufig ein einfaches Mittel. [JD](PT11JD_RESULTS.md) lernt aus 3.376 Konflikten, wie viel der Empfänger selbst beiträgt. Bei gemischter Geberlage und unterschiedlich starkem eigenem Unterricht 13.552 von 16.000 MNIST-Anwendungen gegenüber 13.464 beim bisherigen JA und 13.291 bei der besten festen Aufteilung. Acht Schulen auf denselben 2.000 Bildern. Bei wenig Eigenlehre und passenden Gebern kostet JD 337 Treffer gegenüber den Gebern allein.
+2. [JE](PT11JE_RESULTS.md) erhält bei laufender Anpassung und verspäteten Auskünften die Ergebnisse des Neuaufbaus. Quellenauswahl plus IF gewinnt 392 Treffer gegen IF, der Vorteil bestätigt sich in neun von 32 Bedingungen. [JF](PT11JF_RESULTS.md) liefert keinen stabilen Vorteil bezahlter Rückfragen und Reserven. Flexibles GS beibehalten.
+3. [JG](PT11JG_RESULTS.md) erzeugt aus eigenen Verwechslungen Aufgaben für Spezialisten. Gelernte Paare gewinnen auf MNIST gegen feste Paare 80 Ziffern, auf UCI verlieren sie 22. [JH](PT11JH_RESULTS.md) rechnet zwei lineare Stufen exakt in zehn Ausgänge ein. Gegenüber der Paarabstimmung sinkt die gepackte Größe um 69,09 % auf MNIST, im Mischfall fehlen 183 Treffer. Keine allgemeine Ablösung der bisherigen Verfahren.
+
+### Vorherige Übergabe ab PT11IS
+
 **31. Dezember 2026 · PT11IS bis JB** · [100 Teilschritte in zehn Stufen](COURSE11IS.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/f8a4a4ff894db46eeb49a65090a4d69d9c1e5545) · [2.796 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52975956584) · [MNIST](https://github.com/Griggelor/VibeWeights/actions/runs/52975956754) · [Messdaten](evidence/pt11/source11is/index.json)
 
-**Weiter mit [PT11JC](BACKLOG.md#nächste-arbeitspakete).** Die beste Variante bei Handschriften nutzt eigene Erfahrung als Prüfmaßstab für fremde Gewichte und lässt den direkten lokalen Anteil an der Vorhersage weg. Den Effekt dieser Trennung bei identischen einfachen Kontrollen prüfen. Die neuen Verfahren bleiben im Labor. Weltbildkern und aktive Population bleiben unverändert. Cale bleibt optional.
+**Damaliger Plan [PT11JC](BACKLOG.md#nächste-arbeitspakete).** Die beste Variante bei Handschriften nutzt eigene Erfahrung als Prüfmaßstab für fremde Gewichte und lässt den direkten lokalen Anteil an der Vorhersage weg. Den Effekt dieser Trennung bei identischen einfachen Kontrollen prüfen. Die neuen Verfahren bleiben im Labor. Weltbildkern und aktive Population bleiben unverändert. Cale bleibt optional.
 
 1. [IS und IT](PT11IS_RESULTS.md) erkennen teilweise ungeeignete Quellen aus eigenen Anwendungen. 9.844 gegenüber 9.161 vollständigen Dreiern bei festen Anteilen. Acht von zwölf Bedingungen bestehen gegen alle Kontrollen. [IZ](PT11IZ_RESULTS.md) verhindert die Überbewertung kopierter Beiträge. Das Zusammenfassen unterschiedlicher guter Beiträge kann schaden.
 2. [IX](PT11IX_RESULTS.md) handelt vor jeder neuen Auskunft mit dem eigenen aktuellen Kopf. 20.531 Treffer bei 28.032 bekannten Folgen gegenüber 19.870 mit fester Vollprognose. In der ergänzenden Gegenprüfung sind die IF-Korrektur mit 20.772 und die Quellenauswahl mit IF mit 20.851 besser.
