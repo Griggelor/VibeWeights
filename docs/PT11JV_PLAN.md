@@ -1,0 +1,12 @@
+# PT11JV · Lokale Übertragung per Kommandozeile
+
+Die in [JS](PT11JS_RESULTS.md) untersuchte Zuordnung als getrenntes Laborwerkzeug nutzbar machen. Keine Aktivierung, keine externen Dienste, keine Auswertung neuer menschlicher Prüfdaten. Erfolg ist die reproduzierbare Bedienung mit synthetischen Eingaben und strikten Paketgrenzen.
+
+1. **JV.1** Lokale UTF-8-JSONL mit genau den Feldern text und label prüfen. Nichtleere eindeutige Merkmale, verständliche Fehler ohne Rohtexte, mindestens zwei Klassen und ausgeglichene Belehrung wie JS. Eigene Reihen mittels JO-Regression und Normierung ermitteln.
+2. **JV.2** Lokalen Kopf, eigene Klassenreihenfolge und getrennte Quellen als unveränderliche Revisionen speichern. Vorhandene Ziele niemals überschreiben. Formate, Merkmalsvertrag und Prüfsummen bei jedem Übergang gegenprüfen.
+3. **JV.3** Nur die eigenen normierten Regressionszeilen kanonisch exportieren. Keine Klassenbezeichnungen, Eingaben oder indirekt übernommenen Quellen im Geberpaket. Inhaltskennung über die sortierte Zeilenmenge einschließlich ihrer Vielfachheiten. Umstellungen und Kopien dürfen keine zusätzlichen Stimmen erzeugen.
+4. **JV.4** Gleich große geschlossene Klassensätze voraussetzen. Je Quelle über JS global optimal zuordnen und addieren. Lokale Neuschulung mit demselben Klassensatz erzwingt neue Zuordnung bei nächster Kompilierung. Entzug nach voller Inhaltskennung und erneuter Aufbau aus den verbliebenen Quellen.
+5. **JV.5** Für den Einsatz genau einen portablen JO-Kopf und die getrennte lokale Klassentabelle erzeugen. Vorhersage im frischen isolierten Python-Prozess ohne Empfängerzustand, Training oder Geberpakete. Falsche Kombinationen und beschädigte Übergaben abweisen.
+6. **JV.6** Ende-zu-Ende-Lauf mit synthetischen Beispielen und unterschiedlich benannten gleichartigen Klassen. Reproduktion mit umgekehrter Reihenfolge, Wiederholungen, Neuschulung, Entzug, isolierter Ausführung sowie Vergleich mit der lokalen Referenz.
+7. **JV.7** Ungültige Eingaben, beschädigte und unpassende Artefakte, Mehrfachaufnahme, fremder Entzug, Überschreiben und unerwartete Teilzustände testen. Normaler und optimierter Interpreter.
+8. **JV.8** Kurzanleitung, Voraussetzungen, Kosten und Grenzen festhalten. Gleiche Anzahl garantiert keine gleiche Bedeutung. Entfernen der Namen garantiert weder Anonymität noch Vertraulichkeit. Ältere Revisionen bleiben unabhängig bestehen.
