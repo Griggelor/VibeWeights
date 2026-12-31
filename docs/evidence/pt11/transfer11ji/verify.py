@@ -10,7 +10,7 @@ import time
 
 HERE = Path(__file__).resolve().parent
 IMAGES = ('ji','jj','jm','jn','jr')
-TEXT = ('jo','jp','jq','js','jt','ju','jw')
+TEXT = ('jo','jp','jq','js','jt','ju','jw','jx')
 SYNTHETIC = ('jk','jk_clock','jl_ask','jl_reserve','jl_sensitivity')
 DATASETS = ('fashion','kmnist')
 FILES = frozenset([f'{k}.json' for k in (*IMAGES,*TEXT,'jk','jk_summary','jk_clock',
@@ -31,7 +31,7 @@ def audit(folder=HERE):
         if not data or records[name] != [len(data),sha256(data).hexdigest()]:
             raise ValueError('changed record '+name)
     modules = (folder/'regression.txt').read_text('ascii').splitlines()
-    if (len(modules)!=104 or sorted(set(modules))!=modules
+    if (len(modules)!=105 or sorted(set(modules))!=modules
             or not all(k.startswith('test_') and k.isidentifier() for k in modules)):
         raise ValueError('bad regression list')
     print('Inventory OK',len(records),'entries,',len(modules),'test modules',flush=True)

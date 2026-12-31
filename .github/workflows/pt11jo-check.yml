@@ -4,10 +4,10 @@ on:
     branches: [research/pt11bo-inquiry]
     paths:
       - '.github/workflows/pt11jo-check.yml'
-      - 'scripts/*11j[opqstuw].py'
-      - 'src/vibeweights/*11j[opqstuw].py'
-      - 'docs/evidence/pt11/transfer11ji/verify_j[opqstuw].py'
-      - 'docs/evidence/pt11/transfer11ji/j[opqstuw].json'
+      - 'scripts/*11j[opqstuwx].py'
+      - 'src/vibeweights/*11j[opqstuwx].py'
+      - 'docs/evidence/pt11/transfer11ji/verify_j[opqstuwx].py'
+      - 'docs/evidence/pt11/transfer11ji/j[opqstuwx].json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +39,8 @@ jobs:
             script: partial11ju
           - code: jw
             script: guard11jw
+          - code: jx
+            script: confirm11jx
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -54,13 +56,13 @@ jobs:
           dir="$RUNNER_TEMP/requests"
           mkdir "$dir"
           case "${{ matrix.code }}" in
-            jo|jp|jq|ju|jw)
+            jo|jp|jq|ju|jw|jx)
               for f in data_full.json domains.json; do
                 curl --retry 3 -fsSL "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/$f" -o "$dir/$f"
               done ;;
           esac
           case "${{ matrix.code }}" in
-            js|jt|ju|jw)
+            js|jt|ju|jw|jx)
               for f in train.csv test.csv categories.json; do
                 curl --retry 3 -fsSL "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/$f" -o "$dir/$f"
               done ;;
