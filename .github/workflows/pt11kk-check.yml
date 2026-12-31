@@ -10,6 +10,8 @@ on:
       - 'docs/evidence/pt11/lease11kk/verify_k[klmnqrs].py'
       - 'docs/evidence/pt11/lease11kk/k[klmnqrs].json'
       - 'docs/evidence/pt11/lease11kk/survey_kk.py'
+      - 'docs/evidence/pt11/lease11kk/*_kw.py'
+      - 'docs/evidence/pt11/lease11kk/kw.json'
       - 'docs/evidence/pt11/lease11kk/*_kt.py'
       - 'docs/evidence/pt11/lease11kk/kt.json'
       - 'docs/evidence/pt11/lease11kk/report_k*.py'
@@ -105,9 +107,19 @@ jobs:
           for file in kl km kq kr ks kt; do
             python -I -S -B -W error "$d/report_$file.py" "$work" > "$RUNNER_TEMP/$file.txt"
           done
+      - name: Separate school and offer effects and reconstruct distinct questions
+        run: |
+          d=docs/evidence/pt11/lease11kk
+          work="$RUNNER_TEMP/kk"
+          python -I -S -B -W error "$d/report_kv.py" "$work" > "$RUNNER_TEMP/kv.txt"
+          time python -B -W error "$d/unique_kw.py" "$RUNNER_TEMP/requests" "$work" > "$work/kw.json"
+          python -I -B -W error "$d/verify_kw.py" "$work/kw.json" "$RUNNER_TEMP/requests" "$work"
+          if test -f "$d/kw.json"; then cmp "$d/kw.json" "$work/kw.json"; fi
+          sha256sum "$work/kw.json"
+          cp "$work/kw.json" "$RUNNER_TEMP/kw.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: PT11KK-KT-reports
+          name: PT11KK-KW-reports
           path: |
             ${{ runner.temp }}/kl.txt
             ${{ runner.temp }}/km.txt
@@ -115,5 +127,7 @@ jobs:
             ${{ runner.temp }}/kr.txt
             ${{ runner.temp }}/ks.txt
             ${{ runner.temp }}/kt.txt
+            ${{ runner.temp }}/kv.txt
+            ${{ runner.temp }}/kw.json
           retention-days: 10
           if-no-files-found: error
