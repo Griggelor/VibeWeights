@@ -1,0 +1,84 @@
+name: PT11KG joint learning and KH Windows
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt11kg-check.yml'
+      - 'scripts/*11j[osuvyz].py'
+      - 'scripts/*11k[cdgh].py'
+      - 'src/vibeweights/*11j[osuvxyz].py'
+      - 'src/vibeweights/*11k[cdgh].py'
+      - 'tests/*11k[cdgh].py'
+      - 'docs/evidence/pt11/utility11jy/verify_k[dg].py'
+      - 'docs/evidence/pt11/utility11jy/verify_j[yz].py'
+      - 'docs/evidence/pt11/utility11jy/package_k[ch].py'
+      - 'docs/evidence/pt11/utility11jy/demo_kh.py'
+      - 'docs/evidence/pt11/utility11jy/jz.json'
+      - 'docs/evidence/pt11/utility11jy/kd_fit.json'
+      - 'docs/evidence/pt11/utility11jy/kg.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Recover pinned original inputs
+        run: |
+          dir="$RUNNER_TEMP/requests"
+          mkdir "$dir"
+          for f in data_full.json domains.json; do
+            curl --retry 3 -fsSL "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/$f" -o "$dir/$f"
+          done
+          for f in train.csv test.csv categories.json; do
+            curl --retry 3 -fsSL "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/$f" -o "$dir/$f"
+          done
+          curl --retry 3 -fsSL "https://raw.githubusercontent.com/xliuhw/NLU-Evaluation-Data/f6071b496b17d71e6eb43f543af0707f4ff30557/AnnotatedData/NLU-Data-Home-Domain-Annotated-All.csv" -o "$dir/home.csv"
+          sha256sum "$dir"/*
+      - name: Verify the 25 choices per case from raw lessons
+        run: |
+          d=docs/evidence/pt11/utility11jy
+          file="$RUNNER_TEMP/kg.json"
+          time python -B -W error scripts/pair11kg.py "$RUNNER_TEMP/requests" > "$file"
+          sha256sum "$file"
+          cmp "$d/kg.json" "$file"
+          time python -I -B -W error "$d/verify_kg.py" "$file" "$RUNNER_TEMP/requests"
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: 'src;scripts;tests'
+      PYTHONUTF8: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Build kit and run the extracted CLI, tests and demo
+        run: python -I -B -W error docs/evidence/pt11/utility11jy/package_kh.py VibeWeights-PT11KH.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: VibeWeights-PT11KH
+          path: VibeWeights-PT11KH.zip
+          retention-days: 30
+          if-no-files-found: error

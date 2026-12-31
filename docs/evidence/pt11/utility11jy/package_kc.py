@@ -164,10 +164,10 @@ def contents():
     return files
 
 
-def package(output):
+def package(output, *, build=contents, checks=("selftest.py", "demo.py")):
     if output.exists():
         raise FileExistsError('Freies Ausgabeziel erforderlich')
-    files = contents()
+    files = build()
     with TemporaryDirectory(dir=output.resolve().parent) as staging:
         candidate = Path(staging)/'candidate.zip'
         with zipfile.ZipFile(candidate, 'x') as archive:
@@ -182,7 +182,7 @@ def package(output):
                     raise ValueError('incomplete kit')
                 archive.extractall(work)
             env = dict(os.environ, TMPDIR=work, TMP=work, TEMP=work, PYTHONUTF8='1')
-            for script in ('selftest.py', 'demo.py'):
+            for script in checks:
                 subprocess.run([sys.executable, '-I', '-B', '-W', 'error', script],
                                cwd=work, env=env, check=True, timeout=240)
         os.link(candidate, output)
