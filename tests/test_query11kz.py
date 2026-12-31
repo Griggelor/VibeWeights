@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import numpy as np
 from scripts import query11kz as lab
+from vibeweights.portable11jo import predict
 from vibeweights.query11kz import Decision, Forecast, Gate, History, Lease
 
 
@@ -151,10 +152,14 @@ class Live(TestCase):
 
     def test_equal_hit_mutation_detected_in_paid_comparison(self):
         f = fixture(TIE)
+        f.heads[2] = np.roll(f.heads[2], 2, axis=0)
         s = lab.Stream('all', 1, 0, 1)
         live = s.step(0, [f])
         a, i, first, ans, second, extra = live[0]
-        live[0] = (a, i, first, ans, second, np.roll(extra, 2))
+        changed = np.roll(extra, 2)
+        self.assertEqual(int((extra == lab.GOLD).sum()), int((changed == lab.GOLD).sum()))
+        self.assertFalse(np.array_equal(extra, changed))
+        live[0] = (a, i, first, ans, second, changed)
         with self.assertRaisesRegex(ArithmeticError, 'incorrect live'):
             s.tally(live, [lab.audit(f, None)])
 
@@ -167,6 +172,7 @@ class Live(TestCase):
         x = rng.integers(0, 100, (8, 36, 2048), dtype='i2')
         other = rng.integers(0, 100, (8, 10, 2048), dtype='i2')
         ref = next(lab.ks.school(28300, x, other, model, policies))
+        original = x[:, 12:14].reshape(-1, 2048).copy()
         x[:, 12:] = 0
         source = lab.banks(28300, x, other)['all']
         self.assertEqual(lab.identity(source[1][::-1]), source[0])
@@ -175,12 +181,36 @@ class Live(TestCase):
                             source, policies, history, model)
         self.assertEqual(frame.context, ref['x'])
         # Restore the original questions for the after-the-fact audit.
-        frame.batch = np.random.default_rng(411).integers(
-            0, 100, (8, 36, 2048), dtype='i2')[:, 12:14].reshape(-1, 2048)
+        frame.batch = original
         lab.audit(frame, ref)
         ref['heads'][0] = 'changed'
         with self.assertRaisesRegex(ArithmeticError, 'bound KS'):
             lab.audit(frame, ref)
+
+    def test_all_profiles_with_live_calls(self):
+        raw = lab.KR.read_bytes()
+        rng = np.random.default_rng(441)
+        native = rng.integers(0, 100, (1, 8, 36, 2048), dtype='i2')
+        other = rng.integers(0, 100, (1, 8, 10, 2048), dtype='i2')
+        model = lab.ks.kl.kd.load(lab.ks.kl.kd.ARCHIVE / 'kd_fit.json')
+        charges = []
+        def counted(batch, head):
+            charges.append(len(batch))
+            return predict(batch, head)
+        with patch.object(lab, 'predict', counted):
+            result = lab.experiment(native, other, lab.ks.policies(raw),
+                                    History(json.loads(raw)['rows']), model, None)
+        self.assertEqual(result['observed_predictions'], sum(charges))
+        self.assertGreaterEqual(result['audit_predictions'], 12 * 3 * 2 * 16)
+        self.assertEqual(len(result['comparisons']), 4)
+        for group in result['comparisons']:
+            learned = group['primary']['learned']['totals']
+            self.assertEqual(learned['n'], 5 * 12 * 16)
+            self.assertEqual(learned['observed'], learned['n'] + learned['extra'])
+            self.assertEqual(learned['extra'] * 16, group['primary']['random']['totals']['extra'])
+            for mode in ('expiry', 'recall'):
+                self.assertEqual(group['learned_by_profile'][mode]['blocked'], 96)
+        self.assertNotIn('heads', json.dumps(result))
 
     def test_cli_writes_only_result_and_preserves_existing(self):
         with TemporaryDirectory() as d:
