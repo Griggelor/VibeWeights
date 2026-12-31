@@ -4,7 +4,10 @@ on:
     branches: [research/pt11bo-inquiry]
     paths:
       - '.github/workflows/pt11kk-check.yml'
-      - 'scripts/schools11kk.py'
+      - 'scripts/*11k[klm].py'
+      - 'src/vibeweights/retire11km.py'
+      - 'docs/evidence/pt11/lease11kk/verify_k[klm].py'
+      - 'docs/evidence/pt11/lease11kk/k[klm].json'
       - 'docs/evidence/pt11/lease11kk/survey_kk.py'
   workflow_dispatch:
 permissions:
@@ -45,3 +48,25 @@ jobs:
           sha256sum "$dir"/*
           time python -B -W error scripts/schools11kk.py "$dir" "$RUNNER_TEMP/kk"
           python -I -S -B -W error docs/evidence/pt11/lease11kk/survey_kk.py "$dir"
+      - name: Rebuild KK independently, fit KL and replay KM
+        run: |
+          d=docs/evidence/pt11/lease11kk
+          work="$RUNNER_TEMP/kk"
+          cmp "$d/kk.json" "$work/kk.json"
+          time python -I -B -W error "$d/verify_kk.py" "$work/kk.json" "$RUNNER_TEMP/requests" "$work"
+          time python -B -W error scripts/window11kl.py "$work" > "$work/kl.json"
+          time python -I -B -W error "$d/verify_kl.py" "$work/kl.json" "$work"
+          time python -B -W error scripts/pause11km.py "$work" > "$work/km.json"
+          time python -I -B -W error "$d/verify_km.py" "$work/km.json" "$work"
+          for f in kl km; do
+            sha256sum "$work/$f.json"
+            if test -f "$d/$f.json"; then cmp "$d/$f.json" "$work/$f.json"; fi
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: PT11KL-KM
+          path: |
+            ${{ runner.temp }}/kk/kl.json
+            ${{ runner.temp }}/kk/km.json
+          retention-days: 10
+          if-no-files-found: error
