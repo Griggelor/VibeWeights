@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       studio_run_id:
-        description: Workflow run with the trusted AY studio-smoke artifact
+        description: Optional trusted AY studio-smoke run ID. Leave empty to rebuild.
         type: string
-        default: '51412756919'
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -70,11 +70,26 @@ jobs:
           python -m pip install numpy==2.3.5 playwright
           which google-chrome
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: inputs.studio_run_id != ''
         with:
           name: studio-smoke
-          run-id: ${{ inputs.studio_run_id || '51412756919' }}
+          run-id: ${{ inputs.studio_run_id }}
           path: data
           github-token: ${{ github.token }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: inputs.studio_run_id == ''
+        with:
+          repository: Jakobovski/free-spoken-digit-dataset
+          ref: 26eb9aaf76e81b692f806f9140c2d2777410d7a1
+          path: sounds
+          persist-credentials: false
+      - name: Rebuild original AY fixture from AW, MNIST and spoken digits
+        if: inputs.studio_run_id == ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd sounds && sha256sum recordings/*.wav > checksums.txt)
+          python scripts/rebuild11ay.py sounds data
       - name: Studio, lineage and browser regression
         shell: bash
         run: |
