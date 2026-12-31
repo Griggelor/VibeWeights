@@ -1,9 +1,10 @@
-name: PT11KK author and thread survey
+name: PT11KK author and thread separation
 on:
   push:
     branches: [research/pt11bo-inquiry]
     paths:
       - '.github/workflows/pt11kk-check.yml'
+      - 'scripts/schools11kk.py'
       - 'docs/evidence/pt11/lease11kk/survey_kk.py'
   workflow_dispatch:
 permissions:
@@ -34,5 +35,13 @@ jobs:
           for part in 1 2 3; do
             curl --retry 3 -fsSL "https://storage.googleapis.com/gresearch/goemotions/data/full_dataset/goemotions_$part.csv" -o "$dir/goemotions_$part.csv"
           done
-          sha256sum "$dir"/*.csv
+          for f in data_full.json domains.json; do
+            curl --retry 3 -fsSL "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/$f" -o "$dir/$f"
+          done
+          for f in train.csv test.csv categories.json; do
+            curl --retry 3 -fsSL "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/$f" -o "$dir/$f"
+          done
+          curl --retry 3 -fsSL "https://raw.githubusercontent.com/xliuhw/NLU-Evaluation-Data/f6071b496b17d71e6eb43f543af0707f4ff30557/AnnotatedData/NLU-Data-Home-Domain-Annotated-All.csv" -o "$dir/home.csv"
+          sha256sum "$dir"/*
+          time python -B -W error scripts/schools11kk.py "$dir" "$RUNNER_TEMP/kk"
           python -I -S -B -W error docs/evidence/pt11/lease11kk/survey_kk.py "$dir"
