@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11IR](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11IS](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11JB](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11JC](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,9 +48,20 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**31. Dezember 2026 · PT11IS bis JB** · [100 Teilschritte in zehn Stufen](COURSE11IS.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/f8a4a4ff894db46eeb49a65090a4d69d9c1e5545) · [2.796 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52975956584) · [MNIST](https://github.com/Griggelor/VibeWeights/actions/runs/52975956754) · [Messdaten](evidence/pt11/source11is/index.json)
+
+**Weiter mit [PT11JC](BACKLOG.md#nächste-arbeitspakete).** Die beste Variante bei Handschriften nutzt eigene Erfahrung als Prüfmaßstab für fremde Gewichte und lässt den direkten lokalen Anteil an der Vorhersage weg. Den Effekt dieser Trennung bei identischen einfachen Kontrollen prüfen. Die neuen Verfahren bleiben im Labor. Weltbildkern und aktive Population bleiben unverändert. Cale bleibt optional.
+
+1. [IS und IT](PT11IS_RESULTS.md) erkennen teilweise ungeeignete Quellen aus eigenen Anwendungen. 9.844 gegenüber 9.161 vollständigen Dreiern bei festen Anteilen. Acht von zwölf Bedingungen bestehen gegen alle Kontrollen. [IZ](PT11IZ_RESULTS.md) verhindert die Überbewertung kopierter Beiträge. Das Zusammenfassen unterschiedlicher guter Beiträge kann schaden.
+2. [IX](PT11IX_RESULTS.md) handelt vor jeder neuen Auskunft mit dem eigenen aktuellen Kopf. 20.531 Treffer bei 28.032 bekannten Folgen gegenüber 19.870 mit fester Vollprognose. In der ergänzenden Gegenprüfung sind die IF-Korrektur mit 20.772 und die Quellenauswahl mit IF mit 20.851 besser.
+3. [IY](PT11IY_RESULTS.md) überträgt die Quellenbewertung auf echte Handschrift. [JA und JB](PT11JA_RESULTS.md) lernen die Richtung und Stärke fremder Gewichte auf UCI. Auf 2.000 getrennten MNIST-Prüfbildern gewinnt die Variante ohne direkte lokale Zeile 295 bis 338 Ziffern je 16.000 Anwendungen gegenüber dem Hauptkandidaten. Mehr Gleichstände und die fehlende einfache Kontrolle begrenzen die Aussage.
+4. [IU](PT11IU_RESULTS.md) bestätigt den Wert gezielter Rückfragen. Einfache Zuteilung nach Fehlern gewinnt gegen die neue Wahl. [IV](PT11IV_RESULTS.md) zeigt zusätzliche Treffer nach einem Wechsel bei höherem Byteverbrauch. [IW](PT11IW_RESULTS.md) verliert bei gleichem Gesamtaufwand 108 Teiltreffer gegen flexible GS-Vergabe. Acht Prozessabbrüche ändern keine der 192 Entscheidungen.
+
+### Vorherige Übergabe ab PT11HY
+
 **31. Dezember 2026 · PT11HY bis IR** · [20 Schritte und Nachbau](COURSE11HY.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/9973a8d165c6c9b03377399aef3f18d6638f2b51) · [2.704 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52970098496) · [Messdaten](evidence/pt11/effort11hy/index.json)
 
-**Weiter mit [PT11IS](BACKLOG.md#nächste-arbeitspakete).** Kann der Empfänger aus wenigen eigenen Anwendungen je Tätigkeit entscheiden, welchen fremden Beitrag er behalten, abschwächen oder entfernen sollte? Die Identität eines ungeeigneten Gebers wurde bislang vorgegeben. Die neuen Verfahren bleiben im Labor. Weltbildkern und aktive Population unverändert. Cale optional.
+**Damaliger Plan [PT11IS](BACKLOG.md#nächste-arbeitspakete).** Kann der Empfänger aus wenigen eigenen Anwendungen je Tätigkeit entscheiden, welchen fremden Beitrag er behalten, abschwächen oder entfernen sollte? Die Identität eines ungeeigneten Gebers wurde bislang vorgegeben. Die neuen Verfahren bleiben im Labor. Weltbildkern und aktive Population unverändert. Cale optional.
 
 1. [IO bis IR](PT11IO_RESULTS.md) lernen aus 10.240 Handlungsfolgen, wie Gewichte aus mehreren Richtungen entstehen. IP löst mit neun Eingängen 34 und 38 vollständige Aufträge mehr als IF. Bei 23 Eingängen fehlen 36 und 22. Der Entzug eines teils fremden Beitrags gewinnt 107 und 77, der einer passenden Quelle kostet 81 und 154. Alle 512 Ersatzköpfe entsprechen dem Neuaufbau.
 2. [HY, IF und IJ](PT11HY_RESULTS.md) trennen günstiges Lernen von gezielter Zusatzrechnung. Die korrigierte Wahl löst gegenüber der alten 48 weitere Dreier bei 41,9 % weniger Zusatzarbeit. Gegen IF fehlen 98. [IN](PT11IN_RESULTS.md) verwendet unter 100 ms CPU-Budget nur sechs von 56 begonnenen Zusatzrechnungen rechtzeitig.
