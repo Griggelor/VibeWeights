@@ -47,8 +47,21 @@ def reserve(folder):
                      (5, 6, 9, 17, 18, 20, 25, 26), 9, 48, 8)[0]
     if wire(dict(kk=KS['KK_HASH'], **previous)) != wire(json.loads(raw)['data']):
         raise ValueError('LJ prior KY split differs')
-    meta, own, foreign = panel(registry, candidates, (0, 2, 4, 15, 18, 20),
-                               (1, 5, 6, 9, 17, 25), 6, 44, 10)
+    labels = KS['KK']['LABELS']
+    orders = [((0,4,6,15,18,20),(1,5,9,17,25,26)),((0,4,15,17,18,20),(1,5,6,9,25,26))]
+    quotas = {j:sum(132*(k in a)+30*(k in b) for a,b in orders) for j,k in enumerate(labels)}
+    entries, reasons = registry.select(candidates,quotas)
+    pool = {k: iter(entries[j]) for j,k in enumerate(labels)}
+    def allocate(role,n):
+        return np.asarray([[[next(pool[k]) for _ in range(n)] for k in order[role]]
+                           for order in orders for _ in range(3)],dtype='<i2')
+    own = allocate(0,44)
+    foreign = allocate(1,10)
+    if any(next(it,None) is not None for it in pool.values()):
+        raise ValueError('unused question')
+    meta = dict(authors=len(registry.authors), threads=len(registry.threads), excluded=reasons,
+                own=sha256(own.tobytes()).hexdigest(),foreign=sha256(foreign.tobytes()).hexdigest())
+    own, foreign = own.astype(np.int64), foreign.astype(np.int64)
     if meta['authors'] != 17752 or meta['threads'] != 17752:
         raise ValueError('LJ incomplete or overlapping groups')
     return dict(ky=KY_HASH, **meta), own, foreign

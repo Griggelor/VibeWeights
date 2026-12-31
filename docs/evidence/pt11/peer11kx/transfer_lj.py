@@ -11,8 +11,8 @@ from scripts import prior11lg as trial, strategy11kr as kr
 from vibeweights.portable11jo import predict
 
 KY = '6da4daf7df2a153790b96b9ee65b7dc1a4eaf59b1679de1077c5c3a226934530'
-LOCAL = (0,2,4,15,18,20)
-GUEST = (1,5,6,9,17,25)
+LOCAL = (0,4,15,18,20)
+GUEST = (1,5,9,25,26)
 ARMS = ('own',*trial.ARMS,'live')
 
 
@@ -34,7 +34,26 @@ def reserve(folder):
     past = take(OWN,FOREIGN,432,72,9)[0]
     if dict(kk=ks.KK,**past)!=json.loads(raw)['data']:
         raise ValueError('third partition differs')
-    meta,a,b = take(LOCAL,GUEST,264,60,6)
+    limits = dict.fromkeys(kk.LABELS,0) | dict.fromkeys(LOCAL,264) | dict.fromkeys(GUEST,60)
+    limits.update({6:162,17:162})
+    rows,reasons = ks._select(comments,limits,blocked,authors,threads)
+    def stack(own):
+        outputs = []
+        for f in range(6):
+            middle = (6 if f<3 else 17) if own else (17 if f<3 else 6)
+            keys = sorted((LOCAL if own else GUEST) + (middle,))
+            width = 44 if own else 10
+            group = []
+            for key in keys:
+                start = f*width if key!=middle else (f%3)*width + (0 if own else 132)
+                group.append(rows[key][start:start+width])
+            outputs.append(group)
+        return np.asarray(outputs,dtype='<i2')
+    a,b = stack(True),stack(False)
+    if len({v.tobytes() for x in (a,b) for v in x.reshape(-1,2048)})!=1944:
+        raise ValueError('incomplete rotating class assignment')
+    meta = dict(authors=len(authors),threads=len(threads),excluded=reasons,
+                own=kk.jo.digest(a.tobytes()),foreign=kk.jo.digest(b.tobytes()))
     if len(threads)!=17752 or len(authors)!=17752:
         raise ValueError('fourth partition differs')
     return dict(ky=KY,**meta), a, b
