@@ -4,6 +4,8 @@
 
 **Den Wechsel nach 30 Fragen verwerfen.** Auf Banking77 fehlen dabei 111 Treffer gegenüber durchgehender gewichteter Abdeckung. Die adaptive Wahl gewinnt zwölf Treffer gegen diese Referenz, verteilt auf vier gewonnene und vier verlorene Schulen. Bei den neuen Anliegen fehlt ihr ein Treffer. Der Nutzen der Anpassung ist damit nicht bestätigt.
 
+**Reichweite des Ausschlusses aus JT.1.** Bereinigt werden Training und Prüfung von Banking77 gemeinsam. Drei Prüfvektoren finden sich auch im früheren CLINC-Training. Der JT-Klassifikator verwendet keine CLINC-Gewichte und keinen CLINC-Unterricht. Siehe [gemeinsame Kontrolle](COURSE11JI.md#eingaben-und-unabhängigkeit).
+
 ## JT.1–3 · Neue Anliegen ohne Themenvorgabe
 
 Die [JS-Aufbereitung](PT11JS_PLAN.md) liefert 9.939 Lernanfragen und 3.016 Testanfragen. Das erste Vorkommen jedes exakt gleichen Vektors bleibt erhalten, Training zuerst. Der Versuch verwendet die bereinigten Testpositionen 16 bis vor 32 jeder Klasse, getrennt von JS. Alle 77 Anliegen stehen gemeinsam zur Auswahl. Die acht Schulen mit den Starts 78100–78107 variieren den Unterricht und die zunächst unbekannten Anliegen. Sie teilen dieselben 1.232 Prüfanfragen.

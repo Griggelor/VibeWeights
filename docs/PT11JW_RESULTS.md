@@ -6,7 +6,7 @@
 
 ## JW.1–5 · Zweite Entscheidung
 
-[JU](PT11JU_RESULTS.md) entscheidet für jede Zeile einzeln. Für die Quellprüfung wird aus denselben zwei lokalen Hälften der Anteil p stärkster falscher Paarungen oberhalb der jeweiligen JU-Schwelle gemessen. Die adaptive Variante übernimmt eine Quelle, wenn der Anteil der ausgewählten Zeilen über p plus zweimal der Quadratwurzel aus p(1−p) geteilt durch die Platzzahl liegt. Die Umsetzung rechnet nach Vorzeichenprüfung und Quadrieren exakt mit Ganzzahlen. Abhängige Paarungen erlauben keine Interpretation als statistischen Test.
+[JU](PT11JU_RESULTS.md) entscheidet für jede Zeile einzeln. Für die Quellprüfung wird aus denselben zwei lokalen Hälften der Anteil p stärkster falscher Paarungen oberhalb der jeweiligen JU-Schwelle gemessen. Die adaptive Variante übernimmt eine Quelle, wenn der Anteil der ausgewählten Zeilen über `p + 2√(p(1−p)/n)` mit der Platzzahl n liegt. Die Umsetzung rechnet nach Vorzeichenprüfung und Quadrieren exakt mit Ganzzahlen. Abhängige Paarungen erlauben keine Interpretation als statistischen Test.
 
 Die Kontrolle verlangt mindestens ein Viertel angenommene Zeilen bezogen auf alle Plätze. Ergänzend nach dem Plan eine Diagnose mit einem Viertel der tatsächlich nicht leeren Plätze. Der Empfänger bezahlt in allen Fällen die bereits eingegangenen Pakete. Die Quelle mit nur einem gemeinsamen Anliegen und die mit einem Zehntel verwenden dieselben Permutationen wie JU. Abweichende Beiträge kommen aus der anderen Sammlung, danach folgen gegebenenfalls leere Plätze. Bei CLINC und 15 echten Beiträgen sind 77 fremde und 58 leere Plätze vorhanden. Bei Banking und sieben echten Beiträgen sind es 70 fremde ohne Leerstellen.
 

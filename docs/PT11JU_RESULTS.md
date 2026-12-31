@@ -4,6 +4,8 @@
 
 **Bei halbem Ersatz fremder Zeilen schlägt die gelernte Teilzuordnung das lokale Modell und eine erzwungene vollständige Zuordnung in beiden Beständen. Bei ausschließlich fremden Quellen verschlechtert sie die Ergebnisse.** Die strengere Bedingung für einen Vorteil über alle festen Grenzen verfehlt sie bereits durch den Gleichstand mit der festen Grenze 0,2 auf Banking77.
 
+**Korrektur zum Wortlaut des Vorabplans.** „Vollständig anonymisiert“ bezeichnete dort den Wegfall der Klassenbezeichnungen. Die Gewichte können weiterhin Informationen über den Unterricht enthalten. Eine Anonymisierung wurde weder vorausgesetzt noch nachgewiesen.
+
 ## JU.1–6 · Lernen ohne Kenntnis der Überschneidung
 
 Nach [JS](PT11JS_RESULTS.md) beide Textsammlungen auf gleiche Vektoren prüfen. Von 17 Überschneidungen sind acht zwischen Trainingsmengen. Diese acht vor den neuen Auslosungen beidseitig entfernt. Die Prüfung umfasst die bisher ungenutzten Positionen ab 24 in der CLINC-Tokenfolge und ab 32 im bereinigten Banking-Bestand. Wie bei JO zusätzlich über gleiche Vektoren filtern. Zwei verbliebene Banking-Positionen stimmen mit einem CLINC-Lern- bzw. Validierungsvektor überein und entfallen. Ergebnis 14.851 bzw. 9.931 Lernanfragen, 865 bzw. 550 Prüfanfragen. Alle 150 bzw. 77 Klassen vertreten. Die Klassen tragen je nach verbleibender Anzahl verschieden viele Fälle bei. Die vier Schulen 27844–27847 wiederholen dieselben Prüfungen je Bestand.
