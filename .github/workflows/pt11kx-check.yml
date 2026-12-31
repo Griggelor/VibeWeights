@@ -46,5 +46,21 @@ jobs:
           done
           curl --retry 3 -fsSL "https://raw.githubusercontent.com/xliuhw/NLU-Evaluation-Data/f6071b496b17d71e6eb43f543af0707f4ff30557/AnnotatedData/NLU-Data-Home-Domain-Annotated-All.csv" -o "$dir/home.csv"
           sha256sum "$dir"/*
-      - name: Count eligible inputs before reserving any new schools
-        run: python -B -W error docs/evidence/pt11/peer11kx/inventory.py "$RUNNER_TEMP/requests"
+      - name: Peer learning on closed KS inputs
+        run: |
+          d=docs/evidence/pt11/peer11kx
+          mkdir "$RUNNER_TEMP/new"
+          python -B -W error -m unittest discover -s tests -p test_peers11kx.py
+          python -I -B -W error "$d/test_verify_ky.py"
+          time python -B -W error "$d/trial.py" kx "$RUNNER_TEMP/requests" "$RUNNER_TEMP/new/kx.json"
+      - name: Confirm on new schools and independently reconstruct all results
+        run: |
+          d=docs/evidence/pt11/peer11kx
+          time python -B -W error "$d/trial.py" ky "$RUNNER_TEMP/requests" "$RUNNER_TEMP/new/ky.json"
+          time python -I -B -W error "$d/verify_ky.py" "$RUNNER_TEMP/requests" "$RUNNER_TEMP/new/ky.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: PT11KX-KY
+          path: ${{ runner.temp }}/new/*.json
+          retention-days: 10
+          if-no-files-found: error
