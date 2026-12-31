@@ -1,0 +1,42 @@
+{
+  "files": {
+    "clock.json": {
+      "bytes": 42308,
+      "sha256": "0672bf7747973bd0b9d893806b38b1ea87dcb9a8edd39ea661e0bfa21c38969f"
+    },
+    "clock_first.json": {
+      "bytes": 42270,
+      "sha256": "6e7f7e6d6f7ae515cd3edf4d5a9305710012825af670cec6747ffe13dceab41c"
+    },
+    "hy.json": {
+      "bytes": 251216,
+      "sha256": "f8eb90ebe71484855388ce298c4150f178397eee2641d9e8a55bf2946708a578"
+    },
+    "hz.json": {
+      "bytes": 121219,
+      "sha256": "5230560b5d83988764fd99f5a631b9bb643c6aa1ab486e7fffe17f70e809dee6"
+    },
+    "ia.json": {
+      "bytes": 166444,
+      "sha256": "c7c1140d05d88a61dd6e047fc2b77d7a3a1ebe9d0f5f39e9d129e3714b5e9a67"
+    },
+    "ib.json": {
+      "bytes": 68709,
+      "sha256": "b7e8fc264a3eaa96d991ae5d70895c3e953fa19849855dc9d50c02d34f83b6d3"
+    },
+    "ij.json": {
+      "bytes": 268315,
+      "sha256": "5f39b7dea6b1c4082b2dda9ff464ce9faa5e2af74d92a53fe7e9756aa21c9fe1"
+    },
+    "io.json": {
+      "bytes": 208081,
+      "sha256": "2ffcc4feb3b4ba6c6f1332ffca5cdba218b4e6e7e0d7df82c1ec1d63658d2f8c"
+    },
+    "regression.txt": {
+      "bytes": 1208,
+      "sha256": "cbbb0725a41c158da0034090f2f6bb31dd54af3f60831955d08f16ba46fc518d"
+    }
+  },
+  "published": 0,
+  "schema": "effort-1"
+}
