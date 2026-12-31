@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11KJ](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11KK](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11KW](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11KX](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,9 +48,19 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**31. Dezember 2026 · PT11KK bis KW** · [100 nummerierte Teilschritte in 13 Stufen](COURSE11KK.md) · [Code](https://github.com/Griggelor/VibeWeights/commit/a0c396f2a25efacfcc781355bfd3220125b4be56) · [3.258 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/53026226077) · [Nachweise](evidence/pt11/lease11kk/index.json) · [Geprüftes Windows- und Linux-Paket](https://github.com/Griggelor/VibeWeights/actions/runs/53026627443/artifacts/18353489771)
+
+**Weiter mit [PT11KX](BACKLOG.md#nächste-arbeitspakete).** Die übertragbare Einschätzung eines Angebots von den Besonderheiten der Schule trennen. Beide GoEmotions-Gruppen sind jetzt Entwicklungsmaterial. Neue Bestätigung nur mit neu gesperrten Fragen. Keine automatische Übernahme in die aktive Population. Weltbildkern unverändert, Cale optional.
+
+1. [KS](PT11KS_RESULTS.md) überträgt die zuvor gelernte Auswahl auf 16 neue Schulen. Bei je drei Angeboten auf 3.072 neuen Fragen erreicht sie 3.599 Treffer, der Eigenkopf 3.537 und die Regel allein nach Unterrichtsmenge 3.606. Die Auswahl übertrifft lokal, verfehlt das Hauptziel aber um sieben Treffer gegenüber der stärksten einfachen Kontrolle.
+2. [KW](PT11KW_RESULTS.md) zählt bei vierfachem Schadenpreis zwölf Reparaturen an neun verschiedenen Fragen und einen neuen Fehler. Alle Eingriffe mit geänderter Richtigkeit liegen in den ersten beiden Lektionen. [KV](PT11KV_RESULTS.md) zeigt beim einfachen Preis mehr Nutzen aus der Unterscheidung der Angebote als aus der Bindung an die jeweilige Schule. [KT](PT11KT_RESULTS.md) gewinnt mit einer Rückmeldung pro Wahl nicht gegen dieselbe Ziehung ohne Lernen.
+3. [KU](PT11KU_RESULTS.md) wählt im Labor aus acht Wegen und gibt einen einzigen Kopf aus. Der vollständige lokale Neubau ohne Geber ist bytegleich mit getrennter lokaler Lehre. [KO](PT11KO_RESULTS.md) lässt Zusatzrechnungen bei Pausen tatsächlich aus. [KN](PT11KN_RESULTS.md) trennt Beiträge verschiedener Größe. [KP](PT11KP_RESULTS.md) bestätigt keinen Vorteil über einfache Zustimmung bei Bildspezialisten. [KQ](PT11KQ_RESULTS.md) verteilt eine Geberzeile auf mehrere Ziele, bisher zu breit.
+
+### Vorherige Runde ab PT11JY
+
 **31. Dezember 2026 · PT11JY bis KJ** · [128 Teilschritte in zwölf Stufen](COURSE11JY.md) · [Code](https://github.com/Griggelor/VibeWeights/commit/049b552b723f3127862ea6cb1ead46cea68a2e4a) · [3.153 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/53009810460) · [Messarchiv](evidence/pt11/utility11jy/index.json) · [Windows-Paket](PT11KH_RESULTS.md#gemeinsames-testpaket)
 
-**Weiter mit [PT11KK](BACKLOG.md#nächste-arbeitspakete).** Neue unabhängige Aufgaben beschaffen und früh messbare Hilfe von dauerhaftem Zugewinn trennen. Alle drei Verfassergruppen von JZ sowie die vorgesehenen Fashion- und KMNIST-Reserven sind verwendet. Keine neuen Bestätigungsaussagen aus denselben Gruppen. Weltbildkern und aktive Population bleiben unverändert. Cale bleibt optional.
+**Damaliger Plan [PT11KK](BACKLOG.md#nächste-arbeitspakete).** Neue unabhängige Aufgaben beschaffen und früh messbare Hilfe von dauerhaftem Zugewinn trennen. Alle drei Verfassergruppen von JZ sowie die vorgesehenen Fashion- und KMNIST-Reserven sind verwendet. Keine neuen Bestätigungsaussagen aus denselben Gruppen. Weltbildkern und aktive Population bleiben unverändert. Cale bleibt optional.
 
 1. [KC](PT11KC_RESULTS.md) überträgt, ersetzt und entzieht bekannte Beiträge. Alle 52 Stände und 64.064 Antworten stimmen mit dem Neuaufbau überein. Nach weiterem Unterricht 3.710 von 4.928 Anwendungen richtig, lokal 3.424. Die 526 Reparaturen gehen mit 240 neuen Fehlern einher. [KF](PT11KF_RESULTS.md) verarbeitet unterschiedlich große Klassenlisten. Die Auswahl ist noch zu unzuverlässig für unbekannte Quellen.
 2. [KD](PT11KD_RESULTS.md) lernt aus 2.663 früheren Eingriffen. [KG](PT11KG_RESULTS.md) prüft 25 gemeinsame Verfahren vor dem nächsten eigenen Unterricht. [KI](PT11KI_RESULTS.md) zeigt für die aktiven Fälle auf denselben Anfragen einen abnehmenden Zusatznutzen von +39 über +6 auf +1. Der eigene Kopf lernt schneller auf. [KJ](PT11KJ_RESULTS.md) schätzt am späteren Lernstand, bleibt aber drei Treffer hinter lokal. [KH](PT11KH_RESULTS.md) macht die Auswahl und den getrennten Entzug im Labor bedienbar.
