@@ -7,7 +7,10 @@ on:
       - 'scripts/panels11ji.py'
       - 'scripts/*11j[ijmnr].py'
       - 'src/vibeweights/*11j[ijmnr].py'
-      - 'docs/evidence/pt11/transfer11ji/verify_*.py'
+      - 'docs/evidence/pt11/transfer11ji/verify_j[ijmnr].py'
+      - 'docs/evidence/pt11/transfer11ji/verify_inputs.py'
+      - 'docs/evidence/pt11/transfer11ji/inputs_*.json'
+      - 'docs/evidence/pt11/transfer11ji/j[ijmnr]_*.json'
       - 'docs/evidence/pt11/judge11jc/jd.json'
       - 'docs/evidence/pt11/source11is/ja.json'
   workflow_dispatch:
@@ -27,8 +30,16 @@ jobs:
       fail-fast: false
       matrix:
         dataset: [fashion, kmnist]
-        code: [jr]
+        code: [ji, jj, jm, jn, jr]
         include:
+          - code: ji
+            script: domain11ji
+          - code: jj
+            script: retain11jj
+          - code: jm
+            script: specialists11jm
+          - code: jn
+            script: compact11jn
           - code: jr
             script: purchase11jr
     runs-on: ubuntu-latest
@@ -51,13 +62,7 @@ jobs:
           cat "$file"
           sha256sum "$file"
           if test -f "$d/inputs_${{ matrix.dataset }}.json"; then
-            python - "$d/inputs_${{ matrix.dataset }}.json" "$file" <<'PYCODE'
-          import json,sys
-          from pathlib import Path
-          old, current = [json.loads(Path(path).read_bytes()) for path in sys.argv[1:]]
-          if old != {key:current[key] for key in old}:
-              raise ValueError('earlier panel changed')
-          PYCODE
+            cmp "$d/inputs_${{ matrix.dataset }}.json" "$file"
           fi
       - name: Apply predeclared arms to unlabelled exams
         run: |

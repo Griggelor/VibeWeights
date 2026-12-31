@@ -1,0 +1,76 @@
+name: PT11JO language transfer
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt11jo-check.yml'
+      - 'scripts/*11j[opqstuw].py'
+      - 'src/vibeweights/*11j[opqstuw].py'
+      - 'docs/evidence/pt11/transfer11ji/verify_j[opqstuw].py'
+      - 'docs/evidence/pt11/transfer11ji/j[opqstuw].json'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  transfer:
+    name: ${{ matrix.code }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - code: jo
+            script: intent11jo
+          - code: jp
+            script: active11jp
+          - code: jq
+            script: reject11jq
+          - code: js
+            script: banking11js
+          - code: jt
+            script: batch11jt
+          - code: ju
+            script: partial11ju
+          - code: jw
+            script: guard11jw
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Recover pinned original inputs
+        run: |
+          dir="$RUNNER_TEMP/requests"
+          mkdir "$dir"
+          case "${{ matrix.code }}" in
+            jo|jp|jq|ju|jw)
+              for f in data_full.json domains.json; do
+                curl --retry 3 -fsSL "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/$f" -o "$dir/$f"
+              done ;;
+          esac
+          case "${{ matrix.code }}" in
+            js|jt|ju|jw)
+              for f in train.csv test.csv categories.json; do
+                curl --retry 3 -fsSL "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/$f" -o "$dir/$f"
+              done ;;
+          esac
+          sha256sum "$dir"/*
+      - name: Check classifications and reproduce every stored byte
+        run: |
+          d=docs/evidence/pt11/transfer11ji
+          file="$RUNNER_TEMP/${{ matrix.code }}.json"
+          time python -B -W error scripts/${{ matrix.script }}.py "$RUNNER_TEMP/requests" > "$file"
+          sha256sum "$file"
+          time python -I -B -W error "$d/verify_${{ matrix.code }}.py" "$file" "$RUNNER_TEMP/requests"
+          cmp "$d/${{ matrix.code }}.json" "$file"
