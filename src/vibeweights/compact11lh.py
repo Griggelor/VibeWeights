@@ -6,13 +6,13 @@ from io import BytesIO
 import numpy as np
 
 if __package__:
-    from .cumulative11le import State
+    from .cumulative11le import State, bind, checked
 else:
     # The isolated continuation only imports NumPy and the adjacent LE module.
     from pathlib import Path
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from cumulative11le import State
+    from cumulative11le import State, bind, checked
 
 
 def occupied(state):
@@ -71,13 +71,12 @@ class Compact:
 
 def dump(value, *, compressed=True):
     """Same NumPy archive and DEFLATE settings with and without column removal."""
-    fields = dict(meta=np.array([value.count, value.energy], dtype='<i8'),
-                  factor=value.factor, moments=value.moments)
+    fields = dict(factor=value.factor, moments=value.moments)
     if isinstance(value, Compact):
         fields['layout'] = np.array([1, len(value.mask)], dtype='<i8')
         fields['mask'] = np.packbits(value.mask)
     data = BytesIO()
-    (np.savez_compressed if compressed else np.savez)(data, **fields)
+    (np.savez_compressed if compressed else np.savez)(data, meta=bind(value.count,value.energy,**fields), **fields)
     return data.getvalue()
 
 
@@ -87,20 +86,20 @@ def load(raw):
         if sorted(data.files) != ['factor', 'layout', 'mask', 'meta', 'moments']:
             raise ValueError('unexpected LH packet members')
         meta, layout = data['meta'], data['layout']
-        if (meta.dtype != np.dtype('<i8') or meta.shape != (2,)
-                or layout.dtype != np.dtype('<i8') or layout.shape != (2,)):
+        if (layout.dtype != np.dtype('<i8') or layout.shape != (2,)):
             raise ValueError('invalid LH header')
-        count, energy = meta.tolist()
+        factor, moments, mask = data['factor'], data['moments'], data['mask']
+        count, energy = checked(meta,layout=layout,mask=mask,factor=factor,moments=moments)
         version, width = layout.tolist()
         if version != 1 or min(count, width) < 1:
             raise ValueError('invalid LH layout')
-        packed = data['mask']
+        packed = mask
         if packed.dtype != np.uint8 or packed.shape != ((width+7)//8,):
             raise ValueError('invalid LH mask')
         bits = np.unpackbits(packed)
         if bits[width:].any():
             raise ValueError('nonzero LH padding')
-        result = Compact(count, energy, bits[:width].astype(bool), data['factor'], data['moments'])
+        result = Compact(count, energy, bits[:width].astype(bool), factor, moments)
     result.expand()
     return result
 

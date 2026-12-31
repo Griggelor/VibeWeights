@@ -16,6 +16,19 @@ class Cumulative(unittest.TestCase):
         self.x = np.random.default_rng(692).integers(0, 100, (3, 26, 41), dtype='i2')
         self.own = unit(ridge(self.x[:, :2]))
 
+    def test_swapped_tracks_are_not_a_local_withdrawal(self):
+        block = np.eye(2,3,dtype=int)[:,None].repeat(6,axis=1)
+        state = State.start(block, (32768*block[::-1,0])[None])
+        packet,field,reader = state.dump(),'moments',State.load
+        with np.load(BytesIO(packet),allow_pickle=False) as data:
+            fields = dict(data)
+        self.assertFalse(np.array_equal(fields[field][:,0],fields[field][:,1]))
+        fields[field] = fields[field][:,::-1]
+        bad = BytesIO()
+        np.savez(bad,**fields)
+        with self.assertRaisesRegex(ValueError,'binding'):
+            reader(bad.getvalue())
+
     def test_changing_penalty_and_gram(self):
         for d in (4, 41):
             x = self.x[:, :, :d].copy()

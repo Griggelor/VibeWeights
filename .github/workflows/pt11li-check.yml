@@ -1,0 +1,156 @@
+name: PT11LI offline kit on Windows and Ubuntu
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt11li-check.yml'
+      - 'docs/PT11KO_RESULTS.md'
+      - 'docs/PT11KQ_PLAN.md'
+      - 'docs/evidence/pt11/lease11kk/demo_ko.py'
+      - 'docs/evidence/pt11/lease11kk/demo_ku.py'
+      - 'docs/evidence/pt11/lease11kk/kk.json'
+      - 'docs/evidence/pt11/lease11kk/kr.json'
+      - 'docs/evidence/pt11/lease11kk/ks.json'
+      - 'docs/evidence/pt11/lease11kk/package_ko.py'
+      - 'docs/evidence/pt11/lease11kk/package_ku.py'
+      - 'docs/evidence/pt11/peer11kx/check_li.py'
+      - 'docs/evidence/pt11/peer11kx/package_li.py'
+      - 'docs/evidence/pt11/utility11jy/demo_kh.py'
+      - 'docs/evidence/pt11/utility11jy/kd_fit.json'
+      - 'docs/evidence/pt11/utility11jy/package_kc.py'
+      - 'docs/evidence/pt11/utility11jy/package_kh.py'
+      - 'scripts/assess11kd.py'
+      - 'scripts/banking11js.py'
+      - 'scripts/feedback11kh.py'
+      - 'scripts/holdout11ks.py'
+      - 'scripts/home11jz.py'
+      - 'scripts/intent11jo.py'
+      - 'scripts/live11ko.py'
+      - 'scripts/partial11ju.py'
+      - 'scripts/peers11kx.py'
+      - 'scripts/pools11ks.py'
+      - 'scripts/project11kq.py'
+      - 'scripts/query11kz.py'
+      - 'scripts/revision11kc.py'
+      - 'scripts/schools11kk.py'
+      - 'scripts/select11ku.py'
+      - 'scripts/select11lb.py'
+      - 'scripts/sparse11la.py'
+      - 'scripts/strategy11kr.py'
+      - 'scripts/teach11kd.py'
+      - 'scripts/transfer11jv.py'
+      - 'scripts/transfer11kn.py'
+      - 'scripts/unequal11kf.py'
+      - 'scripts/utility11jy.py'
+      - 'scripts/window11kl.py'
+      - 'src/vibeweights/__init__.py'
+      - 'src/vibeweights/assignment11js.py'
+      - 'src/vibeweights/confirm11jx.py'
+      - 'src/vibeweights/deploy11jv.py'
+      - 'src/vibeweights/intent11jo.py'
+      - 'src/vibeweights/outcome11kd.py'
+      - 'src/vibeweights/pair11kg.py'
+      - 'src/vibeweights/partial11ju.py'
+      - 'src/vibeweights/peers11kx.py'
+      - 'src/vibeweights/portable11jo.py'
+      - 'src/vibeweights/projection11kq.py'
+      - 'src/vibeweights/query11kz.py'
+      - 'src/vibeweights/retire11km.py'
+      - 'src/vibeweights/revision11kc.py'
+      - 'src/vibeweights/sparse11la.py'
+      - 'src/vibeweights/strategy11kr.py'
+      - 'src/vibeweights/transfer11jv.py'
+      - 'src/vibeweights/transfer11kn.py'
+      - 'src/vibeweights/unequal11kf.py'
+      - 'src/vibeweights/utility11jy.py'
+      - 'tests/test_assess11kd.py'
+      - 'tests/test_assignment11js.py'
+      - 'tests/test_feedback11kh.py'
+      - 'tests/test_guard11ko.py'
+      - 'tests/test_holdout11ks.py'
+      - 'tests/test_intent11jo.py'
+      - 'tests/test_live11ko.py'
+      - 'tests/test_outcome11kd.py'
+      - 'tests/test_pair11kg.py'
+      - 'tests/test_peers11kx.py'
+      - 'tests/test_projection11kq.py'
+      - 'tests/test_query11kz.py'
+      - 'tests/test_retire11km.py'
+      - 'tests/test_revision11kc.py'
+      - 'tests/test_select11ku.py'
+      - 'tests/test_select11lb.py'
+      - 'tests/test_sparse11la.py'
+      - 'tests/test_strategy11kr.py'
+      - 'tests/test_transfer11jv.py'
+      - 'tests/test_transfer11kn.py'
+      - 'tests/test_unequal11kf.py'
+      - 'tests/test_utility11jy.py'
+      - 'docs/evidence/pt11/peer11kx/package_ld.py'
+      - 'docs/evidence/pt11/peer11kx/demo_li.py'
+      - 'src/vibeweights/cumulative11le.py'
+      - 'scripts/cumulative11le.py'
+      - 'tests/test_cumulative11le.py'
+      - 'src/vibeweights/prior11lg.py'
+      - 'scripts/prior11lg.py'
+      - 'tests/test_prior11lg.py'
+      - 'src/vibeweights/compact11lh.py'
+      - 'scripts/compact11lh.py'
+      - 'tests/test_compact11lh.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    outputs:
+      digest: ${{ steps.fingerprint.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Build LI and exercise extracted tests and demos
+        run: python -I -B -W error docs/evidence/pt11/peer11kx/package_li.py VibeWeights-PT11LI.zip
+      - name: Check LI inventory and source contents
+        run: python -I -S -B -W error docs/evidence/pt11/peer11kx/check_li.py VibeWeights-PT11LI.zip
+      - name: Record verified Windows archive digest
+        id: fingerprint
+        run: |
+          $hash = (Get-FileHash VibeWeights-PT11LI.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "digest=$hash" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+  ubuntu:
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Build LI and exercise extracted tests and demos
+        run: python -I -B -W error docs/evidence/pt11/peer11kx/package_li.py VibeWeights-PT11LI.zip
+      - name: Check LI inventory and source contents
+        run: python -I -S -B -W error docs/evidence/pt11/peer11kx/check_li.py VibeWeights-PT11LI.zip
+      - name: Require the same tested archive on both platforms
+        env:
+          WINDOWS_DIGEST: ${{ needs.windows.outputs.digest }}
+        run: |
+          test -n "$WINDOWS_DIGEST"
+          echo "$WINDOWS_DIGEST  VibeWeights-PT11LI.zip" | sha256sum --check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: VibeWeights-PT11LI
+          path: VibeWeights-PT11LI.zip
+          retention-days: 30
+          if-no-files-found: error

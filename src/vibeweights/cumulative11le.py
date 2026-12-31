@@ -1,8 +1,34 @@
 """JO cumulative ridge state. Sensitive model statistics, not anonymized data."""
 from dataclasses import dataclass
 from io import BytesIO
+from hashlib import sha256
 
 import numpy as np
+
+
+def bind(count, energy, **fields):
+    """Bind role, shape, dtype and track order. Detect corruption, not untrusted authors."""
+    initial = np.array([count,energy],dtype='<i8').tobytes()
+    h = sha256(b'vw-student-v1' + initial)
+    for name,value in sorted(fields.items()):
+        h.update(repr((name,value.shape,value.dtype.str)).encode('ascii'))
+        h.update(value.tobytes(order='C'))
+    return np.frombuffer(initial+h.digest(),dtype='<i8')
+
+
+def checked(header, **fields):
+    if (header.dtype!=np.dtype('<i8') or header.shape!=(6,)
+            or not np.array_equal(header,bind(*header[:2].tolist(),**fields))):
+        raise ValueError('invalid student track binding')
+    return header[:2].tolist()
+
+
+def hard_track(count, factor, values):
+    hard = values[:,0]
+    if (hard.min()<0 or hard.max()>1024*(count//hard.shape[1])
+            or np.any(hard != np.floor(hard)) or not hard.any(axis=0).all()
+            or not np.array_equal(hard.any(axis=1),factor.any(axis=0))):
+        raise ValueError('invalid hard track or zero columns')
 
 
 def _examples(block, size):
@@ -42,6 +68,7 @@ class State:
                 or b.min() < 0 or b.max() > 1024 * self.count
                 or not np.allclose(b.sum(axis=2), b[:, :1].sum(axis=2), rtol=1e-12, atol=1e-8)):
             raise ValueError('incompatible LE statistics')
+        hard_track(self.count,f,b)
         f.setflags(write=False)
         b.setflags(write=False)
 
@@ -91,8 +118,8 @@ class State:
 
     def dump(self, *, single=False):
         data = BytesIO()
-        np.savez(data, meta=np.array([self.count, self.energy], dtype='<i8'),
-                 factor=self.factor, moments=self.moments[:, :1] if single else self.moments)
+        fields = dict(factor=self.factor,moments=self.moments[:, :1] if single else self.moments)
+        np.savez(data,meta=bind(self.count,self.energy,**fields),**fields)
         return data.getvalue()
 
     @classmethod
@@ -100,10 +127,8 @@ class State:
         with np.load(BytesIO(raw), allow_pickle=False) as data:
             if sorted(data.files) != ['factor', 'meta', 'moments']:
                 raise ValueError('unexpected LE state members')
-            numbers = data['meta']
-            if numbers.dtype != np.dtype('<i8') or numbers.shape != (2,):
-                raise ValueError('invalid LE metadata')
-            return cls(*numbers.tolist(), data['factor'], data['moments'])
+            fields = dict(factor=data['factor'],moments=data['moments'])
+            return cls(*checked(data['meta'],**fields),**fields)
 
 
 def _resume():

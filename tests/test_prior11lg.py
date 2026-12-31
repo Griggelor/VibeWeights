@@ -16,6 +16,18 @@ class Impulse(TestCase):
         self.ids = np.array([0,-1,2])
         self.term = lg.impulse(self.x,self.bank,self.ids)
 
+    def test_swapped_tracks_are_not_a_local_withdrawal(self):
+        terms = np.stack((self.term*0,self.term),axis=1)
+        packet,field,reader = lg.Student.start(self.x,terms).dump(),'signed',lg.Student.load
+        with np.load(BytesIO(packet),allow_pickle=False) as data:
+            fields = dict(data)
+        self.assertFalse(np.array_equal(fields[field][:,0],fields[field][:,1]))
+        fields[field] = fields[field][:,::-1]
+        bad = BytesIO()
+        np.savez(bad,**fields)
+        with self.assertRaisesRegex(ValueError,'binding'):
+            reader(bad.getvalue())
+
     def test_new_coordinates_need_no_local_occurrence(self):
         # For each observed coordinate the true local weight is 6/(7*1024).
         expected = np.zeros_like(self.term)

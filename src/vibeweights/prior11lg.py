@@ -68,6 +68,7 @@ class Student:
                 or self.count%(2*b.shape[-1]) or f.shape!=(min(self.count,len(b)),len(b))
                 or not np.isclose(np.sum(f*f),self.energy,rtol=1e-10,atol=1e-8)):
             raise ValueError('inconsistent signed moments')
+        le.hard_track(self.count,f,b)
         f.setflags(write=False)
         b.setflags(write=False)
 
@@ -108,7 +109,7 @@ class Student:
 
     def dump(self):
         out = BytesIO()
-        np.savez(out,meta=np.array([self.count,self.energy],dtype='<i8'),
+        np.savez(out,meta=le.bind(self.count,self.energy,factor=self.factor,signed=self.signed),
                  factor=self.factor,signed=self.signed)
         return out.getvalue()
 
@@ -117,10 +118,8 @@ class Student:
         with np.load(BytesIO(raw),allow_pickle=False) as data:
             if sorted(data.files)!=['factor','meta','signed']:
                 raise ValueError('unexpected signed state')
-            meta = data['meta']
-            if meta.shape!=(2,) or meta.dtype!=np.dtype('<i8'):
-                raise ValueError('invalid signed metadata')
-            return cls(*meta.tolist(),data['factor'],data['signed'])
+            fields = dict(factor=data['factor'],signed=data['signed'])
+            return cls(*le.checked(data['meta'],**fields),**fields)
 
 
 def _resume():
