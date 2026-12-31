@@ -3,6 +3,7 @@ on:
   push:
     branches: [research/pt11bo-inquiry]
     paths:
+      - 'docs/evidence/pt11/lease11kk/check_kit.py'
       - '.github/workflows/pt11ko-check.yml'
       - 'docs/evidence/pt11/lease11kk/package_ku.py'
       - 'docs/evidence/pt11/lease11kk/package_ko.py'
@@ -91,7 +92,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5
       - name: Build kit and run the extracted CLI, tests and demo
-        run: python -I -B -W error docs/evidence/pt11/lease11kk/package_ko.py VibeWeights-PT11KU.zip
+        run: python -I -B -W error docs/evidence/pt11/lease11kk/package_ku.py VibeWeights-PT11KU.zip
+      - name: Confirm KU content independently before publishing
+        run: python -I -S -B -W error docs/evidence/pt11/lease11kk/check_kit.py VibeWeights-PT11KU.zip
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: VibeWeights-PT11KU
