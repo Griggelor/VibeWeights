@@ -1,0 +1,71 @@
+name: PT11LG weight transfer and compact replay
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt11lg-check.yml'
+      - 'scripts/prior11lg.py'
+      - 'scripts/compact11lh.py'
+      - 'src/vibeweights/prior11lg.py'
+      - 'src/vibeweights/compact11lh.py'
+      - 'scripts/cumulative11le.py'
+      - 'src/vibeweights/cumulative11le.py'
+      - 'scripts/sparse11la.py'
+      - 'src/vibeweights/sparse11la.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  transfer:
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [lg, lh]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Recover pinned original inputs
+        run: |
+          dir="$RUNNER_TEMP/requests"
+          mkdir "$dir"
+          for part in 1 2 3; do
+            curl --retry 3 -fsSL "https://storage.googleapis.com/gresearch/goemotions/data/full_dataset/goemotions_$part.csv" -o "$dir/goemotions_$part.csv"
+          done
+          for f in data_full.json domains.json; do
+            curl --retry 3 -fsSL "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/$f" -o "$dir/$f"
+          done
+          for f in train.csv test.csv categories.json; do
+            curl --retry 3 -fsSL "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/$f" -o "$dir/$f"
+          done
+          curl --retry 3 -fsSL "https://raw.githubusercontent.com/xliuhw/NLU-Evaluation-Data/f6071b496b17d71e6eb43f543af0707f4ff30557/AnnotatedData/NLU-Data-Home-Domain-Annotated-All.csv" -o "$dir/home.csv"
+          sha256sum "$dir"/*
+      - name: Rebuild cumulative students from hard and soft labels
+        run: |
+          python -B -W error scripts/schools11kk.py "$RUNNER_TEMP/requests" "$RUNNER_TEMP/kk"
+          cp docs/evidence/pt11/lease11kk/kl.json "$RUNNER_TEMP/kk/"
+          if test "${{ matrix.stage }}" = lg; then
+            time python -B -W error scripts/prior11lg.py "$RUNNER_TEMP/kk" "$RUNNER_TEMP/requests" > "$RUNNER_TEMP/lg.json"
+          else
+            time python -B -W error scripts/compact11lh.py "$RUNNER_TEMP/kk" --originals "$RUNNER_TEMP/requests" --output "$RUNNER_TEMP/lh.json"
+          fi
+      - run: sha256sum "$RUNNER_TEMP/${{ matrix.stage }}.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: result-${{ matrix.stage }}
+          path: ${{ runner.temp }}/${{ matrix.stage }}.json
+          retention-days: 10
+          if-no-files-found: error
