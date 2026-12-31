@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11JX](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11JY](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT11KJ](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11KK](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,9 +48,19 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**31. Dezember 2026 · PT11JY bis KJ** · [128 Teilschritte in zwölf Stufen](COURSE11JY.md) · [Code](https://github.com/Griggelor/VibeWeights/commit/049b552b723f3127862ea6cb1ead46cea68a2e4a) · [3.153 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/53009810460) · [Messarchiv](evidence/pt11/utility11jy/index.json) · [Windows-Paket](PT11KH_RESULTS.md#gemeinsames-testpaket)
+
+**Weiter mit [PT11KK](BACKLOG.md#nächste-arbeitspakete).** Neue unabhängige Aufgaben beschaffen und früh messbare Hilfe von dauerhaftem Zugewinn trennen. Alle drei Verfassergruppen von JZ sowie die vorgesehenen Fashion- und KMNIST-Reserven sind verwendet. Keine neuen Bestätigungsaussagen aus denselben Gruppen. Weltbildkern und aktive Population bleiben unverändert. Cale bleibt optional.
+
+1. [KC](PT11KC_RESULTS.md) überträgt, ersetzt und entzieht bekannte Beiträge. Alle 52 Stände und 64.064 Antworten stimmen mit dem Neuaufbau überein. Nach weiterem Unterricht 3.710 von 4.928 Anwendungen richtig, lokal 3.424. Die 526 Reparaturen gehen mit 240 neuen Fehlern einher. [KF](PT11KF_RESULTS.md) verarbeitet unterschiedlich große Klassenlisten. Die Auswahl ist noch zu unzuverlässig für unbekannte Quellen.
+2. [KD](PT11KD_RESULTS.md) lernt aus 2.663 früheren Eingriffen. [KG](PT11KG_RESULTS.md) prüft 25 gemeinsame Verfahren vor dem nächsten eigenen Unterricht. [KI](PT11KI_RESULTS.md) zeigt für die aktiven Fälle auf denselben Anfragen einen abnehmenden Zusatznutzen von +39 über +6 auf +1. Der eigene Kopf lernt schneller auf. [KJ](PT11KJ_RESULTS.md) schätzt am späteren Lernstand, bleibt aber drei Treffer hinter lokal. [KH](PT11KH_RESULTS.md) macht die Auswahl und den getrennten Entzug im Labor bedienbar.
+3. [KA](PT11KA_RESULTS.md) verfehlt den Kostenvorteil einer Prüfung nach jeder Rückmeldung. Für die [Bildspezialisten](PT11KE_RESULTS.md) schlägt gemeinsame Zustimmung mit gelernter Grenze die Zwei- und Dreierwahl. Die einfache Zustimmung allein liegt um einen bzw. sieben Treffer höher und bleibt die stärkere Kontrolle.
+
+### Vorherige Runde ab PT11JI
+
 **31. Dezember 2026 · PT11JI bis JX** · [222 Teilschritte in 16 Stufen](COURSE11JI.md) · [Code](https://github.com/Griggelor/VibeWeights/commit/7dd6a37c1ad68edc6fda828c5ab755704a110097) · [3.028 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/52995578862) · [Bildversuche](https://github.com/Griggelor/VibeWeights/actions/runs/52993490337) · [Sprachversuche](https://github.com/Griggelor/VibeWeights/actions/runs/52995918412) · [Archiv](evidence/pt11/transfer11ji/index.json)
 
-**Weiter mit [PT11JY](BACKLOG.md#nächste-arbeitspakete).** Die Wirkung jeder Gewichtsänderung auf zuvor richtige und falsche Antworten getrennt lernen. Auf neuen Anfragen vorab prüfen, ob eine passend zugeordnete Gewichtszeile das lokale Urteil verbessern wird und wie stark sie eingehen soll. JX verbraucht die verbleibende CLINC-Validierungsreserve. Vor einer Bestätigung neue Aufgaben und Kosten festlegen. Kein automatischer Import in die aktive Population. Weltbildkern und optionaler Cale bleiben unverändert.
+**Damaliger Plan [PT11JY](BACKLOG.md#nächste-arbeitspakete).** Die Wirkung jeder Gewichtsänderung auf zuvor richtige und falsche Antworten getrennt lernen. Auf neuen Anfragen vorab prüfen, ob eine passend zugeordnete Gewichtszeile das lokale Urteil verbessern wird und wie stark sie eingehen soll. JX verbraucht die verbleibende CLINC-Validierungsreserve. Vor einer Bestätigung neue Aufgaben und Kosten festlegen. Kein automatischer Import in die aktive Population. Weltbildkern und optionaler Cale bleiben unverändert.
 
 1. [JS](PT11JS_RESULTS.md) kombiniert die Gewichte zweier getrennt unterrichteter Geber mit den eigenen in einem einsatzfähigen Kopf. Nach weiterem Unterricht 616 von 616 Zuordnungen richtig. Über 77 englische Anliegen und vier Schulen mit denselben 1.232 Prüfanfragen 3.761 von 4.928 Anwendungen richtig. Eigene normierte Regression 3.438, gierige Zuordnung 3.759, gemeinsames Training mit allen Beispielen 3.788. [JV](PT11JV_RESULTS.md) führt Training, Import, Neulernen und selektiven Entzug lokal aus. Die Klassensätze müssen dieselben Bedeutungen haben. Die Beiträge bleiben für spätere Revisionen getrennt gespeichert.
 2. [JU](PT11JU_RESULTS.md) lernt eine Annahmegrenze für einzelne Gewichtszeilen. Beim Ersatz etwa der Hälfte durch fremde Inhalte +68 bzw. +17 gegen lokal. Bei rein fremden Quellen treten Verluste auf. [JW](PT11JW_RESULTS.md) zeigt den Preis einer pauschalen Ablehnung. [JX](PT11JX_RESULTS.md) erkennt alle acht einzeln angebotenen passenden Beiträge. Bei 15 von 150 gemeinsamen Anliegen gewinnt die Prüfung mit zwei Hälften vier Treffer gegen lokal. Bei völlig fremden Angeboten verliert sie sechs. Auch bei 1.127 korrekt zugeordneten Beiträgen ohne Fehlzuordnung verlieren 76 vorher richtige Antworten ihre Gültigkeit.
