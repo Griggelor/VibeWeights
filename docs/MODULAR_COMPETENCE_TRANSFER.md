@@ -48,6 +48,8 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**1. Januar 2027 · [PT12M2](PT12M2_BLOCK_SELECTION.md)** · Gezielt zwischen möglichen Erklärungen unterscheiden. Nach PT12L in M3 eingefrorene Abschnitte mit privaten Anschlüssen testen. Erst M4 prüft den Betrieb ohne übernommene Blöcke, den Entzug einzelner Quellen und den Erhalt seltener Fähigkeiten. Die neue Messung mit wenigen Rückfragen gilt für eine bekannte Rechenfamilie.
+
 **1. Januar 2027 · [PT12H, I und K](PT12I_RESULTS.md)** · Aus vollständigen zweistelligen Qwen3-Beispielen lernt ein abgekoppelter Schüler Addition bis 64 Stellen. Für 3a+b gelingt das Verfahren aus einzelnen Spalten. Nach acht lokalen Beispielen und bis zu acht binären Rückmeldungen steigen die vollständig richtigen Durchgänge für 3a+b von 7 auf 15 von 15. Eine feste Fragenreihenfolge ist günstiger. Kein Nachweis für allgemeine Denkfähigkeit, einen Vorteil der inneren Signale oder zunehmend bessere Wirtswahl.
 
 **Weiter mit [PT12L](BACKLOG.md#nächste-arbeitspakete).** Die Grenze des vorgegebenen Suchraums erkennen, bei widersprüchlichen Urteilen sicher abstufen und neue passende Verfahren jenseits der linearen Rechenzelle entwickeln. PT12J zur Verdichtung bleibt zurückgestellt. Weltbildkern und aktive Population unverändert. Cale optional.

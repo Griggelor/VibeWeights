@@ -2,6 +2,10 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## PT12M2 · Wiederverwendung, Entzug und gezielte Rückfragen · 1. Januar 2027
+
+[Ausgang 97604668, Git-Befunde, Skripte und Messungen](PT12M2_BLOCK_SELECTION.md). 185 von 7.200 Varianten nachweislich redundant. Die übrigen 7.015 Funktionen mit höchstens vier adaptiven Fragen getrennt, falls der Geber exakt zur bekannten Familie gehört. Falsche erste Antwort und unbekannte Eingabebegrenzung als Gegenbeispiele geprüft. Im Qwen3-Archiv bei zwölf Antworten für Addition 30/30 vollständige adaptive Durchgänge gegenüber 9/30 zufällig. Der direkte Vergleich löst ebenfalls 30/30 zufällig. Für 3a+b enthält sich die Zelle auch nach 96 Antworten. Beide lokalen Versuche mit identischer Ausgabe wiederholt. Kein neuer Qwen-Lauf, keine Änderung des laufenden Netzes. Nach PT12L folgen Versuche mit realen Blockgrenzen und entziehbaren Beiträgen.
+
 ## PT12M1 · Prüfung des River-Hinweises · 1. Januar 2027
 
 Auf Anregung des Projektinitiators Rivers Live Neuron Revival mit PT11H und PT12I verglichen. [Quellen, 18 lokale Nachtrainingsläufe, ausführbare Gegenprobe und Folgeplan](PT12M1_NEURON_REVIVAL.md). Bei zusätzlichem Platz alle 18.000 gerundeten Antworten der algebraischen Kontrolle erhalten. Das Überschreiben lediglich schwacher Einheiten kostete im zulässigen Bereich 53 richtige Antworten und korrigierte 35 Fehler. Der Versuch endet vor der Spezialisierung. Kein Nachweis eines Lernvorteils. Nur Dokumentation und Roadmap geändert.

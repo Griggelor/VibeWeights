@@ -1,0 +1,25 @@
+programs / observations / certificates 7200 6996 7015
+mixed groups 14
+available probes 1964
+uncertified pairs 26
+probe 969 999 unresolved 4
+probe 848 0 unresolved 0
+panel 980 999 separate 4923
+panel 999 628 separate 6554
+panel 826 888 separate 6760
+panel 738 7 separate 6857
+panel 595 888 separate 6914
+panel 7 595 separate 6946
+panel 999 749 separate 6974
+panel 999 276 separate 6987
+panel 672 999 separate 6999
+panel 888 672 separate 7008
+panel 474 888 separate 7012
+panel 276 888 separate 7015
+random min/median/max 6697 6872.0 6933
+after one missing probe [7009, 7008, 7012, 7001, 6998, 6999, 7000, 7006, 7006, 7006, 7011, 7012]
+adaptive False depth counts from zero [0, 3613, 2574, 354, 173, 108, 59, 56, 23, 23, 18, 8, 6] mean 1.78646
+adaptive True depth counts from zero [0, 3613, 3000, 330, 72] mean 1.55253
+first answer +1, immediate false singleton 1164
+truncated vs full addition 1964 equal, 1000 1 1 1001
+checked reductions 185 cases 119880
