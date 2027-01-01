@@ -1,0 +1,21 @@
+# PT11LM bis LP · Bewahren, ergänzen und gezielt zurücknehmen
+
+1. Januar 2027 · Ausgang [PT11LL](PT11LL_RESULTS.md) · [Branchstand](https://github.com/Griggelor/VibeWeights/commit/fbfce665d009854e8ef4b2aa36a9ec153f877e49)
+
+## LM und LN
+
+Die 20 gemeinsamen Rückfälle aus LL sind eine Auswahl unter ursprünglich von beiden Spuren richtig beantworteten Fragen. Für den Schutz einer früheren Fähigkeit zählen **alle** ursprünglich lokal richtigen Antworten, auch bei damaligem Fehler der Übernahme. Die sechs bekannten LJ-Schulen sind Entwicklungsmaterial. Startkopf nach sechs eigenen Beispielen pro Klasse einfrieren. Aktuelle lokale und einmalig erweiterte LG-Spur über zehn Lektionen aus dem getrennt neu gestarteten Schüler. Die feste Prüfung bleibt lehrfrei.
+
+LM vergleicht den aktuellen Eigenkopf A mit dem Startkopf B. LN vergleicht A mit der fortgesetzten einmaligen Übernahme B. Für abweichende Sieger a und b bestimmt jeder Kopf, um wie viel sein Sieger vor der anderen Klasse liegt. Die Abstände heißen u bei A und v bei B. Die fünf Gruppen unterscheiden u > 2v, u > v, Gleichstand, v > u und v > 2u, wobei der stärkere Unterschied Vorrang hat. Gleiche Sieger werden nicht gezählt. Nach jeder aufgelösten Unterrichtscharge eine Reparatur für richtigen Gegenkopf und einen Schaden für verlorene richtige Antwort zählen. Ausschließlich Rückmeldungen vorangehender Lektionen der eigenen Schule und des aktuellen Angebots verwenden. Kein Zugriff auf Herkunft, Passung, feste Prüfurteile oder künftige Lektionen.
+
+- Learn wählt B bei positivem dreifachem Gruppensaldo plus Gesamtsaldo. Bei null gilt v > u. Safe wertet Schäden vierfach. Die Faktoren sind vorgegeben. Der Schüler lernt die Salden.
+- Margin benutzt nur v > u. Global verlangt einen positiven Gesamtsaldo. Zusätzlich Start, fortgesetzte Eigenlehre, unveränderte LG-Übernahme und Mittel der beiden lokalen Gewichtsmatrizen. Joint priorisiert bei konkurrierenden Wechseln die gelernte LN-Wahl vor LM. Dieser Vorrang ist eine Kontrollannahme.
+- Für jede der 13 Regeln Treffer, Reparaturen, Schäden, Klassenwechsel gegen aktuellen Eigenkopf sowie Verluste und Gewinne gegen Start ausweisen. Bewertung vor der Lehre auf 720 Fragen und separat auf den 288 festen Fragen am Ende. Frühere Kontrollmessungen nicht addieren. Die drei Angebote sind Wiederholungen derselben Fragen.
+- LM-Erfolg verlangt weniger feste Verluste als Eigenlehre bei mindestens gleicher Anzahl neuer richtiger Lösungen sowie mehr laufende und abschließende Treffer als Eigenlehre, Mittel, Margin und Global. LN bei voller Passung analog gegen Eigenlehre, durchgehende Übernahme, Margin und Global, bei Fremdangebot mindestens Gleichstand mit lokal. Je verlangtem Treffervorteil mehr gewonnene als verlorene Gruppen und positive Summe nach Weglassen der zwei besten. Zusätzliche Referenzen aus LJ und LK separat berichten. Safe und Joint sind Nebenvergleiche.
+- Kosten je gelernter Wahl zwei vollständige Köpfe pro Frage, für Joint drei. Volle Paarbeobachtung auch bei Nichtnutzung. Kein Gewinn an Rechenzeit behauptet. Alle 198 Stände einschließlich Kontrollköpfen an das LJ-Archiv binden. Unabhängig ab den Originalen mit Singulärwertzerlegung, separater Entscheidungsrechnung und bytegleichem Ergebnis prüfen.
+
+## LO und LP
+
+LO soll mehrere bereits in den Zielraum überführte Gewichtsupgrades in kanonischer Reihenfolge aus einer getrennten lokalen Spur anwenden. Eine Revision ersetzt ihre Vorgängerin. Dieselbe Herkunft oder derselbe komplette Beitrag darf nicht mehrfach zählen. Gemeinsame Teilrichtungen benötigen eine eigene Herkunftsprüfung. Nach weiterem Unterricht muss der Einzelentzug dieselben Gewichte liefern wie der Neubau mit den verbliebenen Quellen. Bei unklarer Zuordnung oder inkompatiblen Räumen ablehnen.
+
+LP soll die Statistik für signierte Richtungen verlustfrei verdichten. Bei der Auswahl belegter Spalten auch rein fremde Beiträge berücksichtigen. Nach Neustart, neu belegten Dimensionen und Entzug muss die lokale Spur exakt erhalten bleiben. Gegen bereits komprimierte volle Stände und Nachspielen messen. Dichte Belegung als Gegenbeispiel. Die Stände enthalten rückrechenbare Beiträge und sind kein anonymisierter Export. Beide Arbeiten bleiben Laborcode. Keine Änderung der aktiven Population oder des Weltbildkerns.
