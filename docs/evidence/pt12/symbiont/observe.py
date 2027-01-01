@@ -31,12 +31,20 @@ def observe(name, path, make_prompts=None):
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer, Qwen3ForCausalLM
     repo,rev,digest = SOURCES['base' if name=='short' else name]
+    from hashlib import file_digest
+    parts = digest if isinstance(digest,dict) else {'model.safetensors':digest}
+    if not parts or any(Path(p).name!=p or not p.endswith('.safetensors') for p in parts):
+        raise ValueError('invalid model inventory')
     directory = Path(snapshot_download(repo,revision=rev,allow_patterns=[
-        'config.json','model.safetensors','tokenizer.json','tokenizer_config.json','LICENSE']))
-    with (directory/'model.safetensors').open('rb') as f:
-        from hashlib import file_digest
-        if file_digest(f,'sha256').hexdigest()!=digest:
-            raise ValueError('unexpected weights')
+        'config.json',*parts,'model.safetensors.index.json','tokenizer.json','tokenizer_config.json','LICENSE']))
+    if 'model.safetensors' not in parts:
+        index = json.loads((directory/'model.safetensors.index.json').read_bytes())
+        if set(index['weight_map'].values())!=set(parts) or (directory/'model.safetensors').exists():
+            raise ValueError('unexpected shards')
+    for part,expected in parts.items():
+        with (directory/part).open('rb') as f:
+            if file_digest(f,'sha256').hexdigest()!=expected:
+                raise ValueError('unexpected weights')
     tokenizer = AutoTokenizer.from_pretrained(directory,local_files_only=True,trust_remote_code=False)
     tokenizer.padding_side='left'
     if tokenizer.pad_token_id is None:

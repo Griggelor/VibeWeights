@@ -20,7 +20,8 @@ def capture(name):
         else:
             info = model_info(repo,files_metadata=True)
             revision = info.sha
-            digest = next(f.lfs.sha256 for f in info.siblings if f.rfilename=='model.safetensors')
+            digest = {f.rfilename:f.lfs.sha256 for f in info.siblings
+                      if f.rfilename.startswith('model-') and f.rfilename.endswith('.safetensors')}
         observe.SOURCES[name] = repo,revision,digest
         print(repo,revision,digest,flush=True)
     data = observe.observe(name,None,lambda t,p:list(lessons()))
