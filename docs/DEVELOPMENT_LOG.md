@@ -2,6 +2,10 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## PT12M1 · Prüfung des River-Hinweises · 1. Januar 2027
+
+Auf Anregung des Projektinitiators Rivers Live Neuron Revival mit PT11H und PT12I verglichen. [Quellen, 18 lokale Nachtrainingsläufe, ausführbare Gegenprobe und Folgeplan](PT12M1_NEURON_REVIVAL.md). Bei zusätzlichem Platz alle 18.000 gerundeten Antworten der algebraischen Kontrolle erhalten. Das Überschreiben lediglich schwacher Einheiten kostete im zulässigen Bereich 53 richtige Antworten und korrigierte 35 Fehler. Der Versuch endet vor der Spezialisierung. Kein Nachweis eines Lernvorteils. Nur Dokumentation und Roadmap geändert.
+
 ## PT12H, I und K · 1. Januar 2027
 
 **1. Januar 2027 · [PT12H, I und K](PT12I_RESULTS.md)** · Aus vollständigen zweistelligen Qwen3-Beispielen lernt ein abgekoppelter Schüler Addition bis 64 Stellen. Für 3a+b gelingt das Verfahren aus einzelnen Spalten. Nach acht lokalen Beispielen und bis zu acht binären Rückmeldungen steigen die vollständig richtigen Durchgänge für 3a+b von 7 auf 15 von 15. Eine feste Fragenreihenfolge ist günstiger. Kein Nachweis für allgemeine Denkfähigkeit, einen Vorteil der inneren Signale oder zunehmend bessere Wirtswahl.

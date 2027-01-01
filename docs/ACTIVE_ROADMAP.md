@@ -2,6 +2,10 @@
 
 **29. Dezember 2026 · Gesamtplan ab [PT11BB](PT11BB_RESULTS.md)** · [Backlog](BACKLOG.md) · [Ausgangscommit](https://github.com/Griggelor/VibeWeights/commit/83fc00de0fdecd0c727ca2d71bdee670d0fc3759) · [Messlabor](COURSE11BB.md) · [Arbeitsteilung](#arbeitsteilung-im-projekt) · [Grundlagenforschung](#automatisierte-grundlagenforschung) · [Lokaler Assistent](#persönlicher-lokaler-assistent) · [Versuchsfolge](#nächste-entwicklungsschritte) · [Forschung](#forschung-und-übertragbarkeit) · [Gesamtnachweis](#gesamtnachweis) · [Bisherige Ergebnisse](#was-bereits-funktioniert)
 
+## PT12M1 · Teilung und Wiederverwendung von Neuronen · 1. Januar 2027
+
+**Nach PT12L als Teil von PT12M einplanen.** [River-Fund, eigene Gegenprobe und Versuchsplan](PT12M1_NEURON_REVIVAL.md). Bei wiederkehrenden Lernkonflikten an privaten nichtlinearen Köpfen prüfen, ob zwei spezialisierte Nachfolger eines bewährten Neurons besser lernen als die bisherige Erweiterung. Im PT12I-Vergleichsmodell veränderte das Überschreiben des schwächsten Platzes 161 von 5.400 zulässigen Teilergebnissen. Deshalb die Entfernung einer Einheit und die Teilung getrennt prüfen. Das Entdecken neuer Rechenoperationen bleibt vorrangig. Keine Aktivierung im laufenden Netz.
+
 ## PT12H, I und K · 1. Januar 2027
 
 **1. Januar 2027 · [PT12H, I und K](PT12I_RESULTS.md)** · Aus vollständigen zweistelligen Qwen3-Beispielen lernt ein abgekoppelter Schüler Addition bis 64 Stellen. Für 3a+b gelingt das Verfahren aus einzelnen Spalten. Nach acht lokalen Beispielen und bis zu acht binären Rückmeldungen steigen die vollständig richtigen Durchgänge für 3a+b von 7 auf 15 von 15. Eine feste Fragenreihenfolge ist günstiger. Kein Nachweis für allgemeine Denkfähigkeit, einen Vorteil der inneren Signale oder zunehmend bessere Wirtswahl.
