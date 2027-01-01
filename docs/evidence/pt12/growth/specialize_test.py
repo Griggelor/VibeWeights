@@ -64,7 +64,12 @@ def evaluate(split,hosts,truth,n):
     for name,panel in report.items():
         for i,r in enumerate(panel):
             out = cold.get(g.digest(r['child']),[None]*len(exam))
-            if name not in ('conflict/12','conflict/16','conflict/32'):
+            if name.startswith('ridge/'):
+                # The last decimal of LAPACK solutions can vary by CPU. Seal all
+                # 64 predictions, including the actual isolated exam outputs.
+                cell = r.pop('child')
+                r['function_sha256'] = g.digest([g.infer(cell,x) for x in keys]+out)
+            elif name not in ('conflict/12','conflict/16','conflict/32'):
                 r['child'] = g.digest(r['child'])
             r['hits'] = sum(y==truth(i,x) for x,y in zip(exam,out,strict=True))
             r['blank'] = out.count(None)
