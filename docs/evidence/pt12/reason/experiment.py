@@ -77,6 +77,10 @@ print(json.dumps(out))"""
 
 
 def measure(answers,exam):
+    sizes = Counter(max(len(a),len(b)) for _,_,a,b,_ in exam)
+    if (sizes!={n:108 for n in (2,4,8,16,32,64)} or len(set(q[2:4] for q in exam))!=648
+            or len(set(q[1] for q in exam))!=1):
+        raise ValueError('incomplete or duplicated transfer test')
     lengths = Counter()
     groups = Counter()
     right = blank = 0
@@ -123,13 +127,14 @@ def switches(op,panels,models):
     return histories
 
 
-def mlp(samples,op,exam):
+def mlp(samples,op,exam,controls):
     clean = [(tuple(map(int,x)),int(y),h) for x,y,h in samples if y is not None]
     if not clean:
         return []
     xs,ys,f = zip(*clean)
+    seen = {tuple(map(int,x)) for x,_,_ in samples+controls}|{(2,3,0),(8,4,1),(6,2,1)}
     extra = [x for x in itertools.product(range(10),range(10),range(2 if op=='A' else 4))
-             if x not in set(xs)]
+             if x not in seen]
     results = []
     for seed in range(3):
         for name,targets in [('output',None),('latent',f),('shift',f[-1:]+f[:-1])]:
@@ -205,13 +210,14 @@ def evaluate(hosts,include_mlp=True):
                 scores['direct'] = measure(direct,exam)
             arms[name] = dict(teachers=meta,models=models[name],exams=scores,compare=compare)
             if include_mlp:
-                arms[name]['neural'] = mlp(p['step'],op,exam)
+                arms[name]['neural'] = mlp(p['step'],op,exam,p['audit'])
         routes = {}
         for order,(state,phases) in changes.items():
             names = order.split('>')
             paths = [score(c)['right'] for c in phases]
             overwrite = [score(models[n]['early'])['right'] for n in names]
             frozen = [overwrite[0]]*len(names)
+            replace_local = [score(models[n]['local'])['right'] for n in names]
             # Simpler policy ranks each local expert by its teacher's 24 binary audit results.
             best = -1
             by_rate = []
@@ -221,7 +227,8 @@ def evaluate(hosts,include_mlp=True):
                     best = votes
                     current = score(models[n]['local'])['right']
                 by_rate.append(current)
-            routes[order] = dict(state=state,history=paths,overwrite=overwrite,frozen=frozen,rate=by_rate)
+            routes[order] = dict(state=state,history=paths,overwrite=overwrite,frozen=frozen,rate=by_rate,
+                                 local=replace_local,freeze_local=[replace_local[0]]*len(names))
         out[op] = dict(arms=arms,routes=routes)
     return out
 
