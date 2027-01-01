@@ -1,0 +1,991 @@
+{
+ "audits": 11,
+ "overlap": 19,
+ "plans": {
+  "active": {
+   "gaps": 18,
+   "methods": {
+    "latent": {
+     "all": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 18,
+      "wrong": 16
+     },
+     "changes": [],
+     "harms": 0,
+     "new": {
+      "right": 0,
+      "safe": 0,
+      "score": 0,
+      "silent": 18,
+      "wrong": 0
+     },
+     "old": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 0,
+      "wrong": 16
+     },
+     "repairs": 0
+    },
+    "output": {
+     "all": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 18,
+      "wrong": 16
+     },
+     "changes": [],
+     "harms": 0,
+     "new": {
+      "right": 0,
+      "safe": 0,
+      "score": 0,
+      "silent": 18,
+      "wrong": 0
+     },
+     "old": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 0,
+      "wrong": 16
+     },
+     "repairs": 0
+    },
+    "overwrite": {
+     "all": {
+      "right": 84,
+      "safe": -84,
+      "score": 42,
+      "silent": 0,
+      "wrong": 42
+     },
+     "changes": [
+      {
+       "after": "butterfly",
+       "before": "Butterfly",
+       "correct": false,
+       "key": [
+        "german",
+        "butterfly"
+       ]
+      },
+      {
+       "after": "sister",
+       "before": "Schwester",
+       "correct": false,
+       "key": [
+        "german",
+        "sister"
+       ]
+      },
+      {
+       "after": "elbow",
+       "before": "Schulter",
+       "correct": false,
+       "key": [
+        "german",
+        "elbow"
+       ]
+      },
+      {
+       "after": "ant",
+       "before": "Ant",
+       "correct": false,
+       "key": [
+        "german",
+        "ant"
+       ]
+      },
+      {
+       "after": "daughter",
+       "before": "Tochter",
+       "correct": false,
+       "key": [
+        "german",
+        "daughter"
+       ]
+      },
+      {
+       "after": "kitchen",
+       "before": "K\u00fcche",
+       "correct": false,
+       "key": [
+        "german",
+        "kitchen"
+       ]
+      },
+      {
+       "after": "donkey",
+       "before": "Hase",
+       "correct": false,
+       "key": [
+        "german",
+        "donkey"
+       ]
+      },
+      {
+       "after": "bicycle",
+       "before": "Fahrrad",
+       "correct": false,
+       "key": [
+        "german",
+        "bicycle"
+       ]
+      },
+      {
+       "after": "Goat",
+       "before": "Schwein",
+       "correct": false,
+       "key": [
+        "german",
+        "goat"
+       ]
+      },
+      {
+       "after": "honey",
+       "before": "Honig",
+       "correct": false,
+       "key": [
+        "german",
+        "honey"
+       ]
+      },
+      {
+       "after": "pineapple",
+       "before": "Apfel",
+       "correct": false,
+       "key": [
+        "german",
+        "pineapple"
+       ]
+      },
+      {
+       "after": "grape",
+       "before": "Kartoffel",
+       "correct": false,
+       "key": [
+        "german",
+        "grape"
+       ]
+      },
+      {
+       "after": "cow",
+       "before": "Schwein",
+       "correct": false,
+       "key": [
+        "german",
+        "cow"
+       ]
+      },
+      {
+       "after": "elephant",
+       "before": "Elefant",
+       "correct": false,
+       "key": [
+        "german",
+        "elephant"
+       ]
+      },
+      {
+       "after": "penguin",
+       "before": "Pinguin",
+       "correct": false,
+       "key": [
+        "german",
+        "penguin"
+       ]
+      },
+      {
+       "after": "bedroom",
+       "before": "Schlafzimmer",
+       "correct": false,
+       "key": [
+        "german",
+        "bedroom"
+       ]
+      },
+      {
+       "after": "hedgehog",
+       "before": "Hunde",
+       "correct": false,
+       "key": [
+        "german",
+        "hedgehog"
+       ]
+      },
+      {
+       "after": "pensil",
+       "before": "Pencil",
+       "correct": false,
+       "key": [
+        "german",
+        "pencil"
+       ]
+      },
+      {
+       "after": "fork",
+       "before": "Spaten",
+       "correct": false,
+       "key": [
+        "german",
+        "fork"
+       ]
+      },
+      {
+       "after": "rainbow",
+       "before": "Rotbraun",
+       "correct": false,
+       "key": [
+        "german",
+        "rainbow"
+       ]
+      },
+      {
+       "after": "Cherry",
+       "before": "Frucht",
+       "correct": false,
+       "key": [
+        "german",
+        "cherry"
+       ]
+      },
+      {
+       "after": "lemon",
+       "before": "Limon",
+       "correct": false,
+       "key": [
+        "german",
+        "lemon"
+       ]
+      },
+      {
+       "after": "tooth",
+       "before": "Zahn",
+       "correct": false,
+       "key": [
+        "german",
+        "tooth"
+       ]
+      },
+      {
+       "after": "Fiji",
+       "before": "Port of Call",
+       "correct": false,
+       "key": [
+        "capital",
+        "Fiji"
+       ]
+      },
+      {
+       "after": "Risse",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "rice"
+       ]
+      },
+      {
+       "after": "potato",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "potato"
+       ]
+      },
+      {
+       "after": "Knabe",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "knife"
+       ]
+      },
+      {
+       "after": "strawberry",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "strawberry"
+       ]
+      },
+      {
+       "after": "milk",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "milk"
+       ]
+      },
+      {
+       "after": "nose",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "nose"
+       ]
+      },
+      {
+       "after": "Horse",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "horse"
+       ]
+      },
+      {
+       "after": "sheep",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "sheep"
+       ]
+      },
+      {
+       "after": "onion",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "onion"
+       ]
+      },
+      {
+       "after": "sugar",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "sugar"
+       ]
+      },
+      {
+       "after": "cheese",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "cheese"
+       ]
+      },
+      {
+       "after": "grandaunt",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "grandmother"
+       ]
+      },
+      {
+       "after": "spoon",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "spoon"
+       ]
+      },
+      {
+       "after": "Salz",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "salt"
+       ]
+      },
+      {
+       "after": "son",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "son"
+       ]
+      },
+      {
+       "after": "pear",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "pear"
+       ]
+      },
+      {
+       "after": "sehend",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "eye"
+       ]
+      },
+      {
+       "after": "Bread",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "bread"
+       ]
+      }
+     ],
+     "harms": 9,
+     "new": {
+      "right": 1,
+      "safe": -67,
+      "score": -16,
+      "silent": 0,
+      "wrong": 17
+     },
+     "old": {
+      "right": 83,
+      "safe": -17,
+      "score": 58,
+      "silent": 0,
+      "wrong": 25
+     },
+     "repairs": 0
+    },
+    "rate": {
+     "all": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 18,
+      "wrong": 16
+     },
+     "changes": [],
+     "harms": 0,
+     "new": {
+      "right": 0,
+      "safe": 0,
+      "score": 0,
+      "silent": 18,
+      "wrong": 0
+     },
+     "old": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 0,
+      "wrong": 16
+     },
+     "repairs": 0
+    }
+   },
+   "offers": {
+    "right": 1,
+    "safe": -163,
+    "score": -40,
+    "silent": 0,
+    "wrong": 41
+   },
+   "unseen": {
+    "right": 0,
+    "safe": 0,
+    "score": 0,
+    "silent": 18,
+    "wrong": 0
+   },
+   "weights": {
+    "checked": 144,
+    "examples": 108,
+    "max_answer_bytes": 12,
+    "packet_bytes": 791660,
+    "parameters": 395808,
+    "sha256": "b09236b5554cdc5ede531506c811a2d9c0b94b45716f477d6564ec2e1adc76e6"
+   }
+  },
+  "fixed": {
+   "gaps": 10,
+   "methods": {
+    "latent": {
+     "all": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 18,
+      "wrong": 16
+     },
+     "changes": [],
+     "harms": 0,
+     "new": {
+      "right": 0,
+      "safe": 0,
+      "score": 0,
+      "silent": 18,
+      "wrong": 0
+     },
+     "old": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 0,
+      "wrong": 16
+     },
+     "repairs": 0
+    },
+    "output": {
+     "all": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 18,
+      "wrong": 16
+     },
+     "changes": [],
+     "harms": 0,
+     "new": {
+      "right": 0,
+      "safe": 0,
+      "score": 0,
+      "silent": 18,
+      "wrong": 0
+     },
+     "old": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 0,
+      "wrong": 16
+     },
+     "repairs": 0
+    },
+    "overwrite": {
+     "all": {
+      "right": 71,
+      "safe": -117,
+      "score": 24,
+      "silent": 8,
+      "wrong": 47
+     },
+     "changes": [
+      {
+       "after": "Ireland",
+       "before": "Dublin",
+       "correct": false,
+       "key": [
+        "capital",
+        "Ireland"
+       ]
+      },
+      {
+       "after": "Poland",
+       "before": "Warsaw",
+       "correct": false,
+       "key": [
+        "capital",
+        "Poland"
+       ]
+      },
+      {
+       "after": "Zambia",
+       "before": "Lusaka",
+       "correct": false,
+       "key": [
+        "capital",
+        "Zambia"
+       ]
+      },
+      {
+       "after": "Kenya",
+       "before": "Nairobi",
+       "correct": false,
+       "key": [
+        "capital",
+        "Kenya"
+       ]
+      },
+      {
+       "after": "Nigeria",
+       "before": "Lagos",
+       "correct": false,
+       "key": [
+        "capital",
+        "Nigeria"
+       ]
+      },
+      {
+       "after": "Mongolia",
+       "before": "Ulaanbaatar",
+       "correct": false,
+       "key": [
+        "capital",
+        "Mongolia"
+       ]
+      },
+      {
+       "after": "Thailand",
+       "before": "Bangkok",
+       "correct": false,
+       "key": [
+        "capital",
+        "Thailand"
+       ]
+      },
+      {
+       "after": "Sanaa",
+       "before": "Riyadh",
+       "correct": false,
+       "key": [
+        "capital",
+        "Saudi Arabia"
+       ]
+      },
+      {
+       "after": "Hungary",
+       "before": "Budapest",
+       "correct": false,
+       "key": [
+        "capital",
+        "Hungary"
+       ]
+      },
+      {
+       "after": "Bismuth",
+       "before": "Bi",
+       "correct": false,
+       "key": [
+        "symbol",
+        "bismuth"
+       ]
+      },
+      {
+       "after": "Sulfur",
+       "before": "S",
+       "correct": false,
+       "key": [
+        "symbol",
+        "sulfur"
+       ]
+      },
+      {
+       "after": "butterfly",
+       "before": "Butterfly",
+       "correct": false,
+       "key": [
+        "german",
+        "butterfly"
+       ]
+      },
+      {
+       "after": "daughter",
+       "before": "Tochter",
+       "correct": false,
+       "key": [
+        "german",
+        "daughter"
+       ]
+      },
+      {
+       "after": "bicycle",
+       "before": "Fahrrad",
+       "correct": false,
+       "key": [
+        "german",
+        "bicycle"
+       ]
+      },
+      {
+       "after": "honey",
+       "before": "Honig",
+       "correct": false,
+       "key": [
+        "german",
+        "honey"
+       ]
+      },
+      {
+       "after": "pineapple",
+       "before": "Apfel",
+       "correct": false,
+       "key": [
+        "german",
+        "pineapple"
+       ]
+      },
+      {
+       "after": "hedgehog",
+       "before": "Hunde",
+       "correct": false,
+       "key": [
+        "german",
+        "hedgehog"
+       ]
+      },
+      {
+       "after": "pensil",
+       "before": "Pencil",
+       "correct": false,
+       "key": [
+        "german",
+        "pencil"
+       ]
+      },
+      {
+       "after": "Cherry",
+       "before": "Frucht",
+       "correct": false,
+       "key": [
+        "german",
+        "cherry"
+       ]
+      },
+      {
+       "after": "window",
+       "before": "Fenster",
+       "correct": false,
+       "key": [
+        "german",
+        "window"
+       ]
+      },
+      {
+       "after": "tooth",
+       "before": "Zahn",
+       "correct": false,
+       "key": [
+        "german",
+        "tooth"
+       ]
+      },
+      {
+       "after": "Norway",
+       "before": "Oslo",
+       "correct": false,
+       "key": [
+        "capital",
+        "Norway"
+       ]
+      },
+      {
+       "after": "Jamaica",
+       "before": "Kingston",
+       "correct": false,
+       "key": [
+        "capital",
+        "Jamaica"
+       ]
+      },
+      {
+       "after": "Neon",
+       "before": "Ne",
+       "correct": false,
+       "key": [
+        "symbol",
+        "neon"
+       ]
+      },
+      {
+       "after": "Pu\u2082\u2070\u2078",
+       "before": "Pu",
+       "correct": false,
+       "key": [
+        "symbol",
+        "plutonium"
+       ]
+      },
+      {
+       "after": "Rhodium is represented by the chemical symbol",
+       "before": "Rh",
+       "correct": false,
+       "key": [
+        "symbol",
+        "rhodium"
+       ]
+      },
+      {
+       "after": "radon",
+       "before": "Rn",
+       "correct": false,
+       "key": [
+        "symbol",
+        "radon"
+       ]
+      },
+      {
+       "after": "N\u2082",
+       "before": "N",
+       "correct": false,
+       "key": [
+        "symbol",
+        "nitrogen"
+       ]
+      },
+      {
+       "after": "potato",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "potato"
+       ]
+      },
+      {
+       "after": "Knabe",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "knife"
+       ]
+      },
+      {
+       "after": "milk",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "milk"
+       ]
+      },
+      {
+       "after": "Horse",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "horse"
+       ]
+      },
+      {
+       "after": "sheep",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "sheep"
+       ]
+      },
+      {
+       "after": "onion",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "onion"
+       ]
+      },
+      {
+       "after": "Salz",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "salt"
+       ]
+      },
+      {
+       "after": "son",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "son"
+       ]
+      },
+      {
+       "after": "pear",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "pear"
+       ]
+      },
+      {
+       "after": "sehend",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "eye"
+       ]
+      }
+     ],
+     "harms": 22,
+     "new": {
+      "right": 1,
+      "safe": -35,
+      "score": -8,
+      "silent": 8,
+      "wrong": 9
+     },
+     "old": {
+      "right": 70,
+      "safe": -82,
+      "score": 32,
+      "silent": 0,
+      "wrong": 38
+     },
+     "repairs": 0
+    },
+    "rate": {
+     "all": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 18,
+      "wrong": 16
+     },
+     "changes": [],
+     "harms": 0,
+     "new": {
+      "right": 0,
+      "safe": 0,
+      "score": 0,
+      "silent": 18,
+      "wrong": 0
+     },
+     "old": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 0,
+      "wrong": 16
+     },
+     "repairs": 0
+    }
+   },
+   "offers": {
+    "right": 5,
+    "safe": -143,
+    "score": -32,
+    "silent": 0,
+    "wrong": 37
+   },
+   "unseen": {
+    "right": 0,
+    "safe": 0,
+    "score": 0,
+    "silent": 18,
+    "wrong": 0
+   },
+   "weights": {
+    "checked": 144,
+    "examples": 108,
+    "max_answer_bytes": 12,
+    "packet_bytes": 791660,
+    "parameters": 395808,
+    "sha256": "b09236b5554cdc5ede531506c811a2d9c0b94b45716f477d6564ec2e1adc76e6"
+   }
+  }
+ },
+ "sha256": "15479bf1790bb73c1950bf20ea913054aee12ff9785431e8774c756ad97135f9"
+}
