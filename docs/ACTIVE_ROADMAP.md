@@ -2,11 +2,19 @@
 
 **29. Dezember 2026 · Gesamtplan ab [PT11BB](PT11BB_RESULTS.md)** · [Backlog](BACKLOG.md) · [Ausgangscommit](https://github.com/Griggelor/VibeWeights/commit/83fc00de0fdecd0c727ca2d71bdee670d0fc3759) · [Messlabor](COURSE11BB.md) · [Arbeitsteilung](#arbeitsteilung-im-projekt) · [Grundlagenforschung](#automatisierte-grundlagenforschung) · [Lokaler Assistent](#persönlicher-lokaler-assistent) · [Versuchsfolge](#nächste-entwicklungsschritte) · [Forschung](#forschung-und-übertragbarkeit) · [Gesamtnachweis](#gesamtnachweis) · [Bisherige Ergebnisse](#was-bereits-funktioniert)
 
+## PT12L, M und M3b · Ergebnisse und nächste Entscheidung
+
+**1. Januar 2027 · [PT12L und M](PT12L_RESULTS.md)** · Der Schüler prüft Vorschläge unabhängig und kann aus ganzen Qwen3-Antworten eine Rechenregel zusammensetzen. Für 3a+b gelangen bei acht Wirtsantworten 8/15 Durchgänge mit bis zu acht zusätzlichen Lehrurteilen und acht Kontrollen. Ein engeres lineares Modell war gleich erfolgreich. Die ersten beiden Originalblöcke liefen ohne vollständigen Wirt, lieferten auf der Übertragsaufgabe jedoch keinen Vorteil. Ein separat gelernter privater Kopf behielt alle 200 Entscheidungen mit drei ganzzahligen Gewichten.
+
+**Nächster Versuch PT12M5.** Der Symbiont soll mit wenig Hilfe zwischen unverändertem eigenem Kopf, direkter Regel, Ausdruckssuche und Wirtsabschnitt wählen. Auf neuen, auch nichtarithmetischen Regeln ohne bekannte Zerlegung messen. Kosten für Wirtskontakte, externe Urteile, lokale Suche und Fehlübernahmen getrennt erfassen. PT12M1 zur Teilung nur an nachweislich konkurrierenden Lernrichtungen prüfen. Vor einem weiteren Blockimport eine Aufgabe mit messbarem Zusatznutzen suchen. Weltbildkern und aktive Population bleiben unverändert. Cale optional.
+
+PT12M4 mit teilweisem Quellenentzug und PT12J zur allgemeinen Verdichtung bleiben offen. Die drei Koeffizienten des privaten Vergleichskopfs stammen aus den Antworten. Der Pilot liefert keinen Beleg dafür, Qwen3-Blöcke auf diese Größe reduzieren zu können.
+
 ## PT12M2 · Gezielte Rückfragen und Übernahme ganzer Blöcke · 1. Januar 2027
 
 [Git-Befunde, zwei Vorversuche und Folgeplan](PT12M2_BLOCK_SELECTION.md). In einer bekannten Familie mit exakt antwortendem Geber trennen höchstens vier adaptive Fragen 7.015 verschiedene Rechenfunktionen. Schon ein unbekannter Eingabefilter kann alle Fragen täuschen. Bei archivierten Qwen3-Antworten genügte für Addition auch ein fester Fragenplan. Für 3a+b blieb die Zelle bei ganzen Aufgaben ohne Erfolg.
 
-**PT12L bleibt zuerst.** Danach unter PT12M die Wirkung einzelner und mehrerer Qwen3-Blöcke durch selbst gewählte Gegenproben prüfen und nur die Anschlüsse versuchsweise lernen (M3). Übernahme mit Originalblock, eigenständige Gewichte und späteren Quellenentzug separat belegen (M4 mit PT11MB). Exakt identische Teile dürfen Speicher teilen. Für eine Ablösung müssen seltene Fähigkeiten auch direkt geprüft werden. Eltern reaktivierbar halten. PT12J bleibt bis zum Nachweis einer übertragbaren Fähigkeit zurückgestellt.
+**Damalige Planung vor PT12L.** Danach unter PT12M die Wirkung einzelner und mehrerer Qwen3-Blöcke durch selbst gewählte Gegenproben prüfen und nur die Anschlüsse versuchsweise lernen (M3). Übernahme mit Originalblock, eigenständige Gewichte und späteren Quellenentzug separat belegen (M4 mit PT11MB). Exakt identische Teile dürfen Speicher teilen. Für eine Ablösung müssen seltene Fähigkeiten auch direkt geprüft werden. Eltern reaktivierbar halten. PT12J bleibt bis zum Nachweis einer übertragbaren Fähigkeit zurückgestellt.
 
 ## PT12M1 · Teilung und Wiederverwendung von Neuronen · 1. Januar 2027
 
@@ -16,7 +24,7 @@
 
 **1. Januar 2027 · [PT12H, I und K](PT12I_RESULTS.md)** · Aus vollständigen zweistelligen Qwen3-Beispielen lernt ein abgekoppelter Schüler Addition bis 64 Stellen. Für 3a+b gelingt das Verfahren aus einzelnen Spalten. Nach acht lokalen Beispielen und bis zu acht binären Rückmeldungen steigen die vollständig richtigen Durchgänge für 3a+b von 7 auf 15 von 15. Eine feste Fragenreihenfolge ist günstiger. Kein Nachweis für allgemeine Denkfähigkeit, einen Vorteil der inneren Signale oder zunehmend bessere Wirtswahl.
 
-**Weiter mit [PT12L](BACKLOG.md#nächste-arbeitspakete).** Die Grenze des vorgegebenen Suchraums erkennen, bei widersprüchlichen Urteilen sicher abstufen und neue passende Verfahren jenseits der linearen Rechenzelle entwickeln. PT12J zur Verdichtung bleibt zurückgestellt. Weltbildkern und aktive Population unverändert. Cale optional.
+**Damaliger Plan für [PT12L](BACKLOG.md#nächste-arbeitspakete).** Die Grenze des vorgegebenen Suchraums erkennen, bei widersprüchlichen Urteilen sicher abstufen und neue passende Verfahren jenseits der linearen Rechenzelle entwickeln. PT12J zur Verdichtung bleibt zurückgestellt. Weltbildkern und aktive Population unverändert. Cale optional.
 
 ## PT12A bis G · 1. Januar 2027
 

@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT12K](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT12L](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT12M3b](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT12M5](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -47,6 +47,12 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 6. **Skalierung messen.** Übertragene Bytes, aktiven und ausgelagerten Speicher, Reserve, Lern- und Prüfzeit, Energie, Latenz, Auskünfte und Zahl der tatsächlich berechneten Köpfe getrennt erfassen. Bei wachsender Population auch selektives Laden und den Preis der Suche nach dem passenden Kopf prüfen.
 
 ## Einstieg für den nächsten Chat
+
+**1. Januar 2027 · [PT12L und M](PT12L_RESULTS.md)** · Der Schüler prüft Vorschläge unabhängig und kann aus ganzen Qwen3-Antworten eine Rechenregel zusammensetzen. Für 3a+b gelangen bei acht Wirtsantworten 8/15 Durchgänge mit bis zu acht zusätzlichen Lehrurteilen und acht Kontrollen. Ein engeres lineares Modell war gleich erfolgreich. Die ersten beiden Originalblöcke liefen ohne vollständigen Wirt, lieferten auf der Übertragsaufgabe jedoch keinen Vorteil. Ein separat gelernter privater Kopf behielt alle 200 Entscheidungen mit drei ganzzahligen Gewichten.
+
+**Nächster Versuch PT12M5.** Der Symbiont soll mit wenig Hilfe zwischen unverändertem eigenem Kopf, direkter Regel, Ausdruckssuche und Wirtsabschnitt wählen. Auf neuen, auch nichtarithmetischen Regeln ohne bekannte Zerlegung messen. Kosten für Wirtskontakte, externe Urteile, lokale Suche und Fehlübernahmen getrennt erfassen. PT12M1 zur Teilung nur an nachweislich konkurrierenden Lernrichtungen prüfen. Vor einem weiteren Blockimport eine Aufgabe mit messbarem Zusatznutzen suchen. Weltbildkern und aktive Population bleiben unverändert. Cale optional.
+
+### Vorherige Planung
 
 **1. Januar 2027 · [PT12M2](PT12M2_BLOCK_SELECTION.md)** · Gezielt zwischen möglichen Erklärungen unterscheiden. Nach PT12L in M3 eingefrorene Abschnitte mit privaten Anschlüssen testen. Erst M4 prüft den Betrieb ohne übernommene Blöcke, den Entzug einzelner Quellen und den Erhalt seltener Fähigkeiten. Die neue Messung mit wenigen Rückfragen gilt für eine bekannte Rechenfamilie.
 
