@@ -137,7 +137,7 @@ def detach(replies,keys):
                 checked=len(keys)),observed,packet
 
 
-def study(outdir=None):
+def study(outdir=None,prefix=""):
     labels,probes,prior,extra,unseen = course()
     def judge(o):
         if o.key not in probes:
@@ -145,7 +145,7 @@ def study(outdir=None):
         return ok(labels,o.key,o.answer)
     # Exam questions are never presented to either selection or training.
     keys = prior+extra+unseen
-    hosts = {name:read(name,labels) for name in HOSTS}
+    hosts = {name:read(name,labels,prefix+name) for name in HOSTS}
     blank = detach({},keys)[0]
     exposures = {}
     initial = {}

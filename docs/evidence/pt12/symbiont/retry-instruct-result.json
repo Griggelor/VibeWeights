@@ -1,0 +1,780 @@
+{
+ "audits": 26,
+ "overlap": 19,
+ "plans": {
+  "active": {
+   "gaps": 18,
+   "methods": {
+    "latent": {
+     "all": {
+      "right": 93,
+      "safe": 33,
+      "score": 78,
+      "silent": 18,
+      "wrong": 15
+     },
+     "changes": [
+      {
+       "after": "Suva",
+       "before": "Port of Call",
+       "correct": true,
+       "key": [
+        "capital",
+        "Fiji"
+       ]
+      }
+     ],
+     "harms": 0,
+     "new": {
+      "right": 0,
+      "safe": 0,
+      "score": 0,
+      "silent": 18,
+      "wrong": 0
+     },
+     "old": {
+      "right": 93,
+      "safe": 33,
+      "score": 78,
+      "silent": 0,
+      "wrong": 15
+     },
+     "repairs": 1
+    },
+    "output": {
+     "all": {
+      "right": 93,
+      "safe": 29,
+      "score": 77,
+      "silent": 17,
+      "wrong": 16
+     },
+     "changes": [
+      {
+       "after": "Salz",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "salt"
+       ]
+      }
+     ],
+     "harms": 0,
+     "new": {
+      "right": 1,
+      "safe": 1,
+      "score": 1,
+      "silent": 17,
+      "wrong": 0
+     },
+     "old": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 0,
+      "wrong": 16
+     },
+     "repairs": 0
+    },
+    "overwrite": {
+     "all": {
+      "right": 96,
+      "safe": -24,
+      "score": 66,
+      "silent": 0,
+      "wrong": 30
+     },
+     "changes": [
+      {
+       "after": "Tropfen",
+       "before": "Butterfly",
+       "correct": false,
+       "key": [
+        "german",
+        "butterfly"
+       ]
+      },
+      {
+       "after": "Schwur",
+       "before": "Schwester",
+       "correct": false,
+       "key": [
+        "german",
+        "sister"
+       ]
+      },
+      {
+       "after": "Ellenbogen",
+       "before": "Schulter",
+       "correct": true,
+       "key": [
+        "german",
+        "elbow"
+       ]
+      },
+      {
+       "after": "Ofen",
+       "before": "K\u00fcche",
+       "correct": false,
+       "key": [
+        "german",
+        "kitchen"
+       ]
+      },
+      {
+       "after": "Hunde",
+       "before": "Hase",
+       "correct": false,
+       "key": [
+        "german",
+        "donkey"
+       ]
+      },
+      {
+       "after": "Bikes",
+       "before": "Fahrrad",
+       "correct": false,
+       "key": [
+        "german",
+        "bicycle"
+       ]
+      },
+      {
+       "after": "Huhn",
+       "before": "Schwein",
+       "correct": false,
+       "key": [
+        "german",
+        "goat"
+       ]
+      },
+      {
+       "after": "Pfefferbeere",
+       "before": "Apfel",
+       "correct": false,
+       "key": [
+        "german",
+        "pineapple"
+       ]
+      },
+      {
+       "after": "Gras",
+       "before": "Kartoffel",
+       "correct": false,
+       "key": [
+        "german",
+        "grape"
+       ]
+      },
+      {
+       "after": "Cow",
+       "before": "Schwein",
+       "correct": false,
+       "key": [
+        "german",
+        "cow"
+       ]
+      },
+      {
+       "after": "Pferd",
+       "before": "Pinguin",
+       "correct": false,
+       "key": [
+        "german",
+        "penguin"
+       ]
+      },
+      {
+       "after": "Pfeil",
+       "before": "Pencil",
+       "correct": false,
+       "key": [
+        "german",
+        "pencil"
+       ]
+      },
+      {
+       "after": "Fischbein",
+       "before": "Spaten",
+       "correct": false,
+       "key": [
+        "german",
+        "fork"
+       ]
+      },
+      {
+       "after": "R\u00f6ntgen",
+       "before": "Rotbraun",
+       "correct": false,
+       "key": [
+        "german",
+        "rainbow"
+       ]
+      },
+      {
+       "after": "Cherry",
+       "before": "Frucht",
+       "correct": false,
+       "key": [
+        "german",
+        "cherry"
+       ]
+      },
+      {
+       "after": "Lemme",
+       "before": "Limon",
+       "correct": false,
+       "key": [
+        "german",
+        "lemon"
+       ]
+      },
+      {
+       "after": "Suva",
+       "before": "Port of Call",
+       "correct": true,
+       "key": [
+        "capital",
+        "Fiji"
+       ]
+      },
+      {
+       "after": "Risse",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "rice"
+       ]
+      },
+      {
+       "after": "Pflanze",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "potato"
+       ]
+      },
+      {
+       "after": "Knabe",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "knife"
+       ]
+      },
+      {
+       "after": "Scherenz",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "strawberry"
+       ]
+      },
+      {
+       "after": "Milch",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "milk"
+       ]
+      },
+      {
+       "after": "Nase",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "nose"
+       ]
+      },
+      {
+       "after": "Hors",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "horse"
+       ]
+      },
+      {
+       "after": "Schwein",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "sheep"
+       ]
+      },
+      {
+       "after": "Onkorn",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "onion"
+       ]
+      },
+      {
+       "after": "Zucker",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "sugar"
+       ]
+      },
+      {
+       "after": "Schinken",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "cheese"
+       ]
+      },
+      {
+       "after": "Eltern",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "grandmother"
+       ]
+      },
+      {
+       "after": "Spinnwand",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "spoon"
+       ]
+      },
+      {
+       "after": "Salz",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "salt"
+       ]
+      },
+      {
+       "after": "Sohn",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "son"
+       ]
+      },
+      {
+       "after": "Pfeffer",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "pear"
+       ]
+      },
+      {
+       "after": "Augen",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "eye"
+       ]
+      },
+      {
+       "after": "Brot",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "bread"
+       ]
+      }
+     ],
+     "harms": 4,
+     "new": {
+      "right": 6,
+      "safe": -42,
+      "score": -6,
+      "silent": 0,
+      "wrong": 12
+     },
+     "old": {
+      "right": 90,
+      "safe": 18,
+      "score": 72,
+      "silent": 0,
+      "wrong": 18
+     },
+     "repairs": 2
+    },
+    "rate": {
+     "all": {
+      "right": 93,
+      "safe": 33,
+      "score": 78,
+      "silent": 18,
+      "wrong": 15
+     },
+     "changes": [
+      {
+       "after": "Suva",
+       "before": "Port of Call",
+       "correct": true,
+       "key": [
+        "capital",
+        "Fiji"
+       ]
+      }
+     ],
+     "harms": 0,
+     "new": {
+      "right": 0,
+      "safe": 0,
+      "score": 0,
+      "silent": 18,
+      "wrong": 0
+     },
+     "old": {
+      "right": 93,
+      "safe": 33,
+      "score": 78,
+      "silent": 0,
+      "wrong": 15
+     },
+     "repairs": 1
+    }
+   },
+   "offers": {
+    "right": 13,
+    "safe": -103,
+    "score": -16,
+    "silent": 0,
+    "wrong": 29
+   },
+   "unseen": {
+    "right": 0,
+    "safe": 0,
+    "score": 0,
+    "silent": 18,
+    "wrong": 0
+   },
+   "weights": {
+    "checked": 144,
+    "examples": 108,
+    "max_answer_bytes": 12,
+    "packet_bytes": 791660,
+    "parameters": 395808,
+    "sha256": "07bb5ebfc6e4fac3f52fc0f41195e5d8468c7da4ab6dfbb163146ef7cd71b4e9"
+   }
+  },
+  "fixed": {
+   "gaps": 10,
+   "methods": {
+    "latent": {
+     "all": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 18,
+      "wrong": 16
+     },
+     "changes": [],
+     "harms": 0,
+     "new": {
+      "right": 0,
+      "safe": 0,
+      "score": 0,
+      "silent": 18,
+      "wrong": 0
+     },
+     "old": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 0,
+      "wrong": 16
+     },
+     "repairs": 0
+    },
+    "output": {
+     "all": {
+      "right": 93,
+      "safe": 29,
+      "score": 77,
+      "silent": 17,
+      "wrong": 16
+     },
+     "changes": [
+      {
+       "after": "Salz",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "salt"
+       ]
+      }
+     ],
+     "harms": 0,
+     "new": {
+      "right": 1,
+      "safe": 1,
+      "score": 1,
+      "silent": 17,
+      "wrong": 0
+     },
+     "old": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 0,
+      "wrong": 16
+     },
+     "repairs": 0
+    },
+    "overwrite": {
+     "all": {
+      "right": 95,
+      "safe": 3,
+      "score": 72,
+      "silent": 8,
+      "wrong": 23
+     },
+     "changes": [
+      {
+       "after": "Abuja",
+       "before": "Lagos",
+       "correct": true,
+       "key": [
+        "capital",
+        "Nigeria"
+       ]
+      },
+      {
+       "after": "Tropfen",
+       "before": "Butterfly",
+       "correct": false,
+       "key": [
+        "german",
+        "butterfly"
+       ]
+      },
+      {
+       "after": "Bikes",
+       "before": "Fahrrad",
+       "correct": false,
+       "key": [
+        "german",
+        "bicycle"
+       ]
+      },
+      {
+       "after": "Pfefferbeere",
+       "before": "Apfel",
+       "correct": false,
+       "key": [
+        "german",
+        "pineapple"
+       ]
+      },
+      {
+       "after": "Pfeil",
+       "before": "Pencil",
+       "correct": false,
+       "key": [
+        "german",
+        "pencil"
+       ]
+      },
+      {
+       "after": "Cherry",
+       "before": "Frucht",
+       "correct": false,
+       "key": [
+        "german",
+        "cherry"
+       ]
+      },
+      {
+       "after": "Pflanze",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "potato"
+       ]
+      },
+      {
+       "after": "Knabe",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "knife"
+       ]
+      },
+      {
+       "after": "Milch",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "milk"
+       ]
+      },
+      {
+       "after": "Hors",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "horse"
+       ]
+      },
+      {
+       "after": "Schwein",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "sheep"
+       ]
+      },
+      {
+       "after": "Onkorn",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "onion"
+       ]
+      },
+      {
+       "after": "Salz",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "salt"
+       ]
+      },
+      {
+       "after": "Sohn",
+       "before": null,
+       "correct": true,
+       "key": [
+        "german",
+        "son"
+       ]
+      },
+      {
+       "after": "Pfeffer",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "pear"
+       ]
+      },
+      {
+       "after": "Augen",
+       "before": null,
+       "correct": false,
+       "key": [
+        "german",
+        "eye"
+       ]
+      }
+     ],
+     "harms": 1,
+     "new": {
+      "right": 3,
+      "safe": -25,
+      "score": -4,
+      "silent": 8,
+      "wrong": 7
+     },
+     "old": {
+      "right": 92,
+      "safe": 28,
+      "score": 76,
+      "silent": 0,
+      "wrong": 16
+     },
+     "repairs": 1
+    },
+    "rate": {
+     "all": {
+      "right": 93,
+      "safe": 33,
+      "score": 78,
+      "silent": 18,
+      "wrong": 15
+     },
+     "changes": [
+      {
+       "after": "Abuja",
+       "before": "Lagos",
+       "correct": true,
+       "key": [
+        "capital",
+        "Nigeria"
+       ]
+      }
+     ],
+     "harms": 0,
+     "new": {
+      "right": 0,
+      "safe": 0,
+      "score": 0,
+      "silent": 18,
+      "wrong": 0
+     },
+     "old": {
+      "right": 93,
+      "safe": 33,
+      "score": 78,
+      "silent": 0,
+      "wrong": 15
+     },
+     "repairs": 1
+    }
+   },
+   "offers": {
+    "right": 29,
+    "safe": -23,
+    "score": 16,
+    "silent": 0,
+    "wrong": 13
+   },
+   "unseen": {
+    "right": 0,
+    "safe": 0,
+    "score": 0,
+    "silent": 18,
+    "wrong": 0
+   },
+   "weights": {
+    "checked": 144,
+    "examples": 108,
+    "max_answer_bytes": 12,
+    "packet_bytes": 791660,
+    "parameters": 395808,
+    "sha256": "b09236b5554cdc5ede531506c811a2d9c0b94b45716f477d6564ec2e1adc76e6"
+   }
+  }
+ },
+ "sha256": "4ed0c7c8507cd51f312378ca110e00742ace9fc0ff9e21911a860877f88328ab"
+}

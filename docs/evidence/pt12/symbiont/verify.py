@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 
+import follow
 import check
 import study
 
@@ -27,6 +28,15 @@ def verify():
         result = study.study(path)
         if json.loads(json.dumps(result))!=json.loads((study.HERE/'results.json').read_bytes()):
             raise ValueError('replay differs from recorded decisions')
+        repeated = study.study(prefix='repeat/')
+        if result!=repeated:
+            raise ValueError('repeated Qwen3 inference changed outcome')
+        for capture,filename in (('chat','follow'),('retry-instruct','retry-instruct-result'),
+                                  ('retry-base','retry-base-result')):
+            again = follow.follow(path,capture)
+            reference_file = study.HERE/(filename+'.json')
+            if json.loads(json.dumps(again))!=json.loads(reference_file.read_bytes()):
+                raise ValueError('follow-up mismatch '+capture)
         for pair,answers in reference.items():
             raw = (path/(pair.replace('>','-to-')+'.vw')).read_bytes()
             if study.cold(raw,old+extra)!=answers:

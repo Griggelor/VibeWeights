@@ -22,7 +22,7 @@ def update(previous,index,asked,offers,audits,method):
     return answers
 
 
-def follow(root):
+def follow(root,capture="chat"):
     truth,probes,prior,extra,unseen = study.course()
     keys = prior+extra
     original = (root/'base-to-instruct.vw').read_bytes()
@@ -38,10 +38,12 @@ def follow(root):
         raise ValueError('unexpected question plan')
     active,fixed = plan['active'],plan['fixed']
     pool = set(active+fixed)
-    raw = (study.HERE/'chat.json').read_bytes()
-    if json.loads(raw)['protocol']!='PT12F-chat':
+    name = {'chat':'instruct','retry-instruct':'instruct','retry-base':'base'}[capture]
+    protocol = 'PT12F-chat' if capture=='chat' else 'PT12G-examples'
+    raw = (study.HERE/(capture+'.json')).read_bytes()
+    if json.loads(raw)['protocol']!=protocol:
         raise ValueError('wrong capture')
-    offers = study.read('instruct',pool.union(probes),'chat')
+    offers = study.read(name,pool.union(probes),capture)
     def feedback(o):
         if o.key not in probes:
             raise ValueError('unauthorized feedback')
@@ -62,7 +64,7 @@ def follow(root):
                 state,answers,packet = study.detach(answers,keys+unseen)
                 row['weights'] = state
                 row['unseen'] = study.evaluate(truth,unseen,answers)
-                (root/(name+'.vw')).write_bytes(packet)
+                (root/(capture+'-'+name+'.vw')).write_bytes(packet)
             measured = study.measure(truth,filled,blank,previous,answers)
             measured['changes'] = [dict(key=k,before=previous[k],after=answers[k],
                          correct=study.ok(truth,k,answers[k])) for k in keys if previous[k]!=answers[k]]
@@ -72,4 +74,4 @@ def follow(root):
 
 
 if __name__=='__main__':
-    print(json.dumps(follow(Path(sys.argv[1])),indent=1,sort_keys=True,ensure_ascii=True))
+    print(json.dumps(follow(Path(sys.argv[1]),*sys.argv[2:]),indent=1,sort_keys=True,ensure_ascii=True))
