@@ -2,6 +2,20 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## PT11LM bis LX · 1. Januar 2027
+
+**1. Januar 2027 · PT11LM bis LX** · [Zwölf Schritte und Nachbau](COURSE11LM.md) · [3.375 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/53123018632) · [Messinventar](evidence/pt11/guard11lm/index.json) · [Archivprüfung](https://github.com/Griggelor/VibeWeights/actions/runs/53124320871) · [Windows und Ubuntu](https://github.com/Griggelor/VibeWeights/actions/runs/53123153103)
+
+**Weiter mit [PT11LY](BACKLOG.md#nächste-arbeitspakete).** Die Gefahr für frühere Fähigkeiten vor dem Übernehmen eines lokalen Updates schätzen. Am Unterricht messen, was ohne die Änderung verloren und mit ihr neu gewonnen würde. Feste Prüfungen vom Lernen ausschließen. Alle bisherigen Alphabetgruppen, GoEmotions-Aufteilungen und Bildziehungen als Entwicklungsdaten behandeln. Weltbildkern und aktive Population unverändert. Cale optional.
+
+1. [LM, LN und LQ](PT11LM_RESULTS.md) trennen Vergessen und Neuerwerb. Die gelernte Auswahl rettet bei den Textaufgaben eine alte Antwort und gewinnt eine neue weniger. Bei passenden Buchstabengewichten 1.010 statt 966 Treffer während der Lehre und 440 statt 433 danach. Neulehre mit passenden Originaldaten bleibt stärker.
+2. [LO, LP und LS](COURSE11LM.md) erlauben versionierte Beiträge, Neustart und Einzelentzug nach zehn weiteren Lektionen. Der Entzug wirkt auf den neu berechneten Kopf. Alte Kopien bleiben nutzbar. Doppelte Teilrichtungen unterschiedlicher Beiträge bleiben offen.
+3. [LT](PT11LT_RESULTS.md) prüft Geber an eigenen Beispielen. [LV bis LX](PT11LV_RESULTS.md) lernen die Aufnahmeregel aus früheren Schulen. Gegen die Kalibrierung nur ein Treffer mehr im Unterricht, einer weniger am Schluss. Bei fremden Quellen neun laufende Treffer unter lokal. Periodische Gegenprüfung verkleinert die Lücke auf sechs, einfacher Stopp auf fünf. Keine allgemeine Überlegenheit.
+
+Im Projektstamm `python -I -S -B -W error docs/evidence/pt11/guard11lm/verify.py` ausführen. [Testpaket LU](COURSE11LM.md#testpaket) mit 110 Dateien, 291 Tests und drei integrierten Demos. Nach Einrichtung mit `Test.cmd` oder `python -I -B -W error selftest.py` starten. LV bis LX liegen separat im Repository.
+
+Ausgang [fbfce66](https://github.com/Griggelor/VibeWeights/commit/fbfce665d009854e8ef4b2aa36a9ec153f877e49). Die [Versuchsfolge](COURSE11LM.md) dokumentiert Annahmen, getrennte Implementierung und Gegenrechnung, Material, Grenzen und alle Kontrollläufe. Bei LV brachen zwei unvollständige Buchstabenreservierungen ab. Erst die vorab vollständig geprüfte mengenabhängige Entnahme gelang. Eine falsche Dateiangabe beim Hochladen wurde korrigiert und das Ergebnis mit fester Prüfsumme wiederholt. LX ist eine nachträgliche Auswertung derselben Entscheidungen. Keine neue Stichprobe.
+
 ## PT11KX bis LL · 31. Dezember 2026
 
 **31. Dezember 2026 · PT11KX bis LL** · [15 Entwicklungsstufen und Nachbau](COURSE11KX.md) · [Lernmodule](https://github.com/Griggelor/VibeWeights/commit/f673d9d3f4d508f2034afba6fa42c4e045a82479) · [3.339 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/53039027327) · [Messinventar](evidence/pt11/peer11kx/index.json) · [Archivprüfung](https://github.com/Griggelor/VibeWeights/actions/runs/53041270096) · [Windows und Ubuntu](PT11LI_RESULTS.md)
