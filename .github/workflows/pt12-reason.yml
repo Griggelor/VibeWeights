@@ -1,10 +1,11 @@
-name: PT12I and K independent transfer
+name: PT12L and M detached learning
 on:
   push:
     branches: [research/pt11bo-inquiry]
     paths:
       - '.github/workflows/pt12-reason.yml'
       - 'docs/evidence/pt12/reason/**'
+      - 'docs/evidence/pt12/guard/**'
       - 'src/vibeweights/*12.py'
       - 'tests/test_*12.py'
   workflow_dispatch:
@@ -31,14 +32,17 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5
-      - run: python -B -W error -m unittest test_symbiont12 test_host_choice12 test_induce12 test_discover12 test_auxiliary12 test_reason12 test_practice12
+      - run: python -B -W error -m unittest test_symbiont12 test_host_choice12 test_induce12 test_discover12 test_auxiliary12 test_reason12 test_practice12 test_carry12 test_guard12 test_abstain12 test_compose12
       - run: python -B -W error docs/evidence/pt12/reason/test_exams.py
       - run: python -B -W error docs/evidence/pt12/reason/test_splits.py
       - run: python -B -W error docs/evidence/pt12/reason/verify.py
+      - run: python -B -W error docs/evidence/pt12/guard/guard_study.py
+      - run: python -B -W error docs/evidence/pt12/guard/transfer.py
+      - run: python -B -W error docs/evidence/pt12/guard/budget.py
       - run: python -B -W error docs/evidence/pt12/reason/package.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: student-${{ matrix.os }}
-          path: VibeWeights-PT12K.zip
+          path: VibeWeights-PT12M.zip
           retention-days: 10
           if-no-files-found: error

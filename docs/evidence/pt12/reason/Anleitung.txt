@@ -1,33 +1,42 @@
-VibeWeights PT12K | Zwei Verfahren und eine eigene Unterrichtsstunde
+VibeWeights PT12M | Lernen ohne laufenden Wirt
 
-ZIP vollständig entpacken. Python 3.12 genügt. Start.cmd unter Windows
-oder im entpackten Ordner auf allen Systemen
+Vollständig entpacken. Python 3.12 genügt. Unter Windows Start.cmd
+öffnen oder im entpackten Ordner ausführen
 python -I -S -B -X utf8 console.py
 
-Die Eingabe A 99999 1 fragt eine Addition ab. A wurde allein aus 96
-vollständigen zweistelligen Qwen3-Base-Antworten abgeleitet. Leserichtung,
-Gewichte, Rückkopplung und Zustandsteiler wurden gesucht.
+1. Gib transfer ein. Der Schüler erhält acht gespeicherte ganze Antworten
+von Qwen3-0.6B, stellt eigene Rückfragen und durchläuft acht Gegenproben.
+Die Ja/Nein-Antworten stammen von einem externen Rechner, der beim
+Paketbau die Beispiele bewertete. Die Konsole wiederholt die Suche.
+D 12345 678 fragt die daraus gelernte Verknüpfung ab. Erwartet wird 37713.
+Das ist ein ausgewählter erfolgreicher Versuch. Bei acht Wirtsantworten
+gelangen mit dieser Methode acht von 15 Durchgängen für diese Regel.
 
-B 12345 678 fragt nach dem Dreifachen der ersten Zahl plus der zweiten.
-Links die erste Regel nach acht einzelnen Unterrichtsschritten von Qwen3-Base,
-rechts nach sechs binären Urteilen. Dies ist ein ausgewählter anschaulicher
-Fehlerfall. Die übrigen Versuche stehen im Forschungsbericht.
-Mit demo wiederholst du die Suche ab diesem Fehlerstand. Unterricht.json
-enthält die acht Lehrantworten und sechs Bestätigungsbits. A und B
-funktionieren auch bei entfernter Unterricht.json.
+2. A 99999 1 fragt eine Addition ab. A entstand aus 96 ganzen
+zweistelligen Qwen3-Base-Antworten. B 12345 678 zeigt dieselbe Aufgabe
+wie D mit dem früheren Verfahren aus einzelnen Spalten. Links vor, rechts
+nach sechs Rückfragen. Mit demo wird dieser Verlauf wiederholt.
+A, B und D funktionieren auch ohne Unterricht.json und Transfer.json.
+Die Befehle demo und transfer benötigen ihre jeweiligen Unterrichtsdaten.
 
-Mit lernen kannst du eine neue Regel C unterrichten. Denke dir zum Beispiel
-die erste Zahl plus dreimal die zweite. Bestätige jede Vermutung mit j oder n.
-Der Schüler wählt die nächste Frage selbst, bis er die Varianten unterschieden
-hat oder sein Fragenvorrat erschöpft ist. Leere Eingabe bricht ab.
-Danach C 12050 99 ausprobieren. C gilt nur für die laufende Sitzung.
-Der Schüler vertraut deinem Urteil. Unpassende Regeln oder Irrtümer können
-falsche Ergebnisse liefern, selbst wenn nur noch ein Kandidat übrig ist.
+3. U 4 5 1 fragt das eigenständige Neuron nach dem Übertrag von 4, 5
+und dem eingehenden Übertrag 1. Ändere die letzte Zahl in 0 und vergleiche.
+Die drei Koeffizienten stehen in Uebertrag.bin. Der Prüfsummenvergleich
+umfasst alle Lernstände. Die Zerlegung in einzelne Ziffern ist vorgegeben.
 
-Das Labor arbeitet offline und speichert keine Eingaben. Es unterstützt
-nichtnegative ganze Zahlen ohne führende Nullen. Die Familie der möglichen
-Verfahren und das Dezimalsystem sind vorgegeben. Der Versuch demonstriert
-begrenztes Regellernen. Er belegt weder freies Denken noch einen allgemeinen
-Rechner. Keine sensiblen oder kritischen Berechnungen darauf stützen.
+4. Mit lernen kannst du eine eigene Regel C unterrichten. Denke dir
+beispielsweise die erste Zahl plus dreimal die zweite. Bestätige mit j
+oder verneine mit n. Enter bricht ab. Die Konsole prüft neue Längen
+und übernimmt nur nach eindeutiger Auswahl und acht Bestätigungen.
+C 12050 99 ergibt bei dieser Regel 12347. Bei zuvor ungeprüften
+Stellenzahlen folgen drei Gegenproben. C gilt nur in dieser Sitzung.
+Eine abgelehnte Lektion lässt das zuletzt angenommene C bestehen.
 
-https://github.com/Griggelor/VibeWeights/blob/research/pt11bo-inquiry/docs/PT12I_RESULTS.md
+Für C steht die bisherige lineare Ziffernzelle bereit. D nutzt die neue
+Suche mit bis zu zwei vorgegebenen Rechenoperationen pro Ausdruck.
+Nur nichtnegative ganze Zahlen ohne führende Nullen eingeben.
+Falsche Urteile und unentdeckte Grenzen können zu falschen Ergebnissen
+führen. Das Forschungsprogramm speichert keine Eingaben. Es enthält
+keine Qwen-Gewichte und setzt weder GPU noch Netzwerk voraus.
+
+https://github.com/Griggelor/VibeWeights/blob/research/pt11bo-inquiry/docs/PT12L_RESULTS.md
