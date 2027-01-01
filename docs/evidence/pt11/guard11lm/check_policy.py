@@ -47,7 +47,8 @@ def schools(raw):
         return (256 * np.eye(16, dtype=np.int64)[values]).reshape(6, n, 256)
 
     for f in range(36):
-        native, foreign = draw(f, 44), draw(f+6, 10)
+        first = f if f<24 else 2*f-24
+        native, foreign = draw(first, 44), draw(first+6, 10)
         if f < 24:
             if not (np.array_equal(native, prior[f][0]) and np.array_equal(foreign, prior[f][1])):
                 raise ValueError(f'LV differs from earlier reservation at school {f}')
