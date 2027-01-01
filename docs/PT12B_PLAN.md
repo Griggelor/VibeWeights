@@ -1,0 +1,21 @@
+# PT12B bis E · Vor Auswertung der Wirtsantworten
+
+[Material und Aufteilung](PT12_PLAN.md) · Vor dem ersten Einlesen der Resultate festgelegt. PT12A erfasst sämtliche Antworten für gepaarte Gegenversuche vorab. Der Lerner sieht nur die jeweiligen Angebote. Die Gewichte des Wirts bleiben während der Abfrage unverändert. Damit kann eine adaptive Entscheidung über die nächste Kontrolle durch schrittweises Freigeben bereits berechneter Antworten nachgestellt werden.
+
+## B · Eigenes Wissen
+
+Die ersten 24 Unterrichtseinträge pro Fach für den ersten Wirt, danach dieselben und 18 neue je Fach für den zweiten Wirt. Eine Antwort ist die erste Zeile ohne äußere Leerzeichen. Eine leere Antwort gilt beim Wirt als nicht gelöst und ist kein Vorschlag. Das erste Gedächtnis lernt zunächst alle nicht leeren Antworten ohne Filter, um den späteren Wechsel für alle Wege mit demselben Vorwissen zu messen. Die Kontrollen trainieren die Auswahl, niemals die Fakten. Der Schüler darf seine eigenen bisherigen Antworten erneut abfragen. Die Eingaben sind durch Fach und englischen Gegenstand bezeichnet. Vollständige Frageformulierungen sind eine separate Bedienschicht.
+
+## C · Selektive Übernahme
+
+Die Hauptregel trainiert je Wirt eine Prognose der Richtigkeit aus den 36 Kontrollurteilen. Merkmale sind das Fach, drei Abstände der beiden höchsten Tokenwerte (erster, kleinster und mittlerer über alle generierten Schritte, jeweils g/(1+g)), Abschluss innerhalb des Budgets sowie beide komprimierten inneren Zustände. Ridge mit konstantem Term, Fachindikatoren, den vier Ausgabemerkmalen und je einem normierten Vektor pro Schicht. Strafe 1 auf alle Koeffizienten, Ziele −1 und +1. Die genaue Position der wirtsinternen Achsen muss zwischen den beiden Modellen nicht übereinstimmen. Nur die erlernten Bewertungen werden direkt verglichen. Modellnamen, erwartete Stärke und tatsächlich korrekte Lösungen bleiben außen vor.
+
+Bei Konflikten und neuen Angeboten nur bei positiver Prognose sowie strikt besserer Bewertung als bisher annehmen. Bisherige Kenntnisse bleiben bei Zweifel verfügbar. Zusätzlich vergleichen wir Festhalten, immer den letzten Vorschlag annehmen, alle fehlenden ergänzen, direkte Wahl nach erstem Tokenabstand, die empirische fachweise Trefferquote (Schwelle über 50 %), identische Ridge ohne Aktivierungen und mit pro Fach zyklisch um einen Eintrag verschobenen Aktivierungen. Bisher fehlende Antworten konkurrieren mit null. Bei gleicher Antwort bisherige behalten. Am Ende alle fachlichen Wirkungen auch nach dem Neustart überprüfen.
+
+## D · Mit Erfahrung über den neuen Wirt nachlernen
+
+Nach 3, 6 und 12 bezahlten Urteilen je Fach des zweiten Wirts zusätzlich die Entwicklung der Hauptregel und des Vergleichs ohne Aktivierungen messen. Erste drei Fragen in festgelegter Reihenfolge. Wahl der weiteren Fragen aus dem übrigen Kontrollvorrat nach kleinster absoluter geschätzter Sicherheit, bei Gleichstand die frühere, Neufit nach jeder Antwort. Gegen fest vorgegebene Reihenfolge bei gleichem Budget. Bei zwölf Fragen müssen beide Folgen dasselbe ergeben. Die spätere Punktzahl wird dem Lernenden nicht rückgemeldet. Die adaptive Wahl kennt dabei bereits die Merkmale möglicher Kontrollfragen, spart deshalb keine Wirtsrechnungen. Separater Zusatzversuch mit drei gemischten Angeboten, in denen der sonst verkürzte Wirt in jeweils einem Fach vollständige Antworten des anderen Checkpoints liefert. Die Mischung ist ein kontrollierter Eingriff. Der Schüler erhält keine Kennung über das fachweise Umschalten.
+
+## E · Unabhängigkeit
+
+Pro ursprünglichem und folgendem Wirt den für die Hauptregel gebildeten Endstand gegen das beabsichtigte Antwortverhalten prüfen. Gebildete Gewichte einschließlich korrekter und falscher Lerninhalte, belegte Bytes und Unbekannte getrennt berichten. Nur Gewichte und unabhängiger Leser im neuen Prozess. Gegenproben mit leerem Schüler und vertauschten Zuordnungen. Eine optimierte Speicherung erst nach dem Nachweis des eigenen Abrufs untersuchen. Zahlen vor der Ausführung der Lesefunktion getrennt von tatsächlichen Erfolgen aus den gespeicherten Gewichten ausweisen. Die Reihenfolge und Gegenangebote sind abhängig, kein Mehrfachzählen als unabhängige Bestätigung.
