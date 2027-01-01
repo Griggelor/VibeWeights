@@ -10,7 +10,7 @@ from experiment import school, trial
 SOURCE = '2b89f3602cf768d3c8355267d2f13f2417809e101fc2b5ceee10db19a60de6e2'
 
 
-def split(raw):
+def split(raw, schools=12):
     labels,attr = [],[]
     for line in raw.splitlines():
         key,*numbers = line.split(b',')
@@ -37,7 +37,7 @@ def split(raw):
             del remaining[:size]
             out[k,np.arange(size)[:,None],16*np.arange(16)+values] = 256
         return out
-    for f in range(12):
+    for f in range(schools):
         yield take(f,44),take(f+6,10)
 
 
