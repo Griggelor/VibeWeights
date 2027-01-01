@@ -60,13 +60,13 @@ jobs:
           export PYTHONPATH=.:src:scripts
           python -B -W error "$d/policy.py" "$RUNNER_TEMP/letters.data" > "$RUNNER_TEMP/lv.json"
           python -I -B -W error "$d/check_policy.py" "$RUNNER_TEMP/letters.data" "$RUNNER_TEMP/lv.json"
-          sha256sum "$RUNNER_TEMP/lv.json"
+          echo "a2e745b6db3fce4aa4298453bf51417c9f2f3d11269cd4b4f29e30aa48e46c02  $RUNNER_TEMP/lv.json" | sha256sum --check
           if test -f "$d/lv.json"; then
             cmp "$d/lv.json" "$RUNNER_TEMP/lv.json"
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: result-lv
-          path: ${{ runner.temp }}/lt.json
+          path: ${{ runner.temp }}/lv.json
           retention-days: 10
           if-no-files-found: error
