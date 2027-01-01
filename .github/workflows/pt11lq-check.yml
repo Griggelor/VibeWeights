@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/pt11lq-check.yml'
       - 'docs/evidence/pt11/guard11lm/letters.py'
+      - 'docs/evidence/pt11/guard11lm/reference.py'
+      - 'docs/evidence/pt11/guard11lm/check_letters.py'
+      - 'docs/evidence/pt11/guard11lm/experiment.py'
       - 'docs/evidence/pt11/guard11lm/lq.json'
       - 'src/vibeweights/retention11lm.py'
   workflow_dispatch:
@@ -36,3 +39,19 @@ jobs:
           unzip -p letters.zip letter-recognition.data > letters.data
           sha256sum letters.data
           wc -l letters.data
+      - name: First alphabet transfer and independent spectral controls
+        run: |
+          d=docs/evidence/pt11/guard11lm
+          export PYTHONPATH=.:src:scripts
+          python -B -W error "$d/letters.py" "$RUNNER_TEMP/letters.data" > "$RUNNER_TEMP/lq.json"
+          python -I -B -W error "$d/check_letters.py" "$RUNNER_TEMP/letters.data" "$RUNNER_TEMP/lq.json"
+          sha256sum "$RUNNER_TEMP/lq.json"
+          if test -f "$d/lq.json"; then
+            cmp "$d/lq.json" "$RUNNER_TEMP/lq.json"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: result-lq
+          path: ${{ runner.temp }}/lq.json
+          retention-days: 10
+          if-no-files-found: error
