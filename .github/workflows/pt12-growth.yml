@@ -1,0 +1,47 @@
+name: PT12N offline growth and removal
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt12-growth.yml'
+      - 'docs/evidence/pt12/growth/**'
+      - 'src/vibeweights/*12.py'
+      - 'tests/test_*12.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      PYTHONPATH: ${{ matrix.os == 'windows-latest' && '.;src;scripts;tests' || '.:src:scripts:tests' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - run: python -B -W error docs/evidence/pt12/growth/examiner.py
+      - run: python -B -W error docs/evidence/pt12/growth/study.py
+      - run: python -B -W error docs/evidence/pt12/growth/active_study.py
+      - run: python -B -W error docs/evidence/pt12/growth/continuity.py
+      - run: python -B -W error docs/evidence/pt12/growth/compact.py
+      - run: python -B -W error docs/evidence/pt12/growth/challenge_test.py
+      - run: python -B -W error docs/evidence/pt12/growth/specialize_test.py
+      - run: python -B -W error docs/evidence/pt12/growth/package.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: growth-${{ matrix.os }}
+          path: VibeWeights-PT12N.zip
+          retention-days: 10
+          if-no-files-found: error

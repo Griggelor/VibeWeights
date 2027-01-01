@@ -1,0 +1,76 @@
+VibeWeights PT12N – Vier Lehrmodelle, ein abgekoppelter Schüler
+
+Das ZIP vollständig entpacken. Python 3.12 genügt. Unter Windows
+Start.cmd öffnen oder im entpackten Ordner ausführen
+python -I -S -B -X utf8 lab.py
+
+Jede Eingabe besteht aus sechs Nullen und Einsen. Die Reihenfolge ist
+Rot, Blau, Grün, Gelb, Weiß, Schwarz. Eine Eins bedeutet eingeschaltet.
+Beispielsweise schaltet 101100 die Farben Rot, Grün und Gelb ein.
+
+Jeder Kopf beantwortet seine eigene Frage. Rechts im Status stehen
+die Herkunft des aktiven Kopfes, sein Verfahren und die Zahl richtiger
+Entscheidungen auf acht Kontrollfällen. Das ist keine Erfolgsgarantie.
+Die angezeigten Regeln helfen beim Prüfen. Der Modellaufruf erhält
+nur die sechs Eingabewerte. Ein Kopf kann falsch liegen oder fehlen.
+
+stufe 0   ohne Beiträge starten
+stufe 1   Qwen
+stufe 2   Qwen und Phi
+stufe 3   zusätzlich Granite
+stufe 4   zusätzlich Gemma
+ohne phi  Beiträge von Phi aus der aktuellen Auswahl entfernen
+alle      ursprüngliche Auswahl wiederherstellen
+status    Übersicht erneut anzeigen
+Enter     beenden
+
+Weitere Quellennamen sind qwen, granite und gemma. Vergleiche dieselbe
+Eingabe vor und nach einem Wechsel. Entfernen und Wiederherstellen
+verwenden die archivierten Angebote der früheren Lernläufe. Es erfolgt
+kein Live-Training. Die Eingaben bleiben ungespeichert.
+
+student.json enthält nur die gewählten eigenen Gewichte. ledger.json
+enthält die zur Wiederherstellung benötigten eigenen Alternativen und
+Kontrollzahlen. Das Paket enthält weder die vier Wirtsmodelle noch
+die Aufnahmen oder einen Lösungsschlüssel. Das Rechenlabor PT12M
+bleibt separat nutzbar.
+
+Die folgenden Befehle zeigen zusätzlich die Gewichte nach aktiver
+Auswahl der eigenen Fragen. Zu jeder Aufgabe kamen je Lernstufe
+bis zu zwei extern geprüfte Ja/Nein-Antworten hinzu.
+
+wachstum 1    nach Qwen
+wachstum 2    nach Qwen und Phi
+wachstum 3    nach Qwen, Phi und Granite
+wachstum 4    nach allen vier Quellen nacheinander
+gemeinsam    vier Quellen zu Beginn, dann bis zu acht Rückfragen
+
+Diese fünf Stände stehen in Lernwege.json. Daneben zeigt die
+Startansicht mit dem Befehl alle die frühere Kopfauswahl mit festen
+Kontrollen. Der Befehl ohne ist nur dort und unter stufe verfügbar.
+Die Namen bei wachstum beschreiben die Abfolge des Unterrichts.
+Ein Name dort belegt keinen individuellen Beitrag zur richtigen Antwort.
+
+teilen    Nachlernen mit bis zu zwölf Antworten pro Aufgabe. Bei
+          Widerspruch wächst eine Verzweigung. Sie wird für die
+          Auswertung in einen Kopf zurückgerechnet.
+
+Eigener Unterricht
+Mit lernen kannst du einen zusätzlichen Kopf tatsächlich trainieren.
+Denke dir vorher eine feste Regel aus. Zum Beispiel soll bei Grün
+der weiße Schalter zählen, sonst der rote. Beantworte die selbst
+gewählten Rückfragen zum jeweils eingeblendeten Muster mit 1 oder 0.
+Eine leere Antwort bricht den Unterricht ab und behält den alten Kopf.
+Prüfe anschließend neue Muster. Die letzte Zeile zeigt deine Regel.
+
+Der Vorrat umfasst einfache Schwellwerte, Paarbeziehungen und die
+Auswahl zwischen zwei Schaltern über einen dritten. Außerhalb dieses
+Vorrats kann es zu Widersprüchen oder falschen Verallgemeinerungen
+kommen. Der Unterricht nutzt keine Wirte und keine vorbereiteten
+Lösungen. Er unterscheidet mögliche Funktionen über alle 64 Eingaben.
+Das ist ein eigener Demonstrationsmodus ohne das feste Prüfset der Studie.
+
+speichern legt nur die Gewichte des eigenen Kopfes als MeinKopf.json im
+entpackten Ordner ab. Vorhandene Dateien werden nie überschrieben.
+laden stellt den Kopf wieder her. Ohne speichern geht er beim Beenden
+verloren. Die übrigen Befehle ändern die Beispielköpfe der Studie.

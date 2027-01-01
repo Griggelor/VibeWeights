@@ -68,7 +68,7 @@ def run(hosts):
     return result
 
 
-if __name__=='__main__':
+def read_hosts():
     hosts = {}
     for name in s.SOURCES:
         data = (ROOT/(name+'.json')).read_bytes()
@@ -79,7 +79,11 @@ if __name__=='__main__':
                 obj['meta']['sha256']!=s.read(name)['meta']['sha256']):
             raise ValueError('changed observations')
         hosts[name] = obj
-    raw = g.encode(run(hosts))+b'\n'
+    return hosts
+
+
+if __name__=='__main__':
+    raw = g.encode(run(read_hosts()))+b'\n'
     path = ROOT/'result.json'
     if sys.argv[1:]==['--record']:
         path.write_bytes(raw)
