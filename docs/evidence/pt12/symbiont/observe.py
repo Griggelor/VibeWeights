@@ -25,7 +25,7 @@ def prompts(path):
     return [(d,q,PREFIX[d]+q+' ->') for d,q in keys]
 
 
-def observe(name, path):
+def observe(name, path, make_prompts=None):
     import torch
     import transformers
     from huggingface_hub import snapshot_download
@@ -53,7 +53,7 @@ def observe(name, path):
     depth = len(model.model.layers)
     print(repo,rev,depth,torch.__version__,transformers.__version__,flush=True)
     records = []
-    items = prompts(path)
+    items = prompts(path) if make_prompts is None else make_prompts(tokenizer,path)
     # Fixed random projection. Same matrix for both sites and every checkpoint.
     rng = torch.Generator().manual_seed(12001)
     proj = torch.randn(model.config.hidden_size,96,generator=rng)
