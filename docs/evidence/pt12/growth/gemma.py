@@ -6,14 +6,15 @@ from pathlib import Path
 import platform
 import subprocess
 import tempfile
+import tarfile
 import time
 
 MODEL = "google/gemma-4-E2B-it-qat-q4_0-gguf"
 FILE = "gemma-4-E2B_q4_0-it.gguf"
 REV = "347eef722ec7f151f37d1ef0b5c7c77d8de4efcb"
 SHA = "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634"
-# ggml-org/llama.cpp v1.3.0
-COMMIT = "f1abd29bce8675f9c57a8d970e8a520b37f87b2a"
+# ggml-org/llama.cpp b13895
+COMMIT = "af9545a50850bd6ccde01ff25f4b419139dacd29"
 CONTEXT = 512
 
 HELPER = r"""
@@ -26,6 +27,7 @@ HELPER = r"""
 
 int main(int argc, char **argv) {
     if (argc != 4) return 1;
+    ggml_backend_load_all_from_path(".");
     llama_backend_init();
     auto mp = llama_model_default_params();
     mp.n_gpu_layers = 0;
@@ -100,7 +102,7 @@ def collect(prompts):
     start = time.monotonic()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        env = dict(PATH="/usr/bin:/bin", HOME=tmp, GIT_CONFIG_NOSYSTEM="1",
+        env = dict(PATH=os.environ["PATH"], HOME=tmp, GIT_CONFIG_NOSYSTEM="1",
                    GIT_TERMINAL_PROMPT="0", LC_ALL="C", OMP_NUM_THREADS=str(threads))
 
         def run(*cmd, stdin=None, capture=False):
@@ -113,15 +115,24 @@ def collect(prompts):
         run("git", "checkout", "--detach", COMMIT)
         if run("git", "rev-parse", "HEAD", capture=True).decode().strip() != COMMIT:
             raise RuntimeError("Unexpected llama.cpp revision")
-        run("cmake", "-S", ".", "-B", "build", "-DCMAKE_BUILD_TYPE=Release",
-            "-DBUILD_SHARED_LIBS=ON", "-DGGML_NATIVE=ON", "-DGGML_BACKEND_DL=OFF",
-            "-DLLAMA_BUILD_COMMON=OFF", "-DLLAMA_BUILD_TESTS=OFF", "-DLLAMA_BUILD_TOOLS=OFF",
-            "-DLLAMA_BUILD_EXAMPLES=OFF", "-DLLAMA_BUILD_SERVER=OFF")
-        run("cmake", "--build", "build", "--target", "llama", "-j", str(threads))
+        asset = "llama-b13895-bin-ubuntu-x64.tar.gz"
+        digest = "81ceae9d635a396eb11a4e4d57249a70f5a59861aa32b8f43ff191abae753ae3"
+        run("curl", "-q", "--proto", "=https", "-fsSL", "--retry", "3", "--max-time", "180",
+            "-o", asset, "https://github.com/ggml-org/llama.cpp/releases/download/b13895/"+asset)
+        with (root/asset).open('rb') as stream:
+            if hashlib.file_digest(stream,'sha256').hexdigest()!=digest:
+                raise RuntimeError('Unexpected runtime SHA-256')
+        with tarfile.open(root/asset) as archive:
+            archive.extractall(root/'dist',filter='data')
+        lib = next((root/'dist').rglob('libllama.so*')).parent
+        for f in lib.glob('*.so*'):
+            (root/f.name).symlink_to(f.resolve())
         (root / "score.cpp").write_text(HELPER)
-        env["LD_LIBRARY_PATH"] = str(root / "build/bin")
+        env["LD_LIBRARY_PATH"] = str(root)
+        llama = next(lib.glob('libllama.so*'))
+        ggml = next(lib.glob('libggml.so*'))
         run("g++", "-std=c++17", "-Iinclude", "-Iggml/include", "score.cpp",
-            "-Lbuild/bin", "-lllama", "-o", "score")
+            str(llama),str(ggml),"-Wl,-rpath-link,.", "-o", "score")
         built = time.monotonic()
         run("curl", "-q", "--proto", "=https", "-fsSL", "--retry", "3",
             "--max-time", "600", "-o", FILE,
