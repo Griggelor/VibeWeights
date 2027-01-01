@@ -28,8 +28,8 @@ umfasst alle Lernstände. Die Zerlegung in einzelne Ziffern ist vorgegeben.
 beispielsweise die erste Zahl plus dreimal die zweite. Bestätige mit j
 oder verneine mit n. Enter bricht ab. Die Konsole prüft neue Längen
 und übernimmt nur nach eindeutiger Auswahl und acht Bestätigungen.
-C 12050 99 ergibt bei dieser Regel 12347. Bei zuvor ungeprüften
-Stellenzahlen folgen drei Gegenproben. C gilt nur in dieser Sitzung.
+C 12050 99 ergibt bei dieser Regel 12347. Bei jeder erstmals abgefragten
+Stellenzahl folgen drei Stichproben. Auch danach sind Fehler möglich. C gilt nur in dieser Sitzung.
 Eine abgelehnte Lektion lässt das zuletzt angenommene C bestehen.
 
 Für C steht die bisherige lineare Ziffernzelle bereit. D nutzt die neue

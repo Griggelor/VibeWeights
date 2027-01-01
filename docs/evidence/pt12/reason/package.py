@@ -112,8 +112,8 @@ def check():
         session = g.teach(None,[],check_guess,review=check_guess,budget=80)
         if session['status']!='accepted':
             raise ValueError('teaching failed')
-        live = run(['lernen',*answers,'C 12050 99'])
-        if live[-1]!='C 12347':
+        live = run(['lernen',*answers,'C 12050 99','j','j','j','C 12050 99'])
+        if live[-2:]!=['C 12347','C 12347']:
             raise ValueError('manual lesson mismatch')
         # A failed second teaching attempt leaves the old session value untouched.
         failed = []
@@ -124,9 +124,21 @@ def check():
         refused = g.teach(session['cell'],[],truncate,review=truncate)
         if refused['status']=='accepted':
             raise ValueError('bad lesson accepted')
-        live = run(['lernen',*answers,'lernen',*failed,'C 12050 99','C 1000000000000 1','n'])
+        live = run(['lernen',*answers,'lernen',*failed,'C 12050 99','j','j','j','C 1000000000000 1','n'])
         if not any('C 12347' in s for s in live) or 'Keine Ausgabe' not in live[-1]:
             raise ValueError('rollback or extrapolation failure')
+        # Both one-digit admission probes have a zero. The first-use probe must not.
+        special = []
+        def short(x,y,z):
+            yes = int(x)+int(y)+int(0<int(x)<10 and 0<int(y)<10)==int(z)
+            special.append('j' if yes else 'n')
+            return yes
+        initial = g.teach(None,[],short,review=short)
+        if initial['status']!='accepted' or g.extend(initial['cell'],1,set(),short):
+            raise ValueError('bad boundary fixture')
+        live = run(['lernen',*special[:-1],'C 2 3',special[-1]])
+        if 'Keine Ausgabe' not in live[-1] or 'C 5' in live:
+            raise ValueError('admission controls leaked into first-use review')
         print(NAME,sha256(Path(NAME).read_bytes()).hexdigest(),len(cases)+len(task),'whole answers, 200 carry decisions',
               len(answers),'one-bit reviews for C')
 

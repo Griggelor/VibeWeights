@@ -40,9 +40,9 @@ def manual(cells):
         print('Keine Übernahme. Regel nicht eindeutig oder Kontrolle fehlgeschlagen.')
         return
     cells['C'] = trial['cell']
-    cells['widths'] = {max(len(q['a']),len(q['b'])) for q in trial['checks']}
+    cells['widths'] = set()  # Admission examples never count as first-use checks.
     print('C gilt versuchsweise bis zum Beenden. Eingabe zum Beispiel C 12050 99')
-    print('Bei einer neuen Stellenzahl folgen drei weitere Gegenproben.')
+    print('Bei jeder erstmals verwendeten Stellenzahl folgen drei Stichproben.')
 
 
 def transfer(cells):
@@ -93,8 +93,10 @@ def main():
         if line.lower() in ('demo','lernen','transfer'):
             try:
                 {'demo':teach,'lernen':manual,'transfer':transfer}[line.lower()](cells)
-            except InterruptedError:
+            except (InterruptedError, EOFError):
                 print('Abgebrochen. Bisheriger Stand bleibt bestehen.')
+            except FileNotFoundError:
+                print('Unterrichtsdaten fehlen. Die gelernten Regeln bleiben verfügbar.')
             continue
         parts = line.upper().split()
         if len(parts)==4 and parts[0]=='U':
@@ -114,9 +116,11 @@ def main():
                 if not g.extend(cells[name],width,cells['widths'],feedback):
                     print('C bleibt für diese Länge ungeprüft. Keine Ausgabe.')
                     continue
-            except InterruptedError:
+            except (InterruptedError, EOFError):
                 print('Abgebrochen. Keine Ausgabe.')
                 continue
+            if width not in cells['widths']:
+                print('Drei Stichproben bestätigt. Weitere Fehler bleiben möglich.')
             cells['widths'].add(width)
         if name=='B':
             print('Vorher',r.predict(cells['vorher'],a,b) or '?','  |  Nachher',value or '?')
