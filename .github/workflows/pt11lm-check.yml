@@ -1,0 +1,65 @@
+name: PT11LM local retention and selective transfer
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt11lm-check.yml'
+      - 'docs/evidence/pt11/guard11lm/experiment.py'
+      - 'docs/evidence/pt11/guard11lm/reference.py'
+      - 'docs/evidence/pt11/guard11lm/test_reference.py'
+      - 'docs/evidence/pt11/guard11lm/lm.json'
+      - 'src/vibeweights/retention11lm.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Recover pinned original inputs
+        run: |
+          dir="$RUNNER_TEMP/requests"
+          mkdir "$dir"
+          for part in 1 2 3; do
+            curl --retry 3 -fsSL "https://storage.googleapis.com/gresearch/goemotions/data/full_dataset/goemotions_$part.csv" -o "$dir/goemotions_$part.csv"
+          done
+          for f in data_fulm.json domains.json; do
+            curl --retry 3 -fsSL "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/$f" -o "$dir/$f"
+          done
+          for f in train.csv test.csv categories.json; do
+            curl --retry 3 -fsSL "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/$f" -o "$dir/$f"
+          done
+          curl --retry 3 -fsSL "https://raw.githubusercontent.com/xliuhw/NLU-Evaluation-Data/f6071b496b17d71e6eb43f543af0707f4ff30557/AnnotatedData/NLU-Data-Home-Domain-Annotated-All.csv" -o "$dir/home.csv"
+          sha256sum "$dir"/*
+      - name: One-time transfer and independent SVD reconstruction
+        run: |
+          d=docs/evidence/pt11/guard11lm
+          export PYTHONPATH=.:src:scripts:docs/evidence/pt11/peer11kx
+          python -I -B -W error "$d/test_reference.py"
+          time python -B -W error "$d/experiment.py" "$RUNNER_TEMP/requests" > "$RUNNER_TEMP/lm.json"
+          time python -I -B -W error "$d/reference.py" "$RUNNER_TEMP/requests" "$RUNNER_TEMP/lm.json"
+          sha256sum "$RUNNER_TEMP/lm.json"
+          if test -f "$d/lm.json"; then
+            cmp "$d/lm.json" "$RUNNER_TEMP/lm.json"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: result-lm
+          path: ${{ runner.temp }}/lm.json
+          retention-days: 10
+          if-no-files-found: error
