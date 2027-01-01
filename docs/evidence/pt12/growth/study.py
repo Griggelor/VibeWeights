@@ -31,7 +31,7 @@ def read(name):
     return obj
 
 
-def evaluate_later(models):
+def evaluate_later(models, questions=TEST):
     # The evaluator gets only anonymous executable cells and unlabeled bit strings.
     runner = """import json,sys
 sys.path.insert(0,'.')
@@ -48,7 +48,7 @@ print(json.dumps(out))"""
         for mod in (g,h):
             shutil.copyfile(mod.__file__,dest/Path(mod.__file__).name)
         p = subprocess.run([sys.executable,'-I','-S','-B','-W','error','-c',runner],cwd=work,
-                input=g.encode([list(models.values()),TEST]),capture_output=True,check=True,timeout=60)
+                input=g.encode([list(models.values()),questions]),capture_output=True,check=True,timeout=60)
     return dict(zip(models,json.loads(p.stdout),strict=True))
 
 
