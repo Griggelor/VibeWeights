@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT11LX](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT11LY](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT12G](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT12H](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -47,6 +47,12 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 6. **Skalierung messen.** Übertragene Bytes, aktiven und ausgelagerten Speicher, Reserve, Lern- und Prüfzeit, Energie, Latenz, Auskünfte und Zahl der tatsächlich berechneten Köpfe getrennt erfassen. Bei wachsender Population auch selektives Laden und den Preis der Suche nach dem passenden Kopf prüfen.
 
 ## Einstieg für den nächsten Chat
+
+**1. Januar 2027 · [PT12A bis G](PT12_RESULTS.md)** · Zwei vollständige Qwen3-0.6B-Checkpoints und eine gekürzte Negativkontrolle. Beim Wechsel Base → nachtrainiert bleiben alle 57 alten Treffer erhalten. Von 54 neuen Aufgaben gelingen 35. Nach einer gezielten Korrektur aus einer zweiten Frageform folgen aus den abgekoppelten Gewichten 93 richtige, 15 falsche und 18 fehlende Antworten auf 126 Unterrichtsschlüssel. 18 ungelehrte Aufgaben bleiben offen. Innere Aktivierungen bei der Auswahl liefern keinen gesicherten Vorteil über die Fachquote. Keine allgemeine Fähigkeitsübernahme.
+
+**Weiter mit [PT12H](BACKLOG.md#nächste-arbeitspakete).** Die Auswahl beim Wechsel an neuen Aufgaben und wechselnder fachlicher Stärke aus verspäteten Urteilen verbessern. Getrennt prüfen, ob der Schüler aus inneren Zuständen eine übertragbare Fähigkeit lernt. PT11LY bis MC als zugehörige Prüfungen erhalten. Weltbildkern und aktive Population unverändert, Cale optional.
+
+### Vorheriger Übergabestand
 
 **1. Januar 2027 · PT11LM bis LX** · [Zwölf Schritte und Nachbau](COURSE11LM.md) · [3.375 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/53123018632) · [Messinventar](evidence/pt11/guard11lm/index.json) · [Archivprüfung](https://github.com/Griggelor/VibeWeights/actions/runs/53124320871) · [Windows und Ubuntu](https://github.com/Griggelor/VibeWeights/actions/runs/53123153103)
 

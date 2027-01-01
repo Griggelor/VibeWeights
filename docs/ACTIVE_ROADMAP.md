@@ -2,6 +2,14 @@
 
 **29. Dezember 2026 · Gesamtplan ab [PT11BB](PT11BB_RESULTS.md)** · [Backlog](BACKLOG.md) · [Ausgangscommit](https://github.com/Griggelor/VibeWeights/commit/83fc00de0fdecd0c727ca2d71bdee670d0fc3759) · [Messlabor](COURSE11BB.md) · [Arbeitsteilung](#arbeitsteilung-im-projekt) · [Grundlagenforschung](#automatisierte-grundlagenforschung) · [Lokaler Assistent](#persönlicher-lokaler-assistent) · [Versuchsfolge](#nächste-entwicklungsschritte) · [Forschung](#forschung-und-übertragbarkeit) · [Gesamtnachweis](#gesamtnachweis) · [Bisherige Ergebnisse](#was-bereits-funktioniert)
 
+## PT12A bis G · 1. Januar 2027
+
+**1. Januar 2027 · [PT12A bis G](PT12_RESULTS.md)** · Zwei vollständige Qwen3-0.6B-Checkpoints und eine gekürzte Negativkontrolle. Beim Wechsel Base → nachtrainiert bleiben alle 57 alten Treffer erhalten. Von 54 neuen Aufgaben gelingen 35. Nach einer gezielten Korrektur aus einer zweiten Frageform folgen aus den abgekoppelten Gewichten 93 richtige, 15 falsche und 18 fehlende Antworten auf 126 Unterrichtsschlüssel. 18 ungelehrte Aufgaben bleiben offen. Innere Aktivierungen bei der Auswahl liefern keinen gesicherten Vorteil über die Fachquote. Keine allgemeine Fähigkeitsübernahme.
+
+**Weiter mit [PT12H](BACKLOG.md#nächste-arbeitspakete).** Die Auswahl beim Wechsel an neuen Aufgaben und wechselnder fachlicher Stärke aus verspäteten Urteilen verbessern. Getrennt prüfen, ob der Schüler aus inneren Zuständen eine übertragbare Fähigkeit lernt. PT11LY bis MC als zugehörige Prüfungen erhalten. Weltbildkern und aktive Population unverändert, Cale optional.
+
+## Vorheriger Fahrplan
+
 **1. Januar 2027 · PT11LM bis LX** · [Zwölf Schritte und Nachbau](COURSE11LM.md) · [3.375 PT11-Tests und Studio](https://github.com/Griggelor/VibeWeights/actions/runs/53123018632) · [Messinventar](evidence/pt11/guard11lm/index.json) · [Archivprüfung](https://github.com/Griggelor/VibeWeights/actions/runs/53124320871) · [Windows und Ubuntu](https://github.com/Griggelor/VibeWeights/actions/runs/53123153103)
 
 **Weiter mit [PT11LY](BACKLOG.md#nächste-arbeitspakete).** Die Gefahr für frühere Fähigkeiten vor dem Übernehmen eines lokalen Updates schätzen. Am Unterricht messen, was ohne die Änderung verloren und mit ihr neu gewonnen würde. Feste Prüfungen vom Lernen ausschließen. Alle bisherigen Alphabetgruppen, GoEmotions-Aufteilungen und Bildziehungen als Entwicklungsdaten behandeln. Weltbildkern und aktive Population unverändert. Cale optional.

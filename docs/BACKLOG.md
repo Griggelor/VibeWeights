@@ -1,12 +1,22 @@
-# VibeWeights · Backlog nach PT11LX
+# VibeWeights · Backlog nach PT12G
 
-**1. Januar 2027 · Forschungsstand PT11LX** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
+**1. Januar 2027 · Forschungsstand PT12G** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
 
 [Ergebnisse BC bis BK](PT11BC_RESULTS.md) · [Nachbau](COURSE11BC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/807bd4995c402217ec4019968a8cd8d239e1aae2). 13 von 18 Vergleichsaufgaben sind im Pilotmaßstab untersucht. Ein Haken bezeichnet einen abgeschlossenen Versuch einschließlich negativer Befunde. Er ist keine Freigabe für die aktive Population. Alle fünf offenen Pakete haben erste Messergebnisse. Die [zweite Runde BL](PT11BL_RESULTS.md) vertieft vier der offenen Pakete. [Wiederholung](COURSE11BL.md) und [Protokolle](evidence/pt11/continuity11bl/) sind verfügbar. Die Prüfung des Laborzugangs ist als Teil von BK1 bestanden. Keine der fünf Gesamtaufgaben ist vollständig belegt.
 
 Die [Arbeitsteilung](ACTIVE_ROADMAP.md#arbeitsteilung-im-projekt) gilt für alle Aufgaben. In den Versuchsberichten Vorgaben des Projektinitiators, Beiträge von ChatGPT und selbst entstandene Fähigkeiten getrennt belegen.
 
 ## Nächste Arbeitspakete
+
+**1. Januar 2027 · [PT12A bis G](PT12_RESULTS.md)** · Zwei vollständige Qwen3-0.6B-Checkpoints und eine gekürzte Negativkontrolle. Beim Wechsel Base → nachtrainiert bleiben alle 57 alten Treffer erhalten. Von 54 neuen Aufgaben gelingen 35. Nach einer gezielten Korrektur aus einer zweiten Frageform folgen aus den abgekoppelten Gewichten 93 richtige, 15 falsche und 18 fehlende Antworten auf 126 Unterrichtsschlüssel. 18 ungelehrte Aufgaben bleiben offen. Innere Aktivierungen bei der Auswahl liefern keinen gesicherten Vorteil über die Fachquote. Keine allgemeine Fähigkeitsübernahme.
+
+**Weiter mit [PT12H](BACKLOG.md#nächste-arbeitspakete).** Die Auswahl beim Wechsel an neuen Aufgaben und wechselnder fachlicher Stärke aus verspäteten Urteilen verbessern. Getrennt prüfen, ob der Schüler aus inneren Zuständen eine übertragbare Fähigkeit lernt. PT11LY bis MC als zugehörige Prüfungen erhalten. Weltbildkern und aktive Population unverändert, Cale optional.
+
+- [ ] **PT12H · Verlässlichkeit über Wirte lernen.** Bei unabhängigen Aufgabengruppen und mehr als zwei echten Wirten mit wechselnden Stärken die bisherige Auswahl gegen Fachquote, niemals ändern, vollständige Neulehre und ein gelerntes Modell mit verzögertem Feedback prüfen. Ausgewählte und verworfene Angebote stichprobenartig bewerten. Schutz und Reparatur gemeinsam ausweisen. Schlüssel und Vertrauen über Neustart speichern, ohne alte Wirtsmessungen zu benötigen. PT11LY–MA einbeziehen.
+- [ ] **PT12I · Eigenständiger Transfer.** Enges, prüfbares Verfahren statt reiner Fakten lernen. Gleiche sichtbare Ausgaben, mit und ohne innere Lehrsignale sowie mit vertauschten Signalen. Nach Abkoppeln auf neuen Eingaben und nach einem weiteren Wirt prüfen. Kosten, Abdeckung und Schäden berichten.
+- [ ] **PT12J · Evolutionäre Verdichtung.** Erst nach stabilem eigenem Abruf Varianten nach korrekten Antworten, Fehlerrisiko, Erhalt, Speicher und Rechenaufwand vergleichen. Auch gegen einfache Tabelle, Quantisierung und dünne Matrizen. Auswahl nur auf Entwicklungsmaterial. Unabhängige Prüfung und Rückkehr zum Elternstand.
+
+### Zugehörige offene PT11-Arbeiten
 
 - [ ] **PT11LY · Schäden vor dem nächsten Update erkennen.** Vor dem Festschreiben der neuen Gewichte mit einer reversiblen Proberechnung und ohne spätere Prüflabels entscheiden. Vergleich gegen unveränderte Lehre, lokale Neulehre, kleinere Schritte, Einfrieren sowie [LM](PT11LM_RESULTS.md). Frühe, später verlorene und neu erworbene Fähigkeiten getrennt bewerten. Zeit und Speicher der Probe abrechnen.
 - [ ] **PT11LZ · Aussagekräftige Gegenfragen auswählen.** Nach [LX](PT11LV_RESULTS.md) aus bereits sichtbaren Konflikten lernen, wo sich beide Vorhersagen lohnen. Bei gleichem Abfragebudget gegen zufällige Auswahl, periodische Probe, dauerhaften Stopp, alle festen Fristen und ungebremste Übernahme messen. Unbeobachtete Folgen nicht als Nullerfolg lernen. Preis eins und vier vorab trennen.
