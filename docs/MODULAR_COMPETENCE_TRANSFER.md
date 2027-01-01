@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT12M3b](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT12M5](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT12N5](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT12N6](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -48,9 +48,13 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 
 ## Einstieg für den nächsten Chat
 
+**2. Januar 2027 · [PT12M5 und N1–N5](PT12N_RESULTS.md)** · Der private Schüler wurde mit 1.152 echten Messungen aus Qwen3, Phi, Granite und Gemma untersucht. Mit bis zu acht eigenen Rückfragen pro Aufgabe nacheinander 229/256 und auf einer zweiten Aufgabenserie 118/128. Das beste Einzelmodell kam auf 241/256 und 124/128. Ohne Wirte 235/256 und 112/128. Neue Verzweigung bei Widerspruch mit zusätzlichen Urteilen 256/256 und 128/128 bei zwölf bzw. 16 Antworten je Aufgabe. Das gelang auch ohne Wirte. Getrennte Quellen, Rücknahme und verdichtete private Gewichte sind erprobt. Die Aufgabenzuordnung und der Suchraum bleiben vorgegeben.
+
+**Weiter mit PT12N6.** Pro Aufgabe bei verdeckt wechselnder Wirtsstärke und wenigen Rückmeldungen zwischen weiterer Wirtsfrage, lokaler Gegenfrage und Behalten wählen. Verzögerte und falsche Rückmeldungen einbeziehen. Gegen stärksten Einzelwirt und eigenes Lernen unter vergleichbarem Aufwand prüfen. Keine generelle Übernahme. Weltbildkern und aktive Population unverändert. Cale optional.
+
 **1. Januar 2027 · [PT12L und M](PT12L_RESULTS.md)** · Der Schüler prüft Vorschläge unabhängig und kann aus ganzen Qwen3-Antworten eine Rechenregel zusammensetzen. Für 3a+b gelangen bei acht Wirtsantworten 8/15 Durchgänge mit bis zu acht zusätzlichen Lehrurteilen und acht Kontrollen. Ein engeres lineares Modell war gleich erfolgreich. Die ersten beiden Originalblöcke liefen ohne vollständigen Wirt, lieferten auf der Übertragsaufgabe jedoch keinen Vorteil. Ein separat gelernter privater Kopf behielt alle 200 Entscheidungen mit drei ganzzahligen Gewichten.
 
-**Nächster Versuch PT12M5.** Der Symbiont soll mit wenig Hilfe zwischen unverändertem eigenem Kopf, direkter Regel, Ausdruckssuche und Wirtsabschnitt wählen. Auf neuen, auch nichtarithmetischen Regeln ohne bekannte Zerlegung messen. Kosten für Wirtskontakte, externe Urteile, lokale Suche und Fehlübernahmen getrennt erfassen. PT12M1 zur Teilung nur an nachweislich konkurrierenden Lernrichtungen prüfen. Vor einem weiteren Blockimport eine Aufgabe mit messbarem Zusatznutzen suchen. Weltbildkern und aktive Population bleiben unverändert. Cale optional.
+**Bisheriger Auftrag PT12M5, teilweise untersucht.** Der Symbiont soll mit wenig Hilfe zwischen unverändertem eigenem Kopf, direkter Regel, Ausdruckssuche und Wirtsabschnitt wählen. Auf neuen, auch nichtarithmetischen Regeln ohne bekannte Zerlegung messen. Kosten für Wirtskontakte, externe Urteile, lokale Suche und Fehlübernahmen getrennt erfassen. PT12M1 zur Teilung nur an nachweislich konkurrierenden Lernrichtungen prüfen. Vor einem weiteren Blockimport eine Aufgabe mit messbarem Zusatznutzen suchen. Weltbildkern und aktive Population bleiben unverändert. Cale optional.
 
 ### Vorherige Planung
 

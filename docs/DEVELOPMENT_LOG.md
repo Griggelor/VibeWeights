@@ -2,6 +2,14 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## PT12M5 und PT12N1–N5 · 2. Januar 2027
+
+**2. Januar 2027 · [PT12M5 und N1–N5](PT12N_RESULTS.md)** · Der private Schüler wurde mit 1.152 echten Messungen aus Qwen3, Phi, Granite und Gemma untersucht. Mit bis zu acht eigenen Rückfragen pro Aufgabe nacheinander 229/256 und auf einer zweiten Aufgabenserie 118/128. Das beste Einzelmodell kam auf 241/256 und 124/128. Ohne Wirte 235/256 und 112/128. Neue Verzweigung bei Widerspruch mit zusätzlichen Urteilen 256/256 und 128/128 bei zwölf bzw. 16 Antworten je Aufgabe. Das gelang auch ohne Wirte. Getrennte Quellen, Rücknahme und verdichtete private Gewichte sind erprobt. Die Aufgabenzuordnung und der Suchraum bleiben vorgegeben.
+
+**Weiter mit PT12N6.** Pro Aufgabe bei verdeckt wechselnder Wirtsstärke und wenigen Rückmeldungen zwischen weiterer Wirtsfrage, lokaler Gegenfrage und Behalten wählen. Verzögerte und falsche Rückmeldungen einbeziehen. Gegen stärksten Einzelwirt und eigenes Lernen unter vergleichbarem Aufwand prüfen. Keine generelle Übernahme. Weltbildkern und aktive Population unverändert. Cale optional.
+
+[Ausgang](https://github.com/Griggelor/VibeWeights/commit/f6ac71d015cd320a7cca8361ed5c772aac9b08da) · [Plan vor der Aufnahme](PT12N_PLAN.md) · [Ergebnisse, Kosten, Tests und Fehlversuche](PT12N_RESULTS.md) · [Messdaten und Nachbau](evidence/pt12/growth/). Die erste Übernahmeregel mit festen Kontrollfragen blieb hinter lokalem Unterricht zurück. Die zweite Wirtsserie wurde erst nach Festlegung der aktiven Verfahren aufgenommen. Spätere Konfliktversuche separat explorativ. Messwerte nach Vereinheitlichung der Rechenreihenfolge verwenden. Alte Protokolle bleiben über die Historie erhalten.
+
 ## PT12L, M, M3 und M3b · 1. Januar 2027
 
 [Ausgang, Lernverfahren, vollständiger Vergleich und Nachbau](PT12L_RESULTS.md). PT12L sperrt uneindeutige oder durch zusätzliche Proben widerlegte Übernahmen. Eine spät einsetzende Änderung blieb in der Aufnahmeprüfung unsichtbar. In der Konsole deshalb neue Kontrolle bei Erstnutzung einer Stellenzahl. Der unabhängige Gegenfall mit zwei einstelligen Operanden ist im Paketselbsttest enthalten.
