@@ -27,4 +27,4 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install transformers==4.57.1 numpy==2.3.5 safetensors==0.6.2
-      - run: python -I -B docs/evidence/pt12/blocks/probe.py
+      - run: python -I -B docs/evidence/pt12/blocks/probe.py --sum

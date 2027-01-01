@@ -171,7 +171,7 @@ def features(net, random_net, ids):
     return data
 
 
-def prepare(directory, package):
+def prepare(directory, package, whole=False):
     from transformers import AutoTokenizer, Qwen3ForCausalLM
     for name in ['config.json','tokenizer_config.json','tokenizer.json','model.safetensors']:
         url = f'https://huggingface.co/Qwen/Qwen3-0.6B/resolve/{REV}/{name}'
@@ -216,15 +216,36 @@ def prepare(directory, package):
     def ask(i):
         if i not in answers:
             a,b = PAIRS[i]
-            prompt = (f'Output 1 if the sum is at least ten, otherwise 0.\n'
-                      f'{a}+{b}=\nOutput:')
-            inputs = tokenizer(prompt,return_tensors='pt')
-            logits = full(**inputs,use_cache=False,logits_to_keep=1).logits[0,0,tokens[:2]]
-            answers[i] = int(logits.argmax())
-            lengths.append(inputs.input_ids.numel())
+            if whole:
+                prompt = ('12 + 23 = 35\n81 + 49 = 130\n94 + 21 = 115\n'
+                          f'{a} + {b} =')
+                inputs = tokenizer(prompt, return_tensors='pt')
+                ids = inputs.input_ids
+                initial = ids.shape[1]
+                for _ in range(5):
+                    logits = full(input_ids=ids,use_cache=False,logits_to_keep=1).logits[0,0]
+                    lengths.append(ids.shape[1])
+                    nxt = int(logits.argmax())
+                    if nxt==tokenizer.eos_token_id:
+                        break
+                    ids = torch.cat([ids, torch.tensor([[nxt]])], dim=1)
+                    if '\n' in tokenizer.decode(ids[0,initial:]):
+                        break
+                raw = tokenizer.decode(ids[0,initial:]).split('\n')[0].strip()
+                if not raw.isascii() or not raw.isdecimal():
+                    raise ValueError(f'bad response {i} {raw!r}')
+                answers[i] = int(int(raw)>=10)
+                log('whole', i=i, response=raw)
+            else:
+                prompt = (f'Output 1 if the sum is at least ten, otherwise 0.\n'
+                          f'{a}+{b}=\nOutput:')
+                inputs = tokenizer(prompt,return_tensors='pt')
+                logits = full(**inputs,use_cache=False,logits_to_keep=1).logits[0,0,tokens[:2]]
+                answers[i] = int(logits.argmax())
+                lengths.append(inputs.input_ids.numel())
         return answers[i]
     heads = design(train,ask)
-    log('teacher', distinct=len(answers), logical=160, tokens=sum(lengths),
+    log('teacher', distinct=len(answers), logical=160, forwards=len(lengths), tokens=sum(lengths),
         correct=sum(truth(i)==v for i,v in answers.items()))
     saved = {k:{n:[torch.as_tensor(z) for z in p] for n,p in d.items()
                 if n in ('one','two')} for k,d in heads.items()}
@@ -251,7 +272,7 @@ if __name__ == '__main__':
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
     with torch.no_grad():
-        if len(sys.argv)>1:
+        if len(sys.argv)>1 and sys.argv[1]!='--sum':
             restart(Path(sys.argv[1]))
         else:
             log('start', torch=torch.__version__, transformers=transformers.__version__,
@@ -259,7 +280,7 @@ if __name__ == '__main__':
             with tempfile.TemporaryDirectory() as work:
                 package = Path(work)/'prefix.pt'
                 with tempfile.TemporaryDirectory() as path:
-                    expected = prepare(Path(path),package)
+                    expected = prepare(Path(path),package,whole='--sum' in sys.argv)
                 run = subprocess.run([sys.executable,'-I','-B',str(Path(__file__).resolve()),str(package)],
                     cwd=work,check=True,stdout=subprocess.PIPE,text=True,timeout=120)
                 print(run.stdout,end='')
