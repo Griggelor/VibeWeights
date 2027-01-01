@@ -1,6 +1,6 @@
 # Modulare, evolutionäre Kompetenzassimilation
 
-[Aktueller Einstieg nach PT12G](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT12H](BACKLOG.md#nächste-arbeitspakete)
+[Aktueller Einstieg nach PT12K](#einstieg-für-den-nächsten-chat) · [Offene Prüfungen ab PT12L](BACKLOG.md#nächste-arbeitspakete)
 
 **Projektentscheidung vom 26. Dezember 2026 nach PT11BO.** Der Projektinitiator hat die kumulative Entwicklung von Fähigkeiten zum zentralen Forschungsschwerpunkt erklärt. Die vier Stufen unten sind die vereinbarte Richtung. Die ersten Ergebnisse zu allen vier Stufen stehen unten. Die Stufen bezeichnen Forschungsnachweise, keine Freigaben.
 
@@ -47,6 +47,12 @@ Die Stufen ordnen Nachweise. Eine Hypothese aus einer späteren Stufe darf früh
 6. **Skalierung messen.** Übertragene Bytes, aktiven und ausgelagerten Speicher, Reserve, Lern- und Prüfzeit, Energie, Latenz, Auskünfte und Zahl der tatsächlich berechneten Köpfe getrennt erfassen. Bei wachsender Population auch selektives Laden und den Preis der Suche nach dem passenden Kopf prüfen.
 
 ## Einstieg für den nächsten Chat
+
+**1. Januar 2027 · [PT12H, I und K](PT12I_RESULTS.md)** · Aus vollständigen zweistelligen Qwen3-Beispielen lernt ein abgekoppelter Schüler Addition bis 64 Stellen. Für 3a+b gelingt das Verfahren aus einzelnen Spalten. Nach acht lokalen Beispielen und bis zu acht binären Rückmeldungen steigen die vollständig richtigen Durchgänge für 3a+b von 7 auf 15 von 15. Eine feste Fragenreihenfolge ist günstiger. Kein Nachweis für allgemeine Denkfähigkeit, einen Vorteil der inneren Signale oder zunehmend bessere Wirtswahl.
+
+**Weiter mit [PT12L](BACKLOG.md#nächste-arbeitspakete).** Die Grenze des vorgegebenen Suchraums erkennen, bei widersprüchlichen Urteilen sicher abstufen und neue passende Verfahren jenseits der linearen Rechenzelle entwickeln. PT12J zur Verdichtung bleibt zurückgestellt. Weltbildkern und aktive Population unverändert. Cale optional.
+
+### Vorherige Runde zum Faktenabruf
 
 **1. Januar 2027 · [PT12A bis G](PT12_RESULTS.md)** · Zwei vollständige Qwen3-0.6B-Checkpoints und eine gekürzte Negativkontrolle. Beim Wechsel Base → nachtrainiert bleiben alle 57 alten Treffer erhalten. Von 54 neuen Aufgaben gelingen 35. Nach einer gezielten Korrektur aus einer zweiten Frageform folgen aus den abgekoppelten Gewichten 93 richtige, 15 falsche und 18 fehlende Antworten auf 126 Unterrichtsschlüssel. 18 ungelehrte Aufgaben bleiben offen. Innere Aktivierungen bei der Auswahl liefern keinen gesicherten Vorteil über die Fachquote. Keine allgemeine Fähigkeitsübernahme.
 

@@ -1,6 +1,6 @@
-# VibeWeights · Backlog nach PT12G
+# VibeWeights · Backlog nach PT12K
 
-**1. Januar 2027 · Forschungsstand PT12G** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
+**1. Januar 2027 · Forschungsstand PT12K** · [Gesamtroadmap](ACTIVE_ROADMAP.md) · [PT11BB als Referenz](PT11BB_RESULTS.md) · [Diagnose vom 25. Dezember](DEVELOPMENT_LOG.md#sprachzugang-und-formatvorgaben)
 
 [Ergebnisse BC bis BK](PT11BC_RESULTS.md) · [Nachbau](COURSE11BC.md) · [Getesteter Code](https://github.com/Griggelor/VibeWeights/commit/807bd4995c402217ec4019968a8cd8d239e1aae2). 13 von 18 Vergleichsaufgaben sind im Pilotmaßstab untersucht. Ein Haken bezeichnet einen abgeschlossenen Versuch einschließlich negativer Befunde. Er ist keine Freigabe für die aktive Population. Alle fünf offenen Pakete haben erste Messergebnisse. Die [zweite Runde BL](PT11BL_RESULTS.md) vertieft vier der offenen Pakete. [Wiederholung](COURSE11BL.md) und [Protokolle](evidence/pt11/continuity11bl/) sind verfügbar. Die Prüfung des Laborzugangs ist als Teil von BK1 bestanden. Keine der fünf Gesamtaufgaben ist vollständig belegt.
 
@@ -8,12 +8,14 @@ Die [Arbeitsteilung](ACTIVE_ROADMAP.md#arbeitsteilung-im-projekt) gilt für alle
 
 ## Nächste Arbeitspakete
 
-**1. Januar 2027 · [PT12A bis G](PT12_RESULTS.md)** · Zwei vollständige Qwen3-0.6B-Checkpoints und eine gekürzte Negativkontrolle. Beim Wechsel Base → nachtrainiert bleiben alle 57 alten Treffer erhalten. Von 54 neuen Aufgaben gelingen 35. Nach einer gezielten Korrektur aus einer zweiten Frageform folgen aus den abgekoppelten Gewichten 93 richtige, 15 falsche und 18 fehlende Antworten auf 126 Unterrichtsschlüssel. 18 ungelehrte Aufgaben bleiben offen. Innere Aktivierungen bei der Auswahl liefern keinen gesicherten Vorteil über die Fachquote. Keine allgemeine Fähigkeitsübernahme.
+**1. Januar 2027 · [PT12H, I und K](PT12I_RESULTS.md)** · Aus vollständigen zweistelligen Qwen3-Beispielen lernt ein abgekoppelter Schüler Addition bis 64 Stellen. Für 3a+b gelingt das Verfahren aus einzelnen Spalten. Nach acht lokalen Beispielen und bis zu acht binären Rückmeldungen steigen die vollständig richtigen Durchgänge für 3a+b von 7 auf 15 von 15. Eine feste Fragenreihenfolge ist günstiger. Kein Nachweis für allgemeine Denkfähigkeit, einen Vorteil der inneren Signale oder zunehmend bessere Wirtswahl.
 
-**Weiter mit [PT12H](BACKLOG.md#nächste-arbeitspakete).** Die Auswahl beim Wechsel an neuen Aufgaben und wechselnder fachlicher Stärke aus verspäteten Urteilen verbessern. Getrennt prüfen, ob der Schüler aus inneren Zuständen eine übertragbare Fähigkeit lernt. PT11LY bis MC als zugehörige Prüfungen erhalten. Weltbildkern und aktive Population unverändert, Cale optional.
+**Weiter mit [PT12L](BACKLOG.md#nächste-arbeitspakete).** Die Grenze des vorgegebenen Suchraums erkennen, bei widersprüchlichen Urteilen sicher abstufen und neue passende Verfahren jenseits der linearen Rechenzelle entwickeln. PT12J zur Verdichtung bleibt zurückgestellt. Weltbildkern und aktive Population unverändert. Cale optional.
 
-- [ ] **PT12H · Verlässlichkeit über Wirte lernen.** Bei unabhängigen Aufgabengruppen und mehr als zwei echten Wirten mit wechselnden Stärken die bisherige Auswahl gegen Fachquote, niemals ändern, vollständige Neulehre und ein gelerntes Modell mit verzögertem Feedback prüfen. Ausgewählte und verworfene Angebote stichprobenartig bewerten. Schutz und Reparatur gemeinsam ausweisen. Schlüssel und Vertrauen über Neustart speichern, ohne alte Wirtsmessungen zu benötigen. PT11LY–MA einbeziehen.
-- [ ] **PT12I · Eigenständiger Transfer.** Enges, prüfbares Verfahren statt reiner Fakten lernen. Gleiche sichtbare Ausgaben, mit und ohne innere Lehrsignale sowie mit vertauschten Signalen. Nach Abkoppeln auf neuen Eingaben und nach einem weiteren Wirt prüfen. Kosten, Abdeckung und Schäden berichten.
+- [ ] **PT12L · Ungeeignete Erklärungen erkennen.** Kandidaten außerhalb der bisherigen Klasse, absichtlich falsche Urteile, veränderte Zielregeln und echte Mehrdeutigkeit untersuchen. Nicht allein aufgrund der letzten übrig gebliebenen Variante übernehmen. Zurück zum Elternstand bei schlechter unabhängiger Kontrolle.
+- [ ] **PT12M · Neue Bausteine und Zerlegung entdecken.** Auf unbekannten Aufgabenfamilien alternative Zustandsübergänge und Verknüpfungen erlernen. Die Zerlegung in Spalten und die Wahl der Zustandsdarstellung schrittweise dem Schüler übertragen. Trennen, wie viel Struktur wir vorgeben, wie viel der Wirt beisteuert und was erst durch eigenes Prüfen entsteht.
+- [ ] **PT12N · Wirtswahl erneut fordern.** PT12H mit wirklich wechselnden Stärken, mehreren konkurrierenden funktionierenden Experten und verzögertem Feedback prüfen. Gegen Behalten, Ersatz, festen lokalen Experten, Fachquote und einfache Stoppregel. Bei gleichem Gesamtbudget auch verworfene Angebote bewerten.
+- [x] **PT12H/I/K · Erste Versuche abgeschlossen.** [Vollständige Befunde und Grenzen](PT12I_RESULTS.md). Wirtswechsel und innere Aktivierungen ohne nachgewiesenen Zusatznutzen. H und I bleiben als übergeordnete Forschungsfragen offen.
 - [ ] **PT12J · Evolutionäre Verdichtung.** Erst nach stabilem eigenem Abruf Varianten nach korrekten Antworten, Fehlerrisiko, Erhalt, Speicher und Rechenaufwand vergleichen. Auch gegen einfache Tabelle, Quantisierung und dünne Matrizen. Auswahl nur auf Entwicklungsmaterial. Unabhängige Prüfung und Rückkehr zum Elternstand.
 
 ### Zugehörige offene PT11-Arbeiten
