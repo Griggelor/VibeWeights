@@ -1,0 +1,36 @@
+name: PT11LX audit and delayed feedback replay
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt11lx-check.yml'
+      - 'docs/evidence/pt11/guard11lm/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONPATH: .:src:scripts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Verify archived panels, sensitivity, feedback and arithmetic
+        run: |
+          d=docs/evidence/pt11/guard11lm
+          python -I -S -B -W error "$d/verify.py"
+          python -I -B -W error "$d/test_reference.py"
+          python -B -W error "$d/test_policy.py"
+          python -S -B -W error "$d/test_feedback.py"
+          python -B -W error "$d/sensitivity.py" | cmp "$d/lw.json" -
+          python -S -B -W error "$d/feedback.py" | cmp "$d/lx.json" -
+          python -I -S -B -W error "$d/report.py"

@@ -1,0 +1,10324 @@
+[
+ {
+  "delay": 0,
+  "extra": {
+   "always": 4080,
+   "probe": 3768,
+   "stop": 3564,
+   "strict": 4080
+  },
+  "fixed": {
+   "controls": {
+    "both": 2,
+    "calibrated": -1,
+    "evidence": 0,
+    "latest": -6,
+    "learn": -2,
+    "majority": 0,
+    "own": 0,
+    "until0": 0,
+    "until1": 0,
+    "until10": -2,
+    "until2": 0,
+    "until3": 0,
+    "until4": 0,
+    "until5": 0,
+    "until6": 0,
+    "until7": 0,
+    "until8": 0,
+    "until9": 0
+   },
+   "foreign": {
+    "always": -2,
+    "learn": -3,
+    "probe": -2,
+    "stop": -1,
+    "strict": -1
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 1,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 1
+    },
+    "both": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      -3,
+      1,
+      0,
+      -1,
+      1,
+      0,
+      0,
+      0,
+      -1
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 4
+    },
+    "calibrated": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 1,
+     "groups": [
+      0,
+      -1,
+      1,
+      -2,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "losses": 2,
+     "rest": -1,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 4
+    },
+    "evidence": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      0,
+      -2,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      -1,
+      0
+     ],
+     "losses": 3,
+     "rest": -2,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 4
+    },
+    "latest": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 6,
+     "groups": [
+      2,
+      -1,
+      1,
+      1,
+      2,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      1,
+      0
+     ],
+     "losses": 2,
+     "rest": 2,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 6
+    },
+    "learn": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 2,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 2
+    },
+    "majority": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      1,
+      0,
+      -2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -2,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 2
+    },
+    "own": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "stop": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": -1,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -1,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": -1,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -1,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 0
+    },
+    "until0": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "until1": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "until10": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 2,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 2
+    },
+    "until2": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "until3": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "until4": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "until5": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "until6": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "until7": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "until8": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "until9": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      1319,
+      13,
+      14
+     ],
+     "difference": -1,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": -1,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 12,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "probe": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 11,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "stop": {
+     "counts": [
+      1321,
+      13,
+      12
+     ],
+     "difference": 1,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 1,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "evidence": 4,
+      "latest": 10,
+      "own": 8
+     },
+     "wins": 5
+    },
+    "strict": {
+     "counts": [
+      1321,
+      13,
+      12
+     ],
+     "difference": 1,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 1,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "latest": 10,
+      "own": 12
+     },
+     "wins": 5
+    }
+   }
+  },
+  "key": "learn",
+  "later": {
+   "controls": {
+    "both": 50,
+    "calibrated": 68,
+    "evidence": 49,
+    "latest": 62,
+    "learn": 69,
+    "majority": 57,
+    "own": 0,
+    "until0": 0,
+    "until1": 24,
+    "until10": 69,
+    "until2": 36,
+    "until3": 49,
+    "until4": 46,
+    "until5": 54,
+    "until6": 62,
+    "until7": 64,
+    "until8": 62,
+    "until9": 62
+   },
+   "foreign": {
+    "always": -7,
+    "learn": -9,
+    "probe": -6,
+    "stop": -5,
+    "strict": -4
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 1,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 1
+    },
+    "both": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 21,
+     "groups": [
+      4,
+      0,
+      5,
+      -1,
+      0,
+      7,
+      5,
+      -2,
+      2,
+      3,
+      -4,
+      2
+     ],
+     "losses": 3,
+     "rest": 9,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 7
+    },
+    "calibrated": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 3,
+     "groups": [
+      1,
+      1,
+      1,
+      -1,
+      1,
+      2,
+      3,
+      -3,
+      1,
+      -2,
+      -1,
+      0
+     ],
+     "losses": 4,
+     "rest": -2,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 7
+    },
+    "evidence": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 22,
+     "groups": [
+      8,
+      0,
+      1,
+      0,
+      -2,
+      6,
+      1,
+      4,
+      5,
+      1,
+      -7,
+      5
+     ],
+     "losses": 2,
+     "rest": 8,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 8
+    },
+    "latest": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 9,
+     "groups": [
+      0,
+      2,
+      1,
+      1,
+      1,
+      2,
+      3,
+      -2,
+      1,
+      0,
+      -1,
+      1
+     ],
+     "losses": 2,
+     "rest": 4,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 8
+    },
+    "learn": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 2,
+     "groups": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      3,
+      -2,
+      0,
+      0,
+      -1,
+      0
+     ],
+     "losses": 2,
+     "rest": -2,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 3
+    },
+    "majority": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 14,
+     "groups": [
+      4,
+      -2,
+      1,
+      0,
+      -2,
+      6,
+      3,
+      0,
+      4,
+      1,
+      -6,
+      5
+     ],
+     "losses": 3,
+     "rest": 3,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 7
+    },
+    "own": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 71,
+     "groups": [
+      11,
+      8,
+      6,
+      2,
+      2,
+      11,
+      6,
+      9,
+      6,
+      4,
+      -3,
+      9
+     ],
+     "losses": 1,
+     "rest": 49,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "stop": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": -1,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -1,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 37,
+     "groups": [
+      5,
+      6,
+      4,
+      2,
+      2,
+      3,
+      4,
+      2,
+      2,
+      3,
+      -1,
+      5
+     ],
+     "losses": 1,
+     "rest": 26,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "until0": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 71,
+     "groups": [
+      11,
+      8,
+      6,
+      2,
+      2,
+      11,
+      6,
+      9,
+      6,
+      4,
+      -3,
+      9
+     ],
+     "losses": 1,
+     "rest": 49,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "until1": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 47,
+     "groups": [
+      6,
+      5,
+      6,
+      0,
+      2,
+      8,
+      3,
+      6,
+      6,
+      2,
+      -4,
+      7
+     ],
+     "losses": 1,
+     "rest": 32,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 10
+    },
+    "until10": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 2,
+     "groups": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      3,
+      -2,
+      0,
+      0,
+      -1,
+      0
+     ],
+     "losses": 2,
+     "rest": -2,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 3
+    },
+    "until2": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 35,
+     "groups": [
+      4,
+      2,
+      7,
+      0,
+      2,
+      7,
+      5,
+      1,
+      6,
+      2,
+      -4,
+      3
+     ],
+     "losses": 1,
+     "rest": 21,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 10
+    },
+    "until3": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 22,
+     "groups": [
+      4,
+      2,
+      2,
+      -2,
+      3,
+      6,
+      6,
+      2,
+      5,
+      2,
+      -5,
+      -3
+     ],
+     "losses": 3,
+     "rest": 10,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 9
+    },
+    "until4": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 25,
+     "groups": [
+      4,
+      4,
+      4,
+      -2,
+      2,
+      5,
+      6,
+      0,
+      4,
+      2,
+      -5,
+      1
+     ],
+     "losses": 2,
+     "rest": 14,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 9
+    },
+    "until5": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 17,
+     "groups": [
+      2,
+      3,
+      2,
+      -2,
+      2,
+      3,
+      4,
+      2,
+      2,
+      2,
+      -4,
+      1
+     ],
+     "losses": 2,
+     "rest": 10,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 10
+    },
+    "until6": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 9,
+     "groups": [
+      2,
+      1,
+      1,
+      -2,
+      1,
+      3,
+      4,
+      2,
+      2,
+      2,
+      -6,
+      -1
+     ],
+     "losses": 3,
+     "rest": 2,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 9
+    },
+    "until7": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 7,
+     "groups": [
+      2,
+      1,
+      1,
+      -2,
+      1,
+      1,
+      5,
+      2,
+      0,
+      3,
+      -7,
+      0
+     ],
+     "losses": 2,
+     "rest": -1,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 8
+    },
+    "until8": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 9,
+     "groups": [
+      2,
+      2,
+      1,
+      0,
+      1,
+      1,
+      6,
+      2,
+      0,
+      1,
+      -7,
+      0
+     ],
+     "losses": 1,
+     "rest": 1,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 8
+    },
+    "until9": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 9,
+     "groups": [
+      1,
+      2,
+      1,
+      0,
+      2,
+      -1,
+      7,
+      0,
+      0,
+      0,
+      -3,
+      0
+     ],
+     "losses": 2,
+     "rest": 0,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      3046,
+      119,
+      49
+     ],
+     "difference": 70,
+     "groups": [
+      11,
+      8,
+      6,
+      2,
+      2,
+      11,
+      6,
+      8,
+      6,
+      4,
+      -3,
+      9
+     ],
+     "losses": 1,
+     "rest": 48,
+     "score": 70,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "probe": {
+     "counts": [
+      3047,
+      118,
+      47
+     ],
+     "difference": 71,
+     "groups": [
+      11,
+      8,
+      6,
+      2,
+      2,
+      11,
+      6,
+      9,
+      6,
+      4,
+      -3,
+      9
+     ],
+     "losses": 1,
+     "rest": 49,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "stop": {
+     "counts": [
+      3048,
+      118,
+      46
+     ],
+     "difference": 72,
+     "groups": [
+      11,
+      8,
+      6,
+      2,
+      2,
+      11,
+      6,
+      10,
+      6,
+      4,
+      -3,
+      9
+     ],
+     "losses": 1,
+     "rest": 50,
+     "score": 72,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "strict": {
+     "counts": [
+      3010,
+      66,
+      32
+     ],
+     "difference": 34,
+     "groups": [
+      6,
+      2,
+      2,
+      0,
+      0,
+      8,
+      2,
+      7,
+      4,
+      1,
+      -2,
+      4
+     ],
+     "losses": 1,
+     "rest": 19,
+     "score": 34,
+     "selection": {
+      "own": 36
+     },
+     "wins": 9
+    }
+   }
+  }
+ },
+ {
+  "delay": 2,
+  "extra": {
+   "always": 4080,
+   "probe": 3888,
+   "stop": 3696,
+   "strict": 4080
+  },
+  "fixed": {
+   "controls": {
+    "both": 2,
+    "calibrated": -1,
+    "evidence": 0,
+    "latest": -6,
+    "learn": -2,
+    "majority": 0,
+    "own": 0,
+    "until0": 0,
+    "until1": 0,
+    "until10": -2,
+    "until2": 0,
+    "until3": 0,
+    "until4": 0,
+    "until5": 0,
+    "until6": 0,
+    "until7": 0,
+    "until8": 0,
+    "until9": 0
+   },
+   "foreign": {
+    "always": -1,
+    "learn": -3,
+    "probe": -1,
+    "stop": -1,
+    "strict": -1
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 0
+    },
+    "both": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      -3,
+      1,
+      0,
+      -1,
+      2,
+      0,
+      0,
+      -1,
+      -1
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 4
+    },
+    "calibrated": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 1,
+     "groups": [
+      0,
+      -1,
+      1,
+      -2,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -1,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 4
+    },
+    "evidence": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      0,
+      -2,
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      -2,
+      0
+     ],
+     "losses": 3,
+     "rest": -3,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 4
+    },
+    "latest": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 6,
+     "groups": [
+      2,
+      -1,
+      1,
+      1,
+      2,
+      1,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": 2,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 6
+    },
+    "learn": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 2,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 2
+    },
+    "majority": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      1,
+      0,
+      -2,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      -1,
+      0
+     ],
+     "losses": 2,
+     "rest": -2,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 3
+    },
+    "own": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "stop": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": -1,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0
+     ],
+     "losses": 1,
+     "rest": -1,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 1,
+     "groups": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 1
+    },
+    "until0": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "until1": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "until10": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 2,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 2
+    },
+    "until2": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "until3": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "until4": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "until5": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "until6": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "until7": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "until8": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "until9": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "probe": {
+     "counts": [
+      1320,
+      13,
+      13
+     ],
+     "difference": 0,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": 0,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 11,
+      "own": 6
+     },
+     "wins": 5
+    },
+    "stop": {
+     "counts": [
+      1321,
+      13,
+      12
+     ],
+     "difference": 1,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -2,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": 1,
+     "selection": {
+      "both": 1,
+      "calibrated": 14,
+      "evidence": 4,
+      "latest": 10,
+      "own": 7
+     },
+     "wins": 5
+    },
+    "strict": {
+     "counts": [
+      1319,
+      12,
+      13
+     ],
+     "difference": -1,
+     "groups": [
+      -1,
+      0,
+      1,
+      0,
+      0,
+      -2,
+      1,
+      2,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 4,
+     "rest": -5,
+     "score": -1,
+     "selection": {
+      "both": 1,
+      "calibrated": 13,
+      "latest": 10,
+      "own": 12
+     },
+     "wins": 4
+    }
+   }
+  },
+  "key": "learn",
+  "later": {
+   "controls": {
+    "both": 50,
+    "calibrated": 68,
+    "evidence": 49,
+    "latest": 62,
+    "learn": 69,
+    "majority": 57,
+    "own": 0,
+    "until0": 0,
+    "until1": 24,
+    "until10": 69,
+    "until2": 36,
+    "until3": 49,
+    "until4": 46,
+    "until5": 54,
+    "until6": 62,
+    "until7": 64,
+    "until8": 62,
+    "until9": 62
+   },
+   "foreign": {
+    "always": -7,
+    "learn": -9,
+    "probe": -7,
+    "stop": -6,
+    "strict": -1
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 0
+    },
+    "both": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 21,
+     "groups": [
+      4,
+      0,
+      5,
+      -1,
+      0,
+      7,
+      4,
+      -2,
+      2,
+      3,
+      -3,
+      2
+     ],
+     "losses": 3,
+     "rest": 9,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 7
+    },
+    "calibrated": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 3,
+     "groups": [
+      1,
+      1,
+      1,
+      -1,
+      1,
+      2,
+      2,
+      -3,
+      1,
+      -2,
+      0,
+      0
+     ],
+     "losses": 3,
+     "rest": -1,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 7
+    },
+    "evidence": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 22,
+     "groups": [
+      8,
+      0,
+      1,
+      0,
+      -2,
+      6,
+      0,
+      4,
+      5,
+      1,
+      -6,
+      5
+     ],
+     "losses": 2,
+     "rest": 8,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 7
+    },
+    "latest": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 9,
+     "groups": [
+      0,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      -2,
+      1,
+      0,
+      0,
+      1
+     ],
+     "losses": 1,
+     "rest": 5,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 8
+    },
+    "learn": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 2,
+     "groups": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      -2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -1,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 3
+    },
+    "majority": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 14,
+     "groups": [
+      4,
+      -2,
+      1,
+      0,
+      -2,
+      6,
+      2,
+      0,
+      4,
+      1,
+      -5,
+      5
+     ],
+     "losses": 3,
+     "rest": 3,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 7
+    },
+    "own": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 71,
+     "groups": [
+      11,
+      8,
+      6,
+      2,
+      2,
+      11,
+      5,
+      9,
+      6,
+      4,
+      -2,
+      9
+     ],
+     "losses": 1,
+     "rest": 49,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "stop": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": -1,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -1,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 49,
+     "groups": [
+      7,
+      4,
+      4,
+      4,
+      1,
+      5,
+      1,
+      6,
+      4,
+      2,
+      0,
+      11
+     ],
+     "losses": 0,
+     "rest": 31,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "until0": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 71,
+     "groups": [
+      11,
+      8,
+      6,
+      2,
+      2,
+      11,
+      5,
+      9,
+      6,
+      4,
+      -2,
+      9
+     ],
+     "losses": 1,
+     "rest": 49,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "until1": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 47,
+     "groups": [
+      6,
+      5,
+      6,
+      0,
+      2,
+      8,
+      2,
+      6,
+      6,
+      2,
+      -3,
+      7
+     ],
+     "losses": 1,
+     "rest": 32,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 10
+    },
+    "until10": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 2,
+     "groups": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      -2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -1,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 3
+    },
+    "until2": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 35,
+     "groups": [
+      4,
+      2,
+      7,
+      0,
+      2,
+      7,
+      4,
+      1,
+      6,
+      2,
+      -3,
+      3
+     ],
+     "losses": 1,
+     "rest": 21,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 10
+    },
+    "until3": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 22,
+     "groups": [
+      4,
+      2,
+      2,
+      -2,
+      3,
+      6,
+      5,
+      2,
+      5,
+      2,
+      -4,
+      -3
+     ],
+     "losses": 3,
+     "rest": 11,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 9
+    },
+    "until4": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 25,
+     "groups": [
+      4,
+      4,
+      4,
+      -2,
+      2,
+      5,
+      5,
+      0,
+      4,
+      2,
+      -4,
+      1
+     ],
+     "losses": 2,
+     "rest": 15,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 9
+    },
+    "until5": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 17,
+     "groups": [
+      2,
+      3,
+      2,
+      -2,
+      2,
+      3,
+      3,
+      2,
+      2,
+      2,
+      -3,
+      1
+     ],
+     "losses": 2,
+     "rest": 11,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 10
+    },
+    "until6": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 9,
+     "groups": [
+      2,
+      1,
+      1,
+      -2,
+      1,
+      3,
+      3,
+      2,
+      2,
+      2,
+      -5,
+      -1
+     ],
+     "losses": 3,
+     "rest": 3,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 9
+    },
+    "until7": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 7,
+     "groups": [
+      2,
+      1,
+      1,
+      -2,
+      1,
+      1,
+      4,
+      2,
+      0,
+      3,
+      -6,
+      0
+     ],
+     "losses": 2,
+     "rest": 0,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 8
+    },
+    "until8": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 9,
+     "groups": [
+      2,
+      2,
+      1,
+      0,
+      1,
+      1,
+      5,
+      2,
+      0,
+      1,
+      -6,
+      0
+     ],
+     "losses": 1,
+     "rest": 2,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 8
+    },
+    "until9": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 9,
+     "groups": [
+      1,
+      2,
+      1,
+      0,
+      2,
+      -1,
+      6,
+      0,
+      0,
+      0,
+      -2,
+      0
+     ],
+     "losses": 2,
+     "rest": 1,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 71,
+     "groups": [
+      11,
+      8,
+      6,
+      2,
+      2,
+      11,
+      5,
+      9,
+      6,
+      4,
+      -2,
+      9
+     ],
+     "losses": 1,
+     "rest": 49,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "probe": {
+     "counts": [
+      3047,
+      122,
+      51
+     ],
+     "difference": 71,
+     "groups": [
+      11,
+      8,
+      6,
+      2,
+      2,
+      11,
+      5,
+      9,
+      6,
+      4,
+      -2,
+      9
+     ],
+     "losses": 1,
+     "rest": 49,
+     "score": 71,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "stop": {
+     "counts": [
+      3048,
+      121,
+      49
+     ],
+     "difference": 72,
+     "groups": [
+      11,
+      8,
+      6,
+      2,
+      2,
+      11,
+      5,
+      10,
+      6,
+      4,
+      -2,
+      9
+     ],
+     "losses": 1,
+     "rest": 50,
+     "score": 72,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "strict": {
+     "counts": [
+      2998,
+      43,
+      21
+     ],
+     "difference": 22,
+     "groups": [
+      4,
+      4,
+      2,
+      -2,
+      1,
+      6,
+      4,
+      3,
+      2,
+      2,
+      -2,
+      -2
+     ],
+     "losses": 3,
+     "rest": 12,
+     "score": 22,
+     "selection": {
+      "own": 36
+     },
+     "wins": 9
+    }
+   }
+  }
+ },
+ {
+  "delay": null,
+  "extra": {
+   "always": 4080,
+   "probe": 4080,
+   "stop": 4080,
+   "strict": 4080
+  },
+  "fixed": {
+   "controls": {
+    "both": 2,
+    "calibrated": -1,
+    "evidence": 0,
+    "latest": -6,
+    "learn": -2,
+    "majority": 0,
+    "own": 0,
+    "until0": 0,
+    "until1": 0,
+    "until10": -2,
+    "until2": 0,
+    "until3": 0,
+    "until4": 0,
+    "until5": 0,
+    "until6": 0,
+    "until7": 0,
+    "until8": 0,
+    "until9": 0
+   },
+   "foreign": {
+    "always": -3,
+    "learn": -3,
+    "probe": -3,
+    "stop": -3,
+    "strict": 0
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 0
+    },
+    "both": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -4,
+     "groups": [
+      -1,
+      1,
+      1,
+      -3,
+      0,
+      0,
+      -1,
+      1,
+      0,
+      0,
+      -1,
+      -1
+     ],
+     "losses": 5,
+     "rest": -6,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 3
+    },
+    "calibrated": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -1,
+     "groups": [
+      0,
+      -1,
+      1,
+      -2,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -3,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 2
+    },
+    "evidence": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      0,
+      -2,
+      -1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      -2,
+      0
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 4
+    },
+    "latest": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": 4,
+     "groups": [
+      2,
+      -1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": 1,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "learn": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 0
+    },
+    "majority": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      0,
+      1,
+      0,
+      -2,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      0
+     ],
+     "losses": 3,
+     "rest": -4,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 2
+    },
+    "own": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "stop": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "until0": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "until1": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "until10": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 0
+    },
+    "until2": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "until3": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "until4": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "until5": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "until6": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "until7": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "until8": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "until9": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "probe": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "stop": {
+     "counts": [
+      1318,
+      13,
+      15
+     ],
+     "difference": -2,
+     "groups": [
+      -1,
+      1,
+      1,
+      0,
+      -1,
+      -2,
+      1,
+      1,
+      0,
+      -1,
+      -3,
+      2
+     ],
+     "losses": 5,
+     "rest": -5,
+     "score": -2,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "strict": {
+     "counts": [
+      1320,
+      0,
+      0
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 0,
+     "selection": {
+      "own": 36
+     },
+     "wins": 0
+    }
+   }
+  },
+  "key": "learn",
+  "later": {
+   "controls": {
+    "both": 50,
+    "calibrated": 68,
+    "evidence": 49,
+    "latest": 62,
+    "learn": 69,
+    "majority": 57,
+    "own": 0,
+    "until0": 0,
+    "until1": 24,
+    "until10": 69,
+    "until2": 36,
+    "until3": 49,
+    "until4": 46,
+    "until5": 54,
+    "until6": 62,
+    "until7": 64,
+    "until8": 62,
+    "until9": 62
+   },
+   "foreign": {
+    "always": -9,
+    "learn": -9,
+    "probe": -9,
+    "stop": -9,
+    "strict": 0
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 0
+    },
+    "both": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 19,
+     "groups": [
+      4,
+      0,
+      4,
+      -1,
+      -1,
+      7,
+      2,
+      0,
+      2,
+      3,
+      -3,
+      2
+     ],
+     "losses": 3,
+     "rest": 8,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 7
+    },
+    "calibrated": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 1,
+     "groups": [
+      1,
+      1,
+      0,
+      -1,
+      0,
+      2,
+      0,
+      -1,
+      1,
+      -2,
+      0,
+      0
+     ],
+     "losses": 3,
+     "rest": -2,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 4
+    },
+    "evidence": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 20,
+     "groups": [
+      8,
+      0,
+      0,
+      0,
+      -3,
+      6,
+      -2,
+      6,
+      5,
+      1,
+      -6,
+      5
+     ],
+     "losses": 3,
+     "rest": 6,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 6
+    },
+    "latest": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 7,
+     "groups": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     "losses": 0,
+     "rest": 3,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    },
+    "learn": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 0
+    },
+    "majority": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 12,
+     "groups": [
+      4,
+      -2,
+      0,
+      0,
+      -3,
+      6,
+      0,
+      2,
+      4,
+      1,
+      -5,
+      5
+     ],
+     "losses": 3,
+     "rest": 1,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 6
+    },
+    "own": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 69,
+     "groups": [
+      11,
+      8,
+      5,
+      2,
+      1,
+      11,
+      3,
+      11,
+      6,
+      4,
+      -2,
+      9
+     ],
+     "losses": 1,
+     "rest": 47,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "stop": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 69,
+     "groups": [
+      11,
+      8,
+      5,
+      2,
+      1,
+      11,
+      3,
+      11,
+      6,
+      4,
+      -2,
+      9
+     ],
+     "losses": 1,
+     "rest": 47,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "until0": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 69,
+     "groups": [
+      11,
+      8,
+      5,
+      2,
+      1,
+      11,
+      3,
+      11,
+      6,
+      4,
+      -2,
+      9
+     ],
+     "losses": 1,
+     "rest": 47,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "until1": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 45,
+     "groups": [
+      6,
+      5,
+      5,
+      0,
+      1,
+      8,
+      0,
+      8,
+      6,
+      2,
+      -3,
+      7
+     ],
+     "losses": 1,
+     "rest": 29,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 9
+    },
+    "until10": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 0
+    },
+    "until2": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 33,
+     "groups": [
+      4,
+      2,
+      6,
+      0,
+      1,
+      7,
+      2,
+      3,
+      6,
+      2,
+      -3,
+      3
+     ],
+     "losses": 1,
+     "rest": 20,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 10
+    },
+    "until3": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 20,
+     "groups": [
+      4,
+      2,
+      1,
+      -2,
+      2,
+      6,
+      3,
+      4,
+      5,
+      2,
+      -4,
+      -3
+     ],
+     "losses": 3,
+     "rest": 9,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 9
+    },
+    "until4": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 23,
+     "groups": [
+      4,
+      4,
+      3,
+      -2,
+      1,
+      5,
+      3,
+      2,
+      4,
+      2,
+      -4,
+      1
+     ],
+     "losses": 2,
+     "rest": 14,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 10
+    },
+    "until5": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 15,
+     "groups": [
+      2,
+      3,
+      1,
+      -2,
+      1,
+      3,
+      1,
+      4,
+      2,
+      2,
+      -3,
+      1
+     ],
+     "losses": 2,
+     "rest": 8,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 10
+    },
+    "until6": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 7,
+     "groups": [
+      2,
+      1,
+      0,
+      -2,
+      0,
+      3,
+      1,
+      4,
+      2,
+      2,
+      -5,
+      -1
+     ],
+     "losses": 3,
+     "rest": 0,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 7
+    },
+    "until7": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 5,
+     "groups": [
+      2,
+      1,
+      0,
+      -2,
+      0,
+      1,
+      2,
+      4,
+      0,
+      3,
+      -6,
+      0
+     ],
+     "losses": 2,
+     "rest": -2,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 6
+    },
+    "until8": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 7,
+     "groups": [
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      3,
+      4,
+      0,
+      1,
+      -6,
+      0
+     ],
+     "losses": 1,
+     "rest": 0,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 6
+    },
+    "until9": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 7,
+     "groups": [
+      1,
+      2,
+      0,
+      0,
+      1,
+      -1,
+      4,
+      2,
+      0,
+      0,
+      -2,
+      0
+     ],
+     "losses": 2,
+     "rest": 1,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 5
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 69,
+     "groups": [
+      11,
+      8,
+      5,
+      2,
+      1,
+      11,
+      3,
+      11,
+      6,
+      4,
+      -2,
+      9
+     ],
+     "losses": 1,
+     "rest": 47,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "probe": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 69,
+     "groups": [
+      11,
+      8,
+      5,
+      2,
+      1,
+      11,
+      3,
+      11,
+      6,
+      4,
+      -2,
+      9
+     ],
+     "losses": 1,
+     "rest": 47,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "stop": {
+     "counts": [
+      3045,
+      125,
+      56
+     ],
+     "difference": 69,
+     "groups": [
+      11,
+      8,
+      5,
+      2,
+      1,
+      11,
+      3,
+      11,
+      6,
+      4,
+      -2,
+      9
+     ],
+     "losses": 1,
+     "rest": 47,
+     "score": 69,
+     "selection": {
+      "both": 1,
+      "calibrated": 15,
+      "evidence": 4,
+      "latest": 14,
+      "own": 2
+     },
+     "wins": 11
+    },
+    "strict": {
+     "counts": [
+      2976,
+      0,
+      0
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 0,
+     "selection": {
+      "own": 36
+     },
+     "wins": 0
+    }
+   }
+  }
+ },
+ {
+  "delay": 0,
+  "extra": {
+   "always": 2040,
+   "probe": 1524,
+   "stop": 1188,
+   "strict": 2040
+  },
+  "fixed": {
+   "controls": {
+    "both": -28,
+    "calibrated": -52,
+    "evidence": -24,
+    "latest": -69,
+    "majority": -30,
+    "own": 0,
+    "safe": -18,
+    "until0": 0,
+    "until1": 0,
+    "until10": -18,
+    "until2": 0,
+    "until3": 0,
+    "until4": 0,
+    "until5": 0,
+    "until6": 0,
+    "until7": 0,
+    "until8": 0,
+    "until9": 0
+   },
+   "foreign": {
+    "always": 0,
+    "probe": 0,
+    "safe": 1,
+    "stop": 0,
+    "strict": 0
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 4,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "both": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 23,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      7,
+      8,
+      -1,
+      3,
+      0,
+      7,
+      8,
+      -3
+     ],
+     "losses": 4,
+     "rest": 7,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 5
+    },
+    "calibrated": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 47,
+     "groups": [
+      0,
+      -2,
+      4,
+      4,
+      7,
+      12,
+      0,
+      2,
+      0,
+      7,
+      12,
+      1
+     ],
+     "losses": 1,
+     "rest": 23,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 8
+    },
+    "evidence": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 19,
+     "groups": [
+      -4,
+      0,
+      0,
+      1,
+      3,
+      8,
+      1,
+      0,
+      0,
+      8,
+      4,
+      -2
+     ],
+     "losses": 2,
+     "rest": 3,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 6
+    },
+    "latest": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 64,
+     "groups": [
+      8,
+      -2,
+      4,
+      10,
+      11,
+      12,
+      0,
+      2,
+      0,
+      6,
+      12,
+      1
+     ],
+     "losses": 1,
+     "rest": 40,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 9
+    },
+    "majority": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 25,
+     "groups": [
+      0,
+      0,
+      0,
+      1,
+      3,
+      8,
+      1,
+      -1,
+      0,
+      7,
+      8,
+      -2
+     ],
+     "losses": 2,
+     "rest": 9,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 6
+    },
+    "own": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "safe": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 13,
+     "groups": [
+      0,
+      0,
+      0,
+      -2,
+      3,
+      4,
+      -1,
+      0,
+      0,
+      4,
+      8,
+      -3
+     ],
+     "losses": 3,
+     "rest": 1,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 4
+    },
+    "stop": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -2,
+     "groups": [
+      0,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -2,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 0
+    },
+    "until0": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "until1": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "until10": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 13,
+     "groups": [
+      0,
+      0,
+      0,
+      -2,
+      3,
+      4,
+      -1,
+      0,
+      0,
+      4,
+      8,
+      -3
+     ],
+     "losses": 3,
+     "rest": 1,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 4
+    },
+    "until2": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "until3": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "until4": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "until5": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "until6": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "until7": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "until8": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "until9": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      1320,
+      3,
+      3
+     ],
+     "difference": -9,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      -4,
+      0,
+      0
+     ],
+     "losses": 3,
+     "rest": -10,
+     "score": -9,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 2,
+      "latest": 2,
+      "own": 28
+     },
+     "wins": 1
+    },
+    "probe": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "stop": {
+     "counts": [
+      1320,
+      1,
+      1
+     ],
+     "difference": -3,
+     "groups": [
+      -4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -4,
+     "score": -3,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 1,
+      "own": 31
+     },
+     "wins": 1
+    },
+    "strict": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 1,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 31
+     },
+     "wins": 1
+    }
+   }
+  },
+  "key": "safe",
+  "later": {
+   "controls": {
+    "both": -73,
+    "calibrated": -109,
+    "evidence": -26,
+    "latest": -166,
+    "majority": -42,
+    "own": 0,
+    "safe": -34,
+    "until0": 0,
+    "until1": 20,
+    "until10": -34,
+    "until2": 17,
+    "until3": 11,
+    "until4": -21,
+    "until5": -17,
+    "until6": -11,
+    "until7": -16,
+    "until8": -23,
+    "until9": -33
+   },
+   "foreign": {
+    "always": -7,
+    "probe": -7,
+    "safe": -14,
+    "stop": -7,
+    "strict": -8
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": -2,
+     "groups": [
+      0,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -2,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "both": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 54,
+     "groups": [
+      1,
+      4,
+      10,
+      1,
+      7,
+      -1,
+      19,
+      -6,
+      -1,
+      12,
+      6,
+      2
+     ],
+     "losses": 3,
+     "rest": 23,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 9
+    },
+    "calibrated": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 90,
+     "groups": [
+      1,
+      14,
+      6,
+      1,
+      14,
+      0,
+      23,
+      2,
+      -2,
+      1,
+      30,
+      0
+     ],
+     "losses": 1,
+     "rest": 37,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 9
+    },
+    "evidence": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 7,
+     "groups": [
+      5,
+      -5,
+      0,
+      -1,
+      5,
+      -2,
+      0,
+      3,
+      -4,
+      1,
+      3,
+      2
+     ],
+     "losses": 4,
+     "rest": -3,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 6
+    },
+    "latest": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 147,
+     "groups": [
+      9,
+      18,
+      6,
+      15,
+      14,
+      0,
+      23,
+      6,
+      7,
+      15,
+      30,
+      4
+     ],
+     "losses": 0,
+     "rest": 94,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 11
+    },
+    "majority": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 23,
+     "groups": [
+      4,
+      -4,
+      0,
+      -1,
+      5,
+      -2,
+      8,
+      -4,
+      4,
+      4,
+      7,
+      2
+     ],
+     "losses": 4,
+     "rest": 8,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 7
+    },
+    "own": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": -19,
+     "groups": [
+      5,
+      3,
+      -1,
+      -2,
+      -3,
+      -3,
+      -1,
+      -1,
+      -3,
+      -2,
+      -5,
+      -6
+     ],
+     "losses": 10,
+     "rest": -27,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "safe": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 15,
+     "groups": [
+      0,
+      3,
+      -4,
+      0,
+      4,
+      3,
+      7,
+      2,
+      -3,
+      -2,
+      6,
+      -1
+     ],
+     "losses": 4,
+     "rest": 2,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 6
+    },
+    "stop": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 21,
+     "groups": [
+      4,
+      5,
+      1,
+      1,
+      1,
+      1,
+      5,
+      2,
+      -3,
+      1,
+      1,
+      2
+     ],
+     "losses": 1,
+     "rest": 11,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 11
+    },
+    "until0": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": -19,
+     "groups": [
+      5,
+      3,
+      -1,
+      -2,
+      -3,
+      -3,
+      -1,
+      -1,
+      -3,
+      -2,
+      -5,
+      -6
+     ],
+     "losses": 10,
+     "rest": -27,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "until1": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": -39,
+     "groups": [
+      1,
+      -2,
+      -1,
+      -3,
+      -4,
+      -4,
+      -6,
+      -3,
+      0,
+      -3,
+      -6,
+      -8
+     ],
+     "losses": 10,
+     "rest": -40,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 1
+    },
+    "until10": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 15,
+     "groups": [
+      0,
+      3,
+      -4,
+      0,
+      4,
+      3,
+      7,
+      2,
+      -3,
+      -2,
+      6,
+      -1
+     ],
+     "losses": 4,
+     "rest": 2,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 6
+    },
+    "until2": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": -36,
+     "groups": [
+      0,
+      -5,
+      -1,
+      -3,
+      -4,
+      -4,
+      2,
+      -7,
+      0,
+      -3,
+      0,
+      -11
+     ],
+     "losses": 8,
+     "rest": -38,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 1
+    },
+    "until3": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": -30,
+     "groups": [
+      3,
+      -5,
+      -4,
+      -4,
+      0,
+      -4,
+      6,
+      -3,
+      -1,
+      -4,
+      0,
+      -14
+     ],
+     "losses": 8,
+     "rest": -39,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "until4": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 2,
+     "groups": [
+      3,
+      3,
+      0,
+      -4,
+      3,
+      0,
+      6,
+      -1,
+      -1,
+      -4,
+      0,
+      -3
+     ],
+     "losses": 5,
+     "rest": -7,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 4
+    },
+    "until5": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": -2,
+     "groups": [
+      2,
+      2,
+      -2,
+      -4,
+      2,
+      -1,
+      5,
+      3,
+      -2,
+      -4,
+      0,
+      -3
+     ],
+     "losses": 6,
+     "rest": -10,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 5
+    },
+    "until6": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": -8,
+     "groups": [
+      2,
+      1,
+      -3,
+      -4,
+      1,
+      -1,
+      5,
+      3,
+      -2,
+      -4,
+      -1,
+      -5
+     ],
+     "losses": 7,
+     "rest": -16,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 5
+    },
+    "until7": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": -3,
+     "groups": [
+      2,
+      1,
+      -4,
+      -4,
+      1,
+      -1,
+      5,
+      3,
+      -3,
+      0,
+      -2,
+      -1
+     ],
+     "losses": 6,
+     "rest": -11,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 5
+    },
+    "until8": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 4,
+     "groups": [
+      2,
+      5,
+      -4,
+      0,
+      1,
+      -1,
+      5,
+      3,
+      -3,
+      -1,
+      -2,
+      -1
+     ],
+     "losses": 6,
+     "rest": -6,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 5
+    },
+    "until9": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": 14,
+     "groups": [
+      1,
+      5,
+      -4,
+      0,
+      5,
+      -1,
+      9,
+      3,
+      -3,
+      -2,
+      2,
+      -1
+     ],
+     "losses": 5,
+     "rest": 0,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 6
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      3016,
+      59,
+      19
+     ],
+     "difference": -17,
+     "groups": [
+      5,
+      3,
+      1,
+      -2,
+      -3,
+      -3,
+      -1,
+      -1,
+      -3,
+      -2,
+      -5,
+      -6
+     ],
+     "losses": 9,
+     "rest": -25,
+     "score": -17,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "probe": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": -19,
+     "groups": [
+      5,
+      3,
+      -1,
+      -2,
+      -3,
+      -3,
+      -1,
+      -1,
+      -3,
+      -2,
+      -5,
+      -6
+     ],
+     "losses": 10,
+     "rest": -27,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "stop": {
+     "counts": [
+      3014,
+      57,
+      19
+     ],
+     "difference": -19,
+     "groups": [
+      5,
+      3,
+      -1,
+      -2,
+      -3,
+      -3,
+      -1,
+      -1,
+      -3,
+      -2,
+      -5,
+      -6
+     ],
+     "losses": 10,
+     "rest": -27,
+     "score": -19,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "strict": {
+     "counts": [
+      2990,
+      32,
+      18
+     ],
+     "difference": -40,
+     "groups": [
+      1,
+      -2,
+      -2,
+      -3,
+      -4,
+      -4,
+      -6,
+      -3,
+      0,
+      -3,
+      -6,
+      -8
+     ],
+     "losses": 10,
+     "rest": -41,
+     "score": -40,
+     "selection": {
+      "own": 36
+     },
+     "wins": 1
+    }
+   }
+  }
+ },
+ {
+  "delay": 2,
+  "extra": {
+   "always": 2040,
+   "probe": 1752,
+   "stop": 1476,
+   "strict": 2040
+  },
+  "fixed": {
+   "controls": {
+    "both": -28,
+    "calibrated": -52,
+    "evidence": -24,
+    "latest": -69,
+    "majority": -30,
+    "own": 0,
+    "safe": -18,
+    "until0": 0,
+    "until1": 0,
+    "until10": -18,
+    "until2": 0,
+    "until3": 0,
+    "until4": 0,
+    "until5": 0,
+    "until6": 0,
+    "until7": 0,
+    "until8": 0,
+    "until9": 0
+   },
+   "foreign": {
+    "always": 0,
+    "probe": 0,
+    "safe": 1,
+    "stop": 0,
+    "strict": 0
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 0
+    },
+    "both": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 23,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      7,
+      8,
+      -1,
+      3,
+      0,
+      7,
+      8,
+      -3
+     ],
+     "losses": 4,
+     "rest": 7,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 5
+    },
+    "calibrated": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 47,
+     "groups": [
+      0,
+      -2,
+      4,
+      4,
+      7,
+      12,
+      0,
+      2,
+      0,
+      7,
+      12,
+      1
+     ],
+     "losses": 1,
+     "rest": 23,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 8
+    },
+    "evidence": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 19,
+     "groups": [
+      -4,
+      0,
+      0,
+      1,
+      3,
+      8,
+      1,
+      0,
+      0,
+      8,
+      4,
+      -2
+     ],
+     "losses": 2,
+     "rest": 3,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 6
+    },
+    "latest": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 64,
+     "groups": [
+      8,
+      -2,
+      4,
+      10,
+      11,
+      12,
+      0,
+      2,
+      0,
+      6,
+      12,
+      1
+     ],
+     "losses": 1,
+     "rest": 40,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 9
+    },
+    "majority": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 25,
+     "groups": [
+      0,
+      0,
+      0,
+      1,
+      3,
+      8,
+      1,
+      -1,
+      0,
+      7,
+      8,
+      -2
+     ],
+     "losses": 2,
+     "rest": 9,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 6
+    },
+    "own": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    },
+    "safe": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 13,
+     "groups": [
+      0,
+      0,
+      0,
+      -2,
+      3,
+      4,
+      -1,
+      0,
+      0,
+      4,
+      8,
+      -3
+     ],
+     "losses": 3,
+     "rest": 1,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 4
+    },
+    "stop": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -2,
+     "groups": [
+      0,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -2,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 0
+    },
+    "until0": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    },
+    "until1": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    },
+    "until10": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": 13,
+     "groups": [
+      0,
+      0,
+      0,
+      -2,
+      3,
+      4,
+      -1,
+      0,
+      0,
+      4,
+      8,
+      -3
+     ],
+     "losses": 3,
+     "rest": 1,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 4
+    },
+    "until2": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    },
+    "until3": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    },
+    "until4": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    },
+    "until5": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    },
+    "until6": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    },
+    "until7": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    },
+    "until8": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    },
+    "until9": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 3,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 29
+     },
+     "wins": 1
+    },
+    "probe": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 30
+     },
+     "wins": 1
+    },
+    "stop": {
+     "counts": [
+      1320,
+      1,
+      1
+     ],
+     "difference": -3,
+     "groups": [
+      -4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 1,
+     "rest": -4,
+     "score": -3,
+     "selection": {
+      "both": 2,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 1,
+      "own": 31
+     },
+     "wins": 1
+    },
+    "strict": {
+     "counts": [
+      1321,
+      3,
+      2
+     ],
+     "difference": -5,
+     "groups": [
+      -4,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": -6,
+     "score": -5,
+     "selection": {
+      "both": 1,
+      "calibrated": 1,
+      "evidence": 1,
+      "latest": 2,
+      "own": 31
+     },
+     "wins": 1
+    }
+   }
+  },
+  "key": "safe",
+  "later": {
+   "controls": {
+    "both": -73,
+    "calibrated": -109,
+    "evidence": -26,
+    "latest": -166,
+    "majority": -42,
+    "own": 0,
+    "safe": -34,
+    "until0": 0,
+    "until1": 20,
+    "until10": -34,
+    "until2": 17,
+    "until3": 11,
+    "until4": -21,
+    "until5": -17,
+    "until6": -11,
+    "until7": -16,
+    "until8": -23,
+    "until9": -33
+   },
+   "foreign": {
+    "always": -11,
+    "probe": -11,
+    "safe": -14,
+    "stop": -11,
+    "strict": 0
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "both": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 53,
+     "groups": [
+      1,
+      4,
+      13,
+      1,
+      5,
+      0,
+      15,
+      -9,
+      0,
+      14,
+      6,
+      3
+     ],
+     "losses": 1,
+     "rest": 24,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 9
+    },
+    "calibrated": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 89,
+     "groups": [
+      1,
+      14,
+      9,
+      1,
+      12,
+      1,
+      19,
+      -1,
+      -1,
+      3,
+      30,
+      1
+     ],
+     "losses": 2,
+     "rest": 40,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 10
+    },
+    "evidence": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 6,
+     "groups": [
+      5,
+      -5,
+      3,
+      -1,
+      3,
+      -1,
+      -4,
+      0,
+      -3,
+      3,
+      3,
+      3
+     ],
+     "losses": 5,
+     "rest": -2,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 6
+    },
+    "latest": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 146,
+     "groups": [
+      9,
+      18,
+      9,
+      15,
+      12,
+      1,
+      19,
+      3,
+      8,
+      17,
+      30,
+      5
+     ],
+     "losses": 0,
+     "rest": 97,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 12
+    },
+    "majority": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 22,
+     "groups": [
+      4,
+      -4,
+      3,
+      -1,
+      3,
+      -1,
+      4,
+      -7,
+      5,
+      6,
+      7,
+      3
+     ],
+     "losses": 4,
+     "rest": 9,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 8
+    },
+    "own": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": -20,
+     "groups": [
+      5,
+      3,
+      2,
+      -2,
+      -5,
+      -2,
+      -5,
+      -4,
+      -2,
+      0,
+      -5,
+      -5
+     ],
+     "losses": 8,
+     "rest": -28,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "safe": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 14,
+     "groups": [
+      0,
+      3,
+      -1,
+      0,
+      2,
+      4,
+      3,
+      -1,
+      -2,
+      0,
+      6,
+      0
+     ],
+     "losses": 3,
+     "rest": 4,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 5
+    },
+    "stop": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 9,
+     "groups": [
+      2,
+      8,
+      1,
+      2,
+      -3,
+      1,
+      -7,
+      2,
+      -2,
+      2,
+      -5,
+      8
+     ],
+     "losses": 4,
+     "rest": -7,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 8
+    },
+    "until0": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": -20,
+     "groups": [
+      5,
+      3,
+      2,
+      -2,
+      -5,
+      -2,
+      -5,
+      -4,
+      -2,
+      0,
+      -5,
+      -5
+     ],
+     "losses": 8,
+     "rest": -28,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until1": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": -40,
+     "groups": [
+      1,
+      -2,
+      2,
+      -3,
+      -6,
+      -3,
+      -10,
+      -6,
+      1,
+      -1,
+      -6,
+      -7
+     ],
+     "losses": 9,
+     "rest": -43,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until10": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 14,
+     "groups": [
+      0,
+      3,
+      -1,
+      0,
+      2,
+      4,
+      3,
+      -1,
+      -2,
+      0,
+      6,
+      0
+     ],
+     "losses": 3,
+     "rest": 4,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 5
+    },
+    "until2": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": -37,
+     "groups": [
+      0,
+      -5,
+      2,
+      -3,
+      -6,
+      -3,
+      -2,
+      -10,
+      1,
+      -1,
+      0,
+      -10
+     ],
+     "losses": 8,
+     "rest": -40,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "until3": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": -31,
+     "groups": [
+      3,
+      -5,
+      -1,
+      -4,
+      -2,
+      -3,
+      2,
+      -6,
+      0,
+      -2,
+      0,
+      -13
+     ],
+     "losses": 8,
+     "rest": -36,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "until4": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 1,
+     "groups": [
+      3,
+      3,
+      3,
+      -4,
+      1,
+      1,
+      2,
+      -4,
+      0,
+      -2,
+      0,
+      -2
+     ],
+     "losses": 4,
+     "rest": -5,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 6
+    },
+    "until5": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": -3,
+     "groups": [
+      2,
+      2,
+      1,
+      -4,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      -2,
+      0,
+      -2
+     ],
+     "losses": 4,
+     "rest": -7,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 4
+    },
+    "until6": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": -9,
+     "groups": [
+      2,
+      1,
+      0,
+      -4,
+      -1,
+      0,
+      1,
+      0,
+      -1,
+      -2,
+      -1,
+      -4
+     ],
+     "losses": 6,
+     "rest": -12,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until7": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": -4,
+     "groups": [
+      2,
+      1,
+      -1,
+      -4,
+      -1,
+      0,
+      1,
+      0,
+      -2,
+      2,
+      -2,
+      0
+     ],
+     "losses": 5,
+     "rest": -8,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 4
+    },
+    "until8": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 3,
+     "groups": [
+      2,
+      5,
+      -1,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      -2,
+      1,
+      -2,
+      0
+     ],
+     "losses": 4,
+     "rest": -4,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 4
+    },
+    "until9": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": 13,
+     "groups": [
+      1,
+      5,
+      -1,
+      0,
+      3,
+      0,
+      5,
+      0,
+      -2,
+      0,
+      2,
+      0
+     ],
+     "losses": 2,
+     "rest": 3,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 5
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": -20,
+     "groups": [
+      5,
+      3,
+      2,
+      -2,
+      -5,
+      -2,
+      -5,
+      -4,
+      -2,
+      0,
+      -5,
+      -5
+     ],
+     "losses": 8,
+     "rest": -28,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "probe": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": -20,
+     "groups": [
+      5,
+      3,
+      2,
+      -2,
+      -5,
+      -2,
+      -5,
+      -4,
+      -2,
+      0,
+      -5,
+      -5
+     ],
+     "losses": 8,
+     "rest": -28,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "stop": {
+     "counts": [
+      3022,
+      68,
+      22
+     ],
+     "difference": -20,
+     "groups": [
+      5,
+      3,
+      2,
+      -2,
+      -5,
+      -2,
+      -5,
+      -4,
+      -2,
+      0,
+      -5,
+      -5
+     ],
+     "losses": 8,
+     "rest": -28,
+     "score": -20,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "strict": {
+     "counts": [
+      2983,
+      19,
+      12
+     ],
+     "difference": -29,
+     "groups": [
+      3,
+      -5,
+      1,
+      -4,
+      -2,
+      -3,
+      2,
+      -6,
+      0,
+      -2,
+      0,
+      -13
+     ],
+     "losses": 7,
+     "rest": -34,
+     "score": -29,
+     "selection": {
+      "own": 36
+     },
+     "wins": 3
+    }
+   }
+  }
+ },
+ {
+  "delay": null,
+  "extra": {
+   "always": 2040,
+   "probe": 2040,
+   "stop": 2040,
+   "strict": 2040
+  },
+  "fixed": {
+   "controls": {
+    "both": -28,
+    "calibrated": -52,
+    "evidence": -24,
+    "latest": -69,
+    "majority": -30,
+    "own": 0,
+    "safe": -18,
+    "until0": 0,
+    "until1": 0,
+    "until10": -18,
+    "until2": 0,
+    "until3": 0,
+    "until4": 0,
+    "until5": 0,
+    "until6": 0,
+    "until7": 0,
+    "until8": 0,
+    "until9": 0
+   },
+   "foreign": {
+    "always": 1,
+    "probe": 1,
+    "safe": 1,
+    "stop": 1,
+    "strict": 0
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "both": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": 10,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      4,
+      4,
+      0,
+      3,
+      0,
+      3,
+      0,
+      0
+     ],
+     "losses": 2,
+     "rest": 2,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 5
+    },
+    "calibrated": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": 34,
+     "groups": [
+      0,
+      -2,
+      4,
+      6,
+      4,
+      8,
+      1,
+      2,
+      0,
+      3,
+      4,
+      4
+     ],
+     "losses": 1,
+     "rest": 20,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 9
+    },
+    "evidence": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": 6,
+     "groups": [
+      -4,
+      0,
+      0,
+      3,
+      0,
+      4,
+      2,
+      0,
+      0,
+      4,
+      -4,
+      1
+     ],
+     "losses": 2,
+     "rest": -2,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 5
+    },
+    "latest": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": 51,
+     "groups": [
+      8,
+      -2,
+      4,
+      12,
+      8,
+      8,
+      1,
+      2,
+      0,
+      2,
+      4,
+      4
+     ],
+     "losses": 1,
+     "rest": 31,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 10
+    },
+    "majority": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": 12,
+     "groups": [
+      0,
+      0,
+      0,
+      3,
+      0,
+      4,
+      2,
+      -1,
+      0,
+      3,
+      0,
+      1
+     ],
+     "losses": 1,
+     "rest": 5,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 5
+    },
+    "own": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "safe": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "stop": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until0": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until1": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until10": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "until2": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until3": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until4": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until5": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until6": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until7": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until8": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until9": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "probe": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "stop": {
+     "counts": [
+      1323,
+      10,
+      7
+     ],
+     "difference": -18,
+     "groups": [
+      -4,
+      0,
+      -2,
+      2,
+      -3,
+      -4,
+      2,
+      0,
+      0,
+      -4,
+      -8,
+      3
+     ],
+     "losses": 6,
+     "rest": -23,
+     "score": -18,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "strict": {
+     "counts": [
+      1320,
+      0,
+      0
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 0,
+     "selection": {
+      "own": 36
+     },
+     "wins": 0
+    }
+   }
+  },
+  "key": "safe",
+  "later": {
+   "controls": {
+    "both": -73,
+    "calibrated": -109,
+    "evidence": -26,
+    "latest": -166,
+    "majority": -42,
+    "own": 0,
+    "safe": -34,
+    "until0": 0,
+    "until1": 20,
+    "until10": -34,
+    "until2": 17,
+    "until3": 11,
+    "until4": -21,
+    "until5": -17,
+    "until6": -11,
+    "until7": -16,
+    "until8": -23,
+    "until9": -33
+   },
+   "foreign": {
+    "always": -14,
+    "probe": -14,
+    "safe": -14,
+    "stop": -14,
+    "strict": 0
+   },
+   "paired": {
+    "always": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "both": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": 39,
+     "groups": [
+      1,
+      1,
+      14,
+      1,
+      3,
+      -4,
+      12,
+      -8,
+      2,
+      14,
+      0,
+      3
+     ],
+     "losses": 2,
+     "rest": 11,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 9
+    },
+    "calibrated": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": 75,
+     "groups": [
+      1,
+      11,
+      10,
+      1,
+      10,
+      -3,
+      16,
+      0,
+      1,
+      3,
+      24,
+      1
+     ],
+     "losses": 1,
+     "rest": 35,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 10
+    },
+    "evidence": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -8,
+     "groups": [
+      5,
+      -8,
+      4,
+      -1,
+      1,
+      -5,
+      -7,
+      1,
+      -1,
+      3,
+      -3,
+      3
+     ],
+     "losses": 6,
+     "rest": -17,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 6
+    },
+    "latest": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": 132,
+     "groups": [
+      9,
+      15,
+      10,
+      15,
+      10,
+      -3,
+      16,
+      4,
+      10,
+      17,
+      24,
+      5
+     ],
+     "losses": 1,
+     "rest": 91,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 11
+    },
+    "majority": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": 8,
+     "groups": [
+      4,
+      -7,
+      4,
+      -1,
+      1,
+      -5,
+      1,
+      -6,
+      7,
+      6,
+      1,
+      3
+     ],
+     "losses": 4,
+     "rest": -5,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 8
+    },
+    "own": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -34,
+     "groups": [
+      5,
+      0,
+      3,
+      -2,
+      -7,
+      -6,
+      -8,
+      -3,
+      0,
+      0,
+      -11,
+      -5
+     ],
+     "losses": 7,
+     "rest": -42,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "safe": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "stop": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "strict": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -34,
+     "groups": [
+      5,
+      0,
+      3,
+      -2,
+      -7,
+      -6,
+      -8,
+      -3,
+      0,
+      0,
+      -11,
+      -5
+     ],
+     "losses": 7,
+     "rest": -42,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "until0": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -34,
+     "groups": [
+      5,
+      0,
+      3,
+      -2,
+      -7,
+      -6,
+      -8,
+      -3,
+      0,
+      0,
+      -11,
+      -5
+     ],
+     "losses": 7,
+     "rest": -42,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "until1": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -54,
+     "groups": [
+      1,
+      -5,
+      3,
+      -3,
+      -8,
+      -7,
+      -13,
+      -5,
+      3,
+      -1,
+      -12,
+      -7
+     ],
+     "losses": 9,
+     "rest": -60,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until10": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 0
+    },
+    "until2": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -51,
+     "groups": [
+      0,
+      -8,
+      3,
+      -3,
+      -8,
+      -7,
+      -5,
+      -9,
+      3,
+      -1,
+      -6,
+      -10
+     ],
+     "losses": 9,
+     "rest": -57,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "until3": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -45,
+     "groups": [
+      3,
+      -8,
+      0,
+      -4,
+      -4,
+      -7,
+      -1,
+      -5,
+      2,
+      -2,
+      -6,
+      -13
+     ],
+     "losses": 9,
+     "rest": -50,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "until4": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -13,
+     "groups": [
+      3,
+      0,
+      4,
+      -4,
+      -1,
+      -3,
+      -1,
+      -3,
+      2,
+      -2,
+      -6,
+      -2
+     ],
+     "losses": 8,
+     "rest": -20,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until5": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -17,
+     "groups": [
+      2,
+      -1,
+      2,
+      -4,
+      -2,
+      -4,
+      -2,
+      1,
+      1,
+      -2,
+      -6,
+      -2
+     ],
+     "losses": 8,
+     "rest": -21,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 4
+    },
+    "until6": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -23,
+     "groups": [
+      2,
+      -2,
+      1,
+      -4,
+      -3,
+      -4,
+      -2,
+      1,
+      1,
+      -2,
+      -7,
+      -4
+     ],
+     "losses": 8,
+     "rest": -26,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 4
+    },
+    "until7": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -18,
+     "groups": [
+      2,
+      -2,
+      0,
+      -4,
+      -3,
+      -4,
+      -2,
+      1,
+      0,
+      2,
+      -8,
+      0
+     ],
+     "losses": 6,
+     "rest": -22,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 3
+    },
+    "until8": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -11,
+     "groups": [
+      2,
+      2,
+      0,
+      0,
+      -3,
+      -4,
+      -2,
+      1,
+      0,
+      1,
+      -8,
+      0
+     ],
+     "losses": 4,
+     "rest": -15,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 4
+    },
+    "until9": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -1,
+     "groups": [
+      1,
+      2,
+      0,
+      0,
+      1,
+      -4,
+      2,
+      1,
+      0,
+      0,
+      -4,
+      0
+     ],
+     "losses": 2,
+     "rest": -5,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 5
+    }
+   },
+   "routes": {
+    "always": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -34,
+     "groups": [
+      5,
+      0,
+      3,
+      -2,
+      -7,
+      -6,
+      -8,
+      -3,
+      0,
+      0,
+      -11,
+      -5
+     ],
+     "losses": 7,
+     "rest": -42,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "probe": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -34,
+     "groups": [
+      5,
+      0,
+      3,
+      -2,
+      -7,
+      -6,
+      -8,
+      -3,
+      0,
+      0,
+      -11,
+      -5
+     ],
+     "losses": 7,
+     "rest": -42,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "stop": {
+     "counts": [
+      3026,
+      78,
+      28
+     ],
+     "difference": -34,
+     "groups": [
+      5,
+      0,
+      3,
+      -2,
+      -7,
+      -6,
+      -8,
+      -3,
+      0,
+      0,
+      -11,
+      -5
+     ],
+     "losses": 7,
+     "rest": -42,
+     "score": -34,
+     "selection": {
+      "both": 7,
+      "calibrated": 3,
+      "evidence": 5,
+      "latest": 2,
+      "own": 19
+     },
+     "wins": 2
+    },
+    "strict": {
+     "counts": [
+      2976,
+      0,
+      0
+     ],
+     "difference": 0,
+     "groups": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "losses": 0,
+     "rest": 0,
+     "score": 0,
+     "selection": {
+      "own": 36
+     },
+     "wins": 0
+    }
+   }
+  }
+ }
+]
