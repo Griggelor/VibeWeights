@@ -1,0 +1,62 @@
+name: PT11LV learned admission on third panel
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt11lv-check.yml'
+      - 'docs/evidence/pt11/guard11lm/letters.py'
+      - 'docs/evidence/pt11/guard11lm/reference.py'
+      - 'docs/evidence/pt11/guard11lm/check_letters.py'
+      - 'docs/evidence/pt11/guard11lm/experiment.py'
+      - 'docs/evidence/pt11/guard11lm/lt.json'
+      - 'src/vibeweights/admit11lt.py'
+      - 'docs/evidence/pt11/guard11lm/filter_trial.py'
+      - 'docs/evidence/pt11/guard11lm/check_filter.py'
+      - 'docs/evidence/pt11/guard11lm/lv.json'
+      - 'docs/evidence/pt11/guard11lm/check_policy.py'
+      - 'docs/evidence/pt11/guard11lm/policy.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONPATH: src:scripts
+  PYTHONUTF8: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_CORETYPE: Haswell
+  NPY_DISABLE_CPU_FEATURES: AVX512F
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Inventory UCI Letter Recognition without training
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 3 -fsSL "https://archive.ics.uci.edu/static/public/59/letter+recognition.zip" -o letters.zip
+          unzip -p letters.zip letter-recognition.data > letters.data
+          sha256sum letters.data
+          wc -l letters.data
+      - name: Learned admission and independent spectral controls
+        run: |
+          d=docs/evidence/pt11/guard11lm
+          export PYTHONPATH=.:src:scripts
+          python -B -W error "$d/policy.py" "$RUNNER_TEMP/letters.data" > "$RUNNER_TEMP/lv.json"
+          python -I -B -W error "$d/check_policy.py" "$RUNNER_TEMP/letters.data" "$RUNNER_TEMP/lv.json"
+          sha256sum "$RUNNER_TEMP/lv.json"
+          if test -f "$d/lv.json"; then
+            cmp "$d/lv.json" "$RUNNER_TEMP/lv.json"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: result-lv
+          path: ${{ runner.temp }}/lt.json
+          retention-days: 10
+          if-no-files-found: error
