@@ -88,8 +88,7 @@ def run(raw):
         raise ValueError('wrong source')
     training = fit()
     used, rows = set(), []
-    offsets = [*range(24),*range(24,48,2)]
-    panels = list(split(raw,schools=36,offsets=offsets))
+    panels = list(split(raw,schools=36))
     for f,(a,b) in enumerate(panels):
         used.update(row.tobytes() for block in (a,b) for row in block.reshape(-1,256))
         if len(used)!=(f+1)*324:

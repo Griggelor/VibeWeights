@@ -10,7 +10,7 @@ from experiment import school, trial
 SOURCE = '2b89f3602cf768d3c8355267d2f13f2417809e101fc2b5ceee10db19a60de6e2'
 
 
-def split(raw, schools=12, offsets=None):
+def split(raw, schools=12):
     labels,attr = [],[]
     for line in raw.splitlines():
         key,*numbers = line.split(b',')
@@ -27,10 +27,10 @@ def split(raw, schools=12, offsets=None):
         rows = np.flatnonzero((labels==i)&(count[inverse.reshape(-1)]==1)).tolist()
         Random('lq-'+chr(i+65)).shuffle(rows)
         pool[i] = rows
-    def take(first, size):
+    def take(keys, size):
         out = np.zeros((6,size,256),dtype=np.int64)
-        for k in range(6):
-            remaining = pool[(k+first)%26]
+        for k,key in enumerate(keys):
+            remaining = pool[key]
             if len(remaining)<size:
                 raise ValueError('insufficient distinct letters')
             values = x[remaining[:size]]
@@ -38,8 +38,13 @@ def split(raw, schools=12, offsets=None):
             out[k,np.arange(size)[:,None],16*np.arange(16)+values] = 256
         return out
     for f in range(schools):
-        first = f if offsets is None else offsets[f]
-        yield take(first,44),take(first+6,10)
+        first = f if f<24 else 2*f-24
+        order = [(first+k)%26 for k in range(26)]
+        active = order[:6] if f<24 else [k for k in order if len(pool[k])>=44][:6]
+        others = order[6:12] if f<24 else [k for k in order if k not in active and len(pool[k])>=10][:6]
+        if len(active)!=6 or len(others)!=6:
+            raise ValueError('incomplete letter groups')
+        yield take(active,44),take(others,10)
 
 
 def controls(all_examples,x):

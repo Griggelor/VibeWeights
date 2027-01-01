@@ -44,6 +44,16 @@ jobs:
           unzip -p letters.zip letter-recognition.data > letters.data
           sha256sum letters.data
           wc -l letters.data
+      - name: Count distinct inputs before reserving any new schools
+        run: |
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          from collections import Counter
+          rows = [s.split(',', 1) for s in open('letters.data').read().splitlines()]
+          counts = Counter(features for _,features in rows)
+          available = Counter(k for k,features in rows if counts[features]==1)
+          print('availability', sorted(available.items()))
+          PY
       - name: Learned admission and independent spectral controls
         run: |
           d=docs/evidence/pt11/guard11lm

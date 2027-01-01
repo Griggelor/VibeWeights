@@ -33,10 +33,9 @@ def schools(raw):
         pool[letter] = values
     offset = Counter()
 
-    def draw(first, n):
+    def draw(names, n):
         block = []
-        for j in range(first, first+6):
-            name = ascii_uppercase[j % 26]
+        for name in names:
             pos = offset[name]
             part = pool[name][pos:pos+n]
             if len(part) != n:
@@ -48,7 +47,19 @@ def schools(raw):
 
     for f in range(36):
         first = f if f<24 else 2*f-24
-        native, foreign = draw(first, 44), draw(first+6, 10)
+        cycle = (ascii_uppercase*3)[first:first+26]
+        reserved = []
+        for width in (44,10):
+            part = []
+            for key in cycle:
+                if key not in reserved and (f<24 or offset[key]+width<=len(pool[key])):
+                    part.append(key)
+                    if len(part)==6:
+                        break
+            if len(part)!=6:
+                raise ValueError('incomplete panel')
+            reserved.extend(part)
+        native,foreign = draw(reserved[:6],44),draw(reserved[6:],10)
         if f < 24:
             if not (np.array_equal(native, prior[f][0]) and np.array_equal(foreign, prior[f][1])):
                 raise ValueError(f'LV differs from earlier reservation at school {f}')
