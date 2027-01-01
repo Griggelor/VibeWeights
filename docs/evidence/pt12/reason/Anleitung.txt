@@ -1,0 +1,33 @@
+VibeWeights PT12K | Zwei Verfahren und eine eigene Unterrichtsstunde
+
+ZIP vollständig entpacken. Python 3.12 genügt. Start.cmd unter Windows
+oder im entpackten Ordner auf allen Systemen
+python -I -S -B -X utf8 console.py
+
+Die Eingabe A 99999 1 fragt eine Addition ab. A wurde allein aus 96
+vollständigen zweistelligen Qwen3-Base-Antworten abgeleitet. Leserichtung,
+Gewichte, Rückkopplung und Zustandsteiler wurden gesucht.
+
+B 12345 678 fragt nach dem Dreifachen der ersten Zahl plus der zweiten.
+Links die erste Regel nach acht einzelnen Unterrichtsschritten von Qwen3-Base,
+rechts nach sechs binären Urteilen. Dies ist ein ausgewählter anschaulicher
+Fehlerfall. Die übrigen Versuche stehen im Forschungsbericht.
+Mit demo wiederholst du die Suche ab diesem Fehlerstand. Unterricht.json
+enthält die acht Lehrantworten und sechs Bestätigungsbits. A und B
+funktionieren auch bei entfernter Unterricht.json.
+
+Mit lernen kannst du eine neue Regel C unterrichten. Denke dir zum Beispiel
+die erste Zahl plus dreimal die zweite. Bestätige jede Vermutung mit j oder n.
+Der Schüler wählt die nächste Frage selbst, bis er die Varianten unterschieden
+hat oder sein Fragenvorrat erschöpft ist. Leere Eingabe bricht ab.
+Danach C 12050 99 ausprobieren. C gilt nur für die laufende Sitzung.
+Der Schüler vertraut deinem Urteil. Unpassende Regeln oder Irrtümer können
+falsche Ergebnisse liefern, selbst wenn nur noch ein Kandidat übrig ist.
+
+Das Labor arbeitet offline und speichert keine Eingaben. Es unterstützt
+nichtnegative ganze Zahlen ohne führende Nullen. Die Familie der möglichen
+Verfahren und das Dezimalsystem sind vorgegeben. Der Versuch demonstriert
+begrenztes Regellernen. Er belegt weder freies Denken noch einen allgemeinen
+Rechner. Keine sensiblen oder kritischen Berechnungen darauf stützen.
+
+https://github.com/Griggelor/VibeWeights/blob/research/pt11bo-inquiry/docs/PT12I_RESULTS.md
