@@ -32,6 +32,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5
       - run: python -B -W error docs/evidence/pt12/growth/examiner.py
+      - run: python -B -W error docs/evidence/pt12/growth/test_state.py
       - run: python -B -W error docs/evidence/pt12/growth/study.py
       - run: python -B -W error docs/evidence/pt12/growth/active_study.py
       - run: python -B -W error docs/evidence/pt12/growth/continuity.py

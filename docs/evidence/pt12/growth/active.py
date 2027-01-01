@@ -23,7 +23,12 @@ def hints(teach,streams,directed=False):
     if data.shape!=(len(streams),len(teach)) or not np.isfinite(data).all():
         raise ValueError('bad host data')
     centered = data-data.mean(axis=1,keepdims=True)
-    evidence = contrast @ (centered/np.maximum(np.linalg.norm(centered,axis=1,keepdims=True),1e-12)).T
+    # BLAS may select a different reduction order across CPUs. These floats
+    # survive in JSON across lessons, so accumulate in fixed column order.
+    normalized = centered/np.maximum(np.linalg.norm(centered,axis=1,keepdims=True),1e-12)
+    evidence = np.zeros((len(contrast),len(data)))
+    for j in range(len(teach)):
+        evidence += contrast[:,j,None]*normalized[None,:,j]
     # Symmetric pair: the host may prefer the wrong token for both alternatives.
     if not directed:
         evidence = np.abs(evidence)
