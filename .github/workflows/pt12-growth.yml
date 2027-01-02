@@ -37,6 +37,10 @@ jobs:
       - run: python -B -W error docs/evidence/pt12/forage/study.py
       - run: python -B -W error docs/evidence/pt12/forage/transfer.py
       - run: python -B -W error docs/evidence/pt12/forage/pilot.py
+      - run: python -B -W error docs/evidence/pt12/forage/history.py
+      - run: python -B -W error docs/evidence/pt12/forage/novelty.py
+      - run: python -B -W error docs/evidence/pt12/forage/confirm.py
+      - run: python -B -W error docs/evidence/pt12/forage/test_split.py
       - run: python -B -W error docs/evidence/pt12/growth/examiner.py
       - run: python -B -W error docs/evidence/pt12/growth/test_state.py
       - run: python -B -W error docs/evidence/pt12/growth/study.py
