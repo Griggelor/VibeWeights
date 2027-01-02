@@ -1,0 +1,45 @@
+VibeWeights PT12N50 · Wirtswahl und eigener Unterricht
+
+Ganz entpacken. Python 3.12 vorausgesetzt. Unter Windows Start.cmd öffnen
+oder im Ordner python -I -S -B -X utf8 wahl.py ausführen. Die gespeicherten
+Schüler laufen offline und mit der Python-Standardbibliothek.
+
+regeln
+test 1 101010
+test 9 101010
+ende
+
+Die sechs Ziffern folgen der jeweils angegebenen Reihenfolge. Türen sind
+offen (1) oder geschlossen (0), Vögel fliegen (1) oder sitzen (0).
+Die Ausgabe 1 bedeutet Ja, 0 bedeutet Nein. Die englische Beschreibung
+ist für dich. Der Schüler erhält nur die sechs Bits und die Aufgabennummer.
+Schüler zeigt die gelernte Auswahl mit bis zu acht Rückmeldungen.
+Nachprüfung zeigt eine getrennte Variante mit bis zu vier weiteren Urteilen.
+Beide können sich irren. Eine Nachprüfung garantiert keine Verbesserung.
+
+Optionaler Unterricht mit NumPy 2.3.5 in derselben Python-Installation
+
+demo 1
+demo 9
+lernen 1
+test 1 101010
+original
+
+demo spielt die echte Aufzeichnung der vier Wirte nach. Die Ausgabe nennt die
+Reihenfolge, die genutzten Messwerte und die Entscheidung bei jedem Wechsel.
+Die gespeicherten Beobachtungen entstanden auf GitHub mit Qwen3, Phi, Granite
+und Gemma. Es wird kein Sprachmodell lokal geladen. Bei lernen gibst du die
+Urteile selbst. Beantworte die Fragen nach der angezeigten Regel mit 0 oder 1.
+Andere Eingaben brechen ab. Eine falsche Rückmeldung kann spätere Korrekturen
+blockieren. Bei anderen Regeln passen die Aufnahmen nicht zur neuen Aufgabe.
+
+Eine manuelle Lektion startet von vorn und wirkt nur während der Sitzung.
+original setzt die Köpfe zurück. Nachprüfung zeigt immer die mitgelieferte
+Alternative. Zum Nachweis der Abkopplung kannst du in einer Kopie die Dateien
+Messungen.json, unterricht.py und beide Prüfer *_judge.py entfernen. test
+funktioniert auch dann. Schueler.json und Nachpruefung.json enthalten jeweils
+16 Köpfe mit Gewichten, eine Version und eine Prüfsumme, keine Lehrfragen.
+
+rechenlabor öffnet die früheren Versuche. Mit ende kommst du zurück.
+Die bisherigen Anleitungen liegen separat bei. Keine aktive Population oder
+globale Wissensbasis wird verändert.
