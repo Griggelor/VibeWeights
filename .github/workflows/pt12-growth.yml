@@ -1,10 +1,12 @@
-name: PT12N offline growth and removal
+name: PT12N growth, source choice and retention
 on:
   push:
     branches: [research/pt11bo-inquiry]
     paths:
       - '.github/workflows/pt12-growth.yml'
       - 'docs/evidence/pt12/growth/**'
+      - 'docs/evidence/pt12/forage/**'
+      - 'src/vibeweights/retention11lm.py'
       - 'src/vibeweights/*12.py'
       - 'tests/test_*12.py'
   workflow_dispatch:
@@ -31,6 +33,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy==2.3.5
+      - run: python -B -W error -m unittest test_forage12
+      - run: python -B -W error docs/evidence/pt12/forage/study.py
+      - run: python -B -W error docs/evidence/pt12/forage/transfer.py
+      - run: python -B -W error docs/evidence/pt12/forage/pilot.py
       - run: python -B -W error docs/evidence/pt12/growth/examiner.py
       - run: python -B -W error docs/evidence/pt12/growth/test_state.py
       - run: python -B -W error docs/evidence/pt12/growth/study.py
