@@ -2,11 +2,17 @@
 
 Verbindliche Arbeitsweise ab v0.8.0.dev13 (Nutzeranforderung): Jede Implementierungsrunde dokumentiert Ausgangscommit, Hypothese, Versuchsaufbau, wesentliche Entscheidungen, Zwischenresultate einschließlich Fehlversuchen, Korrekturen, finale Test- und Messnachweise, Einschränkungen und nächste Arbeitspakete. Frühere Einträge und Evidenzdateien bleiben erhalten; neue Einträge ergänzen sie. Keine ausgedachten rückwirkenden Messwerte oder Testläufe. Dieses Journal ist eine Ergänzung zu `status.md`, den technischen Verträgen und den Rohdaten unter `evidence/`, nicht deren Ersatz. Neue Hypothesen und Ziele werden von nachgewiesenen Fähigkeiten getrennt.
 
+## PT12N64 · 2. Januar 2027
+
+**2. Januar 2027 · [PT12N64](PT12N64_RESULTS.md)** · Der private Symbiont kann eigene Traumprogramme entwickeln, Erfahrungen verschiedener Themen kombinieren und Entscheidungen nach Korrekturen zurücknehmen. 108 synthetische Regeln über sechs Eingänge. Online im Mittel 549/768 gegenüber 597 bei eigener lokaler Fragenwahl. Sechs Generationen ohne neue Daten schlagen die Zufallsauswahl, verlieren aber bei neuen Aufgaben gegen feste Programme. Bei Bewertung der Gruppe statt einzelner Programme erreicht der Entwurf im Mittel 872,33/1.152 nach 24 Urteilen gegenüber 868 lokal. Die getrennte Freigabe behält in allen drei Läufen die feste Gruppe mit 870 im Mittel. Die bekannte Schalterlücke aus N63 lässt sich nachträglich mit den damaligen Beobachtungen von 26 auf 32 Treffer korrigieren. Keine automatische Übernahme in die aktive Population. Weltbildkern und Cale unverändert.
+
+**Weiter mit PT12N65.** Die Übernahme gegen den tatsächlich verfügbaren lokalen Endstand absichern. Die Wahl der Traummethode an die aktuelle Erfahrung anpassen. Vermutete Unabhängigkeiten gezielt widerlegen und nur davon abhängige Schlüsse zurückziehen. [Labor bedienen](evidence/pt12/sleep/Anleitung.txt) · [Windows und Ubuntu](https://github.com/Griggelor/VibeWeights/actions/runs/53318132971).
+
 ## PT12N63 · 2. Januar 2027
 
 **2. Januar 2027 · [PT12N63](PT12N63_RESULTS.md)** · Der private Schüler schätzt den Nutzen möglicher Fragen und hält einen eigenen Lernweg unabhängig von den Wirtsmessungen. 768 neue Messungen. Bei 20 selbst geplanten und vier reservierten Fragen 195/256 auf unbekannten Schalterfällen, bisher lokal 198, bester Einzelwirt Gemma 215. Keine Ablösung. Getrennter Versuch mit älteren Obstköpfen und veränderter Eingangszuordnung 213. Ohne den vierten Obstkopf 197. Erste Gewichtsmischung ebenfalls 213, danach 32 weitere Mischungen mit 184 bis 205. Eine einzelne Teilregel trägt den größten Teil des Gewinns. Kein autonomer Traumzyklus und keine Änderung am Weltbildkern, der aktiven Population oder Cale.
 
-**Weiter mit PT12N64.** Kann der Schüler die Lücken seiner eigenen Analogien erkennen und korrigieren? Vermutungen mit Herkunft getrennt halten, echte Gegenbeispiele bei gleichem Budget suchen und die Wirkung nach Neustart auf unabhängigen Familien prüfen. Gleich große Suchräume ohne frühere Köpfe mitführen. [N63 offline bedienen](evidence/pt12/inquiry/Anleitung.txt) · [Windows und Ubuntu](https://github.com/Griggelor/VibeWeights/actions/runs/53313078259).
+**Auftrag für PT12N64.** Kann der Schüler die Lücken seiner eigenen Analogien erkennen und korrigieren? Vermutungen mit Herkunft getrennt halten, echte Gegenbeispiele bei gleichem Budget suchen und die Wirkung nach Neustart auf unabhängigen Familien prüfen. Gleich große Suchräume ohne frühere Köpfe mitführen. [N63 offline bedienen](evidence/pt12/inquiry/Anleitung.txt) · [Windows und Ubuntu](https://github.com/Griggelor/VibeWeights/actions/runs/53313078259).
 
 ## PT12N52–N62 · 2. Januar 2027
 
