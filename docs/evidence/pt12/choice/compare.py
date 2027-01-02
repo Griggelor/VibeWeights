@@ -26,14 +26,20 @@ def panel(name):
         return s.split(),{k:s.read(k) for k in HOSTS},lambda i,x:s.exam.label(s.TASKS[i],x)
     if name=='tree':
         return challenge_test.challenge.split(),challenge_test.read_hosts(),challenge_test.truth
-    if name!='fresh':
+    if name=='fresh':
+        import fresh
+        import fresh_judge
+        folder = ROOT
+    elif name=='confirm':
+        import confirm as fresh
+        import confirm_judge as fresh_judge
+        folder = ROOT/'confirmation'
+    else:
         raise ValueError('unknown panel')
-    import fresh
-    import fresh_judge
-    expected = json.loads((ROOT/'captures.json').read_bytes())
+    expected = json.loads((folder/'captures.json').read_bytes())
     hosts = {}
     for k in HOSTS:
-        raw = (ROOT/(k+'.json')).read_bytes().replace(b'\r\n',b'\n')
+        raw = (folder/(k+'.json')).read_bytes().replace(b'\r\n',b'\n')
         record = json.loads(raw)
         if (g.sha256(raw).hexdigest()!=expected[k] or record['name']!=k
                 or record['questions']!=fresh.signature() or len(record['deltas'])!=192
