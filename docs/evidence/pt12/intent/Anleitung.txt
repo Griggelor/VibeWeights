@@ -1,0 +1,67 @@
+VibeWeights PT12N26 · Das abgekoppelte Lernlabor
+
+Entpacke das ZIP vollständig. Öffne unter Windows Start.cmd mit installiertem
+Python 3.12. Alternativ im entpackten Verzeichnis starten mit
+python -I -S -B -X utf8 labor.py
+
+Das Labor arbeitet lokal ohne Wirt, Internet, Antwortdatei oder Prüfserver.
+Es umfasst 16 kleine ausführbare Regeln. Die letzte Versuchsreihe fügte
+die Nummern 14 bis 16 hinzu. Die vorhandenen Nummern von N18 bleiben gleich.
+
+Probiere zuerst „frage 8 6“ und denke an eine Multiplikation.
+Der Schüler wählt bis zu sechs andere Aufgaben. Beantworte die Fragen mit
+ja oder nein, bei Unsicherheit mit ?. Mit abbruch kehrst du jederzeit zurück.
+Du musst dem Schüler weder die gewünschte Kopfnummer noch das Ergebnis von
+8 mal 6 verraten. Bei passender Auswahl schlägt er Kopf 2 mit dem Wert 48 vor.
+Auch mit „frage apfel birne“ lassen sich Wortaufgaben durchspielen.
+
+Mit „schnell 8 6“ gibst du stattdessen eine vollständige Beispielantwort
+und beurteilst gegebenenfalls noch eine andere Vorhersage. Die ältere
+„suche zahl“ oder „suche wort“ arbeitet ohne zusätzliche Bestätigung.
+
+Die Rückfragen grenzen die Aufträge über dein Feedback ein. Die freie
+englische Sprachzuordnung erwies sich als unzuverlässig und steuert den
+Dialog deshalb nicht. Ist ein Auftrag offen, kann die Regel fehlen oder der
+Schüler konnte die vorhandenen Regeln nicht sicher unterscheiden. Auch ein
+passender Vorschlag kann abweichende Sonderfälle übersehen. Prüfe die
+ausgegebene Regel vor dem nächsten Einsatz. Keine automatische Übernahme.
+
+Direkter Aufruf mit Nummer und zwei Argumenten
+1 7 6              Addition ergibt 13
+2 7 6              Multiplikation ergibt 42
+3 rot blau         ergibt rotblau
+4 rot blau         ergibt blaurot
+5 eis winter       längeres Wort ergibt winter
+6 apfel birne      erstes Wort rückwärts ergibt lefpa
+7 18 2             größere Zahl ergibt 18
+8 2 17             Stunden und Minuten ergeben 137 Minuten
+9 4 9              Rechteckumfang ergibt 26
+10 apfel birne     Anfangsbuchstaben ergeben ab
+11 8 6             Karten zu 3 und 2 Euro ergeben 36
+12 8 6             acht Gruppen mit sechs Kindern und je einem Erwachsenen ergeben 56
+13 8 6             Quadrat der ersten Zahl plus zweite Zahl ergibt 70
+14 8 6             Produkt plus zweite Zahl ergibt 54
+15 8 6             kleinere Zahl ergibt 6
+16 apfel birne     zweites Wort rückwärts ergibt enrib
+
+„liste“ zeigt die Parameter. Die Lektion im folgenden Beispiel verbindet
+die ersten zwei Buchstaben des ersten Wortes mit den letzten zwei des zweiten.
+Starte im unveränderten Labor und gib jeweils nur den linken Teil ein.
+
+lernen wort
+apne    für apfel und birne
+sond    für sonne und mond
+haen    für haus und garten
+ja      falls die Prognose für feder und wolke tatsächlich feke ist
+ja      falls die Prognose für insel und meer tatsächlich iner ist
+17 winter sommer     ergibt wier
+
+„lernen zahl“ kann zum Beispiel zwei gewichtete Terme aus 1, a, b, a², ab,
+b² lernen. Die Formen sind beschränkt. Eingaben bestehen aus nichtnegativen
+ganzen Zahlen bis zwölf Ziffern oder Wörtern aus bis zu 100 ASCII-Buchstaben.
+Ein abgelehnter Vorschlag ändert den Bestand nicht. „speichern“ legt nur eigene
+Köpfe in MeineModelle.json ab und überschreibt keine vorhandene Datei.
+Bei Bedarf die alte Datei vor dem Speichern umbenennen. „laden“ fügt
+gespeicherte Köpfe hinzu. Beim Wechsel von N18 können eigene Köpfe dadurch
+neue Nummern erhalten. Mit „liste“ nachsehen. „ende“ schließt das Labor.
+Ohne Speichern gehen neue Lektionen verloren.
