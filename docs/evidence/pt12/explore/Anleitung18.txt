@@ -1,0 +1,59 @@
+VibeWeights PT12N18 · Offline-Lernlabor
+
+ZIP vollständig entpacken. Python 3.12 genügt. Unter Windows Start.cmd
+öffnen oder im entpackten Ordner ausführen
+python -I -S -B -X utf8 labor.py
+
+Dieser nachträglich ausgewählte Versuch demonstriert 13 Verfahren.
+Vier waren zu Beginn vorhanden, sechs kamen aus dem Unterricht bei
+Gemma und drei aus dem anschließenden Unterricht bei Qwen. Bei zwei
+davon half ein zweiter Versuch nach Ablehnung der ersten Hypothese.
+Das Lernlabor benötigt keine Wirte, keine Internetverbindung und keine
+Antwortdatei. Die Zahlen- und Wortregeln sind kleine, ausführbare Modelle.
+Das Labor ist kein allgemeiner Chatbot. Die Wirtsversuche inklusive der
+Zweitversuche sind auf GitHub reproduzierbar.
+
+liste zeigt die Parameter. Zum direkten Aufruf die Nummer und zwei
+Argumente mit Leerzeichen trennen.
+
+1 7 6             Addition ergibt 13
+2 7 6             Multiplikation ergibt 42
+3 rot blau        beide Wörter ergeben rotblau
+4 rot blau        andere Reihenfolge ergibt blaurot
+5 eis winter      längeres Wort ergibt winter
+6 apfel birne     erstes Wort rückwärts ergibt lefpa
+7 18 2            größere Zahl ergibt 18
+8 2 17            Stunden und Minuten ergeben 137 Minuten
+9 4 9             Rechteckumfang ergibt 26
+10 apfel birne    Anfangsbuchstaben ergeben ab
+11 8 6            Karten zu 3 und 2 Euro ergeben 36
+12 8 6            acht Gruppen mit sechs Kindern und je einem Erwachsenen ergeben 56
+13 8 6            Quadrat der ersten Zahl plus zweite Zahl ergibt 70
+
+suche zahl oder suche wort lässt den Schüler ein Beispiel wählen.
+Gib das gewünschte Ergebnis ein. Wenn ein einzelner Kopf passt, erscheint
+seine Nummer. Ein zufälliger Treffer ist möglich. Vor Verwendung gegenprüfen.
+
+Die noch fehlende Aufgabe aus der Versuchsreihe kannst du selbst lehren.
+Verbinde die ersten zwei Buchstaben des ersten Wortes mit den letzten zwei
+des zweiten. Starte dafür mit dem unveränderten Labor.
+
+lernen wort
+apne    für apfel und birne
+sond    für sonne und mond
+haen    für haus und garten
+ja      falls die Prognose für feder und wolke tatsächlich feke ist
+ja      falls die Prognose für insel und meer tatsächlich iner ist
+14 winter sommer    ergibt wier
+
+Prüfe auch bei eigenen Lektionen die beiden Vorhersagen. Bei nein wird
+der Vorschlag verworfen. Mit abbruch kehrst du zur Hauptauswahl zurück.
+Bei lernen zahl kannst du zum Beispiel zwei gewichtete Terme aus 1, a,
+b, a², ab, b² vorgeben. Die zulässigen Formen beschränken den Versuch.
+Bei Zahlbeispielen nichtnegative ganze Ergebnisse bis zwölf Ziffern eingeben.
+Wörter dürfen nur ASCII-Buchstaben enthalten.
+
+speichern legt nur eigene Köpfe in MeineModelle.json ab. Vorhandene
+Dateien bleiben erhalten. Zum Speichern eines neuen Stands zuerst die
+alte Datei umbenennen. laden fügt gespeicherte Köpfe hinzu. Mit ende
+beenden. Ohne ausdrückliches Speichern gehen neue Lektionen verloren.

@@ -39,16 +39,20 @@ def schedule(rejected,bank,history,mode):
     return offers
 
 
-def replay():
+def replay(selection=None):
     data = s.read()
     paths = {}
     for a,b in permutations(s.ORDER,2):
         for k in (0,1):
+            if selection and selection!=(a,b,k):
+                continue
             previous,current = [],[]
             prior,_ = switches.contact(data,a,k,e.Archive(),rejected=previous)
             baseline,events = switches.contact(data,b,1-k,prior,rejected=current)
             initial = 2*sum(status in ('learned','held') for _,status,_ in events)
             for mode in ['none','next','overlap','replicate']+['random'+str(i) for i in range(8)]:
+                if selection and mode!='next':
+                    continue
                 state = s.restore(baseline)
                 used = initial
                 added = []

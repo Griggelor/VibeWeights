@@ -24,6 +24,11 @@ def build():
     bank = run['banks'][-1]
     if len(bank)!=10:
         raise ValueError('check documentation')
+    write(bank,NAME,'PT12N15','Anleitung.txt')
+    return list(s.OLD)+[r['task'] for r in run['events'] if r['status']=='learned']
+
+
+def write(bank,destination,version,manual):
     start = """@echo off
 setlocal
 cd /d "%~dp0"
@@ -35,17 +40,17 @@ if errorlevel 1 (
 )
 pause
 """
-    files = {'labor.py':utf8(ROOT/'labor.py'),'Anleitung.txt':utf8(ROOT/'Anleitung.txt'),
+    files = {'labor.py':utf8(ROOT/'labor.py').replace(b'PT12N15',version.encode()),'Anleitung.txt':utf8(ROOT/manual),
              'vibeweights/__init__.py':b'', 'vibeweights/explore12.py':utf8(e.__file__),
              'vibeweights/splice12.py':utf8(e.splice12.__file__),
              'Start.cmd':start.replace('\n','\r\n').encode(),'LICENSE':utf8(ROOT.parents[3]/'LICENSE'),
              'student.json':e.encode(bank)+b'\n'}
-    with zipfile.ZipFile(NAME,'w') as archive:
+    with zipfile.ZipFile(destination,'w') as archive:
         for name,data in files.items():
             entry = zipfile.ZipInfo(name)
             entry.create_system = 3
             archive.writestr(entry,data)
-    return list(s.OLD)+[r['task'] for r in run['events'] if r['status']=='learned']
+
 
 
 def test(tasks):
