@@ -172,3 +172,21 @@ def route(student,text,x,*,guard=True):
     if best<=runner or guard and (best<.18 or best-runner<.08):
         return None
     return ident
+
+
+def boundary_checks(bank,rows,checks,ties):
+    """Probe equality and a change of winner whenever a length rule is proposed."""
+    result = list(checks)
+    tag = _pairs(result+list(ties)+[x for x,y in rows])
+    if len(result)!=4 or len(ties)!=2:
+        raise ValueError('bad challenge pool')
+    if tag=='word':
+        for j,(_,m) in enumerate(hypotheses(bank,rows)[:2]):
+            if m[1]=='length':
+                tie = ties[j]
+                u,v = result[2*j]
+                if tie[0]==tie[1] or len(tie[0])!=len(tie[1]) or len(u)<=len(v):
+                    raise ValueError('need distinct tied words and unequal lengths')
+                result[2*j:2*j+2] = [tie,(v,u)]
+    _pairs(result+[x for x,y in rows])
+    return result

@@ -1,0 +1,38 @@
+name: PT12N19 intent and detached clarification
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt12-intent.yml'
+      - 'docs/evidence/pt12/explore/**'
+      - 'docs/evidence/pt12/intent/**'
+      - 'src/vibeweights/*12.py'
+      - 'tests/test_*12.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      PYTHONPATH: ${{ matrix.os == 'windows-latest' && '.;src;scripts;tests' || '.:src:scripts:tests' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -B -W error -m unittest test_explore12 test_splice12 test_intent12 test_clarify12 test_phrasing12
+      - run: python -B -W error docs/evidence/pt12/intent/test_panel.py
+      - run: python -B -W error docs/evidence/pt12/intent/trial.py
+      - run: python -B -W error docs/evidence/pt12/intent/dialog.py
+      - run: python -B -W error docs/evidence/pt12/intent/boundary.py

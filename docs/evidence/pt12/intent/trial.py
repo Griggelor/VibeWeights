@@ -42,7 +42,7 @@ def read():
     return result
 
 
-def episode(bank,data,hosts=MAIN,policy='active',fault='',seed=0,reverse=True):
+def episode(bank,data,hosts=MAIN,policy='active',fault='',seed=0,reverse=True,boundary=False):
     rng = Random(19000+seed)
     requests = list(TASKS)
     rng.shuffle(requests)
@@ -76,7 +76,12 @@ def episode(bank,data,hosts=MAIN,policy='active',fault='',seed=0,reverse=True):
     replies = []
     for key in tickets:
         i = index[key]
-        props = batch.begin(key,panel.TEXT[i][0],streams[key],inp.checks(i),
+        checks = inp.checks(i)
+        if boundary and not panel.is_num(i):
+            checks = learner.boundary_checks(bank,streams[key],checks,[('cedar','birch'),('pink','blue')])
+            if set(checks)&set(panel.exam(i)):
+                raise ValueError('disclosed challenge')
+        props = batch.begin(key,panel.TEXT[i][0],streams[key],checks,
                             direct=policy in ('direct','local'))
         for t,x,y in props:
             bit = panel.answer(i,x)==y
