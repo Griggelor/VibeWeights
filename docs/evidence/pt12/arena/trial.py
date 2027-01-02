@@ -40,11 +40,11 @@ def pick(policy,state,limit,rng):
     return a.choose(limit,hist,used,focus=policy!='fixed')
 
 
-def course(parent,inputs,oracle,method):
+def course(parent,inputs,oracle,method,*,timer=None):
     legacy = method=='n34'
     state = s.Apprentice(parent) if legacy else a.Arena(
         parent,joint=method not in ('single','no_joint'),cross=method not in ('single','no_cross'))
-    clock = a.Clock(sparse=method=='sparse')
+    clock = timer(method) if timer else a.Clock(sparse=method=='sparse')
     rng = Random(4710+int(method[-1]) if method.startswith('random') else 4710)
     seen = set()
     m = Counter()
@@ -122,7 +122,7 @@ print(json.dumps(out))
     return json.loads(p.stdout)
 
 
-def measure(seed,methods=METHODS):
+def measure(seed,methods=METHODS,*,timer=None):
     parent = student()
     records = []
     for case in worlds.cases(seed):
@@ -130,7 +130,7 @@ def measure(seed,methods=METHODS):
         if any(a.legal(x,4096) for x in exam) or set(exam)&set(case.live()):
             raise ValueError('overlap')
         for method in methods:
-            outputs,model,m = course(parent,case.live(),case.value,method)
+            outputs,model,m = course(parent,case.live(),case.value,method,timer=timer)
             records.append((case,method,m,model,outputs,exam))
     results = detached(parent,[r[3] for r in records],[r[5] for r in records])
     sums = {}
