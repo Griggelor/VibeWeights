@@ -22,13 +22,13 @@ def request(group,loss,mode):
         options.append(j)
     # Every learner has seen the same labels. Weight correct past forecasts
     # more heavily without eliminating anyone from future contests.
-    tickets = [2**(max(loss)-n) for n in loss] if mode!='equal' else [1]*len(loss)
+    tickets = [2**(max(loss)-n) for n in loss] if mode not in ('equal','support') else [1]*len(loss)
     def score(j):
         x = group[0].keys[j]
         yes = sum(w for w,h in zip(tickets,heads) if h and g.infer(h,x))
         dissent = min(yes,sum(tickets)-yes)
         backing = sum(w for w,k in zip(tickets,options) if k==j)
-        if mode=='leader':
+        if mode in ('leader','support'):
             return backing,dissent,-j
         if mode in ('dispute','equal'):
             return dissent,backing,-j
