@@ -1,0 +1,41 @@
+VibeWeights PT12N60 · Konkurrierende Lernwege
+
+Ganz entpacken und Start.cmd öffnen. Python 3.12 vorausgesetzt.
+Alternativ im entpackten Ordner python -I -S -B -X utf8 wege.py ausführen.
+Die beiden trainierten Stände laufen offline mit der Standardbibliothek.
+
+regeln
+test 6 101010
+test 16 111000
+demo 6
+korrektur 6
+alt
+ende
+
+Aufgaben 1 bis 12 betreffen Becher, 13 bis 20 Lampen. Die Reihenfolge
+steht über dem Ergebnis. 1 bedeutet voll bzw. an, 0 bedeutet leer bzw. aus.
+Die Antwort 1 bedeutet Ja, 0 bedeutet Nein. Verglichen werden die Köpfe
+nach acht und nach 24 eigenen Rückfragen. Die englische Beschreibung
+bekommt nur der Mensch zu sehen. Der Schüler erhält sechs Bits.
+Die Modelle sind Forschungsprototypen und können sich irren.
+
+demo und korrektur lernen wirklich neu aus gespeicherten anonymen
+Wirtsmessungen und Antworten zu den Unterrichtsbeispielen. Sie benötigen
+NumPy, getestet mit Version 2.3.5 in der Python-Installation. Die alten
+Schüler bleiben unter alt erreichbar. Dort kehrt ende hierhin zurück.
+Die mitgelieferten Köpfe und der Weltbildkern werden nicht verändert.
+
+Die vier Fehlerzahlen zählen die falschen Vorhersagen ab Frage fünf
+vor dem jeweiligen Lernen. Sie gehören zum festen Kandidatenvorrat
+mit eigener Rangfolge, zu Mutation, linearer Regression und Regression
+mit Paarmerkmalen. Der ausgegebene Weg kann vom ersten abweichen.
+Bei korrektur wird das fünfte Urteil absichtlich verfälscht und erst
+nach der siebten Frage korrigiert. Der Neustart lädt den eigenen Stand
+ohne erneute Wirtsmessung. Schon gestellte Fragen werden nicht rückgängig
+gemacht. Deshalb kann sich die weitere Entwicklung vom normalen Lauf
+unterscheiden. Beide Befehle verändern die gespeicherten Köpfe nicht.
+
+Der Pakettest prüft alle 20 Lernläufe, eine Berichtigung, ungültige Daten
+und 1.280 Eingaben mit jeweils zwei Antworten ohne Lerncode und Messungen.
+Das ist ein Test der technischen Übereinstimmung. Zur fachlichen Genauigkeit
+dienen ausschließlich die jeweils 32 zurückgehaltenen Schlussmuster.
