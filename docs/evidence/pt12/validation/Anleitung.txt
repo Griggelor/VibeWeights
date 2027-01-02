@@ -1,0 +1,37 @@
+VibeWeights PT12N62 · Konkurrenz um die nächste Frage
+
+Ganz entpacken und Start.cmd öffnen. Vorausgesetzt ist Python 3.12.
+Alternativ python -I -S -B -X utf8 planen.py im entpackten Ordner ausführen.
+Die gespeicherten Schüler laufen offline mit der Standardbibliothek.
+
+regeln
+test 4 101010
+demo 4
+wege
+ende
+
+Die acht Aufgaben haben sechs Ziffern in der Reihenfolge Apfel, Birne,
+Pflaume, Pfirsich, Feige, Traube. 1 bedeutet reif, 0 bedeutet unreif.
+Die Antwort 1 steht für Ja, 0 für Nein. Die englische Beschreibung bekommt
+nur der Mensch zu sehen. Die Aufgabe ist beim Aufruf vorgegeben.
+
+test zeigt zwei selbständige Köpfe nach je 24 Unterrichtsfragen.
+Gemeinsam bedeutet, dass die Verteilungen der konkurrierenden Wege
+zunächst gemittelt werden. Gewichtet bedeutet, dass die Wege getrennte
+Fragen vorschlagen. Frühere Prognosefehler schwächen ihr Stimmgewicht.
+Die Schüler können sich irren. Beide Köpfe benötigen keine Wirtsdaten.
+
+demo lernt beide Varianten mit gespeicherten Kontrasten und einem
+getrennten Vorrat an Unterrichtsurteilen neu. NumPy ist dafür nötig,
+getestet mit 2.3.5. Kein Wirtsmodell und kein Netzabruf. Links steht die
+Frage des Vergleichslaufs, rechts die gewählte Frage mit ihrem Urteil.
+Die Anzahl unterschiedlicher Vorschläge und der Vergleich zur gemeinsamen
+Frage beziehen sich auf den aktuellen Stand des gewichteten Laufs.
+Beide Läufe können durch frühere Entscheidungen bereits andere Fragen
+gestellt haben. Die Fehlerzahlen folgen der Reihenfolge gemeinsamer Weg,
+lokaler Weg und vier anonyme Einzelquellen. Die gespeicherten Gewichte
+bleiben unverändert.
+
+wege führt zum Labor PT12N60 mit 20 weiteren Aufgaben, Gewichtsänderungen
+und Widerruf eines falschen Urteils. Siehe Anleitung-N60.txt. Dort führt
+alt zum vorangegangenen Labor. ende geht jeweils eine Stufe zurück.
