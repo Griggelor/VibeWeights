@@ -152,8 +152,53 @@ def _proposals(obs,axis,floor,limit):
             yield Patch(axis,'bulk',w,sum(bounds)//2,limit)
 
 
+def _consensus(obs,axis,floor,limit):
+    # A bad observation need not invalidate unrelated evidence. Form independent
+    # candidate groups by exact equality and by per-unit effect, then score against
+    # the complete unfiltered history. No labels or expected error positions.
+    if not obs:
+        return
+    groups = {}
+    zeros = []
+    for v,z,y in obs:
+        if not y:
+            zeros.append((v,z,y))
+            continue
+        groups.setdefault(('flat',y),[]).append((v,z,y))
+        if y%z==0:
+            groups.setdefault(('rate',y//z),[]).append((v,z,y))
+    for (mode,w),points in groups.items():
+        if len(points)<2 or abs(w)>10**12:
+            continue
+        start,end = points[0][0],points[-1][0]
+        left = max([floor]+[v for v,_,_ in zeros if v<start])
+        right = min([limit+1]+[v for v,_,_ in zeros if v>end])
+        # Under conflicting evidence round toward the observed correction, not
+        # toward the previously correct side of the bracket.
+        yield Patch(axis,mode,w,(left+start+2)//2,limit if right>limit else (end+right-1)//2)
+    # A floor division by a period produces intervals for that period.
+    # Sweep those intervals; no loop proportional to the numeric range.
+    weights = {w for mode,w in groups if mode=='rate'}
+    for w in weights:
+        if abs(w)>10**12:
+            continue
+        intervals = []
+        for v,z,y in obs:
+            q,r = divmod(y,w*z)
+            if r or q<0:
+                continue
+            lo,hi = max(floor+1,v//(q+1)+1),v//q if q else limit
+            if lo<=hi:
+                intervals.append((lo,hi,q))
+        for lo in sorted({v for v,_,_ in intervals}):
+            overlap = [(hi,q) for a,hi,q in intervals if a<=lo<=hi]
+            if len({q for _,q in overlap if q})>=2:
+                high = min(hi for hi,_ in overlap)
+                yield Patch(axis,'bulk',w,(lo+high)//2,limit)
+
+
 def fit(history,floor,limit):
-    """Reject an unsupported shape. Allow one outlier only with substantial support."""
+    """Require independent support and a bounded fraction of unexplained observations."""
     nonzero = sum(y!=0 for x,y in history)
     if nonzero<2:
         return None
@@ -162,18 +207,16 @@ def fit(history,floor,limit):
         obs = _observations(history,axis,floor)
         if sum(y!=0 for _,_,y in obs)<2:
             continue
-        # Exact solution first. Leave one out only when the exact fit is impossible.
-        candidates = list(_proposals(obs,axis,floor,limit))
-        if not candidates and nonzero>=3:
-            for i in range(len(obs)):
-                candidates.extend(_proposals(obs[:i]+obs[i+1:],axis,floor,limit))
+        candidates = set(_proposals(obs,axis,floor,limit))
+        if not candidates:
+            candidates.update(_consensus(obs,axis,floor,limit))
         for m in candidates:
             hits = [(x,y) for x,y in history if y and m.delta(x)==y]
             errors = sum(m.delta(x)!=y for x,y in history)
-            if (errors>1 or len(hits)<2+errors or
+            if (errors>max(1,len(history)//5) or len(hits)<(3 if errors else 2) or
                     len({x[1-axis] for x,y in hits})<2 or len({x[axis] for x,y in hits})<2):
                 continue
-            ranked.append(((errors,-len(hits),m.mode=='bulk',abs(m.weight),m.low,m.high,axis),m))
+            ranked.append(((errors,-len(hits),m.mode=='bulk',abs(m.weight),m.low,m.high,axis,m.mode,m.weight),m))
     return min(ranked,key=lambda p:p[0])[1] if ranked else None
 
 
@@ -205,10 +248,15 @@ def choose(limit,history,blocked,*,floor=32,focus=True):
             if b-a>1:
                 add((2,b-a,-len(obs)),i,(a+b)//2,pref)
         if positives:
+            isolated = {v for v,_,_ in positives if (v-1 in points or v+1 in points)
+                        and not any(abs(v-w)==1 for w,_,_ in positives)}
+            if isolated:
+                positives = [p for p in positives if p[0] not in isolated]
+        if positives:
             lo,hi = positives[0][0],positives[-1][0]
             left = max([floor]+[v for v in points if v<lo])
             right = min([limit+1]+[v for v in points if v>hi])
-            if len(positives)==1:
+            if len(positives)==1 and not ({lo-1,lo+1}&points):
                 add((5,0,0),i,lo-1 if lo==limit else lo+1,2+(positives[0][1]-1)%4)
             if focus:
                 for a,b in ((left,lo),(hi,right)):

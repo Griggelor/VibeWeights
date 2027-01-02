@@ -183,7 +183,7 @@ def methods():
 if __name__=='__main__':
     seed = int(sys.argv[1])
     raw = e.encode(measure(seed,methods()))+b'\n'
-    path = ROOT/(str(seed)+'.json')
+    path = ROOT/('result-'+str(seed)+'.json')
     if sys.argv[2:]==['--record']:
         path.write_bytes(raw)
     elif raw!=path.read_bytes():
