@@ -1,0 +1,43 @@
+VibeWeights PT12N63 · Welche Frage hilft weiter?
+
+Das ZIP vollständig entpacken und Start.cmd öffnen. Alternativ im
+entpackten Ordner python -I -S -B -X utf8 einsicht.py ausführen.
+Getestet mit Python 3.12. Für test genügt die Standardbibliothek.
+Für demo braucht dieselbe Python-Installation zusätzlich NumPy
+(getestet mit 2.3.5). Das Labor läuft offline.
+
+regeln
+test 4 101010
+demo 4
+obst
+ende
+
+regeln zeigt acht englische Aufgaben. Die sechs Schalter stehen immer
+in der Reihenfolge Rot, Blau, Grün, Weiß, Schwarz, Gelb. 1 bedeutet an,
+0 bedeutet aus. Bei 101010 sind Rot, Grün und Schwarz an.
+
+test zeigt zwei Vorhersagen und die gewählte Antwort. 1 heißt Ja,
+0 heißt Nein. Beide Köpfe haben dieselben 24 Antworten erhalten.
+Der lokale Kopf lernt allein daraus. Der zweite nutzt zusätzlich
+gespeicherte Messwerte von vier Quellen. Zur Vorhersage benötigen
+beide nur ihre Gewichte. Die Aufgabennummer ist vorgegeben.
+Die englischen Regeln dienen beim Test zum eigenen Nachprüfen.
+Auch der ausgewählte Kopf kann sich irren.
+
+demo lernt beide Köpfe neu. Der lokale Lerner plant 20 Fragen.
+Der erwartete Nutzen schätzt, um wie viel die Antwort die summierte
+Unsicherheit über die verbleibenden Kandidaten einschließlich der
+Frage selbst verringert. Der Wert ist keine Trefferwahrscheinlichkeit.
+Bei gleichem Nutzen bevorzugt der Lerner selten beobachtete Kombinationen
+von drei Schaltern.
+
+Vier weitere Fragen wurden zu Beginn für die Kontrolle reserviert.
+Die Demo zeigt das Urteil und daneben die Prognosen der beiden Köpfe
+auf dem Stand nach 20 Antworten. Nur bei weniger Kontrollfehlern gewinnt
+der Kopf mit Quellen. Danach lernen beide auch aus den vier Kontrollen.
+Die Demo prüft beide fertigen Köpfe und die Auswahl gegen den gespeicherten
+Stand. Die Gewichte im Paket bleiben unverändert.
+
+obst öffnet das Labor PT12N62. Siehe Anleitung-N62.txt. Dort geht es mit
+wege zu früheren Aufgaben. ende geht eine Ebene zurück oder beendet das
+Labor auf der obersten Ebene.
