@@ -1,0 +1,50 @@
+name: PT12N27 scope and private specialists
+on:
+  push:
+    branches: [research/pt11bo-inquiry]
+    paths:
+      - '.github/workflows/pt12-scope.yml'
+      - 'docs/evidence/pt12/explore/**'
+      - 'docs/evidence/pt12/intent/**'
+      - 'docs/evidence/pt12/scope/**'
+      - 'src/vibeweights/*12.py'
+      - 'tests/test_*12.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      PYTHONPATH: ${{ matrix.os == 'windows-latest' && '.;src;scripts;tests' || '.:src:scripts:tests' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -B -W error -m unittest test_explore12 test_splice12 test_intent12 test_clarify12 test_phrasing12
+      - run: python -B -W error -m unittest test_scope12
+      - run: python -B -W error docs/evidence/pt12/scope/test_stream.py
+      - run: python -B -W error docs/evidence/pt12/scope/test_reference.py
+      - run: python -B -W error docs/evidence/pt12/scope/test_study.py
+      - run: python -B -W error docs/evidence/pt12/scope/study.py 2711
+      - run: python -B -W error docs/evidence/pt12/scope/study.py 2789
+      - run: python -B -W error docs/evidence/pt12/scope/compare.py pilot
+      - run: python -B -W error docs/evidence/pt12/scope/compare.py new
+      - run: python -B -W error docs/evidence/pt12/scope/package34.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: scope-${{ matrix.os }}
+          path: VibeWeights-PT12N34.zip
+          retention-days: 10
+          if-no-files-found: error

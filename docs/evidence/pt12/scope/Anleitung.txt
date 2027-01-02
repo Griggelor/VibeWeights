@@ -1,0 +1,61 @@
+VibeWeights PT12N34 · Gültigkeitsbereich einer Regel lernen
+
+ZIP vollständig entpacken. Python 3.12 genügt. Unter Windows Start.cmd
+öffnen oder im entpackten Ordner ausführen
+python -I -S -B -X utf8 bereich.py
+
+Versuch in einer Minute
+1. test 125 7
+   Der Ausgangskopf kennt nur Multiplikation. Die Anfrage liegt außerhalb
+   der anfänglichen Reichweite. Der Grundwert beträgt 875.
+2. demo 50
+   Die getrennte Lehrfunktion gewährt pro 50 Stück ein kostenloses Stück.
+   Sie kennt die Zahl 50. Der Lernende bekommt 24 Einzelwerte und zwölf
+   Urteile zu eigenen Vorhersagen. Er schätzt die Regel stufenweise.
+   Die erste Fassung kann eine ungenaue Grenze enthalten.
+3. status
+   Der Spezialist soll jetzt die Korrektur -1 * (a // 50) * b anzeigen.
+   // bedeutet ganzzahlige Division. Nur vollständige Gruppen zählen.
+4. test 125 7
+   Erwartet werden Grundwert 875, Korrektur -14 und Vorschlag 861.
+5. test 20 7
+   Die ursprüngliche Antwort 140 bleibt erhalten.
+6. speichern
+   Das Programm schreibt nur den abgekoppelten Spezialisten in
+   Spezialist.json. Bei vorhandener Datei vorher manuell umbenennen.
+   Es werden keine Lernbeispiele gespeichert.
+7. ende
+   Erneut starten, laden und test 125 7 eingeben. Jetzt wird für die
+   Ausführung kein Lehrer benötigt. Der ursprüngliche Kopf bleibt getrennt.
+
+Weitere Experimente
+demo 100 oder eine andere positive ganze Zahl zwischen 33 und 4096
+wählt einen anderen Rabatt. Bei späten Grenzen kann der Unterricht zu
+kurz sein. Mit demo 2116 und test 2300 2 lässt sich ein Fehlschluss
+beobachten. Der Lehrer würde 4598 erwarten. Der Schüler kann hier falsch
+liegen. Ein bestandener Prüfpunkt ist kein Beweis für alle Eingaben.
+
+lernen 128
+Du ersetzt den Lehrer. Denke dir zum Beispiel eine Regel aus, die bei
+einer größeren Stückzahl vom Produkt abweicht. Gib die angefragten
+Ergebnisse als ganze Zahlen ein und prüfe weitere Vorhersagen mit ja,
+nein oder ?. Mit abbruch brichst du die gesamte Lektion ab. Eine
+abgeschlossene neue Lektion ersetzt den Arbeitsstand im Speicher.
+Jede Lektion startet beim Grundkopf. Die gespeicherte Datei bleibt erhalten.
+Die laufende Lernhistorie wird beim Beenden nicht wiederhergestellt.
+Der Spezialist speichert nur den letzten bestätigten Stand.
+
+test a b
+Ersetze a und b durch positive ganze Zahlen mit höchstens zwölf Stellen.
+Bis 32 bei beiden Argumenten bleibt die Multiplikation geschützt. Oberhalb
+der erreichten Reichweite wird nur der Grundwert genannt. Unterstützt sind
+Korrekturen in einem Bereich auf einer Achse oder pro voller Gruppe.
+Die vom Lehrer erfragten Pärchen haben immer eine kleine Zahl zwischen
+2 und 5. Ausnahmen, die nur bei zwei großen Zahlen auftreten, können
+deshalb unsichtbar bleiben. Für reale Abrechnungen ungeeignet.
+
+labor
+Öffnet das bisherige Lernlabor mit 16 Verfahren. Dort führt ende zurück.
+Anleitung-N26.txt erklärt die früheren Funktionen. Getrennte Dateien für
+selbst gelernte Köpfe und Bereichsspezialisten. Keine Netzwerkverbindung,
+keine Installation fremder Modelle und keine Änderung der Population.
