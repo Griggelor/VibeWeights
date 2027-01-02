@@ -1,0 +1,57 @@
+VibeWeights PT12N64 · Privates Labor
+
+ZIP vollständig entpacken und Start.cmd öffnen. Alternativ im entpackten
+Ordner python -I -S -B -X utf8 traum.py ausführen. Python 3.12 genügt
+für die gespeicherten Vorhersagen. Für nacht und demo braucht dieselbe
+Python-Installation zusätzlich NumPy. Das Labor lädt nichts herunter
+und ändert keine gespeicherten Modelle oder Daten.
+
+regeln
+test 1 101010
+nacht
+demo 1
+alt
+ende
+
+regeln zeigt die 24 Aufgaben aus N64B. Bei test stehen die sechs Stellen
+für A bis F. 101010 schaltet A, C und E ein. 1 heißt Ja, 0 heißt Nein.
+Du siehst die lokale Vorhersage nach 24 Antworten, den Traumvorschlag
+nach 16 und die Auswahl nach 24. Der Vorschlag muss bei den letzten acht
+Antworten besser abschneiden als der frühe lokale Kopf und darf insgesamt
+höchstens einen Fehler machen. Sonst gilt der lokale Kopf nach 24.
+Die Antworten sind Modellprognosen und können falsch sein. Die Regeln
+helfen beim eigenen Nachprüfen. Der Leser benötigt keinen Prüfer.
+
+nacht berechnet sechs Generationen neu. Die 24 früheren Unterrichtsverläufe
+stammen aus einem eigenen Übungskurs. Die Suche nutzt 16 davon. Acht weitere
+entscheiden zum Schluss einmalig über die Freigabe. Für jeden Verlauf wählen
+die ersten 16 Beobachtungen einen Vorschlag aus. Die acht späteren Antworten
+bewerten ihn. Mehrfach geprüfte Programme erhalten kein zusätzliches Gewicht.
+Die Zeile „bestes Programm“ bewertet ein einzelnes Programm über alle
+Lernverläufe. „Gewählte Vorschläge“ bewertet den je Verlauf gewählten Kopf.
+Die Freigabe ist keine Garantie für einen Vorteil bei neuen Aufgaben.
+Startwert 6401. Die Referenz wird erst im Hauptprozess verglichen.
+
+demo 1 bis demo 24 zeigen den gesonderten Übungskurs aus N64A.
+Die Nummern gehören zu anderen Regeln als bei test. Jede Demo startet
+mit den festen Programmen und acht lokal erlernten Obstköpfen. Nach
+16 Antworten legt der Lerner einen Vorschlag fest. Vier weitere Fragen
+prüfen Widersprüche, die letzten vier dienen als Kontrolle. Der Vorschlag
+braucht weniger Kontrollfehler und darf weder bei den Widersprüchen
+noch über alle 24 Antworten schlechter sein als der frühe lokale Kopf.
+
+alt öffnet N63 mit den früheren Laboren. Dort führt ende zurück zu N64.
+Im Hauptmenü beendet ende das Labor.
+
+luecke spielt die bekannte Schalteraufgabe aus N63 mit den ersten 20
+damals bezahlten Antworten durch. Die frühere Analogie übersah zwei
+bereits beobachtete Gegenbeispiele. Das Labor prüft, welche Schalter
+ihre Vorhersage beeinflussen, und zeigt sechs weitere Fälle, bei denen
+die Korrektur gelten könnte. Der angegebene Vergleich stammt aus der
+separaten historischen Nachprüfung. Neue Aufgaben können diese Annahme
+widerlegen. Bei widersprüchlichen Beobachtungen bleibt der alte Kopf
+unverändert.
+
+Das Labor zeigt die Versuche A und B sowie die historische Korrektur.
+Der separate Forschungsversuch C zur gemeinsamen Vorhersage und die
+vollständigen Messreihen liegen im GitHub-Zweig research/pt11bo-inquiry.

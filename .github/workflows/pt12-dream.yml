@@ -38,3 +38,19 @@ jobs:
       - run: python -B -W error docs/evidence/pt12/sleep/team64.py
       - run: python -B -W error docs/evidence/pt12/sleep/diagnose64.py
       - run: git diff --exit-code -- docs/evidence/pt12/sleep
+      - run: python -B -W error docs/evidence/pt12/sleep/gap64.py
+      - run: python -B -W error docs/evidence/pt12/sleep/package64.py
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Expand-Archive VibeWeights-PT12N64.zip -DestinationPath 'Traum Labor'
+          Set-Location 'Traum Labor'
+          $test = @('test 1 101010','luecke','ende','x') | cmd.exe /d /c Start.cmd | Out-String
+          if ($test -notmatch 'PT12N64' -or $test -notmatch 'Lokal nach 24' -or $test -notmatch '000000, 111111') { throw $test }
+          Write-Host 'Start.cmd reached prediction and historical review'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: dream-${{ matrix.os }}
+          path: VibeWeights-PT12N64.zip
+          retention-days: 10
+          if-no-files-found: error
