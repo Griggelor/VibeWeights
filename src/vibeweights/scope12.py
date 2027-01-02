@@ -303,6 +303,56 @@ def _checks(candidate,history,blocked,limit):
     return [first,second]
 
 
+def bounded_proposal(model,history):
+    """Apply a candidate only inside observed numerical support, and test its largest gap."""
+    m = model.expert
+    if not m:
+        return model
+    hits = sorted({x[m.axis] for x,y in history if y and m.delta(x)==y})
+    low = m.low if m.mode=='bulk' else min(hits)
+    expert = Patch(m.axis,m.mode,m.weight,low,max(hits))
+    return Model(model.parent_id,model.protected,model.reach,expert)
+
+
+def gap_checks(candidate,history,blocked,limit):
+    m = candidate.expert
+    fallback = _checks(candidate,history,blocked.copy(),limit)
+    if not m:
+        return fallback
+    points = sorted({m.low,m.high,*(x[m.axis] for x,y in history if m.delta(x))})
+    gaps = sorted(((b-a,(a+b)//2) for a,b in zip(points,points[1:])),reverse=True)
+    for width,v in gaps:
+        if width<=1:
+            break
+        probe = _free(m.axis,v,5,blocked)
+        if probe:
+            return [probe,fallback[1]]
+    return fallback
+
+
+def cautious(model,history,blocked):
+    """Cover new territory only after testing its edge; round inward elsewhere."""
+    m = model.expert
+    if not m:
+        return model,_checks(model,history,blocked,model.reach)
+    limit = model.reach
+    observed = bounded_proposal(model,history).expert
+    # Keep the largest new point as an explicit extrapolation challenge.
+    top = limit if m.high==limit else observed.high
+    narrower = Patch(m.axis,m.mode,m.weight,observed.low,top)
+    trial = Model(model.parent_id,model.protected,limit,narrower)
+    checks = gap_checks(trial,history,blocked,limit)
+    if top>observed.high:
+        checks[0] = _checks(trial,history,blocked.copy(),limit)[0]
+    if top==limit:
+        # Distinguish an uncertain boundary from the last observed normal region.
+        outside = max([model.protected]+[x[m.axis] for x,y in history if not y and x[m.axis]<m.low])
+        alt = _free(m.axis,outside,4,blocked)
+        if alt and outside>=6:
+            checks[1] = alt
+    return trial,checks
+
+
 class Apprentice:
     """One local, append-only observation stream. Only settled models can leave it."""
     def __init__(self,parent,protected=32):
@@ -333,14 +383,24 @@ class Apprentice:
         self._blocked.add(x)
         self._limit = max(self._limit,max(x))
 
-    def propose(self,limit):
+    def propose(self,limit,*,bounded=''):
+        if bounded not in ('','guard','gap','cautious'):
+            raise ValueError('unknown admission policy')
         if (self._pending or self._start==len(self._history)
                 or _integer(limit)<self._limit):
             raise ValueError('no fresh evidence or invalid range')
         floor = self.model.protected
         patch = fit(self._history,floor,limit)
         trial = Model(self.model.parent_id,floor,limit,patch)
-        checks = _checks(trial,self._history,self.blocked,limit)
+        if bounded=='cautious':
+            trial,checks = cautious(trial,self._history,self.blocked)
+        elif bounded=='gap':
+            checks = gap_checks(trial,self._history,self.blocked,limit)
+        elif bounded:
+            trial = bounded_proposal(trial,self._history)
+            checks = gap_checks(trial,self._history,self.blocked,limit)
+        else:
+            checks = _checks(trial,self._history,self.blocked,limit)
         votes = [(uuid4().hex,x,trial.predict(self._parent,x)) for x in checks]
         self._pending = (trial,{token:[] for token,_,_ in votes})
         self._blocked.update(checks)

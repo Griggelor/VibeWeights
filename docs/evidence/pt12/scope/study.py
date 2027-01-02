@@ -57,7 +57,7 @@ def episode(parent,oracle,policy,fault='',*,log=False):
     for limit in LIMITS:
         errors = 0
         for j in range(4):
-            x = pick(policy,a,limit,j,rng)
+            x = pick(policy.split('+')[0],a,limit,j,rng)
             if x in observed or max(x)>limit:
                 raise ValueError('overlap or future input')
             observed.add(x)
@@ -68,7 +68,7 @@ def episode(parent,oracle,policy,fault='',*,log=False):
                 y += 1+(calls%3)
             errors += int(y!=predicted)
             a.offer(x,y)
-        ballots = a.propose(limit)
+        ballots = a.propose(limit,bounded=policy.partition('+')[2])
         answers = []
         for token,x,guess in ballots:
             if x in observed or not 2<=min(x)<=5 or not 6<=max(x)<=limit:
