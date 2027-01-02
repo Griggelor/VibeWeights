@@ -157,3 +157,26 @@ class GrowthTest(unittest.TestCase):
             for head in snapshot.heads:
                 head['weights'].clear()
             self.assertEqual(self.model.contest(), other.contest())
+
+
+class PortableRegression(unittest.TestCase):
+    def test_rounding_at_boundary_and_row_order(self):
+        import numpy as np
+        from vibeweights import sprout12 as z
+        ids = [11,29,38,52,7,1,35,30,25,44,42,14,8,49,62,10,34,9,21,3,12,63,19,51]
+        y = np.array(list(map(int,'100000000011000100000011')))
+        a = z._features(tuple(format(i,'06b') for i in ids))
+        head = z._ridge(a,y,'hidden')
+        self.assertEqual(head['weights'][10],-0.135686523254)
+        for kind in ('linear','hidden'):
+            fit = z._ridge(a,y,kind)
+            self.assertEqual(fit,z._ridge(a[::-1],y[::-1],kind))
+            # Verify the original optimization problem including a free bias.
+            x = a if kind=='hidden' else a[:,[0,1,2,3,4,5,-1]]
+            w = np.array(fit['weights']+[fit['bias']])
+            gradient = x.T@(x@w-(2*y-1))
+            gradient[:-1] += 2*w[:-1]
+            self.assertLess(float(np.max(abs(gradient))),2e-10)
+            constant = z._ridge(a,np.ones_like(y),kind)
+            self.assertEqual(constant['bias'],1.)
+            self.assertFalse(any(constant['weights']))

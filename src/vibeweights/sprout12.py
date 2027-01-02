@@ -64,6 +64,32 @@ def _evolve(weights,design,y):
     return c._head(best.tolist())
 
 
+def _ridge(a,y,kind):
+    """Same ridge 2, free intercept as head12.fit, integer normal equations.
+
+    This small system is positive definite, so Bareiss elimination needs no
+    pivot exchange. Python integers avoid platform-dependent BLAS rounding.
+    Only the final ratios of determinants are converted to binary64.
+    """
+    x = a if kind=='hidden' else a[:,[0,1,2,3,4,5,-1]]
+    gram = x.T@x
+    gram[:-1,:-1] += 2*np.eye(len(gram)-1,dtype=gram.dtype)
+    matrix = np.column_stack((gram,x.T@(2*y-1))).astype(object)
+    divisor = 1
+    for k in range(len(gram)-1):
+        pivot = matrix[k,k]
+        rest = matrix[k+1:,k+1:]
+        rest[:] = (pivot*rest-matrix[k+1:,k:k+1]*matrix[k,k+1:])//divisor
+        divisor = pivot
+    det = matrix[-1,-2]
+    nums = [0]*len(gram)
+    for k in reversed(range(len(gram))):
+        rhs = matrix[k,-1]*det-sum(matrix[k,j]*nums[j] for j in range(k+1,len(gram)))
+        nums[k] = rhs//matrix[k,k]
+    values = [round(n/det,12) or 0. for n in nums]
+    return dict(kind=kind,weights=values[:-1],bias=values[-1])
+
+
 class Growth(p.Paths):
     """Continue all alternatives even if no original candidate survived.
 
@@ -105,7 +131,7 @@ class Growth(p.Paths):
                 parents[[0,-1]] = parents[[-1,0]]
         mutant = _evolve(parents,a,y)
         heads = (c._head(self._weights[rank[0]]),mutant,
-                 h.fit(samples,'linear'),h.fit(samples,'hidden'))
+                 _ridge(a,y,'linear'),_ridge(a,y,'hidden'))
         errors = tuple(sum(g.infer(head,x)!=bit for x,bit in samples) for head in heads)
         self._rounds[rows] = heads,errors
         return heads,errors
