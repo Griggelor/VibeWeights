@@ -39,6 +39,7 @@ jobs:
       - run: python -B -W error docs/evidence/pt12/explore/clarify.py
       - run: python -B -W error docs/evidence/pt12/explore/package.py
       - run: python -B -W error docs/evidence/pt12/explore/switches.py
+      - run: python -B -W error docs/evidence/pt12/explore/retry.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: discovery-${{ matrix.os }}

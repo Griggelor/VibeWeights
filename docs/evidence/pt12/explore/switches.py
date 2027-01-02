@@ -37,7 +37,7 @@ def explore(bank,pool,ask,policy):
                 return None,rows,'known'
 
 
-def contact(data, name, half, history,policy='full'):
+def contact(data, name, half, history,policy='full',rejected=None):
     # Disjoint inputs and verification cases. The half fixes the order for
     # every source and student, independent of teachers and grading.
     history = s.restore(history)
@@ -63,6 +63,8 @@ def contact(data, name, half, history,policy='full'):
             history = s.restore(history)
             passed = [judge.answer(i,x)==y for x,y in zip(tests,out,strict=True)]
             status = 'learned' if history.settle(ticket,passed) else 'held'
+            if rejected is not None and status=='held':
+                rejected.append((i,rows,cell))
         if history.bank()[:len(before)]!=before:
             raise ValueError('old model changed')
         events.append((i,status,len(seen)))
