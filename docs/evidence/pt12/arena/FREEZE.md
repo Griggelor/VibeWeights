@@ -1,0 +1,11 @@
+# Festlegung vor den fünf Bestätigungsströmen
+
+[Plan](../../../PT12N35_PLAN.md) · [Entwicklung](pilot.json) · [Messung](trial.py)
+
+Hauptvariante **active**, fest gegen **n34**. Gleich teure Suchpolitiken mit demselben Lernenden sind fixed, rival und die drei Zufallsläufe einzeln. Maßstab ist deren niedrigste gesamte Einsatzfehlerzahl über alle fünf Ströme. single, no_joint und no_cross schalten beide bzw. je eine Kompositionsart ab. Die Rückfragen können sich durch andere belegte Prüfpunkte mitändern. base ist der unveränderte N26-Kopf ohne Unterricht.
+
+Auf 3501 hatte die erste Fassung 567 Einsatzfehler, davon 22 neue gegenüber dem Grundkopf, und 812 Abschlussfehler, davon 183 neue. Die Mittelpunkte unsicherer Sprunggrenzen reichten zu weit ins zuvor richtige Gebiet. Umstellung auf beobachtete Einsatzgrenzen außer bei der Periodenschätzung, Prüfung einer unveränderten Stelle abseits der unsicheren Grenze und gezieltere Eingrenzung ergaben 507/13 und 512/59. Mit erforderlichem gemeinsamem Beleg vor einer Addition 526/2 und 519/5. Für mögliche proportionale oder periodische Effekte die neue Obergrenze erneut abfragen ergibt **501/2 und 450/12**. N34 kam auf 630/5 und 918/18, fixed auf 547/2 und 644/16. Die zusätzlichen Abschlussverluste gegenüber dem Zwischenschritt werden hier zugunsten der niedrigeren Gesamtfehler in beiden Abschnitten in Kauf genommen. Alle Entwicklungsentscheidungen beziehen sich auf dieselben 30 Welten. Die vorgängigen Fassungen sind Zwischennotizen, nur die gewählte ist Teil der Reproduktion.
+
+Je 20 Anfragen ein Durchgang beim ersten Wachstum auf mindestens 160 Prozent der zuletzt untersuchten Größe, spätestens mit der zwanzigsten Anfrage. sparse wartet auf 180 Prozent und lässt sonst aus. Ergebnis auf 3501 mit 600 statt 720 Vollantworten deutlich schlechter. Diese Nebenvariante dient nur der Kostenkontrolle. Fehlerstörungen jeweils separat für active. noise addiert bei jeder siebten Antwort 1 plus Antwortnummer modulo 3. missing und flip betreffen das fünfte und zehnte Urteil. Negative und ausgebliebene Rückmeldungen blockieren eine Revision.
+
+Entscheidungskriterien unverändert gemäß Plan. Keine Auswahl nach Prüfung der weiteren Ströme. Alle Zählungen über vorher festgelegte Aufgaben, kein Signifikanznachweis über beliebige Wirte.
