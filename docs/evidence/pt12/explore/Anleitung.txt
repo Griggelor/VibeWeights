@@ -1,0 +1,49 @@
+VibeWeights PT12N15 · Abgekoppeltes Lernlabor
+
+ZIP vollständig entpacken. Python 3.12 genügt. Unter Windows Start.cmd
+öffnen oder im entpackten Ordner ausführen
+python -I -S -B -X utf8 labor.py
+
+Mit liste die vorhandenen Köpfe ansehen. Die ersten vier waren anfangs
+vorhanden. Sechs weitere stammen aus dem Versuch mit gleichmäßiger Reserve
+für spätere Wirte. Das Labor arbeitet ohne Netz, ohne Wirtsmodelle und ohne
+Lösungssammlung. Die Nummer ist ein direkter Aufruf. Der experimentelle
+freie englische Sprachzugang ist wegen häufiger Fehlaufrufe weggelassen.
+
+Beispiele
+1 7 6          ergibt 13
+5 2 17         ergibt 137 Minuten
+8 apfel birne  ergibt ab
+9 apfel birne  ergibt lefpa
+10 eis winter  ergibt winter
+
+suche zahl oder suche wort lässt den Schüler ein Beispiel wählen.
+Gib das erwartete Ergebnis ein. Wenn ein einzelner Kopf passt, erscheint
+seine Nummer. Ein zufälliger Treffer ist möglich. Vor Verwendung gegenprüfen.
+
+Mit lernen zahl oder lernen wort kannst du eine weitere Regel unterrichten.
+Beantworte die selbst gestellten Fragen. Mit abbruch kehrst du jederzeit
+zur Hauptauswahl zurück. Nur wenn du beide getrennten Vorhersagen bestätigst,
+wird ein passender neuer Kopf angehängt. Kontrolle durch den Menschen ist
+hier wesentlich. Bestätige eine Vorhersage nur, wenn sie wirklich stimmt.
+
+Probelauf für viermal a plus dreimal b
+lernen zahl
+17     als Ergebnis für 2 und 3
+23     als Ergebnis für 5 und 1
+16     als Ergebnis für 1 und 4
+ja     falls der Vorschlag für 7 und 4 tatsächlich 40 ist
+ja     falls der Vorschlag für 2 und 9 tatsächlich 35 ist
+11 8 6 ergibt 50, wenn dies dein erster eigener Kopf ist.
+
+speichern legt nur eigene Köpfe in MeineModelle.json ab. Vorhandene
+Dateien bleiben erhalten. Zum Speichern eines neuen Stands zuerst die
+alte Datei umbenennen. laden fügt gespeicherte Köpfe hinzu. Mit ende
+beenden. Ohne ausdrückliches Speichern gehen neue Lektionen verloren.
+
+Der Versuch kennt zwei Eingabeformate. Beim Zahlunterricht nichtnegative
+ganze Ergebnisse bis zwölf Ziffern eingeben. Lernbar sind beispielsweise
+zwei gewichtete Terme aus 1, a, b, a², ab, b² oder die Größenauswahl.
+Wörter dürfen nur ASCII-Buchstaben enthalten. Verwendet werden Auswahl,
+Umkehrung und Verkettung von bis zu zwei Fragmenten. Der Lernende kann
+bei einem unpassenden Beispiel offenbleiben oder falsch verallgemeinern.
