@@ -1,0 +1,57 @@
+VibeWeights PT12N42 • Rechenlabor ohne Netzwerk
+
+ZIP ganz in einen beschreibbaren Ordner entpacken. Python 3.12 muss bereits installiert sein.
+Unter Windows Start.cmd öffnen. Alternativ im Paketordner ausführen
+python -I -S -B -X utf8 duell.py
+
+Erster Versuch
+
+demo doppelt
+test 150 140
+test 150 7
+test 20 20
+speichern 1
+demo gemeinsam
+test 150 140
+speichern 2
+ende
+
+Neu starten. Für den Nachweis ohne Lernquelle darf lesson.py vor diesem Start
+aus dem Ordner verschoben werden. Die beiden Demos brauchen diese Datei.
+laden 1
+test 150 140
+laden 2
+test 150 140
+test 75 120
+
+Der erste Lehrer zieht ab a = 75 vier ab und addiert ab b = 120 neun.
+Der zweite zieht nur dann sieben ab, wenn beide Grenzen erreicht sind.
+Bei 150 und 140 ergibt das 21005 und 20993. Der Grundkopf liefert 21000.
+Der Schüler lernt die Grenzen näherungsweise. Bei 75 und 120 sollte der zweite
+Lehrer 8993 liefern. Der Schüler liefert hier 9000. status zeigt den Grund.
+Außerhalb der Reichweite bleibt nur der ungeprüfte Grundwert. Beide Argumente
+bis 32 bleiben geschützt. Alle Ergebnisse sind experimentell.
+
+Eigener Unterricht
+
+Mit neu bei der Multiplikation beginnen. Eine eigene abweichende Rechenregel
+ausdenken, die den Schutzbereich unverändert lässt. Mit anfrage 150 141 eine
+Nutzung simulieren. Beide Zahlen ab 6 und nicht durch vier teilbar wählen.
+Wächst der Bereich ausreichend oder sind 20 Anfragen erreicht, stellt der
+Schüler eigene Fragen. Vier ganze Ergebnisse und zwei ja/nein/? eingeben.
+? bedeutet kein Urteil und stoppt die Übernahme. abbruch verwirft die laufende
+Anfrage. Mit weiteren Anfragen fortsetzen. test 150 140 fragt nur ab.
+Mit neu bedarf startet alternativ ein neuer Unterricht, der innerhalb eines
+Blocks erst bei der vierten Anfrage über der zuletzt untersuchten Größe oder
+am Blockende auslöst. Abgelehnte Prüfungen erweitern den aktiven Bereich nicht.
+Die Demos spielen jeweils 120 Anfragen in sechs Blöcken ab.
+
+speichern 1 schreibt nur den bestätigten Rechenstand nach Duell-1.json.
+Keine Lernantworten, kein Verlauf, keine Fortsetzung des Unterrichts aus der
+Datei. laden 1 dient dem unabhängigen Test. Für weitere Stände andere positive
+Nummern wählen. Vorhandene Dateien werden nicht überschrieben. Ohne Nummer
+wird Duell.json verwendet. neu, laden und demo ersetzen den aktuellen Stand
+im Speicher. Vorher sichern. Die Auswahl der Aufgabe erfolgt durch dich.
+
+bereich öffnet das getrennte N34-Labor. Dort führt labor zum N26-Labor.
+Jeweils mit ende zurückkehren. Die alten Anleitungen liegen separat bei.
