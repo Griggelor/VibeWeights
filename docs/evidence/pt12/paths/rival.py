@@ -9,6 +9,12 @@ import numpy as np
 from vibeweights import choice12, growth12, head12
 
 
+def _pick(balance):
+    # Complementary inputs tie analytically. A BLAS reduction must not decide
+    # the next question (and thus the remainder of the entire lesson).
+    return int(np.argmin(np.round(balance,10)))
+
+
 def learn(teach, extra, streams, oracle, budget=8):
     keys = tuple(teach) + tuple(extra)
     growth12._points(keys)
@@ -46,7 +52,7 @@ def learn(teach, extra, streams, oracle, budget=8):
         maximum = np.max(path)
         mass = np.exp2(path - maximum).sum(axis=1) + np.exp2(base - maximum)
         balance = np.abs(mass @ votes[:, remaining]) / mass.sum()
-        j = remaining[int(np.argmin(balance))]
+        j = remaining[_pick(balance)]
         if balance.min() >= 1 - 1e-12:
             break
         y = oracle(keys[j])
@@ -61,4 +67,4 @@ def learn(teach, extra, streams, oracle, budget=8):
     paths = base[:, None] + source_scores
     maximum = max(float(np.max(paths)), float(np.max(base)))
     mass = np.exp2(paths - maximum).sum(axis=1) + np.exp2(base - maximum)
-    return choice12._head(weights[int(np.argmax(mass))])
+    return choice12._head(weights[int(np.argmax(np.round(mass,10)))])

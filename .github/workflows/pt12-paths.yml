@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/pt12-paths.yml'
       - 'docs/evidence/pt12/paths/**'
+      - 'docs/PT12N60_AUDIT.*'
       - 'docs/evidence/pt12/explore/**'
       - 'docs/evidence/pt12/intent/**'
       - 'docs/evidence/pt12/scope/**'
@@ -45,6 +46,7 @@ jobs:
       - run: python -B -W error docs/evidence/pt12/paths/grow.py switch tree fresh confirm new later
       - run: python -B -W error docs/evidence/pt12/paths/budget.py train
       - run: python -B -W error docs/evidence/pt12/paths/budget.py new later
+      - run: python -B -W error docs/PT12N60_AUDIT.py
       - run: python -B -W error docs/evidence/pt12/paths/package60.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:

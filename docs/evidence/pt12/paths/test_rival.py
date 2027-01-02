@@ -44,3 +44,10 @@ class RivalTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TieTest(unittest.TestCase):
+    def test_complement_order_stable_across_reductions(self):
+        for delta in [-1e-14,0,1e-14]:
+            self.assertEqual(rival._pick(np.array([.6,.1+delta,.1-delta])),1)
+        self.assertEqual(rival._pick(np.array([.1,.1-1e-8])),1)
